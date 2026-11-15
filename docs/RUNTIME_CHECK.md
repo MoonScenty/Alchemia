@@ -32,6 +32,12 @@
   - [ ] 두 나무 모두 가지 끝 잎이 저절로 사라지지 않는다.
 - [ ] **Hand Mirror**: 알림이 채팅창에 뜨고 차원이 이름으로 나온다.
 - [ ] **포탑**: 주인이 웅크리거나 Name Tag를 들고 눌러도 포탑 화면이 열린다.
+- [ ] **원본 이름으로 되돌린 것**(2026-11-15): 그림이 빠지지 않고 이름이 맞게 나온다.
+  - Thaumium 블록·도구·갑옷·Smelter
+  - Thaumometer, Thaumonomicon
+  - Biothaumic Mind, Thaumic Slime, Thaumic Dioptra
+  - Thaumarhia 효과 아이콘
+  - Thaumaturgy 분류의 탭 그림과 배경
 
 ## 2. 화면
 
