@@ -31,16 +31,19 @@ import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.event.RegisterCommandsEvent;
 
 @EventBusSubscriber(modid = Alchemia.MODID)
-public class AlchemiaCommand {
+public class ThaumcraftCommand {
     @SubscribeEvent
     public static void onRegisterCommands(RegisterCommandsEvent event) {
-        event.getDispatcher().register(Commands.literal(Alchemia.MODID)
+        var main = event.getDispatcher().register(Commands.literal("thaumcraft")
                 .requires(source -> source.hasPermission(2))
                 .then(aspects())
                 .then(research())
                 .then(aura())
                 .then(node())
                 .then(warp()));
+        event.getDispatcher().register(Commands.literal("tc")
+                .requires(source -> source.hasPermission(2))
+                .redirect(main));
     }
 
     private static LiteralArgumentBuilder<CommandSourceStack> aspects() {

@@ -108,8 +108,9 @@ python tools/remap_srg.py MCP-919/conf decompiled/thaumcraft src/thaumcraft
     - **원본 jar가 있으면 원본 아이콘을 쓴다**(2026-10-09). 원본은 효과 아이콘을 `textures/misc/potions.png` 한 장에 바닐라 인벤토리와 같은 배치(칸 18×18, y 198부터)로 모아 두고 효과마다 칸을 골랐다. 그 칸을 잘라 우리 파일 하나씩에 넣는다. 대응: 플럭스 감기=flux taint(3,1), 플럭스 역병=infectious vis exhaust(6,1), 허기(7,1), 햇빛 거부(6,2), 흐릿한 시야(5,2), 죽음의 응시(4,2), 타우마리아=thaumarhia(7,2), 워프 결계(3,2). MoonScenty 제작 아이콘은 jar가 없을 때의 대체 그림으로 남는다.
     - 동작: 부자연스러운 허기(허기 가속), 햇빛 거부(햇빛에 발화), 플럭스 역병(주변 전염)
     - 표식만 있고 동작은 나중: 흐릿한 시야·죽음의 응시(14단계), 타우마리아. 플럭스 감기는 5C에서 동작한다.
-  - [x] F. `/alchemia aspects list|discover|forget`, `/alchemia warp get|check|permanent|sticky|temporary <양>`
-    - 5단계에서 추가: `/alchemia aura get|drain|fill`, `/alchemia node spawn [종류 [상 [크기]]]` — 노드를 옮기는 수단이 생기기 전까지 시험용 노드는 이것으로 놓는다.
+  - [x] F. `/thaumcraft aspects list|discover|forget`, `/thaumcraft warp get|check|permanent|sticky|temporary <양>`
+    - 2026-11-15 명령 이름을 원본처럼 `/thaumcraft`로 바꾸고 별칭 `/tc`를 두었다. 원본의 별칭 `/thaum`은 두지 않았다.
+    - 5단계에서 추가: `/thaumcraft aura get|drain|fill`, `/thaumcraft node spawn [종류 [상 [크기]]]` — 노드를 옮기는 수단이 생기기 전까지 시험용 노드는 이것으로 놓는다.
   - [x] G. GameTest 10개
 - [x] **4. 연구** — 크기가 커서 4A(스캔·데이터)와 4B(GUI·미니게임)로 나눈다.
   - [x] **4A. 스캔과 연구 데이터**
@@ -204,7 +205,7 @@ python tools/remap_srg.py MCP-919/conf decompiled/thaumcraft src/thaumcraft
       - 랜덤틱 1/4로 마르며 한 단마다 플럭스 1을 오라에 돌려주고, 막(0)이 마르면 반은 섬유가 된다. **자연 발생 오염의 씨앗.**
       - 점액이 타우믹 슬라임으로 뭉치는 것은 11D에서 했다.
     - ~~미구현: 오염 가루~~ → 14단계 뒤에 넣었다(아래 **오염 먼지**). ~~오염 바이옴 칠하기는 13단계 바이옴과 함께~~ → 13A에서 했다.
-    - 명령: `/alchemia aura pollute <양>`으로 청크에 플럭스를 넣어 시험한다.
+    - 명령: `/thaumcraft aura pollute <양>`으로 청크에 플럭스를 넣어 시험한다.
   - **원본 에셋**(2026-10-09): jar가 있으면 오염 블록(껍질·흙·원목 각 변형 셋, 원목 윗면, 바위, 섬유, 돌기 둘), 플럭스 구스(원본은 한 줄 띠 하나라 멈춘 것·흐르는 것 둘 다 같은 그림), 노드, 노드 안정기의 껍질을 원본으로 쓴다.
     - 노드는 원본의 큰 시트(`misc/nodes.png`, 64칸 32×32)에서 잘라 쓴다. 우리 빛무리 띠는 원본의 첫째 줄(32프레임), 후광 띠는 26째 줄의 앞 16칸이다. 원본 렌더러(`RenderAuraNode`)가 그 줄들을 그렇게 쓰고 우리도 같은 배치로 그려 왔다.
     - 그 시트가 2048×2048이라 게임의 그림 읽기(작은 네이티브 스택에 통째로 복사한다)가 넘쳐 게임이 꺼졌다. 그림은 스트림으로 읽게 바꾸고, 한 장을 가져오다 메모리가 모자라도 그 한 장만 우리 것으로 두게 했다.
