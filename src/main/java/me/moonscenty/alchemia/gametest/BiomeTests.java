@@ -175,8 +175,7 @@ public class BiomeTests {
 
         var eerie = any(helper, ModBiomes.EERIE).value().getMobSettings()
                 .getMobs(net.minecraft.world.entity.MobCategory.CREATURE).unwrap();
-        helper.assertTrue(!eerie.isEmpty() && eerie.stream().allMatch(data -> data.type == net.minecraft.world.entity.EntityType.BAT),
-                "the eerie land keeps only bats, had " + eerie);
+        helper.assertTrue(eerie.isEmpty(), "the eerie land has no animals, had " + eerie);
 
         Biome tainted = any(helper, ModBiomes.TAINTED_LAND).value();
         helper.assertTrue(tainted.getMobSettings().getMobs(net.minecraft.world.entity.MobCategory.AMBIENT).unwrap().stream()

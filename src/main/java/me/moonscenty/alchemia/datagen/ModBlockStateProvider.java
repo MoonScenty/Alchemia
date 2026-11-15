@@ -247,6 +247,8 @@ public class ModBlockStateProvider extends BlockStateProvider {
         simpleBlock(ModBlocks.ETHEREAL_BLOOM.get(), models().getBuilder("ethereal_bloom")
                 .texture("particle", modLoc("block/ethereal_bloom")));
         simpleBlock(ModBlocks.WARDING_AURA.get(), models().getExistingFile(mcLoc("block/air")));
+        simpleBlock(ModBlocks.SHOCK.get(), models().getExistingFile(mcLoc("block/air")));
+        simpleBlock(ModBlocks.SAPPING.get(), models().getExistingFile(mcLoc("block/air")));
         var barrier = models().withExistingParent("barrier_stone", mcLoc("block/farmland"))
                 .texture("dirt", modLoc("block/arcane_stone_bricks"))
                 .texture("top", modLoc("block/barrier_stone"))

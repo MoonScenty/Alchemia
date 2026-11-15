@@ -6,14 +6,19 @@ import me.moonscenty.alchemia.Alchemia;
 import me.moonscenty.alchemia.crafting.ModRecipes;
 import me.moonscenty.alchemia.menu.ArcaneWorkbenchMenu;
 import me.moonscenty.alchemia.registry.ModBlocks;
+import me.moonscenty.alchemia.registry.ModDataComponents;
+import me.moonscenty.alchemia.registry.ModItems;
 import me.moonscenty.alchemia.registry.ModMenus;
 import mezz.jei.api.IModPlugin;
 import mezz.jei.api.JeiPlugin;
 import mezz.jei.api.helpers.IGuiHelper;
+import mezz.jei.api.ingredients.subtypes.ISubtypeInterpreter;
+import mezz.jei.api.ingredients.subtypes.UidContext;
 import mezz.jei.api.registration.IRecipeCatalystRegistration;
 import mezz.jei.api.registration.IRecipeCategoryRegistration;
 import mezz.jei.api.registration.IRecipeRegistration;
 import mezz.jei.api.registration.IRecipeTransferRegistration;
+import mezz.jei.api.registration.ISubtypeRegistration;
 import net.minecraft.client.Minecraft;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.ItemStack;
@@ -27,6 +32,40 @@ public class AlchemiaJeiPlugin implements IModPlugin {
     public ResourceLocation getPluginUid() {
         return ID;
     }
+
+    @Override
+    public void registerItemSubtypes(ISubtypeRegistration registration) {
+        registration.registerSubtypeInterpreter(ModItems.PHIAL.get(), ESSENTIA);
+        registration.registerSubtypeInterpreter(ModItems.CRYSTALLIZED_ESSENCE.get(), ESSENTIA);
+        registration.registerSubtypeInterpreter(ModItems.WAND.get(), WAND_PARTS);
+    }
+
+    private static final ISubtypeInterpreter<ItemStack> ESSENTIA = new ISubtypeInterpreter<>() {
+        @Override
+        public Object getSubtypeData(ItemStack stack, UidContext context) {
+            return stack.get(ModDataComponents.ESSENTIA.get());
+        }
+
+        @Override
+        public String getLegacyStringSubtypeInfo(ItemStack stack, UidContext context) {
+            var aspect = stack.get(ModDataComponents.ESSENTIA.get());
+            return aspect == null ? "" : aspect.getRegisteredName();
+        }
+    };
+
+    private static final ISubtypeInterpreter<ItemStack> WAND_PARTS = new ISubtypeInterpreter<>() {
+        @Override
+        public Object getSubtypeData(ItemStack stack, UidContext context) {
+            return List.of(String.valueOf(stack.get(ModDataComponents.WAND_ROD.get())),
+                    String.valueOf(stack.get(ModDataComponents.WAND_CAP.get())),
+                    stack.has(ModDataComponents.SCEPTRE.get()));
+        }
+
+        @Override
+        public String getLegacyStringSubtypeInfo(ItemStack stack, UidContext context) {
+            return getSubtypeData(stack, context).toString();
+        }
+    };
 
     @Override
     public void registerCategories(IRecipeCategoryRegistration registration) {
