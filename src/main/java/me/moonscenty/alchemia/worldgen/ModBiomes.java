@@ -73,9 +73,10 @@ public final class ModBiomes {
                 placed.getOrThrow(ModWorldgen.MAGICAL_FOREST_TREES_PLACED));
         BiomeDefaultFeatures.addDefaultFlowers(generation);
         BiomeDefaultFeatures.addForestGrass(generation);
+        // vanilla swamps place lilies before mushrooms; another order is a feature cycle
+        generation.addFeature(GenerationStep.Decoration.VEGETAL_DECORATION, VegetationPlacements.PATCH_WATERLILY);
         BiomeDefaultFeatures.addDefaultMushrooms(generation);
         BiomeDefaultFeatures.addDefaultExtraVegetation(generation);
-        generation.addFeature(GenerationStep.Decoration.VEGETAL_DECORATION, VegetationPlacements.PATCH_WATERLILY);
         generation.addFeature(GenerationStep.Decoration.VEGETAL_DECORATION,
                 placed.getOrThrow(ModWorldgen.VISHROOMS_BY_TREES_PLACED));
         generation.addFeature(GenerationStep.Decoration.TOP_LAYER_MODIFICATION,

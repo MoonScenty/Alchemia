@@ -18,9 +18,11 @@ import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.tags.BiomeTags;
 import net.minecraft.tags.TagKey;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.biome.Biome;
+import net.minecraft.world.level.biome.FeatureSorter;
 import net.minecraft.world.level.block.Blocks;
 import net.neoforged.neoforge.common.Tags;
 import net.neoforged.neoforge.gametest.GameTestHolder;
@@ -61,6 +63,18 @@ public class BiomeTests {
         helper.assertTrue(in(helper, ModBiomes.MAGICAL_FOREST, Tags.Biomes.IS_FOREST), "the forest is a forest");
         helper.assertTrue(in(helper, ModBiomes.EERIE, Tags.Biomes.IS_SPOOKY), "the eerie land is spooky");
         helper.assertTrue(in(helper, ModBiomes.TAINTED_LAND, Tags.Biomes.IS_WASTELAND), "the tainted land is waste");
+        helper.succeed();
+    }
+
+    @GameTest(template = TEMPLATE)
+    public static void overworldFeaturesKeepOneOrder(GameTestHelper helper) {
+        var biomes = helper.getLevel().registryAccess().registryOrThrow(Registries.BIOME).holders()
+                .filter(biome -> biome.is(BiomeTags.IS_OVERWORLD)).map(Holder::value).toList();
+        try {
+            FeatureSorter.buildFeaturesPerStep(biomes, biome -> biome.getGenerationSettings().features(), true);
+        } catch (IllegalStateException cycle) {
+            helper.fail(cycle.getMessage());
+        }
         helper.succeed();
     }
 
