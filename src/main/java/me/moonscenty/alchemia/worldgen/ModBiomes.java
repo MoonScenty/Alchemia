@@ -79,8 +79,6 @@ public final class ModBiomes {
         BiomeDefaultFeatures.addDefaultExtraVegetation(generation);
         generation.addFeature(GenerationStep.Decoration.VEGETAL_DECORATION,
                 placed.getOrThrow(ModWorldgen.VISHROOMS_BY_TREES_PLACED));
-        generation.addFeature(GenerationStep.Decoration.TOP_LAYER_MODIFICATION,
-                placed.getOrThrow(ModWorldgen.AMBIENT_GRASS_PLACED));
 
         MobSpawnSettings.Builder spawns = new MobSpawnSettings.Builder();
         BiomeDefaultFeatures.farmAnimals(spawns);

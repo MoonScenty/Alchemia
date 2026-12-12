@@ -20,24 +20,6 @@ public abstract class ModLanguageProvider extends LanguageProvider {
         super(output, Alchemia.MODID, locale);
     }
 
-    private static final Map<DyeColor, String[]> DYE_NAMES = Map.ofEntries(
-            Map.entry(DyeColor.WHITE, new String[]{"White", "하얀"}),
-            Map.entry(DyeColor.ORANGE, new String[]{"Orange", "주황"}),
-            Map.entry(DyeColor.MAGENTA, new String[]{"Magenta", "자홍"}),
-            Map.entry(DyeColor.LIGHT_BLUE, new String[]{"Light Blue", "하늘"}),
-            Map.entry(DyeColor.YELLOW, new String[]{"Yellow", "노란"}),
-            Map.entry(DyeColor.LIME, new String[]{"Lime", "연두"}),
-            Map.entry(DyeColor.PINK, new String[]{"Pink", "분홍"}),
-            Map.entry(DyeColor.GRAY, new String[]{"Gray", "회색"}),
-            Map.entry(DyeColor.LIGHT_GRAY, new String[]{"Light Gray", "밝은 회색"}),
-            Map.entry(DyeColor.CYAN, new String[]{"Cyan", "청록"}),
-            Map.entry(DyeColor.PURPLE, new String[]{"Purple", "보라"}),
-            Map.entry(DyeColor.BLUE, new String[]{"Blue", "파란"}),
-            Map.entry(DyeColor.BROWN, new String[]{"Brown", "갈색"}),
-            Map.entry(DyeColor.GREEN, new String[]{"Green", "초록"}),
-            Map.entry(DyeColor.RED, new String[]{"Red", "빨간"}),
-            Map.entry(DyeColor.BLACK, new String[]{"Black", "검은"}));
-
     private void foci() {
         add("item.alchemia.focus.cost", pick("Vis Cost:", "비스 값:"));
         add("item.alchemia.focus.cost_per_tick", pick("Vis Cost (per tick):", "비스 값 (틱당):"));
@@ -54,21 +36,17 @@ public abstract class ModLanguageProvider extends LanguageProvider {
         add("item.alchemia.focus.changing.1", pick("Changing the first side", "첫째 변을 바꿈"));
         add("item.alchemia.focus.changing.2", pick("Changing the second side", "둘째 변을 바꿈"));
         upgrades();
-        autocaster();
 
         String[][] foci = {
                 {"fire", "Fire", "불꽃"},
                 {"frost", "Frost", "서리"},
                 {"shock", "Shock", "충격"},
                 {"excavation", "Excavation", "발굴"},
-                {"grapple", "Grappler", "갈고리"},
                 {"hellbat", "Nine Hells", "아홉 지옥"},
                 {"pech", "Pech's Curse", "펙의 저주"},
                 {"hole", "Portable Hole", "이동식 구멍"},
                 {"primal", "Primal", "원시"},
-                {"shard", "Vis Shard", "비스 조각"},
                 {"trade", "Equal Trade", "등가교환"},
-                {"builder", "Builder", "건설"},
         };
         for (String[] focus : foci) {
             add("item.alchemia.focus_" + focus[0],
@@ -140,373 +118,14 @@ public abstract class ModLanguageProvider extends LanguageProvider {
                 {"seeker", "Seeker", "추적",
                  "The orb goes straight at the nearest living thing instead of wandering, and never goes wrong.",
                  "구슬이 헤매지 않고 가장 가까운 산 것에게 곧장 간다. 잘못되는 일도 없다."},
-                {"persistent", "Persistent", "집요",
-                 "When its mark is gone the splinter finds another of the same kind rather than falling.",
-                 "노리던 것이 사라지면 떨어지는 대신 같은 종류를 하나 더 찾아간다."},
                 {"dowsing", "Dowsing", "탐광",
                  "Ore sometimes comes up as a cluster, which smelts to twice as much.",
                  "광석이 이따금 덩이째 나온다. 제련하면 두 배가 된다."},
-                {"sticky", "Sticky", "끈끈함",
-                 "The hook does not let go on arrival. Letting go is the climber's business.",
-                 "다 올라가도 갈고리가 놓지 않는다. 놓는 것은 오르는 사람이 할 일이다."},
         };
         for (String[] upgrade : upgrades) {
             add("focus_upgrade." + Alchemia.MODID + "." + upgrade[0], pick(upgrade[1], upgrade[2]));
             add("focus_upgrade." + Alchemia.MODID + "." + upgrade[0] + ".note", pick(upgrade[3], upgrade[4]));
         }
-    }
-
-    private void autocaster() {
-        addItem(ModItems.AUTOCASTER, pick("Autocaster", "자동 시전기"));
-        addEntityType(me.moonscenty.alchemia.registry.ModEntities.AUTOCASTER, pick("Autocaster", "자동 시전기"));
-        addEntityType(me.moonscenty.alchemia.registry.ModEntities.ELDRITCH_AUTOCASTER,
-                pick("Ancient Autocaster", "고대 자동 시전기"));
-        addEntityType(me.moonscenty.alchemia.registry.ModEntities.ELDRITCH_WARDEN, pick("Eldritch Warden", "엘드리치 감시자"));
-        add("entity.alchemia.eldritch_warden.titled", pick("%s the %s", "%2$s %1$s"));
-        addEntityType(me.moonscenty.alchemia.registry.ModEntities.ELDRITCH_GOLEM,
-                pick("Eldritch Construct", "엘드리치 구조체"));
-        add("entity.alchemia.eldritch_golem.titled", pick("%s Eldritch Construct", "%s 엘드리치 구조체"));
-        addEntityType(me.moonscenty.alchemia.registry.ModEntities.CULTIST_LEADER, pick("Crimson Praetor", "진홍 집정관"));
-        add("entity.alchemia.cultist_leader.titled", pick("Praetor %s the %s", "%2$s 집정관 %1$s"));
-        addEntityType(me.moonscenty.alchemia.registry.ModEntities.GREATER_CULTIST_PORTAL,
-                pick("Greater Crimson Portal", "큰 진홍 차원문"));
-        addEntityType(me.moonscenty.alchemia.registry.ModEntities.TAINTACLE_GIANT, pick("Giant Taintacle", "거대 오염 촉수"));
-        add("entity.alchemia.boss.enraged", pick("%s is enraged by your powerful blows.",
-                "%s(이)가 강력한 일격에 격노한다."));
-        add("boss.alchemia.warden", pick("Black energy bubbles on the distant pedestal. Something is coming...",
-                "먼 받침대 위에서 검은 기운이 끓어오른다. 무언가가 온다..."));
-        add("boss.alchemia.golem", pick("A lone sentinel stands frozen in this room...",
-                "이 방에 홀로 선 파수꾼이 굳은 채 서 있다..."));
-        add("boss.alchemia.crimson", pick("A ruby portal opens nearby heralding the arrival of the Crimson Cult. You must close the portal quickly!",
-                "가까이에 진홍빛 차원문이 열리며 진홍 교단이 온다. 어서 차원문을 닫아야 한다!"));
-        add("boss.alchemia.taint", pick("An organic rustling comes from the room beyond...",
-                "저 너머 방에서 살아 있는 것이 바스락거린다..."));
-        add("subtitles.alchemia.jacobs", pick("Construct crackles", "구조체가 지직거린다"));
-        addBlock(ModBlocks.SAPPING, pick("Sapping", "흡취"));
-        addBlock(ModBlocks.SHOCK, pick("Shock", "전격"));
-        addEntityType(me.moonscenty.alchemia.registry.ModEntities.FIRE_BAT, pick("Firebat", "불박쥐"));
-        addEntityType(me.moonscenty.alchemia.registry.ModEntities.WISP, pick("Wisp", "위습"));
-        addEntityType(me.moonscenty.alchemia.registry.ModEntities.PECH, pick("Pech Forager", "페크 채집꾼"));
-        add("entity.alchemia.pech.mage", pick("Pech Mage", "페크 마법사"));
-        addEntityType(me.moonscenty.alchemia.registry.ModEntities.TAINT_CRAWLER, pick("Tainted Crawler", "오염 크롤러"));
-        addEntityType(me.moonscenty.alchemia.registry.ModEntities.TAINT_SWARM, pick("Taint Swarm", "오염 떼"));
-        addEntityType(me.moonscenty.alchemia.registry.ModEntities.TAINTACLE, pick("Taintacle", "오염 촉수"));
-        addEntityType(me.moonscenty.alchemia.registry.ModEntities.TAINTACLE_TINY, pick("Taint Tendril", "오염 덩굴손"));
-        add("entity.alchemia.pech.stalker", pick("Pech Stalker", "페크 추적자"));
-        addEntityType(me.moonscenty.alchemia.registry.ModEntities.ANGRY_ZOMBIE, pick("Angry Zombie", "성난 좀비"));
-        addEntityType(me.moonscenty.alchemia.registry.ModEntities.CULTIST_KNIGHT, pick("Crimson Knight", "진홍 기사"));
-        addEntityType(me.moonscenty.alchemia.registry.ModEntities.CULTIST_CLERIC, pick("Crimson Cleric", "진홍 사제"));
-        addEntityType(me.moonscenty.alchemia.registry.ModEntities.CULTIST_PORTAL,
-                pick("Lesser Crimson Portal", "작은 진홍 차원문"));
-        addEntityType(me.moonscenty.alchemia.registry.ModEntities.GOLEM_ORB, pick("Golem Orb", "골렘 구체"));
-        addEntityType(me.moonscenty.alchemia.registry.ModEntities.ELDRITCH_CRAB, pick("Eldritch Crab", "엘드리치 게"));
-        addEntityType(me.moonscenty.alchemia.registry.ModEntities.ELDRITCH_GUARDIAN,
-                pick("Eldritch Guardian", "엘드리치 수호자"));
-        addEntityType(me.moonscenty.alchemia.registry.ModEntities.MIND_SPIDER, pick("Mind Spider", "정신 거미"));
-        addEntityType(me.moonscenty.alchemia.registry.ModEntities.ELDRITCH_ORB, pick("Eldritch Orb", "엘드리치 구체"));
-        addItem(ModItems.ELDRITCH_EYE, pick("Eldritch Eye", "엘드리치의 눈"));
-        addItem(ModItems.ELDRITCH_GUARDIAN_SPAWN_EGG, pick("Eldritch Guardian Spawn Egg", "엘드리치 수호자 생성 알"));
-        addItem(ModItems.MIND_SPIDER_SPAWN_EGG, pick("Mind Spider Spawn Egg", "정신 거미 생성 알"));
-        add("subtitles.alchemia.eldritch_guardian.ambient", pick("Guardian breathes", "수호자가 숨을 쉰다"));
-        add("subtitles.alchemia.eldritch_guardian.screech", pick("Guardian screeches", "수호자가 비명을 지른다"));
-        add("subtitles.alchemia.eldritch_guardian.death", pick("Guardian dies", "수호자가 죽는다"));
-        addEntityType(me.moonscenty.alchemia.registry.ModEntities.INHABITED_ZOMBIE,
-                pick("Shambling Husk", "비틀거리는 껍데기"));
-        addItem(ModItems.ELDRITCH_CRAB_SPAWN_EGG, pick("Eldritch Crab Spawn Egg", "엘드리치 게 생성 알"));
-        addItem(ModItems.INHABITED_ZOMBIE_SPAWN_EGG, pick("Shambling Husk Spawn Egg", "비틀거리는 껍데기 생성 알"));
-        add("subtitles.alchemia.eldritch_crab.ambient", pick("Crab chatters", "게가 딸깍거린다"));
-        add("subtitles.alchemia.eldritch_crab.bite", pick("Crab snaps", "게가 집게를 휘두른다"));
-        add("subtitles.alchemia.eldritch_crab.death", pick("Crab dies", "게가 죽는다"));
-        String[][] crimson = {{"crimson_robe_helm", "Crimson Cult Hood", "진홍 교단 두건"},
-                {"crimson_robe_chest", "Crimson Cult Robe", "진홍 교단 로브"},
-                {"crimson_robe_legs", "Crimson Cult Leggings", "진홍 교단 바지"},
-                {"crimson_plate_helm", "Crimson Cult Helm", "진홍 교단 투구"},
-                {"crimson_plate_chest", "Crimson Cult Chestplate", "진홍 교단 흉갑"},
-                {"crimson_plate_legs", "Crimson Cult Greaves", "진홍 교단 각반"},
-                {"crimson_praetor_helm", "Crimson Praetor Helm", "진홍 집정관 투구"},
-                {"crimson_praetor_chest", "Crimson Praetor Chestplate", "진홍 집정관 흉갑"},
-                {"crimson_praetor_legs", "Crimson Praetor Greaves", "진홍 집정관 각반"},
-                {"crimson_boots", "Crimson Cult Boots", "진홍 교단 장화"}};
-        for (String[] piece : crimson) {
-            addItem(ModItems.CRIMSON.get(piece[0]), pick(piece[1], piece[2]));
-        }
-        addItem(ModItems.CRIMSON_BLADE, pick("Crimson Blade", "진홍 검"));
-        add("item.alchemia.crimson_blade.sapping", pick("Greater Sapping", "큰 흡취"));
-        addItem(ModItems.CRIMSON_RITES, pick("Crimson Rites", "진홍 의식서"));
-        add("item.alchemia.crimson_rites.text.0", pick("The book is filled with strange symbols.",
-                "낯선 기호로 가득한 책이다."));
-        add("item.alchemia.crimson_rites.text.1", pick("Use it to study it.", "써서 읽어 본다."));
-        addItem(ModItems.CULTIST_KNIGHT_SPAWN_EGG, pick("Crimson Knight Spawn Egg", "진홍 기사 생성 알"));
-        addItem(ModItems.CULTIST_CLERIC_SPAWN_EGG, pick("Crimson Cleric Spawn Egg", "진홍 사제 생성 알"));
-        addItem(ModItems.CULTIST_PORTAL_SPAWN_EGG, pick("Lesser Crimson Portal Spawn Egg", "작은 진홍 차원문 생성 알"));
-        add("subtitles.alchemia.cultist.chant", pick("Cleric chants", "사제가 읊조린다"));
-        add("subtitles.alchemia.cultist_portal.ambient", pick("Portal hums", "차원문이 웅웅거린다"));
-        add("subtitles.alchemia.cultist_portal.summon", pick("Cultist steps through", "교단원이 건너온다"));
-        add("subtitles.alchemia.cultist.cast", pick("Cleric casts", "사제가 주문을 던진다"));
-        add("subtitles.alchemia.golem_orb.burst", pick("Orb bursts", "구체가 터진다"));
-        add("subtitles.alchemia.crimson_rites.read", pick("Something learnt", "무언가를 깨친다"));
-        addEntityType(me.moonscenty.alchemia.registry.ModEntities.FURIOUS_ZOMBIE, pick("Furious Zombie", "격노한 좀비"));
-        addItem(ModItems.ZOMBIE_BRAIN, pick("Zombie Brain", "좀비 뇌"));
-        addItem(ModItems.ANGRY_ZOMBIE_SPAWN_EGG, pick("Angry Zombie Spawn Egg", "성난 좀비 생성 알"));
-        addItem(ModItems.FURIOUS_ZOMBIE_SPAWN_EGG, pick("Furious Zombie Spawn Egg", "격노한 좀비 생성 알"));
-        addItem(ModItems.FIREBAT_SPAWN_EGG, pick("Firebat Spawn Egg", "불박쥐 생성 알"));
-        addItem(ModItems.WISP_SPAWN_EGG, pick("Wisp Spawn Egg", "위습 생성 알"));
-        addItem(ModItems.WISPY_ESSENCE, pick("Wispy Essence", "위습의 정수"));
-        addItem(ModItems.PECH_SPAWN_EGG, pick("Pech Spawn Egg", "페크 생성 알"));
-        addItem(ModItems.COIN, pick("Gold Coin", "금화"));
-        addEntityType(me.moonscenty.alchemia.registry.ModEntities.TAINTED_COW, pick("Tainted Cow", "오염된 소"));
-        addItem(ModItems.TAINTED_COW_SPAWN_EGG, pick("Tainted Cow Spawn Egg", "오염된 소 생성 알"));
-        addEntityType(me.moonscenty.alchemia.registry.ModEntities.TAINTED_PIG, pick("Tainted Pig", "오염된 돼지"));
-        addItem(ModItems.TAINTED_PIG_SPAWN_EGG, pick("Tainted Pig Spawn Egg", "오염된 돼지 생성 알"));
-        addEntityType(me.moonscenty.alchemia.registry.ModEntities.TAINTED_CHICKEN, pick("Tainted Chicken", "오염된 닭"));
-        addItem(ModItems.TAINTED_CHICKEN_SPAWN_EGG, pick("Tainted Chicken Spawn Egg", "오염된 닭 생성 알"));
-        addEntityType(me.moonscenty.alchemia.registry.ModEntities.TAINTED_SHEEP, pick("Tainted Sheep", "오염된 양"));
-        addItem(ModItems.TAINTED_SHEEP_SPAWN_EGG, pick("Tainted Sheep Spawn Egg", "오염된 양 생성 알"));
-        addEntityType(me.moonscenty.alchemia.registry.ModEntities.TAINTED_CREEPER, pick("Tainted Creeper", "오염된 크리퍼"));
-        addItem(ModItems.TAINTED_CREEPER_SPAWN_EGG, pick("Tainted Creeper Spawn Egg", "오염된 크리퍼 생성 알"));
-        addEntityType(me.moonscenty.alchemia.registry.ModEntities.TAINTED_VILLAGER, pick("Tainted Villager", "오염된 주민"));
-        addItem(ModItems.TAINTED_VILLAGER_SPAWN_EGG, pick("Tainted Villager Spawn Egg", "오염된 주민 생성 알"));
-        addEntityType(me.moonscenty.alchemia.registry.ModEntities.TAINTED_RABBIT, pick("Tainted Rabbit", "오염된 토끼"));
-        addItem(ModItems.TAINTED_RABBIT_SPAWN_EGG, pick("Tainted Rabbit Spawn Egg", "오염된 토끼 생성 알"));
-        addEntityType(me.moonscenty.alchemia.registry.ModEntities.THAUMIC_SLIME, pick("Thaumic Slime", "타우믹 슬라임"));
-        addItem(ModItems.THAUMIC_SLIME_SPAWN_EGG, pick("Thaumic Slime Spawn Egg", "타우믹 슬라임 생성 알"));
-        addItem(ModItems.TAINTED_GOO, pick("Tainted Goo", "오염된 점액"));
-        addItem(ModItems.TAINT_TENDRIL, pick("Taint Tendril", "오염 덩굴손"));
-        addItem(ModItems.TAINT_CRAWLER_SPAWN_EGG, pick("Tainted Crawler Spawn Egg", "오염 크롤러 생성 알"));
-        addItem(ModItems.TAINT_SWARM_SPAWN_EGG, pick("Taint Swarm Spawn Egg", "오염 떼 생성 알"));
-        addItem(ModItems.TAINTACLE_SPAWN_EGG, pick("Taintacle Spawn Egg", "오염 촉수 생성 알"));
-        add("subtitles.alchemia.swarm.ambient", pick("Swarm hums", "떼가 웅웅거린다"));
-        add("subtitles.alchemia.swarm.attack", pick("Swarm bites", "떼가 문다"));
-        add("subtitles.alchemia.swarm.buzz", pick("Fly buzzes", "날벌레가 윙윙거린다"));
-        add("subtitles.alchemia.taintacle.ambient", pick("Taintacle creaks", "촉수가 삐걱거린다"));
-        add("subtitles.alchemia.taintacle.lash", pick("Taintacle lashes", "촉수가 후려친다"));
-        add("subtitles.alchemia.gore", pick("Something bursts", "무언가 터진다"));
-        addItem(ModItems.KNOWLEDGE_FRAGMENT, pick("Knowledge Fragment", "지식의 조각"));
-        add("item.alchemia.knowledge_fragment.help", pick("Use to gain experience", "사용하면 경험치를 얻는다"));
-        add("item.alchemia.wispy_essence.holding", pick("Two points of %s", "%s 두 점"));
-        add("subtitles.alchemia.wisp.ambient", pick("Wisp hums", "위습이 웅웅거린다"));
-        add("subtitles.alchemia.wisp.death", pick("Wisp goes out", "위습이 꺼진다"));
-        add("subtitles.alchemia.wisp.zap", pick("Wisp zaps", "위습이 불꽃을 튀긴다"));
-        add("subtitles.alchemia.pech.blast", pick("Frost cracks", "서리가 갈라진다"));
-        add("subtitles.alchemia.pech.ambient", pick("Pech mutters", "페크가 중얼거린다"));
-        add("subtitles.alchemia.pech.hurt", pick("Pech hurts", "페크가 다친다"));
-        add("subtitles.alchemia.pech.death", pick("Pech dies", "페크가 죽는다"));
-        add("subtitles.alchemia.pech.charge", pick("Pech growls", "페크가 으르렁댄다"));
-        add("subtitles.alchemia.pech.trade", pick("Pech chatters", "페크가 재잘댄다"));
-        add("subtitles.alchemia.pech.dice", pick("Bones rattle", "뼈 주사위가 구른다"));
-        add("subtitles.alchemia.coins", pick("Coins jingle", "동전이 짤랑거린다"));
-        add("subtitles.alchemia.alembicknock", pick("Resonator knocks", "공명기가 두드린다"));
-        add("subtitles.alchemia.urnbreak", pick("Urn shatters", "항아리가 깨진다"));
-        String[][] champions = {{"bold", "Bold", "대담한"}, {"spine", "Spined", "가시 돋친"},
-                {"armor", "Armored", "무장한"}, {"mighty", "Mighty", "강력한"}, {"grim", "Grim", "음산한"},
-                {"warded", "Warded", "보호받는"}, {"warp", "Warped", "뒤틀린"}, {"undying", "Undying", "죽지 않는"},
-                {"fiery", "Fiery", "불타는"}, {"sickly", "Sickly", "병든"}, {"venomous", "Venomous", "독이 있는"},
-                {"vampiric", "Vampiric", "흡혈하는"}, {"infested", "Infested", "감염된"}};
-        for (String[] champion : champions) {
-            add("champion.mod." + champion[0], pick(champion[1], champion[2]));
-        }
-        add("item.alchemia.autocaster.note",
-                pick("Fires a fitted focus on its own", "끼운 포커스를 혼자 쏜다"));
-        add("entity.alchemia.autocaster.not_yours", pick("Not yours", "남의 것이다"));
-        addItem(ModItems.AUTOMATED_CROSSBOW, pick("Automated Crossbow", "자동 쇠뇌"));
-        addItem(ModItems.ADVANCED_AUTOMATED_CROSSBOW, pick("Advanced Automated Crossbow", "상급 자동 쇠뇌"));
-        addItem(ModItems.NODE_MAGNET, pick("Node Magnet", "노드 자석"));
-        addEntityType(me.moonscenty.alchemia.registry.ModEntities.AUTOMATED_CROSSBOW,
-                pick("Automated Crossbow", "자동 쇠뇌"));
-        addEntityType(me.moonscenty.alchemia.registry.ModEntities.ADVANCED_AUTOMATED_CROSSBOW,
-                pick("Advanced Automated Crossbow", "상급 자동 쇠뇌"));
-        addEntityType(me.moonscenty.alchemia.registry.ModEntities.NODE_MAGNET, pick("Node Magnet", "노드 자석"));
-        add("research.alchemia.node_magnet.danger", pick(
-                "Warning! The moment you set the magnet down you notice it gives off an all but silent hum that sets your teeth on edge. Grunts and howls answer it from the dark. It seems monsters find the noise unbearable and will come from far and wide to put a stop to it. It would be wise to keep it guarded.",
-                "경고! 자석을 내려놓는 순간, 거의 들리지 않으면서도 이를 시리게 하는 웅웅거림을 낸다는 것을 알아차린다. 어둠 속에서 으르렁대고 울부짖는 소리가 답한다. 몬스터들은 이 소리를 견디지 못해 멀리서도 몰려와 멈추려 드는 것 같다. 지켜 두는 편이 현명하겠다."));
-        // --- golems ---
-        add("entity.alchemia.golem", pick("Golem", "골렘"));
-        add("entity.alchemia.golem.not_yours", pick("This does not belong to you", "당신의 것이 아니다"));
-        add("entity.alchemia.golem.follow", pick("I am coming, Master", "따라가겠습니다, 주인님"));
-        add("entity.alchemia.golem.stay", pick("I will stay here, Master", "여기 있겠습니다, 주인님"));
-        add("item.alchemia.golem.rank", pick("Rank %s", "랭크 %s"));
-        add("subtitles.alchemia.golem.clack", pick("Golem clacks", "골렘이 딸깍거린다"));
-        add("subtitles.alchemia.golem.death", pick("Golem falls apart", "골렘이 무너진다"));
-        add("subtitles.alchemia.golem.order", pick("Golem takes an order", "골렘이 명령을 받는다"));
-        add("subtitles.alchemia.made", pick("Something is made", "무언가가 만들어진다"));
-        add("subtitles.alchemia.golem_press.start", pick("Golem press starts", "골렘 프레스가 움직인다"));
-        add("golem.alchemia.trait.smart", pick("Smart", "영리함"));
-        add("golem.alchemia.trait.smart.text",
-                pick("Thinks for itself more than a golem ought to, and learns from what it does, coming on a rank at a time.",
-                        "골렘치고는 제 생각이 있어서, 하는 일에서 배우며 랭크가 하나씩 오른다."));
-        add("golem.alchemia.trait.deft", pick("Deft", "손재주"));
-        add("golem.alchemia.trait.deft.text",
-                pick("Fine fingers, for work that wants a light touch. Deft and clumsy cancel each other.",
-                        "섬세한 손가락이 있어 가벼운 손길이 필요한 일을 해낸다. 손재주와 서투름은 서로 지운다."));
-        add("golem.alchemia.trait.clumsy", pick("Clumsy", "서투름"));
-        add("golem.alchemia.trait.clumsy.text",
-                pick("Hands good for little more than the plainest handling. Clumsy and deft cancel each other.",
-                        "가장 단순한 일 말고는 쓸모가 없는 손이다. 서투름과 손재주는 서로 지운다."));
-        add("golem.alchemia.trait.fighter", pick("Fighter", "전투"));
-        add("golem.alchemia.trait.fighter.text",
-                pick("It will turn on things and strike them.",
-                        "무언가에 덤벼들어 칠 줄 안다."));
-        add("golem.alchemia.trait.wheeled", pick("Wheeled", "바퀴"));
-        add("golem.alchemia.trait.wheeled.text",
-                pick("Rolls rather than walks: quicker, but it cannot step up as high.",
-                        "걷지 않고 구른다. 빠르지만 그만큼 높이 올라서지 못한다."));
-        add("golem.alchemia.trait.flyer", pick("Flyer", "비행"));
-        add("golem.alchemia.trait.flyer.text",
-                pick("Floats wherever it goes, and is never hurt by a fall, but goes more slowly than it would walk.",
-                        "어디든 떠서 다니고 떨어져 다치는 일도 없지만, 걷는 것보다 느리다."));
-        add("golem.alchemia.trait.climber", pick("Climber", "등반"));
-        add("golem.alchemia.trait.climber.text",
-                pick("Goes straight up a wall when it has to, and is never hurt by a fall.",
-                        "필요하면 벽을 곧장 타고 오르고, 떨어져 다치는 일이 없다."));
-        add("golem.alchemia.trait.heavy", pick("Heavy Frame", "무거운 몸체"));
-        add("golem.alchemia.trait.heavy.text",
-                pick("Slower for its weight. Heavy and light cancel each other.",
-                        "무게만큼 느리다. 무거운 몸체와 가벼운 몸체는 서로 지운다."));
-        add("golem.alchemia.trait.light", pick("Light Frame", "가벼운 몸체"));
-        add("golem.alchemia.trait.light.text",
-                pick("Quicker for being light. Light and heavy cancel each other.",
-                        "가벼운 만큼 빠르다. 가벼운 몸체와 무거운 몸체는 서로 지운다."));
-        add("golem.alchemia.trait.fragile", pick("Fragile", "연약함"));
-        add("golem.alchemia.trait.fragile.text",
-                pick("A quarter less health and armour. Fragile and armored cancel each other.",
-                        "체력과 방어가 사분의 일 적다. 연약함과 장갑은 서로 지운다."));
-        add("golem.alchemia.trait.repair", pick("Improved Self Repair", "향상된 자가 수리"));
-        add("golem.alchemia.trait.repair.text",
-                pick("Mends itself more than twice as fast as other golems.",
-                        "다른 골렘보다 두 배 넘게 빨리 스스로를 고친다."));
-        add("golem.alchemia.trait.scout", pick("Scout", "정찰"));
-        add("golem.alchemia.trait.scout.text",
-                pick("Sees further, and goes twice as far from home about its work: thirty-two blocks rather than sixteen.",
-                        "더 멀리 보고, 일하러 집에서 두 배 멀리 간다. 열여섯 칸이 아니라 서른두 칸이다."));
-        add("golem.alchemia.trait.armored", pick("Armored", "장갑"));
-        add("golem.alchemia.trait.armored.text",
-                pick("Half as much armour again, or one more at least. Armored and fragile cancel each other.",
-                        "방어가 절반만큼, 적어도 하나는 더 붙는다. 장갑과 연약함은 서로 지운다."));
-        add("golem.alchemia.trait.brutal", pick("Brutal", "잔혹함"));
-        add("golem.alchemia.trait.brutal.text",
-                pick("Hits half as hard again, or one harder at least.",
-                        "절반만큼, 적어도 하나는 더 세게 친다."));
-        add("golem.alchemia.trait.fireproof", pick("Fireproof", "내화"));
-        add("golem.alchemia.trait.fireproof.text",
-                pick("Fire and lava do nothing to it.",
-                        "불도 용암도 아무것도 하지 못한다."));
-        add("golem.alchemia.trait.breaker", pick("Breaker", "파쇄"));
-        add("golem.alchemia.trait.breaker.text",
-                pick("Can break most blocks.",
-                        "대부분의 블록을 부술 수 있다."));
-        add("golem.alchemia.trait.hauler", pick("Hauler", "운반"));
-        add("golem.alchemia.trait.hauler.text",
-                pick("Carries two stacks of things rather than one.",
-                        "물건을 한 묶음이 아니라 두 묶음 나른다."));
-        add("golem.alchemia.trait.ranged", pick("Ranged", "원거리"));
-        add("golem.alchemia.trait.ranged.text",
-                pick("Strikes from a distance.",
-                        "멀리서 공격한다."));
-        add("golem.alchemia.trait.blastproof", pick("Blastproof", "내폭"));
-        add("golem.alchemia.trait.blastproof.text",
-                pick("Takes a third of what an explosion would do to it, and never more than half its health at once.",
-                        "폭발이 주는 피해의 삼분의 일만 받고, 한 번에 체력의 절반 넘게 잃는 일이 없다."));
-        add("golem.alchemia.material.wood", pick("Greatwood", "거대나무"));
-        add("golem.alchemia.material.wood.text",
-                pick("Light and quick, but there is not much to it.",
-                        "가볍고 빠르지만 단단하지는 않다."));
-        add("golem.alchemia.material.iron", pick("Iron", "철"));
-        add("golem.alchemia.material.iron.text",
-                pick("Sturdy, fireproof and hard to blow apart, but heavy.",
-                        "튼튼하고, 불에 타지 않고, 폭발에도 잘 견디지만 무겁다."));
-        add("golem.alchemia.material.clay", pick("Clay", "점토"));
-        add("golem.alchemia.material.clay.text",
-                pick("Baked clay: not strong, but it does not burn, and it is not heavy.",
-                        "구운 점토다. 강하지는 않지만 불에 타지 않고 무겁지도 않다."));
-        add("golem.alchemia.material.brass", pick("Brass", "황동"));
-        add("golem.alchemia.material.brass.text",
-                pick("Not so sturdy as iron, and it burns, but brass lets a frame be built light.",
-                        "철만큼 튼튼하지 않고 불에도 타지만, 황동이면 몸체를 가볍게 지을 수 있다."));
-        add("golem.alchemia.material.thaumium", pick("Thaumium", "타우미움"));
-        add("golem.alchemia.material.thaumium.text",
-                pick("Everything iron is and more: it takes more and is better armoured, and is just as heavy.",
-                        "철이 가진 것에 더해 더 잘 버티고 방어도 좋다. 무겁기는 마찬가지다."));
-        add("golem.alchemia.material.void", pick("Void Metal", "공허 금속"));
-        add("golem.alchemia.material.void.text",
-                pick("A little softer than iron and nowhere near as heavy, and it mends itself.",
-                        "철보다 조금 무르고 훨씬 가벼우며, 스스로를 고친다."));
-        add("golem.alchemia.head.basic", pick("Clockwork Head", "태엽 머리"));
-        add("golem.alchemia.head.basic.text",
-                pick("The plain head, with nothing for or against it.",
-                        "평범한 머리다. 좋은 것도 나쁜 것도 없다."));
-        add("golem.alchemia.head.smart", pick("Smart Head", "영리한 머리"));
-        add("golem.alchemia.head.smart.text",
-                pick("A biothaumic mind in a head: it thinks and learns, but breaks easily.",
-                        "바이오타우믹 두뇌를 넣은 머리다. 생각하고 배우지만 쉽게 부서진다."));
-        add("golem.alchemia.head.smart_armored", pick("Armored Smart Head", "장갑 두른 영리한 머리"));
-        add("golem.alchemia.head.smart_armored.text",
-                pick("The smart head, plated and padded so that it is no longer fragile.",
-                        "영리한 머리에 판을 대고 속을 채워서 더는 연약하지 않다."));
-        add("golem.alchemia.head.scout", pick("Perceptive Head", "눈 밝은 머리"));
-        add("golem.alchemia.head.scout.text",
-                pick("The clockwork head with a vision module for eyes.",
-                        "태엽 머리에 시야 모듈을 눈으로 단 것이다."));
-        add("golem.alchemia.head.smart_scout", pick("Biothaumic Head", "바이오타우믹 머리"));
-        add("golem.alchemia.head.smart_scout.text",
-                pick("A biothaumic mind behind a vision module's eyes: the best a golem's head can be.",
-                        "시야 모듈 눈 뒤에 바이오타우믹 두뇌를 둔 머리다. 골렘 머리로는 이보다 나은 것이 없다."));
-        add("golem.alchemia.arm.basic", pick("Basic Arms", "기본 팔"));
-        add("golem.alchemia.arm.basic.text",
-                pick("Plain arms and hands, with nothing for or against them.",
-                        "평범한 팔과 손이다. 좋은 것도 나쁜 것도 없다."));
-        add("golem.alchemia.arm.fine", pick("Fine Manipulators", "정밀 조작기"));
-        add("golem.alchemia.arm.fine.text",
-                pick("Arms ending in small, careful hands.",
-                        "작고 조심스러운 손이 달린 팔이다."));
-        add("golem.alchemia.arm.claws", pick("Claw Arms", "집게 팔"));
-        add("golem.alchemia.arm.claws.text",
-                pick("Arms ending in a pair of sharp metal pincers, with an aggression module built in.",
-                        "날카로운 쇠 집게가 달린 팔이다. 공격 모듈이 들어 있다."));
-        add("golem.alchemia.arm.breakers", pick("Breaker Arms", "파쇄 팔"));
-        add("golem.alchemia.arm.breakers.text",
-                pick("Arms ending in a pair of diamond-tipped grinders driven by pistons.",
-                        "피스톤으로 돌리는 다이아몬드 끝 분쇄기가 달린 팔이다."));
-        add("golem.alchemia.arm.darts", pick("Dart Launchers", "다트 발사기"));
-        add("golem.alchemia.arm.darts.text",
-                pick("Arms ending in launchers that make their own darts, with an aggression module built in.",
-                        "다트를 스스로 지어 쏘는 발사기가 달린 팔이다. 공격 모듈이 들어 있다."));
-        add("golem.alchemia.leg.walker", pick("Basic Legs", "기본 다리"));
-        add("golem.alchemia.leg.walker.text",
-                pick("Plain legs, with nothing for or against them.",
-                        "평범한 다리다. 좋은 것도 나쁜 것도 없다."));
-        add("golem.alchemia.leg.roller", pick("Uni-wheel", "외바퀴"));
-        add("golem.alchemia.leg.roller.text",
-                pick("One wheel: quick, but it cannot step up as high.",
-                        "바퀴 하나다. 빠르지만 그만큼 높이 올라서지 못한다."));
-        add("golem.alchemia.leg.climber", pick("Climbing Legs", "등반 다리"));
-        add("golem.alchemia.leg.climber.text",
-                pick("Legs fitted with flint grips, for going up walls.",
-                        "부싯돌 손잡이를 달아 벽을 오르는 다리다."));
-        add("golem.alchemia.leg.flyer", pick("Levitation Module", "부양 모듈"));
-        add("golem.alchemia.leg.flyer.text",
-                pick("An arcane levitator to float the golem about, a third more slowly.",
-                        "골렘을 띄워 다니게 하는 비전 부양기다. 삼분의 일만큼 느려진다."));
-        add("golem.alchemia.addon.none", pick("Nothing", "없음"));
-        add("golem.alchemia.addon.none.text",
-                pick("Nothing fitted.",
-                        "아무것도 달지 않았다."));
-        add("golem.alchemia.addon.armored", pick("Armor Plating", "장갑판"));
-        add("golem.alchemia.addon.armored.text",
-                pick("Plates of its own material all over it, as heavy as they are.",
-                        "제 재료로 만든 판을 온몸에 덧댔다. 그만큼 무겁다."));
-        add("golem.alchemia.addon.fighter", pick("Aggression Module", "공격 모듈"));
-        add("golem.alchemia.addon.fighter.text",
-                pick("An aggression module, so that it will fight.",
-                        "싸우도록 공격 모듈을 달았다."));
-        add("golem.alchemia.addon.hauler", pick("Carry Frame", "운반 틀"));
-        add("golem.alchemia.addon.hauler.text",
-                pick("A frame on its back for a second stack of things.",
-                        "등에 둘째 묶음을 얹을 틀을 맸다."));
-        add("gui.alchemia.autocaster.range", pick("Range %s blocks", "사거리 %s칸"));
-        add("gui.alchemia.autocaster.minds.0", pick("Target Animals", "동물을 노림"));
-        add("gui.alchemia.autocaster.minds.1", pick("Target Mobs", "몹을 노림"));
-        add("gui.alchemia.autocaster.minds.2", pick("Target Players", "플레이어를 노림"));
-        add("gui.alchemia.autocaster.minds.3", pick("Target Friendly", "아군을 노림"));
     }
 
     private void robes() {
@@ -561,8 +180,7 @@ public abstract class ModLanguageProvider extends LanguageProvider {
                 CrystalType.WATER, new String[] {"Water", "물"},
                 CrystalType.EARTH, new String[] {"Earth", "땅"},
                 CrystalType.ORDER, new String[] {"Order", "질서"},
-                CrystalType.ENTROPY, new String[] {"Entropy", "엔트로피"},
-                CrystalType.FLUX, new String[] {"Flux", "플럭스"});
+                CrystalType.ENTROPY, new String[] {"Entropy", "엔트로피"});
         aspectNames.forEach((type, names) -> {
             addBlock(ModBlocks.CRYSTALS.get(type), pick(names[0] + " Crystal", names[1] + " 결정"));
             addItem(ModItems.SHARDS.get(type), pick(names[0] + " Shard", names[1] + " 조각"));
@@ -570,18 +188,9 @@ public abstract class ModLanguageProvider extends LanguageProvider {
         addItem(ModItems.BALANCED_SHARD, pick("Balanced Shard", "균형 조각"));
 
         addBlock(ModBlocks.THAUMIUM_BLOCK, pick("Block of Thaumium", "타우미움 블록"));
-        addBlock(ModBlocks.BRASS_BLOCK, pick("Block of Brass", "황동 블록"));
-        addBlock(ModBlocks.VOID_METAL_BLOCK, pick("Block of Void Metal", "공허 금속 블록"));
         addItem(ModItems.THAUMIUM_INGOT, pick("Thaumium Ingot", "타우미움 주괴"));
-        addItem(ModItems.BRASS_INGOT, pick("Brass Ingot", "황동 주괴"));
         addItem(ModItems.THAUMIUM_NUGGET, pick("Thaumium Nugget", "타우미움 조각"));
-        addItem(ModItems.BRASS_NUGGET, pick("Brass Nugget", "황동 조각"));
         addItem(ModItems.QUICKSILVER_DROP, pick("Quicksilver Drop", "수은 방울"));
-        addItem(ModItems.THAUMIUM_GEAR, pick("Thaumium Gear", "타우미움 톱니바퀴"));
-        addItem(ModItems.BRASS_GEAR, pick("Brass Gear", "황동 톱니바퀴"));
-        addItem(ModItems.THAUMIUM_PLATE, pick("Thaumium Plate", "타우미움 판"));
-        addItem(ModItems.BRASS_PLATE, pick("Brass Plate", "황동 판"));
-        addItem(ModItems.IRON_PLATE, pick("Iron Plate", "철 판"));
         addItem(ModItems.SALIS_MUNDUS, pick("Salis Mundus", "살리스 문두스"));
         addItem(ModItems.ALUMENTUM, pick("Alumentum", "알루멘툼"));
         // not "Aer Crystal": that name belongs to the crystal growing on a node
@@ -593,34 +202,10 @@ public abstract class ModLanguageProvider extends LanguageProvider {
         add("item.alchemia.crystallized_essence.holding", pick("One point of %s", "%s 한 점"));
         addInfusionEnchantments();
         elementalTools();
-        addBlock(ModBlocks.INFUSION_SPEED_STONE, pick("Infusion Speed Stone", "주입 속도석"));
-        addBlock(ModBlocks.INFUSION_COST_STONE, pick("Infusion Cost Stone", "주입 절약석"));
-        ModBlocks.NITOR.forEach((colour, flame) -> addBlock(flame,
-                colour == DyeColor.WHITE ? pick("Nitor", "니토르")
-                        : pick(DYE_NAMES.get(colour)[0] + " Nitor", DYE_NAMES.get(colour)[1] + " 니토르")));
+        addBlock(ModBlocks.NITOR, pick("Nitor", "니토르"));
         addItem(ModItems.VOID_SEED, pick("Void Seed", "공허 씨앗"));
         addItem(ModItems.VOID_INGOT, pick("Void Ingot", "공허 주괴"));
         addItem(ModItems.VOID_NUGGET, pick("Void Nugget", "공허 조각"));
-        addItem(ModItems.VOID_PLATE, pick("Void Plate", "공허 판"));
-        addItem(ModItems.VOID_GEAR, pick("Void Gear", "공허 톱니바퀴"));
-        addItem(ModItems.SEALS.get("guard"), pick("Control Seal: Guard", "제어 봉인: 경비"));
-        addItem(ModItems.SEALS.get("guard_advanced"), pick("Advanced Control Seal: Guard", "상급 제어 봉인: 경비"));
-        addItem(ModItems.SEALS.get("butcher"), pick("Control Seal: Butcher", "제어 봉인: 도축"));
-        addItem(ModItems.SEALS.get("harvest"), pick("Control Seal: Harvest", "제어 봉인: 수확"));
-        addItem(ModItems.SEALS.get("lumber"), pick("Control Seal: Lumberjack", "제어 봉인: 벌목"));
-        addItem(ModItems.SEALS.get("breaker"), pick("Control Seal: Block Breaker", "제어 봉인: 블록 부수기"));
-        addItem(ModItems.SEALS.get("use"), pick("Control Seal: Use", "제어 봉인: 사용"));
-        add("golem.alchemia.prop.mob", pick("Target monsters", "괴물을 노림"));
-        add("golem.alchemia.prop.animal", pick("Target animals", "동물을 노림"));
-        add("golem.alchemia.prop.player", pick("Target players", "플레이어를 노림"));
-        add("golem.alchemia.prop.replant", pick("Replant crops", "작물을 다시 심음"));
-        add("golem.alchemia.prop.provision", pick("Ask for seed", "씨앗을 청함"));
-        add("golem.alchemia.prop.left", pick("Left click", "왼쪽 클릭"));
-        add("golem.alchemia.prop.empty", pick("Click where the block has gone", "블록이 없는 곳을 클릭"));
-        add("golem.alchemia.prop.emptyhand", pick("May use an empty hand", "빈손으로도 씀"));
-        add("golem.alchemia.prop.sneak", pick("Click crouching", "웅크리고 클릭"));
-        add("golem.alchemia.prop.provision.wl", pick("Ask for what is whitelisted", "허용 목록의 것을 청함"));
-        add("entity.alchemia.golem_dart", pick("Golem Dart", "골렘 다트"));
         addItem(ModItems.TALLOW, pick("Magic Tallow", "마법 수지"));
         addBlock(ModBlocks.FLESH_BLOCK, pick("Block of Flesh", "살덩이 블록"));
         addItem(ModItems.SANITY_SOAP, pick("Sanitizing Soap", "정신 정화 비누"));
@@ -636,13 +221,10 @@ public abstract class ModLanguageProvider extends LanguageProvider {
         addItem(ModItems.BONE_BOW, pick("Bow of Bone", "뼈 활"));
         addItem(ModItems.BOTTLE_TAINT, pick("Bottle of Taint", "오염 병"));
         addItem(ModItems.THAUMOSTATIC_HARNESS, pick("Thaumostatic Harness", "타우모스태틱 하네스"));
-        addBlock(ModBlocks.ESSENTIA_INPUT, pick("Filling Essentia Transfuser", "채우는 에센시아 수혈기"));
-        addBlock(ModBlocks.TAINT_DUST, pick("Degraded Taint Dust", "삭은 오염 먼지"));
         add("enchantment.alchemia.haste", pick("Haste", "서두름"));
         add("enchantment.alchemia.repair", pick("Repair", "수리"));
         addBlock(ModBlocks.ALCHEMICAL_CONSTRUCT, pick("Alchemical Construct", "연금술 구조체"));
         addBlock(ModBlocks.ADVANCED_ALCHEMICAL_CONSTRUCT, pick("Advanced Alchemical Construct", "고급 연금술 구조체"));
-        addBlock(ModBlocks.ESSENTIA_OUTPUT, pick("Emptying Essentia Transfuser", "비우는 에센시아 수혈기"));
         add("item.alchemia.thaumostatic_harness.fuel", pick("Flight left: %s s", "남은 비행: %s초"));
         add("key.alchemia.hover", pick("Thaumostatic harness", "타우모스태틱 하네스"));
         add("screen.alchemia.missing_jars.title", pick("Alchemia needs the original Thaumcraft",
@@ -660,7 +242,6 @@ public abstract class ModLanguageProvider extends LanguageProvider {
                     "%1$s이(가) %2$s에게 원시 화살로 맞았다"));
         }
         addItem(ModItems.SINISTER_STONE, pick("Sinister Lodestone", "불길한 자석"));
-        addBlock(ModBlocks.PATTERN_CRAFTER, pick("Arcane Pattern Crafter", "비전 문양 제작기"));
         add("subtitles.alchemia.key", pick("Dial clicks", "다이얼이 딸깍인다"));
         java.util.Map<net.minecraft.world.item.DyeColor, String[]> dyes = java.util.Map.ofEntries(
                 java.util.Map.entry(net.minecraft.world.item.DyeColor.WHITE, new String[] {"White", "흰색"}),
@@ -681,58 +262,12 @@ public abstract class ModLanguageProvider extends LanguageProvider {
                 java.util.Map.entry(net.minecraft.world.item.DyeColor.BLACK, new String[] {"Black", "검은색"}));
         ModBlocks.TALLOW_CANDLES.forEach((dye, candle) -> addBlock(candle,
                 pick(dyes.get(dye)[0] + " Tallow Candle", dyes.get(dye)[1] + " 수지 양초")));
-        addItem(ModItems.SEAL_BLANK, pick("Blank Seal", "빈 봉인"));
-        addItem(ModItems.SEALS.get("pickup"), pick("Control Seal: Collect", "제어 봉인: 수집"));
-        addItem(ModItems.SEALS.get("pickup_advanced"), pick("Advanced Control Seal: Collect", "상급 제어 봉인: 수집"));
-        addItem(ModItems.SEALS.get("fill"), pick("Control Seal: Store", "제어 봉인: 보관"));
-        addItem(ModItems.SEALS.get("fill_advanced"), pick("Advanced Control Seal: Store", "상급 제어 봉인: 보관"));
-        addItem(ModItems.SEALS.get("empty"), pick("Control Seal: Empty", "제어 봉인: 비우기"));
-        addItem(ModItems.SEALS.get("empty_advanced"), pick("Advanced Control Seal: Empty", "상급 제어 봉인: 비우기"));
-        addItem(ModItems.SEALS.get("provider"), pick("Control Seal: Provide", "제어 봉인: 공급"));
-        add("gui.alchemia.seal.category.0", pick("Priority / Locking", "우선순위·잠금"));
-        add("gui.alchemia.seal.category.1", pick("Filter", "필터"));
-        add("gui.alchemia.seal.category.2", pick("Area", "범위"));
-        add("gui.alchemia.seal.category.3", pick("Options", "옵션"));
-        add("gui.alchemia.seal.category.4", pick("Requirements", "요구 특성"));
-        add("gui.alchemia.seal.blacklist", pick("Blacklist", "차단 목록"));
-        add("gui.alchemia.seal.whitelist", pick("Whitelist", "허용 목록"));
-        add("gui.alchemia.seal.up_down", pick("Up / Down", "위 / 아래"));
-        add("gui.alchemia.seal.east_west", pick("East / West", "동 / 서"));
-        add("gui.alchemia.seal.north_south", pick("North / South", "북 / 남"));
-        add("gui.alchemia.seal.required", pick("Required", "필요"));
-        add("gui.alchemia.seal.forbidden", pick("Forbidden", "금지"));
-        add("golem.alchemia.prop.meta", pick("Compare damage", "손상도까지 비교"));
-        add("golem.alchemia.prop.nbt", pick("Compare item data", "아이템 데이터까지 비교"));
-        add("golem.alchemia.prop.ore", pick("Match by common tags", "공용 태그로 비교"));
-        add("golem.alchemia.prop.mod", pick("Anything from the same mod", "같은 모드의 것이면 됨"));
-        add("golem.alchemia.prop.exist", pick("Container must already hold it", "이미 들어 있는 것만"));
-        add("golem.alchemia.prop.cycle", pick("Cycle through the whitelist", "허용 목록을 차례로"));
-        add("golem.alchemia.prop.leave", pick("Always leave at least one", "늘 하나는 남김"));
-        add("golem.alchemia.prop.single", pick("One item at a time", "한 번에 하나만"));
-        add("golem.alchemia.prop.priority", pick("Task Priority", "작업 우선순위"));
-        add("golem.alchemia.prop.color", pick("Set for %s golems", "%s 골렘 전용"));
-        add("golem.alchemia.prop.colorall", pick("All golems", "모든 골렘"));
-        add("golem.alchemia.prop.owner", pick("You own this seal", "당신의 봉인이다"));
-        add("golem.alchemia.prop.lock", pick("Only golems of the seal's owner work it", "봉인 주인의 골렘만 일한다"));
-        add("golem.alchemia.prop.unlock", pick("Any golem can work it", "어느 골렘이든 일한다"));
-        add("golem.alchemia.prop.redon", pick("Stops while powered by redstone", "레드스톤 신호가 오면 멈춘다"));
-        add("golem.alchemia.prop.redoff", pick("Ignores redstone", "레드스톤을 무시한다"));
-        addItem(ModItems.GOLEM, pick("Golem", "골렘"));
-        addItem(ModItems.GOLEM_BELL, pick("Golemancer's Bell", "골렘술사의 종"));
-        addItem(ModItems.VISION_MODULE, pick("Vision Module", "시야 모듈"));
-        addItem(ModItems.AGGRESSION_MODULE, pick("Aggression Module", "공격 모듈"));
-        addBlock(ModBlocks.STONE_TABLE, pick("Stone Table", "돌 탁자"));
         addBlock(ModBlocks.WOODEN_TABLE, pick("Wooden Table", "나무 탁자"));
-        addBlock(ModBlocks.GOLEM_PRESS, pick("Golem Press", "골렘 프레스"));
-        addBlock(ModBlocks.GOLEM_PRESS_PART, pick("Golem Press", "골렘 프레스"));
 
         // --- biomes ---
         add("biome.alchemia.magical_forest", pick("Magical Forest", "마법의 숲"));
         add("biome.alchemia.eerie", pick("Eerie", "으스스한 땅"));
         add("biome.alchemia.tainted_land", pick("Tainted Land", "오염된 땅"));
-        addBlock(ModBlocks.AMBIENT_GRASS, pick("Ambient Grass", "은은한 풀"));
-
-
 
         addItem(ModItems.THAUMOMETER, pick("Thaumometer", "타우모미터"));
         addItem(ModItems.ESSENTIA_RESONATOR, pick("Essentia Resonator", "에센시아 공명기"));
@@ -746,10 +281,6 @@ public abstract class ModLanguageProvider extends LanguageProvider {
         addBlock(ModBlocks.RESEARCH_TABLE, pick("Research Table", "연구 탁자"));
         addBlock(ModBlocks.CRUCIBLE, pick("Crucible", "도가니"));
         addBlock(ModBlocks.ESSENTIA_SMELTER, pick("Essentia Smelter", "에센시아 제련로"));
-        addBlock(ModBlocks.THAUMIUM_SMELTER, pick("Thaumium Essentia Smelter", "타우미움 에센시아 제련로"));
-        addBlock(ModBlocks.VOID_SMELTER, pick("Void Metal Essentia Smelter", "공허 금속 에센시아 제련로"));
-        addBlock(ModBlocks.SMELTER_AUX, pick("Auxiliary Slurry Pump", "보조 슬러리 펌프"));
-        addBlock(ModBlocks.SMELTER_VENT, pick("Auxiliary Venting Port", "보조 배기구"));
         addBlock(ModBlocks.ALEMBIC, pick("Arcane Alembic", "비전 증류기"));
         addBlock(ModBlocks.TUBE, pick("Essentia Tube", "에센시아 관"));
         addBlock(ModBlocks.TUBE_VALVE, pick("Essentia Valve", "에센시아 밸브"));
@@ -773,7 +304,6 @@ public abstract class ModLanguageProvider extends LanguageProvider {
         addBlock(ModBlocks.ETHEREAL_BLOOM, pick("Ethereal Bloom", "에테르 꽃"));
         add("entity.alchemia.alumentum", pick("Alumentum", "알루멘텀"));
         addBlock(ModBlocks.ARCANE_PEDESTAL, pick("Arcane Pedestal", "비전 받침대"));
-        addBlock(ModBlocks.ANCIENT_PEDESTAL, pick("Ancient Pedestal", "고대 받침대"));
         addBlock(ModBlocks.ELDRITCH_ALTAR, pick("Eldritch Altar", "엘드리치 제단"));
         addBlock(ModBlocks.ELDRITCH_CAP, pick("Eldritch Capstone", "엘드리치 갓돌"));
         addBlock(ModBlocks.ELDRITCH_OBELISK, pick("Eldritch Obelisk", "엘드리치 오벨리스크"));
@@ -796,20 +326,16 @@ public abstract class ModLanguageProvider extends LanguageProvider {
         for (String[] banner : banners) {
             add("item.alchemia.banner." + banner[0], pick(banner[1], banner[2]));
         }
-        addBlock(ModBlocks.ELDRITCH_PEDESTAL, pick("Eldritch Pedestal", "엘드리치 받침대"));
         addBlock(ModBlocks.ANCIENT_STONE.block(), pick("Ancient Stone", "고대 돌"));
         addBlock(ModBlocks.ANCIENT_STONE.stairs(), pick("Ancient Stone Stairs", "고대 돌 계단"));
         addBlock(ModBlocks.ANCIENT_STONE.slab(), pick("Ancient Stone Slab", "고대 돌 반 블록"));
-        addBlock(ModBlocks.ELDRITCH_STONE.block(), pick("Eldritch Stone", "엘드리치 돌"));
-        addBlock(ModBlocks.ELDRITCH_STONE.stairs(), pick("Eldritch Stone Stairs", "엘드리치 돌 계단"));
-        addBlock(ModBlocks.ELDRITCH_STONE.slab(), pick("Eldritch Stone Slab", "엘드리치 돌 반 블록"));
+        addBlock(ModBlocks.ELDRITCH_STONE, pick("Eldritch Stone", "엘드리치 돌"));
         addBlock(ModBlocks.ANCIENT_ROCK, pick("Ancient Rock", "고대 암석"));
         addBlock(ModBlocks.ANCIENT_TILE, pick("Ancient Stone Tile", "고대 돌 타일"));
         addBlock(ModBlocks.GLYPHED_STONE, pick("Glyphed Stone", "문자 새긴 돌"));
         addBlock(ModBlocks.ANCIENT_DOORWAY, pick("Ancient Doorway", "고대 문간"));
         addBlock(ModBlocks.CRUSTED_STONE, pick("Crusted Stone", "딱지 앉은 돌"));
         addBlock(ModBlocks.GLOWING_CRUSTED_STONE, pick("Glowing Crusted Stone", "빛나는 딱지 앉은 돌"));
-        addBlock(ModBlocks.POROUS_STONE, pick("Porous Stone", "구멍 숭숭한 돌"));
         addBlock(ModBlocks.LOOT_URN, pick("Ancient Urn", "오래된 항아리"));
         addBlock(ModBlocks.LOOT_CRATE, pick("Old Crate", "오래된 상자"));
         addBlock(ModBlocks.ANCIENT_BEDROCK, pick("Ancient Bedrock", "고대 기반암"));
@@ -822,9 +348,6 @@ public abstract class ModLanguageProvider extends LanguageProvider {
         addItem(ModItems.MUNDANE_AMULET, pick("Mundane Amulet", "평범한 부적"));
         addItem(ModItems.MUNDANE_RING, pick("Mundane Ring", "평범한 반지"));
         addItem(ModItems.MUNDANE_BELT, pick("Mundane Belt", "평범한 허리띠"));
-        addItem(ModItems.FANCY_AMULET, pick("Fancy Amulet", "멋진 부적"));
-        addItem(ModItems.FANCY_RING, pick("Fancy Ring", "멋진 반지"));
-        addItem(ModItems.FANCY_BELT, pick("Fancy Belt", "멋진 허리띠"));
         add("item.alchemia.apprentice_ring", pick("Apprentice's Ring of %s", "%s의 견습생 반지"));
         ModItems.APPRENTICE_RINGS.values().forEach(ring -> addItem(ring, pick("Apprentice's Ring", "견습생 반지")));
         addItem(ModItems.RUNIC_AMULET, pick("Amulet of Runic Shielding", "룬 보호막 부적"));
@@ -839,9 +362,6 @@ public abstract class ModLanguageProvider extends LanguageProvider {
         add("item.alchemia.vis_stone.text", pick("Recharges wands in hotbar", "단축바의 완드를 충전한다"));
         addItem(ModItems.VIS_AMULET, pick("Amulet of Vis", "비스 부적"));
         addItem(ModItems.THAUMOSTATIC_GIRDLE, pick("Thaumostatic Girdle", "타우모스태틱 허리띠"));
-        addItem(ModItems.VERDANT_HEART, pick("Verdant Heart Band", "푸른 심장 반지"));
-        add("item.alchemia.verdant_heart.lifegiver", pick("Lifegiver", "생명을 주는 것"));
-        add("item.alchemia.verdant_heart.sustainer", pick("Sustainer", "지탱하는 것"));
         add("item.alchemia.vis_charge", pick("Vis charge: %s%%", "비스 충전: %s%%"));
         add("item.alchemia.runic_charge", pick("Runic shield +%s", "룬 보호막 +%s"));
         addItem(ModItems.TRIPLE_MEAT_TREAT, pick("Triple Meat Treat", "세 고기 간식"));
@@ -849,8 +369,6 @@ public abstract class ModLanguageProvider extends LanguageProvider {
         addItem(ModItems.MEAT_CHUNKS.get("chicken"), pick("Chicken Nugget", "닭고기 조각"));
         addItem(ModItems.MEAT_CHUNKS.get("pork"), pick("Pork Nugget", "돼지고기 조각"));
         addItem(ModItems.MEAT_CHUNKS.get("fish"), pick("Fish Nugget", "생선 조각"));
-        addItem(ModItems.MEAT_CHUNKS.get("rabbit"), pick("Rabbit Nugget", "토끼고기 조각"));
-        addItem(ModItems.MEAT_CHUNKS.get("mutton"), pick("Mutton Nugget", "양고기 조각"));
         add("jei.alchemia.instability", pick("Instability: %s", "불안정: %s"));
         add("subtitles.alchemia.runicshieldeffect", pick("Runic shield flares", "룬 보호막이 번쩍인다"));
         add("curios.identifier.necklace", pick("Amulet", "부적"));
@@ -904,7 +422,6 @@ public abstract class ModLanguageProvider extends LanguageProvider {
         addItem(ModItems.JAR_LABEL, pick("Jar Label", "단지 라벨"));
         add("item.alchemia.jar_label.written", pick("Label: %s", "%s 라벨"));
         add("item.alchemia.jar_label.blank", pick("Nothing written on it yet", "아직 아무것도 적혀 있지 않다"));
-        addItem(ModItems.JAR_BRACE, pick("Jar Brace", "단지 고정대"));
         add("block.alchemia.jar.empty", pick("Empty", "비어 있다"));
         add("item.alchemia.jar.labelled", pick("Labelled: %s", "라벨: %s"));
         add("block.alchemia.jar.holding", pick("%s — %s of %s", "%s — %s / %s"));
@@ -913,7 +430,6 @@ public abstract class ModLanguageProvider extends LanguageProvider {
         add("gui.alchemia.essentia_empty", pick("Nothing in it yet", "아직 아무것도 없다"));
         add("block.alchemia.alembic.holding", pick("%s — %s of %s", "%s — %s / %s"));
         addBlock(ModBlocks.ARCANE_WORKBENCH, pick("Arcane Workbench", "비전 작업대"));
-        addBlock(ModBlocks.ARCANE_WORKBENCH_CHARGER, pick("Arcane Workbench Charger", "비전 작업대 충전기"));
 
         // --- wand ---
         add("item.alchemia.wand", pick("Wand", "완드"));
@@ -949,7 +465,6 @@ public abstract class ModLanguageProvider extends LanguageProvider {
         }
         addWandCap("iron", "Iron", "철");
         addWandCap("gold", "Gold", "금");
-        addWandCap("brass", "Brass", "황동");
         addWandCap("thaumium", "Thaumium", "타우미움");
         addWandCap("void", "Void", "공허");
         add("gui.alchemia.vis_cost", pick("%s of %s", "%s / %s"));
@@ -1025,15 +540,9 @@ public abstract class ModLanguageProvider extends LanguageProvider {
         add("note.alchemia.no_paper", pick("You have no paper to write on.", "쓸 종이가 없다."));
         addBlock(ModBlocks.NODE_STABILIZER, pick("Node Stabilizer", "노드 안정기"));
         addBlock(ModBlocks.TAINT_FIBRE, pick("Fibrous Taint", "오염 섬유"));
-        addBlock(ModBlocks.TAINT_FEATURE, pick("Swollen Taint", "부푼 오염"));
         addBlock(ModBlocks.TAINT_SOIL, pick("Tainted Soil", "오염된 흙"));
         addBlock(ModBlocks.TAINT_CRUST, pick("Crusted Taint", "오염 껍질"));
-        addBlock(ModBlocks.TAINT_ROCK, pick("Tainted Rock", "오염된 바위"));
-        addBlock(ModBlocks.TAINT_GEYSER, pick("Taint Geyser", "오염 간헐천"));
-        addBlock(ModBlocks.TAINT_LOG, pick("Taintwood Log", "오염된 원목"));
         addBlock(ModBlocks.FLUX_GOO, pick("Flux Goo", "플럭스 구스"));
-        add("entity.alchemia.taint_cloud", pick("Taint Cloud", "오염 구름"));
-        add("entity.alchemia.flux_bolt", pick("Flux Lightning", "플럭스 번개"));
         add("entity.alchemia.aura_node", pick("Aura Node", "오라 노드"));
         add("flux_event.alchemia.warp", pick("The nearby aura suddenly twists and warps, leaving your thoughts in a shambles.",
                 "주변의 오라가 갑자기 비틀리며 생각이 헝클어진다."));
@@ -1093,7 +602,6 @@ public abstract class ModLanguageProvider extends LanguageProvider {
                 {"thaumaturgy", "Thaumaturgy", "마법학"},
                 {"alchemy", "Alchemy", "연금술"},
                 {"artifice", "Artifice", "기교"},
-                {"golemancy", "Golemancy", "골렘학"},
                 {"eldritch", "Eldritch", "이계"},
         };
         for (String[] category : categories) {
@@ -1125,9 +633,6 @@ public abstract class ModLanguageProvider extends LanguageProvider {
                 {"arcane_workbench", "Arcane Workbench", "비전 작업대",
                  "A bench with a cloth laid over it and a place to set a wand down. Lay a wand on a wooden table and it becomes one. What is shaped here costs vis as well as materials, and the vis comes out of the wand — so the bench is only ever as good as what is lying on it.",
                  "천을 덮고 완드를 놓을 자리를 낸 작업대. 나무 탁자에 완드를 올려 두면 이것이 된다. 여기서 만드는 것은 재료 말고도 비스를 먹으며, 그 비스는 완드에서 나온다. 그러니 작업대는 그 위에 놓인 것만큼만 쓸모가 있다."},
-                {"charger", "Charger", "충전기",
-                 "Four posts and a crystal, standing over a workbench. It fills the wand left below it and does nothing else — no faster than a hand would, but a hand has other work to do.",
-                 "작업대 위에 세우는 기둥 넷과 결정 하나. 아래 놓인 완드를 채우는 것 말고는 아무것도 하지 않는다. 손에 쥐는 것보다 빠르지도 않지만, 손은 다른 일을 해야 한다."},
                 {"focus_pouch", "Focus Pouch", "포커스 주머니",
                  "A belt pouch with a slot for every focus you own, worn or carried. With it on you, a wand can swap its focus for any of those in the pouch without the pouch ever being opened.",
                  "가진 포커스를 하나씩 꽂아 두는 허리 주머니. 차고 있든 들고 있든, 지니고만 있으면 완드가 주머니를 열지 않고도 그 안의 포커스로 바꿔 끼운다."},
@@ -1137,9 +642,6 @@ public abstract class ModLanguageProvider extends LanguageProvider {
                 {"wand_cap_gold", "Gold Caps", "금 캡",
                  "Iron grips vis badly and lets a tenth of every working slip. Gold does not. It is softer and dearer and worth both, for the first cap that does not charge for the privilege.",
                  "철은 비스를 어설프게 붙들어 일할 때마다 열에 하나를 흘린다. 금은 그러지 않는다. 무르고 비싸지만 둘 다 값한다. 값을 더 받지 않는 첫 캡이다."},
-                {"wand_cap_brass", "Brass Caps", "황동 캡",
-                 "An alloy that pulls harder at the air than either metal in it. It spends no better than gold, but it fills faster, which over a long afternoon is the same thing.",
-                 "섞인 어느 금속보다도 공기를 세게 잡아당기는 합금. 쓰는 값은 금과 다르지 않지만 차는 속도가 빠르다. 긴 오후 동안에는 결국 같은 이야기다."},
                 {"wand_cap_thaumium", "Thaumium Caps", "타우미움 캡",
                  "Metal that has been taught what it is for. A tenth of every working comes back, which is the first time a cap has given anything rather than taken it.",
                  "무엇에 쓰이는지를 배운 금속. 일할 때마다 열에 하나가 되돌아온다. 캡이 가져가는 대신 내어준 것은 이번이 처음이다."},
@@ -1185,15 +687,6 @@ public abstract class ModLanguageProvider extends LanguageProvider {
                 {"crystallizer", "Essentia Crystallization", "에센시아 결정화",
                  "Essentia piped in at its back is set into crystals one point at a time, which come out of the other end into whatever container stands there, or onto the ground. Any aspect will do. It works on earth drawn out of the air, four points at a time; with none in the air it simply waits. A redstone signal stops it.",
                  "뒤로 관을 통해 들어온 에센시아를 한 점씩 결정으로 굳혀 반대쪽 끝으로 내보낸다. 그쪽에 상자가 있으면 거기에, 없으면 바닥에 떨군다. 어느 상이든 된다. 공기 중의 흙을 네 점씩 끌어다 쓰고, 공기에 흙이 없으면 그저 기다린다. 레드스톤 신호가 멈춘다."},
-                {"improved_distillation", "Improved Distillation", "증류 개량",
-                 "Two things to set against a smelter's sides or back. An auxiliary slurry pump draws on what the smelter holds and pours it up into alembics stacked on the pump itself, so one fire fills another column for every pump. An auxiliary venting port catches some of what the smelter loses before it gets into the air: a third with one, more with each one after, though less each time.",
-                 "제련로 옆이나 뒤에 붙이는 것 둘. 보조 슬러리 펌프는 제련로에 든 것을 끌어다 펌프 위에 쌓은 증류기로 올려 보낸다. 펌프 하나마다 불 하나로 채우는 기둥이 하나씩 늘어난다. 보조 배기구는 제련로가 흘리는 것이 공기로 나가기 전에 일부를 붙잡는다. 하나면 셋에 하나, 더 붙일수록 더 많이 잡지만 늘어나는 몫은 점점 줄어든다."},
-                {"thaumium_smelter", "Thaumium Essentia Smelter", "타우미움 에센시아 제련로",
-                 "A smelter plated in thaumium. It boils things down no faster, but it loses less of what comes off them, and it pours what it holds up into the alembics above more quickly.",
-                 "타우미움을 입힌 제련로다. 끓여 내는 속도는 같지만 흘리는 것이 적고, 담은 것을 위의 증류기로 더 빨리 올려 보낸다."},
-                {"void_smelter", "Void Metal Essentia Smelter", "공허 금속 에센시아 제련로",
-                 "A smelter plated in void metal. Almost nothing that comes off what it burns is lost.",
-                 "공허 금속을 입힌 제련로다. 태워서 나오는 것 가운데 잃는 것이 거의 없다."},
                 {"jar_label", "Jars and Labels", "단지와 라벨",
                  "Essentia will not sit in the open. A warded jar holds sixty-four of one kind and refuses the rest; a label tells it which kind before there is any, so a shelf can be laid out empty and filled later. A brace lets a jar be filled and never emptied.",
                  "에센시아는 열린 데에 머물지 않는다. 봉인된 단지는 한 가지를 예순넷까지 담고 나머지는 받지 않는다. 라벨은 아직 아무것도 없을 때 무엇을 담을지 미리 일러 주니, 선반을 빈 채로 먼저 늘어놓고 나중에 채울 수 있다. 고정대를 물리면 채우기만 되고 비울 수는 없다."},
@@ -1212,9 +705,6 @@ public abstract class ModLanguageProvider extends LanguageProvider {
                 {"nitor", "Nitor", "니토르",
                  "Light with nothing burning under it. It never goes out and never wants feeding, which is worth the glowstone it costs, and it hangs wherever it is put -- floor, wall, ceiling, open air. A flame that needed something to stand on would be a torch. A dye put to one changes its colour and nothing else; there are sixteen and none is the original.",
                  "밑에서 타는 것이 없는 불빛이다. 꺼지지 않고 먹일 것도 없으니 발광석 값을 한다. 바닥이든 벽이든 천장이든 허공이든 놓은 자리에 그대로 걸린다. 받칠 것이 있어야 하는 불꽃은 횃불이다. 염료를 대면 색만 바뀐다. 열여섯 가지가 있고 그중 원래 것은 없다."},
-                {"infusion_boost", "Infusion Stones", "주입석",
-                 "Two stones, laid a course below the altar's corners, and an altar takes whatever is under them without being asked. One hurries a turn along and charges a little more for it; the other waits longer and charges less. Four of a kind is the whole of either -- twelve ticks to a turn, or eight parts in a hundred off the bill -- and nothing takes a working below half price. They can be mixed, which is the only reason there are two of them rather than one with a switch.",
-                 "제단 귀퉁이보다 한 켜 아래에 까는 돌 둘이다. 제단은 그 밑에 무엇이 깔렸든 묻지 않고 그대로 받는다. 하나는 한 바퀴를 재촉하는 대신 값을 조금 더 받고, 다른 하나는 더 기다리는 대신 덜 받는다. 넷을 같은 것으로 깔면 그것이 한계다 — 한 바퀴 열두 틱, 또는 값에서 백분의 팔. 무엇을 깔아도 반값 아래로는 내려가지 않는다. 섞어 깔 수도 있으니, 돌이 하나가 아니라 둘인 이유가 그것이다."},
                 {"thaumium_gear", "Thaumium Gear", "타우미움 장비",
                  "The metal is worth forging with. A tool of it cuts about as fast as diamond, lasts twice what iron does, and takes an enchantment better than anything that can be dug up. A suit of it stops what iron stops and outlasts diamond by half again. Nothing about the shapes is new -- the sticks go where they always went.",
                  "이 금속은 벼려 볼 값어치가 있다. 도구는 다이아몬드만큼 빠르게 깎고 철의 두 배를 가며, 캐낼 수 있는 어떤 것보다 마법을 잘 받는다. 갑옷은 철이 막는 만큼 막으면서 다이아몬드보다 절반 더 간다. 모양은 새로울 것이 없다 — 막대는 늘 있던 자리에 있다."},
@@ -1269,12 +759,6 @@ public abstract class ModLanguageProvider extends LanguageProvider {
                 {"runic_augmentation", "Runic Shielding Augmentation", "룬 보호막 강화",
                  "Any of the mod's armour and any bauble can be worked on the altar to hold one more point of shield: a diamond and salis mundus round it, one salis mundus more for every point it already holds, and essentia that doubles with every point. It can be done again and again, for as long as the essentia can be found.",
                  "이 모드의 갑옷이나 장신구라면 무엇이든 제단에서 보호막을 1 더 들게 할 수 있다. 둘레에 다이아몬드와 소금 문디를 놓되 이미 든 보호막마다 소금 문디를 하나씩 더 놓고, 에센시아는 1마다 두 배가 된다. 에센시아를 구할 수 있는 한 몇 번이고 거듭할 수 있다."},
-                {"verdant_heart", "Verdant Heart Band", "푸른 심장 반지",
-                 "A band that holds two hundred of life, and spends it once a second on whatever ails its wearer: twenty to lift withering, ten to lift poison, five to lift taint poison. It cannot mend a wound. It is charged like a wand -- on a recharge pedestal, or by an amulet of vis -- out of earth and water in the aura.",
-                 "생명을 이백 담아 두었다가 1초마다 착용자를 괴롭히는 것에 쓰는 반지다. 시듦을 걷는 데 20, 독에 10, 오염 중독에 5. 상처를 낫게 하지는 못한다. 완드처럼 충전 받침대나 비스 부적으로 오라의 흙과 물에서 충전한다."},
-                {"verdant_heart_lifegiver", "Lifegiver & Sustainer", "생명을 주는 것과 지탱하는 것",
-                 "A verdant heart can be worked once more, into one of two things, not both. A lifegiver spends five to mend a point of its wearer's health. A sustainer spends one to give back breath to someone drowning, or else to feed someone hungry. The sustainer wants a triple meat treat, which is sugar and three meats.",
-                 "푸른 심장은 한 번 더, 둘 중 하나로만 다듬을 수 있다. 생명을 주는 것은 5를 써서 착용자의 체력을 1 낫게 한다. 지탱하는 것은 1을 써서 물에 빠진 사람에게 숨을 돌려주거나, 그렇지 않으면 배고픈 사람을 먹인다. 지탱하는 것에는 설탕과 세 가지 고기로 만든 세 고기 간식이 든다."},
                 {"thaumostatic_girdle", "Thaumostatic Girdle", "타우모스태틱 허리띠",
                  "A belt worked with air and motion that takes a third of a block off every fall for every moment its wearer falls, which is enough that most falls do no harm at all.",
                  "공기와 움직임을 엮은 허리띠다. 착용자가 떨어지는 동안 매 순간 낙하 거리를 3분의 1블록씩 덜어 주어, 웬만한 낙하는 아무 해도 없다."},
@@ -1305,24 +789,9 @@ public abstract class ModLanguageProvider extends LanguageProvider {
                 {"hungry_chest", "Hungry Chest", "굶주린 상자",
                  "A chest in every way, except that whatever comes to rest on its lid it eats: whole stacks where there is room, part of one where there is only room for part. What will not fit stays where it fell. It never pairs into a double chest.",
                  "어느 모로 보나 상자인데, 뚜껑 위에 떨어져 멎은 것을 먹는다. 자리가 있으면 통째로, 일부만 들어가면 일부만 먹는다. 안 들어가는 것은 떨어진 자리에 남는다. 큰 상자로 이어지지 않는다."},
-                {"water_jug", "Everfull Urn", "마르지 않는 항아리",
-                 "A jug of baked clay that is never empty. Dip a bucket or a bottle in it and it comes away full. Left alone it tops up anything round it that holds water -- a crucible, a cauldron -- a quarter of a bucket every quarter of a second, and fills itself again from the aqua in the air.",
-                 "구운 흙 항아리인데 비는 법이 없다. 양동이나 병을 담그면 가득 차서 나온다. 가만 두면 둘레의 물 담는 것 — 도가니, 가마솥 — 에 0.25초마다 양동이 4분의 1씩 물을 붓고, 공기 속 물 에센시아로 제 몸을 다시 채운다."},
-                {"aura_totem", "Basic Aura Manipulation", "기초 오라 조작",
-                 "It is high time the things you have learned about the aura were put to use. The Totem of Dispersal takes vis from round itself and spreads it over a wider area. Feed it vis shards: each burns for a while, and says what kind of vis it moves -- a balanced shard moves all six primals. Meddling with the aura is not without risk, and now and then what it moves turns to flux instead. A totem works on an inner area, alone its own chunk, and an outer one, alone the eight chunks round that; the totem of dispersal moves vis from the inner out to the outer. Up to five totem poles can stand under it. Each inner pole widens the inner area by a chunk all round, each outer pole the outer, and either makes it work a little faster -- and a little likelier to make flux. A dispersal totem with one inner and two outer poles draws from the three chunks by three about it and spreads into a ring three chunks wide beyond that.",
-                 "오라에 대해 알게 된 것을 쓸 때가 되었다. 흩어 놓는 오라 토템은 제 둘레의 비스를 가져다 더 넓은 곳에 펴 놓는다. 비스 조각을 먹이면 조각 하나가 한동안 타며 어떤 비스를 옮길지 정한다. 균형 잡힌 조각은 원시 여섯을 다 옮긴다. 오라를 건드리는 데는 위험이 따라서, 이따금 옮기던 것이 플럭스로 바뀐다. 토템은 안쪽 구역과 바깥 구역에서 일한다. 혼자일 때 안쪽은 제 청크, 바깥은 그 둘레 여덟 청크다. 흩어 놓는 토템은 안쪽에서 바깥으로 비스를 옮긴다. 토템 밑에는 토템 기둥을 다섯까지 세울 수 있다. 안쪽 기둥 하나마다 안쪽 구역이 사방으로 한 청크씩, 바깥쪽 기둥은 바깥 구역이 넓어지고, 어느 쪽이든 조금 빨라지는 대신 플럭스가 날 가능성도 조금 커진다. 안쪽 기둥 하나와 바깥쪽 기둥 둘을 세운 흩어 놓는 토템은 둘레 3×3 청크에서 끌어다 그 바깥 세 청크 너비의 고리에 편다."},
-                {"aura_totem_pull", "Aura Totem of Attraction", "끌어모으는 오라 토템",
-                 "The Totem of Attraction works much as the Totem of Dispersal does, but the other way: it draws vis in from the outer area and moves it into the inner.",
-                 "끌어모으는 오라 토템은 흩어 놓는 토템과 거의 같이 일하지만 방향이 반대다. 바깥 구역에서 비스를 끌어와 안쪽 구역으로 옮긴다."},
-                {"aura_totem_pole_pure", "Stabilizing Totem Pole", "안정시키는 토템 기둥",
-                 "A totem pole that steadies the totem it holds up, making it less likely to spoil what it moves into flux. It neither widens nor quickens anything.",
-                 "떠받친 토템을 안정시키는 토템 기둥이다. 옮기던 것이 플럭스로 상할 가능성을 줄인다. 구역을 넓히지도 빠르게 하지도 않는다."},
                 {"recharge_pedestal", "Recharge Pedestal", "재충전 받침대",
                  "Travelling the countryside to fill a wand is all very well, but a pedestal that does it for you is better. Set a wand on it and it draws vis from the aura of its chunk to fill it, as much as a wand held in the hand would, twice a second. Like a wand in the hand, it leaves alone any aura run down below a tenth of what it should be. A hopper can set a wand on it and take one off.",
                  "지팡이를 채우러 들판을 돌아다니는 것도 좋지만, 대신 해 주는 받침대가 더 낫다. 지팡이를 올려 두면 제 청크의 오라에서 비스를 끌어 채운다. 손에 든 지팡이만큼씩, 1초에 두 번이다. 손에 든 지팡이처럼, 원래의 10분의 1 밑으로 떨어진 오라는 건드리지 않는다. 깔때기로 지팡이를 올리고 내릴 수도 있다."},
-                {"dioptra", "Thaumic Dioptra", "타우믹 디옵트라",
-                 "A device that shows the aura round it plainly. Set a vis shard in the crystal on its top and it draws, in the air over itself, a map thirteen chunks across of how strong that aspect is in each; a balanced shard shows whichever primal is strongest in each chunk instead. Chunks with a node in them sparkle now and then -- not precise, but a help in finding them. A comparator reads how strong the aura is in its own chunk, and a redstone signal puts it out.",
-                 "둘레의 오라를 한눈에 보여 주는 장치다. 위쪽 결정에 비스 조각을 끼우면 13청크 너비의 지도를 제 위 공중에 그려, 각 청크에서 그 상이 얼마나 센지 보여 준다. 균형 잡힌 조각을 끼우면 청크마다 가장 센 원시 상을 보여 준다. 노드가 있는 청크는 이따금 반짝인다. 정확하지는 않아도 노드를 찾는 데 도움이 된다. 비교기를 대면 제 청크의 오라 세기를 읽고, 레드스톤 신호가 들어오면 꺼진다."},
                 {"bath_salts", "Purifying Bath Salts", "정화의 목욕 소금",
                  "Warp is a danger to the most careful of thaumaturges, and for those who have dabbled a little too much its effects are more than a nuisance. These salts help. Toss them into still water and when they dissolve the water turns to a silvery purifying fluid. Step into it and it soothes away the day, warding you against warp for a while; it is used up doing so. The deeper warp has set in, the shorter the ward. The salts are fragile, and dissolve within ten seconds of being dropped, wherever they lie.",
                  "뒤틀림은 아무리 조심하는 마법사에게도 위험이고, 조금 지나치게 손댄 이에게는 성가신 정도로 끝나지 않는다. 이 소금이 도움이 된다. 고인 물에 던져 두면 녹으면서 물이 은빛 정화의 액체로 바뀐다. 그 안에 들어가면 하루의 피로가 풀리며 한동안 뒤틀림에서 지켜 준다. 그러고 나면 액체는 다 쓰인다. 뒤틀림이 깊이 박혔을수록 지켜 주는 시간은 짧다. 소금은 약해서, 떨어뜨리면 어디에 있든 10초 안에 녹아 버린다."},
@@ -1332,9 +801,6 @@ public abstract class ModLanguageProvider extends LanguageProvider {
                 {"levitator", "Arcane Levitator", "비전 부양기",
                  "Not flight, but the next best thing. A levitator lifts whatever is in front of it -- things dropped, animals, you -- up to eight blocks, or as far as the first solid block. Crouch over one and you are let down slowly. Put on its side it pushes along instead, holding up what it pushes; put it down facing whichever way you like, crouching to turn it round. It burns aer from the aura while it is carrying anything, more the further it reaches: an empty hand on it steps its range through four, eight, sixteen and thirty-two blocks. A redstone signal stops it.",
                  "나는 것은 아니지만 그 다음쯤은 된다. 부양기는 앞에 있는 것 — 떨어진 물건, 동물, 당신 — 을 여덟 칸까지, 아니면 처음 막히는 블록까지 들어 올린다. 그 위에서 웅크리면 천천히 내려온다. 옆으로 눕히면 대신 밀어 보내고, 미는 동안 떠받친다. 어느 쪽으로든 놓을 수 있고, 웅크리고 놓으면 반대로 놓인다. 무엇을 나르는 동안 오라에서 공기를 태우고, 멀리 닿을수록 더 태운다. 빈손으로 누르면 범위가 넷, 여덟, 열여섯, 서른둘로 바뀐다. 레드스톤 신호가 들어오면 멈춘다."},
-                {"redstone_relay", "Redstone Relay", "레드스톤 계전기",
-                 "Redstone is known to dull magic; sent through a vis crystal, it can be made to do only as much of that as you like. The relay is put down and wired like a repeater, its output the end with the torch. It has two toggles. The one at the back sets how strong a signal it needs before it answers; the one beside the torch, how strong a signal it gives out when it does. Each steps from one to fifteen.",
-                 "레드스톤이 마법을 무디게 한다는 것은 잘 알려져 있다. 비스 결정을 거쳐 보내면 그 무디게 하는 정도를 원하는 만큼만으로 맞출 수 있다. 계전기는 레드스톤 중계기처럼 놓고 잇는다. 횃불이 달린 쪽이 내보내는 쪽이다. 손잡이가 둘 있다. 뒤쪽 것은 얼마나 센 신호가 들어와야 답할지, 횃불 옆 것은 답할 때 얼마나 센 신호를 낼지를 정한다. 둘 다 1부터 15까지 바뀐다."},
                 {"travel_stone", "Paving Stone of Travel", "여행의 포석",
                  "Arcane brick whose magical structure you have altered to put a new bounce in the step of anything walking across it. Whatever crosses it is quicker and more agile for a couple of seconds after.",
                  "비전 벽돌의 마법 구조를 바꿔, 그 위를 걷는 것의 발걸음에 새로운 탄력을 불어넣은 포석이다. 그 위를 지나간 것은 몇 초 동안 더 빠르고 날렵해진다."},
@@ -1347,12 +813,6 @@ public abstract class ModLanguageProvider extends LanguageProvider {
                 {"bellows", "Bellows", "풀무",
                  "Two boards and a hide, with a nozzle. Set against a furnace they hurry what is in it by half again. Set against an essentia smelter from the side or the back they cut the time it takes to boil anything down by an eighth apiece, three at most. They pump for as long as nothing stops them, and a redstone signal does. They blow the way you were looking when you put them down; crouch to turn them round.",
                  "판자 둘과 가죽 하나에 주둥이를 달았다. 화로에 대면 굽는 것을 절반만큼 더 빨리 굽는다. 에센시아 제련로 옆이나 뒤에 대면 하나마다 끓여 내는 시간을 팔분의 일씩 줄인다. 셋까지다. 무엇이 막기 전까지 계속 불고, 레드스톤 신호가 막는다. 놓을 때 바라보던 쪽으로 분다. 웅크리고 놓으면 반대로 놓인다."},
-                {"clockwork_mind", "Clockwork Mind", "태엽 두뇌",
-                 "Gears and a comparator under glass, plated in brass. It is not a mind in any way that matters, but it will follow one rule without being told twice, which is all a machine needs -- a golem most of all. Golems are made at a golem press. Stand a piston facing up with iron bars on it, a stone table beside it, an anvil beside the table and a cauldron beside the anvil and the piston, the four making a square, and strike any of it with a wand. Pick at the press what the golem is to be made of and the parts it is to have: it takes what they need from your pack, and presses it a measure of machina at a time, drawn up a tube or straight out of a jar set against it.",
-                 "놋쇠를 댄 유리 속의 톱니와 비교기다. 따질 만한 의미의 두뇌는 아니지만 한 가지 규칙을 두 번 말하지 않아도 따른다. 기계에 필요한 것은 그것뿐이고, 골렘은 더욱 그렇다. 골렘은 골렘 프레스에서 만든다. 위를 보는 피스톤 위에 철창을 얹고, 그 옆에 돌 탁자, 탁자 옆에 모루, 모루와 피스톤 옆에 가마솥을 놓아 넷이 네모를 이루게 한 뒤, 어디든 완드로 친다. 프레스에서 골렘을 무엇으로 만들고 어떤 부품을 달지 고르면, 필요한 것을 가방에서 가져가 마키나를 한 단위씩 들여 찍어 낸다. 마키나는 관으로 끌어 올리거나 옆에 붙인 단지에서 곧장 빨아들인다."},
-                {"biothaumic_mind", "Biothaumic Mind", "바이오타우믹 두뇌",
-                 "The clockwork mind with something living grown into it on the altar. What comes out can be told to choose rather than only to follow, and the things that have to decide for themselves -- an autocaster picking its mark -- are built round one.",
-                 "태엽 두뇌에 제단에서 살아 있는 것을 자라 들게 한 것이다. 나온 것은 따르기만 하는 것이 아니라 고르라고 시킬 수 있다. 스스로 정해야 하는 것들 — 노릴 것을 고르는 자동 시전기 같은 — 은 이것을 둘러싸고 짓는다."},
                 {"mirror", "Mirror Magic", "거울 마법",
                  "Two mirrors made a pair pass to each other whatever is thrown or piped into either -- even from one world to another -- but never anything living. Put one up, hold a second against it, then put the second up wherever it should open. A pair is two and only two. A mirror taken down remembers its partner, and either can be put up again elsewhere. Moving things strains the aura, and the more is moved the more flux it lets out.",
                  "짝을 이룬 두 거울은 어느 한쪽에 던지거나 관으로 넣은 것을 서로 건넨다. 다른 세계로도 건넨다. 살아 있는 것은 건네지 않는다. 하나를 걸고, 둘째 거울을 그것에 대었다가, 둘째를 열고 싶은 곳에 건다. 짝은 둘뿐이다. 떼어 낸 거울은 짝을 기억하니 어느 쪽이든 다른 곳에 다시 걸 수 있다. 건네는 일은 오라를 긁고, 많이 건넬수록 플럭스가 더 샌다."},
@@ -1368,96 +828,12 @@ public abstract class ModLanguageProvider extends LanguageProvider {
                 {"arcane_bore", "Arcane Bore", "비전 굴착기",
                  "A machine that carries an excavation focus further than any wand, and without anyone standing over it. It goes directly above or below its base; point it with a wand and give it a redstone signal, and it eats a tunnel out the way it faces, sixty-four blocks deep, sweeping a spiral as it goes. It wants an excavation focus in its left slot and any pickaxe in its right: whatever is worked into either -- force, efficiency, widening, treasure, fortune, silk touch, dowsing -- goes into what it mines. The pickaxe wears a point a block, and the bore stops while it has one left. Everything mined comes out of the base's nozzle, into a container there if there is one; a wand on the base turns the nozzle. Entropy piped into the base drives it fast, twenty blocks a point; without it, it draws entropy out of the air, a block a point and far slower.",
                  "완드로는 닿지 않는 데까지, 지켜보는 사람 없이도 발굴 포커스를 부리는 기계다. 받침 바로 위나 아래에 놓는다. 완드로 방향을 잡고 레드스톤 신호를 주면 바라보는 쪽으로 나선을 그리며 예순네 칸 깊이의 굴을 판다. 왼쪽 칸에 발굴 포커스를, 오른쪽 칸에 아무 곡괭이나 넣는다. 둘에 깃든 것 — 힘, 효율, 넓히기, 보물, 행운, 섬세한 손길, 탐광 — 이 캐는 것에 그대로 들어간다. 곡괭이는 한 칸마다 한 점씩 닳고, 한 점 남으면 굴착기가 멈춘다. 캔 것은 모두 받침의 주둥이로 나온다. 거기 상자가 있으면 상자로. 받침을 완드로 치면 주둥이가 돈다. 받침에 관으로 혼돈을 넣으면 한 점에 스무 칸을 빠르게 판다. 없으면 공기에서 혼돈을 끌어 쓰는데, 한 점에 한 칸이고 훨씬 느리다."},
-                {"basic_turret", "Automated Crossbow", "자동 쇠뇌",
-                 "A crossbow given a clockwork mind of its own, on a tripod to stand it up: set it down and it shoots at any monster it sees within twenty-four blocks. It cannot load itself, so open it and give it arrows, plain or primal; or stand it on a dispenser facing up and it takes a whole stack from that whenever it runs dry. Its owner takes it down again with a wand.",
-                 "태엽 정신을 넣은 쇠뇌를 삼각대에 세웠다. 내려놓으면 스물네 칸 안에 보이는 몬스터를 쏜다. 스스로 장전하지는 못하니 열어서 보통 화살이나 원시 화살을 넣어 주어야 한다. 위를 향한 디스펜서 위에 세우면 화살이 떨어질 때마다 거기서 한 묶음씩 가져간다. 주인은 완드로 다시 거둘 수 있다."},
-                {"advanced_turret", "Advanced Automated Crossbow", "상급 자동 쇠뇌",
-                 "Much like the basic one, with a few differences that matter. Iron plating makes it far sturdier and harder to shove about, a better loading mechanism has it shoot more often, and a biothaumic mind lets it be told what to shoot at: animals, monsters, people, and whether its owner's own count. People only where the server allows people to fight.",
-                 "기본 쇠뇌와 거의 같지만 중요한 차이가 몇 있다. 철판을 둘러 훨씬 튼튼하고 잘 밀리지 않으며, 장전 장치가 나아 더 자주 쏜다. 바이오타우믹 정신 덕에 무엇을 쏠지 정해 줄 수 있다. 동물, 몬스터, 사람, 그리고 주인 편도 쏠지. 사람은 서버가 사람끼리 싸움을 허락할 때만 쏜다."},
-                {"node_magnet", "Node Attraction", "노드 끌기",
-                 "Steering the aura is one thing; moving a node would put vis where it is wanted, when it is wanted. The magnet finds the nearest node within thirty-two blocks that nothing is holding still and draws it in, the bigger the node the slower, until it is a block away. It runs on vis it draws a little at a time from the air, and now and then the strain shakes loose a wisp or a point of flux. It is fragile: a knock or a fall will shatter it. Its owner takes it up again with a wand.",
-                 "오라를 다루는 것과 노드를 옮기는 것은 다른 일이다. 노드를 옮길 수 있다면 비스를 원하는 곳에 원하는 때에 둘 수 있다. 자석은 서른두 칸 안에서 붙잡혀 있지 않은 가장 가까운 노드를 찾아, 큰 노드일수록 느리게, 한 칸 거리까지 끌어온다. 공기에서 조금씩 비스를 빨아들여 움직이고, 이따금 무리가 걸려 위습이나 플럭스 한 점이 떨어져 나온다. 연약해서 세게 부딪히거나 떨어지면 부서진다. 주인은 완드로 다시 거둘 수 있다."},
-                {"autocaster", "Autocaster", "자동 시전기",
-                 "A focus on a bracket, with enough of a mind in it to pick something and point itself at it. It is not a thaumaturge: it draws its own vis out of the air a drop at a time, holds a hundred of each primal at most, and nothing worn or carried makes a working any cheaper for it. Seven of the twelve foci are worth aiming at a thing, and those are the seven it will take. It goes against any face -- floor, wall or ceiling -- and it is told what to mind: animals, monsters, people, and whatever is already yours. A wand clicked against it takes it back down, focus and all.",
-                 "받침대에 얹은 포커스다. 무엇을 고르고 그쪽으로 제 몸을 돌릴 만큼의 생각이 들어 있다. 마법사는 아니다. 제 비스를 공기에서 한 방울씩 길어 올리고, 원시마다 백까지만 담으며, 무엇을 걸쳤든 들었든 값이 싸지는 일은 없다. 열둘 중 일곱만이 무언가를 겨눌 값어치가 있고, 받아 주는 것도 그 일곱이다. 바닥이든 벽이든 천장이든 어느 면에나 붙으며, 무엇을 노릴지 일러 줄 수 있다 — 동물, 몹, 사람, 그리고 이미 제 편인 것. 완드로 치면 포커스째 도로 떼어 낸다."},
-                {"golem_wood", "Wooden Golems", "나무 골렘",
-                 "A golem is a made thing, pressed whole out of a frame and the parts fitted to it, and it belongs to whoever sets it down. Everyone starts with greatwood: light and quick, and not much to it. What a golem is made of decides how much it can take, how hard it hits, and something of what it is like.",
-                 "골렘은 몸체와 거기 끼울 부품을 한꺼번에 찍어 만드는 것이고, 내려놓은 사람의 것이 된다. 누구나 거대나무로 시작한다. 가볍고 빠르지만 단단하지는 않다. 무엇으로 만드느냐가 얼마나 버티는지, 얼마나 세게 치는지, 그리고 어떤 성질인지를 얼마간 정한다."},
-                {"golem_iron", "Iron Golems", "철 골렘",
-                 "Iron plate makes a golem sturdy, fireproof and hard to blow apart, at the cost of being heavy and slow. Three iron ingots in a row make three plates.",
-                 "철 판으로 만든 골렘은 튼튼하고, 불에 타지 않고, 폭발에도 잘 견딘다. 대신 무겁고 느리다. 철 주괴 셋을 한 줄로 놓으면 판 셋이 된다."},
-                {"golem_clay", "Clay Golems", "점토 골렘",
-                 "Terracotta is not strong, but a golem baked of it does not burn, and is no heavier for that.",
-                 "테라코타는 강하지 않지만, 그것으로 구운 골렘은 불에 타지 않고 그렇다고 무겁지도 않다."},
-                {"golem_brass", "Brass Golems", "황동 골렘",
-                 "Brass is not as sturdy as iron and it burns, but it lets a frame be built light, and a brass golem is quick. Knowing brass is also how fine manipulators are made.",
-                 "황동은 철만큼 튼튼하지 않고 불에도 타지만, 몸체를 가볍게 지을 수 있어 황동 골렘은 빠르다. 정밀 조작기도 황동을 알아야 만든다."},
-                {"golem_thaumium", "Thaumium Golems", "타우미움 골렘",
-                 "Everything iron is and more of it: an thaumium golem takes more, is better armoured and hits harder, and is just as heavy.",
-                 "철이 가진 것에 더해, 타우미움 골렘은 더 잘 버티고 방어도 좋고 더 세게 친다. 무겁기는 마찬가지다."},
-                {"golem_void", "Void Metal Golems", "공허 금속 골렘",
-                 "Void metal is a little softer than iron and nowhere near as heavy, and a golem made of it mends itself more than twice as fast as any other. Its gears are made as the others are, of nuggets round an iron ingot.",
-                 "공허 금속은 철보다 조금 무르고 훨씬 가벼우며, 그것으로 만든 골렘은 어느 골렘보다 두 배 넘게 빨리 스스로를 고친다. 톱니바퀴는 다른 것처럼 철 주괴 둘레에 조각을 둘러 만든다."},
-                {"golem_direct", "Directing Golems", "골렘 부리기",
-                 "A golem left to itself keeps within sixteen blocks of where it was set down. Ring a golemancer's bell at one of your own and it follows you instead; ring it again and it stays where it is, and that is its home from then on. A golem answers only to its owner. A wand put to it folds it back into an item, with all it has learned, and a dye colours the little flag on its back.",
-                 "그냥 둔 골렘은 놓인 곳에서 열여섯 칸 안을 지킨다. 제 골렘에게 골렘술사의 종을 울리면 대신 당신을 따라오고, 한 번 더 울리면 그 자리에 머물며 그때부터 그곳이 집이 된다. 골렘은 주인의 말만 듣는다. 완드를 대면 배운 것까지 그대로 다시 아이템으로 접히고, 염료를 대면 등의 작은 깃발이 그 색으로 물든다."},
-                {"golem_vision", "Golem Vision", "골렘의 눈",
-                 "Glass bottles and fermented spider eyes set in brass make a vision module, a pair of eyes for a golem's head. A golem that sees further works further from home, thirty-two blocks rather than sixteen, though a head with such eyes in it is fragile.",
-                 "유리병과 발효된 거미 눈을 황동에 박으면 시야 모듈, 곧 골렘 머리의 눈 한 쌍이 된다. 더 멀리 보는 골렘은 집에서 더 멀리, 열여섯 칸이 아니라 서른두 칸까지 일하러 간다. 다만 그런 눈을 단 머리는 연약하다."},
-                {"golem_climber", "Climbing Golems", "등반 골렘",
-                 "Legs fitted with flint grips go straight up whatever is in the way, and a golem on them is never hurt by a fall.",
-                 "부싯돌 손잡이를 단 다리는 앞을 막는 것을 곧장 타고 오르고, 그 다리를 단 골렘은 떨어져 다치는 일이 없다."},
-                {"golem_flyer", "Flying Golems", "나는 골렘",
-                 "An arcane levitator under a golem floats it wherever it goes. It is a third slower for it, and fragile, but nothing on the ground is in its way and it never comes to harm by falling.",
-                 "골렘 밑에 비전 부양기를 달면 어디든 떠서 다닌다. 그만큼 삼분의 일 느려지고 연약해지지만, 땅 위의 무엇도 길을 막지 못하고 떨어져 다치는 일도 없다."},
-                {"golem_breaker", "Breaker Arms", "파쇄 팔",
-                 "Arms ending in diamond-tipped grinders, driven by pistons. A golem with them is clumsy and hits hard, and can break most blocks.",
-                 "피스톤으로 돌리는 다이아몬드 끝 분쇄기가 달린 팔이다. 이 팔을 단 골렘은 서투르고 세게 치며, 대부분의 블록을 부술 수 있다."},
                 {"tallow", "Magic Tallow", "마법 수지",
                  "Rotten flesh stewed in a crucible with a little fire renders down to a clean, waxy tallow, which holds an arcane charge well. It is what control seals are made with, and a wick of string set in two of it makes three candles, which a dye colours and bone meal bleaches again.",
                  "썩은 살점을 불을 조금 넣은 도가니에서 고면 깨끗한 밀랍 같은 수지가 된다. 비전의 기운을 잘 붙든다. 제어 봉인을 만드는 데 쓰고, 실 심지를 수지 둘에 박으면 양초 셋이 된다. 염료로 물들이고 뼛가루로 다시 하얗게 한다."},
-                {"control_seals", "Golem Control Seals", "골렘 제어 봉인",
-                 "Golems are given work with seals: clay and tallow worked with a red dye and a nitor, then steeped in a crucible into a seal that does one thing. Stuck to the face of a block, a seal offers tasks to any golem nearby that can do them, the nearest and most urgent first. Hold a seal, a golem or a golemancer's bell to see the seals about you, and crouch to see them through walls. Ring the bell at a seal to set it up: how urgent it is, whether only golems of one colour work it, whether only your own golems may, whether redstone stops it, and whatever else that kind of seal has. Ring it crouching to take the seal down.",
-                 "골렘에게는 봉인으로 일을 준다. 점토와 수지에 붉은 염료와 니토르를 섞어 만든 빈 봉인을 도가니에서 우려 한 가지 일을 하는 봉인으로 만든다. 블록 면에 붙인 봉인은 그 일을 할 수 있는 근처 골렘에게 일감을 내놓고, 가깝고 급한 것부터 맡긴다. 봉인이나 골렘이나 골렘술사의 종을 들면 둘레의 봉인이 보이고, 웅크리면 벽 너머로도 보인다. 봉인에 종을 울리면 설정판이 열린다. 얼마나 급한지, 한 색 골렘만 일할지, 내 골렘만 일할지, 레드스톤에 멈출지, 그리고 그 봉인만의 설정을 고른다. 웅크리고 울리면 봉인을 떼어 낸다."},
-                {"seal_collect", "Control Seal: Collect", "제어 봉인: 수집",
-                 "Golems pick up whatever lies still in the area in front of the seal and its filter lets by, as much as they can carry. The area can be widened up to eight blocks each way. The advanced seal, steeped again with mind and senses, has nine filter entries and its own options, and only smart golems work it. Clumsy golems cannot pick anything up.",
-                 "봉인 앞 범위에 가만히 놓인 것 가운데 필터가 들이는 것을, 골렘이 들 수 있는 만큼 줍는다. 범위는 각 방향으로 여덟 칸까지 넓힐 수 있다. 정신과 감각으로 한 번 더 우린 상급 봉인은 필터가 아홉 칸이고 옵션을 고를 수 있으며, 영리한 골렘만 일한다. 서투른 골렘은 줍지 못한다."},
-                {"seal_store", "Control Seal: Store", "제어 봉인: 보관",
-                 "Golems carrying something the filter lets by bring it here and put it in, through the face the seal is on; on something that is not a container they drop it in front. With a whitelist, how many of each thing are on the filter is how many are wanted here, and no more are brought; click a filter square with nothing in hand to raise it and right-click to lower it. The advanced seal can be set to bring only what is already there, and only smart golems work it.",
-                 "필터가 들이는 것을 든 골렘이 그것을 여기로 가져와 봉인이 붙은 면으로 넣는다. 통이 아닌 것에 붙어 있으면 앞에 떨군다. 허용 목록이면 필터에 놓인 개수가 여기 있어야 할 개수이고, 그보다 많이는 가져오지 않는다. 빈손으로 필터 칸을 누르면 늘고 오른쪽을 누르면 준다. 상급 봉인은 이미 들어 있는 것만 가져오게 할 수 있고, 영리한 골렘만 일한다."},
-                {"seal_empty", "Control Seal: Empty", "제어 봉인: 비우기",
-                 "Stuck on a container, golems take out of it whatever the filter lets by, as much as they can carry, through the face the seal is on. What they then do with it is up to other seals. It can be set to leave one of each thing behind. The advanced seal can work through its whitelist an entry at a time, and only smart golems work it.",
-                 "통에 붙이면 골렘이 필터가 들이는 것을 들 수 있는 만큼 봉인이 붙은 면으로 꺼낸다. 그다음 그것을 어떻게 할지는 다른 봉인이 정한다. 종류마다 하나씩은 남기게 할 수 있다. 상급 봉인은 허용 목록을 한 칸씩 차례로 처리할 수 있고, 영리한 골렘만 일한다."},
-                {"seal_provide", "Control Seal: Provide", "제어 봉인: 공급",
-                 "Stuck on a container, it answers other seals within sixty-four blocks that need something to work with: when one asks for something this seal's filter lets by and the container has it, a golem that works for the asking seal fetches it out. It can hand out one at a time and leave one behind. Only smart golems work it.",
-                 "통에 붙이면 64칸 안에서 일할 거리가 필요한 다른 봉인에 답한다. 어떤 봉인이 이 봉인의 필터가 들이는 것을 청하고 통에 그것이 있으면, 청한 봉인을 위해 일하는 골렘이 그것을 꺼내 간다. 한 번에 하나씩 내주거나 하나는 남기게 할 수 있다. 영리한 골렘만 일한다."},
-                {"seal_guard", "Control Seal: Guard", "제어 봉인: 경비",
-                 "An aggression module -- blaze powder behind glass, on brass -- gives a golem the will to fight, and a guarding seal tells it what at. Fighting golems go for whatever monster comes into the seal's area. The advanced seal, for smart golems, can be set on animals too, and on players where the server allows it.",
-                 "공격 모듈 — 황동 위에 유리로 가둔 블레이즈 가루 — 은 골렘에게 싸울 마음을 주고, 경비 봉인은 무엇과 싸울지를 일러 준다. 싸우는 골렘은 봉인의 범위에 들어온 괴물에게 덤벼든다. 영리한 골렘을 위한 상급 봉인은 동물에게도, 서버가 허락하면 플레이어에게도 덤비게 할 수 있다."},
-                {"golem_combat", "Golem Combat", "골렘 전투",
-                 "With the aggression module worked out, golems can be built for fighting: claw arms that snap shut and hit hard, dart launchers that make their own darts and shoot from up to sixteen blocks, armour plating of the golem's own material, an armoured smart head that is no longer fragile, and an aggression module fitted to any golem at all.",
-                 "공격 모듈을 알고 나면 골렘을 싸우도록 지을 수 있다. 세게 치며 닫히는 집게 팔, 다트를 스스로 지어 열여섯 칸까지 쏘는 다트 발사기, 제 재료로 덧댄 장갑판, 더는 연약하지 않은 장갑 두른 영리한 머리, 그리고 어느 골렘에든 다는 공격 모듈."},
-                {"seal_butcher", "Control Seal: Butcher", "제어 봉인: 도축",
-                 "Every ten seconds, smart fighting golems take one grown animal from any herd of more than two in the seal's area, leaving the young, the tame and the last two alone. A herd is thinned, never ended.",
-                 "10초마다 영리한 전투 골렘이 봉인 범위 안에 셋 이상 있는 무리에서 다 자란 동물 하나를 잡는다. 새끼와 길든 것과 마지막 둘은 두고 간다. 무리는 줄어들 뿐 사라지지 않는다."},
-                {"seal_use", "Control Seal: Use", "제어 봉인: 사용",
-                 "A deft, smart golem uses what it carries on the block the seal is stuck to, through the face it is on, as a player would with a right click, or a left click if set so. It can use an empty hand, click crouching, work only where the block has gone, and ask providing seals for whatever is on its whitelist. What the click leaves in its hand it keeps.",
-                 "손재주 있고 영리한 골렘이 든 것을, 봉인이 붙은 블록에 그 면으로, 플레이어가 오른쪽 클릭하듯 쓴다. 설정하면 왼쪽 클릭으로 쓴다. 빈손으로도 쓰게, 웅크리고 클릭하게, 블록이 없어진 곳에서만 일하게, 허용 목록의 것을 공급 봉인에 청하게 할 수 있다. 클릭하고 손에 남은 것은 골렘이 지닌다."},
-                {"seal_harvest", "Control Seal: Harvest", "제어 봉인: 수확",
-                 "Deft, smart golems take whatever has ripened in the seal's area: grown crops, melons and pumpkins, the upper parts of sugar cane and cactus, ripe nether wart and cocoa. Berries are picked and left on the bush. Set to replant, the golem plants again whatever it cut, tilling the ground if it has gone back to dirt, and can ask providing seals for the seed.",
-                 "손재주 있고 영리한 골렘이 봉인 범위에서 익은 것을 거둔다. 다 자란 작물, 수박과 호박, 사탕수수와 선인장의 윗동, 익은 네더 사마귀와 코코아. 열매는 따기만 하고 덤불은 둔다. 다시 심기를 켜면 벤 것을 다시 심고, 흙으로 돌아간 땅은 먼저 갈며, 씨앗을 공급 봉인에 청할 수도 있다."},
-                {"seal_break", "Control Seal: Block Breaker", "제어 봉인: 블록 부수기",
-                 "Golems with grinder arms break every block in the seal's area that its one filter entry lets by. Each block takes half a second of grinding for every three points of its hardness, and drops what it would have to the right tool.",
-                 "분쇄기 팔을 단 골렘이 봉인 범위에서 필터 한 칸이 들이는 블록을 모두 부순다. 블록마다 단단함 3당 0.5초씩 갈아야 하고, 알맞은 도구로 캔 것처럼 떨군다."},
-                {"seal_lumber", "Control Seal: Lumberjack", "제어 봉인: 벌목",
-                 "Smart golems with grinder arms take down every tree whose logs reach into the seal's area, a log at a time from the crown down, so that nothing is ever left hanging.",
-                 "분쇄기 팔을 단 영리한 골렘이 통나무가 봉인 범위에 들어온 나무를 모두 쓰러뜨린다. 우듬지부터 통나무 하나씩 내려오므로 허공에 매달려 남는 것이 없다."},
                 {"warp", "Warp", "뒤틀림",
                  "Look too long into what should not be, and it begins looking back. The damage is not to the world but to the one studying it, and it does not undo itself with rest.",
                  "있어서는 안 될 것을 오래 들여다보면, 그것도 당신을 들여다보기 시작한다. 상하는 것은 세계가 아니라 그것을 연구하는 자이며, 쉰다고 해서 되돌아오지 않는다."},
-                {"essentia_transport", "Essentia Transfusion", "에센시아 수혈",
-                 "Aerial essentia. An infusion draws essentia straight out of jars and through the air, and the matrix keeps it stable enough for the working. You have found how to move essentia the same way without it spoiling, in two fittings for a pipe. The filling transfuser takes whatever a pipe brings it and sends it to the jars within sixteen blocks in front of it, filling those that already hold something first. The emptying transfuser does the opposite, drawing from the jars in front of it whatever the pipe behind it asks for.",
-                 "공중의 에센시아. 주입은 단지에서 에센시아를 곧장 공중으로 끌어오고, 매트릭스가 그것을 작업할 만큼 안정시킨다. 같은 방식으로 에센시아를 상하게 하지 않고 옮기는 법을 알아내어, 관에 끼우는 장치 둘을 만들었다. 채우는 수혈기는 관이 가져오는 것을 앞쪽 16칸 안의 단지로 보내는데, 이미 무언가 든 단지부터 채운다. 비우는 수혈기는 그 반대로, 뒤의 관이 원하는 것을 앞쪽 단지에서 끌어온다."},
                 {"thaumostatic_harness", "Thaumostatic Harness", "타우모스태틱 하네스",
                  "Is it a bird? You have unlocked the secret of flight: a harness that anchors itself to the aura and lets you defy gravity. It runs on vis and has to be charged, at a recharge pedestal or by an amulet of vis; a point each of air and fire keeps it going a second, and it holds five minutes' worth. Press H while wearing it to switch it on and off; switched on, you fly as you would in creative. Sprinting while flying goes faster but burns three times the vis. Worn with a thaumostatic girdle, it flies at full speed. Even switched off, it softens a fall.",
                  "새인가? 비행의 비밀을 풀었다. 오라에 스스로를 붙들어 매어 중력을 거스르게 해 주는 하네스다. 비스로 움직이므로 충전 받침대나 비스 부적으로 채워야 한다. 공기와 불 한 점씩이면 1초를 날고, 5분 몫을 담아 둔다. 입은 채 H를 누르면 켜고 끈다. 켜면 크리에이티브처럼 날 수 있다. 날면서 달리면 빠르지만 비스를 세 배로 쓴다. 타우모스태틱 허리띠를 함께 차면 제 속도로 난다. 꺼져 있어도 떨어질 때 충격을 줄여 준다."},
@@ -1482,9 +858,6 @@ public abstract class ModLanguageProvider extends LanguageProvider {
                 {"entropic_processing", "Entropic Processing", "엔트로피 처리",
                  "Sometimes you just want to break things down into their parts, and what is simpler than adding entropy to them? There are several reasons why this is a bad idea, but what is progress without some risk? Bones to bone meal, blaze rods to powder, rotten flesh to leather, wool to string, dirt to mycelium.",
                  "때로는 그저 무언가를 부분으로 쪼개고 싶다. 엔트로피를 더하는 것보다 쉬운 길이 있을까? 좋지 않은 생각인 이유는 여럿이지만, 위험 없는 진보가 어디 있겠는가. 뼈는 뼛가루로, 블레이즈 막대는 가루로, 썩은 살은 가죽으로, 양털은 실로, 흙은 균사체로."},
-                {"taint_shard", "Taint Shard", "오염 조각",
-                 "Tainted vis shards are, fortunately, hard to come by. Still they have their uses, and you have found a way to make them by alchemy. It is not efficient: it takes far more vitium to overwhelm a healthy shard than the tainted one holds.",
-                 "오염된 비스 조각은 다행히 얻기 어렵다. 그래도 쓸모가 있어 연금술로 만드는 법을 찾았다. 효율은 좋지 않다. 건강한 조각을 덮는 데 드는 비티움이 오염된 조각에 담기는 것보다 훨씬 많다."},
                 {"pure_metal", "Metal Purification", "금속 정제",
                  "Native clusters are rare concentrations of metal in its purest form. You have found a way to purify and concentrate ordinary ore into one; smelted, a cluster gives twice the ingots.",
                  "자연 덩어리는 가장 순수한 금속이 드물게 모인 것이다. 평범한 광석을 정제하고 모아 덩어리로 만드는 법을 찾았다. 녹이면 주괴가 두 배로 나온다."},
@@ -1497,9 +870,6 @@ public abstract class ModLanguageProvider extends LanguageProvider {
                 {"researcher2", "Research Mastery", "연구 통달",
                  "You have become even more efficient at performing research. Whenever you remove an aspect that you placed in a hex, there is a 50% chance that you will regain the research point. Additionally there is a 10% chance that whenever you place an aspect that it will not cost any research points to do so. Lastly you are able to combine aspects in the research table by shift-clicking on the aspect you wish to create. If you have enough of the component aspects they will automatically combine to create the clicked aspect.",
                  "연구가 더욱 능숙해졌다. 칸에 놓았던 상을 지우면 50% 확률로 그 점을 돌려받는다. 상을 놓을 때 10% 확률로 점이 들지 않는다. 마지막으로 연구 탁자에서 만들고 싶은 상을 Shift를 누른 채 누르면, 섞을 두 상이 넉넉할 때 저절로 섞여 그 상이 만들어진다."},
-                {"crystal_farmer", "Crystal Farmer", "결정 농사",
-                 "You have found how to turn vis shards into vis crystals that can be planted on stone, each grown from a shard with seeds and salis mundus. A wand will also pluck a shard from a crystal, taking it down a size, or away altogether if it is as small as it gets.",
-                 "비스 조각을 돌 위에 심을 수 있는 비스 결정으로 바꾸는 법을 찾았다. 조각 하나에 씨앗과 살리스 문두스로 키운다. 결정을 완드로 누르면 조각을 하나 딸 수 있는데, 결정이 한 단계 작아지고 가장 작으면 아예 없어진다."},
                 {"ethereal_bloom", "Ethereal Bloom", "에테르 꽃",
                  "Shimmerleaf is overshadowed by the silverwood it grows beside, but it has a purifying nature of its own that lies dormant. Woken in a crucible, it becomes an ethereal bloom, which slowly but surely puts land corrupted by magic back the way it was, taint included: few tainted growths survive long outside their own land. It purifies only what its light falls on, out to about eight blocks.",
                  "반짝잎은 곁에 자라는 은빛나무에 가려지지만, 잠들어 있는 정화의 성질을 지녔다. 도가니에서 깨우면 에테르 꽃이 되어, 마법으로 더럽혀진 땅을 느리지만 확실하게 원래대로 되돌린다. 오염도 마찬가지다. 오염된 생장물은 제 땅을 벗어나면 오래 버티지 못한다. 빛이 닿는 곳, 약 8칸까지만 정화한다."},
@@ -1512,9 +882,6 @@ public abstract class ModLanguageProvider extends LanguageProvider {
                 {"sanity_soap", "Sanitizing Soap", "정신 정화 비누",
                  "The body can be scrubbed clean, so why not the mind? A block of flesh steeped in a crucible with knowledge, the alien, order and life makes a soap. Hold it and wash for ten seconds: all temporary warp goes, and there is a small chance a point of the warp that sticks goes with it. Warp ward, or standing in purifying fluid while you wash, makes that much likelier. Warp that has been written into you for good is beyond any soap.",
                  "몸을 씻을 수 있다면 정신이라고 못 씻을까. 살덩이 블록을 도가니에서 지식·이질·질서·생명과 함께 우려내면 비누가 된다. 들고 10초 동안 씻으면 일시적 뒤틀림이 모두 씻겨 나가고, 작은 확률로 들러붙은 뒤틀림도 1 줄어든다. 뒤틀림 방호를 받았거나 정화의 액체 속에 서서 씻으면 그 확률이 크게 오른다. 영원히 새겨진 뒤틀림은 어떤 비누로도 지워지지 않는다."},
-                {"pattern_crafter", "Arcane Pattern Crafter", "비전 문양 제작기",
-                 "Crafts that only ever need one kind of thing laid in a pattern, such as planks into sticks or nuggets into an ingot, can be left to a machine. Put an inventory above it and one below: it takes what it needs from the one above once a second, lays it out in the pattern its window shows, and puts whatever that makes into the one below. Click the brass dial on its face to choose the next pattern. A redstone signal stops it.",
-                 "판자를 막대로, 조각을 주괴로 만드는 것처럼 한 가지 재료만 문양대로 놓으면 되는 제작은 기계에 맡길 수 있다. 위아래에 보관함을 하나씩 두면, 1초마다 위 보관함에서 필요한 만큼 가져와 창에 보이는 문양대로 늘어놓고, 만들어진 것을 아래 보관함에 넣는다. 앞면의 황동 다이얼을 누르면 다음 문양으로 바뀐다. 레드스톤 신호를 받으면 멈춘다."},
                 {"sanity_check", "Sanity Check", "정신 검사",
                  "There has been a good deal going on in your head lately, and it would be as well to look in and see that all is still in order. An thaumometer turned inwards, with a brain and a mirror to look through, shows how much warp has settled on the mind while it is held: the part that passes off, the part that clings, and the part that will never leave.",
                  "요즘 머릿속이 꽤 어수선했으니 한번 들여다보고 모든 것이 아직 괜찮은지 확인해 두는 편이 좋겠다. 두뇌와 거울을 달아 안쪽을 향하게 한 타우모미터를 손에 들면, 정신에 얼마나 뒤틀림이 쌓였는지 보여 준다. 지나갈 것, 들러붙은 것, 영영 떠나지 않을 것을 나누어서."},
@@ -1536,9 +903,6 @@ public abstract class ModLanguageProvider extends LanguageProvider {
                 {"focus_trade", "Wand Focus: Equal Trade", "완드 포커스: 등가교환",
                  "Crouch and use it on a block to choose what to trade for. Then strike a block to swap one, or use it to swap a whole swathe. You must carry the blocks you are swapping in, and only blocks open to the air can be swapped.",
                  "웅크리고 블록에 쓰면 바꿔 넣을 것을 고른다. 그다음 블록을 치면 하나를, 쓰면 한 무리를 바꾼다. 바꿔 넣을 블록을 가지고 있어야 하고, 공기에 드러난 블록만 바뀐다."},
-                {"focus_builder", "Wand Focus: Builder", "완드 포커스: 건축",
-                 "Like equal trade, but it places rather than swaps. Crouch and use it to choose the block, then aim at a face up to sixty-four blocks away and it lays a line out from that face towards you, sixteen at a time at first. Whatever the line runs through is taken up into your pack.",
-                 "등가교환과 같지만 바꾸는 대신 놓는다. 웅크리고 써서 블록을 고른 뒤 64칸 안의 면을 겨누면, 그 면에서 내 쪽으로 한 줄을 깐다. 처음에는 한 번에 16개까지다. 줄이 지나가는 블록은 가방으로 들어온다."},
                 {"focus_hole", "Wand Focus: Portable Hole", "완드 포커스: 이동식 구멍",
                  "Opens a passage through a wall into the space between spaces, for a few seconds, and then the wall is back. Some matter, and some complicated things, will not let it through.",
                  "벽에 공간과 공간 사이로 통하는 통로를 몇 초 동안 연다. 그 뒤 벽은 돌아온다. 어떤 물질과 복잡한 것들은 뚫리지 않는다."},
@@ -1557,9 +921,6 @@ public abstract class ModLanguageProvider extends LanguageProvider {
                 {"aura_preserve", "Aura Preserver", "오라 보존",
                  "You have learned to keep the wands and devices you carry from drawing on the aura once it has run thin here, below a tenth of what the place should hold. Draining a place dry only breeds flux. Machines standing on their own are not held back by this.",
                  "지니고 다니는 완드와 장치가, 이곳의 오라가 본래의 10분의 1 밑으로 엷어지면 더 끌어 쓰지 않도록 하는 법을 익혔다. 한 곳을 바닥까지 말리면 플럭스만 생길 뿐이다. 따로 놓인 장치에는 상관없다."},
-                {"basic_golemancy", "Basic Golemancy", "기초 골렘학",
-                 "You have looked closely at the simple golems anyone can put together and found them wanting. There is promise in them, but no way to tell them what to do. You are sure you can do better.",
-                 "누구나 만들 수 있는 단순한 골렘을 자세히 살펴보았는데, 부족한 점이 많다. 가능성은 있지만 무엇을 하라고 일러 줄 방법이 없다. 더 잘 만들 수 있을 것 같다."},
                 {"primordial_pearl", "Primordial Pearl", "태고의 진주",
                  "For once you hold a puzzle you doubt you can solve. The pearl is pure primal essence, yet nothing like the primals you know. Perhaps it is matter left over from the first moments of the world; perhaps it is something older than magic as you understand it. Whichever is true, it holds a vast and nearly limitless power, and it is time to put it to use.",
                  "이번만은 풀 수 없을 것 같은 수수께끼를 손에 쥐었다. 이 진주는 순수한 원시 기운이지만, 알고 있는 원시와는 전혀 다르다. 세상이 처음 생겨날 때 남은 물질일 수도 있고, 지금 알고 있는 마법보다 오래된 무언가일 수도 있다. 어느 쪽이든 거의 끝없는 힘을 품고 있으니, 이제 쓸 때가 되었다."},
@@ -1576,11 +937,9 @@ public abstract class ModLanguageProvider extends LanguageProvider {
         }
 
         String[][] subtitles = {
-                {"advanced_turret", "A sharper eye on the trigger", "방아쇠에 더 밝은 눈"},
                 {"alchemical_duplication", "Something from a little more", "조금 더 넣어 하나 더"},
                 {"alchemical_manufacture", "Common things, uncommonly made", "흔한 것을 흔치 않게"},
                 {"thaumium_gear", "Tools that remember magic", "마법을 기억하는 도구"},
-                {"thaumium_smelter", "A hotter, faster furnace", "더 뜨겁고 빠른 화로"},
                 {"alumentum", "Fire in a bottle", "병에 담은 불"},
                 {"amber", "Time held still", "멈춰 선 시간"},
                 {"arcane_bore", "Digging without hands", "손 없이 파는 법"},
@@ -1590,29 +949,17 @@ public abstract class ModLanguageProvider extends LanguageProvider {
                 {"arcane_workbench", "Crafting with vis", "비스로 만드는 법"},
                 {"aspects", "What things are made of", "모든 것을 이루는 것"},
                 {"aura_preserve", "Taking only what is spare", "남는 만큼만"},
-                {"aura_totem", "Pushing the aura about", "오라를 밀어내기"},
-                {"aura_totem_pole_pure", "Holding the aura steady", "오라를 붙잡아 두기"},
-                {"aura_totem_pull", "Drawing the aura in", "오라를 끌어오기"},
-                {"autocaster", "A focus that aims itself", "스스로 겨누는 포커스"},
                 {"banners", "Colours to fly", "내걸 깃발"},
                 {"barrier_stone", "No further", "여기까지"},
-                {"basic_golemancy", "Motion without will", "뜻 없는 움직임"},
-                {"basic_turret", "A bow that never tires", "지치지 않는 활"},
                 {"bath_salts", "A soak against the dark", "어둠을 씻는 목욕"},
                 {"bellows", "A breath for the fire", "불에 불어넣는 숨"},
-                {"biothaumic_mind", "A brain put to work", "일하게 된 두뇌"},
                 {"bone_bow", "Quick and quiet", "빠르고 조용하게"},
                 {"bottle_taint", "Corruption, stoppered", "마개 막은 부패"},
                 {"brain_jar", "Thoughts kept in glass", "유리에 담은 생각"},
                 {"centrifuge", "Spinning things apart", "돌려서 가르기"},
-                {"charger", "Vis for the workbench", "작업대에 비스를"},
-                {"clockwork_mind", "Gears that think", "생각하는 톱니"},
-                {"control_seals", "Telling golems what to do", "골렘에게 일을 시키기"},
                 {"crimson", "Those who serve the dark", "어둠을 섬기는 이들"},
                 {"crucible", "Boiling things down", "끓여서 풀어내기"},
-                {"crystal_farmer", "Growing what is wanted", "원하는 것을 기르기"},
                 {"crystallizer", "Essentia made solid", "굳어진 에센시아"},
-                {"dioptra", "Reading the aura", "오라를 읽는 눈"},
                 {"distillation", "Essentia from anything", "무엇에서든 에센시아"},
                 {"eldritch_major", "Beyond the veil", "장막 너머"},
                 {"eldritch_minor", "A glimpse of something else", "다른 무언가의 그림자"},
@@ -1621,15 +968,12 @@ public abstract class ModLanguageProvider extends LanguageProvider {
                 {"enchantments", "Old magic, new uses", "오래된 마법의 새 쓰임"},
                 {"enter_outer", "The way through", "건너가는 길"},
                 {"entropic_processing", "Breaking things down", "허물어 다시 쓰기"},
-                {"essentia_transport", "Essentia on the move", "흐르는 에센시아"},
                 {"ethereal_bloom", "Cleansing blossom", "정화의 꽃"},
                 {"fertility_lamp", "Light for the herd", "가축을 위한 빛"},
                 {"focal_manipulator", "Reshaping a focus", "포커스를 다시 빚기"},
-                {"focus_builder", "Placing at a distance", "멀리서 놓기"},
                 {"focus_excavation", "Digging at a distance", "멀리서 파기"},
                 {"focus_fire", "Magic at your fingertips", "손끝의 마법"},
                 {"focus_frost", "Cold to the bone", "뼛속까지 차갑게"},
-                {"focus_grapple", "Pulling yourself along", "몸을 끌어당기기"},
                 {"focus_hellbat", "Calling up the Nether", "네더를 불러내기"},
                 {"focus_hole", "Walking through walls", "벽을 지나가기"},
                 {"focus_pouch", "Foci close at hand", "손 닿는 곳의 포커스"},
@@ -1638,25 +982,11 @@ public abstract class ModLanguageProvider extends LanguageProvider {
                 {"focus_trade", "Swap one for another", "하나를 다른 하나로"},
                 {"fortress_armour", "Plate against everything", "모든 것을 막는 판금"},
                 {"goggles", "Seeing what is there", "거기 있는 것을 보기"},
-                {"golem_thaumium", "A golem of magic metal", "마법 금속 골렘"},
-                {"golem_brass", "A golem that keeps going", "멈추지 않는 골렘"},
-                {"golem_breaker", "Arms for breaking", "부수기 위한 팔"},
-                {"golem_clay", "A golem from the kiln", "가마에서 나온 골렘"},
-                {"golem_climber", "Golems that climb", "기어오르는 골렘"},
-                {"golem_combat", "Golems that fight", "싸우는 골렘"},
-                {"golem_direct", "Pointing the way", "길을 가리키기"},
-                {"golem_flyer", "Golems that fly", "나는 골렘"},
-                {"golem_iron", "A golem of iron", "철 골렘"},
-                {"golem_vision", "Golems that see", "보는 골렘"},
-                {"golem_void", "A golem of the void", "공허 골렘"},
-                {"golem_wood", "Where golems begin", "골렘의 시작"},
                 {"greatwood", "The great trees", "거대한 나무"},
                 {"growth_lamp", "Light for the fields", "밭을 위한 빛"},
                 {"hungry_chest", "A chest that eats", "먹어 치우는 상자"},
-                {"improved_distillation", "Smelting with care", "공들인 제련"},
                 {"infernal_furnace", "The Nether, bricked up", "벽돌에 가둔 네더"},
                 {"infusion", "Binding essentia into things", "물건에 에센시아를 묶기"},
-                {"infusion_boost", "Steadying the altar", "제단을 다잡기"},
                 {"infusion_enchantment", "Tools made better", "더 나아진 도구"},
                 {"jar_label", "Keeping things apart", "섞이지 않게 두기"},
                 {"jar_void", "Room for the excess", "넘치는 것을 위한 자리"},
@@ -1667,13 +997,11 @@ public abstract class ModLanguageProvider extends LanguageProvider {
                 {"mirror_essentia", "Essentia through glass", "유리를 지나는 에센시아"},
                 {"mirror_hand", "A pocket full of elsewhere", "주머니 속의 다른 곳"},
                 {"nitor", "A flame that needs no fuel", "땔감 없는 불꽃"},
-                {"node_magnet", "Moving a node", "노드를 옮기기"},
                 {"node_stabilizer", "Holding a node still", "노드를 붙잡아 두기"},
                 {"node_tapper1", "Taking it in", "들이마시기"},
                 {"node_tapper2", "Taking it all", "남김없이"},
                 {"oculus", "The eye opens", "눈이 뜨인다"},
                 {"outer_revelations", "Not what it seems", "보이는 것과 다르다"},
-                {"pattern_crafter", "Crafting by itself", "스스로 만드는 기계"},
                 {"primal_arrows", "Arrows of the elements", "원소의 화살"},
                 {"primal_charm", "The six in balance", "균형 잡힌 여섯"},
                 {"primal_crusher", "Nothing stands before it", "앞을 막을 것이 없다"},
@@ -1681,7 +1009,6 @@ public abstract class ModLanguageProvider extends LanguageProvider {
                 {"pure_metal", "Ore made purer", "더 순수해진 광석"},
                 {"quicksilver", "Metal that flows", "흐르는 금속"},
                 {"recharge_pedestal", "A place to refill", "다시 채우는 자리"},
-                {"redstone_relay", "Passing on a signal", "신호를 넘겨주기"},
                 {"researcher1", "Better notes", "더 나은 노트"},
                 {"researcher2", "The best notes", "가장 좋은 노트"},
                 {"robes", "Dressed for the work", "일에 맞는 옷"},
@@ -1691,16 +1018,6 @@ public abstract class ModLanguageProvider extends LanguageProvider {
                 {"sanity_check", "How far gone", "얼마나 멀리 갔는지"},
                 {"sanity_soap", "Washing the mind", "마음을 씻기"},
                 {"sceptre", "A wand for the workbench", "작업대를 위한 완드"},
-                {"seal_break", "Golems that break", "부수는 골렘"},
-                {"seal_butcher", "Golems that cull", "솎아내는 골렘"},
-                {"seal_collect", "Golems that gather", "줍는 골렘"},
-                {"seal_empty", "Golems that unload", "꺼내는 골렘"},
-                {"seal_guard", "Golems that keep watch", "지키는 골렘"},
-                {"seal_harvest", "Golems that reap", "거두는 골렘"},
-                {"seal_lumber", "Golems that fell trees", "나무를 베는 골렘"},
-                {"seal_provide", "Golems that deliver", "가져다주는 골렘"},
-                {"seal_store", "Golems that put away", "넣어 두는 골렘"},
-                {"seal_use", "Golems that use things", "물건을 쓰는 골렘"},
                 {"silverwood", "The silver trees", "은빛 나무"},
                 {"sinister_stone", "Pointing at danger", "위험을 가리키는 돌"},
                 {"spa", "A bath that heals", "치유하는 목욕"},
@@ -1708,7 +1025,6 @@ public abstract class ModLanguageProvider extends LanguageProvider {
                 {"staff_primal", "The six in one staff", "지팡이 하나에 여섯"},
                 {"staff_silverwood", "A staff of silver", "은빛 지팡이"},
                 {"staves_primal", "Staves of the elements", "원소의 지팡이"},
-                {"taint_shard", "Flux made solid", "굳어진 플럭스"},
                 {"tallow", "Fat with a spark", "불씨 품은 기름"},
                 {"thaumatorium", "Alchemy without the stirring", "젓지 않는 연금술"},
                 {"thaumostatic_girdle", "A steadier flight", "더 안정된 비행"},
@@ -1719,22 +1035,17 @@ public abstract class ModLanguageProvider extends LanguageProvider {
                 {"tube_filter", "Sending it the right way", "제 길로 보내기"},
                 {"tubes", "Pipes for essentia", "에센시아의 관"},
                 {"vampire_bats", "A taste for blood", "피 맛"},
-                {"verdant_heart", "A charm for good health", "건강을 위한 부적"},
-                {"verdant_heart_lifegiver", "Life and plenty", "생명과 풍요"},
                 {"vis_amulet", "Vis on the go", "들고 다니는 비스"},
                 {"vis_crystals", "Vis made solid", "굳어진 비스"},
                 {"void_gear", "Tools from nothing", "무에서 온 도구"},
                 {"void_metal", "Metal from nowhere", "어디에서도 오지 않은 금속"},
                 {"void_robes", "Cloth of the void", "공허의 천"},
-                {"void_smelter", "Smelting at the edge", "경계에서의 제련"},
                 {"wand", "The tool of the trade", "이 일의 도구"},
                 {"wand_cap_thaumium", "Caps of magic metal", "마법 금속 캡"},
-                {"wand_cap_brass", "Caps of brass", "황동 캡"},
                 {"wand_cap_gold", "Caps of gold", "금 캡"},
                 {"wand_rod_greatwood", "A rod of greatwood", "거대나무 막대"},
                 {"wand_rods", "Rods of many kinds", "여러 가지 막대"},
                 {"warp", "The price of knowing", "앎의 대가"},
-                {"water_jug", "Water without end", "끝없는 물"},
         };
         for (String[] subtitle : subtitles) {
             add("research." + Alchemia.MODID + "." + subtitle[0] + ".description", pick(subtitle[1], subtitle[2]));
@@ -1773,17 +1084,13 @@ public abstract class ModLanguageProvider extends LanguageProvider {
             add("warp." + Alchemia.MODID + ".text." + line, pick(whispers[line][0], whispers[line][1]));
         }
 
-        Map<StoneSet, String[]> stoneNames = Map.of(
-                ModBlocks.ARCANE_STONE, new String[] {"Arcane Stone", "신비한 돌"},
-                ModBlocks.ARCANE_STONE_BRICKS, new String[] {"Arcane Stone Bricks", "신비한 돌 벽돌"});
-        stoneNames.forEach((set, names) -> {
-            addBlock(set.block(), pick(names[0], names[1]));
-            addBlock(set.stairs(), pick(names[0] + " Stairs", names[1] + " 계단"));
-            addBlock(set.slab(), pick(names[0] + " Slab", names[1] + " 반 블록"));
-        });
+        addBlock(ModBlocks.ARCANE_STONE, pick("Arcane Stone", "신비한 돌"));
+        StoneSet bricks = ModBlocks.ARCANE_STONE_BRICKS;
+        addBlock(bricks.block(), pick("Arcane Stone Bricks", "신비한 돌 벽돌"));
+        addBlock(bricks.stairs(), pick("Arcane Stone Bricks Stairs", "신비한 돌 벽돌 계단"));
+        addBlock(bricks.slab(), pick("Arcane Stone Bricks Slab", "신비한 돌 벽돌 반 블록"));
         addBlock(ModBlocks.AMBER_BLOCK, pick("Block of Amber", "호박 블록"));
         addBlock(ModBlocks.AMBER_BRICKS, pick("Amber Bricks", "호박 벽돌"));
-
 
         // --- aspects ---
         String[][] aspects = {
@@ -1908,9 +1215,6 @@ public abstract class ModLanguageProvider extends LanguageProvider {
         add("item.alchemia.primal_crusher", pick("Primal Crusher", "원시 분쇄기"));
         add("item.alchemia.primal_charm", pick("Primal Charm", "원시 부적"));
         add("item.alchemia.mirrored_glass", pick("Mirrored Glass", "거울 유리"));
-        add("item.alchemia.morphic_resonator", pick("Morphic Resonator", "변형 공명기"));
-        add("item.alchemia.clockwork_mind", pick("Clockwork Mind", "태엽 두뇌"));
-        add("item.alchemia.biothaumic_mind", pick("Biothaumic Mind", "바이오타우믹 두뇌"));
         add("block.alchemia.bellows", pick("Bellows", "풀무"));
         add("block.alchemia.centrifuge", pick("Essentia Centrifuge", "에센시아 원심분리기"));
         add("block.alchemia.arcane_bore", pick("Arcane Bore", "비전 굴착기"));
@@ -1944,23 +1248,12 @@ public abstract class ModLanguageProvider extends LanguageProvider {
         add("block.alchemia.levitator", pick("Arcane Levitator", "비전 부양기"));
         add("block.alchemia.levitator.range", pick("Range set to %s blocks (%s aer a minute for each thing lifted)",
                 "범위를 %s칸으로 맞췄다 (들어 올리는 것 하나에 분당 공기 %s점)"));
-        add("block.alchemia.redstone_relay", pick("Redstone Relay", "레드스톤 계전기"));
-        add("block.alchemia.redstone_relay.in", pick("In: %s", "받는 세기: %s"));
-        add("block.alchemia.redstone_relay.out", pick("Out: %s", "내는 세기: %s"));
         add("block.alchemia.arcane_ear", pick("Arcane Ear", "비전 귀"));
         add("block.alchemia.barrier_stone", pick("Barrier Stone", "장벽석"));
         add("block.alchemia.travel_stone", pick("Paving Stone of Travel", "여행의 포석"));
         add("block.alchemia.warding_aura", pick("Warding Aura", "보호 오라"));
         add("block.alchemia.spa", pick("Arcane Spa", "비전 스파"));
         add("block.alchemia.recharge_pedestal", pick("Recharge Pedestal", "재충전 받침대"));
-        add("block.alchemia.aura_totem_push", pick("Aura Totem of Dispersal", "흩어 놓는 오라 토템"));
-        add("block.alchemia.aura_totem_pull", pick("Aura Totem of Attraction", "끌어모으는 오라 토템"));
-        add("block.alchemia.aura_totem_pole_inner", pick("Totem Pole Inner", "안쪽 토템 기둥"));
-        add("block.alchemia.aura_totem_pole_outer", pick("Totem Pole Outer", "바깥쪽 토템 기둥"));
-        add("block.alchemia.aura_totem_pole_pure", pick("Stabilizing Totem Pole", "안정시키는 토템 기둥"));
-        add("block.alchemia.dioptra", pick("Thaumic Dioptra", "타우믹 디옵트라"));
-        add("block.alchemia.dioptra.showing", pick("Showing %s levels in the aura", "오라의 %s 수준을 보여 준다"));
-        add("block.alchemia.dioptra.strongest", pick("Showing highest aura levels", "가장 높은 오라 수준을 보여 준다"));
         add("block.alchemia.purifying_fluid", pick("Purifying Fluid", "정화의 액체"));
         add("item.alchemia.bath_salts", pick("Purifying Bath Salts", "정화의 목욕 소금"));
         add("item.alchemia.purifying_fluid_bucket", pick("Bucket of Purifying Fluid", "정화의 액체 양동이"));
@@ -1972,7 +1265,6 @@ public abstract class ModLanguageProvider extends LanguageProvider {
         add("block.alchemia.fertility_lamp", pick("Lamp of Fertility", "풍요의 램프"));
         add("block.alchemia.lamp_light", pick("Lamp Light", "램프 빛"));
         add("block.alchemia.hungry_chest", pick("Hungry Chest", "굶주린 상자"));
-        add("block.alchemia.water_jug", pick("Everfull Urn", "마르지 않는 항아리"));
         add("item.alchemia.elemental_shovel.laying.0", pick("Laying flat against the face", "면에 납작하게 깐다"));
         add("item.alchemia.elemental_shovel.laying.1", pick("Laying upright out of the face", "면에서 세로로 세운다"));
         add("item.alchemia.elemental_shovel.laying.2", pick("Laying across out of the face", "면에서 가로로 뻗는다"));

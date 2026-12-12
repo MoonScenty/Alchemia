@@ -29,7 +29,6 @@ public class JarBlockEntity extends SyncedBlockEntity implements EssentiaHolder 
     private Holder<Aspect> holding;
     private int amount;
     private Holder<Aspect> label;
-    private boolean braced;
 
     public JarBlockEntity(BlockPos pos, BlockState state) {
         super(ModBlockEntities.JAR.get(), pos, state);
@@ -45,10 +44,6 @@ public class JarBlockEntity extends SyncedBlockEntity implements EssentiaHolder 
 
     public Optional<Holder<Aspect>> label() {
         return Optional.ofNullable(label);
-    }
-
-    public boolean braced() {
-        return braced;
     }
 
     // a labelled jar keeps its aspect even when empty
@@ -73,10 +68,6 @@ public class JarBlockEntity extends SyncedBlockEntity implements EssentiaHolder 
         changed();
     }
 
-    public void brace(boolean fitted) {
-        braced = fitted;
-        changed();
-    }
 
     @Override
     public AspectList held() {
@@ -182,7 +173,6 @@ public class JarBlockEntity extends SyncedBlockEntity implements EssentiaHolder 
         amount = tag.getInt("amount");
         holding = tag.contains("aspect") ? ModAspects.byId(tag.getString("aspect")) : null;
         label = tag.contains("label") ? ModAspects.byId(tag.getString("label")) : null;
-        braced = tag.getBoolean("braced");
     }
 
     @Override
@@ -194,9 +184,6 @@ public class JarBlockEntity extends SyncedBlockEntity implements EssentiaHolder 
         }
         if (label != null) {
             tag.putString("label", label.value().id().toString());
-        }
-        if (braced) {
-            tag.putBoolean("braced", true);
         }
     }
 }

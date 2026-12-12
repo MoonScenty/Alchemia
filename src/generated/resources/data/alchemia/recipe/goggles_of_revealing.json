@@ -2,7 +2,7 @@
   "type": "alchemia:arcane_shaped",
   "key": {
     "G": {
-      "tag": "c:ingots/brass"
+      "item": "minecraft:gold_ingot"
     },
     "L": {
       "item": "minecraft:leather"

@@ -12,7 +12,6 @@ import me.moonscenty.alchemia.Alchemia;
 import me.moonscenty.alchemia.block.ArcanePedestalBlock;
 import me.moonscenty.alchemia.block.ArcanePillarBlock;
 import me.moonscenty.alchemia.block.ArcaneWorkbenchBlock;
-import me.moonscenty.alchemia.block.ArcaneWorkbenchChargerBlock;
 import me.moonscenty.alchemia.block.BufferTubeBlock;
 import me.moonscenty.alchemia.block.FilterTubeBlock;
 import me.moonscenty.alchemia.block.OnewayTubeBlock;
@@ -35,7 +34,6 @@ import me.moonscenty.alchemia.block.VishroomBlock;
 import me.moonscenty.alchemia.block.taint.FluxGooBlock;
 import me.moonscenty.alchemia.block.taint.TaintFibreBlock;
 import me.moonscenty.alchemia.block.taint.TaintGroundBlock;
-import me.moonscenty.alchemia.block.taint.TaintLogBlock;
 import me.moonscenty.alchemia.block.CinderpearlBlock;
 import me.moonscenty.alchemia.block.NitorBlock;
 import me.moonscenty.alchemia.worldgen.ModWorldgen;
@@ -101,10 +99,6 @@ public class ModBlocks {
 
     public static final DeferredBlock<EssentiaSmelterBlock> ESSENTIA_SMELTER = register("essentia_smelter",
             () -> new EssentiaSmelterBlock(smelter(MapColor.STONE), EssentiaSmelterBlock.Tier.BASIC));
-    public static final DeferredBlock<EssentiaSmelterBlock> THAUMIUM_SMELTER = register("thaumium_smelter",
-            () -> new EssentiaSmelterBlock(smelter(MapColor.COLOR_PURPLE), EssentiaSmelterBlock.Tier.THAUMIUM));
-    public static final DeferredBlock<EssentiaSmelterBlock> VOID_SMELTER = register("void_smelter",
-            () -> new EssentiaSmelterBlock(smelter(MapColor.COLOR_BLACK), EssentiaSmelterBlock.Tier.VOID));
     public static final DeferredBlock<me.moonscenty.alchemia.block.InfernalFurnaceBlock> INFERNAL_FURNACE =
             registerBlockOnly("infernal_furnace", () -> new me.moonscenty.alchemia.block.InfernalFurnaceBlock(
                     BlockBehaviour.Properties.of().mapColor(MapColor.FIRE).strength(2.0F, 12.0F)
@@ -137,12 +131,6 @@ public class ModBlocks {
                     BlockBehaviour.Properties.ofFullCopy(Blocks.IRON_BLOCK).strength(2.0F, 12.0F).noOcclusion()));
     public static final DeferredBlock<me.moonscenty.alchemia.block.MnemonicMatrixBlock> MNEMONIC_MATRIX =
             register("mnemonic_matrix", () -> new me.moonscenty.alchemia.block.MnemonicMatrixBlock(
-                    BlockBehaviour.Properties.ofFullCopy(Blocks.IRON_BLOCK).strength(1.0F, 6.0F).noOcclusion()));
-    public static final DeferredBlock<me.moonscenty.alchemia.block.SmelterAuxBlock> SMELTER_AUX =
-            register("smelter_aux", () -> new me.moonscenty.alchemia.block.SmelterAuxBlock(
-                    BlockBehaviour.Properties.ofFullCopy(Blocks.IRON_BLOCK).strength(1.0F, 6.0F).noOcclusion()));
-    public static final DeferredBlock<me.moonscenty.alchemia.block.SmelterVentBlock> SMELTER_VENT =
-            register("smelter_vent", () -> new me.moonscenty.alchemia.block.SmelterVentBlock(
                     BlockBehaviour.Properties.ofFullCopy(Blocks.IRON_BLOCK).strength(1.0F, 6.0F).noOcclusion()));
 
     public static final DeferredBlock<AlembicBlock> ALEMBIC = register("alembic",
@@ -243,10 +231,6 @@ public class ModBlocks {
             register("hungry_chest", () -> new me.moonscenty.alchemia.block.HungryChestBlock(
                     BlockBehaviour.Properties.ofFullCopy(Blocks.CHEST).mapColor(MapColor.WOOD)));
 
-    public static final DeferredBlock<me.moonscenty.alchemia.block.WaterJugBlock> WATER_JUG = register("water_jug",
-            () -> new me.moonscenty.alchemia.block.WaterJugBlock(
-                    BlockBehaviour.Properties.ofFullCopy(Blocks.TERRACOTTA).mapColor(MapColor.TERRACOTTA_ORANGE)
-                            .strength(2.0F, 12.0F).noOcclusion()));
 
     public static final DeferredBlock<me.moonscenty.alchemia.block.LevitatorBlock> LEVITATOR = register("levitator",
             () -> new me.moonscenty.alchemia.block.LevitatorBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.OAK_PLANKS)
@@ -254,9 +238,6 @@ public class ModBlocks {
                     .strength(2.0F, 12.0F)
                     .noOcclusion()));
 
-    public static final DeferredBlock<me.moonscenty.alchemia.block.RedstoneRelayBlock> REDSTONE_RELAY =
-            register("redstone_relay", () -> new me.moonscenty.alchemia.block.RedstoneRelayBlock(
-                    BlockBehaviour.Properties.ofFullCopy(Blocks.REPEATER).sound(SoundType.WOOD)));
 
     public static final DeferredBlock<me.moonscenty.alchemia.block.BarrierStoneBlock> BARRIER_STONE = register("barrier_stone",
             () -> new me.moonscenty.alchemia.block.BarrierStoneBlock(BlockBehaviour.Properties.of()
@@ -300,26 +281,7 @@ public class ModBlocks {
                     BlockBehaviour.Properties.ofFullCopy(Blocks.STONE_BRICKS).mapColor(MapColor.STONE)
                             .strength(2.0F, 12.0F).noOcclusion()));
 
-    public static final DeferredBlock<me.moonscenty.alchemia.block.DioptraBlock> DIOPTRA = register("dioptra",
-            () -> new me.moonscenty.alchemia.block.DioptraBlock(
-                    BlockBehaviour.Properties.ofFullCopy(Blocks.STONE_BRICKS)
-                    .mapColor(MapColor.COLOR_BLACK)
-                    .strength(2.0F, 12.0F)
-                    .noOcclusion()));
 
-    public static final DeferredBlock<me.moonscenty.alchemia.block.AuraTotemBlock> AURA_TOTEM_PUSH =
-            register("aura_totem_push", () -> totem(me.moonscenty.alchemia.block.AuraTotemBlock.Kind.PUSH));
-    public static final DeferredBlock<me.moonscenty.alchemia.block.AuraTotemBlock> AURA_TOTEM_PULL =
-            register("aura_totem_pull", () -> totem(me.moonscenty.alchemia.block.AuraTotemBlock.Kind.PULL));
-    public static final DeferredBlock<me.moonscenty.alchemia.block.AuraTotemBlock> AURA_TOTEM_POLE_INNER =
-            register("aura_totem_pole_inner",
-                    () -> totem(me.moonscenty.alchemia.block.AuraTotemBlock.Kind.POLE_INNER));
-    public static final DeferredBlock<me.moonscenty.alchemia.block.AuraTotemBlock> AURA_TOTEM_POLE_OUTER =
-            register("aura_totem_pole_outer",
-                    () -> totem(me.moonscenty.alchemia.block.AuraTotemBlock.Kind.POLE_OUTER));
-    public static final DeferredBlock<me.moonscenty.alchemia.block.AuraTotemBlock> AURA_TOTEM_POLE_PURE =
-            register("aura_totem_pole_pure",
-                    () -> totem(me.moonscenty.alchemia.block.AuraTotemBlock.Kind.POLE_PURE));
 
     private static BlockBehaviour.Properties smelter(MapColor colour) {
         return BlockBehaviour.Properties.ofFullCopy(Blocks.FURNACE)
@@ -348,14 +310,6 @@ public class ModBlocks {
                 .noOcclusion();
     }
 
-    private static me.moonscenty.alchemia.block.AuraTotemBlock totem(
-            me.moonscenty.alchemia.block.AuraTotemBlock.Kind kind) {
-        return new me.moonscenty.alchemia.block.AuraTotemBlock(kind, BlockBehaviour.Properties.of()
-                .mapColor(MapColor.WOOD)
-                .sound(net.minecraft.world.level.block.SoundType.WOOD)
-                .strength(0.5F, 3.0F)
-                .noOcclusion());
-    }
 
     private static me.moonscenty.alchemia.block.LampBlock lamp(me.moonscenty.alchemia.block.LampBlock.Kind kind) {
         return new me.moonscenty.alchemia.block.LampBlock(kind, BlockBehaviour.Properties.of()
@@ -372,12 +326,6 @@ public class ModBlocks {
                     .strength(1.0F, 12.0F)
                     .noOcclusion()));
 
-    public static final DeferredBlock<ArcaneWorkbenchChargerBlock> ARCANE_WORKBENCH_CHARGER =
-            register("arcane_workbench_charger",
-                    () -> new ArcaneWorkbenchChargerBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.OAK_PLANKS)
-                            .mapColor(MapColor.COLOR_BROWN)
-                            .strength(2.0F, 12.0F)
-                            .noOcclusion()));
 
     public static final DeferredBlock<NodeStabilizerBlock> NODE_STABILIZER = register("node_stabilizer",
             () -> new NodeStabilizerBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.STONE_BRICKS)
@@ -399,22 +347,9 @@ public class ModBlocks {
                     .randomTicks()
                     .pushReaction(PushReaction.DESTROY)));
 
-    public static final DeferredBlock<me.moonscenty.alchemia.block.taint.TaintFeatureBlock> TAINT_FEATURE =
-            register("taint_feature", () -> new me.moonscenty.alchemia.block.taint.TaintFeatureBlock(
-                    BlockBehaviour.Properties.of()
-                            .mapColor(MapColor.COLOR_PURPLE)
-                            .strength(0.1F)
-                            .sound(SoundType.SLIME_BLOCK)
-                            .lightLevel(state -> 9)
-                            .noOcclusion()
-                            .randomTicks()
-                            .pushReaction(PushReaction.DESTROY)));
 
     public static final DeferredBlock<TaintGroundBlock> TAINT_SOIL = registerTaintGround("taint_soil", TaintGroundBlock.Kind.SOIL);
     public static final DeferredBlock<TaintGroundBlock> TAINT_CRUST = registerTaintGround("taint_crust", TaintGroundBlock.Kind.CRUST);
-    public static final DeferredBlock<TaintGroundBlock> TAINT_ROCK = registerTaintGround("taint_rock", TaintGroundBlock.Kind.ROCK);
-    public static final DeferredBlock<TaintGroundBlock> TAINT_GEYSER = registerTaintGround("taint_geyser",
-            TaintGroundBlock.Kind.GEYSER);
 
     public static final DeferredBlock<FluxGooBlock> FLUX_GOO = register("flux_goo",
             () -> new FluxGooBlock(BlockBehaviour.Properties.of()
@@ -427,16 +362,18 @@ public class ModBlocks {
                     .randomTicks()
                     .pushReaction(PushReaction.DESTROY)));
 
-    public static final DeferredBlock<TaintLogBlock> TAINT_LOG = register("taint_log",
-            () -> new TaintLogBlock(BlockBehaviour.Properties.of()
-                    .mapColor(MapColor.COLOR_PURPLE)
-                    .strength(3.0F, 60.0F)
-                    .sound(SoundType.SLIME_BLOCK)
-                    .randomTicks()));
 
     public static final Map<CrystalType, DeferredBlock<CrystalBlock>> CRYSTALS = registerCrystals();
 
-    public static final Map<DyeColor, DeferredBlock<NitorBlock>> NITOR = registerNitor();
+    public static final DeferredBlock<NitorBlock> NITOR = register("nitor", () -> new NitorBlock(
+            BlockBehaviour.Properties.of()
+                    .mapColor(DyeColor.YELLOW)
+                    .strength(0.1F)
+                    .sound(SoundType.WOOL)
+                    .lightLevel(state -> 15)
+                    .noCollission()
+                    .noOcclusion()
+                    .pushReaction(PushReaction.DESTROY)));
 
     public static final DeferredBlock<HoleBlock> HOLE = registerBlockOnly("hole",
             () -> new HoleBlock(BlockBehaviour.Properties.of()
@@ -454,12 +391,6 @@ public class ModBlocks {
     public static final DeferredBlock<Block> THAUMIUM_BLOCK = register("thaumium_block",
             () -> new Block(BlockBehaviour.Properties.ofFullCopy(Blocks.IRON_BLOCK).mapColor(MapColor.COLOR_PURPLE)
                     .strength(METAL_HARDNESS, METAL_RESISTANCE)));
-    public static final DeferredBlock<Block> BRASS_BLOCK = register("brass_block",
-            () -> new Block(BlockBehaviour.Properties.ofFullCopy(Blocks.IRON_BLOCK).mapColor(MapColor.GOLD)
-                    .strength(METAL_HARDNESS, METAL_RESISTANCE)));
-    public static final DeferredBlock<Block> VOID_METAL_BLOCK = register("void_metal_block",
-            () -> new Block(BlockBehaviour.Properties.ofFullCopy(Blocks.IRON_BLOCK).mapColor(MapColor.COLOR_BLACK)
-                    .strength(METAL_HARDNESS, METAL_RESISTANCE)));
     public static final DeferredBlock<Block> ALCHEMICAL_CONSTRUCT = register("alchemical_construct",
             () -> new Block(construct()));
     public static final DeferredBlock<Block> ADVANCED_ALCHEMICAL_CONSTRUCT =
@@ -470,35 +401,22 @@ public class ModBlocks {
                 .requiresCorrectToolForDrops();
     }
 
-    public static final DeferredBlock<me.moonscenty.alchemia.block.AmbientGrassBlock> AMBIENT_GRASS =
-            register("ambient_grass", () -> new me.moonscenty.alchemia.block.AmbientGrassBlock(
-                    BlockBehaviour.Properties.ofFullCopy(Blocks.GRASS_BLOCK)));
     public static final DeferredBlock<me.moonscenty.alchemia.block.WoodenTableBlock> WOODEN_TABLE = register("wooden_table",
             () -> new me.moonscenty.alchemia.block.WoodenTableBlock(BlockBehaviour.Properties.of()
                     .mapColor(MapColor.WOOD).sound(net.minecraft.world.level.block.SoundType.WOOD)
                     .strength(2.0F).noOcclusion().ignitedByLava()));
-    public static final DeferredBlock<Block> STONE_TABLE = register("stone_table",
-            () -> new Block(BlockBehaviour.Properties.ofFullCopy(Blocks.STONE).strength(2.5F, 6.0F).noOcclusion()));
-    public static final DeferredBlock<me.moonscenty.alchemia.block.GolemPressBlock> GOLEM_PRESS =
-            registerBlockOnly("golem_press", () -> new me.moonscenty.alchemia.block.GolemPressBlock(
-                    BlockBehaviour.Properties.of().mapColor(MapColor.STONE).strength(2.0F, 12.0F)
-                            .sound(net.minecraft.world.level.block.SoundType.STONE).noOcclusion()));
-    public static final DeferredBlock<me.moonscenty.alchemia.block.GolemPressPartBlock> GOLEM_PRESS_PART =
-            registerBlockOnly("golem_press_part", () -> new me.moonscenty.alchemia.block.GolemPressPartBlock(
-                    BlockBehaviour.Properties.of().mapColor(MapColor.STONE).strength(2.0F, 12.0F)
-                            .sound(net.minecraft.world.level.block.SoundType.STONE).noOcclusion()));
 
     public static final WoodSet GREATWOOD = registerWood("greatwood", Blocks.DARK_OAK_LOG, MapColor.COLOR_BROWN, 0, ModWorldgen.GREATWOOD_TREE);
     public static final WoodSet SILVERWOOD = registerWood("silverwood", Blocks.BIRCH_LOG, MapColor.SAND, 6, ModWorldgen.SILVERWOOD_TREE);
     public static final List<WoodSet> WOODS = List.of(GREATWOOD, SILVERWOOD);
 
-    public static final StoneSet ARCANE_STONE = registerStoneSet("arcane_stone", MapColor.COLOR_BLACK);
+    public static final DeferredBlock<Block> ARCANE_STONE = register("arcane_stone",
+            () -> new Block(stone(MapColor.COLOR_BLACK)));
     public static final StoneSet ARCANE_STONE_BRICKS = registerStoneSet("arcane_stone_bricks", MapColor.COLOR_BLACK);
     public static final StoneSet ANCIENT_STONE = registerStoneSet("ancient_stone", MapColor.COLOR_GRAY);
-    public static final StoneSet ELDRITCH_STONE = registerStoneSet("eldritch_stone",
-            () -> stone(MapColor.COLOR_BLACK).strength(15.0F, 1000.0F));
-    public static final List<StoneSet> STONE_SETS = List.of(ARCANE_STONE, ARCANE_STONE_BRICKS, ANCIENT_STONE,
-            ELDRITCH_STONE);
+    public static final DeferredBlock<Block> ELDRITCH_STONE = register("eldritch_stone",
+            () -> new Block(stone(MapColor.COLOR_BLACK).strength(15.0F, 1000.0F)));
+    public static final List<StoneSet> STONE_SETS = List.of(ARCANE_STONE_BRICKS, ANCIENT_STONE);
 
     public static final DeferredBlock<Block> ANCIENT_ROCK = register("ancient_rock",
             () -> new Block(stone(MapColor.COLOR_GRAY).strength(6.0F, 20.0F).isValidSpawn(ModBlocks::never)));
@@ -513,9 +431,6 @@ public class ModBlocks {
             () -> new Block(stone(MapColor.COLOR_PURPLE).strength(1.0F, 5.0F)));
     public static final DeferredBlock<Block> GLOWING_CRUSTED_STONE = register("glowing_crusted_stone",
             () -> new Block(stone(MapColor.COLOR_PURPLE).strength(1.0F, 5.0F).lightLevel(state -> 9)));
-    public static final DeferredBlock<me.moonscenty.alchemia.block.PorousStoneBlock> POROUS_STONE = register(
-            "porous_stone", () -> new me.moonscenty.alchemia.block.PorousStoneBlock(
-                    stone(MapColor.STONE).strength(0.5F, 5.0F)));
     public static final DeferredBlock<me.moonscenty.alchemia.block.LootBlock> LOOT_URN = register("loot_urn",
             () -> new me.moonscenty.alchemia.block.LootBlock(BlockBehaviour.Properties.of().mapColor(MapColor.TERRACOTTA_ORANGE)
                     .strength(0.15F, 0.0F).noOcclusion().sound(new net.neoforged.neoforge.common.util.DeferredSoundType(
@@ -528,12 +443,6 @@ public class ModBlocks {
             () -> new me.moonscenty.alchemia.block.LootBlock(BlockBehaviour.Properties.of().mapColor(MapColor.WOOD)
                     .strength(0.15F, 0.0F).noOcclusion().sound(SoundType.WOOD).ignitedByLava(), false));
 
-    public static final DeferredBlock<ArcanePedestalBlock> ANCIENT_PEDESTAL = register("ancient_pedestal",
-            () -> new ArcanePedestalBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.STONE_BRICKS)
-                    .mapColor(MapColor.COLOR_GRAY).strength(2.0F, 12.0F).noOcclusion(), me.moonscenty.alchemia.block.PillarKind.ANCIENT));
-    public static final DeferredBlock<ArcanePedestalBlock> ELDRITCH_PEDESTAL = register("eldritch_pedestal",
-            () -> new ArcanePedestalBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.STONE_BRICKS)
-                    .mapColor(MapColor.COLOR_BLACK).strength(2.0F, 12.0F).noOcclusion(), me.moonscenty.alchemia.block.PillarKind.ELDRITCH));
 
     public static final DeferredBlock<me.moonscenty.alchemia.block.eldritch.EldritchStoneworkBlock> ELDRITCH_ALTAR = registerBlockOnly("eldritch_altar",
             () -> new me.moonscenty.alchemia.block.eldritch.EldritchStoneworkBlock(eldritch(), me.moonscenty.alchemia.block.eldritch.EldritchStoneworkBlock.Part.ALTAR));
@@ -583,20 +492,7 @@ public class ModBlocks {
                     .mapColor(MapColor.WOOD).strength(1.0F).sound(SoundType.WOOD).noCollission().noOcclusion()
                     .ignitedByLava()));
 
-    public static final DeferredBlock<me.moonscenty.alchemia.block.TransfuserBlock> ESSENTIA_INPUT =
-            register("essentia_input", () -> new me.moonscenty.alchemia.block.TransfuserBlock(true, transfuser()));
-    public static final DeferredBlock<me.moonscenty.alchemia.block.TransfuserBlock> ESSENTIA_OUTPUT =
-            register("essentia_output", () -> new me.moonscenty.alchemia.block.TransfuserBlock(false, transfuser()));
 
-    private static BlockBehaviour.Properties transfuser() {
-        return BlockBehaviour.Properties.of().mapColor(MapColor.METAL).strength(1.0F, 6.0F).sound(SoundType.METAL)
-                .noOcclusion();
-    }
-
-    public static final DeferredBlock<me.moonscenty.alchemia.block.taint.TaintDustBlock> TAINT_DUST =
-            register("taint_dust", () -> new me.moonscenty.alchemia.block.taint.TaintDustBlock(
-                    BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_PURPLE).strength(0.3F)
-                            .sound(SoundType.SAND).replaceable().randomTicks().noLootTable().noOcclusion()));
 
     public static final DeferredBlock<Block> FLESH_BLOCK = register("flesh_block",
             () -> new Block(BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_RED).strength(0.25F, 1.2F)
@@ -606,10 +502,6 @@ public class ModBlocks {
     public static final Map<net.minecraft.world.item.DyeColor, DeferredBlock<me.moonscenty.alchemia.block.TallowCandleBlock>>
             TALLOW_CANDLES = registerCandles();
 
-    public static final DeferredBlock<me.moonscenty.alchemia.block.PatternCrafterBlock> PATTERN_CRAFTER =
-            register("pattern_crafter", () -> new me.moonscenty.alchemia.block.PatternCrafterBlock(
-                    BlockBehaviour.Properties.of().mapColor(MapColor.METAL).strength(2.0F, 12.0F)
-                            .sound(SoundType.METAL).noOcclusion()));
 
     private static Map<net.minecraft.world.item.DyeColor, DeferredBlock<me.moonscenty.alchemia.block.TallowCandleBlock>> registerCandles() {
         Map<net.minecraft.world.item.DyeColor, DeferredBlock<me.moonscenty.alchemia.block.TallowCandleBlock>> made =
@@ -636,10 +528,6 @@ public class ModBlocks {
         return false;
     }
 
-    public static final DeferredBlock<Block> INFUSION_SPEED_STONE =
-            register("infusion_speed_stone", () -> new Block(stone(MapColor.COLOR_BLACK)));
-    public static final DeferredBlock<Block> INFUSION_COST_STONE =
-            register("infusion_cost_stone", () -> new Block(stone(MapColor.COLOR_BLACK)));
 
     public static final DeferredBlock<HalfTransparentBlock> AMBER_BLOCK = register("amber_block", () -> new HalfTransparentBlock(amber()));
     public static final DeferredBlock<HalfTransparentBlock> AMBER_BRICKS = register("amber_bricks", () -> new HalfTransparentBlock(amber()));
@@ -713,26 +601,6 @@ public class ModBlocks {
                 .mapColor(MapColor.GOLD)
                 .strength(0.5F, 3.0F)
                 .noOcclusion();
-    }
-
-    private static Map<DyeColor, DeferredBlock<NitorBlock>> registerNitor() {
-        Map<DyeColor, DeferredBlock<NitorBlock>> flames = new EnumMap<>(DyeColor.class);
-        for (DyeColor colour : DyeColor.values()) {
-            flames.put(colour, register(name(colour), () -> new NitorBlock(BlockBehaviour.Properties.of()
-                    .mapColor(colour)
-                    .strength(0.1F)
-                    .sound(SoundType.WOOL)
-                    .lightLevel(state -> 15)
-                    .noCollission()
-                    .noOcclusion()
-                    .pushReaction(PushReaction.DESTROY), colour)));
-        }
-        // unmodifiableMap, not Map.copyOf: copyOf's iteration order varies per run and shuffles datagen output
-        return Collections.unmodifiableMap(flames);
-    }
-
-    public static String name(DyeColor colour) {
-        return colour == DyeColor.WHITE ? "nitor" : colour.getName() + "_nitor";
     }
 
     private static Map<CrystalType, DeferredBlock<CrystalBlock>> registerCrystals() {

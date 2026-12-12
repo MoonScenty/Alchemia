@@ -14,22 +14,17 @@ import net.minecraft.client.model.CowModel;
 import net.minecraft.client.model.CreeperModel;
 import net.minecraft.client.model.PigModel;
 import net.minecraft.client.model.QuadrupedModel;
-import net.minecraft.client.model.RabbitModel;
 import net.minecraft.client.model.VillagerModel;
 import net.minecraft.client.model.geom.ModelLayers;
 import net.minecraft.client.model.geom.ModelPart;
 import net.minecraft.client.renderer.MultiBufferSource;
-import net.minecraft.client.renderer.RenderType;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
-import net.minecraft.client.renderer.entity.LivingEntityRenderer;
 import net.minecraft.client.renderer.entity.MobRenderer;
-import net.minecraft.client.renderer.entity.RabbitRenderer;
 import net.minecraft.client.renderer.entity.RenderLayerParent;
 import net.minecraft.client.renderer.entity.SlimeRenderer;
 import net.minecraft.client.renderer.entity.layers.RenderLayer;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.Mth;
-import net.minecraft.world.entity.animal.Rabbit;
 import net.minecraft.world.entity.monster.Slime;
 import net.minecraft.world.item.DyeColor;
 
@@ -192,31 +187,6 @@ public final class TaintedAnimalRenderers {
             coloredCutoutModelCopyLayerRender(getParentModel(), fur, FUR, pose, buffers, light, sheep, limbSwing,
                     limbSwingAmount, age, netHeadYaw, headPitch, partial,
                     DyeColor.PURPLE.getTextureDiffuseColor());
-        }
-    }
-
-    public static class TaintedRabbit extends RabbitRenderer {
-        private static final ResourceLocation OVERLAY = Alchemia.id("textures/entity/tainted_rabbit.png");
-
-        public TaintedRabbit(EntityRendererProvider.Context context) {
-            super(context);
-            addLayer(new RenderLayer<>(this) {
-                @Override
-                public void render(PoseStack pose, MultiBufferSource buffers, int light, Rabbit rabbit,
-                        float limbSwing, float limbSwingAmount, float partial, float age, float netHeadYaw,
-                        float headPitch) {
-                    if (rabbit.isInvisible()) {
-                        return;
-                    }
-                    pose.pushPose();
-                    pose.translate(0.0, -0.01, 0.0);
-                    pose.scale(1.01F, 1.01F, 1.01F);
-                    RabbitModel<Rabbit> model = getParentModel();
-                    model.renderToBuffer(pose, buffers.getBuffer(RenderType.entityTranslucent(OVERLAY)), light,
-                            LivingEntityRenderer.getOverlayCoords(rabbit, 0.0F));
-                    pose.popPose();
-                }
-            });
         }
     }
 

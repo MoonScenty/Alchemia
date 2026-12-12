@@ -31,12 +31,8 @@ public class ModBlockTagsProvider extends BlockTagsProvider {
         tag(Tags.Blocks.ORE_RATES_DENSE).add(ModBlocks.AMBER_ORE.get(), ModBlocks.DEEPSLATE_AMBER_ORE.get());
 
         tag(ModTags.Blocks.STORAGE_BLOCKS_THAUMIUM).add(ModBlocks.THAUMIUM_BLOCK.get());
-        tag(ModTags.Blocks.STORAGE_BLOCKS_BRASS).add(ModBlocks.BRASS_BLOCK.get());
-        tag(ModTags.Blocks.STORAGE_BLOCKS_VOID).add(ModBlocks.VOID_METAL_BLOCK.get());
-        tag(Tags.Blocks.STORAGE_BLOCKS).addTag(ModTags.Blocks.STORAGE_BLOCKS_THAUMIUM)
-                .addTag(ModTags.Blocks.STORAGE_BLOCKS_BRASS).addTag(ModTags.Blocks.STORAGE_BLOCKS_VOID);
-        tag(BlockTags.BEACON_BASE_BLOCKS).add(ModBlocks.THAUMIUM_BLOCK.get(), ModBlocks.BRASS_BLOCK.get(),
-                ModBlocks.VOID_METAL_BLOCK.get(),
+        tag(Tags.Blocks.STORAGE_BLOCKS).addTag(ModTags.Blocks.STORAGE_BLOCKS_THAUMIUM);
+        tag(BlockTags.BEACON_BASE_BLOCKS).add(ModBlocks.THAUMIUM_BLOCK.get(),
                 ModBlocks.ALCHEMICAL_CONSTRUCT.get(), ModBlocks.ADVANCED_ALCHEMICAL_CONSTRUCT.get());
         tag(BlockTags.MINEABLE_WITH_PICKAXE).add(ModBlocks.ALCHEMICAL_CONSTRUCT.get(),
                 ModBlocks.ADVANCED_ALCHEMICAL_CONSTRUCT.get());
@@ -45,43 +41,31 @@ public class ModBlockTagsProvider extends BlockTagsProvider {
 
         tag(BlockTags.MINEABLE_WITH_PICKAXE)
                 .addTag(ModTags.Blocks.STORAGE_BLOCKS_THAUMIUM)
-                .addTag(ModTags.Blocks.STORAGE_BLOCKS_BRASS)
-                .addTag(ModTags.Blocks.STORAGE_BLOCKS_VOID)
                 .addTag(ModTags.Blocks.ORES_AMBER)
                 .addTag(ModTags.Blocks.ORES_CINNABAR)
                 .addTag(ModTags.Blocks.CRYSTALS)
                 .add(ModBlocks.THAUMATORIUM.get(), ModBlocks.MNEMONIC_MATRIX.get(), ModBlocks.BRAIN_JAR.get())
                 .add(ModBlocks.INFERNAL_FURNACE.get(), ModBlocks.FURNACE_SHELL.get())
-                .add(ModBlocks.STONE_TABLE.get(), ModBlocks.GOLEM_PRESS.get(), ModBlocks.GOLEM_PRESS_PART.get())
-                .add(ModBlocks.THAUMIUM_SMELTER.get(), ModBlocks.VOID_SMELTER.get(), ModBlocks.SMELTER_AUX.get(),
-                        ModBlocks.SMELTER_VENT.get())
                 .add(ModBlocks.CRUCIBLE.get(), ModBlocks.ESSENTIA_SMELTER.get(), ModBlocks.ALEMBIC.get(),
                         ModBlocks.TUBE.get(), ModBlocks.JAR.get(), ModBlocks.VOID_JAR.get())
                 .add(ModBlocks.TUBE_VALVE.get(), ModBlocks.TUBE_ONEWAY.get(), ModBlocks.TUBE_RESTRICT.get(),
                         ModBlocks.TUBE_FILTER.get(), ModBlocks.TUBE_BUFFER.get())
                 .add(ModBlocks.ELDRITCH_ALTAR.get(), ModBlocks.ELDRITCH_CAP.get(), ModBlocks.ELDRITCH_OBELISK.get(),
                         ModBlocks.ELDRITCH_OBELISK_BODY.get())
-                .add(ModBlocks.ANCIENT_PEDESTAL.get(), ModBlocks.ELDRITCH_PEDESTAL.get(), ModBlocks.ANCIENT_ROCK.get(),
+                .add(ModBlocks.ANCIENT_ROCK.get(),
                         ModBlocks.ANCIENT_TILE.get(), ModBlocks.GLYPHED_STONE.get(), ModBlocks.CRUSTED_STONE.get(),
-                        ModBlocks.GLOWING_CRUSTED_STONE.get(), ModBlocks.POROUS_STONE.get(), ModBlocks.LOOT_URN.get())
+                        ModBlocks.GLOWING_CRUSTED_STONE.get(), ModBlocks.LOOT_URN.get())
                 .add(ModBlocks.ARCANE_PEDESTAL.get(), ModBlocks.INFUSION_MATRIX.get(),
                         ModBlocks.ARCANE_PILLAR.get());
 
         tag(BlockTags.MINEABLE_WITH_AXE).add(ModBlocks.LOOT_CRATE.get());
         tag(BlockTags.MINEABLE_WITH_PICKAXE).add(ModBlocks.BARRIER_STONE.get(), ModBlocks.TRAVEL_STONE.get());
-        tag(BlockTags.MINEABLE_WITH_PICKAXE).add(ModBlocks.CRAB_SPAWNER.get(), ModBlocks.PATTERN_CRAFTER.get(),
-                ModBlocks.ESSENTIA_INPUT.get(), ModBlocks.ESSENTIA_OUTPUT.get());
+        tag(BlockTags.MINEABLE_WITH_PICKAXE).add(ModBlocks.CRAB_SPAWNER.get());
         tag(BlockTags.MINEABLE_WITH_HOE).add(ModBlocks.FLESH_BLOCK.get());
-        tag(BlockTags.MINEABLE_WITH_SHOVEL).add(ModBlocks.TAINT_DUST.get());
         tag(BlockTags.WITHER_IMMUNE).add(ModBlocks.ANCIENT_BEDROCK.get(), ModBlocks.VACUUM.get(),
                 ModBlocks.ELDRITCH_LOCK.get(), ModBlocks.ELDRITCH_DOOR.get());
         tag(BlockTags.DRAGON_IMMUNE).add(ModBlocks.ANCIENT_BEDROCK.get(), ModBlocks.VACUUM.get(),
                 ModBlocks.ELDRITCH_LOCK.get(), ModBlocks.ELDRITCH_DOOR.get());
-
-        tag(BlockTags.MINEABLE_WITH_SHOVEL).add(ModBlocks.AMBIENT_GRASS.get());
-        tag(BlockTags.DIRT).add(ModBlocks.AMBIENT_GRASS.get());
-        tag(BlockTags.ANIMALS_SPAWNABLE_ON).add(ModBlocks.AMBIENT_GRASS.get());
-        tag(BlockTags.VALID_SPAWN).add(ModBlocks.AMBIENT_GRASS.get());
 
         tag(ModTags.Blocks.MINEABLE_PRIMAL_CRUSHER)
                 .addTag(net.minecraft.tags.BlockTags.MINEABLE_WITH_PICKAXE)
@@ -103,9 +87,7 @@ public class ModBlockTagsProvider extends BlockTagsProvider {
                 Blocks.CAMPFIRE, Blocks.SOUL_CAMPFIRE);
         tag(BlockTags.NEEDS_STONE_TOOL)
                 .addTag(ModTags.Blocks.ORES_AMBER)
-                .addTag(ModTags.Blocks.STORAGE_BLOCKS_THAUMIUM)
-                .addTag(ModTags.Blocks.STORAGE_BLOCKS_BRASS)
-                .addTag(ModTags.Blocks.STORAGE_BLOCKS_VOID);
+                .addTag(ModTags.Blocks.STORAGE_BLOCKS_THAUMIUM);
         tag(BlockTags.NEEDS_IRON_TOOL).addTag(ModTags.Blocks.ORES_CINNABAR);
 
         for (WoodSet wood : ModBlocks.WOODS) {
@@ -122,17 +104,18 @@ public class ModBlockTagsProvider extends BlockTagsProvider {
         tag(ModTags.Blocks.STORAGE_BLOCKS_AMBER).add(ModBlocks.AMBER_BLOCK.get());
         tag(Tags.Blocks.STORAGE_BLOCKS).addTag(ModTags.Blocks.STORAGE_BLOCKS_AMBER);
         tag(BlockTags.BEACON_BASE_BLOCKS).add(ModBlocks.AMBER_BLOCK.get(), ModBlocks.AMBER_BRICKS.get());
-        tag(BlockTags.BEACON_BASE_BLOCKS).add(ModBlocks.ARCANE_STONE.block().get(), ModBlocks.ARCANE_STONE_BRICKS.block().get(),
-                ModBlocks.ANCIENT_STONE.block().get(), ModBlocks.ELDRITCH_STONE.block().get(), ModBlocks.ANCIENT_ROCK.get(),
+        tag(BlockTags.BEACON_BASE_BLOCKS).add(ModBlocks.ARCANE_STONE.get(), ModBlocks.ARCANE_STONE_BRICKS.block().get(),
+                ModBlocks.ANCIENT_STONE.block().get(), ModBlocks.ELDRITCH_STONE.get(), ModBlocks.ANCIENT_ROCK.get(),
                 ModBlocks.ANCIENT_TILE.get(), ModBlocks.ANCIENT_DOORWAY.get(), ModBlocks.GLYPHED_STONE.get(),
-                ModBlocks.CRUSTED_STONE.get(), ModBlocks.GLOWING_CRUSTED_STONE.get(), ModBlocks.POROUS_STONE.get(),
-                ModBlocks.INFUSION_SPEED_STONE.get(), ModBlocks.INFUSION_COST_STONE.get(), ModBlocks.ANCIENT_BEDROCK.get());
+                ModBlocks.CRUSTED_STONE.get(), ModBlocks.GLOWING_CRUSTED_STONE.get(), ModBlocks.ANCIENT_BEDROCK.get());
         tag(BlockTags.MINEABLE_WITH_PICKAXE).add(ModBlocks.AMBER_BLOCK.get(), ModBlocks.AMBER_BRICKS.get());
 
         tag(ModTags.Blocks.ELDRITCH_STONEWORK).add(ModBlocks.ELDRITCH_ALTAR.get(), ModBlocks.ELDRITCH_CAP.get(),
                 ModBlocks.ELDRITCH_OBELISK.get(), ModBlocks.ELDRITCH_OBELISK_BODY.get(), ModBlocks.ELDRITCH_PORTAL.get());
         tag(BlockTags.MINEABLE_WITH_AXE).add(ModBlocks.BANNER.get());
 
+        tag(BlockTags.MINEABLE_WITH_PICKAXE).add(ModBlocks.ARCANE_STONE.get(), ModBlocks.ELDRITCH_STONE.get());
+        tag(BlockTags.NEEDS_STONE_TOOL).add(ModBlocks.ARCANE_STONE.get(), ModBlocks.ELDRITCH_STONE.get());
         for (StoneSet set : ModBlocks.STONE_SETS) {
             tag(BlockTags.MINEABLE_WITH_PICKAXE).add(set.block().get(), set.stairs().get(), set.slab().get());
             tag(BlockTags.NEEDS_STONE_TOOL).add(set.block().get(), set.stairs().get(), set.slab().get());
@@ -144,16 +127,11 @@ public class ModBlockTagsProvider extends BlockTagsProvider {
                 ModBlocks.ARCANE_BORE.get(), ModBlocks.ARCANE_BORE_BASE.get());
         tag(BlockTags.MINEABLE_WITH_AXE).add(ModBlocks.BELLOWS.get(), ModBlocks.HUNGRY_CHEST.get(),
                 ModBlocks.LEVITATOR.get(), ModBlocks.ARCANE_EAR.get());
-        tag(BlockTags.MINEABLE_WITH_AXE).add(ModBlocks.AURA_TOTEM_PUSH.get(), ModBlocks.AURA_TOTEM_PULL.get(),
-                ModBlocks.AURA_TOTEM_POLE_INNER.get(), ModBlocks.AURA_TOTEM_POLE_OUTER.get(),
-                ModBlocks.AURA_TOTEM_POLE_PURE.get());
-        tag(BlockTags.MINEABLE_WITH_PICKAXE).add(ModBlocks.SPA.get(), ModBlocks.RECHARGE_PEDESTAL.get(),
-                ModBlocks.DIOPTRA.get());
+        tag(BlockTags.MINEABLE_WITH_PICKAXE).add(ModBlocks.SPA.get(), ModBlocks.RECHARGE_PEDESTAL.get());
         tag(BlockTags.MINEABLE_WITH_PICKAXE).add(ModBlocks.ARCANE_LAMP.get(), ModBlocks.GROWTH_LAMP.get(),
-                ModBlocks.FERTILITY_LAMP.get(), ModBlocks.WATER_JUG.get());
+                ModBlocks.FERTILITY_LAMP.get());
         tag(BlockTags.MINEABLE_WITH_AXE).add(ModBlocks.WOODEN_TABLE.get());
-        tag(BlockTags.MINEABLE_WITH_AXE).add(ModBlocks.RESEARCH_TABLE.get(), ModBlocks.ARCANE_WORKBENCH.get(),
-                ModBlocks.ARCANE_WORKBENCH_CHARGER.get());
+        tag(BlockTags.MINEABLE_WITH_AXE).add(ModBlocks.RESEARCH_TABLE.get(), ModBlocks.ARCANE_WORKBENCH.get());
 
         tag(ModTags.Blocks.CINDERPEARL_PLACEABLE)
                 .addTag(BlockTags.SAND)
@@ -166,27 +144,12 @@ public class ModBlockTagsProvider extends BlockTagsProvider {
                 .addTag(BlockTags.BASE_STONE_OVERWORLD)
                 .addTag(BlockTags.BASE_STONE_NETHER);
 
-        tag(ModTags.Blocks.TAINT).add(ModBlocks.TAINT_FIBRE.get(), ModBlocks.TAINT_FEATURE.get(), ModBlocks.TAINT_SOIL.get(),
-                ModBlocks.TAINT_CRUST.get(), ModBlocks.TAINT_ROCK.get(), ModBlocks.TAINT_LOG.get(),
-                ModBlocks.TAINT_GEYSER.get());
+        tag(ModTags.Blocks.TAINT).add(ModBlocks.TAINT_FIBRE.get(), ModBlocks.TAINT_SOIL.get(),
+                ModBlocks.TAINT_CRUST.get());
         tag(ModTags.Blocks.TAINT_ROTS_TO_SOIL)
                 .addTag(BlockTags.DIRT).addTag(BlockTags.SAND)
                 .add(Blocks.CLAY, Blocks.GRAVEL, Blocks.SOUL_SAND, Blocks.SOUL_SOIL, Blocks.FARMLAND, Blocks.DIRT_PATH,
                         Blocks.HAY_BLOCK);
-        tag(ModTags.Blocks.TAINT_ROTS_TO_ROCK)
-                .addTag(BlockTags.BASE_STONE_OVERWORLD).addTag(Tags.Blocks.COBBLESTONES).addTag(Tags.Blocks.STONES)
-                .addTag(BlockTags.STONE_BRICKS).addTag(BlockTags.BASE_STONE_NETHER).addTag(Tags.Blocks.ORES)
-                .addTag(Tags.Blocks.NETHERRACKS).addTag(Tags.Blocks.END_STONES).addTag(Tags.Blocks.SANDSTONE_BLOCKS)
-                .addTag(BlockTags.TERRACOTTA).addTag(BlockTags.WALLS)
-                .add(ModBlocks.ARCANE_STONE.block().get(), ModBlocks.ARCANE_STONE_BRICKS.block().get())
-                .add(Blocks.CALCITE, Blocks.BRICKS, Blocks.NETHER_BRICKS, Blocks.RED_NETHER_BRICKS, Blocks.QUARTZ_BLOCK,
-                        Blocks.PRISMARINE, Blocks.PRISMARINE_BRICKS, Blocks.DARK_PRISMARINE, Blocks.COAL_BLOCK,
-                        Blocks.SMOOTH_STONE, Blocks.FURNACE, Blocks.DISPENSER, Blocks.DROPPER, Blocks.NETHER_BRICK_FENCE,
-                        Blocks.COBBLESTONE_STAIRS, Blocks.STONE_BRICK_STAIRS, Blocks.BRICK_STAIRS,
-                        Blocks.NETHER_BRICK_STAIRS, Blocks.SANDSTONE_STAIRS, Blocks.RED_SANDSTONE_STAIRS,
-                        Blocks.QUARTZ_STAIRS, Blocks.STONE_SLAB, Blocks.SMOOTH_STONE_SLAB, Blocks.SANDSTONE_SLAB,
-                        Blocks.COBBLESTONE_SLAB, Blocks.BRICK_SLAB, Blocks.STONE_BRICK_SLAB, Blocks.NETHER_BRICK_SLAB,
-                        Blocks.QUARTZ_SLAB, Blocks.RED_SANDSTONE_SLAB);
         tag(ModTags.Blocks.TAINT_ROTS_TO_CRUST)
                 .addTag(BlockTags.PLANKS).addTag(BlockTags.WOODEN_FENCES).addTag(BlockTags.WOODEN_SLABS)
                 .addTag(BlockTags.WOODEN_STAIRS).addTag(BlockTags.FENCE_GATES).addTag(BlockTags.WOODEN_DOORS)
@@ -195,11 +158,8 @@ public class ModBlockTagsProvider extends BlockTagsProvider {
                         Blocks.PUMPKIN, Blocks.CARVED_PUMPKIN, Blocks.JACK_O_LANTERN, Blocks.MELON, Blocks.CACTUS,
                         Blocks.SPONGE, Blocks.WET_SPONGE, Blocks.BOOKSHELF, Blocks.CHEST, Blocks.TRAPPED_CHEST,
                         Blocks.CRAFTING_TABLE, Blocks.JUKEBOX, Blocks.NOTE_BLOCK);
-        tag(BlockTags.LOGS).add(ModBlocks.TAINT_LOG.get());
 
-        tag(BlockTags.MINEABLE_WITH_PICKAXE).add(ModBlocks.TAINT_SOIL.get(), ModBlocks.TAINT_CRUST.get(), ModBlocks.TAINT_ROCK.get());
-        tag(BlockTags.MINEABLE_WITH_AXE).add(ModBlocks.TAINT_GEYSER.get());
-        tag(BlockTags.MINEABLE_WITH_AXE).add(ModBlocks.TAINT_LOG.get());
-        tag(BlockTags.MINEABLE_WITH_HOE).add(ModBlocks.TAINT_FIBRE.get(), ModBlocks.TAINT_FEATURE.get());
+        tag(BlockTags.MINEABLE_WITH_PICKAXE).add(ModBlocks.TAINT_SOIL.get(), ModBlocks.TAINT_CRUST.get());
+        tag(BlockTags.MINEABLE_WITH_HOE).add(ModBlocks.TAINT_FIBRE.get());
     }
 }

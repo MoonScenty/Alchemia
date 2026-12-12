@@ -41,19 +41,7 @@ public class ModDataComponents {
                     .networkSynchronized(net.minecraft.core.GlobalPos.STREAM_CODEC)
                     .build());
 
-    public static final DeferredHolder<DataComponentType<?>,
-            DataComponentType<me.moonscenty.alchemia.golem.GolemDesign>> GOLEM_DESIGN = COMPONENTS.register(
-                    "golem_design",
-                    () -> DataComponentType.<me.moonscenty.alchemia.golem.GolemDesign>builder()
-                            .persistent(me.moonscenty.alchemia.golem.GolemDesign.CODEC)
-                            .networkSynchronized(me.moonscenty.alchemia.golem.GolemDesign.STREAM_CODEC)
-                            .build());
 
-    public static final DeferredHolder<DataComponentType<?>, DataComponentType<Integer>> GOLEM_XP =
-            COMPONENTS.register("golem_xp", () -> DataComponentType.<Integer>builder()
-                    .persistent(Codec.INT)
-                    .networkSynchronized(ByteBufCodecs.VAR_INT)
-                    .build());
 
     public static final DeferredHolder<DataComponentType<?>, DataComponentType<Integer>> AURA_SHOWN =
             COMPONENTS.register("aura_shown", () -> DataComponentType.<Integer>builder()

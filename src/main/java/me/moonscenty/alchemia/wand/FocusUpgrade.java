@@ -35,10 +35,7 @@ public enum FocusUpgrade implements StringRepresentable {
     NIGHTSHADE("nightshade", () -> AspectList.of(ModAspects.LIFE, 1).add(ModAspects.FLUX, 1)
             .add(ModAspects.ENERGY, 1)),
     SEEKER("seeker", () -> AspectList.of(ModAspects.SENSES, 1).add(ModAspects.MIND, 1)),
-    PERSISTENT("persistent", () -> AspectList.of(ModAspects.PROTECT, 1).add(ModAspects.AVERSION, 1)
-            .add(ModAspects.ENERGY, 1)),
-    DOWSING("dowsing", () -> AspectList.of(ModAspects.CRAFT, 1)),
-    STICKY("sticky", () -> AspectList.of(ModAspects.TRAP, 1));
+    DOWSING("dowsing", () -> AspectList.of(ModAspects.CRAFT, 1));
 
     public static final Codec<FocusUpgrade> CODEC = StringRepresentable.fromEnum(FocusUpgrade::values);
     public static final StreamCodec<io.netty.buffer.ByteBuf, FocusUpgrade> STREAM_CODEC =

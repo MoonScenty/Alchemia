@@ -6,8 +6,6 @@ import me.moonscenty.alchemia.aspect.Aspects;
 import me.moonscenty.alchemia.block.EssentiaSmelterBlock;
 import me.moonscenty.alchemia.essentia.EssentiaHolder;
 import me.moonscenty.alchemia.aura.AuraHandler;
-import me.moonscenty.alchemia.block.SmelterAuxBlock;
-import me.moonscenty.alchemia.block.SmelterVentBlock;
 import me.moonscenty.alchemia.registry.ModAspects;
 import me.moonscenty.alchemia.menu.EssentiaSmelterMenu;
 import me.moonscenty.alchemia.registry.ModBlockEntities;
@@ -53,8 +51,6 @@ public class EssentiaSmelterBlockEntity extends SyncedBlockEntity implements Wor
     // flux is kept two thirds as often as other aspects (original)
     private static final float FLUX_KEPT = 0.66F;
     // chance per vent, tried in turn
-    private static final float VENT_CATCHES = 0.333F;
-    public static final int VENTED = 1;
 
     private final NonNullList<ItemStack> contents = NonNullList.withSize(2, ItemStack.EMPTY);
     private AspectList held = AspectList.EMPTY;
@@ -152,13 +148,6 @@ public class EssentiaSmelterBlockEntity extends SyncedBlockEntity implements Wor
         }
         counter = 0;
         pourUp(level, pos);
-        for (Direction side : SmelterAuxBlock.SIDES) {
-            BlockState beside = level.getBlockState(pos.relative(side));
-            if (beside.getBlock() instanceof SmelterAuxBlock
-                    && beside.getValue(SmelterAuxBlock.FACING) == side.getOpposite()) {
-                pourUp(level, pos.relative(side));
-            }
-        }
     }
 
     private void pourUp(Level level, BlockPos from) {
@@ -223,29 +212,10 @@ public class EssentiaSmelterBlockEntity extends SyncedBlockEntity implements Wor
                 }
             }
         }
-        int polluting = 0;
-        for (int point = 0; point < lost; point++) {
-            if (!vented()) {
-                polluting++;
-            }
-        }
-        if (polluting > 0) {
-            AuraHandler.add(level, worldPosition, ModAspects.FLUX, polluting);
+        if (lost > 0) {
+            AuraHandler.add(level, worldPosition, ModAspects.FLUX, lost);
         }
         return kept;
-    }
-
-    private boolean vented() {
-        for (Direction side : SmelterAuxBlock.SIDES) {
-            BlockState beside = level.getBlockState(worldPosition.relative(side));
-            if (beside.getBlock() instanceof SmelterVentBlock
-                    && beside.getValue(SmelterVentBlock.FACING) == side.getOpposite()
-                    && level.random.nextFloat() < VENT_CATCHES) {
-                level.blockEvent(worldPosition, getBlockState().getBlock(), VENTED, side.get3DDataValue());
-                return true;
-            }
-        }
-        return false;
     }
 
     private int bellows() {

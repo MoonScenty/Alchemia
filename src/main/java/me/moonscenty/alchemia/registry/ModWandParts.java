@@ -65,8 +65,6 @@ public class ModWandParts {
             CAP_ENTRIES.register("iron", () -> new WandCap(1.1F, 0, 1));
     public static final DeferredHolder<WandCap, WandCap> GOLD =
             CAP_ENTRIES.register("gold", () -> new WandCap(1.0F, 0, 3));
-    public static final DeferredHolder<WandCap, WandCap> BRASS =
-            CAP_ENTRIES.register("brass", () -> new WandCap(1.0F, 1, 3));
     public static final DeferredHolder<WandCap, WandCap> THAUMIUM =
             CAP_ENTRIES.register("thaumium", () -> new WandCap(0.9F, 0, 6));
     public static final DeferredHolder<WandCap, WandCap> VOID =

@@ -83,31 +83,6 @@ public class EssentiaSmelterBlock extends BaseEntityBlock {
     }
 
     @Override
-    protected boolean triggerEvent(BlockState state, Level level, BlockPos pos, int id, int param) {
-        if (id != EssentiaSmelterBlockEntity.VENTED) {
-            return super.triggerEvent(state, level, pos, id, param);
-        }
-        if (level.isClientSide) {
-            Direction out = Direction.from3DDataValue(param);
-            RandomSource random = level.random;
-            double x = pos.getX() + 0.5 + out.getStepX();
-            double y = pos.getY() + 0.5;
-            double z = pos.getZ() + 0.5 + out.getStepZ();
-            level.playLocalSound(x, y, z, SoundEvents.FIRE_EXTINGUISH, SoundSource.BLOCKS, 0.25F,
-                    2.6F + (random.nextFloat() - random.nextFloat()) * 0.8F, false);
-            for (int puff = 0; puff < 4; puff++) {
-                level.addParticle(ParticleTypes.SMOKE, x + jitter(random), y + jitter(random), z + jitter(random),
-                        out.getStepX() / 4.0 + jitter(random), jitter(random), out.getStepZ() / 4.0 + jitter(random));
-            }
-        }
-        return true;
-    }
-
-    private static double jitter(RandomSource random) {
-        return 0.1 - random.nextFloat() * 0.2;
-    }
-
-    @Override
     protected MapCodec<EssentiaSmelterBlock> codec() {
         return CODEC;
     }

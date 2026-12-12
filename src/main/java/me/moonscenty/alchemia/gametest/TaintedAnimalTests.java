@@ -6,7 +6,6 @@ import me.moonscenty.alchemia.entity.ThaumicSlime;
 import me.moonscenty.alchemia.entity.TaintCrawler;
 import me.moonscenty.alchemia.entity.TaintedCow;
 import me.moonscenty.alchemia.entity.TaintedCreeper;
-import me.moonscenty.alchemia.entity.TaintedRabbit;
 import me.moonscenty.alchemia.entity.TaintedSheep;
 import me.moonscenty.alchemia.player.effect.ModEffects;
 import me.moonscenty.alchemia.registry.ModBlocks;
@@ -17,7 +16,6 @@ import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.entity.EntityType;
-import net.minecraft.world.entity.animal.Rabbit;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.block.Blocks;
@@ -49,17 +47,6 @@ public class TaintedAnimalTests {
         cow.kill();
         helper.assertTrue(cow.isRemoved(), "the cow is gone");
         helper.assertValueEqual(around(helper, TaintedCow.class).size(), 1, "and a tainted cow stands there");
-        helper.succeed();
-    }
-
-    @GameTest(template = TEMPLATE)
-    public static void aPoisonedRabbitKeepsItsColour(GameTestHelper helper) {
-        var rabbit = poisoned(helper, EntityType.RABBIT);
-        rabbit.setVariant(Rabbit.Variant.GOLD);
-        rabbit.kill();
-        var made = around(helper, TaintedRabbit.class);
-        helper.assertTrue(made.size() == 1 && made.getFirst().getVariant() == Rabbit.Variant.GOLD,
-                "a gold tainted rabbit");
         helper.succeed();
     }
 

@@ -23,15 +23,6 @@ public final class ModCapabilities {
                 (pedestal, side) -> new net.neoforged.neoforge.items.wrapper.InvWrapper(pedestal));
         event.registerBlockEntity(Capabilities.ItemHandler.BLOCK, ModBlockEntities.ARCANE_PEDESTAL.get(),
                 (pedestal, side) -> new OnPedestal(pedestal));
-        event.registerBlockEntity(Capabilities.ItemHandler.BLOCK, ModBlockEntities.AURA_TOTEM.get(),
-                (totem, side) -> new net.neoforged.neoforge.items.wrapper.InvWrapper(totem));
-        event.registerBlock(Capabilities.ItemHandler.BLOCK, (level, pos, state, found, side) -> {
-            net.minecraft.core.BlockPos head = me.moonscenty.alchemia.block.AuraTotemBlock.headOf(level, pos);
-            return head != null && level.getBlockEntity(head)
-                    instanceof me.moonscenty.alchemia.block.entity.AuraTotemBlockEntity totem
-                    ? new IntoTotem(totem) : null;
-        }, ModBlocks.AURA_TOTEM_POLE_INNER.get(), ModBlocks.AURA_TOTEM_POLE_OUTER.get(),
-                ModBlocks.AURA_TOTEM_POLE_PURE.get());
         event.registerBlockEntity(Capabilities.ItemHandler.BLOCK, ModBlockEntities.MIRROR.get(),
                 (mirror, side) -> mirror.essentia() ? null : new IntoMirror(mirror));
         event.registerBlockEntity(Capabilities.FluidHandler.BLOCK, ModBlockEntities.SPA.get(),
@@ -39,17 +30,6 @@ public final class ModCapabilities {
         event.registerBlockEntity(Capabilities.ItemHandler.BLOCK, ModBlockEntities.SPA.get(),
                 (spa, side) -> side == null ? new net.neoforged.neoforge.items.wrapper.InvWrapper(spa)
                         : new net.neoforged.neoforge.items.wrapper.SidedInvWrapper(spa, side));
-    }
-
-    private static final class IntoTotem extends net.neoforged.neoforge.items.wrapper.InvWrapper {
-        IntoTotem(net.minecraft.world.Container totem) {
-            super(totem);
-        }
-
-        @Override
-        public net.minecraft.world.item.ItemStack extractItem(int slot, int amount, boolean simulate) {
-            return net.minecraft.world.item.ItemStack.EMPTY;
-        }
     }
 
     private record CrucibleWater(CrucibleBlockEntity crucible) implements IFluidHandler {

@@ -118,7 +118,6 @@ public class FocusUpgradeTests {
         ItemStack focus = focus("fire");
         Focus plain = FocusUpgrades.tuned(focus);
         helper.assertTrue(plain.perTick(), "a spray of fire is charged by the tick");
-        helper.assertValueEqual(plain.turret().range(), 12.0F, "and reaches twelve");
 
         FocusUpgrades.apply(focus, FocusUpgrade.FIREBALL);
         Focus thrown = FocusUpgrades.tuned(focus);
@@ -126,7 +125,6 @@ public class FocusUpgradeTests {
         helper.assertValueEqual(thrown.cooldown(), 1000, "and waits a second afterwards");
         helper.assertValueEqual(thrown.cost().get(ModAspects.FIRE), 8, "and costs eight fire");
         helper.assertValueEqual(thrown.cost().get(ModAspects.ENTROPY), 8, "and eight entropy");
-        helper.assertValueEqual(thrown.turret().range(), 32.0F, "and reaches the whole way");
         helper.succeed();
     }
 

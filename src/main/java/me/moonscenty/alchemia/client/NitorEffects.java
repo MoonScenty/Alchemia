@@ -6,14 +6,13 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.core.BlockPos;
 import net.minecraft.util.RandomSource;
-import net.minecraft.world.item.DyeColor;
 import net.minecraft.world.level.Level;
 
 public final class NitorEffects {
     private NitorEffects() {
     }
 
-    public static void burn(Level level, BlockPos pos, DyeColor dye) {
+    public static void burn(Level level, BlockPos pos) {
         if (!(level instanceof ClientLevel client)) {
             return;
         }
@@ -22,9 +21,9 @@ public final class NitorEffects {
         double y = pos.getY() + 0.5;
         double z = pos.getZ() + 0.5;
         if (random.nextInt(9 - ParticleBudget.scale(2)) == 0) {
-            int colour = dye.getMapColor().col;
-            add(new GlowWispParticle(client, x, y, z, 0.5F, ClientColours.red(colour),
-                    ClientColours.green(colour), ClientColours.blue(colour), true, -0.025F)
+            // FXWisp type 4
+            add(new GlowWispParticle(client, x, y, z, 0.5F, 0.7F + random.nextFloat() * 0.3F, 0.2F, 0.2F, true,
+                    -0.025F)
                     .towards(pos.getX() + 0.3 + random.nextFloat() * 0.4, y,
                             pos.getZ() + 0.3 + random.nextFloat() * 0.4));
         }

@@ -46,7 +46,7 @@ public class LootBlock extends Block {
     @Override
     protected List<ItemStack> getDrops(BlockState state, LootParams.Builder params) {
         ServerLevel level = params.getLevel();
-        if (PorousStoneBlock.silky(params)) {
+        if (silky(params)) {
             ItemStack whole = new ItemStack(this);
             whole.set(net.minecraft.core.component.DataComponents.BLOCK_STATE,
                     net.minecraft.world.item.component.BlockItemStateProperties.EMPTY.with(RARITY, state));
@@ -69,5 +69,14 @@ public class LootBlock extends Block {
     public static int rollRarity(RandomSource random) {
         float roll = random.nextFloat();
         return roll < 0.1F ? 2 : roll < 0.33F ? 1 : 0;
+    }
+
+    private static boolean silky(LootParams.Builder params) {
+        ItemStack tool = params.getOptionalParameter(
+                net.minecraft.world.level.storage.loot.parameters.LootContextParams.TOOL);
+        return tool != null && !tool.isEmpty() && net.minecraft.world.item.enchantment.EnchantmentHelper
+                .getItemEnchantmentLevel(params.getLevel().registryAccess()
+                        .registryOrThrow(net.minecraft.core.registries.Registries.ENCHANTMENT)
+                        .getHolderOrThrow(net.minecraft.world.item.enchantment.Enchantments.SILK_TOUCH), tool) > 0;
     }
 }

@@ -12,9 +12,6 @@
       "recipe": "alchemia:hungry_chest"
     }
   ],
-  "parents": [
-    "alchemia:golem_wood"
-  ],
   "requirements": {
     "alchemia:desiderium": 3,
     "alchemia:vacuos": 3

@@ -18,7 +18,6 @@ import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.item.ItemEntity;
-import net.minecraft.world.item.DyeColor;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.alchemy.PotionContents;
@@ -94,10 +93,10 @@ public class AspectRuleTests {
     }
 
     @GameTest(template = TEMPLATE)
-    public static void nitorComesOutSingleAndYellow(GameTestHelper helper) {
+    public static void nitorComesOutSingle(GameTestHelper helper) {
         var made = helper.getLevel().getRecipeManager().byKey(Alchemia.id("nitor")).orElseThrow();
         ItemStack result = made.value().getResultItem(helper.getLevel().registryAccess());
-        helper.assertTrue(result.is(ModBlocks.NITOR.get(DyeColor.YELLOW).get().asItem()), "yellow, found " + result);
+        helper.assertTrue(result.is(ModBlocks.NITOR.get().asItem()), "nitor, found " + result);
         helper.assertValueEqual(result.getCount(), 1, "one at a time");
         helper.succeed();
     }

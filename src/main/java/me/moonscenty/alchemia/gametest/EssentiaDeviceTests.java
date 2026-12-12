@@ -76,7 +76,7 @@ public class EssentiaDeviceTests {
     @GameTest(template = TEMPLATE, timeoutTicks = 400)
     public static void aThaumatoriumMakesWhatItIsToldInto(GameTestHelper helper) {
         BlockPos crucible = new BlockPos(2, 2, 2);
-        helper.setBlock(crucible.below(), ModBlocks.NITOR.get(net.minecraft.world.item.DyeColor.WHITE).get());
+        helper.setBlock(crucible.below(), ModBlocks.NITOR.get());
         helper.setBlock(crucible, ModBlocks.CRUCIBLE.get());
         var made = ModBlocks.THAUMATORIUM.get().defaultBlockState()
                 .setValue(me.moonscenty.alchemia.block.ThaumatoriumBlock.FACING, Direction.EAST);

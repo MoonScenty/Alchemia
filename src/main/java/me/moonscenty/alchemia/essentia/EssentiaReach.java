@@ -15,7 +15,7 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.phys.Vec3;
 
-// Pipeless essentia draw for the matrix and similar; braced jars are skipped.
+// Pipeless essentia draw for the matrix and similar.
 public final class EssentiaReach {
     private EssentiaReach() {
     }
@@ -53,9 +53,7 @@ public final class EssentiaReach {
                     continue;
                 }
                 for (BlockEntity holding : level.getChunk(chunkX, chunkZ).getBlockEntities().values()) {
-                    // a braced jar is held back from every pipeless draw and fill, and from nothing else [TileJarFillable.isBlocked]
-                    if (holding instanceof EssentiaHolder && holding.getBlockPos().distSqr(from) <= reach
-                            && !(holding instanceof me.moonscenty.alchemia.block.entity.JarBlockEntity jar && jar.braced())) {
+                    if (holding instanceof EssentiaHolder && holding.getBlockPos().distSqr(from) <= reach) {
                         found.add(holding);
                     }
                 }

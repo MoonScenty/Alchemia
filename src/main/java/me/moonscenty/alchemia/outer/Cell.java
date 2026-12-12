@@ -16,8 +16,6 @@ public final class Cell {
     public static final int KEY_ROOM = 6;
     public static final int NEST = 7;
     public static final int LIBRARY = 8;
-    public static final int TURRET = 9;
-    public static final int TURRET_PASSAGE = 10;
     public static final int PASSAGE_ROOM = 11;
     public static final int CRUSTED = 12;
     public static final int PUNCTURED = 21;

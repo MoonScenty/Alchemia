@@ -12,7 +12,6 @@ import net.minecraft.world.entity.animal.Animal;
 import net.minecraft.world.entity.animal.Chicken;
 import net.minecraft.world.entity.animal.Cow;
 import net.minecraft.world.entity.animal.Pig;
-import net.minecraft.world.entity.animal.Rabbit;
 import net.minecraft.world.entity.animal.Sheep;
 import net.minecraft.world.entity.monster.Creeper;
 import net.minecraft.world.entity.npc.Villager;
@@ -30,7 +29,7 @@ public final class TaintConversion {
     public static void onDeath(LivingDeathEvent event) {
         LivingEntity dead = event.getEntity();
         if (!(dead.level() instanceof ServerLevel level) || dead instanceof TaintedMob || dead instanceof AbstractGolem
-                || dead instanceof Autocaster || !dead.hasEffect(ModEffects.TAINT_POISON)) {
+                || !dead.hasEffect(ModEffects.TAINT_POISON)) {
             return;
         }
         Mob made = madeOver(level, dead);
@@ -76,11 +75,6 @@ public final class TaintConversion {
         }
         if (dead instanceof Villager) {
             return new TaintedVillager(level);
-        }
-        if (dead instanceof Rabbit rabbit) {
-            TaintedRabbit tainted = new TaintedRabbit(level);
-            tainted.setVariant(rabbit.getVariant());
-            return tainted;
         }
         return null;
     }

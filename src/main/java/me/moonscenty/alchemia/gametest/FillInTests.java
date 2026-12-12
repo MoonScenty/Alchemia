@@ -63,8 +63,6 @@ public class FillInTests {
                 .allMatch(holder -> holder.value().ring().stream().map(Ingredient::getItems)
                         .anyMatch(items -> items.length > 0 && items[0].is(ModItems.KNOWLEDGE_FRAGMENT.get())));
         helper.assertTrue(fragment, "every enchanting ring has a knowledge fragment");
-        helper.assertTrue(me.moonscenty.alchemia.item.bauble.Recharging.chargeable(
-                new ItemStack(ModItems.VERDANT_HEART.get())), "a verdant heart goes on the pedestal");
         helper.succeed();
     }
 }

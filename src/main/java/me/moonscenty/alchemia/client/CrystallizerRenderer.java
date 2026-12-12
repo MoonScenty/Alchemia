@@ -26,6 +26,7 @@ public class CrystallizerRenderer implements BlockEntityRenderer<CrystallizerBlo
     private static final int GLOW_RANGE = 150;
 
     private static final LegacyCached<LegacyMesh> BODY_MESH = LegacyCached.flippedMesh(LegacyAssets.CRYSTALLIZER_MESH);
+    private static final LegacyCached<LegacyMesh> RELAY = LegacyCached.flippedMesh(LegacyAssets.RELAY_MESH);
 
     public CrystallizerRenderer(BlockEntityRendererProvider.Context context) {
     }
@@ -41,7 +42,7 @@ public class CrystallizerRenderer implements BlockEntityRenderer<CrystallizerBlo
     static void draw(PoseStack pose, MultiBufferSource buffers, Direction facing, float spin, int tint, float age,
             int light, int overlay) {
         LegacyMesh body = BODY_MESH.get();
-        LegacyMesh relay = ChargerRenderer.RELAY.get();
+        LegacyMesh relay = RELAY.get();
         if (body == null || relay == null) {
             return;
         }

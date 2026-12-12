@@ -1,9 +1,6 @@
 {
   "type": "alchemia:arcane_shaped",
   "key": {
-    "B": {
-      "item": "alchemia:brass_plate"
-    },
     "C": {
       "item": "alchemia:crucible"
     },
@@ -11,11 +8,11 @@
       "item": "minecraft:furnace"
     },
     "S": {
-      "tag": "c:cobblestones"
+      "item": "alchemia:arcane_stone"
     }
   },
   "pattern": [
-    "BCB",
+    "SCS",
     "SFS",
     "SSS"
   ],

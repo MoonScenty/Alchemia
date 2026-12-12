@@ -1417,10 +1417,22 @@ python tools/remap_tiny.py legacymappings/mappings tc4/decompiled/thaumcraft tc4
       - TC4에 없는 것은 대신 그리지 않는다: 오염 구름 연기 덩이, 오염 입자(Taint Crawler·주입 실패), 날아다니는 Golem 연기, TC4 시트에 그림이 없는 Golem 감정 셋(STAYS·RANKS_UP·6).
       - 이제 `particles2.png`는 쓰지 않아 가져오지 않는다.
     - 맞는 것으로 확인: 효과 아이콘 9칸, Arcane Stone(메타 6 `pedestal_top`, 7 `arcane_stone`), Ancient Stone·Rock·Eldritch 돌 그림, 연금 화로·받침대·스파 면, 장신구·자원·장비 아이콘 전부, 모델 생성자 인자(Taintacle 10/6/14, Cube 0/32, 갑옷 1.0/0.5).
+- [x] **TC5에만 있는 기능 걷어내기** (2026-12-13). 원칙: TC4에 없는 것은 구현하지 않는다(PORTING_CONVENTIONS). 우리 블록·아이템·엔티티·연구를 TC4 `en_US.lang` 이름과 `ConfigBlocks`·`ConfigItems`·`ConfigEntities`·`ConfigRecipes`·`ConfigResearch`로 대조해 뽑았고, 레지스트리·데이터 생성·그림 매핑·게임테스트에서 함께 지웠다.
+  - [x] Golem 체계(TC5식 설계·봉인·특성): Golem·Golem Press·Golemancer's Bell·Clockwork/Biothaumic Mind·봉인 16종·Golem Dart, 철·타우미움·공허 판과 톱니, Golemancy 연구 탭과 그 연구 전부. TC4 Golem(코어·업그레이드)은 2단계에서 새로 짓는다.
+  - [x] 포탑·자동 시전기: Automated Crossbow·Advanced Automated Crossbow·Aggression/Vision Module·Autocaster·Ancient Autocaster(Outer Lands 포탑 방 포함).
+  - [x] 놋쇠: 놋쇠 블록·주괴·조각, Brass Wand Cap. Goggles·Thaumostatic Harness 수리 재료는 TC4대로 금 주괴.
+  - [x] TC5 장치: Aura Totem 5종, Thaumic Dioptra, Arcane Pattern Crafter, Redstone Relay, Everfull Urn, Essentia Transfuser 2종, Essentia Input/Output, Infusion Cost/Speed Stone, Ancient·Eldritch 주입 기둥과 받침대, Arcane Workbench Charger, Thaumium·Void Metal Essentia Smelter, Auxiliary Slurry Pump, Auxiliary Venting Port, Jar Brace, Node Magnet.
+  - [x] TC5 장식: 색 Nitor 16종(TC4는 Nitor 하나), Porous Stone, Block of Void Metal, Stone Table, Arcane Stone(벽돌 아닌) 반 블록·계단, Eldritch Stone 반 블록·계단.
+  - [x] TC5 오염: Taint Cloud와 플럭스 비, Flux Lightning, Degraded Taint Dust·Swollen Taint·Taint Geyser·Taintwood Log·Tainted Rock·Ambient Grass, Flux Crystal·Flux Shard, Tainted Rabbit. 굶은 Taint Soil은 TC4대로 흙, Taint Crust는 Flux Goo가 된다.
+  - [x] 그 밖의 TC5 것: Fancy Amulet/Belt/Ring, Verdant Heart Band, 포커스 Builder·Grappler·Vis Shard와 그 발사체·업그레이드(Persistent, Sticky), Morphic Resonator, Mutton/Rabbit Nugget, Lesser Crimson Portal(월드 생성·뒤틀림 사건·Outer Lands 방), 결정 재배(Crystal Farmer).
+  - 남긴 것 중 TC5 재료를 쓰던 레시피는 TC4 재료로 바꿨다: Focal Manipulator, Levitator, Arcane Ear, Spa, Essentia Smelter, Arcane Bore와 받침, Centrifuge, Crystallizer, Alembic, Void Robes, Fortress Ring, Thaumostatic Harness, Sanity Checker, Goggles, Arcane Pedestal, Mnemonic Matrix(Zombie Brain). Mundane Amulet/Ring/Belt는 TC4 재료(금)로 둔다. 상 비용은 아직 TC5 값이다.
+  - 걷어내며 빈 TC4 자리(2단계에서 채운다): Focus of Warding, 구리·은 완드 마개, Shard 여섯으로 Crystal Cluster 만드는 레시피(연구 ORE), Advanced Alchemical Furnace(연구 ADVALCHEMYFURNACE — 그때까지 Advanced Alchemical Construct는 레시피가 없다), Node in a Jar(연구 NODEPRESERVE — 그때까지 Node Stabilizer는 부모가 없다), 뒤틀림 사건 81~84의 연구 주기, Outer Lands 미로(지금은 TC5식 방 배치에서 TC5 것만 뺐다).
+  - TC4에 있지만 TC5 방식으로 짜여 있어 지우지 않고 TC4 방식으로 바꿀 체계(2단계): 청크 오라의 비스·플럭스(TC4는 노드에서만 비스를 얻는다), 상 목록(TC5 `aversio`·`praemunio`·`desiderium`이 있고 TC4 상 몇이 없다).
+  - 원본 둘 다에 없는 1.21용 적응은 그대로 두고 따로 정한다: 심층암 광석, Raw Cinnabar, Node Placer.
 - [ ] **2단계: 빈 것 채우기**
-  - TC5 JSON 블록 모양을 쓰던 블록(Research Table, Arcane Workbench, Crucible, 받침대, 양초, 램프, Arcane Ear, Focal Manipulator, Infernal Furnace, Mnemonic Matrix, 탁자, 제련로 보조 장치 등): TC4 렌더러·블록 그림(`lamp_side/top`, `arcaneear*`, `crucible1~6`, `pipe_*`, `pedestal_*`, `metalbase` …)을 보고 우리 JSON을 새로 짓는다.
+  - TC5 JSON 블록 모양을 쓰던 블록(Research Table, Arcane Workbench, Crucible, 받침대, 양초, 램프, Arcane Ear, Focal Manipulator, Infernal Furnace, Mnemonic Matrix, 탁자 등): TC4 렌더러·블록 그림(`lamp_side/top`, `arcaneear*`, `crucible1~6`, `pipe_*`, `pedestal_*`, `metalbase` …)을 보고 우리 JSON을 새로 짓는다.
   - TC4가 코드로 그리던 것: 밸브 고리(밸브 그림을 두께 있게, 지금은 막대만 그린다), Research Table 몸체(TC4는 두 칸짜리라 지금은 잉크병·두루마리만), 완드·지팡이·관·결정 메시.
-  - TC4에 없는 TC5 기능의 그림: 골렘·봉인·포탑·노드 자석·Aura Totem·Pattern Crafter·Dioptra·Levitator·Redstone Relay·Water Jug·Recharge Pedestal, 놋쇠·판·톱니, 양고기·토끼 조각, 화려한 장신구, Verdant Heart, 깃발 아이템, 오염 통나무·바위·성장·구체·간헐천, 타우미움·공허 제련로, 고대·엘드리치 주입 행렬과 기둥, Eldritch Lock, 번개 고리, 상 3종(aversio, praemunio, desiderium), 포커스 3종(builder, grapple, shard)과 업그레이드 2종(persistent, sticky). 게임플레이를 TC4로 옮기며 없앨지 남길지 정한다.
+  - TC4 그림이 없는 것: Levitator·Recharge Pedestal, 깃발 아이템, 오염 성장, Eldritch Lock, 번개 고리, 상 3종(aversio, praemunio, desiderium). 게임플레이를 TC4로 옮기며 맞춘다.
   - 배치가 TC5와 다른 시트: Research Table 화면(`guiresearchtable2`), 연구 목록(`gui_research`), `hud`, 주입 행렬. 화면에서 보고 좌표를 맞춘다.
   - `nodes.png` 7줄(ASTRAL)은 TC4에 없다.
   - 동작 차이: Ancient Rock은 TC4가 위치로 2×2를 깐다(지금은 무작위). Greatwood 잎은 TC4가 바이옴 잎 색을 섞는다(지금은 기본 잎 색). Runed Stone은 `es_5~es_8` 넷 중 하나(지금은 셋). Eldritch Lock은 앞면 `deco_2`·나머지 `deco_3`. 결정은 파편과 같은 `BlockCustomOreItem.colors`를 쓴다.

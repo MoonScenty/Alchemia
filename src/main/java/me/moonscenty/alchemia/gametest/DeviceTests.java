@@ -3,7 +3,6 @@ package me.moonscenty.alchemia.gametest;
 import me.moonscenty.alchemia.Alchemia;
 import me.moonscenty.alchemia.block.BellowsBlock;
 import me.moonscenty.alchemia.block.entity.BellowsBlockEntity;
-import me.moonscenty.alchemia.crafting.InfusionRecipe;
 import me.moonscenty.alchemia.registry.ModBlocks;
 import me.moonscenty.alchemia.registry.ModItems;
 import net.minecraft.core.BlockPos;
@@ -203,30 +202,6 @@ public class DeviceTests {
         });
     }
 
-    @GameTest(template = TEMPLATE, timeoutTicks = 400)
-    public static void theUrnFillsWhatIsRoundIt(GameTestHelper helper) {
-        BlockPos jugAt = new BlockPos(3, 2, 3);
-        helper.setBlock(jugAt, ModBlocks.WATER_JUG.get());
-        BlockPos potAt = jugAt.east();
-        helper.setBlock(potAt, ModBlocks.CRUCIBLE.get());
-        var jug = (me.moonscenty.alchemia.block.entity.WaterJugBlockEntity) helper.getBlockEntity(jugAt);
-
-        var player = helper.makeMockPlayer(net.minecraft.world.level.GameType.SURVIVAL);
-        player.setItemInHand(net.minecraft.world.InteractionHand.MAIN_HAND,
-                new ItemStack(net.minecraft.world.item.Items.BUCKET));
-        helper.useBlock(jugAt, player);
-        helper.assertTrue(player.getMainHandItem().is(net.minecraft.world.item.Items.WATER_BUCKET),
-                "the bucket came away full");
-
-        // fill it directly rather than waiting on the test plot's air
-        jug.drawn(-3 * me.moonscenty.alchemia.block.entity.WaterJugBlockEntity.FILL);
-        helper.runAfterDelay(380, () -> {
-            var pot = (me.moonscenty.alchemia.block.entity.CrucibleBlockEntity) helper.getBlockEntity(potAt);
-            helper.assertTrue(pot.water() > 0, "and the crucible has water in it");
-            helper.succeed();
-        });
-    }
-
     @GameTest(template = TEMPLATE, timeoutTicks = 100)
     public static void aLevitatorLiftsWhatIsOverIt(GameTestHelper helper) {
         BlockPos at = new BlockPos(3, 2, 3);
@@ -261,62 +236,6 @@ public class DeviceTests {
             helper.assertValueEqual(levitator.reach(), 2, "it reaches the two blocks below the stone");
             helper.succeed();
         });
-    }
-
-    private static BlockState relay(Direction facing, int in, int out) {
-        return ModBlocks.REDSTONE_RELAY.get().defaultBlockState()
-                .setValue(me.moonscenty.alchemia.block.RedstoneRelayBlock.FACING, facing)
-                .setValue(me.moonscenty.alchemia.block.RedstoneRelayBlock.IN, in)
-                .setValue(me.moonscenty.alchemia.block.RedstoneRelayBlock.OUT, out);
-    }
-
-    @GameTest(template = TEMPLATE, timeoutTicks = 100)
-    public static void aRelayAnswersAtItsThreshold(GameTestHelper helper) {
-        BlockPos asksTooMuch = relayLane(helper, 3, 15);
-        BlockPos asksEnough = relayLane(helper, 6, 14);
-        helper.runAfterDelay(6, () -> {
-            helper.assertBlockProperty(asksTooMuch, me.moonscenty.alchemia.block.RedstoneRelayBlock.POWERED, false);
-            helper.assertBlockProperty(asksTooMuch.south(), net.minecraft.world.level.block.RedStoneWireBlock.POWER, 0);
-            helper.assertBlockProperty(asksEnough, me.moonscenty.alchemia.block.RedstoneRelayBlock.POWERED, true);
-            helper.assertBlockProperty(asksEnough.south(), net.minecraft.world.level.block.RedStoneWireBlock.POWER, 6);
-            helper.succeed();
-        });
-    }
-
-    private static BlockPos relayLane(GameTestHelper helper, int x, int asks) {
-        for (int z = 0; z <= 4; z++) {
-            helper.setBlock(new BlockPos(x, 1, z), Blocks.STONE);
-        }
-        BlockPos at = new BlockPos(x, 2, 3);
-        helper.setBlock(at, relay(Direction.NORTH, asks, 6));
-        helper.setBlock(at.south(), Blocks.REDSTONE_WIRE);
-        helper.setBlock(new BlockPos(x, 2, 0), Blocks.REDSTONE_BLOCK);
-        helper.setBlock(new BlockPos(x, 2, 1), Blocks.REDSTONE_WIRE);
-        helper.setBlock(new BlockPos(x, 2, 2), Blocks.REDSTONE_WIRE);
-        return at;
-    }
-
-    @GameTest(template = TEMPLATE)
-    public static void aRelaysTogglesStep(GameTestHelper helper) {
-        BlockPos at = new BlockPos(3, 2, 3);
-        helper.setBlock(at.below(), Blocks.STONE);
-        helper.setBlock(at, relay(Direction.SOUTH, 1, 15));
-        BlockPos where = helper.absolutePos(at);
-        var player = helper.makeMockPlayer(net.minecraft.world.level.GameType.CREATIVE);
-        click(helper, at, player, where.getCenter().add(0.0, -0.3, 0.25));
-        helper.assertBlockProperty(at, me.moonscenty.alchemia.block.RedstoneRelayBlock.IN, 2);
-        click(helper, at, player, where.getCenter().add(-0.25, -0.3, -0.25));
-        helper.assertBlockProperty(at, me.moonscenty.alchemia.block.RedstoneRelayBlock.OUT, 1);
-        click(helper, at, player, where.getCenter().add(0.25, -0.3, 0.0));
-        helper.assertBlockProperty(at, me.moonscenty.alchemia.block.RedstoneRelayBlock.IN, 2);
-        helper.assertBlockProperty(at, me.moonscenty.alchemia.block.RedstoneRelayBlock.OUT, 1);
-        helper.succeed();
-    }
-
-    private static void click(GameTestHelper helper, BlockPos at, net.minecraft.world.entity.player.Player player,
-            net.minecraft.world.phys.Vec3 hit) {
-        helper.useBlock(at, player, new net.minecraft.world.phys.BlockHitResult(hit, Direction.UP,
-                helper.absolutePos(at), false));
     }
 
     @GameTest(template = TEMPLATE, timeoutTicks = 100)
@@ -487,115 +406,4 @@ public class DeviceTests {
         helper.succeed();
     }
 
-    @GameTest(template = TEMPLATE)
-    public static void aDioptraReadsTheAura(GameTestHelper helper) {
-        BlockPos at = new BlockPos(3, 2, 3);
-        aura(helper, at, 75, 0);
-        helper.setBlock(at, ModBlocks.DIOPTRA.get());
-        var player = helper.makeMockPlayer(net.minecraft.world.level.GameType.SURVIVAL);
-        player.setItemInHand(net.minecraft.world.InteractionHand.MAIN_HAND,
-                new ItemStack(ModItems.SHARDS.get(me.moonscenty.alchemia.block.CrystalType.AIR).get()));
-        BlockPos where = helper.absolutePos(at);
-        helper.useBlock(at, player, new net.minecraft.world.phys.BlockHitResult(where.getCenter().add(0, 0.5, 0),
-                Direction.UP, where, false));
-        var dioptra = (me.moonscenty.alchemia.block.entity.DioptraBlockEntity) helper.getBlockEntity(at);
-        helper.assertValueEqual(dioptra.tuning(), 1, "tuned to aer");
-        helper.assertTrue(player.getMainHandItem().isEmpty(), "the shard went in");
-        dioptra.read(helper.getLevel());
-        int middle = me.moonscenty.alchemia.block.entity.DioptraBlockEntity.MIDDLE;
-        helper.assertValueEqual(dioptra.amount(middle, middle), 50, "seventy-five is half of half again a hundred");
-        helper.assertValueEqual(dioptra.signal(), 7, "and a comparator reads it as seven");
-        helper.useBlock(at, player, new net.minecraft.world.phys.BlockHitResult(where.getCenter().add(0, 0.5, 0),
-                Direction.UP, where, false));
-        helper.assertValueEqual(dioptra.tuning(), -1, "an empty hand takes the shard out");
-        helper.assertTrue(player.getInventory().countItem(
-                ModItems.SHARDS.get(me.moonscenty.alchemia.block.CrystalType.AIR).get()) == 1, "and gets it back");
-        helper.succeed();
-    }
-
-    @GameTest(template = TEMPLATE)
-    public static void aTotemCountsItsPoles(GameTestHelper helper) {
-        BlockPos at = new BlockPos(3, 8, 3);
-        helper.setBlock(at.below(1), ModBlocks.AURA_TOTEM_POLE_INNER.get());
-        helper.setBlock(at.below(2), ModBlocks.AURA_TOTEM_POLE_OUTER.get());
-        helper.setBlock(at.below(3), ModBlocks.AURA_TOTEM_POLE_OUTER.get());
-        helper.setBlock(at.below(4), ModBlocks.AURA_TOTEM_POLE_PURE.get());
-        helper.setBlock(at.below(5), ModBlocks.AURA_TOTEM_POLE_INNER.get());
-        helper.setBlock(at.below(6), ModBlocks.AURA_TOTEM_POLE_INNER.get());
-        helper.setBlock(at, ModBlocks.AURA_TOTEM_PUSH.get());
-        var totem = (me.moonscenty.alchemia.block.entity.AuraTotemBlockEntity) helper.getBlockEntity(at);
-        totem.countPoles();
-        helper.assertValueEqual(totem.inner(), 2, "two inner poles in the first five");
-        helper.assertValueEqual(totem.outer(), 2, "two outer");
-        helper.assertValueEqual(totem.pure(), 1, "one stabilising, and the sixth not counted");
-        helper.assertValueEqual(totem.every(), 6, "a step every six ticks");
-        helper.succeed();
-    }
-
-    @GameTest(template = TEMPLATE)
-    public static void aPoleFeedsItsTotem(GameTestHelper helper) {
-        BlockPos at = new BlockPos(3, 3, 3);
-        helper.setBlock(at.below(), ModBlocks.AURA_TOTEM_POLE_INNER.get());
-        helper.setBlock(at, ModBlocks.AURA_TOTEM_PULL.get());
-        var pole = helper.getLevel().getCapability(net.neoforged.neoforge.capabilities.Capabilities.ItemHandler.BLOCK,
-                helper.absolutePos(at.below()), Direction.NORTH);
-        helper.assertTrue(pole != null, "the pole takes things");
-        ItemStack left = pole.insertItem(0, new ItemStack(ModItems.BALANCED_SHARD.get(), 2), false);
-        helper.assertTrue(left.isEmpty(), "both shards went in");
-        var totem = (me.moonscenty.alchemia.block.entity.AuraTotemBlockEntity) helper.getBlockEntity(at);
-        helper.assertValueEqual(totem.getItem(0).getCount(), 2, "into the totem");
-        helper.assertTrue(pole.extractItem(0, 1, false).isEmpty(), "and none come out through the pole");
-        helper.assertTrue(pole.insertItem(0, new ItemStack(net.minecraft.world.item.Items.DIRT), false).getCount()
-                == 1, "and nothing but shards goes in");
-        helper.succeed();
-    }
-
-    @GameTest(template = TEMPLATE)
-    public static void aDispersalTotemMovesVisOut(GameTestHelper helper) {
-        BlockPos at = new BlockPos(3, 2, 3);
-        aura(helper, at, 100, 0);
-        helper.setBlock(at, ModBlocks.AURA_TOTEM_PUSH.get());
-        var totem = (me.moonscenty.alchemia.block.entity.AuraTotemBlockEntity) helper.getBlockEntity(at);
-        totem.setItem(0, new ItemStack(ModItems.SHARDS.get(me.moonscenty.alchemia.block.CrystalType.AIR).get()));
-        BlockPos where = helper.absolutePos(at);
-        BlockState state = helper.getLevel().getBlockState(where);
-        for (int tick = 0; tick < 10 * 21; tick++) {
-            me.moonscenty.alchemia.block.entity.AuraTotemBlockEntity.tick(helper.getLevel(), where, state, totem);
-        }
-        helper.assertTrue(totem.getItem(0).isEmpty(), "the shard was burnt");
-        helper.assertValueEqual(totem.tuning(), 1, "tuned to aer");
-        helper.assertValueEqual(totem.time(), me.moonscenty.alchemia.block.entity.AuraTotemBlockEntity.LASTS - 20,
-                "twenty steps taken of it");
-        int left = me.moonscenty.alchemia.aura.AuraHandler.get(helper.getLevel(), where,
-                me.moonscenty.alchemia.registry.ModAspects.AIR);
-        helper.assertValueEqual(left, 80, "a point of aer gone from its chunk each step");
-        helper.succeed();
-    }
-
-    @GameTest(template = TEMPLATE)
-    public static void totemsTakeAWispsEssence(GameTestHelper helper) {
-        for (String name : new String[] {"aura_totem_push", "aura_totem_pull"}) {
-            var recipe = (InfusionRecipe) helper.getLevel().getRecipeManager().byKey(Alchemia.id(name))
-                    .orElseThrow().value();
-            var fire = me.moonscenty.alchemia.item.WispyEssenceItem.of(me.moonscenty.alchemia.registry.ModAspects.FIRE);
-            helper.assertTrue(recipe.ring().stream().anyMatch(part -> part.test(fire)), name + " takes it");
-        }
-        helper.succeed();
-    }
-
-    @GameTest(template = TEMPLATE)
-    public static void theAutocasterIsBuiltOfItsOwnParts(GameTestHelper helper) {
-        var recipe = helper.getLevel().getRecipeManager().byKey(Alchemia.id("autocaster")).orElseThrow();
-        InfusionRecipe infusion = (InfusionRecipe) recipe.value();
-        helper.assertTrue(infusion.central().test(new ItemStack(ModItems.BIOTHAUMIC_MIND.get())),
-                "a biothaumic mind at the middle");
-        helper.assertTrue(infusion.ring().stream().anyMatch(part ->
-                part.test(new ItemStack(ModItems.MORPHIC_RESONATOR.get()))), "and a resonator round it");
-
-        var crusher = (InfusionRecipe) helper.getLevel().getRecipeManager()
-                .byKey(Alchemia.id("primal_crusher")).orElseThrow().value();
-        helper.assertValueEqual(crusher.ring().stream().filter(part ->
-                part.test(new ItemStack(ModItems.PRIMAL_CHARM.get()))).count(), 2L, "two charms in the crusher's");
-        helper.succeed();
-    }
 }

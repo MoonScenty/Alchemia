@@ -5,7 +5,7 @@
       "conditions": {
         "items": [
           {
-            "items": "#c:nuggets/brass"
+            "items": "minecraft:gold_nugget"
           }
         ]
       },

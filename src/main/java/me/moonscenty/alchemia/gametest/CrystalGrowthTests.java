@@ -104,19 +104,6 @@ public class CrystalGrowthTests {
     }
 
     @GameTest(template = TEMPLATE)
-    public static void aLandThickWithFluxSoursItsCrystals(GameTestHelper helper) {
-        plant(helper, crystal(2, 1));
-        land(helper, BASE, BASE / 2, BASE);
-
-        tickHard(helper, 4L);
-
-        BlockState now = helper.getBlockState(CRYSTAL);
-        helper.assertTrue(now.is(ModBlocks.CRYSTALS.get(CrystalType.FLUX).get()), "the crystal should have turned to flux");
-        helper.assertTrue(now.getValue(CrystalBlock.AGE) == 2, "and kept its size in the turning");
-        helper.succeed();
-    }
-
-    @GameTest(template = TEMPLATE)
     public static void laterGenerationsStopShorter(GameTestHelper helper) {
         BlockPos anywhere = new BlockPos(7, 9, 11);
         int first = CrystalGrowth.fullGrown(anywhere, 1);

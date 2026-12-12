@@ -31,7 +31,6 @@ public class AuraTicker {
     // ticks per full pass over the loaded chunks (the original's half second)
     private static final int ROUND = 10;
     // at most one flux event per dimension this often
-    private static final int TROUBLE_EVERY = 20;
     private static final int LEAST_GAP = AuraGeneration.BASE / 20;
     private static final int MOST_GAP = AuraGeneration.BASE / 5;
     private static final float FLUX_RELUCTANCE = 0.66F;
@@ -48,7 +47,6 @@ public class AuraTicker {
     private static final Map<ResourceKey<Level>, List<ChunkPos>> LOADED = new HashMap<>();
     private static final Map<ResourceKey<Level>, Map<ChunkPos, AspectList>> OWED = new HashMap<>();
     // the latest chunk to brew trouble in each dimension
-    private static final Map<ResourceKey<Level>, ChunkPos> TROUBLED = new HashMap<>();
 
     private AuraTicker() {
     }
@@ -75,7 +73,6 @@ public class AuraTicker {
     public static void onStopped(ServerStoppedEvent event) {
         LOADED.clear();
         OWED.clear();
-        TROUBLED.clear();
     }
 
     // node feeding and refunds: paid on the chunk's next settling
@@ -104,12 +101,6 @@ public class AuraTicker {
                 settle(level, known.get(index));
             }
         }
-        if (level.getGameTime() % TROUBLE_EVERY == 0) {
-            ChunkPos troubled = TROUBLED.remove(level.dimension());
-            if (troubled != null) {
-                FluxEvents.strike(level, troubled, level.getRandom());
-            }
-        }
     }
 
     public static void settle(ServerLevel level, ChunkPos at) {
@@ -132,10 +123,6 @@ public class AuraTicker {
         if (after != aura) {
             chunk.setData(ModAuraAttachment.AURA, after);
             chunk.setUnsaved(true);
-        }
-
-        if (FluxEvents.brewing(after, random)) {
-            TROUBLED.put(level.dimension(), at);
         }
     }
 

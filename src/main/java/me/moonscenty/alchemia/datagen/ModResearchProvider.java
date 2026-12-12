@@ -17,7 +17,6 @@ import me.moonscenty.alchemia.research.ResearchCategory;
 import me.moonscenty.alchemia.research.ResearchEntry;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.data.worldgen.BootstrapContext;
-import net.minecraft.world.item.DyeColor;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.ItemLike;
@@ -28,7 +27,6 @@ public class ModResearchProvider {
         category(context, ModResearch.THAUMATURGY, "thaumaturgy", 1);
         category(context, ModResearch.ALCHEMY, "alchemy", 2);
         category(context, ModResearch.ARTIFICE, "artifice", 3);
-        category(context, ModResearch.GOLEMANCY, "golemancy", 4, "basic_golemancy");
         category(context, ModResearch.ELDRITCH, "eldritch", 5, "eldritch_minor");
     }
 
@@ -37,13 +35,6 @@ public class ModResearchProvider {
                 AspectList.EMPTY, List.of(), true, NodeShape.MAJOR, 1, "thaumometer", "wooden_table",
                 "scribing_tools", "scribing_tools_from_bottle", "scribing_tools_refill");
 
-        entry(context, "crystal_farmer", ModResearch.BASICS, ModBlocks.CRYSTALS.get(CrystalType.AIR), 1, 1,
-                AspectList.of(ModAspects.CRYSTAL, 3).add(ModAspects.FLUX, 3).add(ModAspects.AIR, 3)
-                        .add(ModAspects.FIRE, 3).add(ModAspects.WATER, 3).add(ModAspects.EARTH, 3)
-                        .add(ModAspects.ORDER, 3).add(ModAspects.ENTROPY, 3),
-                List.of("infusion"), false, NodeShape.PLAIN, 2, "air_crystal_from_shard", "fire_crystal_from_shard",
-                "water_crystal_from_shard", "earth_crystal_from_shard", "order_crystal_from_shard",
-                "entropy_crystal_from_shard", "flux_crystal_from_shard");
         entry(context, "researcher1", ModResearch.BASICS, ModItems.SCRIBING_TOOLS, 4, 1,
                 AspectList.of(ModAspects.MIND, 3).add(ModAspects.SENSES, 3).add(ModAspects.ORDER, 3),
                 List.of("aspects"), false, NodeShape.PLAIN, 1);
@@ -70,20 +61,14 @@ public class ModResearchProvider {
                 AspectList.EMPTY, List.of(), true, NodeShape.MAJOR, 1, "wand_cap_iron", "wand");
         entry(context, "arcane_workbench", ModResearch.THAUMATURGY, ModBlocks.ARCANE_WORKBENCH, 4, 1,
                 AspectList.of(ModAspects.CRAFT, 4).add(ModAspects.AURA, 2), List.of("wand"), false, NodeShape.MAJOR, 2);
-        entry(context, "charger", ModResearch.THAUMATURGY, ModBlocks.ARCANE_WORKBENCH_CHARGER, 5, 2,
-                AspectList.of(ModAspects.AURA, 3).add(ModAspects.MECHANISM, 3).add(ModAspects.ENERGY, 6),
-                List.of("recharge_pedestal"), false, NodeShape.PLAIN, 2, "arcane_workbench_charger");
 
         entry(context, "wand_cap_gold", ModResearch.THAUMATURGY, ModItems.WAND_CAPS.get("gold"), 4, 3,
                 AspectList.of(ModAspects.METAL, 3).add(ModAspects.DESIRE, 3).add(ModAspects.TOOL, 3),
                 List.of("arcane_workbench"), false, NodeShape.PLAIN, 1, "wand_cap_gold");
-        entry(context, "wand_cap_brass", ModResearch.THAUMATURGY, ModItems.WAND_CAPS.get("brass"), 5, 4,
-                AspectList.of(ModAspects.METAL, 3).add(ModAspects.ENERGY, 3).add(ModAspects.TOOL, 3),
-                List.of("wand_cap_gold", "metallurgy"), false, NodeShape.PLAIN, 1, "wand_cap_brass");
         entry(context, "wand_cap_thaumium", ModResearch.THAUMATURGY, ModItems.WAND_CAPS.get("thaumium"), 6, 5,
                 AspectList.of(ModAspects.METAL, 6).add(ModAspects.ENERGY, 6).add(ModAspects.TOOL, 3)
                         .add(ModAspects.AURA, 3),
-                List.of("wand_cap_brass", "metallurgy", "infusion"), false, NodeShape.SPECIAL, 2,
+                List.of("wand_cap_gold", "metallurgy", "infusion"), false, NodeShape.SPECIAL, 2,
                 "wand_cap_thaumium_inert", "wand_cap_thaumium");
 
         entry(context, "wand_rod_greatwood", ModResearch.THAUMATURGY, ModItems.WAND_RODS.get("greatwood"), 2, 3,
@@ -91,18 +76,18 @@ public class ModResearchProvider {
                 List.of("arcane_workbench", "greatwood"), false, NodeShape.PLAIN, 1, "wand_rod_greatwood");
 
         entry(context, "crucible", ModResearch.ALCHEMY, ModBlocks.CRUCIBLE, 0, 2,
-                AspectList.EMPTY, List.of(), true, NodeShape.MAJOR, 1, "morphic_resonator", "balanced_shard_from_air",
+                AspectList.EMPTY, List.of(), true, NodeShape.MAJOR, 1, "balanced_shard_from_air",
                 "balanced_shard_from_fire", "balanced_shard_from_water", "balanced_shard_from_earth",
                 "balanced_shard_from_order", "balanced_shard_from_entropy");
         entry(context, "metallurgy", ModResearch.ALCHEMY, ModItems.THAUMIUM_INGOT, -1, 3,
                 AspectList.of(ModAspects.METAL, 3).add(ModAspects.MECHANISM, 3),
                 List.of("crucible"), false, NodeShape.PLAIN, 1,
-                "thaumium_ingot_from_iron", "brass_ingot_from_iron");
+                "thaumium_ingot_from_iron");
 
         entry(context, "alumentum", ModResearch.ALCHEMY, ModItems.ALUMENTUM, -3, 2,
                 AspectList.of(ModAspects.ENERGY, 3).add(ModAspects.FIRE, 1),
                 List.of("crucible"), false, NodeShape.PLAIN, 1, "alumentum");
-        entry(context, "nitor", ModResearch.ALCHEMY, ModBlocks.NITOR.get(DyeColor.WHITE), -3, 4,
+        entry(context, "nitor", ModResearch.ALCHEMY, ModBlocks.NITOR, -3, 4,
                 AspectList.of(ModAspects.LIGHT, 3).add(ModAspects.FIRE, 1),
                 List.of("crucible"), false, NodeShape.PLAIN, 1, "nitor");
 
@@ -118,9 +103,6 @@ public class ModResearchProvider {
         entry(context, "entropic_processing", ModResearch.ALCHEMY, net.minecraft.world.item.Items.BONE_MEAL, -3, 0,
                 AspectList.of(ModAspects.WATER, 3).add(ModAspects.ENTROPY, 6).add(ModAspects.ENERGY, 3),
                 List.of("tallow"), false, NodeShape.PLAIN, 1, "bone_meal_from_bone", "blaze_powder_from_blaze_rod", "leather_from_rotten_flesh", "string_from_wool", "mycelium_from_dirt");
-        entry(context, "taint_shard", ModResearch.ALCHEMY, ModItems.SHARDS.get(CrystalType.FLUX), -4, 0,
-                AspectList.of(ModAspects.FLUX, 5).add(ModAspects.AURA, 3).add(ModAspects.ENTROPY, 5),
-                List.of("entropic_processing"), false, NodeShape.PLAIN, 1, "flux_shard_from_shard");
         entry(context, "pure_metal", ModResearch.ALCHEMY, ModItems.IRON_CLUSTER, -2, 3,
                 AspectList.of(ModAspects.METAL, 3).add(ModAspects.ORDER, 3),
                 List.of("metallurgy"), false, NodeShape.PLAIN, 1, "iron_cluster_from_ore", "gold_cluster_from_ore", "copper_cluster_from_ore", "cinnabar_cluster_from_ore");
@@ -136,7 +118,7 @@ public class ModResearchProvider {
                 NodeShape.PLAIN, 1, "void_jar");
         entry(context, "jar_label", ModResearch.ALCHEMY, ModBlocks.JAR, 0, 5,
                 AspectList.EMPTY, List.of("distillation"), false, NodeShape.PLAIN, 1,
-                "jar", "phial", "jar_label", "jar_brace");
+                "jar", "phial", "jar_label");
         entry(context, "tubes", ModResearch.ALCHEMY, ModBlocks.TUBE, 2, 5,
                 AspectList.of(ModAspects.WATER, 3).add(ModAspects.EXCHANGE, 6),
                 List.of("distillation"), false, NodeShape.PLAIN, 1, "tube", "tube_valve", "essentia_resonator");
@@ -163,10 +145,10 @@ public class ModResearchProvider {
                         .add(ModAspects.AURA, 3),
                 List.of("primal_charm", "nitor", "alumentum"), false, NodeShape.PLAIN, 2);
 
-        entry(context, "arcane_bore", ModResearch.GOLEMANCY, ModBlocks.ARCANE_BORE, 5, 5,
+        entry(context, "arcane_bore", ModResearch.ARTIFICE, ModBlocks.ARCANE_BORE, -3, 8,
                 AspectList.of(ModAspects.EARTH, 6).add(ModAspects.MOTION, 3).add(ModAspects.MECHANISM, 3)
                         .add(ModAspects.TOOL, 3),
-                List.of("infusion", "basic_turret", "focus_excavation"), false, NodeShape.PLAIN, 2, "arcane_bore",
+                List.of("focus_excavation", "infusion"), false, NodeShape.PLAIN, 2, "arcane_bore",
                 "arcane_bore_base");
 
         entry(context, "brain_jar", ModResearch.ARTIFICE, ModBlocks.BRAIN_JAR, -2, 2,
@@ -176,7 +158,7 @@ public class ModResearchProvider {
         entry(context, "thaumatorium", ModResearch.ALCHEMY, ModBlocks.ALCHEMICAL_CONSTRUCT, 6, 8,
                 AspectList.of(ModAspects.WATER, 3).add(ModAspects.ENERGY, 6).add(ModAspects.EXCHANGE, 3)
                         .add(ModAspects.CRAFT, 3),
-                List.of("improved_distillation"), false, NodeShape.PLAIN, 3, "mnemonic_matrix");
+                List.of("centrifuge"), false, NodeShape.PLAIN, 3, "mnemonic_matrix");
 
         entry(context, "centrifuge", ModResearch.ALCHEMY, ModBlocks.CENTRIFUGE, 5, 5,
                 AspectList.of(ModAspects.FLUX, 3).add(ModAspects.ENERGY, 3).add(ModAspects.EXCHANGE, 3)
@@ -187,24 +169,11 @@ public class ModResearchProvider {
                         .add(ModAspects.ENERGY, 5),
                 List.of("tube_filter"), false, NodeShape.PLAIN, 1, "crystallizer");
 
-        entry(context, "improved_distillation", ModResearch.ALCHEMY, ModBlocks.SMELTER_AUX, 4, 7,
-                AspectList.of(ModAspects.FIRE, 5).add(ModAspects.TOOL, 3).add(ModAspects.WATER, 5)
-                        .add(ModAspects.CRAFT, 5),
-                List.of("tube_filter"), false, NodeShape.PLAIN, 2, "smelter_aux", "smelter_vent");
-        entry(context, "thaumium_smelter", ModResearch.ALCHEMY, ModBlocks.THAUMIUM_SMELTER, 2, 7,
-                AspectList.of(ModAspects.FIRE, 3).add(ModAspects.WATER, 3).add(ModAspects.CRAFT, 3),
-                List.of("distillation", "improved_distillation"), false, NodeShape.PLAIN, 1, "thaumium_smelter");
-        entry(context, "void_smelter", ModResearch.ALCHEMY, ModBlocks.VOID_SMELTER, 2, 8,
-                AspectList.of(ModAspects.FIRE, 3).add(ModAspects.WATER, 3).add(ModAspects.CRAFT, 3),
-                List.of("thaumium_smelter", "primordial_pearl"), false, NodeShape.PLAIN, 1,
-                "advanced_alchemical_construct",
-                "void_smelter");
-
         entry(context, "void_metal", ModResearch.ALCHEMY, ModItems.VOID_INGOT, -2, 4,
                 AspectList.of(ModAspects.METAL, 3).add(ModAspects.ELDRITCH, 3).add(ModAspects.VOID, 5)
                         .add(ModAspects.FLUX, 3),
                 List.of("metallurgy", "eldritch_minor"), false, NodeShape.SPECIAL, 2,
-                "void_seed", "void_ingot", "void_plate", "wand_cap_void_inert", "wand_cap_void");
+                "void_seed", "void_ingot", "wand_cap_void_inert", "wand_cap_void");
 
         entry(context, "thaumium_gear", ModResearch.ARTIFICE, ModItems.METAL_TOOLS.get("thaumium_pickaxe"),
                 -1, 5, AspectList.of(ModAspects.METAL, 6).add(ModAspects.TOOL, 6).add(ModAspects.PROTECT, 4),
@@ -222,11 +191,6 @@ public class ModResearchProvider {
                 AspectList.of(ModAspects.ENERGY, 6).add(ModAspects.MECHANISM, 3).add(ModAspects.CRAFT, 6),
                 List.of("primal_charm", "distillation"), false, NodeShape.MAJOR, 2,
                 "infusion_matrix", "arcane_pedestal");
-        entry(context, "infusion_boost", ModResearch.ARTIFICE, ModBlocks.INFUSION_SPEED_STONE, 5, 4,
-                AspectList.of(ModAspects.ENERGY, 6).add(ModAspects.AIR, 3).add(ModAspects.WATER, 3)
-                        .add(ModAspects.EXCHANGE, 3),
-                List.of("infusion", "alumentum", "nitor"), false, NodeShape.PLAIN, 3,
-                "infusion_speed_stone", "infusion_cost_stone");
 
         entry(context, "goggles", ModResearch.ARTIFICE, ModItems.GOGGLES, 5, 2,
                 AspectList.of(ModAspects.SENSES, 3).add(ModAspects.AURA, 3).add(ModAspects.ENERGY, 3),
@@ -324,113 +288,9 @@ public class ModResearchProvider {
                         .add(ModAspects.DESIRE, 6),
                 List.of("primordial_pearl"), false, NodeShape.SPECIAL, 2, "primal_crusher");
 
-        entry(context, "autocaster", ModResearch.GOLEMANCY, ModItems.AUTOCASTER, 1, 6,
-                AspectList.of(ModAspects.MECHANISM, 3).add(ModAspects.AVERSION, 3).add(ModAspects.SENSES, 3)
-                        .add(ModAspects.MIND, 3).add(ModAspects.AURA, 3),
-                List.of("biothaumic_mind", "arcane_bore"), false, NodeShape.MAJOR, 2, "autocaster");
-
-        entry(context, "basic_turret", ModResearch.GOLEMANCY, ModItems.AUTOMATED_CROSSBOW, 3, 3,
-                AspectList.of(ModAspects.MECHANISM, 3).add(ModAspects.AVERSION, 3).add(ModAspects.SENSES, 3)
-                        .add(ModAspects.MIND, 3),
-                List.of("clockwork_mind"), false, NodeShape.PLAIN, 1, "automated_crossbow");
-        entry(context, "advanced_turret", ModResearch.GOLEMANCY, ModItems.ADVANCED_AUTOMATED_CROSSBOW, 3, 5,
-                AspectList.of(ModAspects.MECHANISM, 3).add(ModAspects.AVERSION, 3).add(ModAspects.SENSES, 3)
-                        .add(ModAspects.MIND, 3),
-                List.of("biothaumic_mind", "basic_turret"), false, NodeShape.PLAIN, 2,
-                "advanced_automated_crossbow");
-
-        entry(context, "clockwork_mind", ModResearch.GOLEMANCY, ModItems.CLOCKWORK_MIND, 0, 3,
-                AspectList.of(ModAspects.MECHANISM, 3).add(ModAspects.MIND, 3).add(ModAspects.SENSES, 3)
-                        .add(ModAspects.ENERGY, 6).add(ModAspects.LIFE, 3),
-                List.of("golem_wood", "distillation", "tallow", "nitor"), false, NodeShape.PLAIN, 1, "clockwork_mind",
-                "stone_table");
-        hidden(context, "basic_golemancy", ModResearch.GOLEMANCY, ModItems.GOLEM_BELL, 0, 0, NodeShape.MAJOR);
-        entry(context, "golem_wood", ModResearch.GOLEMANCY, ModBlocks.GREATWOOD.planks().get(), -2, -2,
-                AspectList.EMPTY, List.of(), false, NodeShape.MAJOR, 1);
-        entry(context, "golem_iron", ModResearch.GOLEMANCY, ModItems.IRON_PLATE, -2, -4,
-                AspectList.of(ModAspects.METAL, 5).add(ModAspects.CRAFT, 3),
-                List.of("golem_wood"), false, NodeShape.PLAIN, 1, "iron_plate");
-        entry(context, "golem_clay", ModResearch.GOLEMANCY, net.minecraft.world.level.block.Blocks.TERRACOTTA, -3, -3,
-                AspectList.of(ModAspects.EARTH, 5).add(ModAspects.CRAFT, 3),
-                List.of("golem_iron"), false, NodeShape.PLAIN, 1);
-        entry(context, "golem_brass", ModResearch.GOLEMANCY, ModItems.BRASS_PLATE, -1, -5,
-                AspectList.of(ModAspects.METAL, 3).add(ModAspects.CRAFT, 3).add(ModAspects.ENERGY, 5),
-                List.of("golem_iron", "metallurgy"), false, NodeShape.PLAIN, 2, "brass_gear", "brass_plate");
-        entry(context, "golem_thaumium", ModResearch.GOLEMANCY, ModItems.THAUMIUM_PLATE, -1, -7,
-                AspectList.of(ModAspects.METAL, 3).add(ModAspects.CRAFT, 3).add(ModAspects.ORDER, 5),
-                List.of("golem_brass", "metallurgy"), false, NodeShape.PLAIN, 2, "thaumium_gear", "thaumium_plate");
-        entry(context, "golem_void", ModResearch.GOLEMANCY, ModItems.VOID_PLATE, -2, -6,
-                AspectList.of(ModAspects.METAL, 5).add(ModAspects.CRAFT, 5).add(ModAspects.ELDRITCH, 8),
-                List.of("golem_brass", "golem_thaumium", "void_metal"), false, NodeShape.PLAIN, 3, "void_gear",
-                "void_plate");
-        entry(context, "golem_direct", ModResearch.GOLEMANCY, ModItems.GOLEM_BELL, 1, 4,
-                AspectList.of(ModAspects.SENSES, 5).add(ModAspects.MIND, 5).add(ModAspects.SOUL, 8),
-                List.of("clockwork_mind"), false, NodeShape.MAJOR, 3);
-        entry(context, "control_seals", ModResearch.GOLEMANCY, ModItems.SEAL_BLANK, -2, 5, AspectList.EMPTY,
-                List.of("distillation", "tallow", "nitor"), false, NodeShape.MAJOR, 1, "seal_blank", "golem_bell");
-        entry(context, "seal_collect", ModResearch.GOLEMANCY, ModItems.SEALS.get("pickup").get(), -4, 4,
-                AspectList.EMPTY, List.of("control_seals"), false, NodeShape.PLAIN, 1, "seal_pickup",
-                "seal_pickup_advanced");
-        entry(context, "seal_store", ModResearch.GOLEMANCY, ModItems.SEALS.get("fill").get(), -6, 4,
-                AspectList.of(ModAspects.VOID, 3).add(ModAspects.MIND, 3).add(ModAspects.EXCHANGE, 5),
-                List.of("seal_collect"), false, NodeShape.PLAIN, 1, "seal_fill", "seal_fill_advanced");
-        entry(context, "seal_empty", ModResearch.GOLEMANCY, ModItems.SEALS.get("empty").get(), -8, 4,
-                AspectList.of(ModAspects.VOID, 3).add(ModAspects.MIND, 3).add(ModAspects.EXCHANGE, 5),
-                List.of("seal_store"), false, NodeShape.PLAIN, 1, "seal_empty", "seal_empty_advanced");
-        entry(context, "seal_provide", ModResearch.GOLEMANCY, ModItems.SEALS.get("provider").get(), -7, 6,
-                AspectList.of(ModAspects.VOID, 3).add(ModAspects.MIND, 5).add(ModAspects.EXCHANGE, 4),
-                List.of("seal_empty", "biothaumic_mind"), false, NodeShape.PLAIN, 1, "seal_provider");
-        entry(context, "seal_guard", ModResearch.GOLEMANCY, ModItems.SEALS.get("guard").get(), -12, 4,
-                AspectList.of(ModAspects.MAN, 3).add(ModAspects.MIND, 3).add(ModAspects.PROTECT, 5)
-                        .add(ModAspects.AVERSION, 5),
-                List.of("control_seals"), false, NodeShape.PLAIN, 2, "aggression_module", "seal_guard",
-                "seal_guard_advanced");
-        entry(context, "golem_combat", ModResearch.GOLEMANCY, ModItems.AGGRESSION_MODULE, -12, 2,
-                AspectList.of(ModAspects.MECHANISM, 5).add(ModAspects.AVERSION, 5).add(ModAspects.PROTECT, 5)
-                        .add(ModAspects.MIND, 5),
-                List.of("seal_guard"), false, NodeShape.PLAIN, 2);
-        entry(context, "seal_butcher", ModResearch.GOLEMANCY, ModItems.SEALS.get("butcher").get(), -11, 6,
-                AspectList.of(ModAspects.MAN, 3).add(ModAspects.MIND, 3).add(ModAspects.BEAST, 5),
-                List.of("biothaumic_mind", "infusion", "seal_guard"), false, NodeShape.PLAIN, 2, "seal_butcher");
-        entry(context, "seal_use", ModResearch.GOLEMANCY, ModItems.SEALS.get("use").get(), -3, 6,
-                AspectList.of(ModAspects.MAN, 3).add(ModAspects.MIND, 3).add(ModAspects.CRAFT, 5),
-                List.of("control_seals", "biothaumic_mind", "infusion"), false, NodeShape.PLAIN, 1, "seal_use");
-        entry(context, "seal_harvest", ModResearch.GOLEMANCY, ModItems.SEALS.get("harvest").get(), -5, 6,
-                AspectList.of(ModAspects.MAN, 3).add(ModAspects.MIND, 3).add(ModAspects.PLANT, 5),
-                List.of("seal_use", "infusion"), false, NodeShape.PLAIN, 2, "seal_harvest");
-        entry(context, "seal_break", ModResearch.GOLEMANCY, ModItems.SEALS.get("breaker").get(), -10, 4,
-                AspectList.of(ModAspects.MAN, 3).add(ModAspects.MIND, 3).add(ModAspects.ENTROPY, 5)
-                        .add(ModAspects.TOOL, 5),
-                List.of("control_seals", "infusion", "golem_breaker"), false, NodeShape.PLAIN, 2, "seal_breaker");
-        entry(context, "seal_lumber", ModResearch.GOLEMANCY, ModItems.SEALS.get("lumber").get(), -9, 6,
-                AspectList.of(ModAspects.MAN, 3).add(ModAspects.MIND, 3).add(ModAspects.PLANT, 5)
-                        .add(ModAspects.TOOL, 5),
-                List.of("seal_break", "biothaumic_mind"), false, NodeShape.PLAIN, 2, "seal_lumber");
-        entry(context, "golem_vision", ModResearch.GOLEMANCY, ModItems.VISION_MODULE, -2, 2,
-                AspectList.of(ModAspects.MECHANISM, 3).add(ModAspects.SENSES, 5).add(ModAspects.CRYSTAL, 3)
-                        .add(ModAspects.MIND, 3),
-                List.of("clockwork_mind"), false, NodeShape.PLAIN, 2, "vision_module");
-        entry(context, "golem_climber", ModResearch.GOLEMANCY, net.minecraft.world.item.Items.FLINT, -4, 2,
-                AspectList.of(ModAspects.MECHANISM, 3).add(ModAspects.BEAST, 3).add(ModAspects.MOTION, 5)
-                        .add(ModAspects.MIND, 3),
-                List.of("clockwork_mind"), false, NodeShape.PLAIN, 2);
-        entry(context, "golem_flyer", ModResearch.GOLEMANCY, ModBlocks.LEVITATOR, -6, 2,
-                AspectList.of(ModAspects.MECHANISM, 3).add(ModAspects.FLIGHT, 5).add(ModAspects.MOTION, 3)
-                        .add(ModAspects.MIND, 3),
-                List.of("golem_climber", "levitator"), false, NodeShape.PLAIN, 3);
-        entry(context, "golem_breaker", ModResearch.GOLEMANCY, net.minecraft.world.level.block.Blocks.PISTON, -8, 2,
-                AspectList.of(ModAspects.MECHANISM, 3).add(ModAspects.ENTROPY, 3).add(ModAspects.TOOL, 5)
-                        .add(ModAspects.MIND, 3),
-                List.of("clockwork_mind"), false, NodeShape.PLAIN, 2);
-        entry(context, "biothaumic_mind", ModResearch.GOLEMANCY, ModItems.BIOTHAUMIC_MIND, 0, 5,
-                AspectList.of(ModAspects.MECHANISM, 3).add(ModAspects.MIND, 3).add(ModAspects.SENSES, 3)
-                        .add(ModAspects.UNDEAD, 3),
-                List.of("clockwork_mind", "infusion"), false, NodeShape.PLAIN, 2, "biothaumic_mind");
-
         entry(context, "primal_charm", ModResearch.ARTIFICE, ModItems.PRIMAL_CHARM, 0, 1,
                 AspectList.EMPTY, List.of(), true, NodeShape.MAJOR, 1,
-                "primal_charm", "mirrored_glass", "mundane_amulet", "mundane_ring", "mundane_belt", "fancy_amulet",
-                "fancy_ring", "fancy_belt");
+                "primal_charm", "mundane_amulet", "mundane_ring", "mundane_belt", "mirrored_glass");
         entry(context, "runic_shielding", ModResearch.ARTIFICE, ModItems.RUNIC_AMULET, -3, 6,
                 AspectList.of(ModAspects.PROTECT, 6).add(ModAspects.AIR, 3).add(ModAspects.ENERGY, 3)
                         .add(ModAspects.MIND, 3),
@@ -443,15 +303,6 @@ public class ModResearchProvider {
                 AspectList.of(ModAspects.ORDER, 3).add(ModAspects.PROTECT, 3).add(ModAspects.EXCHANGE, 4)
                         .add(ModAspects.DESIRE, 4),
                 List.of("runic_shielding"), false, NodeShape.PLAIN, 1, "runic_augmentation");
-        entry(context, "verdant_heart", ModResearch.ARTIFICE, ModItems.VERDANT_HEART, 2, 8,
-                AspectList.of(ModAspects.LIFE, 8).add(ModAspects.ORDER, 6).add(ModAspects.WATER, 6)
-                        .add(ModAspects.PLANT, 6),
-                List.of("infusion", "recharge_pedestal"), false, NodeShape.PLAIN, 3, "verdant_heart");
-        entry(context, "verdant_heart_lifegiver", ModResearch.ARTIFICE, Items.GOLDEN_APPLE, 4, 8,
-                AspectList.of(ModAspects.LIFE, 8).add(ModAspects.MAN, 6).add(ModAspects.DESIRE, 6)
-                        .add(ModAspects.AIR, 6).add(ModAspects.PLANT, 6),
-                List.of("infusion_enchantment", "verdant_heart"), false, NodeShape.PLAIN, 3,
-                "verdant_heart_lifegiver", "verdant_heart_sustainer", "triple_meat_treat");
         entry(context, "thaumostatic_girdle", ModResearch.ARTIFICE, ModItems.THAUMOSTATIC_GIRDLE, -2, 0,
                 AspectList.of(ModAspects.FLIGHT, 6).add(ModAspects.AIR, 3).add(ModAspects.MOTION, 6),
                 List.of("thaumostatic_harness"), false, NodeShape.PLAIN, 3, "thaumostatic_girdle");
@@ -471,22 +322,12 @@ public class ModResearchProvider {
                 List.of("arcane_lamp"), false, NodeShape.PLAIN, 2, "fertility_lamp");
         entry(context, "hungry_chest", ModResearch.ARTIFICE, ModBlocks.HUNGRY_CHEST, 3, -1,
                 AspectList.of(ModAspects.DESIRE, 3).add(ModAspects.VOID, 3),
-                List.of("golem_wood"), false, NodeShape.PLAIN, 1, "hungry_chest");
-        entry(context, "water_jug", ModResearch.ALCHEMY, ModBlocks.WATER_JUG, 1, 2,
-                AspectList.of(ModAspects.WATER, 6).add(ModAspects.EARTH, 3).add(ModAspects.CRAFT, 3),
-                List.of("crucible", "infusion"), false, NodeShape.PLAIN, 1, "water_jug");
-
-        entry(context, "node_magnet", ModResearch.THAUMATURGY, ModItems.NODE_MAGNET, 10, 0,
-                AspectList.of(ModAspects.AURA, 6).add(ModAspects.MOTION, 6).add(ModAspects.MECHANISM, 3)
-                        .add(ModAspects.DESIRE, 8),
-                List.of("node_stabilizer", "aura_totem_pole_pure", "biothaumic_mind", "crystal_farmer"), false,
-                NodeShape.SPECIAL, 3,
-                "node_magnet");
+                List.of(), false, NodeShape.PLAIN, 1, "hungry_chest");
 
         entry(context, "node_stabilizer", ModResearch.THAUMATURGY, ModBlocks.NODE_STABILIZER, 9, 0,
                 AspectList.of(ModAspects.AURA, 6).add(ModAspects.MOTION, 6).add(ModAspects.MECHANISM, 3)
                         .add(ModAspects.TRAP, 8),
-                List.of("aura_totem"), false, NodeShape.PLAIN, 3, "node_stabilizer");
+                List.of(), false, NodeShape.PLAIN, 3, "node_stabilizer");
         entry(context, "focus_pouch", ModResearch.THAUMATURGY, ModItems.FOCUS_POUCH, 2, 0,
                 AspectList.of(ModAspects.VOID, 6).add(ModAspects.TOOL, 3),
                 List.of("wand"), false, NodeShape.PLAIN, 1, "focus_pouch");
@@ -499,26 +340,10 @@ public class ModResearchProvider {
         entry(context, "aura_preserve", ModResearch.THAUMATURGY, ModItems.BALANCED_SHARD, 4, -2,
                 AspectList.of(ModAspects.AURA, 6).add(ModAspects.ENERGY, 3).add(ModAspects.PROTECT, 3)
                         .add(ModAspects.EXCHANGE, 3), List.of("node_tapper1"), false, NodeShape.MAJOR, 2);
-        entry(context, "aura_totem", ModResearch.THAUMATURGY, ModBlocks.AURA_TOTEM_PUSH, 8, 1,
-                AspectList.of(ModAspects.AURA, 6).add(ModAspects.EXCHANGE, 3).add(ModAspects.WATER, 3)
-                        .add(ModAspects.AVERSION, 3),
-                List.of("node_tapper2", "infusion"), false, NodeShape.SPECIAL, 3,
-                "aura_totem_push", "aura_totem_pole_inner", "aura_totem_pole_outer");
-        entry(context, "aura_totem_pull", ModResearch.THAUMATURGY, ModBlocks.AURA_TOTEM_PULL, 8, 0,
-                AspectList.of(ModAspects.AURA, 6).add(ModAspects.EXCHANGE, 3).add(ModAspects.WATER, 3)
-                        .add(ModAspects.DESIRE, 3),
-                List.of("aura_totem"), false, NodeShape.PLAIN, 3, "aura_totem_pull");
-        entry(context, "aura_totem_pole_pure", ModResearch.THAUMATURGY, ModBlocks.AURA_TOTEM_POLE_PURE, 9, 1,
-                AspectList.of(ModAspects.AURA, 6).add(ModAspects.ORDER, 3).add(ModAspects.MOTION, 3),
-                List.of("aura_totem"), false, NodeShape.PLAIN, 2, "aura_totem_pole_pure");
 
         entry(context, "recharge_pedestal", ModResearch.THAUMATURGY, ModBlocks.RECHARGE_PEDESTAL, 6, 1,
                 AspectList.of(ModAspects.AURA, 6).add(ModAspects.ENERGY, 3).add(ModAspects.EXCHANGE, 3),
                 List.of("infusion"), false, NodeShape.PLAIN, 2, "recharge_pedestal");
-        entry(context, "dioptra", ModResearch.ARTIFICE, ModBlocks.DIOPTRA, 6, 1,
-                AspectList.of(ModAspects.SENSES, 3).add(ModAspects.AURA, 3).add(ModAspects.ENERGY, 3)
-                        .add(ModAspects.EARTH, 3),
-                List.of("goggles"), false, NodeShape.PLAIN, 2, "dioptra");
 
         entry(context, "bath_salts", ModResearch.ALCHEMY, ModItems.BATH_SALTS, -1, 1,
                 AspectList.of(ModAspects.MIND, 3).add(ModAspects.AURA, 3).add(ModAspects.ORDER, 3)
@@ -527,10 +352,6 @@ public class ModResearchProvider {
         entry(context, "tallow", ModResearch.ALCHEMY, ModItems.TALLOW, -2, 2,
                 AspectList.of(ModAspects.BEAST, 3).add(ModAspects.FIRE, 1), List.of("crucible"), false,
                 NodeShape.PLAIN, 1, "tallow", "tallow_candle");
-        entry(context, "essentia_transport", ModResearch.ALCHEMY, ModBlocks.ESSENTIA_INPUT, 7, 9,
-                AspectList.of(ModAspects.WATER, 3).add(ModAspects.MOTION, 6).add(ModAspects.EXCHANGE, 3)
-                        .add(ModAspects.DESIRE, 3).add(ModAspects.AVERSION, 3),
-                List.of("thaumatorium", "infusion"), false, NodeShape.PLAIN, 2, "essentia_input", "essentia_output");
         entry(context, "thaumostatic_harness", ModResearch.ARTIFICE, ModItems.THAUMOSTATIC_HARNESS, -3, -1,
                 AspectList.of(ModAspects.FLIGHT, 6).add(ModAspects.AIR, 6).add(ModAspects.MECHANISM, 3),
                 List.of("levitator", "recharge_pedestal", "infusion"), false, NodeShape.SPECIAL, 3,
@@ -556,10 +377,6 @@ public class ModResearchProvider {
                 AspectList.of(ModAspects.MIND, 5).add(ModAspects.ORDER, 5).add(ModAspects.LIFE, 5)
                         .add(ModAspects.ELDRITCH, 5),
                 List.of("bath_salts"), false, NodeShape.PLAIN, 1, "sanity_soap");
-        entry(context, "pattern_crafter", ModResearch.GOLEMANCY, ModBlocks.PATTERN_CRAFTER, 2, 2,
-                AspectList.of(ModAspects.EXCHANGE, 3).add(ModAspects.VOID, 3).add(ModAspects.CRAFT, 3)
-                        .add(ModAspects.MAN, 3),
-                List.of("clockwork_mind"), false, NodeShape.PLAIN, 1, "pattern_crafter");
         entry(context, "sanity_check", ModResearch.ELDRITCH, ModItems.SANITY_CHECKER, 3, -1,
                 AspectList.of(ModAspects.MIND, 5).add(ModAspects.ELDRITCH, 3).add(ModAspects.SENSES, 5),
                 List.of("eldritch_minor", "infusion"), false, NodeShape.PLAIN, 1, "sanity_checker");
@@ -575,9 +392,6 @@ public class ModResearchProvider {
         entry(context, "levitator", ModResearch.ARTIFICE, ModBlocks.LEVITATOR, -1, 0,
                 AspectList.of(ModAspects.MOTION, 3).add(ModAspects.FLIGHT, 3).add(ModAspects.AIR, 3),
                 List.of("primal_charm", "nitor"), false, NodeShape.PLAIN, 1, "levitator");
-        entry(context, "redstone_relay", ModResearch.ARTIFICE, ModBlocks.REDSTONE_RELAY, 2, -2,
-                AspectList.of(ModAspects.ENERGY, 6).add(ModAspects.AVERSION, 3).add(ModAspects.ORDER, 3),
-                List.of("primal_charm"), false, NodeShape.PLAIN, 1, "redstone_relay");
         entry(context, "arcane_ear", ModResearch.ARTIFICE, ModBlocks.ARCANE_EAR, 6, 0,
                 AspectList.of(ModAspects.SENSES, 3).add(ModAspects.MECHANISM, 3).add(ModAspects.AIR, 3),
                 List.of("goggles"), false, NodeShape.PLAIN, 1, "arcane_ear");
@@ -592,7 +406,7 @@ public class ModResearchProvider {
         entry(context, "travel_stone", ModResearch.ARTIFICE, ModBlocks.TRAVEL_STONE, 4, 3,
                 AspectList.of(ModAspects.EARTH, 3).add(ModAspects.AIR, 3).add(ModAspects.MOTION, 3),
                 List.of("arcane_stone"), false, NodeShape.PLAIN, 1, "travel_stone");
-        entry(context, "arcane_stone", ModResearch.ARTIFICE, ModBlocks.ARCANE_STONE.block(), 3, 2,
+        entry(context, "arcane_stone", ModResearch.ARTIFICE, ModBlocks.ARCANE_STONE, 3, 2,
                 AspectList.EMPTY, List.of(), true, NodeShape.PLAIN, 1, "arcane_stone",
                 "arcane_stone_bricks_from_arcane_stone");
     }
@@ -614,16 +428,12 @@ public class ModResearchProvider {
                 .add(ModAspects.ENERGY, 3), List.of("wand"), 1);
         focus(context, "shock", 4, 6, AspectList.of(ModAspects.AIR, 6).add(ModAspects.FIRE, 3)
                 .add(ModAspects.ENERGY, 3), List.of("focus_fire"), 1);
-        focus(context, "grapple", 5, 6, AspectList.of(ModAspects.MOTION, 6).add(ModAspects.AIR, 3)
-                .add(ModAspects.WATER, 3), List.of("focus_shock"), 1);
         focus(context, "frost", 5, 7, AspectList.of(ModAspects.WATER, 6).add(ModAspects.COLD, 3)
                 .add(ModAspects.ENERGY, 3), List.of("focus_fire"), 1);
         focus(context, "excavation", 5, 8, AspectList.of(ModAspects.EARTH, 6).add(ModAspects.ENTROPY, 3)
                 .add(ModAspects.ENERGY, 3), List.of("focus_fire"), 2);
         focus(context, "trade", 4, 9, AspectList.of(ModAspects.EXCHANGE, 6).add(ModAspects.EARTH, 3)
                 .add(ModAspects.ENERGY, 3), List.of("focus_fire"), 2);
-        focus(context, "builder", 3, 10, AspectList.of(ModAspects.TOOL, 6).add(ModAspects.EARTH, 3)
-                .add(ModAspects.ORDER, 3).add(ModAspects.MOTION, 3), List.of("focus_trade"), 2);
         focus(context, "hole", 5, 10, AspectList.of(ModAspects.MOTION, 3).add(ModAspects.ENTROPY, 3)
                 .add(ModAspects.ELDRITCH, 6).add(ModAspects.AIR, 3),
                 List.of("focus_trade", "focus_excavation", "infusion"), 2);
@@ -672,11 +482,7 @@ public class ModResearchProvider {
         ItemLike rock = Blocks.OBSIDIAN;
         AspectList altarCost = AspectList.eachPrimal(75);
         List<ResearchPage> altars = new java.util.ArrayList<>();
-        altars.addAll(altar(ModBlocks.ARCANE_STONE.block().get(), ModBlocks.ARCANE_PEDESTAL.get(), altarCost, null));
-        altars.addAll(altar(ModBlocks.ANCIENT_STONE.block().get(), ModBlocks.ANCIENT_PEDESTAL.get(), altarCost,
-                Clues.ANCIENT_STONE.getPath()));
-        altars.addAll(altar(ModBlocks.ELDRITCH_STONE.block().get(), ModBlocks.ELDRITCH_PEDESTAL.get(),
-                AspectList.eachPrimal(75).withAmount(ModAspects.ORDER, 125), Clues.ELDRITCH_STONE.getPath()));
+        altars.addAll(altar(ModBlocks.ARCANE_STONE.get(), ModBlocks.ARCANE_PEDESTAL.get(), altarCost, null));
         return java.util.Map.of(
                 "aspects", List.of(
                         construct(AspectList.EMPTY, 1, 2, 1, null, ModItems.WAND.get(), Blocks.BOOKSHELF),
@@ -693,11 +499,7 @@ public class ModResearchProvider {
                 "infusion", altars,
                 "thaumatorium", List.of(construct(AspectList.of(ModAspects.FIRE, 50).add(ModAspects.ORDER, 100)
                         .add(ModAspects.WATER, 100), 1, 3, 1, null, ModBlocks.ALCHEMICAL_CONSTRUCT.get(),
-                        ModBlocks.ALCHEMICAL_CONSTRUCT.get(), ModBlocks.CRUCIBLE.get())),
-                "clockwork_mind", List.of(construct(AspectList.of(ModAspects.FIRE, 50).add(ModAspects.ORDER, 50)
-                        .add(ModAspects.AIR, 50), 2, 2, 2, null,
-                        air, Blocks.IRON_BARS, air, air, Blocks.CAULDRON, Blocks.PISTON, Blocks.ANVIL,
-                        ModBlocks.STONE_TABLE.get())));
+                        ModBlocks.ALCHEMICAL_CONSTRUCT.get(), ModBlocks.CRUCIBLE.get())));
     }
 
     private static List<ResearchPage> pages(String name, String... recipes) {
@@ -707,7 +509,6 @@ public class ModResearchProvider {
         for (String recipe : recipes) {
             pages.add(new ResearchPage.Recipe(Alchemia.id(recipe)));
         }
-        pages.addAll(LATER_PAGES.getOrDefault(name, List.of()));
         return List.copyOf(pages);
     }
 
@@ -728,30 +529,24 @@ public class ModResearchProvider {
     private static final java.util.Map<String, Integer> WARP = java.util.Map.ofEntries(
             java.util.Map.entry("focus_hellbat", 2), java.util.Map.entry("vampire_bats", 2),
             java.util.Map.entry("infernal_furnace", 2), java.util.Map.entry("brain_jar", 3),
-            java.util.Map.entry("biothaumic_mind", 3), java.util.Map.entry("seal_guard", 1),
-            java.util.Map.entry("seal_butcher", 1), java.util.Map.entry("crimson", 3),
+            java.util.Map.entry("crimson", 3),
             java.util.Map.entry("oculus", 6), java.util.Map.entry("sinister_stone", 2),
             java.util.Map.entry("focus_primal", 2), java.util.Map.entry("liquid_death", 3),
             // original's value
             java.util.Map.entry("bottle_taint", 1), java.util.Map.entry("researcher2", 1),
-            java.util.Map.entry("node_magnet", 3), java.util.Map.entry("staff_primal", 3));
+            java.util.Map.entry("staff_primal", 3));
     private static final java.util.Set<String> CONCEALED = java.util.Set.of("focus_hole", "focus_hellbat",
-            "thaumostatic_harness", "infusion_boost", "mirror", "growth_lamp", "fertility_lamp", "bone_bow",
-            "primal_arrows", "brain_jar", "liquid_death", "bottle_taint", "taint_shard", "ethereal_bloom",
-            "bath_salts", "jar_label", "clockwork_mind", "biothaumic_mind", "control_seals", "golem_flyer",
-            "autocaster", "crystal_farmer", "oculus", "sinister_stone", "primal_crusher", "void_robes",
-            "focus_primal", "basic_turret", "node_magnet", "staff_primal", "primordial_pearl", "outer_revelations",
-            "void_smelter");
+            "thaumostatic_harness", "mirror", "growth_lamp", "fertility_lamp", "bone_bow",
+            "primal_arrows", "brain_jar", "liquid_death", "bottle_taint", "ethereal_bloom",
+            "bath_salts", "jar_label", "oculus", "sinister_stone", "primal_crusher", "void_robes",
+            "focus_primal", "staff_primal", "primordial_pearl", "outer_revelations");
 
     // original's secondary research, bought with levels
-    private static final java.util.Set<String> SECONDARY = java.util.Set.of("aura_totem_pull", "aura_totem_pole_pure",
-            "vampire_bats", "focus_pouch", "staves_primal", "staff_silverwood", "charger", "redstone_relay",
-            "thaumostatic_girdle", "bellows", "infusion_boost", "runic_special", "mirror_hand", "mirror_essentia",
-            "arcane_lamp", "verdant_heart_lifegiver", "alchemical_duplication", "alchemical_manufacture",
-            "entropic_processing", "taint_shard", "spa", "jar_void", "tubes", "tube_filter", "hungry_chest",
-            "golem_iron", "golem_clay", "golem_brass", "golem_thaumium", "golem_void", "golem_direct", "seal_store",
-            "seal_empty", "seal_provide", "seal_butcher", "seal_break", "seal_lumber", "golem_combat",
-            "advanced_turret", "outer_revelations");
+    private static final java.util.Set<String> SECONDARY = java.util.Set.of("vampire_bats", "focus_pouch",
+            "staves_primal", "staff_silverwood", "thaumostatic_girdle", "bellows", "runic_special", "mirror_hand", "mirror_essentia",
+            "arcane_lamp", "alchemical_duplication", "alchemical_manufacture",
+            "entropic_processing", "spa", "jar_void", "tubes", "tube_filter", "hungry_chest",
+            "outer_revelations");
 
     private static final java.util.Map<String, List<String>> CLUES = java.util.Map.ofEntries(
             java.util.Map.entry("focus_hellbat", List.of(Clues.BAT.getPath())),
@@ -764,40 +559,25 @@ public class ModResearchProvider {
             java.util.Map.entry("brain_jar", List.of(Clues.BRAIN.getPath())),
             java.util.Map.entry("liquid_death", List.of("mortuus")),
             java.util.Map.entry("bottle_taint", List.of("vitium")),
-            java.util.Map.entry("taint_shard", List.of("vitium", Clues.TAINT_SHARD.getPath())),
             java.util.Map.entry("ethereal_bloom", List.of("vitium")),
             java.util.Map.entry("bath_salts", List.of(Clues.BATH_SALTS.getPath())),
-            java.util.Map.entry("biothaumic_mind", List.of(Clues.BRAIN.getPath())),
-            java.util.Map.entry("autocaster", List.of(Clues.DISPENSER.getPath())),
-            java.util.Map.entry("basic_turret", List.of(Clues.DISPENSER.getPath())),
             java.util.Map.entry("staff_primal", List.of("staff_silverwood", "staves_primal")),
-            java.util.Map.entry("crystal_farmer", List.of("vitreus")),
             java.util.Map.entry("levitator", List.of("volatus")),
             java.util.Map.entry("arcane_lamp", List.of("lux")),
             java.util.Map.entry("fortress_armour", List.of("praemunio")),
-            java.util.Map.entry("pattern_crafter", List.of("fabrico")),
             java.util.Map.entry("primordial_pearl", List.of(Clues.PRIMORDIAL_PEARL.getPath())),
             java.util.Map.entry("outer_revelations", List.of(Clues.OUTER_BOSS.getPath(), Clues.OUTER_MOB.getPath(),
                     Clues.ANCIENT_STONE.getPath(), Clues.ELDRITCH_STONE.getPath(), Clues.GLYPHED_STONE.getPath())));
 
     private static final java.util.Map<String, List<String>> HIDDEN_PARENTS = java.util.Map.of(
             "focal_manipulator", List.of("focus_frost", "focus_shock", "focus_trade", "focus_excavation"),
-            "charger", List.of("wand_rod_greatwood"),
             "growth_lamp", List.of("infusion"),
             "fertility_lamp", List.of("infusion"),
-            "primal_crusher", List.of("void_metal", "elemental_tools"),
-            "void_smelter", List.of("void_metal"));
-
-    private static final java.util.Map<String, List<ResearchPage>> LATER_PAGES = java.util.Map.of(
-            "node_magnet", List.of(new ResearchPage.Text("research.alchemia.node_magnet.danger",
-                    java.util.Optional.of(Clues.NODE_MAGNET_DANGER))));
+            "primal_crusher", List.of("void_metal", "elemental_tools"));
 
     private static final java.util.Map<String, List<String>> SIBLINGS = java.util.Map.of(
             "crimson", List.of("eldritch_minor"),
-            "clockwork_mind", List.of("control_seals"),
-            "control_seals", List.of("seal_collect"),
-            "distillation", List.of("jar_label"),
-            "basic_golemancy", List.of("golem_wood"));
+            "distillation", List.of("jar_label"));
 
     private static void register(BootstrapContext<ResearchEntry> context, String name,
             ResourceKey<ResearchCategory> category, ItemLike icon, int column, int row, AspectList requirements,

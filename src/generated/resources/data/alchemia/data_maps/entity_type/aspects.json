@@ -59,11 +59,6 @@
       "alchemia:humanus": 2,
       "alchemia:terra": 2
     },
-    "alchemia:golem": {
-      "alchemia:aer": 2,
-      "alchemia:motus": 2,
-      "alchemia:terra": 2
-    },
     "alchemia:inhabited_zombie": {
       "alchemia:alienis": 1,
       "alchemia:exanimis": 1,
@@ -120,10 +115,6 @@
     },
     "alchemia:tainted_pig": {
       "alchemia:terra": 2,
-      "alchemia:vitium": 2
-    },
-    "alchemia:tainted_rabbit": {
-      "alchemia:motus": 2,
       "alchemia:vitium": 2
     },
     "alchemia:tainted_sheep": {

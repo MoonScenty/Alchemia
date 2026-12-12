@@ -13,9 +13,6 @@
       "recipe": "alchemia:node_stabilizer"
     }
   ],
-  "parents": [
-    "alchemia:aura_totem"
-  ],
   "requirements": {
     "alchemia:auram": 6,
     "alchemia:machina": 3,

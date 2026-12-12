@@ -201,10 +201,6 @@ public class InfernalFurnaceBlockEntity extends BlockEntity implements WorldlyCo
             nugget = ModItems.MEAT_CHUNKS.get("pork").get();
         } else if (input.is(Tags.Items.FOODS_RAW_FISH)) {
             nugget = ModItems.MEAT_CHUNKS.get("fish").get();
-        } else if (input.is(Items.RABBIT)) {
-            nugget = ModItems.MEAT_CHUNKS.get("rabbit").get();
-        } else if (input.is(Items.MUTTON)) {
-            nugget = ModItems.MEAT_CHUNKS.get("mutton").get();
         }
         return nugget == null ? ItemStack.EMPTY : new ItemStack(nugget);
     }

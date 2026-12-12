@@ -1,14 +1,14 @@
 {
   "type": "alchemia:arcane_shaped",
   "key": {
+    "A": {
+      "item": "alchemia:alembic"
+    },
     "C": {
       "item": "alchemia:alchemical_construct"
     },
     "P": {
-      "item": "alchemia:brass_gear"
-    },
-    "R": {
-      "item": "alchemia:morphic_resonator"
+      "item": "minecraft:piston"
     },
     "T": {
       "item": "alchemia:tube"
@@ -16,7 +16,7 @@
   },
   "pattern": [
     " T ",
-    "RCP",
+    "ACP",
     " T "
   ],
   "research": "alchemia:centrifuge",

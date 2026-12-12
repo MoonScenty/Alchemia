@@ -2,9 +2,6 @@ package me.moonscenty.alchemia.block.taint;
 
 import java.util.List;
 
-import me.moonscenty.alchemia.block.PorousStoneBlock;
-import me.moonscenty.alchemia.item.CrystallizedEssenceItem;
-import me.moonscenty.alchemia.registry.ModAspects;
 import me.moonscenty.alchemia.registry.ModBlocks;
 import me.moonscenty.alchemia.registry.ModSounds;
 import net.minecraft.core.BlockPos;
@@ -29,7 +26,7 @@ import net.minecraft.world.level.storage.loot.parameters.LootContextParams;
 
 public class TaintGroundBlock extends Block implements Tainted, Fallable {
     public enum Kind implements StringRepresentable {
-        SOIL("soil"), CRUST("crust"), ROCK("rock"), GEYSER("geyser");
+        SOIL("soil"), CRUST("crust");
 
         private final String name;
 
@@ -45,8 +42,6 @@ public class TaintGroundBlock extends Block implements Tainted, Fallable {
 
     private static final int DIE_CHANCE = 10;
     private static final int SLUMP_FROM = 3;
-    // original's quarter of the base aura
-    private static final int GEYSER_BREATHES_BELOW = me.moonscenty.alchemia.aura.AuraGeneration.BASE / 4;
 
     private final Kind kind;
 
@@ -79,12 +74,10 @@ public class TaintGroundBlock extends Block implements Tainted, Fallable {
 
     @Override
     public void die(ServerLevel level, BlockPos pos, BlockState state) {
-        level.setBlock(pos, switch (kind) {
-            case SOIL, CRUST -> TaintDustBlock.of(me.moonscenty.alchemia.registry.ModBlocks.TAINT_DUST.get(),
-                    TaintDustBlock.FULL);
-            case ROCK -> me.moonscenty.alchemia.registry.ModBlocks.POROUS_STONE.get().defaultBlockState();
-            case GEYSER -> me.moonscenty.alchemia.registry.ModBlocks.FLUX_GOO.get().defaultBlockState();
-        }, Block.UPDATE_ALL);
+        // BlockTaint.updateTick
+        level.setBlock(pos, kind == Kind.CRUST
+                ? me.moonscenty.alchemia.registry.ModBlocks.FLUX_GOO.get().defaultBlockState()
+                : net.minecraft.world.level.block.Blocks.DIRT.defaultBlockState(), Block.UPDATE_ALL);
     }
 
     @Override
@@ -94,44 +87,20 @@ public class TaintGroundBlock extends Block implements Tainted, Fallable {
             TaintSpread.heal(level, pos, random, 25);
             return;
         }
-        if (kind != Kind.ROCK) {
-            TaintSpread.spread(level, pos, random);
-        }
+        TaintSpread.spread(level, pos, random);
         if (kind == Kind.CRUST && !fall(level, pos, pos, state)) {
             slump(level, pos, state, random);
         }
-        if (kind == Kind.GEYSER) {
-            vent(level, pos, random);
-        }
     }
 
-    private static void vent(ServerLevel level, BlockPos pos, RandomSource random) {
-        if (random.nextFloat() < 0.2F
-                && level.getNearestPlayer(pos.getX() + 0.5, pos.getY() + 0.5, pos.getZ() + 0.5, 24.0, false) != null) {
-            var swarm = new me.moonscenty.alchemia.entity.TaintSwarm(level);
-            swarm.moveTo(pos.getX() + 0.5, pos.getY() + 1.25, pos.getZ() + 0.5, random.nextInt(360), 0.0F);
-            level.addFreshEntity(swarm);
-        } else if (me.moonscenty.alchemia.aura.AuraHandler.get(level, pos,
-                me.moonscenty.alchemia.registry.ModAspects.FLUX) < GEYSER_BREATHES_BELOW) {
-            me.moonscenty.alchemia.aura.AuraHandler.add(level, pos, me.moonscenty.alchemia.registry.ModAspects.FLUX, 1);
-        }
-    }
-
-    // only silk touch keeps it; tainted rock may leave a flux crystal, more often with fortune
+    // only silk touch keeps it
     @Override
     protected List<ItemStack> getDrops(BlockState state, LootParams.Builder params) {
-        if (PorousStoneBlock.silky(params)) {
-            return List.of(new ItemStack(this));
-        }
-        if (kind != Kind.ROCK) {
-            return List.of();
-        }
         ItemStack tool = params.getOptionalParameter(LootContextParams.TOOL);
-        int fortune = tool == null ? 0 : EnchantmentHelper.getItemEnchantmentLevel(params.getLevel().registryAccess()
-                .registryOrThrow(Registries.ENCHANTMENT).getHolderOrThrow(Enchantments.FORTUNE), tool);
-        return params.getLevel().random.nextInt(15) + fortune > 13
-                ? List.of(CrystallizedEssenceItem.of(ModAspects.FLUX))
-                : List.of();
+        boolean silky = tool != null && !tool.isEmpty() && EnchantmentHelper.getItemEnchantmentLevel(params.getLevel()
+                .registryAccess().registryOrThrow(Registries.ENCHANTMENT).getHolderOrThrow(Enchantments.SILK_TOUCH),
+                tool) > 0;
+        return silky ? List.of(new ItemStack(this)) : List.of();
     }
 
     @Override

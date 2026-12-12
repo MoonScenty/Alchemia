@@ -1,13 +1,11 @@
 package me.moonscenty.alchemia.entity;
 
-import me.moonscenty.alchemia.entity.cult.CultistPortal;
 import me.moonscenty.alchemia.network.Mist;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.Mob;
-import net.minecraft.world.entity.MobSpawnType;
 import net.minecraft.world.entity.player.Player;
 import net.neoforged.neoforge.network.PacketDistributor;
 
@@ -42,16 +40,6 @@ public final class WarpSummons {
                 player.serverLevel().addFreshEntity(spider);
             }
         }
-    }
-
-    public static boolean portal(ServerPlayer player) {
-        CultistPortal portal = new CultistPortal(player.serverLevel());
-        if (!place(player.serverLevel(), player, portal, 1.0, true)) {
-            return false;
-        }
-        portal.finalizeSpawn(player.serverLevel(), player.serverLevel().getCurrentDifficultyAt(portal.blockPosition()),
-                MobSpawnType.EVENT, null);
-        return player.serverLevel().addFreshEntity(portal);
     }
 
     static boolean place(ServerLevel level, Player player, Mob mob, double up, boolean centred) {

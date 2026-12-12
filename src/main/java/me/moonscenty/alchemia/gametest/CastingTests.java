@@ -8,7 +8,6 @@ import me.moonscenty.alchemia.registry.ModDataComponents;
 import me.moonscenty.alchemia.registry.ModItems;
 import me.moonscenty.alchemia.registry.ModWandParts;
 import me.moonscenty.alchemia.wand.Casting;
-import me.moonscenty.alchemia.wand.spell.Grapple;
 import me.moonscenty.alchemia.wand.spell.Ember;
 import me.moonscenty.alchemia.registry.ModBlocks;
 import me.moonscenty.alchemia.wand.spell.Hole;
@@ -19,7 +18,6 @@ import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.Vec3;
 import me.moonscenty.alchemia.wand.spell.PrimalOrb;
-import me.moonscenty.alchemia.wand.spell.VisShard;
 import net.minecraft.core.BlockPos;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
@@ -120,42 +118,6 @@ public class CastingTests {
     }
 
     @GameTest(template = TEMPLATE, timeoutTicks = 200)
-    public static void aBittenHookHaulsAndALooseOneDoesNot(GameTestHelper helper) {
-        Player caster = helper.makeMockPlayer(GameType.SURVIVAL);
-        caster.setDeltaMovement(net.minecraft.world.phys.Vec3.ZERO);
-
-        Grapple loose = new Grapple(helper.getLevel(), caster);
-        loose.setPos(caster.getX(), caster.getY() + 8.0, caster.getZ());
-        helper.getLevel().addFreshEntity(loose);
-        loose.tick();
-        helper.assertTrue(caster.getDeltaMovement().equals(net.minecraft.world.phys.Vec3.ZERO),
-                "a hook in the air pulls nothing");
-
-        loose.bite(new net.minecraft.world.phys.BlockHitResult(loose.position(),
-                net.minecraft.core.Direction.DOWN, helper.absolutePos(new BlockPos(0, 9, 0)), false));
-        helper.assertTrue(loose.biting(), "it has bitten");
-        loose.tick();
-        helper.assertTrue(caster.getDeltaMovement().y > 0.0, "and now it hauls upwards");
-        helper.succeed();
-    }
-    @GameTest(template = TEMPLATE, timeoutTicks = 200)
-    public static void aVisShardNeedsAMarkAndThenKeepsIt(GameTestHelper helper) {
-        Player caster = helper.makeMockPlayer(GameType.SURVIVAL);
-        ItemStack wand = wand("shard", 100);
-        helper.assertFalse(Casting.cast(helper.getLevel(), caster, wand, 0),
-                "pointed at nothing, it does not go off");
-
-        LivingEntity mark = helper.spawn(EntityType.PIG, new BlockPos(2, 2, 2));
-        VisShard shard = new VisShard(helper.getLevel(), caster, mark);
-        shard.setPos(caster.getX(), caster.getY() + 1.0, caster.getZ());
-        helper.getLevel().addFreshEntity(shard);
-
-        shard.tick();
-        helper.assertTrue(shard.getDeltaMovement().length() > 0.0, "it set off after its mark");
-        helper.succeed();
-    }
-
-    @GameTest(template = TEMPLATE, timeoutTicks = 200)
     public static void embersGoOutOnTheirOwn(GameTestHelper helper) {
         Player caster = helper.makeMockPlayer(GameType.SURVIVAL);
         Ember mote = new Ember(helper.getLevel(), caster);
@@ -185,30 +147,6 @@ public class CastingTests {
         helper.assertBlockPresent(net.minecraft.world.level.block.Blocks.AIR, stand);
         helper.succeed();
     }
-    @GameTest(template = TEMPLATE, timeoutTicks = 200)
-    public static void aBuilderLaysARowOnceItHasBeenShownWhatToLay(GameTestHelper helper) {
-        Player caster = helper.makeMockPlayer(GameType.CREATIVE);
-        ItemStack wand = wand("builder", 100);
-        BlockPos wall = new BlockPos(1, 2, 1);
-        helper.setBlock(wall, Blocks.STONE);
-        caster.setPos(helper.absoluteVec(new Vec3(5.5, 2.0, 1.5)));
-
-        BlockHitResult face = new BlockHitResult(helper.absoluteVec(new Vec3(2.0, 2.5, 1.5)), Direction.EAST,
-                helper.absolutePos(wall), false);
-        helper.assertFalse(Swapping.builder(helper.getLevel(), caster, wand, face, 0),
-                "with nothing shown to it, it lays nothing");
-
-        caster.setShiftKeyDown(true);
-        Swapping.builder(helper.getLevel(), caster, wand, face, 0);
-        caster.setShiftKeyDown(false);
-        helper.assertTrue(WandItem.focus(wand).get(ModDataComponents.PICKED_BLOCK.get()) != null,
-                "it remembers what it was shown");
-
-        helper.assertTrue(Swapping.builder(helper.getLevel(), caster, wand, face, 0), "now it lays");
-        helper.assertBlockPresent(Blocks.STONE, wall.east());
-        helper.succeed();
-    }
-
     @GameTest(template = TEMPLATE, timeoutTicks = 200)
     public static void aTradeFollowsTheVein(GameTestHelper helper) {
         Player caster = helper.makeMockPlayer(GameType.CREATIVE);

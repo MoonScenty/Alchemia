@@ -10,10 +10,6 @@
     {
       "type": "recipe",
       "recipe": "alchemia:thaumium_ingot_from_iron"
-    },
-    {
-      "type": "recipe",
-      "recipe": "alchemia:brass_ingot_from_iron"
     }
   ],
   "parents": [

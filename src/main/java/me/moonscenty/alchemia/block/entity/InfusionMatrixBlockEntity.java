@@ -38,20 +38,9 @@ public class InfusionMatrixBlockEntity extends SyncedBlockEntity {
     public static final int CYCLE = 20;
     // costs are percentages of the recipe price
     public static final int FULL_COST = 100;
-    public static final int CHEAPEST = 50;
 
     // original's values
-    private static final int SPEED_STONE_CYCLE = -2;
-    private static final int SPEED_STONE_COST = 1;
-    private static final int COST_STONE_CYCLE = 1;
-    private static final int COST_STONE_COST = -2;
     // original's values
-    private static final int ANCIENT_CORNERS_CYCLE = -2;
-    private static final int ANCIENT_CORNERS_COST = -10;
-    private static final int ANCIENT_CORNERS_SHAKE = 2;
-    private static final int ELDRITCH_CORNERS_CYCLE = -4;
-    private static final int ELDRITCH_CORNERS_COST = 5;
-    private static final int ELDRITCH_CORNERS_SHAKE = -4;
     private static final int RING = 8;
     private static final int DEEP = 10;
     private static final int DRY_FOR = 200;
@@ -86,7 +75,6 @@ public class InfusionMatrixBlockEntity extends SyncedBlockEntity {
     private List<ResourceLocation> asked = List.of();
     private int cycle = CYCLE;
     private int cost = FULL_COST;
-    private int extraQuarters;
     private int counter;
     // a timestamp, not a counter, so the client can animate without per-tick sync
     private long woken;
@@ -132,28 +120,7 @@ public class InfusionMatrixBlockEntity extends SyncedBlockEntity {
             new Vec3i(-1, -2, -1));
 
     public boolean built(Level level) {
-        return corners(level) != null;
-    }
-
-    public me.moonscenty.alchemia.block.PillarKind corners(Level level) {
-        for (me.moonscenty.alchemia.block.PillarKind kind : me.moonscenty.alchemia.block.PillarKind.values()) {
-            if (standing(level, kind.stone()) || standingPillars(level, kind)) {
-                return kind;
-            }
-        }
-        return null;
-    }
-
-    private boolean standingPillars(Level level, me.moonscenty.alchemia.block.PillarKind kind) {
-        if (!standing(level, ModBlocks.ARCANE_PILLAR.get())) {
-            return false;
-        }
-        for (BlockPos at : columns()) {
-            if (level.getBlockState(at).getValue(me.moonscenty.alchemia.block.ArcanePillarBlock.KIND) != kind) {
-                return false;
-            }
-        }
-        return true;
+        return standing(level, ModBlocks.ARCANE_STONE.get()) || standing(level, ModBlocks.ARCANE_PILLAR.get());
     }
 
     // original: the cells between the corners are empty, bar the pedestal
@@ -187,91 +154,40 @@ public class InfusionMatrixBlockEntity extends SyncedBlockEntity {
     // each pedestal adds instability; an identical pedestal mirrored across the matrix cancels it
     public int symmetry(Level level) {
         int against = 0;
-        int ancient = 0;
         for (BlockPos at : around(level, worldPosition)) {
             ArcanePedestalBlockEntity stand = stand(level, at);
             if (stand == null) {
                 continue;
             }
-            if (kindOf(level, at) == me.moonscenty.alchemia.block.PillarKind.ANCIENT) {
-                ancient++;
-            }
             boolean holding = !stand.held().isEmpty();
             against += holding ? 3 : 2;
-            if (holding && kindOf(level, at) == me.moonscenty.alchemia.block.PillarKind.ELDRITCH) {
-                against += 1;
-            }
 
             ArcanePedestalBlockEntity opposite = stand(level, mirror(at));
             if (opposite != null && level.getBlockState(mirror(at)).is(level.getBlockState(at).getBlock())) {
                 against -= 2;
                 if (holding && !opposite.held().isEmpty()) {
                     against -= 1;
-                    if (kindOf(level, mirror(at)) == me.moonscenty.alchemia.block.PillarKind.ELDRITCH) {
-                        against -= 2;
-                    }
                 }
             }
         }
-        me.moonscenty.alchemia.block.PillarKind kind = corners(level);
-        if (kind == me.moonscenty.alchemia.block.PillarKind.ANCIENT) {
-            against += ANCIENT_CORNERS_SHAKE;
-        } else if (kind == me.moonscenty.alchemia.block.PillarKind.ELDRITCH) {
-            against += ELDRITCH_CORNERS_SHAKE;
-        }
         // original: the stabilisers' tenths join the whole points before truncating
-        return (10 * (against + ancient / 4) + steadying(level)) / 10;
+        return (10 * against + steadying(level)) / 10;
     }
 
     // read once when a working starts; rebuilding mid-work does not change its terms
     private void reckon(Level level) {
         cycle = CYCLE;
         cost = FULL_COST;
-        me.moonscenty.alchemia.block.PillarKind kind = corners(level);
-        if (kind == me.moonscenty.alchemia.block.PillarKind.ANCIENT) {
-            cycle += ANCIENT_CORNERS_CYCLE;
-            cost += ANCIENT_CORNERS_COST;
-        } else if (kind == me.moonscenty.alchemia.block.PillarKind.ELDRITCH) {
-            cycle += ELDRITCH_CORNERS_CYCLE;
-            cost += ELDRITCH_CORNERS_COST;
-        }
-        // each ancient pedestal -1%, each eldritch one +0.25%
-        int quarters = 0;
-        for (BlockPos at : around(level, worldPosition)) {
-            me.moonscenty.alchemia.block.PillarKind stand = kindOf(level, at);
-            if (stand == me.moonscenty.alchemia.block.PillarKind.ANCIENT) {
-                cost -= 1;
-            } else if (stand == me.moonscenty.alchemia.block.PillarKind.ELDRITCH) {
-                quarters++;
-            }
-        }
-        cost += quarters / 4;
-        extraQuarters = quarters % 4;
-        for (Vec3i corner : CORNERS) {
-            BlockState under = level.getBlockState(worldPosition.offset(corner).below());
-            if (under.is(ModBlocks.INFUSION_SPEED_STONE.get())) {
-                cycle += SPEED_STONE_CYCLE;
-                cost += SPEED_STONE_COST;
-            } else if (under.is(ModBlocks.INFUSION_COST_STONE.get())) {
-                cycle += COST_STONE_CYCLE;
-                cost += COST_STONE_COST;
-            }
-        }
-        cycle = Math.max(1, cycle);
-        if (cost < CHEAPEST) {
-            cost = CHEAPEST;
-            extraQuarters = 0;
-        }
     }
 
     // discounts round down; an aspect discounted to zero is dropped
     private AspectList priced(AspectList asked) {
-        if (cost == FULL_COST && extraQuarters == 0) {
+        if (cost == FULL_COST) {
             return asked;
         }
         AspectList paying = AspectList.EMPTY;
         for (Holder<Aspect> aspect : asked.asMap().keySet()) {
-            int points = asked.get(aspect) * (cost * 4 + extraQuarters) / (FULL_COST * 4);
+            int points = asked.get(aspect) * cost / FULL_COST;
             if (points > 0) {
                 paying = paying.add(aspect, points);
             }
@@ -315,13 +231,11 @@ public class InfusionMatrixBlockEntity extends SyncedBlockEntity {
     }
 
     private void raise(Level level) {
-        me.moonscenty.alchemia.block.PillarKind kind = corners(level);
-        if (kind == null) {
+        if (!built(level)) {
             return;
         }
         for (BlockPos at : columns()) {
-            level.setBlock(at, ModBlocks.ARCANE_PILLAR.get().defaultBlockState()
-                    .setValue(me.moonscenty.alchemia.block.ArcanePillarBlock.KIND, kind), Block.UPDATE_ALL);
+            level.setBlock(at, ModBlocks.ARCANE_PILLAR.get().defaultBlockState(), Block.UPDATE_ALL);
         }
     }
 
@@ -329,15 +243,9 @@ public class InfusionMatrixBlockEntity extends SyncedBlockEntity {
         for (BlockPos at : columns()) {
             BlockState there = level.getBlockState(at);
             if (there.is(ModBlocks.ARCANE_PILLAR.get())) {
-                level.setBlock(at, there.getValue(me.moonscenty.alchemia.block.ArcanePillarBlock.KIND).stone()
-                        .defaultBlockState(), Block.UPDATE_ALL);
+                level.setBlock(at, ModBlocks.ARCANE_STONE.get().defaultBlockState(), Block.UPDATE_ALL);
             }
         }
-    }
-
-    private static me.moonscenty.alchemia.block.PillarKind kindOf(Level level, BlockPos at) {
-        return level.getBlockState(at).getBlock() instanceof me.moonscenty.alchemia.block.ArcanePedestalBlock stand
-                ? stand.kind() : me.moonscenty.alchemia.block.PillarKind.NORMAL;
     }
 
     // original: forming takes the infusion research and 75 of each primal from the wand

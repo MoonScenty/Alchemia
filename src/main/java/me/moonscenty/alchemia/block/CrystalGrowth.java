@@ -4,7 +4,6 @@ import me.moonscenty.alchemia.aspect.Aspect;
 import me.moonscenty.alchemia.aura.AuraGeneration;
 import me.moonscenty.alchemia.aura.AuraHandler;
 import me.moonscenty.alchemia.registry.ModAspects;
-import me.moonscenty.alchemia.registry.ModBlocks;
 import me.moonscenty.alchemia.registry.ModTags;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -52,8 +51,6 @@ public final class CrystalGrowth {
             starve(state, level, pos, crystal, aspect, age, random);
         } else if (here >= base + GLUT_OVER) {
             feast(state, level, pos, crystal, aspect, age, generation, random);
-        } else if (crystal.getType() != CrystalType.FLUX) {
-            sour(state, level, pos, aspect, here, base, age);
         }
     }
 
@@ -94,19 +91,6 @@ public final class CrystalGrowth {
         level.setBlock(seedAt, crystal.defaultBlockState()
                 .setValue(CrystalBlock.FACING, support.getOpposite())
                 .setValue(CrystalBlock.GENERATION, next), Block.UPDATE_ALL);
-    }
-
-    private static void sour(BlockState state, ServerLevel level, BlockPos pos, Holder<Aspect> aspect, int here,
-            int base, int age) {
-        int flux = AuraHandler.get(level, pos, ModAspects.FLUX);
-        if (flux > here && flux > base / 2 && AuraHandler.drain(level, pos, ModAspects.FLUX, age + 1)) {
-            BlockState turned = ModBlocks.CRYSTALS.get(CrystalType.FLUX).get().defaultBlockState()
-                    .setValue(CrystalBlock.AGE, age)
-                    .setValue(CrystalBlock.FACING, state.getValue(CrystalBlock.FACING))
-                    .setValue(CrystalBlock.WATERLOGGED, state.getValue(CrystalBlock.WATERLOGGED))
-                    .setValue(CrystalBlock.GENERATION, state.getValue(CrystalBlock.GENERATION));
-            level.setBlock(pos, turned, Block.UPDATE_ALL);
-        }
     }
 
     // position-dependent term so a patch does not grow to one uniform size

@@ -1,7 +1,7 @@
 {
   "type": "alchemia:infusion",
   "central": {
-    "item": "alchemia:clockwork_mind"
+    "item": "minecraft:piston"
   },
   "essentia": {
     "alchemia:machina": 32,
@@ -24,10 +24,10 @@
       "item": "alchemia:greatwood_planks"
     },
     {
-      "item": "alchemia:brass_gear"
+      "item": "minecraft:gold_ingot"
     },
     {
-      "item": "alchemia:brass_plate"
+      "item": "minecraft:gold_ingot"
     },
     {
       "item": "minecraft:diamond_pickaxe"

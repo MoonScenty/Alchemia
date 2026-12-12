@@ -3,7 +3,6 @@ package me.moonscenty.alchemia.registry;
 import me.moonscenty.alchemia.Alchemia;
 import me.moonscenty.alchemia.block.entity.ArcanePedestalBlockEntity;
 import me.moonscenty.alchemia.block.entity.ArcaneWorkbenchBlockEntity;
-import me.moonscenty.alchemia.block.entity.ArcaneWorkbenchChargerBlockEntity;
 import me.moonscenty.alchemia.block.entity.AlembicBlockEntity;
 import me.moonscenty.alchemia.block.entity.BufferTubeBlockEntity;
 import me.moonscenty.alchemia.block.entity.FilterTubeBlockEntity;
@@ -118,11 +117,6 @@ public class ModBlockEntities {
                     .of(me.moonscenty.alchemia.block.entity.HungryChestBlockEntity::new, ModBlocks.HUNGRY_CHEST.get())
                     .build(null));
 
-    public static final DeferredHolder<BlockEntityType<?>,
-            BlockEntityType<me.moonscenty.alchemia.block.entity.WaterJugBlockEntity>> WATER_JUG =
-            BLOCK_ENTITIES.register("water_jug", () -> BlockEntityType.Builder
-                    .of(me.moonscenty.alchemia.block.entity.WaterJugBlockEntity::new, ModBlocks.WATER_JUG.get())
-                    .build(null));
 
     public static final DeferredHolder<BlockEntityType<?>,
             BlockEntityType<me.moonscenty.alchemia.block.entity.LevitatorBlockEntity>> LEVITATOR =
@@ -155,18 +149,7 @@ public class ModBlockEntities {
                             ModBlocks.RECHARGE_PEDESTAL.get())
                     .build(null));
 
-    public static final DeferredHolder<BlockEntityType<?>,
-            BlockEntityType<me.moonscenty.alchemia.block.entity.DioptraBlockEntity>> DIOPTRA =
-            BLOCK_ENTITIES.register("dioptra", () -> BlockEntityType.Builder
-                    .of(me.moonscenty.alchemia.block.entity.DioptraBlockEntity::new, ModBlocks.DIOPTRA.get())
-                    .build(null));
 
-    public static final DeferredHolder<BlockEntityType<?>,
-            BlockEntityType<me.moonscenty.alchemia.block.entity.AuraTotemBlockEntity>> AURA_TOTEM =
-            BLOCK_ENTITIES.register("aura_totem", () -> BlockEntityType.Builder
-                    .of(me.moonscenty.alchemia.block.entity.AuraTotemBlockEntity::new,
-                            ModBlocks.AURA_TOTEM_PUSH.get(), ModBlocks.AURA_TOTEM_PULL.get())
-                    .build(null));
 
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<HoleBlockEntity>> HOLE =
             BLOCK_ENTITIES.register("hole", () -> BlockEntityType.Builder
@@ -175,10 +158,7 @@ public class ModBlockEntities {
 
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<NitorBlockEntity>> NITOR =
             BLOCK_ENTITIES.register("nitor", () -> BlockEntityType.Builder
-                    .of(NitorBlockEntity::new,
-                            ModBlocks.NITOR.values().stream()
-                                    .map(net.neoforged.neoforge.registries.DeferredBlock::get)
-                                    .toArray(net.minecraft.world.level.block.Block[]::new))
+                    .of(NitorBlockEntity::new, ModBlocks.NITOR.get())
                     .build(null));
 
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<NodeStabilizerBlockEntity>> NODE_STABILIZER =
@@ -191,11 +171,6 @@ public class ModBlockEntities {
                     .of(ArcaneWorkbenchBlockEntity::new, ModBlocks.ARCANE_WORKBENCH.get())
                     .build(null));
 
-    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<ArcaneWorkbenchChargerBlockEntity>>
-            ARCANE_WORKBENCH_CHARGER = BLOCK_ENTITIES.register("arcane_workbench_charger",
-                    () -> BlockEntityType.Builder
-                            .of(ArcaneWorkbenchChargerBlockEntity::new, ModBlocks.ARCANE_WORKBENCH_CHARGER.get())
-                            .build(null));
 
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<CrucibleBlockEntity>> CRUCIBLE =
             BLOCK_ENTITIES.register("crucible", () -> BlockEntityType.Builder
@@ -204,8 +179,7 @@ public class ModBlockEntities {
 
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<EssentiaSmelterBlockEntity>>
             ESSENTIA_SMELTER = BLOCK_ENTITIES.register("essentia_smelter", () -> BlockEntityType.Builder
-                    .of(EssentiaSmelterBlockEntity::new, ModBlocks.ESSENTIA_SMELTER.get(),
-                            ModBlocks.THAUMIUM_SMELTER.get(), ModBlocks.VOID_SMELTER.get())
+                    .of(EssentiaSmelterBlockEntity::new, ModBlocks.ESSENTIA_SMELTER.get())
                     .build(null));
 
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<AlembicBlockEntity>> ALEMBIC =
@@ -269,8 +243,7 @@ public class ModBlockEntities {
 
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<ArcanePedestalBlockEntity>>
             ARCANE_PEDESTAL = BLOCK_ENTITIES.register("arcane_pedestal", () -> BlockEntityType.Builder
-                    .of(ArcanePedestalBlockEntity::new, ModBlocks.ARCANE_PEDESTAL.get(), ModBlocks.ANCIENT_PEDESTAL.get(),
-                            ModBlocks.ELDRITCH_PEDESTAL.get())
+                    .of(ArcanePedestalBlockEntity::new, ModBlocks.ARCANE_PEDESTAL.get())
                     .build(null));
 
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<InfusionMatrixBlockEntity>>
@@ -278,25 +251,8 @@ public class ModBlockEntities {
                     .of(InfusionMatrixBlockEntity::new, ModBlocks.INFUSION_MATRIX.get())
                     .build(null));
 
-    public static final DeferredHolder<BlockEntityType<?>,
-            BlockEntityType<me.moonscenty.alchemia.block.entity.GolemPressBlockEntity>> GOLEM_PRESS =
-            BLOCK_ENTITIES.register("golem_press", () -> BlockEntityType.Builder
-                    .of(me.moonscenty.alchemia.block.entity.GolemPressBlockEntity::new, ModBlocks.GOLEM_PRESS.get())
-                    .build(null));
 
-    public static final DeferredHolder<BlockEntityType<?>,
-            BlockEntityType<me.moonscenty.alchemia.block.entity.TransfuserBlockEntity>> TRANSFUSER =
-            BLOCK_ENTITIES.register("transfuser", () -> BlockEntityType.Builder
-                    .of(me.moonscenty.alchemia.block.entity.TransfuserBlockEntity::new,
-                            ModBlocks.ESSENTIA_INPUT.get(), ModBlocks.ESSENTIA_OUTPUT.get())
-                    .build(null));
 
-    public static final DeferredHolder<BlockEntityType<?>,
-            BlockEntityType<me.moonscenty.alchemia.block.entity.PatternCrafterBlockEntity>> PATTERN_CRAFTER =
-            BLOCK_ENTITIES.register("pattern_crafter", () -> BlockEntityType.Builder
-                    .of(me.moonscenty.alchemia.block.entity.PatternCrafterBlockEntity::new,
-                            ModBlocks.PATTERN_CRAFTER.get())
-                    .build(null));
 
     private ModBlockEntities() {
     }

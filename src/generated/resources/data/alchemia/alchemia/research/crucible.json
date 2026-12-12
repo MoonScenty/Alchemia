@@ -20,10 +20,6 @@
     },
     {
       "type": "recipe",
-      "recipe": "alchemia:morphic_resonator"
-    },
-    {
-      "type": "recipe",
       "recipe": "alchemia:balanced_shard_from_air"
     },
     {

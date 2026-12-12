@@ -127,20 +127,8 @@ public class BiomeTests {
         }
         boolean healed = !landIs(helper, HERE, ModBiomes.TAINTED_LAND);
         putBack(helper, HERE);
-        helper.assertBlockPresent(ModBlocks.TAINT_DUST.get(), HERE);
+        helper.assertBlockPresent(net.minecraft.world.level.block.Blocks.DIRT, HERE);
         helper.assertTrue(healed, "the land should no longer be tainted once the taint on it has died");
-        helper.succeed();
-    }
-
-    @GameTest(template = TEMPLATE)
-    public static void ambientGrassIsGrass(GameTestHelper helper) {
-        helper.setBlock(HERE, ModBlocks.AMBIENT_GRASS.get());
-        helper.assertTrue(Blocks.POPPY.defaultBlockState().canSurvive(helper.getLevel(),
-                helper.absolutePos(HERE.above())), "a flower should be able to grow on it");
-
-        helper.setBlock(HERE.above(), Blocks.STONE);
-        helper.getBlockState(HERE).randomTick(helper.getLevel(), helper.absolutePos(HERE), RandomSource.create(6L));
-        helper.assertBlockPresent(Blocks.DIRT, HERE);
         helper.succeed();
     }
 

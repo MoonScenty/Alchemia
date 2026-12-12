@@ -12,8 +12,7 @@ public enum CrystalType {
     WATER,
     EARTH,
     ORDER,
-    ENTROPY,
-    FLUX;
+    ENTROPY;
 
     public String getName() {
         return name().toLowerCase(Locale.ROOT);
@@ -27,11 +26,6 @@ public enum CrystalType {
             case EARTH -> ModAspects.EARTH;
             case ORDER -> ModAspects.ORDER;
             case ENTROPY -> ModAspects.ENTROPY;
-            case FLUX -> ModAspects.FLUX;
         };
-    }
-
-    public boolean generatesNaturally() {
-        return this != FLUX;
     }
 }

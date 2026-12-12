@@ -1,30 +1,15 @@
 package me.moonscenty.alchemia.client;
 
-import me.moonscenty.alchemia.aura.TaintCloud;
-import me.moonscenty.alchemia.client.particle.CrumbParticle;
 import me.moonscenty.alchemia.client.particle.GlowWispParticle;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.client.particle.Particle;
 import net.minecraft.core.BlockPos;
-import net.minecraft.core.Direction;
-import net.minecraft.core.particles.ParticleTypes;
-import net.minecraft.sounds.SoundEvents;
-import net.minecraft.sounds.SoundSource;
-import net.minecraft.tags.FluidTags;
-import net.minecraft.util.Mth;
 import net.minecraft.util.RandomSource;
-import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.Items;
 import net.minecraft.world.level.Level;
-import net.minecraft.world.level.levelgen.Heightmap;
-import net.minecraft.world.level.material.FluidState;
-import net.minecraft.world.phys.shapes.VoxelShape;
 
 public final class AuraEffects {
-    private static final int RAIN_WITHIN = 16;
 
-    private static int rainSound;
 
     private AuraEffects() {
     }
@@ -48,68 +33,6 @@ public final class AuraEffects {
         add(new GlowWispParticle(client, pos.getX() + 0.5 + (random.nextFloat() - random.nextFloat()) * 0.4F,
                 pos.getY() + 0.3, pos.getZ() + 0.5 + (random.nextFloat() - random.nextFloat()) * 0.4F,
                 0.1F, 0.5F, 0.3F, 0.8F, true, 0.015F));
-    }
-
-    public static void taintCloud(TaintCloud cloud) {
-        if (!(cloud.level() instanceof ClientLevel level)) {
-            return;
-        }
-        RandomSource random = level.random;
-        rain(level, cloud, random);
-    }
-
-    private static void rain(ClientLevel level, TaintCloud cloud, RandomSource random) {
-        int drops = switch (Minecraft.getInstance().options.particles().get()) {
-            case ALL -> 5;
-            case DECREASED -> 2;
-            case MINIMAL -> 0;
-        };
-        BlockPos at = cloud.blockPosition();
-        double soundX = 0;
-        double soundY = 0;
-        double soundZ = 0;
-        int hits = 0;
-        for (int i = 0; i < drops; i++) {
-            BlockPos column = at.offset(random.nextInt(RAIN_WITHIN) - random.nextInt(RAIN_WITHIN), 0,
-                    random.nextInt(RAIN_WITHIN) - random.nextInt(RAIN_WITHIN));
-            BlockPos top = level.getHeightmapPos(Heightmap.Types.MOTION_BLOCKING, column);
-            if (Mth.square(top.getX() - at.getX()) + Mth.square(top.getZ() - at.getZ()) > RAIN_WITHIN * RAIN_WITHIN
-                    || top.getY() > at.getY() + RAIN_WITHIN || top.getY() < at.getY() - RAIN_WITHIN) {
-                continue;
-            }
-            BlockPos below = top.below();
-            float fx = random.nextFloat();
-            float fz = random.nextFloat();
-            FluidState fluid = level.getFluidState(below);
-            if (fluid.is(FluidTags.LAVA)) {
-                level.addParticle(ParticleTypes.SMOKE, top.getX() + fx, top.getY() + 0.1, top.getZ() + fz,
-                        0.0, 0.0, 0.0);
-            } else if (!level.getBlockState(below).isAir()) {
-                hits++;
-                if (random.nextInt(hits) == 0) {
-                    VoxelShape shape = level.getBlockState(below).getCollisionShape(level, below);
-                    soundX = below.getX() + fx;
-                    soundY = below.getY() + 0.1 + (shape.isEmpty() ? 1.0 : shape.max(Direction.Axis.Y)) - 1.0;
-                    soundZ = below.getZ() + fz;
-                }
-                splash(level, top, random);
-            }
-        }
-        if (hits > 0 && random.nextInt(3) < rainSound++) {
-            rainSound = 0;
-            boolean under = soundY > at.getY() + 1
-                    && level.getHeightmapPos(Heightmap.Types.MOTION_BLOCKING, at).getY() > Mth.floor(at.getY());
-            level.playLocalSound(soundX, soundY, soundZ, SoundEvents.WEATHER_RAIN, SoundSource.WEATHER,
-                    under ? 0.1F : 0.2F, under ? 0.5F : 1.0F, false);
-        }
-    }
-
-    private static void splash(ClientLevel level, BlockPos top, RandomSource random) {
-        float angle = random.nextFloat() * Mth.TWO_PI;
-        float out = random.nextFloat() * 0.5F + 0.5F;
-        add(new CrumbParticle(level, top.getX() + 0.5 + Mth.sin(angle) * out, top.getY(),
-                top.getZ() + 0.5 + Mth.cos(angle) * out, new ItemStack(Items.SLIME_BALL), 1.0F, 0.2F, 1.0F, 0.6F,
-                (int) (44.0F / (random.nextFloat() * 0.9F + 0.1F))));
     }
 
     private static void add(Particle particle) {

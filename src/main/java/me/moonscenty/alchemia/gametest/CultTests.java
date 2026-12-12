@@ -2,16 +2,13 @@ package me.moonscenty.alchemia.gametest;
 
 import me.moonscenty.alchemia.Alchemia;
 import me.moonscenty.alchemia.entity.Champions;
-import me.moonscenty.alchemia.entity.cult.Cultist;
 import me.moonscenty.alchemia.entity.cult.CultistCleric;
 import me.moonscenty.alchemia.entity.cult.CultistKnight;
-import me.moonscenty.alchemia.entity.cult.CultistPortal;
 import me.moonscenty.alchemia.entity.cult.GolemOrb;
 import me.moonscenty.alchemia.item.CrimsonRitesItem;
 import me.moonscenty.alchemia.player.ModAttachments;
 import me.moonscenty.alchemia.player.PlayerKnowledge;
 import me.moonscenty.alchemia.player.WarpData;
-import me.moonscenty.alchemia.player.WarpHandler;
 import me.moonscenty.alchemia.registry.ModEntities;
 import me.moonscenty.alchemia.registry.ModItems;
 import me.moonscenty.alchemia.research.ModResearch;
@@ -27,7 +24,6 @@ import net.minecraft.world.entity.MobSpawnType;
 import net.minecraft.world.entity.monster.Zombie;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.GameType;
-import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
@@ -87,20 +83,6 @@ public class CultTests {
         helper.succeedWhen(() -> helper.assertTrue(friend.getTarget() == attacker, "the far one turned on it too"));
     }
 
-    @GameTest(template = TEMPLATE)
-    public static void aPortalLetsTheCultThroughAtACost(GameTestHelper helper) {
-        var level = helper.getLevel();
-        CultistPortal portal = new CultistPortal(level);
-        portal.moveTo(helper.absoluteVec(new BlockPos(8, 2, 8).getBottomCenter()));
-        level.addFreshEntity(portal);
-        float before = portal.getHealth();
-        portal.letThrough(level);
-        AABB around = new AABB(helper.absolutePos(new BlockPos(8, 2, 8))).inflate(3.0);
-        helper.assertValueEqual(level.getEntitiesOfClass(Cultist.class, around).size(), 1, "one came through");
-        helper.assertTrue(before - portal.getHealth() >= 5.0F, "and the portal is the worse for it");
-        helper.succeed();
-    }
-
     @GameTest(template = TEMPLATE, timeoutTicks = 100)
     public static void aClericsOrbHitsWhatItIsThrownAt(GameTestHelper helper) {
         var level = helper.getLevel();
@@ -133,10 +115,4 @@ public class CultTests {
         helper.succeed();
     }
 
-    @GameTest(template = TEMPLATE)
-    public static void warpCanOpenAPortal(GameTestHelper helper) {
-        helper.assertTrue(WarpHandler.outcomeFor(60, 85).summons() == WarpHandler.Summons.PORTAL,
-                "roll 85 calls up a portal");
-        helper.succeed();
-    }
 }

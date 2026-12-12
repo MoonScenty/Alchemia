@@ -21,9 +21,7 @@ import me.moonscenty.alchemia.research.ResearchCategory;
 import me.moonscenty.alchemia.research.ResearchEntry;
 import me.moonscenty.alchemia.research.ResearchNote;
 import me.moonscenty.alchemia.research.ResearchPurchase;
-import me.moonscenty.alchemia.research.Scanning;
 import me.moonscenty.alchemia.research.StartingResearch;
-import net.minecraft.core.BlockPos;
 import net.minecraft.core.Registry;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
@@ -31,7 +29,6 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.InteractionHand;
-import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.item.ItemStack;
 import net.neoforged.neoforge.common.util.FakePlayerFactory;
 import net.neoforged.neoforge.gametest.GameTestHolder;
@@ -98,29 +95,15 @@ public class ResearchRuleTests {
         for (String id : new String[] {"crucible", "warp", "arcane_stone", "enchanted_fabric"}) {
             helper.assertTrue(start.hasResearch(Alchemia.id(id)), id + " should be known from the start");
         }
-        helper.assertFalse(start.hasResearch(Alchemia.id("golem_wood")), "golems wait for golemancy");
         helper.succeed();
     }
 
     @GameTest(template = TEMPLATE)
-    public static void golemancyAndEldritchTabsOpenLater(GameTestHelper helper) {
+    public static void theEldritchTabOpensLater(GameTestHelper helper) {
         Registry<ResearchCategory> tabs = helper.getLevel().registryAccess().registryOrThrow(ModResearch.CATEGORY_KEY);
         PlayerKnowledge fresh = PlayerKnowledge.of(reader(helper));
-        helper.assertFalse(tabs.get(ModResearch.GOLEMANCY).isOpenTo(fresh), "golemancy is closed at first");
-        helper.assertFalse(tabs.get(ModResearch.ELDRITCH).isOpenTo(fresh), "and so is the eldritch");
+        helper.assertFalse(tabs.get(ModResearch.ELDRITCH).isOpenTo(fresh), "the eldritch is closed at first");
         helper.assertTrue(tabs.get(ModResearch.ALCHEMY).isOpenTo(fresh), "alchemy is not");
-        helper.assertTrue(tabs.get(ModResearch.GOLEMANCY).isOpenTo(fresh.withResearch(Clues.BASIC_GOLEMANCY)),
-                "golemancy opens with basic golemancy");
-        helper.succeed();
-    }
-
-    @GameTest(template = TEMPLATE)
-    public static void scanningAGolemTeachesGolemancy(GameTestHelper helper) {
-        ServerPlayer player = reader(helper);
-        var golem = helper.spawnWithNoFreeWill(EntityType.IRON_GOLEM, new BlockPos(4, 2, 4));
-        Scanning.scan(player, me.moonscenty.alchemia.research.ScanTarget.of(golem));
-        helper.assertTrue(knows(player, "basic_golemancy"), "the golem should have taught golemancy");
-        helper.assertTrue(knows(player, "golem_wood"), "and wooden golems with it");
         helper.succeed();
     }
 
@@ -170,16 +153,16 @@ public class ResearchRuleTests {
     }
 
     @GameTest(template = TEMPLATE)
-    public static void theAltarIsDrawnAndItsOldFormsWaitForTheirStone(GameTestHelper helper) {
+    public static void theAltarIsDrawn(GameTestHelper helper) {
         ResearchEntry infusion = entries(helper).get(Alchemia.id("infusion"));
         var built = infusion.pages().stream().filter(page -> page instanceof me.moonscenty.alchemia.research.ResearchPage.Construct)
                 .map(page -> (me.moonscenty.alchemia.research.ResearchPage.Construct) page).toList();
-        helper.assertValueEqual(built.size(), 3, "three altars are drawn");
-        helper.assertValueEqual(built.get(0).blocks().size(), 27, "each three blocks a side");
+        helper.assertValueEqual(built.size(), 1, "one altar is drawn");
+        helper.assertValueEqual(built.get(0).blocks().size(), 27, "three blocks a side");
         PlayerKnowledge fresh = PlayerKnowledge.of(reader(helper));
         helper.assertValueEqual(infusion.pagesFor(fresh::hasResearch).stream()
                 .filter(page -> page instanceof me.moonscenty.alchemia.research.ResearchPage.Construct).count(), 1L,
-                "only the plain altar until the old stones are seen");
+                "shown to anybody who reads the entry");
         helper.succeed();
     }
 }

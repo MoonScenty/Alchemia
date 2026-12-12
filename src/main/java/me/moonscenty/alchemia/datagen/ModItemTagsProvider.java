@@ -24,7 +24,7 @@ public class ModItemTagsProvider extends ItemTagsProvider {
 
     @Override
     protected void addTags(HolderLookup.Provider provider) {
-        ModBlocks.NITOR.values().forEach(flame -> tag(ModTags.Items.NITOR).add(flame.get().asItem()));
+        tag(ModTags.Items.NITOR).add(ModBlocks.NITOR.get().asItem());
         ModItems.FOCI.values().forEach(focus -> tag(ModTags.Items.FOCI).add(focus.get()));
         tag(ModTags.Items.HASTE_ENCHANTABLE).addTag(net.minecraft.tags.ItemTags.FOOT_ARMOR)
                 .add(ModItems.THAUMOSTATIC_HARNESS.get());
@@ -76,31 +76,18 @@ public class ModItemTagsProvider extends ItemTagsProvider {
         tag(Tags.Items.RAW_MATERIALS).addTag(ModTags.Items.RAW_MATERIALS_CINNABAR);
 
         copy(ModTags.Blocks.STORAGE_BLOCKS_THAUMIUM, ModTags.Items.STORAGE_BLOCKS_THAUMIUM);
-        copy(ModTags.Blocks.STORAGE_BLOCKS_BRASS, ModTags.Items.STORAGE_BLOCKS_BRASS);
-        copy(ModTags.Blocks.STORAGE_BLOCKS_VOID, ModTags.Items.STORAGE_BLOCKS_VOID);
         copy(Tags.Blocks.STORAGE_BLOCKS, Tags.Items.STORAGE_BLOCKS);
 
         tag(ModTags.Items.INGOTS_THAUMIUM).add(ModItems.THAUMIUM_INGOT.get());
-        tag(ModTags.Items.INGOTS_BRASS).add(ModItems.BRASS_INGOT.get());
         tag(ModTags.Items.INGOTS_VOID).add(ModItems.VOID_INGOT.get());
-        tag(Tags.Items.INGOTS).addTag(ModTags.Items.INGOTS_THAUMIUM).addTag(ModTags.Items.INGOTS_BRASS)
+        tag(Tags.Items.INGOTS).addTag(ModTags.Items.INGOTS_THAUMIUM)
                 .addTag(ModTags.Items.INGOTS_VOID);
         tag(ModTags.Items.NUGGETS_THAUMIUM).add(ModItems.THAUMIUM_NUGGET.get());
-        tag(ModTags.Items.NUGGETS_BRASS).add(ModItems.BRASS_NUGGET.get());
         tag(ModTags.Items.NUGGETS_VOID).add(ModItems.VOID_NUGGET.get());
         tag(ModTags.Items.NUGGETS_QUICKSILVER).add(ModItems.QUICKSILVER_DROP.get());
-        tag(Tags.Items.NUGGETS).addTag(ModTags.Items.NUGGETS_THAUMIUM).addTag(ModTags.Items.NUGGETS_BRASS).addTag(ModTags.Items.NUGGETS_QUICKSILVER)
+        tag(Tags.Items.NUGGETS).addTag(ModTags.Items.NUGGETS_THAUMIUM).addTag(ModTags.Items.NUGGETS_QUICKSILVER)
                 .addTag(ModTags.Items.NUGGETS_VOID);
-        tag(ModTags.Items.GEARS_THAUMIUM).add(ModItems.THAUMIUM_GEAR.get());
-        tag(ModTags.Items.GEARS_BRASS).add(ModItems.BRASS_GEAR.get());
-        tag(ModTags.Items.GEARS).addTag(ModTags.Items.GEARS_THAUMIUM).addTag(ModTags.Items.GEARS_BRASS);
-        tag(ModTags.Items.PLATES_THAUMIUM).add(ModItems.THAUMIUM_PLATE.get());
-        tag(ModTags.Items.PLATES_BRASS).add(ModItems.BRASS_PLATE.get());
-        tag(ModTags.Items.PLATES_IRON).add(ModItems.IRON_PLATE.get());
-        tag(ModTags.Items.PLATES_VOID).add(ModItems.VOID_PLATE.get());
-        tag(ModTags.Items.PLATES).addTag(ModTags.Items.PLATES_THAUMIUM).addTag(ModTags.Items.PLATES_BRASS)
-                .addTag(ModTags.Items.PLATES_IRON).addTag(ModTags.Items.PLATES_VOID);
-        tag(ItemTags.BEACON_PAYMENT_ITEMS).add(ModItems.THAUMIUM_INGOT.get(), ModItems.BRASS_INGOT.get());
+        tag(ItemTags.BEACON_PAYMENT_ITEMS).add(ModItems.THAUMIUM_INGOT.get());
 
         for (WoodSet wood : ModBlocks.WOODS) {
             copy(wood.logsBlockTag(), wood.logsItemTag());
@@ -129,17 +116,16 @@ public class ModItemTagsProvider extends ItemTagsProvider {
                 "curios", "ring"));
         var belt = net.minecraft.tags.ItemTags.create(net.minecraft.resources.ResourceLocation.fromNamespaceAndPath(
                 "curios", "belt"));
-        tag(necklace).add(ModItems.MUNDANE_AMULET.get(), ModItems.FANCY_AMULET.get(), ModItems.RUNIC_AMULET.get(),
+        tag(necklace).add(ModItems.MUNDANE_AMULET.get(), ModItems.RUNIC_AMULET.get(),
                 ModItems.EMERGENCY_RUNIC_AMULET.get(), ModItems.VIS_STONE.get(), ModItems.VIS_AMULET.get());
-        tag(ring).add(ModItems.MUNDANE_RING.get(), ModItems.FANCY_RING.get(), ModItems.PROTECTION_RING.get(),
-                ModItems.RUNIC_RING.get(), ModItems.CHARGED_RUNIC_RING.get(), ModItems.REVITALIZING_RUNIC_RING.get(),
-                ModItems.VERDANT_HEART.get());
+        tag(ring).add(ModItems.MUNDANE_RING.get(), ModItems.PROTECTION_RING.get(),
+                ModItems.RUNIC_RING.get(), ModItems.CHARGED_RUNIC_RING.get(), ModItems.REVITALIZING_RUNIC_RING.get());
         ModItems.APPRENTICE_RINGS.values().forEach(apprentice -> tag(ring).add(apprentice.get()));
-        tag(belt).add(ModItems.MUNDANE_BELT.get(), ModItems.FANCY_BELT.get(), ModItems.RUNIC_GIRDLE.get(),
+        tag(belt).add(ModItems.MUNDANE_BELT.get(), ModItems.RUNIC_GIRDLE.get(),
                 ModItems.KINETIC_RUNIC_GIRDLE.get(), ModItems.THAUMOSTATIC_GIRDLE.get(), ModItems.FOCUS_POUCH.get());
         ModItems.ITEMS.getEntries().stream().map(entry -> entry.get())
                 .filter(item -> item instanceof net.minecraft.world.item.ArmorItem
-                        || item instanceof me.moonscenty.alchemia.item.bauble.RunicGear && !(item instanceof me.moonscenty.alchemia.item.bauble.VerdantHeartItem))
+                        || item instanceof me.moonscenty.alchemia.item.bauble.RunicGear)
                 .forEach(item -> tag(ModTags.Items.RUNIC_AUGMENTABLE).add(item));
     }
 

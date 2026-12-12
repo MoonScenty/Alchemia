@@ -40,7 +40,7 @@ public class ResearchTests {
     @GameTest(template = TEMPLATE)
     public static void thePackLoadsEveryBranchOfStudy(GameTestHelper helper) {
         Registry<ResearchCategory> categories = helper.getLevel().registryAccess().registryOrThrow(ModResearch.CATEGORY_KEY);
-        helper.assertTrue(categories.size() == 6, "there should be six branches of study, loaded " + categories.size());
+        helper.assertTrue(categories.size() == 5, "there should be five branches of study, loaded " + categories.size());
         helper.assertTrue(categories.containsKey(ModResearch.THAUMATURGY.location()), "thaumaturgy should be among them");
         helper.succeed();
     }
@@ -278,55 +278,46 @@ public class ResearchTests {
     }
 
     @GameTest(template = TEMPLATE)
-    public static void theSealsFollowTheClockworkMind(GameTestHelper helper) {
+    public static void theJarsFollowDistillation(GameTestHelper helper) {
         Player player = helper.makeMockPlayer(GameType.SURVIVAL);
-        for (String parent : new String[] {"golem_wood", "distillation", "tallow", "nitor"}) {
+        for (String parent : new String[] {"nitor", "alumentum"}) {
             player.setData(ModAttachments.KNOWLEDGE, PlayerKnowledge.of(player).withResearch(Alchemia.id(parent)));
         }
         int experience = player.totalExperience;
 
-        helper.assertTrue(ResearchCompletion.complete(player, Alchemia.id("clockwork_mind")), "learnt");
-        helper.assertTrue(PlayerKnowledge.of(player).hasResearch(Alchemia.id("control_seals")), "the seals come with it");
-        helper.assertFalse(PlayerKnowledge.of(player).hasResearch(Alchemia.id("seal_collect")), "one step at a time");
+        helper.assertTrue(ResearchCompletion.complete(player, Alchemia.id("distillation")), "learnt");
+        helper.assertTrue(PlayerKnowledge.of(player).hasResearch(Alchemia.id("jar_label")), "the jars come with it");
         helper.assertValueEqual(player.totalExperience, experience + ResearchCompletion.EXPERIENCE,
                 "only the entry that was worked for pays");
-
-        ModItems.THAUMONOMICON.get().use(helper.getLevel(), player, InteractionHand.MAIN_HAND);
-        helper.assertTrue(PlayerKnowledge.of(player).hasResearch(Alchemia.id("seal_collect")), "reading brings the rest");
         helper.succeed();
     }
 
     @GameTest(template = TEMPLATE)
     public static void readingTheBookPaysSiblingsStillOwed(GameTestHelper helper) {
         Player player = helper.makeMockPlayer(GameType.SURVIVAL);
-        player.setData(ModAttachments.KNOWLEDGE, PlayerKnowledge.of(player).withResearch(Alchemia.id("clockwork_mind")));
+        player.setData(ModAttachments.KNOWLEDGE, PlayerKnowledge.of(player).withResearch(Alchemia.id("distillation")));
 
         ModItems.THAUMONOMICON.get().use(helper.getLevel(), player, InteractionHand.MAIN_HAND);
-        helper.assertTrue(PlayerKnowledge.of(player).hasResearch(Alchemia.id("control_seals")),
-                "an old reader still gets the seals");
+        helper.assertTrue(PlayerKnowledge.of(player).hasResearch(Alchemia.id("jar_label")),
+                "an old reader still gets the jars");
         helper.succeed();
     }
 
     @GameTest(template = TEMPLATE)
     public static void anEntryWithNothingToStudyTakesNoNote(GameTestHelper helper) {
         Registry<ResearchEntry> entries = helper.getLevel().registryAccess().registryOrThrow(ModResearch.ENTRY_KEY);
-        ResourceLocation seals = Alchemia.id("control_seals");
-        PlayerKnowledge knowledge = PlayerKnowledge.fresh();
-        for (String parent : new String[] {"distillation", "tallow", "nitor"}) {
-            knowledge = knowledge.withResearch(Alchemia.id(parent));
-        }
-        helper.assertTrue(entries.get(seals).isAvailableTo(knowledge), "its parents are known");
-        helper.assertFalse(NoteRequests.isReady(knowledge, seals, entries.get(seals)), "but no note can be drawn");
+        ResourceLocation jars = Alchemia.id("jar_label");
+        PlayerKnowledge knowledge = PlayerKnowledge.fresh().withResearch(Alchemia.id("distillation"));
+        helper.assertTrue(entries.get(jars).isAvailableTo(knowledge), "its parents are known");
+        helper.assertFalse(NoteRequests.isReady(knowledge, jars, entries.get(jars)), "but no note can be drawn");
         helper.succeed();
     }
 
     @GameTest(template = TEMPLATE)
-    public static void theBoreComesBeforeTheAutocaster(GameTestHelper helper) {
+    public static void theBoreFollowsExcavationAndInfusion(GameTestHelper helper) {
         Registry<ResearchEntry> entries = helper.getLevel().registryAccess().registryOrThrow(ModResearch.ENTRY_KEY);
-        helper.assertTrue(entries.get(Alchemia.id("autocaster")).parents().contains(Alchemia.id("arcane_bore")),
-                "the autocaster follows the bore");
-        helper.assertFalse(entries.get(Alchemia.id("arcane_bore")).parents().contains(Alchemia.id("autocaster")),
-                "not the other way round");
+        helper.assertValueEqual(entries.get(Alchemia.id("arcane_bore")).parents(),
+                java.util.List.of(Alchemia.id("focus_excavation"), Alchemia.id("infusion")), "the original's parents");
         helper.succeed();
     }
 

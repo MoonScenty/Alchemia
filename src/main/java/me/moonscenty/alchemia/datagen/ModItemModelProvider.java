@@ -46,18 +46,12 @@ public class ModItemModelProvider extends ItemModelProvider {
             withExistingParent(tube[0], mcLoc("item/generated")).texture("layer0", modLoc("item/legacy/" + tube[1]));
         }
         withExistingParent("essentia_smelter", modLoc("block/essentia_smelter"));
-        withExistingParent("thaumium_smelter", modLoc("block/thaumium_smelter"));
-        withExistingParent("void_smelter", modLoc("block/void_smelter"));
-        withExistingParent("smelter_aux", modLoc("block/smelter_aux"));
         withExistingParent("mnemonic_matrix", modLoc("block/mnemonic_matrix"));
         withExistingParent("brain_jar", modLoc("block/brain_jar_item"));
-        withExistingParent("smelter_vent", modLoc("block/smelter_vent"));
         withExistingParent("arcane_workbench", modLoc("block/arcane_workbench"));
         withExistingParent("focal_manipulator", modLoc("block/focal_manipulator"));
         heldAsBlock("alembic", "item/legacy/alembic");
-        heldAsBlock("arcane_workbench_charger", "item/legacy/vis_relay");
         heldAsBlock("node_stabilizer", "item/legacy/node_stabilizer");
-        withExistingParent("taint_feature", modLoc("block/taint_orb_0"));
         withExistingParent("taint_fibre", mcLoc("item/generated")).texture("layer0", modLoc("block/legacy/taint_fibres"));
         distillery();
         basicItem(ModItems.AMBER.get());
@@ -87,9 +81,7 @@ public class ModItemModelProvider extends ItemModelProvider {
         basicItem(ModItems.CINNABAR_CLUSTER.get());
 
         basicItem(ModItems.THAUMIUM_INGOT.get());
-        basicItem(ModItems.BRASS_INGOT.get());
         basicItem(ModItems.THAUMIUM_NUGGET.get());
-        basicItem(ModItems.BRASS_NUGGET.get());
         basicItem(ModItems.QUICKSILVER_DROP.get());
         basicItem(ModItems.ZOMBIE_BRAIN.get());
         ModItems.CRIMSON.values().forEach(piece -> basicItem(piece.get()));
@@ -123,18 +115,15 @@ public class ModItemModelProvider extends ItemModelProvider {
                 .model(new ModelFile.UncheckedModelFile(modLoc("item/sinister_stone_on"))).end();
         ModBlocks.TALLOW_CANDLES.values().forEach(candle ->
                 withExistingParent(candle.getId().getPath(), modLoc("block/candle")));
-        withExistingParent("pattern_crafter", modLoc("block/pattern_crafter_inv"));
         for (var bauble : java.util.List.of(ModItems.MUNDANE_AMULET, ModItems.MUNDANE_RING, ModItems.MUNDANE_BELT,
-                ModItems.FANCY_AMULET, ModItems.FANCY_RING, ModItems.FANCY_BELT, ModItems.RUNIC_AMULET,
-                ModItems.EMERGENCY_RUNIC_AMULET, ModItems.PROTECTION_RING, ModItems.RUNIC_RING,
-                ModItems.CHARGED_RUNIC_RING, ModItems.REVITALIZING_RUNIC_RING, ModItems.RUNIC_GIRDLE,
-                ModItems.KINETIC_RUNIC_GIRDLE)) {
+                ModItems.RUNIC_AMULET, ModItems.EMERGENCY_RUNIC_AMULET, ModItems.PROTECTION_RING,
+                ModItems.RUNIC_RING, ModItems.CHARGED_RUNIC_RING, ModItems.REVITALIZING_RUNIC_RING,
+                ModItems.RUNIC_GIRDLE, ModItems.KINETIC_RUNIC_GIRDLE)) {
             basicItem(bauble.get());
         }
         basicItem(ModItems.VIS_STONE.get());
         basicItem(ModItems.VIS_AMULET.get());
         basicItem(ModItems.THAUMOSTATIC_GIRDLE.get());
-        basicItem(ModItems.VERDANT_HEART.get());
         basicItem(ModItems.TRIPLE_MEAT_TREAT.get());
         ModItems.MEAT_CHUNKS.values().forEach(chunk -> basicItem(chunk.get()));
         ModItems.APPRENTICE_RINGS.values().forEach(ring -> withExistingParent(ring.getId().getPath(),
@@ -146,7 +135,7 @@ public class ModItemModelProvider extends ItemModelProvider {
         withExistingParent("crimson_banner", mcLoc("item/generated")).texture("layer0", modLoc("item/banner_stand"))
                 .texture("layer1", modLoc("item/banner_cultist"));
         for (var egg : java.util.List.of(ModItems.CULTIST_KNIGHT_SPAWN_EGG, ModItems.CULTIST_CLERIC_SPAWN_EGG,
-                ModItems.CULTIST_PORTAL_SPAWN_EGG, ModItems.ELDRITCH_CRAB_SPAWN_EGG, ModItems.INHABITED_ZOMBIE_SPAWN_EGG,
+                ModItems.ELDRITCH_CRAB_SPAWN_EGG, ModItems.INHABITED_ZOMBIE_SPAWN_EGG,
                 ModItems.ELDRITCH_GUARDIAN_SPAWN_EGG, ModItems.MIND_SPIDER_SPAWN_EGG)) {
             withExistingParent(egg.getId().getPath(), mcLoc("item/template_spawn_egg"));
         }
@@ -159,25 +148,11 @@ public class ModItemModelProvider extends ItemModelProvider {
                 ModItems.FIREBAT_SPAWN_EGG, ModItems.WISP_SPAWN_EGG, ModItems.PECH_SPAWN_EGG,
                 ModItems.TAINT_CRAWLER_SPAWN_EGG, ModItems.TAINT_SWARM_SPAWN_EGG, ModItems.TAINTACLE_SPAWN_EGG,
                 ModItems.TAINTED_COW_SPAWN_EGG, ModItems.TAINTED_PIG_SPAWN_EGG, ModItems.TAINTED_CHICKEN_SPAWN_EGG,
-                ModItems.TAINTED_SHEEP_SPAWN_EGG, ModItems.TAINTED_CREEPER_SPAWN_EGG, ModItems.TAINTED_VILLAGER_SPAWN_EGG,
-                ModItems.TAINTED_RABBIT_SPAWN_EGG, ModItems.THAUMIC_SLIME_SPAWN_EGG)) {
+                ModItems.TAINTED_SHEEP_SPAWN_EGG, ModItems.TAINTED_CREEPER_SPAWN_EGG,
+                ModItems.TAINTED_VILLAGER_SPAWN_EGG, ModItems.THAUMIC_SLIME_SPAWN_EGG)) {
             withExistingParent(egg.getId().getPath(), mcLoc("item/template_spawn_egg"));
         }
-        basicItem(ModItems.THAUMIUM_GEAR.get());
-        basicItem(ModItems.BRASS_GEAR.get());
-        basicItem(ModItems.THAUMIUM_PLATE.get());
-        basicItem(ModItems.BRASS_PLATE.get());
-        basicItem(ModItems.IRON_PLATE.get());
-        basicItem(ModItems.VOID_PLATE.get());
-        basicItem(ModItems.VOID_GEAR.get());
-        for (String golemancy : new String[] {"golem", "golem_bell", "vision_module", "aggression_module", "tallow",
-                "seal_blank", "seal_pickup", "seal_pickup_advanced", "seal_fill", "seal_fill_advanced", "seal_empty",
-                "seal_empty_advanced", "seal_provider", "seal_guard", "seal_guard_advanced", "seal_butcher",
-                "seal_harvest", "seal_lumber", "seal_breaker", "seal_use"}) {
-            withExistingParent(golemancy, mcLoc("item/generated"))
-                    .texture("layer0", modLoc("item/legacy/" + golemancy));
-        }
-        withExistingParent("stone_table", modLoc("block/table_stone"));
+        withExistingParent("tallow", mcLoc("item/generated")).texture("layer0", modLoc("item/legacy/tallow"));
         basicItem(ModItems.SALIS_MUNDUS.get());
         basicItem(ModItems.ENCHANTED_FABRIC.get());
         basicItem(ModItems.ALUMENTUM.get());
@@ -264,23 +239,14 @@ public class ModItemModelProvider extends ItemModelProvider {
                 "primal_crusher")).forEach(tool -> withExistingParent(tool, mcLoc("item/handheld"))
                 .texture("layer0", modLoc("item/legacy/" + tool)));
         basicItem(ModItems.FOCUS_POUCH.get());
-        for (String part : new String[] {"primal_charm", "mirrored_glass", "morphic_resonator", "clockwork_mind",
-                "biothaumic_mind"}) {
+        for (String part : new String[] {"primal_charm", "mirrored_glass"}) {
             withExistingParent(part, mcLoc("item/generated")).texture("layer0", modLoc("item/legacy/" + part));
         }
         withExistingParent("arcane_lamp", modLoc("block/arcane_lamp_on"));
         withExistingParent("growth_lamp", modLoc("block/growth_lamp_on"));
         withExistingParent("fertility_lamp", modLoc("block/fertility_lamp_on"));
-        getBuilder("water_jug").parent(new net.neoforged.neoforge.client.model.generators.ModelFile
-                .UncheckedModelFile(modLoc("block/legacy/water_jug")));
-        for (String totem : new String[] {"aura_totem_push", "aura_totem_pull", "aura_totem_pole_inner",
-                "aura_totem_pole_outer", "aura_totem_pole_pure"}) {
-            withExistingParent(totem, modLoc("block/" + totem));
-        }
         getBuilder("recharge_pedestal").parent(new net.neoforged.neoforge.client.model.generators.ModelFile
                 .UncheckedModelFile(modLoc("block/legacy/recharge_pedestal")));
-        getBuilder("dioptra").parent(new net.neoforged.neoforge.client.model.generators.ModelFile
-                .UncheckedModelFile(modLoc("block/dioptra_on")));
         withExistingParent("bath_salts", mcLoc("item/generated")).texture("layer0", modLoc("item/legacy/bath_salts"));
         withExistingParent("purifying_fluid_bucket", mcLoc("item/generated"))
                 .texture("layer0", modLoc("item/legacy/purifying_fluid_bucket"));
@@ -289,7 +255,6 @@ public class ModItemModelProvider extends ItemModelProvider {
                 .UncheckedModelFile(modLoc("block/levitator_on")));
         getBuilder("arcane_ear").parent(new net.neoforged.neoforge.client.model.generators.ModelFile
                 .UncheckedModelFile(modLoc("block/arcane_ear_on")));
-        withExistingParent("redstone_relay", modLoc("block/redstone_relay_off"));
         getBuilder("hungry_chest").parent(new net.neoforged.neoforge.client.model.generators.ModelFile
                 .UncheckedModelFile("minecraft:item/chest"));
         getBuilder("bellows").parent(new net.neoforged.neoforge.client.model.generators.ModelFile.UncheckedModelFile(
@@ -318,11 +283,6 @@ public class ModItemModelProvider extends ItemModelProvider {
                     .rotation(0, 45, 0).scale(0.4F).end()
                     .end();
         }
-        withExistingParent("autocaster", mcLoc("item/generated"))
-                .texture("layer0", modLoc("item/legacy/autocaster"));
-        for (String placer : java.util.List.of("automated_crossbow", "advanced_automated_crossbow", "node_magnet")) {
-            withExistingParent(placer, mcLoc("item/generated")).texture("layer0", modLoc("item/legacy/" + placer));
-        }
 
         ModItems.FOCI.keySet().forEach(name -> withExistingParent("focus_" + name, mcLoc("item/generated"))
                 .texture("layer0", modLoc("item/wand/focus_" + name)));
@@ -338,7 +298,6 @@ public class ModItemModelProvider extends ItemModelProvider {
 
     private void distillery() {
         basicItem(ModItems.FILTER.get());
-        basicItem(ModItems.JAR_BRACE.get());
         basicItem(ModItems.VOID_SEED.get());
         basicItem(ModItems.VOID_INGOT.get());
         basicItem(ModItems.VOID_NUGGET.get());

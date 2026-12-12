@@ -1,6 +1,6 @@
 {
-  "category": "alchemia:golemancy",
-  "column": 5,
+  "category": "alchemia:artifice",
+  "column": -3,
   "complexity": 2,
   "icon": "alchemia:arcane_bore",
   "pages": [
@@ -18,9 +18,8 @@
     }
   ],
   "parents": [
-    "alchemia:infusion",
-    "alchemia:basic_turret",
-    "alchemia:focus_excavation"
+    "alchemia:focus_excavation",
+    "alchemia:infusion"
   ],
   "requirements": {
     "alchemia:instrumentum": 3,
@@ -28,5 +27,5 @@
     "alchemia:motus": 3,
     "alchemia:terra": 6
   },
-  "row": 5
+  "row": 8
 }

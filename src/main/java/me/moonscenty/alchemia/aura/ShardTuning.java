@@ -8,12 +8,12 @@ import me.moonscenty.alchemia.registry.ModItems;
 import net.minecraft.core.Holder;
 import net.minecraft.world.item.ItemStack;
 
-// Original's encoding: NONE, BALANCED, then the seven single aspects aer..vitium.
+// Original's encoding: NONE, BALANCED, then the seven single aspects aer..perditio.
 public final class ShardTuning {
     public static final int NONE = -1;
     public static final int BALANCED = 0;
     private static final CrystalType[] SINGLE = {CrystalType.AIR, CrystalType.FIRE, CrystalType.WATER,
-            CrystalType.EARTH, CrystalType.ORDER, CrystalType.ENTROPY, CrystalType.FLUX};
+            CrystalType.EARTH, CrystalType.ORDER, CrystalType.ENTROPY};
 
     private ShardTuning() {
     }

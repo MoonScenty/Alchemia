@@ -240,7 +240,7 @@ public class MirrorBlockEntity extends SyncedBlockEntity implements EssentiaHold
         List<EssentiaHolder> found = new ArrayList<>();
         for (BlockEntity near : EssentiaReach.holders(partner.getLevel(), origin, REACHES * 2)) {
             if (near instanceof JarBlockEntity
-                    && TransfuserBlockEntity.inFront(origin, out, near.getBlockPos(), REACHES)) {
+                    && inFront(origin, out, near.getBlockPos(), REACHES)) {
                 found.add((EssentiaHolder) near);
             }
         }
@@ -354,5 +354,29 @@ public class MirrorBlockEntity extends SyncedBlockEntity implements EssentiaHold
         CompoundTag tag = new CompoundTag();
         tag.putBoolean("linked", linked);
         return tag;
+    }
+
+    private static boolean inFront(BlockPos from, Direction facing, BlockPos at, int reach) {
+        int dx = at.getX() - from.getX();
+        int dy = at.getY() - from.getY();
+        int dz = at.getZ() - from.getZ();
+        int out = dx * facing.getStepX() + dy * facing.getStepY() + dz * facing.getStepZ();
+        int a;
+        int b;
+        switch (facing.getAxis()) {
+            case Y -> {
+                a = dx;
+                b = dz;
+            }
+            case Z -> {
+                a = dx;
+                b = dy;
+            }
+            default -> {
+                a = dy;
+                b = dz;
+            }
+        }
+        return out >= 0 && out < reach && Math.abs(a) <= reach && Math.abs(b) <= reach && (out | a | b) != 0;
     }
 }

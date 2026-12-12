@@ -2,7 +2,6 @@ package me.moonscenty.alchemia.registry;
 
 import me.moonscenty.alchemia.Alchemia;
 import me.moonscenty.alchemia.menu.ArcaneWorkbenchMenu;
-import me.moonscenty.alchemia.menu.AutocasterMenu;
 import me.moonscenty.alchemia.menu.EssentiaSmelterMenu;
 import me.moonscenty.alchemia.menu.FocusPouchMenu;
 import me.moonscenty.alchemia.menu.ResearchTableMenu;
@@ -28,9 +27,6 @@ public class ModMenus {
     public static final DeferredHolder<MenuType<?>, MenuType<me.moonscenty.alchemia.menu.PechMenu>> PECH =
             MENUS.register("pech", () -> IMenuTypeExtension.create(me.moonscenty.alchemia.menu.PechMenu::new));
 
-    public static final DeferredHolder<MenuType<?>, MenuType<me.moonscenty.alchemia.menu.AuraTotemMenu>> AURA_TOTEM =
-            MENUS.register("aura_totem", () -> new MenuType<>(me.moonscenty.alchemia.menu.AuraTotemMenu::new,
-                    FeatureFlags.VANILLA_SET));
 
     public static final DeferredHolder<MenuType<?>, MenuType<me.moonscenty.alchemia.menu.SpaMenu>> SPA =
             MENUS.register("spa", () -> new MenuType<>(me.moonscenty.alchemia.menu.SpaMenu::new,
@@ -56,24 +52,13 @@ public class ModMenus {
             MENUS.register("focus_pouch",
                     () -> IMenuTypeExtension.create(FocusPouchMenu::new));
 
-    public static final DeferredHolder<MenuType<?>, MenuType<AutocasterMenu>> AUTOCASTER =
-            MENUS.register("autocaster",
-                    () -> IMenuTypeExtension.create(AutocasterMenu::new));
 
-    public static final DeferredHolder<MenuType<?>, MenuType<me.moonscenty.alchemia.menu.CrossbowMenu>>
-            AUTOMATED_CROSSBOW = MENUS.register("automated_crossbow",
-                    () -> IMenuTypeExtension.create(me.moonscenty.alchemia.menu.CrossbowMenu::new));
 
     public static final DeferredHolder<MenuType<?>, MenuType<me.moonscenty.alchemia.menu.FocalManipulatorMenu>>
             FOCAL_MANIPULATOR = MENUS.register("focal_manipulator",
                     () -> IMenuTypeExtension.create(me.moonscenty.alchemia.menu.FocalManipulatorMenu::new));
 
-    public static final DeferredHolder<MenuType<?>, MenuType<me.moonscenty.alchemia.menu.GolemPressMenu>>
-            GOLEM_PRESS = MENUS.register("golem_press",
-                    () -> new MenuType<>(me.moonscenty.alchemia.menu.GolemPressMenu::new, FeatureFlags.VANILLA_SET));
 
-    public static final DeferredHolder<MenuType<?>, MenuType<me.moonscenty.alchemia.menu.SealMenu>> SEAL =
-            MENUS.register("seal", () -> IMenuTypeExtension.create(me.moonscenty.alchemia.menu.SealMenu::new));
 
     private ModMenus() {
     }

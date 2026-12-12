@@ -40,7 +40,7 @@ public class EldritchRingFeature extends Feature<NoneFeatureConfiguration> {
                     if (dy <= 0) {
                         if (dx * dx + dy * dy + dz * dz < 15) {
                             set(level, at, random.nextInt(3) == 0
-                                    ? ModBlocks.ELDRITCH_STONE.block().get().defaultBlockState()
+                                    ? ModBlocks.ELDRITCH_STONE.get().defaultBlockState()
                                     : Blocks.OBSIDIAN.defaultBlockState());
                         }
                     } else {
@@ -49,7 +49,7 @@ public class EldritchRingFeature extends Feature<NoneFeatureConfiguration> {
                 }
             }
         }
-        set(level, o, ModBlocks.ELDRITCH_STONE.block().get().defaultBlockState());
+        set(level, o, ModBlocks.ELDRITCH_STONE.get().defaultBlockState());
         set(level, o.above(), ModBlocks.ELDRITCH_ALTAR.get().defaultBlockState());
         set(level, o.above(2), ModBlocks.ELDRITCH_PORTAL.get().defaultBlockState());
         OuterBlocks.obelisk(o.above(3), (at, state) -> set(level, at, state));

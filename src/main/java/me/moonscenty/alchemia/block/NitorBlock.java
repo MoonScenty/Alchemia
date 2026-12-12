@@ -9,7 +9,6 @@ import net.minecraft.world.level.block.entity.BlockEntityTicker;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
-import net.minecraft.world.item.DyeColor;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.LevelReader;
@@ -22,19 +21,12 @@ import net.minecraft.world.phys.shapes.VoxelShape;
 
 public class NitorBlock extends BaseEntityBlock {
     public static final MapCodec<NitorBlock> CODEC =
-            simpleCodec(properties -> new NitorBlock(properties, DyeColor.WHITE));
+            simpleCodec(NitorBlock::new);
 
     private static final VoxelShape SHAPE = Block.box(5.0, 5.0, 5.0, 11.0, 11.0, 11.0);
 
-    private final DyeColor colour;
-
-    public NitorBlock(Properties properties, DyeColor colour) {
+    public NitorBlock(Properties properties) {
         super(properties);
-        this.colour = colour;
-    }
-
-    public DyeColor colour() {
-        return colour;
     }
 
     @Override

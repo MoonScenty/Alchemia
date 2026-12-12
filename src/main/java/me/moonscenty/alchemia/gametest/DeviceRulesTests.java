@@ -2,7 +2,6 @@ package me.moonscenty.alchemia.gametest;
 
 import me.moonscenty.alchemia.Alchemia;
 import me.moonscenty.alchemia.aspect.AspectList;
-import me.moonscenty.alchemia.block.AlembicBlock;
 import me.moonscenty.alchemia.block.JarBlock;
 import me.moonscenty.alchemia.block.LootBlock;
 import me.moonscenty.alchemia.block.entity.AlembicBlockEntity;
@@ -10,7 +9,6 @@ import me.moonscenty.alchemia.block.entity.ArcanePedestalBlockEntity;
 import me.moonscenty.alchemia.block.entity.CrucibleBlockEntity;
 import me.moonscenty.alchemia.block.entity.EssentiaSmelterBlockEntity;
 import me.moonscenty.alchemia.block.entity.JarBlockEntity;
-import me.moonscenty.alchemia.item.PhialItem;
 import me.moonscenty.alchemia.item.WandItem;
 import me.moonscenty.alchemia.menu.ArcaneWorkbenchMenu;
 import me.moonscenty.alchemia.menu.EssentiaSmelterMenu;
@@ -42,7 +40,6 @@ import net.minecraft.world.item.context.UseOnContext;
 import net.minecraft.world.item.enchantment.Enchantments;
 import net.minecraft.world.level.GameType;
 import net.minecraft.world.level.block.Block;
-import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.storage.loot.LootParams;
 import net.minecraft.world.level.storage.loot.parameters.LootContextParams;
@@ -265,7 +262,7 @@ public class DeviceRulesTests {
 
     @GameTest(template = TEMPLATE)
     public static void arcaneStoneCanBaseABeacon(GameTestHelper helper) {
-        for (Block block : new Block[] {ModBlocks.ARCANE_STONE.block().get(), ModBlocks.ANCIENT_TILE.get()}) {
+        for (Block block : new Block[] {ModBlocks.ARCANE_STONE.get(), ModBlocks.ANCIENT_TILE.get()}) {
             helper.assertTrue(block.defaultBlockState().is(BlockTags.BEACON_BASE_BLOCKS), block + " should do");
         }
         helper.succeed();

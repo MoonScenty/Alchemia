@@ -28,12 +28,10 @@ import static me.moonscenty.alchemia.wand.FocusUpgrade.FIREBEAM;
 import static me.moonscenty.alchemia.wand.FocusUpgrade.FRUGAL;
 import static me.moonscenty.alchemia.wand.FocusUpgrade.ICE_BOULDER;
 import static me.moonscenty.alchemia.wand.FocusUpgrade.NIGHTSHADE;
-import static me.moonscenty.alchemia.wand.FocusUpgrade.PERSISTENT;
 import static me.moonscenty.alchemia.wand.FocusUpgrade.POTENCY;
 import static me.moonscenty.alchemia.wand.FocusUpgrade.SCATTERSHOT;
 import static me.moonscenty.alchemia.wand.FocusUpgrade.SEEKER;
 import static me.moonscenty.alchemia.wand.FocusUpgrade.SILK_TOUCH;
-import static me.moonscenty.alchemia.wand.FocusUpgrade.STICKY;
 import static me.moonscenty.alchemia.wand.FocusUpgrade.TREASURE;
 import static me.moonscenty.alchemia.wand.FocusUpgrade.VAMPIRE_BATS;
 
@@ -79,12 +77,6 @@ public final class FocusUpgrades {
                 List.of(FRUGAL, POTENCY, TREASURE, DOWSING),
                 List.of(FRUGAL, POTENCY, ENLARGE),
                 List.of(FRUGAL, POTENCY, TREASURE, SILK_TOUCH)));
-        table.put("grapple", List.of(
-                PLAIN,
-                PLAIN,
-                List.of(FRUGAL, POTENCY, STICKY),
-                PLAIN,
-                PLAIN));
         table.put("hellbat", List.of(
                 PLAIN,
                 PLAIN,
@@ -101,17 +93,12 @@ public final class FocusUpgrades {
         table.put("hole", List.of(hole, hole, hole, hole, hole));
         List<FocusUpgrade> thrift = List.of(FRUGAL);
         table.put("primal", List.of(thrift, thrift, List.of(FRUGAL, SEEKER), thrift, thrift));
-        table.put("shard", List.of(
-                PLAIN, PLAIN, PLAIN, PLAIN,
-                List.of(FRUGAL, POTENCY, PERSISTENT)));
         table.put("trade", List.of(
                 List.of(FRUGAL, ENLARGE),
                 List.of(FRUGAL, ENLARGE),
                 List.of(FRUGAL, ENLARGE, TREASURE, ARCHITECT),
                 List.of(FRUGAL, ENLARGE),
                 List.of(FRUGAL, ENLARGE, SILK_TOUCH)));
-        List<FocusUpgrade> builder = List.of(FRUGAL, ENLARGE);
-        table.put("builder", List.of(builder, builder, builder, builder, builder));
         // not Map.copyOf: iteration order matters
         return Collections.unmodifiableMap(table);
     }
@@ -216,10 +203,6 @@ public final class FocusUpgrades {
             case "pech" -> has(focus, NIGHTSHADE)
                     ? base.costing(AspectList.eachPrimal(1))
                     : base;
-            case "shard" -> has(focus, PERSISTENT)
-                    ? base.costing(AspectList.of(ModAspects.FIRE, 1).add(ModAspects.ENTROPY, 1)
-                            .add(ModAspects.WATER, 1).add(ModAspects.AIR, 1))
-                    : base;
             case "trade" -> has(focus, SILK_TOUCH)
                     ? base.costing(base.cost().add(allButEntropy()))
                     : base;
@@ -230,11 +213,10 @@ public final class FocusUpgrades {
     private static Focus fire(Focus base, ItemStack focus) {
         if (has(focus, FIREBALL)) {
             return base.costing(AspectList.of(ModAspects.FIRE, 8).add(ModAspects.ENTROPY, 8))
-                    .letGo().cooldown(1000).inTurrets(32.0F, 3.0F);
+                    .letGo().cooldown(1000);
         }
         if (has(focus, FIREBEAM)) {
-            return base.costing(AspectList.of(ModAspects.FIRE, 2).add(ModAspects.ORDER, 2))
-                    .inTurrets(16.0F, 0.0F);
+            return base.costing(AspectList.of(ModAspects.FIRE, 2).add(ModAspects.ORDER, 2));
         }
         return base;
     }
@@ -243,7 +225,7 @@ public final class FocusUpgrades {
         if (has(focus, SCATTERSHOT)) {
             return base.costing(AspectList.of(ModAspects.WATER, 2).add(ModAspects.FIRE, 1)
                             .add(ModAspects.ENTROPY, 1).add(ModAspects.AIR, 2))
-                    .cooldown(500).inTurrets(20.0F, 1.0F);
+                    .cooldown(500);
         }
         if (has(focus, ICE_BOULDER)) {
             return base.costing(AspectList.of(ModAspects.WATER, 2).add(ModAspects.FIRE, 1)
@@ -259,7 +241,7 @@ public final class FocusUpgrades {
         }
         if (has(focus, EARTH_SHOCK)) {
             return base.costing(AspectList.of(ModAspects.AIR, 8).add(ModAspects.EARTH, 8))
-                    .cooldown(1000).inTurrets(20.0F, 5.0F);
+                    .cooldown(1000);
         }
         return base;
     }

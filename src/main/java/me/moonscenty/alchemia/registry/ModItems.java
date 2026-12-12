@@ -83,18 +83,6 @@ public class ModItems {
     public static final DeferredItem<FocusPouchItem> FOCUS_POUCH = ITEMS.register("focus_pouch",
             () -> new FocusPouchItem(new Item.Properties()));
 
-    public static final DeferredItem<Item> AUTOCASTER = ITEMS.register("autocaster",
-            () -> new me.moonscenty.alchemia.item.AutocasterItem(new Item.Properties().stacksTo(1)));
-    public static final DeferredItem<Item> AUTOMATED_CROSSBOW = ITEMS.register("automated_crossbow",
-            () -> new me.moonscenty.alchemia.item.ConstructItem(ModEntities.AUTOMATED_CROSSBOW,
-                    new Item.Properties().stacksTo(1)));
-    public static final DeferredItem<Item> ADVANCED_AUTOMATED_CROSSBOW = ITEMS.register(
-            "advanced_automated_crossbow", () -> new me.moonscenty.alchemia.item.ConstructItem(
-                    ModEntities.ADVANCED_AUTOMATED_CROSSBOW, new Item.Properties().stacksTo(1)));
-    public static final DeferredItem<Item> NODE_MAGNET = ITEMS.register("node_magnet",
-            () -> new me.moonscenty.alchemia.item.ConstructItem(ModEntities.NODE_MAGNET,
-                    new Item.Properties().stacksTo(1)));
-
     public static final Map<CrystalType, DeferredItem<Item>> SHARDS = registerShards();
     public static final DeferredItem<me.moonscenty.alchemia.item.ThaumostaticHarnessItem> THAUMOSTATIC_HARNESS =
             ITEMS.register("thaumostatic_harness",
@@ -185,9 +173,6 @@ public class ModItems {
     public static final DeferredItem<net.neoforged.neoforge.common.DeferredSpawnEggItem> TAINTED_VILLAGER_SPAWN_EGG =
             ITEMS.register("tainted_villager_spawn_egg", () -> new net.neoforged.neoforge.common.DeferredSpawnEggItem(
                     ModEntities.TAINTED_VILLAGER, 0xA206A2, 0x00FFFF, new Item.Properties()));
-    public static final DeferredItem<net.neoforged.neoforge.common.DeferredSpawnEggItem> TAINTED_RABBIT_SPAWN_EGG =
-            ITEMS.register("tainted_rabbit_spawn_egg", () -> new net.neoforged.neoforge.common.DeferredSpawnEggItem(
-                    ModEntities.TAINTED_RABBIT, 0xA206A2, 0xF0C0C0, new Item.Properties()));
     public static final DeferredItem<net.neoforged.neoforge.common.DeferredSpawnEggItem> THAUMIC_SLIME_SPAWN_EGG =
             ITEMS.register("thaumic_slime_spawn_egg", () -> new net.neoforged.neoforge.common.DeferredSpawnEggItem(
                     ModEntities.THAUMIC_SLIME, 0xA206A2, 0xFF80FF, new Item.Properties()));
@@ -216,9 +201,6 @@ public class ModItems {
     public static final DeferredItem<net.neoforged.neoforge.common.DeferredSpawnEggItem> CULTIST_CLERIC_SPAWN_EGG =
             ITEMS.register("cultist_cleric_spawn_egg", () -> new net.neoforged.neoforge.common.DeferredSpawnEggItem(
                     ModEntities.CULTIST_CLERIC, 0x900608, 0x800000, new Item.Properties()));
-    public static final DeferredItem<net.neoforged.neoforge.common.DeferredSpawnEggItem> CULTIST_PORTAL_SPAWN_EGG =
-            ITEMS.register("cultist_portal_spawn_egg", () -> new net.neoforged.neoforge.common.DeferredSpawnEggItem(
-                    ModEntities.CULTIST_PORTAL, 0x900608, 0x6060D2, new Item.Properties()));
     public static final DeferredItem<net.neoforged.neoforge.common.DeferredSpawnEggItem> ELDRITCH_CRAB_SPAWN_EGG =
             ITEMS.register("eldritch_crab_spawn_egg", () -> new net.neoforged.neoforge.common.DeferredSpawnEggItem(
                     ModEntities.ELDRITCH_CRAB, 0x808080, 0x550000, new Item.Properties()));
@@ -251,9 +233,6 @@ public class ModItems {
     public static final DeferredItem<me.moonscenty.alchemia.item.bauble.BaubleItem> MUNDANE_AMULET = bauble("mundane_amulet");
     public static final DeferredItem<me.moonscenty.alchemia.item.bauble.BaubleItem> MUNDANE_RING = bauble("mundane_ring");
     public static final DeferredItem<me.moonscenty.alchemia.item.bauble.BaubleItem> MUNDANE_BELT = bauble("mundane_belt");
-    public static final DeferredItem<me.moonscenty.alchemia.item.bauble.BaubleItem> FANCY_AMULET = bauble("fancy_amulet");
-    public static final DeferredItem<me.moonscenty.alchemia.item.bauble.BaubleItem> FANCY_RING = bauble("fancy_ring");
-    public static final DeferredItem<me.moonscenty.alchemia.item.bauble.BaubleItem> FANCY_BELT = bauble("fancy_belt");
     public static final Map<String, DeferredItem<me.moonscenty.alchemia.item.bauble.ApprenticeRingItem>> APPRENTICE_RINGS = registerApprenticeRings();
     public static final DeferredItem<me.moonscenty.alchemia.item.bauble.BaubleItem> RUNIC_AMULET = runic("runic_amulet", 8,
             me.moonscenty.alchemia.item.bauble.RunicShield.Upgrade.NONE, Rarity.RARE);
@@ -277,8 +256,6 @@ public class ModItems {
             () -> new me.moonscenty.alchemia.item.bauble.VisAmuletItem(new Item.Properties().rarity(Rarity.RARE), 5, false));
     public static final DeferredItem<me.moonscenty.alchemia.item.bauble.HoverGirdleItem> THAUMOSTATIC_GIRDLE = ITEMS.register("thaumostatic_girdle",
             () -> new me.moonscenty.alchemia.item.bauble.HoverGirdleItem(new Item.Properties().rarity(Rarity.RARE)));
-    public static final DeferredItem<me.moonscenty.alchemia.item.bauble.VerdantHeartItem> VERDANT_HEART = ITEMS.register("verdant_heart",
-            () -> new me.moonscenty.alchemia.item.bauble.VerdantHeartItem(new Item.Properties().rarity(Rarity.RARE)));
     public static final DeferredItem<Item> TRIPLE_MEAT_TREAT = ITEMS.register("triple_meat_treat",
             () -> new Item(new Item.Properties().food(new net.minecraft.world.food.FoodProperties.Builder()
                     .nutrition(6).saturationModifier(0.8F).alwaysEdible()
@@ -323,25 +300,15 @@ public class ModItems {
     public static final DeferredItem<me.moonscenty.alchemia.item.HandMirrorItem> HAND_MIRROR =
             ITEMS.register("hand_mirror", () -> new me.moonscenty.alchemia.item.HandMirrorItem(
                     new Item.Properties().stacksTo(1).rarity(net.minecraft.world.item.Rarity.UNCOMMON)));
-    public static final DeferredItem<Item> MORPHIC_RESONATOR = ITEMS.registerSimpleItem("morphic_resonator");
     public static final DeferredItem<me.moonscenty.alchemia.item.EssentiaResonatorItem> ESSENTIA_RESONATOR =
             ITEMS.register("essentia_resonator", () -> new me.moonscenty.alchemia.item.EssentiaResonatorItem(
                     new Item.Properties().stacksTo(1).rarity(Rarity.UNCOMMON)));
     public static final DeferredItem<Item> SANITY_CHECKER = ITEMS.register("sanity_checker",
             () -> new Item(new Item.Properties().stacksTo(1).rarity(Rarity.UNCOMMON)));
-    public static final DeferredItem<Item> CLOCKWORK_MIND = ITEMS.registerSimpleItem("clockwork_mind");
-    public static final DeferredItem<Item> BIOTHAUMIC_MIND = ITEMS.registerSimpleItem("biothaumic_mind");
 
     public static final DeferredItem<Item> THAUMIUM_INGOT = ITEMS.registerSimpleItem("thaumium_ingot");
-    public static final DeferredItem<Item> BRASS_INGOT = ITEMS.registerSimpleItem("brass_ingot");
     public static final DeferredItem<Item> THAUMIUM_NUGGET = ITEMS.registerSimpleItem("thaumium_nugget");
-    public static final DeferredItem<Item> BRASS_NUGGET = ITEMS.registerSimpleItem("brass_nugget");
     public static final DeferredItem<Item> QUICKSILVER_DROP = ITEMS.registerSimpleItem("quicksilver_drop");
-    public static final DeferredItem<Item> THAUMIUM_GEAR = ITEMS.registerSimpleItem("thaumium_gear");
-    public static final DeferredItem<Item> BRASS_GEAR = ITEMS.registerSimpleItem("brass_gear");
-    public static final DeferredItem<Item> THAUMIUM_PLATE = ITEMS.registerSimpleItem("thaumium_plate");
-    public static final DeferredItem<Item> BRASS_PLATE = ITEMS.registerSimpleItem("brass_plate");
-    public static final DeferredItem<Item> IRON_PLATE = ITEMS.registerSimpleItem("iron_plate");
     public static final DeferredItem<Item> SALIS_MUNDUS = ITEMS.registerSimpleItem("salis_mundus");
     public static final DeferredItem<me.moonscenty.alchemia.item.SanitySoapItem> SANITY_SOAP = ITEMS.register(
             "sanity_soap", () -> new me.moonscenty.alchemia.item.SanitySoapItem(new Item.Properties()));
@@ -367,7 +334,6 @@ public class ModItems {
     public static final DeferredItem<Item> JAR_LABEL = ITEMS.register("jar_label",
             () -> new JarLabelItem(new Item.Properties()));
 
-    public static final DeferredItem<Item> JAR_BRACE = ITEMS.registerSimpleItem("jar_brace");
 
     public static final DeferredItem<Item> VOID_SEED = ITEMS.registerSimpleItem("void_seed");
 
@@ -375,20 +341,9 @@ public class ModItems {
 
     public static final DeferredItem<Item> VOID_NUGGET = ITEMS.registerSimpleItem("void_nugget");
 
-    public static final DeferredItem<Item> VOID_PLATE = ITEMS.registerSimpleItem("void_plate");
-    public static final DeferredItem<Item> VOID_GEAR = ITEMS.registerSimpleItem("void_gear");
 
-    public static final DeferredItem<me.moonscenty.alchemia.item.GolemItem> GOLEM = ITEMS.register("golem",
-            () -> new me.moonscenty.alchemia.item.GolemItem(new Item.Properties()));
-    public static final DeferredItem<me.moonscenty.alchemia.item.GolemBellItem> GOLEM_BELL = ITEMS.register(
-            "golem_bell", () -> new me.moonscenty.alchemia.item.GolemBellItem(new Item.Properties().stacksTo(1)));
-    public static final DeferredItem<Item> VISION_MODULE = ITEMS.registerSimpleItem("vision_module");
-    public static final DeferredItem<Item> AGGRESSION_MODULE = ITEMS.registerSimpleItem("aggression_module");
 
     public static final DeferredItem<Item> TALLOW = ITEMS.registerSimpleItem("tallow");
-    public static final DeferredItem<me.moonscenty.alchemia.item.SealItem> SEAL_BLANK = ITEMS.register("seal_blank",
-            () -> new me.moonscenty.alchemia.item.SealItem(null, new Item.Properties()));
-    public static final Map<String, DeferredItem<me.moonscenty.alchemia.item.SealItem>> SEALS = registerSeals();
 
     private static Map<String, DeferredItem<Item>> registerWandRods() {
         Map<String, DeferredItem<Item>> rods = new java.util.LinkedHashMap<>();
@@ -408,32 +363,25 @@ public class ModItems {
     private static Map<String, DeferredItem<FocusItem>> registerFoci() {
         Map<String, Supplier<Focus>> kinds = new java.util.LinkedHashMap<>();
         kinds.put("fire", () -> Focus.of(0xE55104, AspectList.of(ModAspects.FIRE, 2))
-                .heldDown().inTurrets(12.0F, 0.0F).casts(Thrown::fire));
+                .heldDown().casts(Thrown::fire));
         kinds.put("frost", () -> Focus.of(0x4F69CC, AspectList.of(ModAspects.WATER, 2)
                 .add(ModAspects.FIRE, 1).add(ModAspects.ENTROPY, 2))
-                .cooldown(200).inTurrets(32.0F, 15.0F).casts(Thrown::frost));
+                .cooldown(200).casts(Thrown::frost));
         kinds.put("shock", () -> Focus.of(0x9FB3BF, AspectList.of(ModAspects.AIR, 8))
-                .cooldown(250).inTurrets(20.0F, 0.0F).casts(Shock::cast));
+                .cooldown(250).casts(Shock::cast));
         kinds.put("excavation", () -> Focus.of(0x064006, AspectList.of(ModAspects.EARTH, 1))
                 .heldDown().reaching(10.0, true).casts(Excavation::cast));
-        kinds.put("grapple", () -> Focus.of(0x1515FF, AspectList.of(ModAspects.WATER, 10)
-                .add(ModAspects.AIR, 10)).cooldown(250).casts(Thrown::grapple));
         kinds.put("hellbat", () -> Focus.of(0xDC3602, AspectList.of(ModAspects.FIRE, 10)
-                .add(ModAspects.ENTROPY, 5).add(ModAspects.AIR, 5)).cooldown(1000).inTurrets().casts(Hellbat::cast));
+                .add(ModAspects.ENTROPY, 5).add(ModAspects.AIR, 5)).cooldown(1000).casts(Hellbat::cast));
         kinds.put("pech", () -> Focus.of(0x229944, AspectList.of(ModAspects.EARTH, 2)
                 .add(ModAspects.ENTROPY, 2).add(ModAspects.WATER, 2))
-                .cooldown(250).inTurrets(32.0F, 12.0F).casts(Thrown::pech));
+                .cooldown(250).casts(Thrown::pech));
         kinds.put("hole", () -> Focus.of(0x091429, AspectList.of(ModAspects.ENTROPY, 25)
                 .add(ModAspects.AIR, 25).add(ModAspects.EARTH, 25)).reaching(Casting.HAND, true).casts(Hole::cast));
         kinds.put("primal", () -> Focus.of(0xA5A1C1, primalCost())
-                .cooldown(500).inTurrets().casts(Thrown::primal));
-        kinds.put("shard", () -> Focus.of(0x9929BD, AspectList.of(ModAspects.FIRE, 1)
-                .add(ModAspects.ENTROPY, 1).add(ModAspects.AIR, 1))
-                .cooldown(300).inTurrets().reaching(32.0, false).casts(Thrown::visShard));
+                .cooldown(500).casts(Thrown::primal));
         kinds.put("trade", () -> Focus.of(0x857B93, AspectList.of(ModAspects.ENTROPY, 1)
                 .add(ModAspects.EARTH, 1).add(ModAspects.ORDER, 1)).reaching(Casting.HAND, true).casts(Swapping::trade));
-        kinds.put("builder", () -> Focus.of(0x85EB93, AspectList.of(ModAspects.AIR, 1)
-                .add(ModAspects.EARTH, 1).add(ModAspects.ORDER, 1)).reaching(64.0, true).casts(Swapping::builder));
 
         Map<String, DeferredItem<FocusItem>> made = new java.util.LinkedHashMap<>();
         kinds.forEach((name, kind) -> made.put(name, ITEMS.register("focus_" + name,
@@ -448,7 +396,7 @@ public class ModItems {
 
     private static Map<String, DeferredItem<me.moonscenty.alchemia.item.MeatChunkItem>> registerMeatChunks() {
         Map<String, DeferredItem<me.moonscenty.alchemia.item.MeatChunkItem>> made = new java.util.LinkedHashMap<>();
-        for (String meat : new String[] {"beef", "chicken", "pork", "fish", "rabbit", "mutton"}) {
+        for (String meat : new String[] {"beef", "chicken", "pork", "fish"}) {
             made.put(meat, ITEMS.register(meat + "_chunk", me.moonscenty.alchemia.item.MeatChunkItem::new));
         }
         return made;
@@ -519,7 +467,7 @@ public class ModItems {
 
     private static Map<String, DeferredItem<Item>> registerWandCaps() {
         Map<String, DeferredItem<Item>> caps = new java.util.LinkedHashMap<>();
-        for (String metal : new String[] {"iron", "gold", "brass", "thaumium", "void"}) {
+        for (String metal : new String[] {"iron", "gold", "thaumium", "void"}) {
             caps.put(metal, ITEMS.registerSimpleItem("wand_cap_" + metal));
         }
         return caps;
@@ -613,10 +561,8 @@ public class ModItems {
         Map<CrystalType, DeferredItem<me.moonscenty.alchemia.item.PrimalArrowItem>> arrows =
                 new EnumMap<>(CrystalType.class);
         for (CrystalType type : CrystalType.values()) {
-            if (type != CrystalType.FLUX) {
-                arrows.put(type, ITEMS.register("primal_arrow_" + type.getName(),
-                        () -> new me.moonscenty.alchemia.item.PrimalArrowItem(type, new Item.Properties())));
-            }
+            arrows.put(type, ITEMS.register("primal_arrow_" + type.getName(),
+                    () -> new me.moonscenty.alchemia.item.PrimalArrowItem(type, new Item.Properties())));
         }
         return Collections.unmodifiableMap(arrows);
     }
@@ -627,14 +573,5 @@ public class ModItems {
             shards.put(type, ITEMS.registerSimpleItem(type.getName() + "_shard"));
         }
         return Collections.unmodifiableMap(shards);
-    }
-
-    private static Map<String, DeferredItem<me.moonscenty.alchemia.item.SealItem>> registerSeals() {
-        Map<String, DeferredItem<me.moonscenty.alchemia.item.SealItem>> seals = new java.util.LinkedHashMap<>();
-        for (String kind : me.moonscenty.alchemia.golem.seal.SealTypes.keys()) {
-            seals.put(kind, ITEMS.register("seal_" + kind,
-                    () -> new me.moonscenty.alchemia.item.SealItem(kind, new Item.Properties())));
-        }
-        return java.util.Collections.unmodifiableMap(seals);
     }
 }

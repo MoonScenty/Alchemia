@@ -94,8 +94,7 @@
       "alchemia:vishrooms_by_trees"
     ],
     [
-      "minecraft:freeze_top_layer",
-      "alchemia:ambient_grass"
+      "minecraft:freeze_top_layer"
     ]
   ],
   "has_precipitation": true,

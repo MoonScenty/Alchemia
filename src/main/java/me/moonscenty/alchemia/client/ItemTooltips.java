@@ -39,9 +39,7 @@ public final class ItemTooltips {
                 lines.add(Component.translatable("item.alchemia.warping", warp).withStyle(ChatFormatting.DARK_PURPLE));
             }
         }
-        // the verdant heart writes its own charge line
-        if (stack.getItem() instanceof Rechargeable charged && charged.chargeLevel(stack) >= 0.0F
-                && !(stack.getItem() instanceof me.moonscenty.alchemia.item.bauble.VerdantHeartItem)) {
+        if (stack.getItem() instanceof Rechargeable charged && charged.chargeLevel(stack) >= 0.0F) {
             lines.add(Component.translatable("item.alchemia.vis_charge", Math.round(100.0F * charged.chargeLevel(stack)))
                     .withStyle(ChatFormatting.YELLOW));
         }

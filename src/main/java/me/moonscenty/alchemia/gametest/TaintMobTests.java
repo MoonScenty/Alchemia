@@ -4,7 +4,6 @@ import me.moonscenty.alchemia.Alchemia;
 import me.moonscenty.alchemia.aspect.AspectList;
 import me.moonscenty.alchemia.aura.AuraChunk;
 import me.moonscenty.alchemia.aura.AuraGeneration;
-import me.moonscenty.alchemia.aura.AuraHandler;
 import me.moonscenty.alchemia.aura.ModAuraAttachment;
 import me.moonscenty.alchemia.entity.TaintCrawler;
 import me.moonscenty.alchemia.entity.TaintSwarm;
@@ -112,38 +111,6 @@ public class TaintMobTests {
         helper.assertTrue(pig.hasEffect(MobEffects.WEAKNESS), "the pig is weakened");
         helper.assertTrue(pig.getHealth() < pig.getMaxHealth(), "and bitten");
         helper.assertTrue(pig.getDeltaMovement().horizontalDistanceSqr() < 1.0E-6, "but not knocked back");
-        helper.succeed();
-    }
-
-    @GameTest(template = TEMPLATE)
-    public static void aSwollenTaintBursts(GameTestHelper helper) {
-        BlockPos at = new BlockPos(4, 2, 4);
-        floor(helper, ModBlocks.TAINT_SOIL.get(), at);
-        flux(helper, at, 10);
-        helper.setBlock(at, ModBlocks.TAINT_FEATURE.get().defaultBlockState());
-        helper.setBlock(at, Blocks.AIR);
-        int crawlers = helper.getLevel().getEntitiesOfClass(TaintCrawler.class, helper.getBounds().inflate(2)).size();
-        int flux = AuraHandler.get(helper.getLevel(), helper.absolutePos(at), ModAspects.FLUX);
-        helper.assertTrue(crawlers == 1 && flux == 10 || crawlers == 0 && flux == 11,
-                "a crawler or a point of flux, got " + crawlers + " and " + flux);
-        helper.succeed();
-    }
-
-    @GameTest(template = TEMPLATE)
-    public static void aStarvedGeyserTurnsToGoo(GameTestHelper helper) {
-        BlockPos at = new BlockPos(4, 2, 4);
-        floor(helper, Blocks.STONE, at);
-        flux(helper, at, 0);
-        helper.setBlock(at, ModBlocks.TAINT_GEYSER.get());
-        BlockPos where = helper.absolutePos(at);
-        RandomSource random = RandomSource.create(2L);
-        for (int turn = 0; turn < 200 && helper.getLevel().getBlockState(where).is(ModBlocks.TAINT_GEYSER.get());
-                turn++) {
-            // keep the air thin: the geyser's own flux would otherwise keep it alive
-            flux(helper, at, 0);
-            helper.getLevel().getBlockState(where).randomTick(helper.getLevel(), where, random);
-        }
-        helper.assertBlockPresent(ModBlocks.FLUX_GOO.get(), at);
         helper.succeed();
     }
 

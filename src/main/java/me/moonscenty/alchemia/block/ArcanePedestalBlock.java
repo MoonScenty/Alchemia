@@ -31,19 +31,8 @@ public class ArcanePedestalBlock extends BaseEntityBlock {
             Block.box(4, 4, 4, 12, 12, 12),
             Block.box(2, 12, 2, 14, 16, 14));
 
-    private final PillarKind kind;
-
-    public ArcanePedestalBlock(Properties properties, PillarKind kind) {
-        super(properties);
-        this.kind = kind;
-    }
-
-    public PillarKind kind() {
-        return kind;
-    }
-
     public ArcanePedestalBlock(Properties properties) {
-        this(properties, PillarKind.NORMAL);
+        super(properties);
     }
 
     @Override

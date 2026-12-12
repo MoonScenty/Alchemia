@@ -96,14 +96,6 @@ public class JarBlock extends BaseEntityBlock {
         if (!(level.getBlockEntity(pos) instanceof JarBlockEntity jar)) {
             return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
         }
-        if (stack.is(ModItems.JAR_BRACE.get()) && !jar.braced()) {
-            if (!level.isClientSide) {
-                jar.brace(true);
-                stack.consume(1, player);
-                level.playSound(null, pos, ModSounds.KEY.get(), SoundSource.BLOCKS, 1.0F, 1.0F);
-            }
-            return ItemInteractionResult.sidedSuccess(level.isClientSide);
-        }
         if (stack.is(ModItems.JAR_LABEL.get()) && jar.label().isEmpty()) {
             // original: what is inside decides; the label's own word only counts on an empty jar
             Optional<Holder<Aspect>> word = jar.amount() > 0 ? jar.holding() : PhialItem.inside(stack);
@@ -173,12 +165,4 @@ public class JarBlock extends BaseEntityBlock {
         return label;
     }
 
-    @Override
-    protected void onRemove(BlockState state, Level level, BlockPos pos, BlockState replacement, boolean moving) {
-        if (!state.is(replacement.getBlock()) && level.getBlockEntity(pos) instanceof JarBlockEntity jar
-                && jar.braced()) {
-            popResource(level, pos, new ItemStack(ModItems.JAR_BRACE.get()));
-        }
-        super.onRemove(state, level, pos, replacement, moving);
-    }
 }

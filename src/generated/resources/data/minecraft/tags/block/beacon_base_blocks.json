@@ -1,8 +1,6 @@
 {
   "values": [
     "alchemia:thaumium_block",
-    "alchemia:brass_block",
-    "alchemia:void_metal_block",
     "alchemia:alchemical_construct",
     "alchemia:advanced_alchemical_construct",
     "alchemia:amber_block",
@@ -17,9 +15,6 @@
     "alchemia:glyphed_stone",
     "alchemia:crusted_stone",
     "alchemia:glowing_crusted_stone",
-    "alchemia:porous_stone",
-    "alchemia:infusion_speed_stone",
-    "alchemia:infusion_cost_stone",
     "alchemia:ancient_bedrock"
   ]
 }

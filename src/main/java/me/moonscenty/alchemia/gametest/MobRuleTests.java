@@ -1,8 +1,6 @@
 package me.moonscenty.alchemia.gametest;
 
 import me.moonscenty.alchemia.Alchemia;
-import me.moonscenty.alchemia.entity.AdvancedAutomatedCrossbow;
-import me.moonscenty.alchemia.entity.Autocaster;
 import me.moonscenty.alchemia.entity.ChampionModifier;
 import me.moonscenty.alchemia.entity.Champions;
 import me.moonscenty.alchemia.entity.EldritchCrab;
@@ -12,18 +10,12 @@ import me.moonscenty.alchemia.entity.Wisp;
 import me.moonscenty.alchemia.entity.cult.GolemOrb;
 import me.moonscenty.alchemia.registry.ModEntities;
 import net.minecraft.core.BlockPos;
-import net.minecraft.core.Direction;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.ai.attributes.Attributes;
-import net.minecraft.world.entity.animal.Cow;
-import net.minecraft.world.entity.animal.Pig;
 import net.minecraft.world.entity.monster.Zombie;
-import net.minecraft.world.entity.npc.Villager;
-import net.minecraft.world.entity.player.Player;
-import net.minecraft.world.level.GameType;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.pathfinder.PathType;
 import net.neoforged.neoforge.gametest.GameTestHolder;
@@ -34,96 +26,6 @@ import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 public class MobRuleTests {
     private static final String TEMPLATE = "empty_32x40x32";
     private static final BlockPos AT = new BlockPos(8, 2, 8);
-
-    private static AdvancedAutomatedCrossbow crossbow(GameTestHelper helper, Player owner) {
-        AdvancedAutomatedCrossbow turret = helper.spawnWithNoFreeWill(ModEntities.ADVANCED_AUTOMATED_CROSSBOW.get(), AT);
-        turret.setOwner(owner.getUUID());
-        return turret;
-    }
-
-    private static Autocaster caster(GameTestHelper helper) {
-        Autocaster turret = new Autocaster(helper.getLevel(), helper.absolutePos(AT), Direction.UP);
-        helper.getLevel().addFreshEntity(turret);
-        return turret;
-    }
-
-    @GameTest(template = TEMPLATE)
-    public static void aConstructWillNotTurnOnItsOwner(GameTestHelper helper) {
-        Player owner = helper.makeMockPlayer(GameType.SURVIVAL);
-        Player stranger = helper.makeMockPlayer(GameType.SURVIVAL);
-        AdvancedAutomatedCrossbow turret = crossbow(helper, owner);
-        helper.assertTrue(turret.isAlliedTo(owner), "its owner is a friend");
-        helper.assertFalse(turret.isAlliedTo(stranger), "a stranger is not");
-        turret.mind(Autocaster.FRIENDS, true);
-        helper.assertFalse(turret.isAlliedTo(owner), "minding friends takes that away");
-        helper.succeed();
-    }
-
-    @GameTest(template = TEMPLATE)
-    public static void villagersAreAnimalsButConstructsAreNot(GameTestHelper helper) {
-        Player owner = helper.makeMockPlayer(GameType.SURVIVAL);
-        AdvancedAutomatedCrossbow turret = crossbow(helper, owner);
-        AdvancedAutomatedCrossbow other = helper.spawnWithNoFreeWill(ModEntities.ADVANCED_AUTOMATED_CROSSBOW.get(),
-                AT.east(3));
-        Villager villager = helper.spawnWithNoFreeWill(EntityType.VILLAGER, AT.west(3));
-        Cow cow = helper.spawnWithNoFreeWill(EntityType.COW, AT.north(3));
-        turret.mind(Autocaster.ANIMALS, true);
-        turret.mind(Autocaster.MONSTERS, true);
-        helper.assertTrue(turret.worthShooting(villager), "a villager counts as an animal, as in the original");
-        helper.assertFalse(turret.worthShooting(other), "nor is another construct");
-        helper.assertTrue(turret.worthShooting(cow), "a cow is");
-        helper.succeed();
-    }
-
-    @GameTest(template = TEMPLATE)
-    public static void mindingFriendsLeavesTheUnownedAlone(GameTestHelper helper) {
-        Player owner = helper.makeMockPlayer(GameType.SURVIVAL);
-        AdvancedAutomatedCrossbow turret = crossbow(helper, owner);
-        Cow cow = helper.spawnWithNoFreeWill(EntityType.COW, AT.north(3));
-        Zombie zombie = helper.spawnWithNoFreeWill(EntityType.ZOMBIE, AT.south(3));
-        turret.mind(Autocaster.ANIMALS, true);
-        turret.mind(Autocaster.MONSTERS, true);
-        turret.mind(Autocaster.FRIENDS, true);
-        helper.assertFalse(turret.worthShooting(cow), "a wild cow is nobody's friend");
-        helper.assertFalse(turret.worthShooting(zombie), "nor a zombie");
-        helper.succeed();
-    }
-
-    @GameTest(template = TEMPLATE)
-    public static void mindingFriendsMakesTeammatesFairGame(GameTestHelper helper) {
-        Player owner = helper.makeMockPlayer(GameType.SURVIVAL);
-        AdvancedAutomatedCrossbow turret = crossbow(helper, owner);
-        Zombie zombie = helper.spawnWithNoFreeWill(EntityType.ZOMBIE, AT.south(3));
-        var board = helper.getLevel().getScoreboard();
-        var team = board.addPlayerTeam("alchemia_friends_" + helper.absolutePos(AT).asLong());
-        board.addPlayerToTeam(turret.getScoreboardName(), team);
-        board.addPlayerToTeam(zombie.getScoreboardName(), team);
-        try {
-            helper.assertTrue(turret.isAlliedTo(zombie), "a teammate is an ally");
-            turret.mind(Autocaster.FRIENDS, true);
-            helper.assertFalse(turret.isAlliedTo(zombie), "but minding friends, the turret has no allies");
-        } finally {
-            board.removePlayerTeam(team);
-        }
-        helper.succeed();
-    }
-
-    @GameTest(template = TEMPLATE)
-    public static void anAutocasterFiresOnlyWhereItIsLooking(GameTestHelper helper) {
-        Autocaster turret = caster(helper);
-        Pig mark = helper.spawnWithNoFreeWill(EntityType.PIG, AT.south(6));
-        turret.setXRot(0.0F);
-        turret.setYHeadRot(0.0F);
-        turret.xRotO = 0.0F;
-        turret.yHeadRotO = 0.0F;
-        helper.assertTrue(turret.aimedAt(mark, 16.0F), "straight ahead is in the cone");
-        helper.assertFalse(turret.aimedAt(mark, 3.0F), "but not past its range");
-        turret.setYHeadRot(90.0F);
-        turret.yHeadRotO = 90.0F;
-        helper.assertFalse(turret.aimedAt(mark, 16.0F), "and not off to the side");
-        turret.discard();
-        helper.succeed();
-    }
 
     private static boolean thornsLand(GameTestHelper helper, float shield) {
         EldritchCrab crab = helper.spawnWithNoFreeWill(ModEntities.ELDRITCH_CRAB.get(), AT);

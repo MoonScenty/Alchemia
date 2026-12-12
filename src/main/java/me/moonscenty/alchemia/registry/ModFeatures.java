@@ -65,19 +65,11 @@ public class ModFeatures {
     public static final DeferredHolder<Feature<?>, me.moonscenty.alchemia.worldgen.MoundFeature> MOUND =
             FEATURES.register("mound",
                     () -> new me.moonscenty.alchemia.worldgen.MoundFeature(NoneFeatureConfiguration.CODEC));
-    public static final DeferredHolder<Feature<?>, me.moonscenty.alchemia.worldgen.CultistPortalFeature> CULTIST_PORTAL =
-            FEATURES.register("cultist_portal",
-                    () -> new me.moonscenty.alchemia.worldgen.CultistPortalFeature(NoneFeatureConfiguration.CODEC));
 
     public static final DeferredHolder<Feature<?>, NodeFeature> AURA_NODE = FEATURES.register("aura_node",
             () -> new NodeFeature(NoneFeatureConfiguration.CODEC));
 
     public static final DeferredHolder<Feature<?>, me.moonscenty.alchemia.worldgen.MagicalForestFloorFeature>
-            AMBIENT_GRASS = FEATURES.register("ambient_grass",
-                    () -> new me.moonscenty.alchemia.worldgen.MagicalForestFloorFeature(NoneFeatureConfiguration.CODEC,
-                            true));
-    public static final DeferredHolder<Feature<?>, me.moonscenty.alchemia.worldgen.MagicalForestFloorFeature>
             VISHROOMS_BY_TREES = FEATURES.register("vishrooms_by_trees",
-                    () -> new me.moonscenty.alchemia.worldgen.MagicalForestFloorFeature(NoneFeatureConfiguration.CODEC,
-                            false));
+                    () -> new me.moonscenty.alchemia.worldgen.MagicalForestFloorFeature(NoneFeatureConfiguration.CODEC));
 }

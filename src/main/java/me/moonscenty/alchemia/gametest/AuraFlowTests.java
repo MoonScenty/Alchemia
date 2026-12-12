@@ -6,9 +6,6 @@ import me.moonscenty.alchemia.aura.AuraChunk;
 import me.moonscenty.alchemia.aura.AuraGeneration;
 import me.moonscenty.alchemia.aura.AuraHandler;
 import me.moonscenty.alchemia.aura.AuraTicker;
-import me.moonscenty.alchemia.aura.BiomePaint;
-import me.moonscenty.alchemia.aura.FluxBolt;
-import me.moonscenty.alchemia.aura.FluxEvents;
 import me.moonscenty.alchemia.aura.ModAuraAttachment;
 import me.moonscenty.alchemia.aura.node.AuraNode;
 import me.moonscenty.alchemia.aura.node.NodeType;
@@ -17,17 +14,14 @@ import me.moonscenty.alchemia.item.WandItem;
 import me.moonscenty.alchemia.registry.ModAspects;
 import me.moonscenty.alchemia.registry.ModBlocks;
 import me.moonscenty.alchemia.registry.ModWandParts;
-import me.moonscenty.alchemia.worldgen.ModBiomes;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
-import net.minecraft.core.registries.Registries;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.ChunkPos;
-import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 
@@ -138,25 +132,4 @@ public class AuraFlowTests {
         helper.succeed();
     }
 
-    @GameTest(template = TEMPLATE)
-    public static void fluxLightningStrikesOneToThreeTimes(GameTestHelper helper) {
-        ServerLevel level = helper.getLevel();
-        for (int i = 0; i < 30; i++) {
-            FluxBolt bolt = new FluxBolt(level, Vec3.atBottomCenterOf(helper.absolutePos(HERE)));
-            helper.assertTrue(bolt.strikesLeft() >= 1 && bolt.strikesLeft() <= 3, "strikes " + bolt.strikesLeft());
-            bolt.discard();
-        }
-        helper.succeed();
-    }
-
-    @GameTest(template = TEMPLATE, batch = "aura_taint_biome")
-    public static void noFluxWeatherNextToTaintedLand(GameTestHelper helper) {
-        ServerLevel level = helper.getLevel();
-        BlockPos at = helper.absolutePos(HERE);
-        helper.assertTrue(!FluxEvents.nearTaint(level, at), "clear land at first");
-        var taint = level.registryAccess().registryOrThrow(Registries.BIOME).getHolderOrThrow(ModBiomes.TAINTED_LAND);
-        BiomePaint.paint(level, at.relative(Direction.EAST, 16), taint);
-        helper.assertTrue(FluxEvents.nearTaint(level, at), "tainted land sixteen off keeps the weather away");
-        helper.succeed();
-    }
 }

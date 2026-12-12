@@ -1,6 +1,5 @@
 package me.moonscenty.alchemia.entity.cult;
 
-import me.moonscenty.alchemia.registry.ModEntities;
 import me.moonscenty.alchemia.registry.ModSounds;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.syncher.EntityDataAccessor;
@@ -36,10 +35,6 @@ public class CultistPortal extends Monster {
     public CultistPortal(EntityType<? extends CultistPortal> type, Level level) {
         super(type, level);
         xpReward = 10;
-    }
-
-    public CultistPortal(Level level) {
-        this(ModEntities.CULTIST_PORTAL.get(), level);
     }
 
     public static AttributeSupplier.Builder attributes() {

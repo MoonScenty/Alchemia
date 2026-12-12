@@ -71,9 +71,6 @@ public final class LegacyAssets {
     public static final String WAND_MESH = "models/legacy/wand.obj";
     public static final String STAFF_MESH = "models/legacy/staff.obj";
 
-    public static final String TURRET_MESH = "models/legacy/turret.obj";
-    public static final String CROSSBOW_ADVANCED_MESH = "models/legacy/crossbow_advanced.obj";
-    public static final String HEMISPHERE_MESH = "models/legacy/hemis.obj";
 
     public static final String ALEMBIC_MESH = "models/legacy/alembic.obj";
 
@@ -81,8 +78,6 @@ public final class LegacyAssets {
 
     public static final String VALVE = "valve";
     public static final String FIREBAT = "firebat";
-    public static final String CROSSBOW = "crossbow";
-    public static final String NODE_MAGNET = "node_magnet";
     public static final String PECH = "pech";
     public static final String TAINTACLE = "taintacle";
     public static final String TAINTACLE_TINY = "taintacle_tiny";
@@ -147,7 +142,7 @@ public final class LegacyAssets {
         essentia(all);
         infusion(all);
         gear(all);
-        golems(all);
+        sundries(all);
         cult(all);
         leftovers(all);
         withoutFour(all);
@@ -193,7 +188,7 @@ public final class LegacyAssets {
         all.add(item("scribing_tools", "inkwell"));
         all.add(LegacyAsset.of("textures/misc/script.png").four("textures/misc/script.png"));
 
-        String[] branches = {"basics", "thaumaturgy", "alchemy", "artifice", "golemancy", "eldritch"};
+        String[] branches = {"basics", "thaumaturgy", "alchemy", "artifice", "eldritch"};
         for (String branch : branches) {
             all.add(LegacyAsset.of("textures/gui/research_background/" + branch + ".png")
                     .four(branch.equals("eldritch") ? "textures/gui/gui_researchbackeldritch.png"
@@ -218,7 +213,7 @@ public final class LegacyAssets {
         all.add(LegacyAsset.of("textures/gui/research_category/basics.png")
                 .four("textures/items/thaumonomiconcheat.png"));
         String[][] tabs = {{"thaumaturgy", "r_thaumaturgy"}, {"alchemy", "r_crucible"}, {"artifice", "r_artifice"},
-                {"golemancy", "r_golemancy"}, {"eldritch", "r_eldritch"}};
+                {"eldritch", "r_eldritch"}};
         for (String[] tab : tabs) {
             all.add(LegacyAsset.of("textures/gui/research_category/" + tab[0] + ".png")
                     .four("textures/misc/" + tab[1] + ".png"));
@@ -251,7 +246,7 @@ public final class LegacyAssets {
 
     // ours: plain is the loose part, _mat the picture laid on the wand
     private static void wands(List<LegacyAsset> all) {
-        String[][] caps = {{"iron", "iron"}, {"gold", "gold"}, {"brass", "copper"}, {"thaumium", "thaumium"},
+        String[][] caps = {{"iron", "iron"}, {"gold", "gold"}, {"thaumium", "thaumium"},
                 {"void", "void"}};
         for (String[] cap : caps) {
             all.add(wandPart("cap_" + cap[0], "items/wand_cap_" + cap[1]));
@@ -285,7 +280,6 @@ public final class LegacyAssets {
 
         all.add(LegacyAsset.of(RELAY_MESH).four("textures/models/vis_relay.obj"));
         all.add(LegacyAsset.of("textures/entity/vis_relay.png").four("textures/models/vis_relay.png"));
-        all.add(LegacyAsset.of("textures/item/legacy/vis_relay.png").four("textures/models/vis_relay.png"));
         all.add(LegacyAsset.of("textures/entity/centrifuge.png").four("textures/models/centrifuge.png")
                 .forModel(CENTRIFUGE));
         all.add(LegacyAsset.of(CRYSTALLIZER_MESH).four("textures/models/crystalizer.obj"));
@@ -452,8 +446,6 @@ public final class LegacyAssets {
         for (FocusUpgrade upgrade : FocusUpgrade.values()) {
             named.put(upgrade, upgrade.getSerializedName().replace("_", ""));
         }
-        named.remove(FocusUpgrade.PERSISTENT);
-        named.remove(FocusUpgrade.STICKY);
         return java.util.Collections.unmodifiableMap(named);
     }
 
@@ -638,8 +630,7 @@ public final class LegacyAssets {
         }
     }
 
-    private static void golems(List<LegacyAsset> all) {
-        all.add(LegacyAsset.of("textures/item/legacy/golem_bell.png").four("textures/items/ironbell.png"));
+    private static void sundries(List<LegacyAsset> all) {
         all.add(LegacyAsset.of("textures/item/legacy/tallow.png").four("textures/items/tallow.png"));
         for (String sound : List.of("cameraclack1", "cameraclack2", "cameraclack3", "tool1", "tool2", "wand1",
                 "wand2", "wand3", "craftstart")) {
@@ -668,7 +659,6 @@ public final class LegacyAssets {
         all.add(shard("earth", EARTH_SHARD));
         all.add(shard("order", ORDER_SHARD));
         all.add(shard("entropy", ENTROPY_SHARD));
-        all.add(item("flux_shard", "shard_balanced").tinted(() -> ModAspects.FLUX.get().color()));
         all.add(item("balanced_shard", "shard_balanced"));
 
         all.add(block("thaumium_block", "thaumiumblock"));
@@ -713,45 +703,20 @@ public final class LegacyAssets {
     // no Thaumcraft 4 original yet: datagen may point at these, and the game shows them missing
     private static void withoutFour(List<LegacyAsset> all) {
         String[] textures = {
-            "block/brass_block", "block/infusion_cost_stone", "block/infusion_speed_stone",
-            "block/legacy/aura_totem_pole_outer", "block/legacy/aura_totem_pole_pure",
-            "block/legacy/aura_totem_pull", "block/legacy/base_metal", "block/legacy/base_stone",
-            "block/legacy/crystal", "block/legacy/lamp_fert_off", "block/legacy/lamp_fert_on",
+            "block/brass_block", "block/legacy/crystal", "block/legacy/lamp_fert_off", "block/legacy/lamp_fert_on",
             "block/legacy/lamp_grow_off", "block/legacy/lamp_grow_on", "block/legacy/lamp_off",
-            "block/legacy/lamp_on", "block/legacy/pedestal_ancient_side", "block/legacy/taint_dust",
-            "block/legacy/tube", "block/legacy/void_metal", "block/nitor_core", "block/porous_stone",
-            "block/taint_geyser_side", "block/taint_geyser_top", "block/taint_log", "block/taint_log_1",
-            "block/taint_log_2", "block/taint_log_top", "block/taint_rock", "block/thaumium_smelter_front",
-            "block/thaumium_smelter_front_on", "block/thaumium_smelter_side", "block/void_metal_block",
-            "block/void_smelter_front", "block/void_smelter_front_on", "block/void_smelter_side", "item/banner",
-            "item/banner_cultist", "item/banner_stand", "item/banner_symbol", "item/brass_gear",
-            "item/brass_ingot", "item/brass_nugget", "item/brass_plate", "item/fancy_amulet", "item/fancy_belt",
-            "item/fancy_ring", "item/iron_plate", "item/jar_brace", "item/legacy/advanced_automated_crossbow",
-            "item/legacy/aggression_module", "item/legacy/autocaster", "item/legacy/automated_crossbow",
-            "item/legacy/biothaumic_mind", "item/legacy/clockwork_mind", "item/legacy/crystal_planter",
-            "item/legacy/golem", "item/legacy/morphic_resonator", "item/legacy/node_magnet",
-            "item/legacy/seal_blank", "item/legacy/seal_breaker", "item/legacy/seal_butcher",
-            "item/legacy/seal_empty", "item/legacy/seal_empty_advanced", "item/legacy/seal_fill",
-            "item/legacy/seal_fill_advanced", "item/legacy/seal_guard", "item/legacy/seal_guard_advanced",
-            "item/legacy/seal_harvest", "item/legacy/seal_lumber", "item/legacy/seal_pickup",
-            "item/legacy/seal_pickup_advanced", "item/legacy/seal_provider", "item/legacy/seal_use",
-            "item/legacy/tube_buffer", "item/legacy/tube_filter", "item/legacy/tube_normal",
-            "item/legacy/tube_oneway", "item/legacy/tube_restrict", "item/legacy/tube_valve",
-            "item/legacy/vision_module", "item/mutton_chunk", "item/rabbit_chunk", "item/thaumium_gear",
-            "item/thaumium_plate", "item/thaumometer", "item/verdant_heart", "item/void_gear", "item/void_plate",
-            "item/wand/focus_builder", "item/wand/focus_grapple", "item/wand/focus_shard"};
+            "block/legacy/lamp_on", "block/legacy/tube", "block/legacy/void_metal", "block/nitor_core",
+            "item/banner", "item/banner_cultist", "item/banner_stand", "item/banner_symbol",
+            "item/legacy/crystal_planter", "item/legacy/tube_buffer", "item/legacy/tube_filter",
+            "item/legacy/tube_normal", "item/legacy/tube_oneway", "item/legacy/tube_restrict",
+            "item/legacy/tube_valve", "item/thaumometer"};
         String[] models = {
             "block/arcane_ear_off", "block/arcane_ear_on", "block/arcane_workbench", "block/brain_jar_item",
-            "block/candle", "block/crucible", "block/dioptra_off", "block/dioptra_on", "block/eldritch_pedestal",
-            "block/essentia_input", "block/essentia_output", "block/focal_manipulator", "block/infernal_furnace",
-            "block/legacy/aura_totem", "block/legacy/aura_totem_pole", "block/legacy/lamp",
-            "block/legacy/lamp_stand", "block/legacy/recharge_pedestal", "block/legacy/redstone_relay_off",
-            "block/legacy/redstone_relay_on", "block/legacy/water_jug", "block/levitator_off",
-            "block/levitator_on", "block/mnemonic_matrix", "block/pattern_crafter", "block/pattern_crafter_inv",
-            "block/pedestal", "block/research_table", "block/smelter_aux", "block/smelter_vent",
-            "block/table_stone", "block/table_wood", "block/taint_fibre", "block/taint_growth_1",
-            "block/taint_growth_2", "block/taint_growth_3", "block/taint_growth_4", "block/taint_orb_0",
-            "block/taint_orb_1", "block/taint_orb_2"};
+            "block/candle", "block/crucible", "block/focal_manipulator", "block/infernal_furnace",
+            "block/legacy/lamp", "block/legacy/lamp_stand", "block/legacy/recharge_pedestal", "block/levitator_off",
+            "block/levitator_on", "block/mnemonic_matrix", "block/pedestal", "block/research_table",
+            "block/table_wood", "block/taint_fibre", "block/taint_growth_1",
+            "block/taint_growth_2", "block/taint_growth_3", "block/taint_growth_4"};
         for (String texture : textures) {
             all.add(LegacyAsset.of("textures/" + texture + ".png"));
         }

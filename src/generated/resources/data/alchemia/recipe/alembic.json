@@ -7,17 +7,17 @@
     "F": {
       "item": "alchemia:filter"
     },
-    "S": {
-      "item": "alchemia:brass_plate"
+    "G": {
+      "item": "minecraft:gold_ingot"
     },
-    "W": {
-      "item": "alchemia:greatwood_planks"
+    "I": {
+      "item": "minecraft:iron_ingot"
     }
   },
   "pattern": [
-    "WFW",
-    "SBS",
-    "WFW"
+    "FIG",
+    "IBI",
+    "I I"
   ],
   "research": "alchemia:distillation",
   "result": {

@@ -10,7 +10,6 @@ import me.moonscenty.alchemia.registry.ModAspects;
 import me.moonscenty.alchemia.registry.ModBlocks;
 import me.moonscenty.alchemia.registry.ModItems;
 import me.moonscenty.alchemia.registry.ModTags;
-import me.moonscenty.alchemia.registry.StoneSet;
 import me.moonscenty.alchemia.registry.WoodSet;
 import net.minecraft.core.Holder;
 import net.minecraft.core.HolderLookup;
@@ -152,15 +151,12 @@ public class ModDataMapProvider extends DataMapProvider {
         item(ModItems.CINNABAR_CLUSTER, a(ModAspects.ORDER, 1).add(ModAspects.METAL, 4).add(ModAspects.EARTH, 1)
                 .add(ModAspects.EXCHANGE, 4).add(ModAspects.DEATH, 1));
 
-        item(ModItems.GOLEM, a(ModAspects.MOTION, 3).add(ModAspects.MAN, 3).add(ModAspects.MECHANISM, 3));
         item(ModItems.THAUMIUM_NUGGET, a(ModAspects.METAL, 1));
-        item(ModItems.BRASS_NUGGET, a(ModAspects.METAL, 1));
         item(ModItems.QUICKSILVER_DROP, a(ModAspects.METAL, 1));
         item(ModItems.SALIS_MUNDUS, a(ModAspects.FLUX, 2).add(ModAspects.ENERGY, 2));
         item(ModItems.WISPY_ESSENCE, a(ModAspects.AURA, 1));
         item(ModItems.COIN, a(ModAspects.DESIRE, 1));
         item(ModItems.TAINTED_GOO, a(ModAspects.FLUX, 2).add(ModAspects.WATER, 1).add(ModAspects.AURA, 1));
-        item(ModBlocks.TAINT_FEATURE, a(ModAspects.AURA, 1).add(ModAspects.BEAST, 1).add(ModAspects.FLUX, 2));
         item(ModItems.TAINT_TENDRIL, a(ModAspects.FLUX, 2).add(ModAspects.DESIRE, 1).add(ModAspects.AURA, 1));
         item(ModItems.KNOWLEDGE_FRAGMENT, a(ModAspects.MIND, 8));
 
@@ -173,10 +169,9 @@ public class ModDataMapProvider extends DataMapProvider {
         item(ModBlocks.CINDERPEARL, a(ModAspects.PLANT, 2).add(ModAspects.AURA, 1).add(ModAspects.FIRE, 2));
         item(ModBlocks.VISHROOM, a(ModAspects.PLANT, 2).add(ModAspects.DEATH, 1).add(ModAspects.AURA, 1).add(ModAspects.ENTROPY, 1));
 
-        for (StoneSet set : java.util.List.of(ModBlocks.ARCANE_STONE, ModBlocks.ARCANE_STONE_BRICKS)) {
-            item(set.block(), a(ModAspects.EARTH, 1).add(ModAspects.ENERGY, 1));
-        }
-        for (var old : java.util.List.of(ModBlocks.ANCIENT_STONE.block(), ModBlocks.ELDRITCH_STONE.block(),
+        item(ModBlocks.ARCANE_STONE, a(ModAspects.EARTH, 1).add(ModAspects.ENERGY, 1));
+        item(ModBlocks.ARCANE_STONE_BRICKS.block(), a(ModAspects.EARTH, 1).add(ModAspects.ENERGY, 1));
+        for (var old : java.util.List.of(ModBlocks.ANCIENT_STONE.block(), ModBlocks.ELDRITCH_STONE,
                 ModBlocks.ANCIENT_ROCK, ModBlocks.ANCIENT_TILE)) {
             item(old, a(ModAspects.EARTH, 1).add(ModAspects.ELDRITCH, 1));
         }
@@ -188,7 +183,6 @@ public class ModDataMapProvider extends DataMapProvider {
                 a(ModAspects.EARTH, 1).add(ModAspects.ELDRITCH, 1).add(ModAspects.LIFE, 1).add(ModAspects.LIGHT, 1));
         item(ModBlocks.ANCIENT_DOORWAY, a(ModAspects.METAL, 1).add(ModAspects.ELDRITCH, 1).add(ModAspects.TRAP, 1));
         item(ModBlocks.GLYPHED_STONE, a(ModAspects.METAL, 1).add(ModAspects.ELDRITCH, 1).add(ModAspects.MIND, 1));
-        item(ModBlocks.POROUS_STONE, a(ModAspects.EARTH, 1).add(ModAspects.VOID, 1));
         for (var ring : me.moonscenty.alchemia.registry.ModItems.APPRENTICE_RINGS.values()) {
             item(ring, a(ModAspects.AURA, 2).add(ModAspects.METAL, 1).add(ring.get().primal(), 5));
         }
@@ -303,8 +297,6 @@ public class ModDataMapProvider extends DataMapProvider {
         item(me.moonscenty.alchemia.registry.ModItems.CRIMSON_RITES.get(),
                 a(ModAspects.MIND, 5).add(ModAspects.ELDRITCH, 3).add(ModAspects.SOUL, 3));
         mob(me.moonscenty.alchemia.registry.ModEntities.WISP.get(), a(ModAspects.AURA, 1).add(ModAspects.AIR, 1));
-        mob(me.moonscenty.alchemia.registry.ModEntities.GOLEM.get(),
-                a(ModAspects.AIR, 2).add(ModAspects.EARTH, 2).add(ModAspects.MOTION, 2));
         mob(me.moonscenty.alchemia.registry.ModEntities.TAINT_SWARM.get(),
                 a(ModAspects.FLUX, 3).add(ModAspects.AIR, 3));
         mob(me.moonscenty.alchemia.registry.ModEntities.TAINTACLE.get(),
@@ -319,8 +311,6 @@ public class ModDataMapProvider extends DataMapProvider {
                 a(ModAspects.FLUX, 2).add(ModAspects.EARTH, 2));
         mob(me.moonscenty.alchemia.registry.ModEntities.TAINTED_CHICKEN.get(),
                 a(ModAspects.FLUX, 2).add(ModAspects.FLIGHT, 2).add(ModAspects.AIR, 1));
-        mob(me.moonscenty.alchemia.registry.ModEntities.TAINTED_RABBIT.get(),
-                a(ModAspects.FLUX, 2).add(ModAspects.MOTION, 2));
         mob(me.moonscenty.alchemia.registry.ModEntities.TAINTED_VILLAGER.get(),
                 a(ModAspects.FLUX, 3).add(ModAspects.AIR, 2));
         mob(me.moonscenty.alchemia.registry.ModEntities.TAINTED_CREEPER.get(),

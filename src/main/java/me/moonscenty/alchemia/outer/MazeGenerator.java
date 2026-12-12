@@ -236,7 +236,6 @@ public final class MazeGenerator {
                     setFeature(at, switch (random.nextInt(5)) {
                         case 0 -> Cell.NEST;
                         case 1 -> Cell.LIBRARY;
-                        case 2 -> Cell.TURRET;
                         default -> Cell.PASSAGE_ROOM;
                     });
                     deadEnds.remove(r);
@@ -253,7 +252,6 @@ public final class MazeGenerator {
                         && random.nextBoolean()) {
                     cell.feature = switch (random.nextInt(10)) {
                         case 0 -> Cell.LIBRARY;
-                        case 1, 2 -> Cell.TURRET_PASSAGE;
                         case 3 -> Cell.PUNCTURED;
                         case 4 -> Cell.OVERGROWN;
                         case 5 -> Cell.TAINTED;

@@ -19,7 +19,6 @@ import net.minecraft.world.level.LevelReader;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.BushBlock;
 import net.minecraft.world.level.block.CactusBlock;
-import net.minecraft.world.level.block.RotatedPillarBlock;
 import net.minecraft.world.level.block.SugarCaneBlock;
 import net.minecraft.world.level.block.state.BlockState;
 
@@ -59,42 +58,18 @@ public final class TaintSpread {
             return;
         }
         if (leaves) {
-            // beside a tainted log the leaves usually swell into a pod pointing away from it
-            Direction log = random.nextFloat() < 0.6F ? touching(level, at, ModBlocks.TAINT_LOG.get()) : null;
-            if (log != null) {
-                settle(level, at, TaintFeatureBlock.facing(log.getOpposite()), random, 3);
-            } else {
-                settle(level, at, fibres(level, at), random, 1);
-            }
+            settle(level, at, fibres(level, at), random, 1);
             return;
         }
 
         if (!hemmedByTaint(level, at)) {
             return;
         }
-        if (state.is(BlockTags.LOGS) && !state.is(ModTags.Blocks.TAINT)) {
-            BlockState log = ModBlocks.TAINT_LOG.get().defaultBlockState();
-            if (state.hasProperty(RotatedPillarBlock.AXIS)) {
-                log = log.setValue(RotatedPillarBlock.AXIS, state.getValue(RotatedPillarBlock.AXIS));
-            }
-            settle(level, at, log, random, 2);
-        } else if (state.is(ModTags.Blocks.TAINT_ROTS_TO_CRUST)) {
+        if (state.is(ModTags.Blocks.TAINT_ROTS_TO_CRUST)) {
             settle(level, at, ModBlocks.TAINT_CRUST.get().defaultBlockState(), random, 2);
         } else if (state.is(ModTags.Blocks.TAINT_ROTS_TO_SOIL)) {
             settle(level, at, ModBlocks.TAINT_SOIL.get().defaultBlockState(), random, 2);
-        } else if (state.is(ModTags.Blocks.TAINT_ROTS_TO_ROCK)) {
-            settle(level, at, ModBlocks.TAINT_ROCK.get().defaultBlockState(), random, 4);
         }
-    }
-
-    // the first side, in the original's order, that has the block
-    private static Direction touching(LevelReader level, BlockPos at, Block block) {
-        for (Direction side : Direction.values()) {
-            if (level.getBlockState(at.relative(side)).is(block)) {
-                return side;
-            }
-        }
-        return null;
     }
 
     public static BlockState fibres(LevelReader level, BlockPos at) {

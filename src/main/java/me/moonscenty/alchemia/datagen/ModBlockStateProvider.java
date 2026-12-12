@@ -9,7 +9,6 @@ import me.moonscenty.alchemia.block.CrystalBlock;
 import me.moonscenty.alchemia.block.ResearchTableBlock;
 import me.moonscenty.alchemia.block.taint.FluxGooBlock;
 import me.moonscenty.alchemia.block.taint.TaintFibreBlock;
-import me.moonscenty.alchemia.block.taint.TaintLogBlock;
 import me.moonscenty.alchemia.block.EssentiaSmelterBlock;
 import me.moonscenty.alchemia.block.JarBlock;
 import me.moonscenty.alchemia.registry.ModBlocks;
@@ -40,8 +39,6 @@ public class ModBlockStateProvider extends BlockStateProvider {
         ModBlocks.CRYSTALS.values().forEach(this::crystal);
 
         simpleBlockWithItem(ModBlocks.THAUMIUM_BLOCK);
-        simpleBlockWithItem(ModBlocks.BRASS_BLOCK);
-        simpleBlockWithItem(ModBlocks.VOID_METAL_BLOCK);
 
         ModBlocks.WOODS.forEach(this::wood);
 
@@ -60,16 +57,14 @@ public class ModBlockStateProvider extends BlockStateProvider {
         signalDevices();
         spa();
         auraDevices();
-        totems();
-        arcaneWorkbenchCharger();
         nodeStabilizer();
         altar();
         taint();
         nitor();
 
         ModBlocks.STONE_SETS.forEach(this::stoneSet);
-        simpleBlockWithItem(ModBlocks.INFUSION_SPEED_STONE);
-        simpleBlockWithItem(ModBlocks.INFUSION_COST_STONE);
+        runedStone(ModBlocks.ARCANE_STONE.get(), "arcane_stone");
+        runedStone(ModBlocks.ELDRITCH_STONE.get(), "eldritch_stone");
         simpleBlockWithItem(ModBlocks.AMBER_BLOCK.get(), models().cubeBottomTop("amber_block",
                 modLoc("block/amber_block"), modLoc("block/amber_block_top"), modLoc("block/amber_block_top"))
                 .renderType("translucent"));
@@ -83,26 +78,17 @@ public class ModBlockStateProvider extends BlockStateProvider {
     private void taint() {
         spotted(ModBlocks.TAINT_CRUST, 8);
         spotted(ModBlocks.TAINT_SOIL, 16);
-        spotted(ModBlocks.TAINT_ROCK, 0);
-        var geyser = models().cubeColumn("taint_geyser", modLoc("block/taint_geyser_side"),
-                modLoc("block/taint_geyser_top"));
-        simpleBlock(ModBlocks.TAINT_GEYSER.get(), geyser);
-        simpleBlockItem(ModBlocks.TAINT_GEYSER.get(), geyser);
-        taintLog();
         taintFibre();
-        taintFeature();
         fluxGoo();
     }
 
     private void nitor() {
         ModelFile flame = models().getExistingFile(modLoc("block/nitor"));
-        ModBlocks.NITOR.forEach((colour, block) -> {
-            simpleBlock(block.get(), flame);
-            itemModels().getBuilder(ModBlocks.name(colour))
-                    .parent(itemModels().getExistingFile(mcLoc("item/generated")))
-                    .texture("layer0", modLoc("block/nitor"))
-                    .texture("layer1", modLoc("block/nitor_core"));
-        });
+        simpleBlock(ModBlocks.NITOR.get(), flame);
+        itemModels().getBuilder(ModBlocks.NITOR.getId().getPath())
+                .parent(itemModels().getExistingFile(mcLoc("item/generated")))
+                .texture("layer0", modLoc("block/nitor"))
+                .texture("layer1", modLoc("block/nitor_core"));
     }
 
     private static final int[][] TURNS = {{0, 0}, {90, 0}, {0, 90}, {90, 90}};
@@ -122,33 +108,6 @@ public class ModBlockStateProvider extends BlockStateProvider {
         simpleBlockItem(block.get(), models().getExistingFile(modLoc("block/" + name)));
     }
 
-    private void taintLog() {
-        ResourceLocation top = modLoc("block/taint_log_top");
-        ResourceLocation bark = modLoc("block/taint_log");
-        models().cube("taint_log", top, top, bark, bark, bark, bark).texture("particle", top);
-        List<ModelFile> blistered = new ArrayList<>();
-        for (String spot : List.of("_1", "_2")) {
-            ResourceLocation sore = modLoc("block/taint_log" + spot);
-            for (Direction side : Direction.Plane.HORIZONTAL) {
-                blistered.add(models().cube("taint_log" + spot + "_" + side.getName(), top, top,
-                        side == Direction.NORTH ? sore : bark, side == Direction.SOUTH ? sore : bark,
-                        side == Direction.EAST ? sore : bark, side == Direction.WEST ? sore : bark)
-                        .texture("particle", top));
-            }
-        }
-        for (Direction.Axis axis : Direction.Axis.values()) {
-            ConfiguredModel[] looks = blistered.stream().map(model -> ConfiguredModel.builder()
-                    .modelFile(model)
-                    .rotationX(axis == Direction.Axis.Y ? 0 : 90)
-                    .rotationY(axis == Direction.Axis.X ? 90 : 0)
-                    .buildLast()).toArray(ConfiguredModel[]::new);
-            getVariantBuilder(ModBlocks.TAINT_LOG.get()).partialState()
-                    .with(TaintLogBlock.AXIS, axis)
-                    .setModels(looks);
-        }
-        simpleBlockItem(ModBlocks.TAINT_LOG.get(), models().getExistingFile(modLoc("block/taint_log")));
-    }
-
     private void fluxGoo() {
         ResourceLocation still = modLoc("block/flux_goo_still");
         getVariantBuilder(ModBlocks.FLUX_GOO.get()).forAllStates(state -> {
@@ -165,27 +124,6 @@ public class ModBlockStateProvider extends BlockStateProvider {
             return ConfiguredModel.builder().modelFile(model).build();
         });
         simpleBlockItem(ModBlocks.FLUX_GOO.get(), models().getExistingFile(modLoc("block/flux_goo_7")));
-    }
-
-    // the original's blockstate: three pods, each turned a few ways
-    private void taintFeature() {
-        java.util.Map<Direction, int[][]> turns = java.util.Map.of(
-                Direction.UP, new int[][] {{0, 0}, {0, 90}, {0, 180}},
-                Direction.DOWN, new int[][] {{180, 0}, {180, 90}, {180, 180}},
-                Direction.EAST, new int[][] {{90, 90}, {270, 270}},
-                Direction.WEST, new int[][] {{90, 270}, {270, 90}},
-                Direction.NORTH, new int[][] {{90, 0}, {270, 180}},
-                Direction.SOUTH, new int[][] {{90, 180}, {270, 0}});
-        getVariantBuilder(ModBlocks.TAINT_FEATURE.get()).forAllStates(state -> {
-            java.util.List<ConfiguredModel> models = new java.util.ArrayList<>();
-            for (int[] turn : turns.get(state.getValue(me.moonscenty.alchemia.block.taint.TaintFeatureBlock.FACING))) {
-                for (int orb = 0; orb < 3; orb++) {
-                    models.add(new ConfiguredModel(models().getExistingFile(modLoc("block/taint_orb_" + orb)),
-                            turn[0], turn[1], false));
-                }
-            }
-            return models.toArray(ConfiguredModel[]::new);
-        });
     }
 
     private void taintFibre() {
@@ -265,11 +203,6 @@ public class ModBlockStateProvider extends BlockStateProvider {
 
     private void essentiaSmelter() {
         smelter(ModBlocks.ESSENTIA_SMELTER.get(), "essentia_smelter", "smelter", mcLoc("block/furnace_top"));
-        smelter(ModBlocks.THAUMIUM_SMELTER.get(), "thaumium_smelter", "thaumium_smelter",
-                modLoc("block/thaumium_block"));
-        smelter(ModBlocks.VOID_SMELTER.get(), "void_smelter", "void_smelter", modLoc("block/legacy/void_metal"));
-        horizontalBlock(ModBlocks.SMELTER_AUX.get(), models().getExistingFile(modLoc("block/smelter_aux")));
-        horizontalBlock(ModBlocks.SMELTER_VENT.get(), models().getExistingFile(modLoc("block/smelter_vent")));
     }
 
     private void smelter(EssentiaSmelterBlock block, String name, String faces, ResourceLocation bottom) {
@@ -323,8 +256,6 @@ public class ModBlockStateProvider extends BlockStateProvider {
 
     private void smallDevices() {
         lamps();
-        simpleBlock(ModBlocks.WATER_JUG.get(), new net.neoforged.neoforge.client.model.generators.ModelFile
-                .UncheckedModelFile(modLoc("block/legacy/water_jug")));
         drawnElsewhere(ModBlocks.HUNGRY_CHEST, "block/greatwood_planks");
         drawnElsewhere(ModBlocks.LAMP_LIGHT, "block/legacy/lamp_on");
     }
@@ -334,28 +265,6 @@ public class ModBlockStateProvider extends BlockStateProvider {
                 me.moonscenty.alchemia.block.LevitatorBlock.ENABLED, "levitator");
         facingSix(ModBlocks.ARCANE_EAR.get(), me.moonscenty.alchemia.block.ArcaneEarBlock.FACING,
                 me.moonscenty.alchemia.block.ArcaneEarBlock.ENABLED, "arcane_ear");
-        var on = models().getBuilder("redstone_relay_on")
-                .parent(new net.neoforged.neoforge.client.model.generators.ModelFile.UncheckedModelFile(
-                        modLoc("block/legacy/redstone_relay_on")))
-                .texture("torch", mcLoc("block/redstone_torch")).texture("slab", mcLoc("block/smooth_stone"))
-                .renderType("cutout");
-        var off = models().getBuilder("redstone_relay_off")
-                .parent(new net.neoforged.neoforge.client.model.generators.ModelFile.UncheckedModelFile(
-                        modLoc("block/legacy/redstone_relay_off")))
-                .texture("torch", mcLoc("block/redstone_torch_off")).texture("slab", mcLoc("block/smooth_stone"))
-                .renderType("cutout");
-        getVariantBuilder(ModBlocks.REDSTONE_RELAY.get()).forAllStatesExcept(state -> {
-            net.minecraft.core.Direction facing = state.getValue(me.moonscenty.alchemia.block.RedstoneRelayBlock.FACING);
-            int turn = switch (facing) {
-                case EAST -> 270;
-                case WEST -> 90;
-                case NORTH -> 180;
-                default -> 0;
-            };
-            return net.neoforged.neoforge.client.model.generators.ConfiguredModel.builder()
-                    .modelFile(state.getValue(me.moonscenty.alchemia.block.RedstoneRelayBlock.POWERED) ? on : off)
-                    .rotationY(turn).build();
-        }, me.moonscenty.alchemia.block.RedstoneRelayBlock.IN, me.moonscenty.alchemia.block.RedstoneRelayBlock.OUT);
     }
 
     private void spa() {
@@ -372,32 +281,6 @@ public class ModBlockStateProvider extends BlockStateProvider {
     private void auraDevices() {
         simpleBlock(ModBlocks.RECHARGE_PEDESTAL.get(), new net.neoforged.neoforge.client.model.generators.ModelFile
                 .UncheckedModelFile(modLoc("block/legacy/recharge_pedestal")));
-        var lit = new net.neoforged.neoforge.client.model.generators.ModelFile.UncheckedModelFile(
-                modLoc("block/dioptra_on"));
-        var dark = new net.neoforged.neoforge.client.model.generators.ModelFile.UncheckedModelFile(
-                modLoc("block/dioptra_off"));
-        getVariantBuilder(ModBlocks.DIOPTRA.get()).forAllStates(state -> net.neoforged.neoforge.client.model
-                .generators.ConfiguredModel.builder()
-                .modelFile(state.getValue(me.moonscenty.alchemia.block.DioptraBlock.ENABLED) ? lit : dark).build());
-    }
-
-    private void totems() {
-        totem(ModBlocks.AURA_TOTEM_PUSH, "aura_totem", null);
-        totem(ModBlocks.AURA_TOTEM_PULL, "aura_totem", "aura_totem_pull");
-        totem(ModBlocks.AURA_TOTEM_POLE_INNER, "aura_totem_pole", null);
-        totem(ModBlocks.AURA_TOTEM_POLE_OUTER, "aura_totem_pole", "aura_totem_pole_outer");
-        totem(ModBlocks.AURA_TOTEM_POLE_PURE, "aura_totem_pole", "aura_totem_pole_pure");
-    }
-
-    private void totem(DeferredBlock<? extends Block> block, String model, String face) {
-        var built = models().getBuilder(block.getId().getPath())
-                .parent(new net.neoforged.neoforge.client.model.generators.ModelFile.UncheckedModelFile(
-                        modLoc("block/legacy/" + model)))
-                .renderType("cutout_mipped");
-        if (face != null) {
-            built.texture("side", modLoc("block/legacy/" + face)).texture("particle", modLoc("block/legacy/" + face));
-        }
-        simpleBlock(block.get(), built);
     }
 
     private void facingSix(net.minecraft.world.level.block.Block block,
@@ -430,19 +313,7 @@ public class ModBlockStateProvider extends BlockStateProvider {
             getVariantBuilder(mirror.get()).partialState().setModels(new ConfiguredModel(
                     models().getBuilder(mirror.getId().getPath()).texture("particle", modLoc(frame))));
         }
-        ModelFile grass = models().getExistingFile(mcLoc("block/grass_block"));
-        ModelFile snowy = models().getExistingFile(mcLoc("block/grass_block_snow"));
-        getVariantBuilder(ModBlocks.AMBIENT_GRASS.get()).forAllStates(state -> state.getValue(
-                net.minecraft.world.level.block.SnowyDirtBlock.SNOWY)
-                ? ConfiguredModel.builder().modelFile(snowy).build()
-                : ConfiguredModel.allYRotations(grass, 0, false));
-        simpleBlockItem(ModBlocks.AMBIENT_GRASS.get(), grass);
-        simpleBlock(ModBlocks.STONE_TABLE.get(), models().getExistingFile(modLoc("block/table_stone")));
         simpleBlockWithItem(ModBlocks.WOODEN_TABLE.get(), models().getExistingFile(modLoc("block/table_wood")));
-        getVariantBuilder(ModBlocks.GOLEM_PRESS.get()).partialState().setModels(new ConfiguredModel(
-                models().getBuilder("golem_press").texture("particle", modLoc("block/legacy/base_stone"))));
-        getVariantBuilder(ModBlocks.GOLEM_PRESS_PART.get()).partialState().setModels(new ConfiguredModel(
-                models().getBuilder("golem_press_part").texture("particle", modLoc("block/legacy/base_metal"))));
         horizontalBlock(ModBlocks.INFERNAL_FURNACE.get(), models().getExistingFile(modLoc("block/infernal_furnace")));
         ModelFile brick = models().getBuilder("furnace_shell_brick").texture("particle", mcLoc("block/nether_bricks"));
         ModelFile obsidian = models().getBuilder("furnace_shell_obsidian").texture("particle", mcLoc("block/obsidian"));
@@ -480,10 +351,6 @@ public class ModBlockStateProvider extends BlockStateProvider {
         simpleBlock(ModBlocks.FOCAL_MANIPULATOR.get(), models().getExistingFile(modLoc("block/focal_manipulator")));
     }
 
-    private void arcaneWorkbenchCharger() {
-        drawnElsewhere(ModBlocks.ARCANE_WORKBENCH_CHARGER, "item/legacy/vis_relay");
-    }
-
     private void nodeStabilizer() {
         drawnElsewhere(ModBlocks.NODE_STABILIZER, "item/legacy/node_stabilizer");
     }
@@ -502,16 +369,8 @@ public class ModBlockStateProvider extends BlockStateProvider {
     }
 
     private void stoneSet(StoneSet set) {
-        if (set == ModBlocks.ARCANE_STONE) {
-            arcaneStone(set);
-            return;
-        }
         if (set == ModBlocks.ANCIENT_STONE) {
             ancientStone(set);
-            return;
-        }
-        if (set == ModBlocks.ELDRITCH_STONE) {
-            eldritchStone(set);
             return;
         }
         simpleBlockWithItem(set.block());
@@ -523,20 +382,17 @@ public class ModBlockStateProvider extends BlockStateProvider {
         simpleBlockItem(set.slab().get(), models().getExistingFile(set.slab().getId().withPrefix("block/")));
     }
 
-    private void arcaneStone(StoneSet set) {
-        ResourceLocation one = modLoc("block/arcane_stone");
-        ResourceLocation two = modLoc("block/arcane_stone_2");
-        ResourceLocation three = modLoc("block/arcane_stone_3");
-        ModelFile block = models().cube("arcane_stone", one, one, three, three, two, two).texture("particle", one);
-        getVariantBuilder(set.block().get()).partialState().setModels(Arrays.stream(TURNS)
+    // three faces, turned at random
+    private void runedStone(Block stone, String name) {
+        ResourceLocation one = modLoc("block/" + name);
+        ResourceLocation two = modLoc("block/" + name + "_2");
+        ResourceLocation three = modLoc("block/" + name + "_3");
+        ModelFile block = models().cube(name, one, one, three, three, two, two).texture("particle", one);
+        getVariantBuilder(stone).partialState().setModels(Arrays.stream(TURNS)
                 .map(turn -> ConfiguredModel.builder().modelFile(block).rotationX(turn[0]).rotationY(turn[1])
                         .buildLast())
                 .toArray(ConfiguredModel[]::new));
-        simpleBlockItem(set.block().get(), block);
-        stairsBlock(set.stairs().get(), three, one, two);
-        simpleBlockItem(set.stairs().get(), models().getExistingFile(set.stairs().getId().withPrefix("block/")));
-        slabBlock(set.slab().get(), modLoc("block/arcane_stone"), three, one, two);
-        simpleBlockItem(set.slab().get(), models().getExistingFile(set.slab().getId().withPrefix("block/")));
+        simpleBlockItem(stone, block);
     }
 
     private void lootBlock(net.minecraft.world.level.block.Block block, String name, int[][] boxes) {
@@ -580,22 +436,6 @@ public class ModBlockStateProvider extends BlockStateProvider {
         simpleBlockItem(set.slab().get(), models().getExistingFile(set.slab().getId().withPrefix("block/")));
     }
 
-    private void eldritchStone(StoneSet set) {
-        ResourceLocation one = modLoc("block/eldritch_stone");
-        ResourceLocation two = modLoc("block/eldritch_stone_2");
-        ResourceLocation three = modLoc("block/eldritch_stone_3");
-        ModelFile block = models().cube("eldritch_stone", one, one, three, three, two, two).texture("particle", one);
-        getVariantBuilder(set.block().get()).partialState().setModels(Arrays.stream(TURNS)
-                .map(turn -> ConfiguredModel.builder().modelFile(block).rotationX(turn[0]).rotationY(turn[1])
-                        .buildLast())
-                .toArray(ConfiguredModel[]::new));
-        simpleBlockItem(set.block().get(), block);
-        stairsBlock(set.stairs().get(), three, one, one);
-        simpleBlockItem(set.stairs().get(), models().getExistingFile(set.stairs().getId().withPrefix("block/")));
-        slabBlock(set.slab().get(), one, three, one, one);
-        simpleBlockItem(set.slab().get(), models().getExistingFile(set.slab().getId().withPrefix("block/")));
-    }
-
     private void outerStone() {
         for (var drawn : java.util.List.of(ModBlocks.ELDRITCH_ALTAR, ModBlocks.ELDRITCH_CAP, ModBlocks.ELDRITCH_OBELISK,
                 ModBlocks.ELDRITCH_OBELISK_BODY, ModBlocks.ELDRITCH_PORTAL)) {
@@ -628,44 +468,10 @@ public class ModBlockStateProvider extends BlockStateProvider {
         ModelFile candle = models().getExistingFile(modLoc("block/candle"));
         ModBlocks.TALLOW_CANDLES.forEach((dye, block) -> getVariantBuilder(block.get()).partialState()
                 .modelForState().modelFile(candle).rotationY(90 * (dye.getId() % 4)).addModel());
-        horizontalBlock(ModBlocks.PATTERN_CRAFTER.get(), models().getExistingFile(modLoc("block/pattern_crafter")));
-        ModelFile[] heaps = new ModelFile[4];
-        for (int depth = 0; depth < 3; depth++) {
-            heaps[depth] = models().withExistingParent("taint_dust_" + depth, mcLoc("block/snow_height" + 4 * (depth + 1)))
-                    .texture("texture", modLoc("block/legacy/taint_dust"))
-                    .texture("particle", modLoc("block/legacy/taint_dust"));
-        }
-        heaps[3] = models().cubeAll("taint_dust_3", modLoc("block/legacy/taint_dust"));
-        getVariantBuilder(ModBlocks.TAINT_DUST.get()).forAllStates(state -> ConfiguredModel.builder()
-                .modelFile(heaps[state.getValue(me.moonscenty.alchemia.block.taint.TaintDustBlock.LEVEL)]).build());
-        simpleBlockItem(ModBlocks.TAINT_DUST.get(), heaps[3]);
-        for (var transfuser : java.util.List.of(ModBlocks.ESSENTIA_INPUT, ModBlocks.ESSENTIA_OUTPUT)) {
-            ModelFile fitting = models().getExistingFile(modLoc("block/" + transfuser.getId().getPath()));
-            getVariantBuilder(transfuser.get()).forAllStates(state -> {
-                Direction facing = state.getValue(me.moonscenty.alchemia.block.TransfuserBlock.FACING);
-                int x = facing == Direction.DOWN ? 180 : facing.getAxis().isHorizontal() ? 90 : 0;
-                int y = switch (facing) {
-                    case EAST -> 90;
-                    case WEST -> 270;
-                    case SOUTH -> 180;
-                    default -> 0;
-                };
-                return ConfiguredModel.builder().modelFile(fitting).rotationX(x).rotationY(y).build();
-            });
-            simpleBlockItem(transfuser.get(), fitting);
-        }
         simpleBlockWithItem(ModBlocks.GLOWING_CRUSTED_STONE);
-        simpleBlockWithItem(ModBlocks.POROUS_STONE);
         lootBlock(ModBlocks.LOOT_URN.get(), "loot_urn",
                 new int[][] {{3, 0, 3, 13, 1, 13}, {2, 1, 2, 14, 13, 14}, {4, 13, 4, 12, 16, 12}});
         lootBlock(ModBlocks.LOOT_CRATE.get(), "loot_crate", new int[][] {{1, 0, 1, 15, 14, 15}});
-        ModelFile eldritch = models().getExistingFile(modLoc("block/eldritch_pedestal"));
-        simpleBlockWithItem(ModBlocks.ELDRITCH_PEDESTAL.get(), eldritch);
-        ModelFile ancient = models().withExistingParent("ancient_pedestal", modLoc("block/eldritch_pedestal"))
-                .texture("side", modLoc("block/legacy/pedestal_ancient_side"))
-                .texture("top", modLoc("block/legacy/ancient_tile"))
-                .texture("particle", modLoc("block/legacy/pedestal_ancient_side"));
-        simpleBlockWithItem(ModBlocks.ANCIENT_PEDESTAL.get(), ancient);
         getVariantBuilder(ModBlocks.ARCANE_PILLAR.get()).partialState()
                 .setModels(new ConfiguredModel(models().getExistingFile(modLoc("block/infusion_matrix"))));
     }

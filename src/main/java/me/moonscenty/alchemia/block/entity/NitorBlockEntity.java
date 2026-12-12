@@ -1,6 +1,5 @@
 package me.moonscenty.alchemia.block.entity;
 
-import me.moonscenty.alchemia.block.NitorBlock;
 import me.moonscenty.alchemia.client.NitorEffects;
 import me.moonscenty.alchemia.registry.ModBlockEntities;
 import net.minecraft.core.BlockPos;
@@ -15,8 +14,6 @@ public class NitorBlockEntity extends BlockEntity {
     }
 
     public static void tick(Level level, BlockPos pos, BlockState state, NitorBlockEntity nitor) {
-        if (state.getBlock() instanceof NitorBlock flame) {
-            NitorEffects.burn(level, pos, flame.colour());
-        }
+        NitorEffects.burn(level, pos);
     }
 }

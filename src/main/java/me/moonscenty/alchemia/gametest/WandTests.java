@@ -106,8 +106,8 @@ public class WandTests {
     }
 
     @GameTest(template = TEMPLATE)
-    public static void thereAreTwelveFociAndEachCostsSomething(GameTestHelper helper) {
-        helper.assertValueEqual(ModItems.FOCI.size(), 12, "twelve foci");
+    public static void thereAreNineFociAndEachCostsSomething(GameTestHelper helper) {
+        helper.assertValueEqual(ModItems.FOCI.size(), 9, "nine foci");
         ModItems.FOCI.forEach((name, held) -> {
             FocusItem focus = held.get();
             helper.assertTrue(!focus.base().cost().isEmpty(), name + " costs something to use");
@@ -121,12 +121,10 @@ public class WandTests {
         Focus fire = ModItems.FOCI.get("fire").get().base();
         helper.assertValueEqual(fire.cost().get(ModAspects.FIRE), 2, "fire asks two fire");
         helper.assertTrue(fire.perTick(), "fire is charged by the tick");
-        helper.assertTrue(fire.turret() != null, "an autocaster will take fire");
 
         Focus hole = ModItems.FOCI.get("hole").get().base();
         helper.assertValueEqual(hole.cost().get(ModAspects.EARTH), 25, "a hole asks twenty-five earth");
         helper.assertTrue(!hole.perTick(), "a hole is charged once");
-        helper.assertTrue(hole.turret() == null, "no autocaster takes a hole");
 
         Focus primal = ModItems.FOCI.get("primal").get().base();
         helper.assertValueEqual(primal.cost().size(), 6, "primal asks all six");
@@ -204,12 +202,12 @@ public class WandTests {
         // inserted in reverse to prove the order comes from names, not slots
         player.getInventory().add(new ItemStack(ModItems.FOCI.get("frost").get()));
         player.getInventory().add(new ItemStack(ModItems.FOCI.get("fire").get()));
-        player.getInventory().add(new ItemStack(ModItems.FOCI.get("builder").get()));
+        player.getInventory().add(new ItemStack(ModItems.FOCI.get("excavation").get()));
 
-        helper.assertTrue(Foci.next(player, wand).is(ModItems.FOCI.get("builder").get()), "builder comes first");
+        helper.assertTrue(Foci.next(player, wand).is(ModItems.FOCI.get("excavation").get()), "excavation comes first");
         helper.assertTrue(Foci.next(player, wand).is(ModItems.FOCI.get("fire").get()), "then fire");
         helper.assertTrue(Foci.next(player, wand).is(ModItems.FOCI.get("frost").get()), "then frost");
-        helper.assertTrue(Foci.next(player, wand).is(ModItems.FOCI.get("builder").get()), "and round again");
+        helper.assertTrue(Foci.next(player, wand).is(ModItems.FOCI.get("excavation").get()), "and round again");
 
         int carried = 0;
         for (var focus : ModItems.FOCI.values()) {

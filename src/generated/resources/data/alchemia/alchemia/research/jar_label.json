@@ -19,10 +19,6 @@
     {
       "type": "recipe",
       "recipe": "alchemia:jar_label"
-    },
-    {
-      "type": "recipe",
-      "recipe": "alchemia:jar_brace"
     }
   ],
   "parents": [

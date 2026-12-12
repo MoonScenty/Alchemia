@@ -18,10 +18,6 @@
     },
     {
       "type": "recipe",
-      "recipe": "alchemia:void_plate"
-    },
-    {
-      "type": "recipe",
       "recipe": "alchemia:wand_cap_void_inert"
     },
     {

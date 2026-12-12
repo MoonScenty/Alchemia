@@ -10,16 +10,8 @@
     "alchemia:hungry_chest",
     "alchemia:levitator",
     "alchemia:arcane_ear",
-    "alchemia:aura_totem_push",
-    "alchemia:aura_totem_pull",
-    "alchemia:aura_totem_pole_inner",
-    "alchemia:aura_totem_pole_outer",
-    "alchemia:aura_totem_pole_pure",
     "alchemia:wooden_table",
     "alchemia:research_table",
-    "alchemia:arcane_workbench",
-    "alchemia:arcane_workbench_charger",
-    "alchemia:taint_geyser",
-    "alchemia:taint_log"
+    "alchemia:arcane_workbench"
   ]
 }

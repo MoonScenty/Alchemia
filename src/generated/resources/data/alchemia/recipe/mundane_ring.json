@@ -3,13 +3,13 @@
   "category": "misc",
   "key": {
     "N": {
-      "tag": "c:nuggets/brass"
+      "item": "minecraft:gold_nugget"
     }
   },
   "pattern": [
-    "NNN",
+    " N ",
     "N N",
-    "NNN"
+    " N "
   ],
   "result": {
     "count": 1,

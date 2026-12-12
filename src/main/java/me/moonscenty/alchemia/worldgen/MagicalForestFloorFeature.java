@@ -14,11 +14,8 @@ import net.minecraft.world.level.levelgen.feature.FeaturePlaceContext;
 import net.minecraft.world.level.levelgen.feature.configurations.NoneFeatureConfiguration;
 
 public class MagicalForestFloorFeature extends Feature<NoneFeatureConfiguration> {
-    private final boolean glimmer;
-
-    public MagicalForestFloorFeature(Codec<NoneFeatureConfiguration> codec, boolean glimmer) {
+    public MagicalForestFloorFeature(Codec<NoneFeatureConfiguration> codec) {
         super(codec);
-        this.glimmer = glimmer;
     }
 
     @Override
@@ -26,18 +23,7 @@ public class MagicalForestFloorFeature extends Feature<NoneFeatureConfiguration>
         WorldGenLevel level = context.level();
         RandomSource random = context.random();
         BlockPos corner = new BlockPos(context.origin().getX() & ~15, 0, context.origin().getZ() & ~15);
-        return glimmer ? glimmer(level, random, corner) : vishrooms(level, random, corner);
-    }
-
-    private static boolean glimmer(WorldGenLevel level, RandomSource random, BlockPos corner) {
-        for (int attempt = 0; attempt < 3; attempt++) {
-            BlockPos at = grass(level, corner.offset(4 + random.nextInt(8), 0, 4 + random.nextInt(8)), 30);
-            if (at != null) {
-                level.setBlock(at, ModBlocks.AMBIENT_GRASS.get().defaultBlockState(), 2);
-                return true;
-            }
-        }
-        return false;
+        return vishrooms(level, random, corner);
     }
 
     private static boolean vishrooms(WorldGenLevel level, RandomSource random, BlockPos corner) {

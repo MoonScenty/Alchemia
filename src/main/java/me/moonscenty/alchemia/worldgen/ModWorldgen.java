@@ -74,9 +74,7 @@ public class ModWorldgen {
     public static final ResourceKey<PlacedFeature> SILVERWOOD_TREE_PLACED = placed("silverwood_tree");
     public static final ResourceKey<ConfiguredFeature<?, ?>> AURA_NODE = configured("aura_node");
     public static final ResourceKey<ConfiguredFeature<?, ?>> ELDRITCH_RING = configured("eldritch_ring");
-    public static final ResourceKey<ConfiguredFeature<?, ?>> CULTIST_PORTAL = configured("cultist_portal");
     public static final ResourceKey<PlacedFeature> ELDRITCH_RING_PLACED = placed("eldritch_ring");
-    public static final ResourceKey<PlacedFeature> CULTIST_PORTAL_PLACED = placed("cultist_portal");
     public static final ResourceKey<BiomeModifier> ADD_ELDRITCH = biomeModifier("add_eldritch");
     public static final ResourceKey<ConfiguredFeature<?, ?>> MOUND = configured("mound");
     public static final ResourceKey<PlacedFeature> MOUND_PLACED = placed("mound");
@@ -94,8 +92,6 @@ public class ModWorldgen {
     public static final ResourceKey<PlacedFeature> MAGICAL_FOREST_MUSHROOMS_PLACED = placed("magical_forest_mushrooms");
     public static final ResourceKey<ConfiguredFeature<?, ?>> VISHROOMS_BY_TREES = configured("vishrooms_by_trees");
     public static final ResourceKey<PlacedFeature> VISHROOMS_BY_TREES_PLACED = placed("vishrooms_by_trees");
-    public static final ResourceKey<ConfiguredFeature<?, ?>> AMBIENT_GRASS = configured("ambient_grass");
-    public static final ResourceKey<PlacedFeature> AMBIENT_GRASS_PLACED = placed("ambient_grass");
 
     public static final ResourceKey<BiomeModifier> ADD_ORES = biomeModifier("add_ores");
     public static final ResourceKey<BiomeModifier> ADD_CRYSTALS = biomeModifier("add_crystals");
@@ -147,8 +143,6 @@ public class ModWorldgen {
         context.register(AURA_NODE, new ConfiguredFeature<>(ModFeatures.AURA_NODE.get(), NoneFeatureConfiguration.INSTANCE));
         context.register(ELDRITCH_RING, new ConfiguredFeature<>(ModFeatures.ELDRITCH_RING.get(),
                 NoneFeatureConfiguration.INSTANCE));
-        context.register(CULTIST_PORTAL, new ConfiguredFeature<>(ModFeatures.CULTIST_PORTAL.get(),
-                NoneFeatureConfiguration.INSTANCE));
         context.register(MOUND, new ConfiguredFeature<>(ModFeatures.MOUND.get(), NoneFeatureConfiguration.INSTANCE));
 
         // mostly big magic trees; 1 in 10 of the rest greatwood, 1 in 14 overall silverwood
@@ -173,8 +167,6 @@ public class ModWorldgen {
                         PlacementUtils.inlinePlaced(features.getOrThrow(
                                 TreeFeatures.HUGE_RED_MUSHROOM)))));
         context.register(VISHROOMS_BY_TREES, new ConfiguredFeature<>(ModFeatures.VISHROOMS_BY_TREES.get(),
-                NoneFeatureConfiguration.INSTANCE));
-        context.register(AMBIENT_GRASS, new ConfiguredFeature<>(ModFeatures.AMBIENT_GRASS.get(),
                 NoneFeatureConfiguration.INSTANCE));
 
         context.register(CRYSTALS, new ConfiguredFeature<>(ModFeatures.CRYSTAL_CLUSTERS.get(),
@@ -243,11 +235,6 @@ public class ModWorldgen {
                         net.minecraft.world.level.levelgen.placement.HeightmapPlacement.onHeightmap(
                                 net.minecraft.world.level.levelgen.Heightmap.Types.WORLD_SURFACE_WG),
                         BiomeFilter.biome())));
-        context.register(CULTIST_PORTAL_PLACED, new PlacedFeature(configured.getOrThrow(CULTIST_PORTAL),
-                List.of(RarityFilter.onAverageOnceEvery(500), InSquarePlacement.spread(),
-                        net.minecraft.world.level.levelgen.placement.HeightmapPlacement.onHeightmap(
-                                net.minecraft.world.level.levelgen.Heightmap.Types.WORLD_SURFACE_WG),
-                        BiomeFilter.biome())));
 
         context.register(AURA_NODE_PLACED, new PlacedFeature(configured.getOrThrow(AURA_NODE), List.of()));
 
@@ -264,8 +251,6 @@ public class ModWorldgen {
                 MAGICAL_FOREST_MUSHROOMS), List.of(CountPlacement.of(16), RarityFilter.onAverageOnceEvery(40),
                         InSquarePlacement.spread(), PlacementUtils.HEIGHTMAP, BiomeFilter.biome())));
         context.register(VISHROOMS_BY_TREES_PLACED, new PlacedFeature(configured.getOrThrow(VISHROOMS_BY_TREES),
-                List.of(BiomeFilter.biome())));
-        context.register(AMBIENT_GRASS_PLACED, new PlacedFeature(configured.getOrThrow(AMBIENT_GRASS),
                 List.of(BiomeFilter.biome())));
 
         context.register(CRYSTALS_PLACED, new PlacedFeature(configured.getOrThrow(CRYSTALS), List.of()));
@@ -296,7 +281,7 @@ public class ModWorldgen {
                 HolderSet.direct(placed.getOrThrow(CINDERPEARL_PATCH_PLACED)), GenerationStep.Decoration.VEGETAL_DECORATION));
 
         context.register(ADD_ELDRITCH, new BiomeModifiers.AddFeaturesBiomeModifier(overworld,
-                HolderSet.direct(placed.getOrThrow(ELDRITCH_RING_PLACED), placed.getOrThrow(CULTIST_PORTAL_PLACED)),
+                HolderSet.direct(placed.getOrThrow(ELDRITCH_RING_PLACED)),
                 GenerationStep.Decoration.SURFACE_STRUCTURES));
 
         context.register(ADD_MOUND, new BiomeModifiers.AddFeaturesBiomeModifier(overworld,

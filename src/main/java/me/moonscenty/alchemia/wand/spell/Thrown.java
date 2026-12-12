@@ -10,7 +10,6 @@ import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.projectile.ThrowableProjectile;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.phys.EntityHitResult;
 import net.minecraft.world.phys.HitResult;
 
 public final class Thrown {
@@ -18,7 +17,6 @@ public final class Thrown {
     private static final float FLIES = 1.5F;
     private static final float TRUE = 1.0F;
     private static final float EMBER_FLIES = 1.0F;
-    private static final float GRAPPLE_FLIES = 3.0F;
 
     // embers per tick and spray angle in degrees
     private static final int MOTES = 2;
@@ -41,8 +39,6 @@ public final class Thrown {
     private static final float SHARPENS_BOULDER = 2.0F;
 
     // vis shard damage, and what each rank of potency adds
-    private static final float SLIVER = 1.0F;
-    private static final float SHARPENS_SLIVER = 0.5F;
 
     private Thrown() {
     }
@@ -104,20 +100,6 @@ public final class Thrown {
                 ModSounds.ICE.get(), 0.4F, 1.0F + level.random.nextFloat() * 0.1F);
     }
 
-    public static boolean visShard(ServerLevel level, LivingEntity caster, ItemStack wand, HitResult aim,
-            int heldFor) {
-        if (!(aim instanceof EntityHitResult struck) || !(struck.getEntity() instanceof LivingEntity mark)) {
-            return false;
-        }
-        int potency = Casting.worked(wand, FocusUpgrade.POTENCY);
-        VisShard shard = new VisShard(level, caster, mark)
-                .chasing(SLIVER + potency * SHARPENS_SLIVER, Casting.has(wand, FocusUpgrade.PERSISTENT));
-        level.addFreshEntity(shard);
-        level.playSound(null, caster.getX(), caster.getY(), caster.getZ(), ModSounds.SCAN.get(), SoundSource.PLAYERS,
-                0.3F, 1.1F + level.random.nextFloat() * 0.1F);
-        return true;
-    }
-
     public static boolean primal(ServerLevel level, LivingEntity caster, ItemStack wand, HitResult aim,
             int heldFor) {
         PrimalOrb orb = new PrimalOrb(level, caster);
@@ -133,18 +115,6 @@ public final class Thrown {
                 Casting.worked(wand, FocusUpgrade.EXTEND),
                 Casting.has(wand, FocusUpgrade.NIGHTSHADE));
         return let(level, caster, blast, ModSounds.ICE.get(), 0.4F, 1.0F + level.random.nextFloat() * 0.1F);
-    }
-
-    public static boolean grapple(ServerLevel level, LivingEntity caster, ItemStack wand, HitResult aim,
-            int heldFor) {
-        Grapple hook = new Grapple(level, caster).hauling(
-                Casting.worked(wand, FocusUpgrade.POTENCY),
-                Casting.has(wand, FocusUpgrade.STICKY));
-        hook.shootFromRotation(caster, caster.getXRot(), caster.getYRot(), 0.0F, GRAPPLE_FLIES, TRUE);
-        level.addFreshEntity(hook);
-        level.playSound(null, caster.getX(), caster.getY(), caster.getZ(), ModSounds.ICE.get(), SoundSource.PLAYERS,
-                0.3F, 0.8F + level.random.nextFloat() * 0.1F);
-        return true;
     }
 
     private static boolean let(ServerLevel level, LivingEntity caster, ThrowableProjectile thrown, SoundEvent sound,

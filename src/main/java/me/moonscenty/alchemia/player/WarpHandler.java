@@ -245,8 +245,7 @@ public class WarpHandler {
         GUARDIANS,
         MANY_GUARDIANS,
         ILLUSORY_SPIDERS,
-        SPIDERS,
-        PORTAL
+        SPIDERS
     }
 
     // original's outcome ladder: the roll picks the rung, warp sets how hard it bites
@@ -292,7 +291,8 @@ public class WarpHandler {
         } else if (roll <= 80) {
             return Outcome.stubborn(5, ModEffects.UNNATURAL_HUNGER, 6000, amp);
         } else if (roll <= 88) {
-            return Outcome.summon(15, Summons.PORTAL);
+            // TC4 grants research on 81-84; not ported yet
+            return Outcome.whisper(NO_MESSAGE);
         } else if (roll <= 92) {
             return Outcome.summon(12, Summons.SPIDERS);
         }
@@ -329,11 +329,6 @@ public class WarpHandler {
             case MANY_GUARDIANS -> me.moonscenty.alchemia.entity.WarpSummons.mist(player, warp / 15);
             case ILLUSORY_SPIDERS -> me.moonscenty.alchemia.entity.WarpSummons.spiders(player, warp, false);
             case SPIDERS -> me.moonscenty.alchemia.entity.WarpSummons.spiders(player, warp, true);
-            case PORTAL -> {
-                if (!me.moonscenty.alchemia.entity.WarpSummons.portal(player)) {
-                    return;
-                }
-            }
             default -> {
             }
         }

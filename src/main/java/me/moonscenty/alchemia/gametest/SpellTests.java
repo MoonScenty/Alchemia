@@ -17,7 +17,6 @@ import me.moonscenty.alchemia.wand.spell.Excavation;
 import me.moonscenty.alchemia.wand.spell.FireOrb;
 import me.moonscenty.alchemia.wand.spell.FrostShard;
 import me.moonscenty.alchemia.wand.spell.Swapping;
-import me.moonscenty.alchemia.wand.spell.VisShard;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.gametest.framework.GameTest;
@@ -151,20 +150,6 @@ public class SpellTests {
         shard.setDeltaMovement(1.0, 0.0, 0.0);
         shard.lands(new EntityHitResult(zombie));
         helper.assertTrue(shard.isAlive(), "a spike is not spent by one hit");
-        helper.succeed();
-    }
-
-    @GameTest(template = TEMPLATE)
-    public static void aVisShardBouncesAndKeepsSeeking(GameTestHelper helper) {
-        Player caster = helper.makeMockPlayer(GameType.SURVIVAL);
-        LivingEntity mark = helper.spawn(EntityType.PIG, new BlockPos(8, 2, 8));
-        BlockPos at = new BlockPos(2, 2, 2);
-        helper.setBlock(at, Blocks.STONE);
-        VisShard shard = new VisShard(helper.getLevel(), caster, mark);
-        shard.setDeltaMovement(0.5, 0.0, 0.0);
-        shard.lands(wall(helper, at, Direction.WEST));
-        helper.assertTrue(shard.isAlive(), "a wall does not stop it");
-        helper.assertTrue(shard.getDeltaMovement().x < 0.0, "it comes back off");
         helper.succeed();
     }
 

@@ -3,14 +3,12 @@ package me.moonscenty.alchemia.gametest;
 import me.moonscenty.alchemia.Alchemia;
 import me.moonscenty.alchemia.aura.AuraHandler;
 import me.moonscenty.alchemia.block.AlembicBlock;
-import me.moonscenty.alchemia.block.SmelterAuxBlock;
 import me.moonscenty.alchemia.block.entity.AlembicBlockEntity;
 import me.moonscenty.alchemia.block.entity.EssentiaSmelterBlockEntity;
 import me.moonscenty.alchemia.registry.ModAspects;
 import me.moonscenty.alchemia.registry.ModBlocks;
 import me.moonscenty.alchemia.registry.ModItems;
 import net.minecraft.core.BlockPos;
-import net.minecraft.core.Direction;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.world.item.ItemStack;
@@ -124,23 +122,6 @@ public class SmelterTests {
         helper.assertTrue(caughtFromFired.amount() > caughtFromCoal.amount(),
                 "and the one on alumentum poured more in the same time: "
                         + caughtFromFired.amount() + " against " + caughtFromCoal.amount());
-        helper.succeed();
-    }
-
-    @GameTest(template = TEMPLATE, timeoutTicks = 400)
-    public static void aPumpPoursASecondColumn(GameTestHelper helper) {
-        EssentiaSmelterBlockEntity smelter = smelter(helper, new ItemStack(Items.IRON_INGOT, 32));
-        AlembicBlockEntity overSmelter = alembic(helper, 1);
-        BlockPos pump = WHERE.east();
-        helper.setBlock(pump, ModBlocks.SMELTER_AUX.get().defaultBlockState()
-                .setValue(SmelterAuxBlock.FACING, Direction.WEST));
-        helper.setBlock(pump.above(), ModBlocks.ALEMBIC.get());
-        AlembicBlockEntity overPump =
-                (AlembicBlockEntity) helper.getLevel().getBlockEntity(helper.absolutePos(pump.above()));
-
-        run(helper, smelter, POURED);
-        helper.assertTrue(overSmelter.amount() > 0, "the column over the smelter filled");
-        helper.assertTrue(overPump.amount() > 0, "and so did the one over the pump");
         helper.succeed();
     }
 

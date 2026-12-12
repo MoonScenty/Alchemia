@@ -11,13 +11,13 @@
       "item": "alchemia:primal_charm"
     },
     "Q": {
-      "item": "alchemia:arcane_stone_slab"
+      "item": "alchemia:arcane_stone_bricks_slab"
     },
     "S": {
       "item": "alchemia:arcane_stone"
     },
     "T": {
-      "item": "alchemia:stone_table"
+      "item": "alchemia:wooden_table"
     }
   },
   "pattern": [

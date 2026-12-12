@@ -42,8 +42,6 @@ import net.neoforged.neoforge.event.tick.LevelTickEvent;
 @EventBusSubscriber(modid = Alchemia.MODID)
 public final class Swapping {
     // longest row, and what each rank of enlarge adds
-    private static final int LAYS_AT_MOST = 16;
-    private static final int LAYS_FURTHER = 8;
     // trade spread in steps, and what each rank of enlarge adds; original's value
     private static final int SPREADS = 3;
     private static final int SPREADS_FURTHER = 1;
@@ -57,33 +55,6 @@ public final class Swapping {
     }
 
     private Swapping() {
-    }
-
-    // row length is the caster's distance from the face, measured along its axis
-    public static boolean builder(ServerLevel level, LivingEntity who, ItemStack wand, HitResult aim, int heldFor) {
-        if (!(who instanceof Player caster)) {
-            return false;
-        }
-        if (!(aim instanceof BlockHitResult struck) || aim.getType() != HitResult.Type.BLOCK) {
-            return false;
-        }
-        if (caster.isShiftKeyDown()) {
-            return struck.getLocation().distanceTo(caster.getEyePosition()) <= Casting.HAND
-                    && shown(level, caster, wand, struck);
-        }
-        Block laying = remembered(wand);
-        if (laying == null) {
-            return false;
-        }
-
-        BlockPos against = struck.getBlockPos();
-        Direction out = struck.getDirection();
-        int reaches = Math.min(lays(wand), far(against, out, caster));
-        List<BlockPos> row = new ArrayList<>();
-        for (int along = 1; along < reaches; along++) {
-            row.add(against.relative(out, along));
-        }
-        return lay(level, caster, wand, laying, row, false);
     }
 
     // original: the vein spreads from the struck block, or with an architect the chosen area goes, one block a tick
@@ -226,18 +197,6 @@ public final class Swapping {
         return picked == null ? null : picked.value();
     }
 
-    private static int far(BlockPos against, Direction out, Player caster) {
-        return switch (out.getAxis()) {
-            case X -> (int) Math.abs(against.getX() + 0.5 - caster.getX());
-            case Y -> (int) Math.abs(against.getY() + 0.5 - caster.getY());
-            case Z -> (int) Math.abs(against.getZ() + 0.5 - caster.getZ());
-        };
-    }
-
-    private static int lays(ItemStack wand) {
-        return LAYS_AT_MOST + Casting.worked(wand, FocusUpgrade.ENLARGE) * LAYS_FURTHER;
-    }
-
     private static int spreads(ItemStack wand) {
         return SPREADS + Casting.worked(wand, FocusUpgrade.ENLARGE) * SPREADS_FURTHER;
     }
@@ -330,52 +289,6 @@ public final class Swapping {
             }
         }
         return false;
-    }
-
-    private static boolean lay(ServerLevel level, Player caster, ItemStack wand, Block laying,
-            List<BlockPos> where, boolean breaking) {
-        var focus = me.moonscenty.alchemia.wand.Casting.fitted(wand);
-        if (focus == null || where.isEmpty()) {
-            return false;
-        }
-        var price = focus.cost();
-        VisHolder holder = VisHolder.of(wand);
-        boolean any = false;
-
-        for (BlockPos at : where) {
-            BlockState there = level.getBlockState(at);
-            boolean room = breaking ? !there.isAir() && level.getBlockEntity(at) == null
-                    : there.canBeReplaced();
-            if (!room || there.getDestroySpeed(level, at) < 0.0F || !caster.mayInteract(level, at)) {
-                continue;
-            }
-            // the caller already paid for the first square
-            if (any && (holder == null || !holder.holds(wand, price, caster, VisHolder.Spending.WORKING))) {
-                break;
-            }
-            if (!takeOne(caster, laying)) {
-                break;
-            }
-            if (any && holder != null) {
-                holder.take(wand, price, caster, VisHolder.Spending.WORKING);
-            }
-
-            if (breaking) {
-                // drops go through a stand-in tool so fortune and silk touch apply
-                if (!caster.isCreative()) {
-                    net.minecraft.world.level.block.Block.dropResources(there, level, at,
-                            level.getBlockEntity(at), caster, tool(level, wand));
-                }
-                level.destroyBlock(at, false, caster);
-            }
-            level.setBlock(at, laying.defaultBlockState(), 3);
-            level.playSound(null, caster.getX(), caster.getY(), caster.getZ(), ModSounds.WAND.get(),
-                    SoundSource.PLAYERS, 0.25F, 1.0F);
-            level.playSound(null, at, ModSounds.POOF.get(), SoundSource.BLOCKS, 0.4F,
-                    1.0F + (float) level.random.nextGaussian() * 0.05F);
-            any = true;
-        }
-        return any;
     }
 
     private static ItemStack tool(ServerLevel level, ItemStack wand) {

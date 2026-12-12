@@ -187,9 +187,6 @@
       "alchemia:lux": 1,
       "alchemia:victus": 1
     },
-    "alchemia:brass_nugget": {
-      "alchemia:metallum": 1
-    },
     "alchemia:brown_tallow_candle": {
       "alchemia:lux": 1,
       "alchemia:victus": 1
@@ -305,14 +302,6 @@
     "alchemia:fish_chunk": {
       "alchemia:victus": 1
     },
-    "alchemia:flux_crystal": {
-      "alchemia:vitium": 4,
-      "alchemia:vitreus": 2
-    },
-    "alchemia:flux_shard": {
-      "alchemia:vitium": 2,
-      "alchemia:vitreus": 1
-    },
     "alchemia:glowing_crusted_stone": {
       "alchemia:alienis": 1,
       "alchemia:lux": 1,
@@ -329,11 +318,6 @@
       "alchemia:metallum": 4,
       "alchemia:ordo": 1,
       "alchemia:terra": 1
-    },
-    "alchemia:golem": {
-      "alchemia:humanus": 3,
-      "alchemia:machina": 3,
-      "alchemia:motus": 3
     },
     "alchemia:gray_tallow_candle": {
       "alchemia:lux": 1,
@@ -375,9 +359,6 @@
       "alchemia:lux": 1,
       "alchemia:victus": 1
     },
-    "alchemia:mutton_chunk": {
-      "alchemia:victus": 1
-    },
     "alchemia:orange_tallow_candle": {
       "alchemia:lux": 1,
       "alchemia:victus": 1
@@ -396,10 +377,6 @@
     },
     "alchemia:pork_chunk": {
       "alchemia:victus": 1
-    },
-    "alchemia:porous_stone": {
-      "alchemia:terra": 1,
-      "alchemia:vacuos": 1
     },
     "alchemia:primal_arrow_air": {
       "alchemia:aer": 1,
@@ -451,9 +428,6 @@
     "alchemia:quicksilver_drop": {
       "alchemia:metallum": 1
     },
-    "alchemia:rabbit_chunk": {
-      "alchemia:victus": 1
-    },
     "alchemia:raw_cinnabar": {
       "alchemia:metallum": 2,
       "alchemia:mortuus": 1,
@@ -480,11 +454,6 @@
     "alchemia:silverwood_sapling": {
       "alchemia:auram": 2,
       "alchemia:herba": 2
-    },
-    "alchemia:taint_feature": {
-      "alchemia:auram": 1,
-      "alchemia:bestia": 1,
-      "alchemia:vitium": 2
     },
     "alchemia:taint_tendril": {
       "alchemia:auram": 1,

@@ -161,10 +161,6 @@ public final class BossRooms {
                 }
             }
         }
-        for (int[] at : new int[][] {{-2, -2}, {-2, 2}, {2, 2}, {2, -2}}) {
-            level.setBlock(new BlockPos(x + at[0], y + 2, z + at[1]),
-                    ModBlocks.ELDRITCH_PEDESTAL.get().defaultBlockState(), Block.UPDATE_ALL);
-        }
         throne(level, ox, y + 2, oz);
         EldritchWarden warden = ModEntities.ELDRITCH_WARDEN.get().create(level);
         if (warden != null) {

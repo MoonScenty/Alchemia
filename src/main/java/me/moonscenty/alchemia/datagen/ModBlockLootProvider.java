@@ -44,8 +44,6 @@ public class ModBlockLootProvider extends BlockLootSubProvider {
         add(ModBlocks.DEEPSLATE_CINNABAR_ORE.get(), block -> createOreDrop(block, ModItems.RAW_CINNABAR.get()));
 
         dropSelf(ModBlocks.THAUMIUM_BLOCK.get());
-        dropSelf(ModBlocks.VOID_METAL_BLOCK.get());
-        dropSelf(ModBlocks.BRASS_BLOCK.get());
 
         for (WoodSet wood : ModBlocks.WOODS) {
             dropSelf(wood.log().get());
@@ -58,6 +56,8 @@ public class ModBlockLootProvider extends BlockLootSubProvider {
                 1 / 44F, 1 / 40F, 1 / 36F, 1 / 28F));
         add(ModBlocks.SILVERWOOD.leaves().get(), block -> createSilverwoodLeavesDrops(block, ModBlocks.SILVERWOOD.sapling().get()));
 
+        dropSelf(ModBlocks.ARCANE_STONE.get());
+        dropSelf(ModBlocks.ELDRITCH_STONE.get());
         for (StoneSet set : ModBlocks.STONE_SETS) {
             dropSelf(set.block().get());
             dropSelf(set.stairs().get());
@@ -81,10 +81,6 @@ public class ModBlockLootProvider extends BlockLootSubProvider {
                 CopyComponentsFunction.copyComponents(CopyComponentsFunction.Source.BLOCK_ENTITY)
                         .include(ModDataComponents.STORED_XP.get())));
         dropSelf(ModBlocks.ESSENTIA_SMELTER.get());
-        dropSelf(ModBlocks.THAUMIUM_SMELTER.get());
-        dropSelf(ModBlocks.VOID_SMELTER.get());
-        dropSelf(ModBlocks.SMELTER_AUX.get());
-        dropSelf(ModBlocks.SMELTER_VENT.get());
         dropSelf(ModBlocks.ALEMBIC.get());
         dropSelf(ModBlocks.ARCANE_WORKBENCH.get());
         dropSelf(ModBlocks.FOCAL_MANIPULATOR.get());
@@ -104,97 +100,48 @@ public class ModBlockLootProvider extends BlockLootSubProvider {
                                                 .hasProperty(me.moonscenty.alchemia.block.FurnaceShellBlock.OBSIDIAN,
                                                         true)))
                                 .otherwise(LootItem.lootTableItem(Blocks.NETHER_BRICKS))))));
-        dropSelf(ModBlocks.STONE_TABLE.get());
         dropSelf(ModBlocks.WOODEN_TABLE.get());
         dropSelf(ModBlocks.ETHEREAL_BLOOM.get());
-        add(ModBlocks.AMBIENT_GRASS.get(), block -> createSingleItemTableWithSilkTouch(block, Blocks.DIRT));
-        dropOther(ModBlocks.GOLEM_PRESS.get(), Blocks.PISTON);
-        add(ModBlocks.GOLEM_PRESS_PART.get(), block -> {
-            LootPool.Builder pool = LootPool.lootPool().setRolls(ConstantValue.exactly(1));
-            for (me.moonscenty.alchemia.block.GolemPressPartBlock.Part part
-                    : me.moonscenty.alchemia.block.GolemPressPartBlock.Part.values()) {
-                pool.add(LootItem.lootTableItem(part.original().getBlock())
-                        .when(LootItemBlockStatePropertyCondition.hasBlockStateProperties(block)
-                                .setProperties(StatePropertiesPredicate.Builder.properties()
-                                        .hasProperty(me.moonscenty.alchemia.block.GolemPressPartBlock.PART, part))));
-            }
-            return LootTable.lootTable().withPool(applyExplosionCondition(block, pool));
-        });
         dropSelf(ModBlocks.ARCANE_BORE.get());
         dropSelf(ModBlocks.ARCANE_BORE_BASE.get());
         dropOther(ModBlocks.THAUMATORIUM.get(), ModBlocks.ALCHEMICAL_CONSTRUCT.get());
+        dropSelf(ModBlocks.MNEMONIC_MATRIX.get());
         dropSelf(ModBlocks.ALCHEMICAL_CONSTRUCT.get());
         dropSelf(ModBlocks.ADVANCED_ALCHEMICAL_CONSTRUCT.get());
-        dropSelf(ModBlocks.MNEMONIC_MATRIX.get());
         dropSelf(ModBlocks.CRYSTALLIZER.get());
         dropSelf(ModBlocks.ARCANE_LAMP.get());
         dropSelf(ModBlocks.GROWTH_LAMP.get());
         dropSelf(ModBlocks.FERTILITY_LAMP.get());
         dropSelf(ModBlocks.HUNGRY_CHEST.get());
-        dropSelf(ModBlocks.WATER_JUG.get());
         dropSelf(ModBlocks.LEVITATOR.get());
-        dropSelf(ModBlocks.REDSTONE_RELAY.get());
         dropSelf(ModBlocks.ARCANE_EAR.get());
         dropSelf(ModBlocks.BARRIER_STONE.get());
         dropSelf(ModBlocks.TRAVEL_STONE.get());
         dropSelf(ModBlocks.FLESH_BLOCK.get());
-        dropSelf(ModBlocks.PATTERN_CRAFTER.get());
-        dropSelf(ModBlocks.ESSENTIA_INPUT.get());
-        dropSelf(ModBlocks.ESSENTIA_OUTPUT.get());
         ModBlocks.TALLOW_CANDLES.values().forEach(candle -> dropSelf(candle.get()));
         dropSelf(ModBlocks.SPA.get());
         dropSelf(ModBlocks.RECHARGE_PEDESTAL.get());
-        dropSelf(ModBlocks.DIOPTRA.get());
-        dropSelf(ModBlocks.AURA_TOTEM_PUSH.get());
-        dropSelf(ModBlocks.AURA_TOTEM_PULL.get());
-        dropSelf(ModBlocks.AURA_TOTEM_POLE_INNER.get());
-        dropSelf(ModBlocks.AURA_TOTEM_POLE_OUTER.get());
-        dropSelf(ModBlocks.AURA_TOTEM_POLE_PURE.get());
-        dropSelf(ModBlocks.ARCANE_WORKBENCH_CHARGER.get());
         dropSelf(ModBlocks.NODE_STABILIZER.get());
         dropSelf(ModBlocks.ARCANE_PEDESTAL.get());
         dropSelf(ModBlocks.INFUSION_MATRIX.get());
-        add(ModBlocks.ARCANE_PILLAR.get(), block -> {
-            net.minecraft.world.level.storage.loot.LootTable.Builder table =
-                    net.minecraft.world.level.storage.loot.LootTable.lootTable();
-            for (me.moonscenty.alchemia.block.PillarKind kind : me.moonscenty.alchemia.block.PillarKind.values()) {
-                table.withPool(applyExplosionCondition(block, net.minecraft.world.level.storage.loot.LootPool.lootPool()
-                        .add(net.minecraft.world.level.storage.loot.entries.LootItem.lootTableItem(kind.stone()))
-                        .when(net.minecraft.world.level.storage.loot.predicates.LootItemBlockStatePropertyCondition
-                                .hasBlockStateProperties(block).setProperties(
-                                        net.minecraft.advancements.critereon.StatePropertiesPredicate.Builder
-                                                .properties().hasProperty(
-                                                        me.moonscenty.alchemia.block.ArcanePillarBlock.KIND, kind)))));
-            }
-            return table;
-        });
+        dropOther(ModBlocks.ARCANE_PILLAR.get(), ModBlocks.ARCANE_STONE.get());
         for (var stone : java.util.List.of(ModBlocks.ANCIENT_ROCK, ModBlocks.ANCIENT_TILE, ModBlocks.GLYPHED_STONE,
                 ModBlocks.CRUSTED_STONE, ModBlocks.GLOWING_CRUSTED_STONE)) {
             dropSelf(stone.get());
         }
-        add(ModBlocks.POROUS_STONE.get(), noDrop());
         add(ModBlocks.LOOT_URN.get(), noDrop());
         add(ModBlocks.LOOT_CRATE.get(), noDrop());
-        dropSelf(ModBlocks.ANCIENT_PEDESTAL.get());
         add(ModBlocks.BANNER.get(), noDrop());
-        dropSelf(ModBlocks.ELDRITCH_PEDESTAL.get());
 
         add(ModBlocks.TAINT_FIBRE.get(), taintFibreDrops(ModBlocks.TAINT_FIBRE.get()));
-        add(ModBlocks.TAINT_FEATURE.get(), block -> createSilkTouchDispatchTable(block,
-                applyExplosionCondition(block, LootItem.lootTableItem(ModItems.TAINTED_GOO.get()))));
         add(ModBlocks.TAINT_SOIL.get(), noDrop());
         add(ModBlocks.TAINT_CRUST.get(), noDrop());
-        add(ModBlocks.TAINT_ROCK.get(), noDrop());
-        add(ModBlocks.TAINT_GEYSER.get(), noDrop());
-        dropSelf(ModBlocks.TAINT_LOG.get());
         add(ModBlocks.FLUX_GOO.get(), noDrop());
         dropSelf(ModBlocks.AMBER_BLOCK.get());
         dropSelf(ModBlocks.AMBER_BRICKS.get());
 
         ModBlocks.PLANTS.forEach(plant -> dropSelf(plant.get()));
-        ModBlocks.NITOR.values().forEach(flame -> dropSelf(flame.get()));
-        dropSelf(ModBlocks.INFUSION_SPEED_STONE.get());
-        dropSelf(ModBlocks.INFUSION_COST_STONE.get());
+        dropSelf(ModBlocks.NITOR.get());
 
         ModBlocks.CRYSTALS.forEach((type, crystal) -> add(crystal.get(), createCrystalDrops(crystal.get(), ModItems.SHARDS.get(type).get())));
     }

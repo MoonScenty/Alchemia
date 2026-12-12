@@ -37,12 +37,12 @@ public final class ModArmorMaterials {
     // own material: the armour texture is named by the material, so sharing one shares the texture
     public static final DeferredHolder<ArmorMaterial, ArmorMaterial> GOGGLES =
             MATERIALS.register("goggles", () -> new ArmorMaterial(stops(1, 3, 2, 1), 25,
-                    SoundEvents.ARMOR_EQUIP_IRON, () -> Ingredient.of(ModItems.BRASS_INGOT),
+                    SoundEvents.ARMOR_EQUIP_IRON, () -> Ingredient.of(net.minecraft.world.item.Items.GOLD_INGOT),
                     List.of(new ArmorMaterial.Layer(Alchemia.id("goggles"))), 0.0F, 0.0F));
 
     public static final DeferredHolder<ArmorMaterial, ArmorMaterial> HARNESS =
             MATERIALS.register("hover_harness", () -> new ArmorMaterial(stops(1, 3, 2, 1), 25,
-                    SoundEvents.ARMOR_EQUIP_IRON, () -> Ingredient.of(ModItems.BRASS_INGOT),
+                    SoundEvents.ARMOR_EQUIP_IRON, () -> Ingredient.of(net.minecraft.world.item.Items.GOLD_INGOT),
                     List.of(new ArmorMaterial.Layer(Alchemia.id("hover_harness"))), 0.0F, 0.0F));
 
     public static final DeferredHolder<ArmorMaterial, ArmorMaterial> CLOTH =

@@ -1,8 +1,6 @@
 package me.moonscenty.alchemia.gametest;
 
 import me.moonscenty.alchemia.Alchemia;
-import me.moonscenty.alchemia.block.PatternCrafterBlock;
-import me.moonscenty.alchemia.block.entity.PatternCrafterBlockEntity;
 import me.moonscenty.alchemia.block.taint.FluxGooBlock;
 import me.moonscenty.alchemia.block.entity.ArcaneEarBlockEntity;
 import me.moonscenty.alchemia.item.SanitySoapItem;
@@ -25,10 +23,8 @@ import net.minecraft.world.entity.animal.Pig;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.DyeColor;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.Items;
 import net.minecraft.world.level.GameType;
 import net.minecraft.world.level.block.Blocks;
-import net.minecraft.world.level.block.entity.ChestBlockEntity;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
@@ -110,32 +106,6 @@ public class LeftoverTests {
     }
 
     @GameTest(template = TEMPLATE)
-    public static void patternCrafterCraftsInItsPattern(GameTestHelper helper) {
-        BlockPos at = new BlockPos(4, 3, 4);
-        helper.setBlock(at.below(), Blocks.CHEST);
-        helper.setBlock(at, ModBlocks.PATTERN_CRAFTER.get());
-        helper.setBlock(at.above(), Blocks.CHEST);
-        ChestBlockEntity above = (ChestBlockEntity) helper.getBlockEntity(at.above());
-        ChestBlockEntity below = (ChestBlockEntity) helper.getBlockEntity(at.below());
-        PatternCrafterBlockEntity crafter = (PatternCrafterBlockEntity) helper.getBlockEntity(at);
-        above.setItem(0, new ItemStack(Items.IRON_NUGGET, 5));
-        above.setItem(1, new ItemStack(Items.IRON_NUGGET, 5));
-        helper.assertTrue(crafter.craft(helper.getLevel()), "the full grid of nuggets");
-        helper.assertValueEqual(below.countItem(Items.IRON_INGOT), 1, "an ingot below");
-        helper.assertValueEqual(above.countItem(Items.IRON_NUGGET), 1, "one nugget left");
-        for (int turn = 0; turn < 3; turn++) {
-            crafter.cycle();
-        }
-        above.setItem(2, new ItemStack(Items.OAK_PLANKS, 2));
-        helper.assertTrue(crafter.craft(helper.getLevel()), "two planks stood on end");
-        helper.assertValueEqual(below.countItem(Items.STICK), 4, "four sticks below");
-        helper.assertFalse(crafter.craft(helper.getLevel()), "nothing left that makes anything");
-        helper.assertTrue(PatternCrafterBlock.onDial(helper.getBlockState(at), new Vec3(0.5, 0.25, 0.8)),
-                "the dial of one set facing north is on its south side");
-        helper.succeed();
-    }
-
-    @GameTest(template = TEMPLATE)
     public static void sinisterStoneFeelsWhatIsAhead(GameTestHelper helper) {
         Vec3 eye = Vec3.ZERO;
         Vec3 north = new Vec3(0, 0, -1);
@@ -149,8 +119,8 @@ public class LeftoverTests {
     @GameTest(template = TEMPLATE)
     public static void fociAreMadeAndVampiresWait(GameTestHelper helper) {
         var recipes = helper.getLevel().getRecipeManager();
-        for (String focus : java.util.List.of("fire", "shock", "frost", "excavation", "trade", "builder", "grapple",
-                "primal", "hole", "hellbat")) {
+        for (String focus : java.util.List.of("fire", "shock", "frost", "excavation", "trade", "primal", "hole",
+                "hellbat")) {
             helper.assertTrue(recipes.byKey(Alchemia.id("focus_" + focus)).isPresent(), "a recipe for " + focus);
         }
         ItemStack hellbat = new ItemStack(ModItems.FOCI.get("hellbat").get());

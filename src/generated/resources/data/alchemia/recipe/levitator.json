@@ -1,14 +1,14 @@
 {
   "type": "alchemia:arcane_shaped",
   "key": {
+    "A": {
+      "item": "alchemia:air_shard"
+    },
     "B": {
       "item": "minecraft:iron_ingot"
     },
     "E": {
-      "item": "alchemia:air_shard"
-    },
-    "G": {
-      "item": "alchemia:brass_gear"
+      "item": "alchemia:earth_shard"
     },
     "N": {
       "tag": "alchemia:nitor"
@@ -20,7 +20,7 @@
   "pattern": [
     "WEW",
     "BNB",
-    "WGW"
+    "WAW"
   ],
   "research": "alchemia:levitator",
   "result": {

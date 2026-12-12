@@ -78,19 +78,6 @@ public class AlchemiaClientSetup {
         event.getModels().computeIfPresent(ModelResourceLocation.inventory(ModBlocks.ALEMBIC.getId()),
                 (location, ours) -> new LegacyMeshItemModel(ours, LegacyAssets.ALEMBIC_MESH, true,
                         Alchemia.id("item/legacy/alembic"), alembic));
-        Matrix4f relay = new Matrix4f().translate(0.5F, 0.5F, 0.5F).rotateX((float) Math.toRadians(90.0))
-                .rotateZ((float) Math.toRadians(45.0));
-        List<LegacyMeshItemModel.Placed> charger = new ArrayList<>();
-        charger.add(new LegacyMeshItemModel.Placed("RingFloat", relay));
-        for (int support = 0; support < 4; support++) {
-            charger.add(new LegacyMeshItemModel.Placed("Support", new Matrix4f(relay)
-                    .rotateX((float) Math.toRadians(180.0)).translate(0.0F, 0.0F, 0.5F)
-                    .rotateZ((float) Math.toRadians(90.0 * support))));
-        }
-        charger.add(new LegacyMeshItemModel.Placed("Crystal", relay));
-        event.getModels().computeIfPresent(ModelResourceLocation.inventory(ModBlocks.ARCANE_WORKBENCH_CHARGER.getId()),
-                (location, ours) -> new LegacyMeshItemModel(ours, LegacyAssets.RELAY_MESH, true,
-                        Alchemia.id("item/legacy/vis_relay"), charger));
         event.getModels().computeIfPresent(ModelResourceLocation.inventory(ModItems.THAUMOMETER.getId()),
                 (location, ours) -> new LegacyScannerModel(ours));
     }
@@ -158,10 +145,6 @@ public class AlchemiaClientSetup {
             }
             return PLAIN;
         }, ModItems.BANNER.get());
-        event.register((stack, tint) -> 0xFF000000
-                | me.moonscenty.alchemia.item.GolemItem.design(stack).material().colour(), ModItems.GOLEM.get());
-        event.register((stack, tint) -> 0xFF000000 | net.minecraft.world.level.GrassColor.get(0.5, 1.0),
-                ModBlocks.AMBIENT_GRASS.get());
         event.register((stack, tint) -> tint == 0 ? named(stack) : PLAIN, ModItems.CRYSTALLIZED_ESSENCE.get());
         event.register((stack, tint) -> tint == 0 ? named(stack) : PLAIN, ModItems.WISPY_ESSENCE.get());
         event.register((stack, tint) -> tint == 1 ? named(stack) : PLAIN, ModItems.JAR_LABEL.get());
@@ -169,8 +152,6 @@ public class AlchemiaClientSetup {
                 ModBlocks.VOID_JAR.get().asItem());
         ModBlocks.CRYSTALS.forEach((type, crystal) -> event.register(
                 (stack, tint) -> tint == 0 ? 0xFF000000 | type.aspect().value().color() : PLAIN, crystal.get().asItem()));
-        ModBlocks.NITOR.forEach((colour, flame) -> event.register(
-                (stack, tint) -> tint == 0 ? 0xFF000000 | colour.getMapColor().col : PLAIN, flame.get().asItem()));
         ModItems.ROBES.values().forEach(robe -> event.register(
                 (stack, tint) -> tint == 0 ? FastColor.ARGB32.opaque(RobeItem.dyed(stack)) : PLAIN, robe.get()));
     }
@@ -198,14 +179,9 @@ public class AlchemiaClientSetup {
         event.register(ModMenus.ARCANE_BORE.get(), ArcaneBoreScreen::new);
         event.register(ModMenus.THAUMATORIUM.get(), ThaumatoriumScreen::new);
         event.register(ModMenus.FOCUS_POUCH.get(), FocusPouchScreen::new);
-        event.register(ModMenus.AUTOCASTER.get(), AutocasterScreen::new);
-        event.register(ModMenus.AUTOMATED_CROSSBOW.get(), CrossbowScreen::new);
         event.register(ModMenus.FOCAL_MANIPULATOR.get(), FocalManipulatorScreen::new);
         event.register(ModMenus.SPA.get(), SpaScreen::new);
-        event.register(ModMenus.AURA_TOTEM.get(), AuraTotemScreen::new);
         event.register(ModMenus.PECH.get(), PechScreen::new);
-        event.register(ModMenus.GOLEM_PRESS.get(), GolemPressScreen::new);
-        event.register(ModMenus.SEAL.get(), SealScreen::new);
     }
 
     @SubscribeEvent
@@ -217,15 +193,6 @@ public class AlchemiaClientSetup {
                         ? filter.only().map(aspect -> aspect.value().color()).orElse(0xFFFFFF)
                         : 0xFFFFFF, ModBlocks.TUBE_FILTER.get());
 
-        event.register((state, level, pos, tint) -> level != null && pos != null
-                ? net.minecraft.client.renderer.BiomeColors.getAverageGrassColor(level, pos)
-                : net.minecraft.world.level.GrassColor.getDefaultColor(), ModBlocks.AMBIENT_GRASS.get());
-
-        event.register((state, level, pos, tint) ->
-                level != null && pos != null && level.getBlockEntity(pos)
-                        instanceof me.moonscenty.alchemia.block.entity.AuraTotemBlockEntity totem
-                        ? totem.glow() : 0x101010, ModBlocks.AURA_TOTEM_PUSH.get(), ModBlocks.AURA_TOTEM_PULL.get());
-
         event.register((state, level, pos, tint) ->
                 level != null && pos != null && level.getBlockEntity(pos) instanceof JarBlockEntity jar
                         ? (tint == 1 ? jar.label().map(aspect -> aspect.value().color()).orElse(0xFFFFFF)
@@ -235,9 +202,6 @@ public class AlchemiaClientSetup {
         ModBlocks.CRYSTALS.forEach((type, crystal) -> event.register(
                 (state, level, pos, tint) -> tint == LegacyCrystalModel.TINT ? type.aspect().value().color() : -1,
                 crystal.get()));
-
-        ModBlocks.NITOR.forEach((colour, flame) -> event.register(
-                (state, level, pos, tint) -> tint == 0 ? colour.getMapColor().col : -1, flame.get()));
     }
 
     @SubscribeEvent
@@ -308,7 +272,6 @@ public class AlchemiaClientSetup {
     @SubscribeEvent
     public static void registerRenderers(EntityRenderersEvent.RegisterRenderers event) {
         event.registerBlockEntityRenderer(ModBlockEntities.RESEARCH_TABLE.get(), ResearchTableRenderer::new);
-        event.registerBlockEntityRenderer(ModBlockEntities.PATTERN_CRAFTER.get(), PatternCrafterRenderer::new);
         event.registerBlockEntityRenderer(ModBlockEntities.ELDRITCH_ALTAR.get(), EldritchCapRenderer::new);
         event.registerBlockEntityRenderer(ModBlockEntities.ELDRITCH_CAP.get(), EldritchCapRenderer::new);
         event.registerBlockEntityRenderer(ModBlockEntities.ELDRITCH_OBELISK.get(), EldritchObeliskRenderer::new);
@@ -322,11 +285,6 @@ public class AlchemiaClientSetup {
                 net.minecraft.client.renderer.entity.NoopRenderer::new);
         event.registerEntityRenderer(ModEntities.TAINT_BOTTLE.get(),
                 net.minecraft.client.renderer.entity.ThrownItemRenderer::new);
-        event.registerEntityRenderer(ModEntities.AUTOCASTER.get(), AutocasterRenderer::new);
-        event.registerEntityRenderer(ModEntities.AUTOMATED_CROSSBOW.get(), ConstructRenderers.Basic::new);
-        event.registerEntityRenderer(ModEntities.ADVANCED_AUTOMATED_CROSSBOW.get(), ConstructRenderers.Advanced::new);
-        event.registerEntityRenderer(ModEntities.NODE_MAGNET.get(), ConstructRenderers.Magnet::new);
-        event.registerEntityRenderer(ModEntities.ELDRITCH_AUTOCASTER.get(), AutocasterRenderer::new);
         event.registerEntityRenderer(ModEntities.ELDRITCH_WARDEN.get(), EldritchWardenRenderer::new);
         event.registerEntityRenderer(ModEntities.ELDRITCH_GOLEM.get(), EldritchGolemRenderer::new);
         event.registerEntityRenderer(ModEntities.CULTIST_LEADER.get(), CultistLeaderRenderer::new);
@@ -336,7 +294,6 @@ public class AlchemiaClientSetup {
         event.registerEntityRenderer(ModEntities.FIRE_BAT.get(), FireBatRenderer::new);
         event.registerEntityRenderer(ModEntities.CULTIST_KNIGHT.get(), CultistRenderer::new);
         event.registerEntityRenderer(ModEntities.CULTIST_CLERIC.get(), CultistRenderer::new);
-        event.registerEntityRenderer(ModEntities.CULTIST_PORTAL.get(), CultistPortalRenderer::new);
         event.registerEntityRenderer(ModEntities.GOLEM_ORB.get(), GolemOrbRenderer::new);
         event.registerEntityRenderer(ModEntities.ELDRITCH_CRAB.get(), EldritchCrabRenderer::new);
         event.registerEntityRenderer(ModEntities.ELDRITCH_GUARDIAN.get(), EldritchGuardianRenderer::new);
@@ -352,11 +309,7 @@ public class AlchemiaClientSetup {
         event.registerEntityRenderer(ModEntities.TAINTED_SHEEP.get(), TaintedAnimalRenderers.Sheep::new);
         event.registerEntityRenderer(ModEntities.TAINTED_CREEPER.get(), TaintedAnimalRenderers.Creeper::new);
         event.registerEntityRenderer(ModEntities.TAINTED_VILLAGER.get(), TaintedAnimalRenderers.Villager::new);
-        event.registerEntityRenderer(ModEntities.TAINTED_RABBIT.get(), TaintedAnimalRenderers.TaintedRabbit::new);
         event.registerEntityRenderer(ModEntities.THAUMIC_SLIME.get(), TaintedAnimalRenderers.ThaumicSlime::new);
-        event.registerEntityRenderer(ModEntities.GOLEM.get(), GolemRenderer::new);
-        event.registerEntityRenderer(ModEntities.GOLEM_DART.get(), GolemDartRenderer::new);
-        event.registerBlockEntityRenderer(ModBlockEntities.GOLEM_PRESS.get(), GolemPressRenderer::new);
         event.registerEntityRenderer(ModEntities.TAINT_SWARM.get(), TaintSwarmRenderer::new);
         event.registerEntityRenderer(ModEntities.TAINTACLE.get(), context -> new TaintacleRenderer<>(context,
                 me.moonscenty.alchemia.client.legacy.LegacyAssets.TAINTACLE, 10, 0.6F));
@@ -364,24 +317,18 @@ public class AlchemiaClientSetup {
                 me.moonscenty.alchemia.client.legacy.LegacyAssets.TAINTACLE_TINY, 6, 0.2F));
         event.registerEntityRenderer(ModEntities.ANGRY_ZOMBIE.get(), AngryZombieRenderer::new);
         event.registerEntityRenderer(ModEntities.FURIOUS_ZOMBIE.get(), AngryZombieRenderer::new);
-        event.registerEntityRenderer(ModEntities.TAINT_CLOUD.get(), NoopRenderer::new);
-        event.registerEntityRenderer(ModEntities.FLUX_BOLT.get(), net.minecraft.client.renderer.entity.LightningBoltRenderer::new);
         event.registerEntityRenderer(ModEntities.PECH_BLAST.get(), NoopRenderer::new);
-        event.registerEntityRenderer(ModEntities.GRAPPLE.get(), NoopRenderer::new);
         event.registerEntityRenderer(ModEntities.EMBER.get(), NoopRenderer::new);
         event.registerEntityRenderer(ModEntities.FROST_SHARD.get(), NoopRenderer::new);
-        event.registerEntityRenderer(ModEntities.VIS_SHARD.get(), NoopRenderer::new);
         event.registerEntityRenderer(ModEntities.PRIMAL_ORB.get(), NoopRenderer::new);
         event.registerEntityRenderer(ModEntities.FIRE_ORB.get(), NoopRenderer::new);
         event.registerEntityRenderer(ModEntities.SHOCK_ORB.get(), NoopRenderer::new);
         event.registerBlockEntityRenderer(ModBlockEntities.NODE_STABILIZER.get(), NodeStabilizerRenderer::new);
         event.registerBlockEntityRenderer(ModBlockEntities.ARCANE_WORKBENCH.get(), ArcaneWorkbenchRenderer::new);
         event.registerBlockEntityRenderer(ModBlockEntities.CRUCIBLE.get(), CrucibleRenderer::new);
-        event.registerBlockEntityRenderer(ModBlockEntities.ARCANE_WORKBENCH_CHARGER.get(), ChargerRenderer::new);
         event.registerBlockEntityRenderer(ModBlockEntities.ALEMBIC.get(), AlembicRenderer::new);
         event.registerBlockEntityRenderer(ModBlockEntities.ARCANE_PEDESTAL.get(), ArcanePedestalRenderer::new);
         event.registerBlockEntityRenderer(ModBlockEntities.RECHARGE_PEDESTAL.get(), RechargePedestalRenderer::new);
-        event.registerBlockEntityRenderer(ModBlockEntities.DIOPTRA.get(), DioptraRenderer::new);
         event.registerBlockEntityRenderer(ModBlockEntities.INFUSION_MATRIX.get(), InfusionMatrixRenderer::new);
         event.registerBlockEntityRenderer(ModBlockEntities.TUBE_VALVE.get(), ValveHandleRenderer::new);
         event.registerBlockEntityRenderer(ModBlockEntities.TUBE.get(), OnewayMarkRenderer::new);

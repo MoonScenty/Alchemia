@@ -1,9 +1,7 @@
 package me.moonscenty.alchemia.registry;
 
 import me.moonscenty.alchemia.Alchemia;
-import me.moonscenty.alchemia.aura.TaintCloud;
 import me.moonscenty.alchemia.aura.node.AuraNode;
-import me.moonscenty.alchemia.entity.Autocaster;
 import me.moonscenty.alchemia.entity.AngryZombie;
 import me.moonscenty.alchemia.entity.FireBat;
 import me.moonscenty.alchemia.entity.FuriousZombie;
@@ -15,9 +13,7 @@ import me.moonscenty.alchemia.wand.spell.Ember;
 import me.moonscenty.alchemia.wand.spell.FireOrb;
 import me.moonscenty.alchemia.wand.spell.ShockOrb;
 import me.moonscenty.alchemia.wand.spell.FrostShard;
-import me.moonscenty.alchemia.wand.spell.Grapple;
 import me.moonscenty.alchemia.wand.spell.PrimalOrb;
-import me.moonscenty.alchemia.wand.spell.VisShard;
 import me.moonscenty.alchemia.wand.spell.PechBlast;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.world.entity.EntityType;
@@ -40,25 +36,7 @@ public class ModEntities {
                     .noSummon()
                     .build("aura_node"));
 
-    public static final DeferredHolder<EntityType<?>, EntityType<TaintCloud>> TAINT_CLOUD =
-            ENTITIES.register("taint_cloud", () -> EntityType.Builder
-                    .<TaintCloud>of(TaintCloud::new, MobCategory.MISC)
-                    .sized(1.0F, 1.0F)
-                    .clientTrackingRange(10)
-                    .updateInterval(20)
-                    .fireImmune()
-                    .noSummon()
-                    .build("taint_cloud"));
 
-    public static final DeferredHolder<EntityType<?>, EntityType<me.moonscenty.alchemia.aura.FluxBolt>> FLUX_BOLT =
-            ENTITIES.register("flux_bolt", () -> EntityType.Builder
-                    .<me.moonscenty.alchemia.aura.FluxBolt>of(me.moonscenty.alchemia.aura.FluxBolt::new, MobCategory.MISC)
-                    .noSave()
-                    .sized(0.0F, 0.0F)
-                    .clientTrackingRange(16)
-                    .updateInterval(Integer.MAX_VALUE)
-                    .noSummon()
-                    .build("flux_bolt"));
 
     public static final DeferredHolder<EntityType<?>, EntityType<PechBlast>> PECH_BLAST =
             ENTITIES.register("pech_blast", () -> EntityType.Builder
@@ -69,14 +47,6 @@ public class ModEntities {
                     .noSummon()
                     .build("pech_blast"));
 
-    public static final DeferredHolder<EntityType<?>, EntityType<Grapple>> GRAPPLE =
-            ENTITIES.register("grapple", () -> EntityType.Builder
-                    .<Grapple>of(Grapple::new, MobCategory.MISC)
-                    .sized(0.25F, 0.25F)
-                    .clientTrackingRange(6)
-                    .updateInterval(2)
-                    .noSummon()
-                    .build("grapple"));
 
     public static final DeferredHolder<EntityType<?>, EntityType<Ember>> EMBER =
             ENTITIES.register("ember", () -> EntityType.Builder
@@ -96,14 +66,6 @@ public class ModEntities {
                     .noSummon()
                     .build("frost_shard"));
 
-    public static final DeferredHolder<EntityType<?>, EntityType<VisShard>> VIS_SHARD =
-            ENTITIES.register("vis_shard", () -> EntityType.Builder
-                    .<VisShard>of(VisShard::new, MobCategory.MISC)
-                    .sized(0.25F, 0.25F)
-                    .clientTrackingRange(6)
-                    .updateInterval(2)
-                    .noSummon()
-                    .build("vis_shard"));
 
     public static final DeferredHolder<EntityType<?>, EntityType<PrimalOrb>> PRIMAL_ORB =
             ENTITIES.register("primal_orb", () -> EntityType.Builder
@@ -132,34 +94,7 @@ public class ModEntities {
                     .noSummon()
                     .build("shock_orb"));
 
-    public static final DeferredHolder<EntityType<?>, EntityType<Autocaster>> AUTOCASTER =
-            ENTITIES.register("autocaster", () -> EntityType.Builder
-                    .<Autocaster>of(Autocaster::new, MobCategory.MISC)
-                    .sized(0.9F, 0.9F)
-                    .eyeHeight(0.45F)
-                    .clientTrackingRange(10)
-                    .noSummon()
-                    .build("autocaster"));
 
-    public static final DeferredHolder<EntityType<?>, EntityType<me.moonscenty.alchemia.entity.AutomatedCrossbow>>
-            AUTOMATED_CROSSBOW = ENTITIES.register("automated_crossbow", () -> EntityType.Builder
-                    .<me.moonscenty.alchemia.entity.AutomatedCrossbow>of(
-                            me.moonscenty.alchemia.entity.AutomatedCrossbow::new, MobCategory.MISC)
-                    .sized(0.95F, 1.25F).eyeHeight(0.825F).clientTrackingRange(10).noSummon()
-                    .build("automated_crossbow"));
-    public static final DeferredHolder<EntityType<?>,
-            EntityType<me.moonscenty.alchemia.entity.AdvancedAutomatedCrossbow>> ADVANCED_AUTOMATED_CROSSBOW =
-            ENTITIES.register("advanced_automated_crossbow", () -> EntityType.Builder
-                    .<me.moonscenty.alchemia.entity.AdvancedAutomatedCrossbow>of(
-                            me.moonscenty.alchemia.entity.AdvancedAutomatedCrossbow::new, MobCategory.MISC)
-                    .sized(0.95F, 1.5F).eyeHeight(1.0F).clientTrackingRange(10).noSummon()
-                    .build("advanced_automated_crossbow"));
-    public static final DeferredHolder<EntityType<?>, EntityType<me.moonscenty.alchemia.entity.NodeMagnet>>
-            NODE_MAGNET = ENTITIES.register("node_magnet", () -> EntityType.Builder
-                    .<me.moonscenty.alchemia.entity.NodeMagnet>of(
-                            me.moonscenty.alchemia.entity.NodeMagnet::new, MobCategory.MISC)
-                    .sized(0.9F, 0.9F).eyeHeight(0.8125F).clientTrackingRange(10).noSummon()
-                    .build("node_magnet"));
 
     public static final DeferredHolder<EntityType<?>, EntityType<me.moonscenty.alchemia.entity.boss.EldritchWarden>> ELDRITCH_WARDEN =
             ENTITIES.register("eldritch_warden", () -> EntityType.Builder
@@ -187,15 +122,6 @@ public class ModEntities {
                     .sized(1.1F, 6.0F).clientTrackingRange(12).updateInterval(3)
                     .build("taintacle_giant"));
 
-    public static final DeferredHolder<EntityType<?>, EntityType<me.moonscenty.alchemia.entity.EldritchAutocaster>> ELDRITCH_AUTOCASTER =
-            ENTITIES.register("eldritch_autocaster", () -> EntityType.Builder
-                    .<me.moonscenty.alchemia.entity.EldritchAutocaster>of(me.moonscenty.alchemia.entity.EldritchAutocaster::new,
-                            MobCategory.MISC)
-                    .sized(0.9F, 0.9F)
-                    .eyeHeight(0.45F)
-                    .clientTrackingRange(4)
-                    .updateInterval(3)
-                    .build("eldritch_autocaster"));
 
     public static final DeferredHolder<EntityType<?>, EntityType<me.moonscenty.alchemia.entity.ThrownAlumentum>> ALUMENTUM =
             ENTITIES.register("alumentum", () -> EntityType.Builder
@@ -328,13 +254,6 @@ public class ModEntities {
                     .sized(0.6F, 1.8F)
                     .clientTrackingRange(8)
                     .build("tainted_villager"));
-    public static final DeferredHolder<EntityType<?>, EntityType<me.moonscenty.alchemia.entity.TaintedRabbit>>
-            TAINTED_RABBIT = ENTITIES.register("tainted_rabbit", () -> EntityType.Builder
-                    .<me.moonscenty.alchemia.entity.TaintedRabbit>of(me.moonscenty.alchemia.entity.TaintedRabbit::new,
-                            MobCategory.CREATURE)
-                    .sized(0.6F, 0.7F)
-                    .clientTrackingRange(8)
-                    .build("tainted_rabbit"));
     public static final DeferredHolder<EntityType<?>, EntityType<me.moonscenty.alchemia.entity.ThaumicSlime>>
             THAUMIC_SLIME = ENTITIES.register("thaumic_slime", () -> EntityType.Builder
                     .<me.moonscenty.alchemia.entity.ThaumicSlime>of(me.moonscenty.alchemia.entity.ThaumicSlime::new,
@@ -364,23 +283,7 @@ public class ModEntities {
                     .clientTrackingRange(8)
                     .build("furious_zombie"));
 
-    public static final DeferredHolder<EntityType<?>, EntityType<me.moonscenty.alchemia.golem.Golem>> GOLEM =
-            ENTITIES.register("golem", () -> EntityType.Builder
-                    .<me.moonscenty.alchemia.golem.Golem>of(me.moonscenty.alchemia.golem.Golem::new,
-                            MobCategory.MISC)
-                    .sized(0.4F, 0.9F)
-                    .eyeHeight(0.7F)
-                    .clientTrackingRange(10)
-                    .build("golem"));
 
-    public static final DeferredHolder<EntityType<?>, EntityType<me.moonscenty.alchemia.golem.GolemDart>> GOLEM_DART =
-            ENTITIES.register("golem_dart", () -> EntityType.Builder
-                    .<me.moonscenty.alchemia.golem.GolemDart>of(me.moonscenty.alchemia.golem.GolemDart::new,
-                            MobCategory.MISC)
-                    .sized(0.2F, 0.2F)
-                    .clientTrackingRange(4)
-                    .updateInterval(20)
-                    .build("golem_dart"));
 
     public static final DeferredHolder<EntityType<?>, EntityType<me.moonscenty.alchemia.entity.cult.CultistKnight>>
             CULTIST_KNIGHT = ENTITIES.register("cultist_knight", () -> EntityType.Builder
@@ -396,15 +299,6 @@ public class ModEntities {
                     .sized(0.6F, 1.8F)
                     .clientTrackingRange(8)
                     .build("cultist_cleric"));
-    public static final DeferredHolder<EntityType<?>, EntityType<me.moonscenty.alchemia.entity.cult.CultistPortal>>
-            CULTIST_PORTAL = ENTITIES.register("cultist_portal", () -> EntityType.Builder
-                    .<me.moonscenty.alchemia.entity.cult.CultistPortal>of(
-                            me.moonscenty.alchemia.entity.cult.CultistPortal::new, MobCategory.MONSTER)
-                    .sized(1.5F, 3.0F)
-                    .fireImmune()
-                    .clientTrackingRange(8)
-                    .updateInterval(20)
-                    .build("cultist_portal"));
     public static final DeferredHolder<EntityType<?>, EntityType<me.moonscenty.alchemia.entity.EldritchCrab>>
             ELDRITCH_CRAB = ENTITIES.register("eldritch_crab", () -> EntityType.Builder
                     .<me.moonscenty.alchemia.entity.EldritchCrab>of(
@@ -460,12 +354,6 @@ public class ModEntities {
                     .build("golem_orb"));
 
     public static void attributes(EntityAttributeCreationEvent event) {
-        event.put(AUTOCASTER.get(), Autocaster.attributes().build());
-        event.put(AUTOMATED_CROSSBOW.get(), me.moonscenty.alchemia.entity.AutomatedCrossbow.attributes().build());
-        event.put(ADVANCED_AUTOMATED_CROSSBOW.get(),
-                me.moonscenty.alchemia.entity.AdvancedAutomatedCrossbow.attributes().build());
-        event.put(NODE_MAGNET.get(), me.moonscenty.alchemia.entity.NodeMagnet.attributes().build());
-        event.put(ELDRITCH_AUTOCASTER.get(), me.moonscenty.alchemia.entity.EldritchAutocaster.attributes().build());
         event.put(ELDRITCH_WARDEN.get(), me.moonscenty.alchemia.entity.boss.EldritchWarden.attributes().build());
         event.put(ELDRITCH_GOLEM.get(), me.moonscenty.alchemia.entity.boss.EldritchGolem.attributes().build());
         event.put(CULTIST_LEADER.get(), me.moonscenty.alchemia.entity.boss.CultistLeader.attributes().build());
@@ -477,11 +365,9 @@ public class ModEntities {
         event.put(MIND_SPIDER.get(), me.moonscenty.alchemia.entity.MindSpider.attributes().build());
         event.put(INHABITED_ZOMBIE.get(), me.moonscenty.alchemia.entity.InhabitedZombie.attributes().build());
         event.put(CULTIST_CLERIC.get(), me.moonscenty.alchemia.entity.cult.CultistCleric.attributes().build());
-        event.put(CULTIST_PORTAL.get(), me.moonscenty.alchemia.entity.cult.CultistPortal.attributes().build());
         event.put(FIRE_BAT.get(), FireBat.attributes().build());
         event.put(WISP.get(), me.moonscenty.alchemia.entity.Wisp.attributes().build());
         event.put(PECH.get(), me.moonscenty.alchemia.entity.Pech.attributes().build());
-        event.put(GOLEM.get(), me.moonscenty.alchemia.golem.Golem.attributes().build());
         event.put(TAINT_CRAWLER.get(), me.moonscenty.alchemia.entity.TaintCrawler.attributes().build());
         event.put(TAINT_SWARM.get(), me.moonscenty.alchemia.entity.TaintSwarm.attributes().build());
         event.put(TAINTACLE.get(), me.moonscenty.alchemia.entity.Taintacle.attributes().build());
@@ -492,7 +378,6 @@ public class ModEntities {
         event.put(TAINTED_SHEEP.get(), me.moonscenty.alchemia.entity.TaintedSheep.attributes().build());
         event.put(TAINTED_CREEPER.get(), me.moonscenty.alchemia.entity.TaintedCreeper.attributes().build());
         event.put(TAINTED_VILLAGER.get(), me.moonscenty.alchemia.entity.TaintedVillager.attributes().build());
-        event.put(TAINTED_RABBIT.get(), me.moonscenty.alchemia.entity.TaintedRabbit.attributes().build());
         event.put(THAUMIC_SLIME.get(), net.minecraft.world.entity.monster.Monster.createMonsterAttributes().build());
         event.put(ANGRY_ZOMBIE.get(), AngryZombie.attributes().build());
         event.put(FURIOUS_ZOMBIE.get(), FuriousZombie.attributes().build());

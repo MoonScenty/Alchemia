@@ -12,10 +12,8 @@ import me.moonscenty.alchemia.block.LootBlock;
 import me.moonscenty.alchemia.block.eldritch.AncientBedrockBlock;
 import me.moonscenty.alchemia.block.eldritch.CrabSpawnerBlockEntity;
 import me.moonscenty.alchemia.block.eldritch.EldritchLockBlockEntity;
-import me.moonscenty.alchemia.block.entity.ArcanePedestalBlockEntity;
 import me.moonscenty.alchemia.entity.Champions;
 import me.moonscenty.alchemia.entity.EldritchGuardian;
-import me.moonscenty.alchemia.entity.cult.CultistPortal;
 import me.moonscenty.alchemia.registry.ModAspects;
 import me.moonscenty.alchemia.registry.ModBlocks;
 import me.moonscenty.alchemia.registry.ModEntities;
@@ -119,7 +117,6 @@ public final class MazeBuilder {
             case Cell.KEY_ROOM -> keyRoom(cx, cz);
             case Cell.NEST -> nest(cx, cz);
             case Cell.LIBRARY -> library(cx, cz);
-            case Cell.TURRET, Cell.TURRET_PASSAGE -> turretRoom(cx, cz);
             case Cell.PASSAGE_ROOM -> passageRoom(cx, cz);
             default -> {
                 random.nextInt(1);
@@ -160,8 +157,8 @@ public final class MazeBuilder {
         return state.is(ModBlocks.ANCIENT_STONE.block().get()) || state.is(ModBlocks.ANCIENT_ROCK.get())
                 || state.is(ModBlocks.ANCIENT_TILE.get()) || state.is(ModBlocks.ANCIENT_DOORWAY.get())
                 || state.is(ModBlocks.GLYPHED_STONE.get()) || state.is(ModBlocks.CRUSTED_STONE.get())
-                || state.is(ModBlocks.GLOWING_CRUSTED_STONE.get()) || state.is(ModBlocks.ELDRITCH_STONE.block().get())
-                || state.is(ModBlocks.ANCIENT_BEDROCK.get()) || state.is(ModBlocks.POROUS_STONE.get());
+                || state.is(ModBlocks.GLOWING_CRUSTED_STONE.get()) || state.is(ModBlocks.ELDRITCH_STONE.get())
+                || state.is(ModBlocks.ANCIENT_BEDROCK.get());
     }
 
     private void place(int x, int y, int z, int type) {
@@ -292,7 +289,7 @@ public final class MazeBuilder {
             if (exposed > 0 && (exposed == 1 || !voidInSight(at)) && touchesStone(at)) {
                 int kind = world.nextInt(3) != 0 ? 0 : world.nextInt(8) != 0 ? 1 : 2;
                 switch (kind) {
-                    case 0 -> set(at, ModBlocks.ELDRITCH_STONE.block().get().defaultBlockState());
+                    case 0 -> set(at, ModBlocks.ELDRITCH_STONE.get().defaultBlockState());
                     case 1 -> set(at, glyphed());
                     default -> {
                         for (Direction side : SIDES) {
@@ -728,24 +725,6 @@ public final class MazeBuilder {
         return cell.feature == Cell.PUNCTURED && random.nextInt(3) == 0 ? PUNCTURE : STONE;
     }
 
-    private void turretRoom(int cx, int cz) {
-        passage(cx, cz);
-        int x = cx * 16;
-        int z = cz * 16;
-        int y = Y;
-        if (random.nextBoolean()) {
-            place(x + 8, y + 2, z + 8, DOORWAY);
-            place(x + 8, y + 3, z + 8, DOORWAY);
-            me.moonscenty.alchemia.entity.EldritchAutocaster.place(level, new BlockPos(x + 8, y + 4, z + 8),
-                    Direction.UP);
-        } else {
-            place(x + 8, y + 8, z + 8, DOORWAY);
-            place(x + 8, y + 7, z + 8, DOORWAY);
-            me.moonscenty.alchemia.entity.EldritchAutocaster.place(level, new BlockPos(x + 8, y + 6, z + 8),
-                    Direction.DOWN);
-        }
-    }
-
     private void passageRoom(int cx, int cz) {
         int x = cx * 16;
         int z = cz * 16;
@@ -757,14 +736,6 @@ public final class MazeBuilder {
         }
         connections(cx, cz, y, 3, true);
         switch (random.nextInt(8)) {
-            case 0 -> {
-                for (int q = 0; q < 16; q++) {
-                    int dx = between(-3, 3);
-                    int dz = between(-3, 3);
-                    level.setBlock(new BlockPos(x + 8 + dx, y + 2 + q / 2, z + 8 + dz),
-                            ModBlocks.TAINT_DUST.get().defaultBlockState(), Block.UPDATE_CLIENTS);
-                }
-            }
             case 1 -> guardians(x, y, z);
             case 2 -> obelisk(new BlockPos(x + 8, y + 4, z + 8));
             case 3, 4, 5 -> {
@@ -780,15 +751,6 @@ public final class MazeBuilder {
                             default -> Blocks.WATER.defaultBlockState();
                         }, Block.UPDATE_CLIENTS);
                     }
-                }
-            }
-            case 6 -> {
-                CultistPortal portal = ModEntities.CULTIST_PORTAL.get().create(level.getLevel());
-                if (portal != null) {
-                    portal.moveTo(x + 8.5, y + 2, z + 8.5, 0.0F, 0.0F);
-                    portal.finalizeSpawn(level, level.getCurrentDifficultyAt(portal.blockPosition()),
-                            MobSpawnType.STRUCTURE, null);
-                    level.addFreshEntity(portal);
                 }
             }
             default -> {
@@ -838,10 +800,12 @@ public final class MazeBuilder {
         chamberA(cx, cz, y);
         connections(cx, cz, y, 3, true);
         BlockPos stand = new BlockPos(x + 8, y + 2, z + 8);
-        set(stand, ModBlocks.ANCIENT_PEDESTAL.get().defaultBlockState());
-        if (level.getBlockEntity(stand) instanceof ArcanePedestalBlockEntity pedestal) {
-            pedestal.hold(new ItemStack(ModItems.RUNED_TABLET.get()));
-        }
+        // GenKeyRoom: tablet floats over an eldritch cap and never despawns
+        set(stand, ModBlocks.ELDRITCH_CAP.get().defaultBlockState());
+        net.minecraft.world.entity.item.ItemEntity tablet = new net.minecraft.world.entity.item.ItemEntity(
+                level.getLevel(), x + 8.5, y + 3.5, z + 8.5, new ItemStack(ModItems.RUNED_TABLET.get()), 0.0, 0.0, 0.0);
+        tablet.setUnlimitedLifetime();
+        level.addFreshEntity(tablet);
         int count = 2 + byDifficulty();
         for (int i = 0; i < count; i++) {
             guardian(x, y, z, i == 0 || i == 3);

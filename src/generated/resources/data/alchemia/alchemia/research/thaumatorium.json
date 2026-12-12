@@ -30,7 +30,7 @@
     }
   ],
   "parents": [
-    "alchemia:improved_distillation"
+    "alchemia:centrifuge"
   ],
   "requirements": {
     "alchemia:aqua": 3,

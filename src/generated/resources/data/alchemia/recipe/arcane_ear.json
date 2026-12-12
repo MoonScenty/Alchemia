@@ -4,19 +4,22 @@
     "B": {
       "item": "alchemia:zombie_brain"
     },
-    "P": {
-      "item": "alchemia:brass_plate"
+    "G": {
+      "item": "minecraft:gold_ingot"
+    },
+    "I": {
+      "item": "minecraft:iron_ingot"
     },
     "R": {
       "item": "minecraft:redstone"
     },
     "W": {
-      "tag": "minecraft:wooden_slabs"
+      "item": "alchemia:greatwood_planks"
     }
   },
   "pattern": [
-    "PBP",
-    " P ",
+    "GIG",
+    "GBG",
     "WRW"
   ],
   "research": "alchemia:arcane_ear",

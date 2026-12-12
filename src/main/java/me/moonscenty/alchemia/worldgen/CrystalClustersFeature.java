@@ -23,8 +23,7 @@ import net.minecraft.world.level.levelgen.feature.configurations.NoneFeatureConf
 public class CrystalClustersFeature extends Feature<NoneFeatureConfiguration> {
     private static final int CLUSTERS = 8;
     private static final int MOST = 64;
-    private static final CrystalType[] NATURAL = java.util.Arrays.stream(CrystalType.values())
-            .filter(CrystalType::generatesNaturally).toArray(CrystalType[]::new);
+    private static final CrystalType[] NATURAL = CrystalType.values();
 
     public CrystalClustersFeature(Codec<NoneFeatureConfiguration> codec) {
         super(codec);

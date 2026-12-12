@@ -4,9 +4,6 @@
     "D": {
       "item": "minecraft:dispenser"
     },
-    "G": {
-      "item": "alchemia:brass_gear"
-    },
     "I": {
       "tag": "c:ingots/iron"
     },
@@ -17,7 +14,7 @@
   "pattern": [
     "WIW",
     "IDI",
-    "WGW"
+    "WIW"
   ],
   "research": "alchemia:arcane_bore",
   "result": {

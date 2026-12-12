@@ -11,7 +11,6 @@ import me.moonscenty.alchemia.item.VisDiscount;
 import me.moonscenty.alchemia.item.WandItem;
 import me.moonscenty.alchemia.item.bauble.RunicGear;
 import me.moonscenty.alchemia.item.bauble.RunicShield;
-import me.moonscenty.alchemia.item.bauble.VerdantHeartItem;
 import me.moonscenty.alchemia.registry.ModAspects;
 import me.moonscenty.alchemia.registry.ModDataComponents;
 import me.moonscenty.alchemia.registry.ModItems;
@@ -19,12 +18,8 @@ import me.moonscenty.alchemia.registry.ModWandParts;
 import net.minecraft.core.BlockPos;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
-import net.minecraft.world.effect.MobEffectInstance;
-import net.minecraft.world.effect.MobEffects;
-import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.ai.attributes.Attributes;
-import net.minecraft.world.entity.animal.Pig;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
@@ -104,17 +99,6 @@ public class BaubleTests {
         helper.assertValueEqual(RunicGear.charge(hardened), 6, "it comes out holding six");
         helper.assertTrue(helper.getLevel().getRecipeManager().getAllRecipesFor(ModRecipes.INFUSION.get()).size() > 0,
                 "among the altar's works");
-        helper.succeed();
-    }
-
-    @GameTest(template = TEMPLATE)
-    public static void theVerdantHeartLiftsPoison(GameTestHelper helper) {
-        Pig pig = helper.spawn(EntityType.PIG, new BlockPos(4, 2, 4));
-        pig.addEffect(new MobEffectInstance(MobEffects.POISON, 200));
-        ItemStack heart = new ItemStack(ModItems.VERDANT_HEART.get());
-        ((VerdantHeartItem) heart.getItem()).curioTick(new SlotContext("ring", pig, 0, false, true), heart);
-        helper.assertFalse(pig.hasEffect(MobEffects.POISON), "the poison is gone");
-        helper.assertValueEqual(heart.getDamageValue(), 10, "for ten of its life");
         helper.succeed();
     }
 

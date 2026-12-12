@@ -27,8 +27,8 @@ public class MeatChunkTests {
                 .is(ModItems.MEAT_CHUNKS.get("beef").get()), "beef");
         helper.assertTrue(InfernalFurnaceBlockEntity.bonus(new ItemStack(Items.SALMON))
                 .is(ModItems.MEAT_CHUNKS.get("fish").get()), "any raw fish");
-        helper.assertTrue(InfernalFurnaceBlockEntity.bonus(new ItemStack(Items.MUTTON))
-                .is(ModItems.MEAT_CHUNKS.get("mutton").get()), "mutton");
+        helper.assertTrue(InfernalFurnaceBlockEntity.bonus(new ItemStack(Items.MUTTON)).isEmpty(),
+                "nothing off mutton");
         helper.assertTrue(InfernalFurnaceBlockEntity.bonus(new ItemStack(Items.COOKED_BEEF)).isEmpty(),
                 "nothing off cooked meat");
         helper.assertValueEqual(new ItemStack(ModItems.MEAT_CHUNKS.get("pork").get())
@@ -40,13 +40,13 @@ public class MeatChunkTests {
     @GameTest(template = TEMPLATE)
     public static void threeDifferentChunksAndSugarMakeATreat(GameTestHelper helper) {
         TripleMeatTreatRecipe recipe = new TripleMeatTreatRecipe(CraftingBookCategory.MISC);
-        helper.assertTrue(recipe.matches(grid(Items.SUGAR, chunk("beef"), chunk("fish"), chunk("rabbit")),
+        helper.assertTrue(recipe.matches(grid(Items.SUGAR, chunk("beef"), chunk("fish"), chunk("chicken")),
                 helper.getLevel()), "sugar and three kinds");
-        helper.assertFalse(recipe.matches(grid(Items.SUGAR, chunk("beef"), chunk("beef"), chunk("rabbit")),
+        helper.assertFalse(recipe.matches(grid(Items.SUGAR, chunk("beef"), chunk("beef"), chunk("chicken")),
                 helper.getLevel()), "not two of one kind");
         helper.assertFalse(recipe.matches(grid(Items.SUGAR, chunk("beef"), chunk("fish")), helper.getLevel()),
                 "not two kinds");
-        helper.assertFalse(recipe.matches(grid(chunk("beef"), chunk("fish"), chunk("rabbit"), chunk("pork")),
+        helper.assertFalse(recipe.matches(grid(chunk("beef"), chunk("fish"), chunk("chicken"), chunk("pork")),
                 helper.getLevel()), "not without sugar");
         helper.assertTrue(helper.getLevel().getRecipeManager()
                 .byKey(Alchemia.id("triple_meat_treat")).isPresent(), "the recipe is loaded");

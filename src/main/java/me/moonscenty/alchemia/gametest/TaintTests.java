@@ -4,11 +4,7 @@ import me.moonscenty.alchemia.Alchemia;
 import me.moonscenty.alchemia.aspect.AspectList;
 import me.moonscenty.alchemia.aura.AuraChunk;
 import me.moonscenty.alchemia.aura.AuraGeneration;
-import me.moonscenty.alchemia.aura.AuraHandler;
-import me.moonscenty.alchemia.aura.FluxEvents;
 import me.moonscenty.alchemia.aura.ModAuraAttachment;
-import me.moonscenty.alchemia.aura.node.AuraNode;
-import me.moonscenty.alchemia.aura.node.NodeType;
 import me.moonscenty.alchemia.block.taint.TaintFibreBlock;
 import me.moonscenty.alchemia.block.taint.TaintSpread;
 import me.moonscenty.alchemia.registry.ModAspects;
@@ -42,10 +38,6 @@ public class TaintTests {
         }
     }
 
-    private static int fluxLeft(GameTestHelper helper) {
-        return AuraHandler.get(helper.getLevel(), helper.absolutePos(HERE), ModAspects.FLUX);
-    }
-
     private static void spreadHard(GameTestHelper helper, BlockPos from, long seed) {
         RandomSource random = RandomSource.create(seed);
         for (int i = 0; i < 400; i++) {
@@ -60,7 +52,7 @@ public class TaintTests {
         for (Direction side : Direction.Plane.HORIZONTAL) {
             helper.setBlock(HERE.relative(side), ModBlocks.TAINT_SOIL.get());
         }
-        helper.setBlock(HERE.below(), ModBlocks.TAINT_ROCK.get());
+        helper.setBlock(HERE.below(), ModBlocks.TAINT_SOIL.get());
 
         spreadHard(helper, HERE.north(), 1L);
         helper.assertBlockPresent(ModBlocks.TAINT_SOIL.get(), HERE);
@@ -110,7 +102,7 @@ public class TaintTests {
     }
 
     @GameTest(template = TEMPLATE)
-    public static void starvedSoilCrumblesToDust(GameTestHelper helper) {
+    public static void starvedSoilTurnsBackToDirt(GameTestHelper helper) {
         flux(helper, 0);
         helper.setBlock(HERE, ModBlocks.TAINT_SOIL.get());
 
@@ -118,7 +110,7 @@ public class TaintTests {
         for (int i = 0; i < 100 && helper.getBlockState(HERE).is(ModBlocks.TAINT_SOIL.get()); i++) {
             helper.getBlockState(HERE).randomTick(helper.getLevel(), helper.absolutePos(HERE), random);
         }
-        helper.assertBlockPresent(ModBlocks.TAINT_DUST.get(), HERE);
+        helper.assertBlockPresent(Blocks.DIRT, HERE);
         helper.succeed();
     }
 
@@ -139,31 +131,8 @@ public class TaintTests {
         helper.assertTrue(spot != null, "somewhere along a row of thirty there should be a plain fibre");
         helper.assertBlockPresent(ModBlocks.TAINT_FIBRE.get(), spot);
 
-        helper.setBlock(spot.below(), ModBlocks.TAINT_ROCK.get());
+        helper.setBlock(spot.below(), ModBlocks.TAINT_SOIL.get());
         helper.assertBlockPresent(Blocks.AIR, spot);
-        helper.succeed();
-    }
-
-    @GameTest(template = TEMPLATE)
-    public static void aChunkThickWithFluxKnocksANodeAbout(GameTestHelper helper) {
-        flux(helper, BASE * 3);
-        AuraNode node = new AuraNode(helper.getLevel());
-        BlockPos at = helper.absolutePos(HERE);
-        node.moveTo(at.getX() + 0.5, at.getY() + 0.5, at.getZ() + 0.5, 0.0F, 0.0F);
-        node.drawUp(RandomSource.create(6L));
-        node.setType(NodeType.PLAIN);
-        helper.getLevel().addFreshEntity(node);
-
-        int before = fluxLeft(helper);
-        RandomSource random = RandomSource.create(7L);
-        FluxEvents.Trouble happened = null;
-        for (int i = 0; i < 100 && happened == null; i++) {
-            happened = FluxEvents.strikeAt(helper.getLevel(), at, random);
-        }
-        helper.assertTrue(happened != null, "a chunk this thick with flux should have let something out");
-        helper.assertTrue(!happened.name().equals("warp") && !happened.name().equals("sickness"),
-                "with nobody about, neither warp nor sickness should have come of it");
-        helper.assertTrue(fluxLeft(helper) == before - happened.cost(), "and the chunk should have paid for it");
         helper.succeed();
     }
 

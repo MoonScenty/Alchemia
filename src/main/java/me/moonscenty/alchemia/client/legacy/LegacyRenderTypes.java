@@ -51,19 +51,6 @@ public final class LegacyRenderTypes extends RenderType {
                             .build())
                     .createCompositeState(false));
 
-    private static final java.util.function.BiFunction<ResourceLocation, Boolean, RenderType> SEAL = Util.memoize(
-            (texture, throughWalls) -> create("alchemia_seal", DefaultVertexFormat.NEW_ENTITY,
-                    VertexFormat.Mode.QUADS, 1536, false, true, CompositeState.builder()
-                            .setShaderState(RENDERTYPE_ENTITY_TRANSLUCENT_SHADER)
-                            .setTextureState(new TextureStateShard(texture, false, false))
-                            .setTransparencyState(TRANSLUCENT_TRANSPARENCY)
-                            .setCullState(NO_CULL)
-                            .setLightmapState(LIGHTMAP)
-                            .setOverlayState(OVERLAY)
-                            .setWriteMaskState(COLOR_WRITE)
-                            .setDepthTestState(throughWalls ? NO_DEPTH_TEST : LEQUAL_DEPTH_TEST)
-                            .createCompositeState(false)));
-
     private LegacyRenderTypes(String name, VertexFormat format, VertexFormat.Mode mode, int size, boolean crumbling,
             boolean sorted, Runnable setup, Runnable clear) {
         super(name, format, mode, size, crumbling, sorted, setup, clear);
@@ -75,10 +62,6 @@ public final class LegacyRenderTypes extends RenderType {
 
     public static RenderType glow(ResourceLocation texture) {
         return GLOW.apply(texture);
-    }
-
-    public static RenderType seal(ResourceLocation texture, boolean throughWalls) {
-        return SEAL.apply(texture, throughWalls);
     }
 
     public static RenderType glowBothSides(ResourceLocation texture) {

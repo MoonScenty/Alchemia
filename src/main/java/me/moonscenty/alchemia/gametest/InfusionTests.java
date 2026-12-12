@@ -65,8 +65,8 @@ public class InfusionTests {
         helper.setBlock(MATRIX, ModBlocks.INFUSION_MATRIX.get());
         for (int east = -1; east <= 1; east += 2) {
             for (int south = -1; south <= 1; south += 2) {
-                helper.setBlock(MATRIX.offset(east, -2, south), ModBlocks.ARCANE_STONE.block().get());
-                helper.setBlock(MATRIX.offset(east, -1, south), ModBlocks.ARCANE_STONE.block().get());
+                helper.setBlock(MATRIX.offset(east, -2, south), ModBlocks.ARCANE_STONE.get());
+                helper.setBlock(MATRIX.offset(east, -1, south), ModBlocks.ARCANE_STONE.get());
             }
         }
     }
@@ -123,8 +123,8 @@ public class InfusionTests {
 
         run(helper, matrix, 2);
         helper.assertTrue(!matrix.awake(), "the altar went back to sleep");
-        helper.assertBlockPresent(ModBlocks.ARCANE_STONE.block().get(), MATRIX.offset(-1, -2, -1));
-        helper.assertBlockPresent(ModBlocks.ARCANE_STONE.block().get(), MATRIX.offset(-1, -1, -1));
+        helper.assertBlockPresent(ModBlocks.ARCANE_STONE.get(), MATRIX.offset(-1, -2, -1));
+        helper.assertBlockPresent(ModBlocks.ARCANE_STONE.get(), MATRIX.offset(-1, -1, -1));
         helper.succeed();
     }
 
@@ -177,7 +177,7 @@ public class InfusionTests {
         helper.assertTrue(!matrix.awake(), "the stones went back to sleep");
         helper.assertTrue(matrix.busy(), "but the working only halted, as in the original");
 
-        helper.setBlock(MATRIX.offset(-1, -2, 1), ModBlocks.ARCANE_STONE.block().get());
+        helper.setBlock(MATRIX.offset(-1, -2, 1), ModBlocks.ARCANE_STONE.get());
         helper.assertValueEqual(matrix.wake(player, wand()), InfusionMatrixBlockEntity.Woken.WOKEN,
                 "forming the altar again");
         helper.assertTrue(matrix.busy(), "picks the working up where it stopped");
@@ -336,34 +336,6 @@ public class InfusionTests {
     }
 
     @GameTest(template = TEMPLATE)
-    public static void theStonesUnderAnAltarChangeThePriceAndThePace(GameTestHelper helper) {
-        InfusionMatrixBlockEntity plain = laidOut(helper);
-        Player player = scholar(helper);
-        plain.wake(player, wand());
-        plain.wake(player, wand());
-        helper.assertValueEqual(plain.cycle(), InfusionMatrixBlockEntity.CYCLE, "a bare altar turns at twenty");
-        helper.assertValueEqual(plain.cost(), InfusionMatrixBlockEntity.FULL_COST, "and pays in full");
-        AspectList full = plain.owed();
-
-        under(helper, ModBlocks.INFUSION_SPEED_STONE);
-        InfusionMatrixBlockEntity hurried = laidOut(helper);
-        hurried.wake(player, wand());
-        hurried.wake(player, wand());
-        helper.assertValueEqual(hurried.cycle(), 12, "four speed stones take a turn down to twelve");
-        helper.assertTrue(hurried.cost() > InfusionMatrixBlockEntity.FULL_COST, "and charge for it");
-
-        under(helper, ModBlocks.INFUSION_COST_STONE);
-        InfusionMatrixBlockEntity thrifty = laidOut(helper);
-        thrifty.wake(player, wand());
-        thrifty.wake(player, wand());
-        helper.assertValueEqual(thrifty.cycle(), 24, "four cost stones make a turn longer");
-        helper.assertValueEqual(thrifty.cost(), 92, "and take eight parts in a hundred off the bill");
-        helper.assertTrue(thrifty.owed().total() <= full.total(),
-                "which is less essentia to find, not more: " + thrifty.owed().total() + " of " + full.total());
-        helper.succeed();
-    }
-
-    @GameTest(template = TEMPLATE)
     public static void theLastTwoCapsAreFinishedOnTheAltar(GameTestHelper helper) {
         helper.assertTrue(
                 ModWandParts.CAPS.keySet().stream().noneMatch(
@@ -394,51 +366,6 @@ public class InfusionTests {
                 (ArcanePedestalBlockEntity) helper.getLevel().getBlockEntity(helper.absolutePos(MATRIX.below(2)));
         helper.assertTrue(under.held().is(ModItems.WAND_CAPS.get("thaumium").get()),
                 "and what is left on the pedestal is the finished cap, not the casting: " + under.held());
-        helper.succeed();
-    }
-
-    private static void rebuildCorners(GameTestHelper helper, net.minecraft.world.level.block.Block stone) {
-        for (int east = -1; east <= 1; east += 2) {
-            for (int south = -1; south <= 1; south += 2) {
-                helper.setBlock(MATRIX.offset(east, -2, south), stone);
-                helper.setBlock(MATRIX.offset(east, -1, south), stone);
-            }
-        }
-    }
-
-    @GameTest(template = TEMPLATE)
-    public static void olderStonesMakeADifferentAltar(GameTestHelper helper) {
-        Player player = scholar(helper);
-        laidOut(helper);
-        rebuildCorners(helper, ModBlocks.ELDRITCH_STONE.block().get());
-        InfusionMatrixBlockEntity eldritch =
-                (InfusionMatrixBlockEntity) helper.getLevel().getBlockEntity(helper.absolutePos(MATRIX));
-        eldritch.wake(player, wand());
-        helper.assertTrue(helper.getBlockState(MATRIX.offset(1, -2, 1))
-                .getValue(me.moonscenty.alchemia.block.ArcanePillarBlock.KIND)
-                == me.moonscenty.alchemia.block.PillarKind.ELDRITCH, "it woke into eldritch pillars");
-        eldritch.wake(player, wand());
-        helper.assertValueEqual(eldritch.cycle(), 16, "eldritch corners take a turn down to sixteen");
-        helper.assertValueEqual(eldritch.cost(), 105, "and cost five parts in a hundred more");
-
-        laidOut(helper);
-        rebuildCorners(helper, ModBlocks.ANCIENT_STONE.block().get());
-        InfusionMatrixBlockEntity ancient =
-                (InfusionMatrixBlockEntity) helper.getLevel().getBlockEntity(helper.absolutePos(MATRIX));
-        ancient.wake(player, wand());
-        ancient.wake(player, wand());
-        helper.assertValueEqual(ancient.cycle(), 18, "ancient corners take a turn down to eighteen");
-        helper.assertValueEqual(ancient.cost(), 90, "and take a tenth off the bill");
-        helper.succeed();
-    }
-
-    @GameTest(template = TEMPLATE)
-    public static void deadTaintedRockIsPorous(GameTestHelper helper) {
-        BlockPos at = new BlockPos(2, 2, 2);
-        helper.setBlock(at, ModBlocks.TAINT_ROCK.get());
-        ((me.moonscenty.alchemia.block.taint.TaintGroundBlock) ModBlocks.TAINT_ROCK.get()).die(helper.getLevel(),
-                helper.absolutePos(at), helper.getBlockState(at));
-        helper.assertBlockPresent(ModBlocks.POROUS_STONE.get(), at);
         helper.succeed();
     }
 

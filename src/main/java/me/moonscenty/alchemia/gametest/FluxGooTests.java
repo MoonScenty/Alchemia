@@ -5,9 +5,7 @@ import me.moonscenty.alchemia.aspect.AspectList;
 import me.moonscenty.alchemia.aura.AuraChunk;
 import me.moonscenty.alchemia.aura.AuraGeneration;
 import me.moonscenty.alchemia.aura.AuraHandler;
-import me.moonscenty.alchemia.aura.FluxEvents;
 import me.moonscenty.alchemia.aura.ModAuraAttachment;
-import me.moonscenty.alchemia.aura.TaintCloud;
 import me.moonscenty.alchemia.block.taint.FluxGooBlock;
 import me.moonscenty.alchemia.registry.ModAspects;
 import me.moonscenty.alchemia.registry.ModBlocks;
@@ -115,41 +113,4 @@ public class FluxGooTests {
         helper.succeed();
     }
 
-    // own batch: clearing 40 blocks around reaches into neighbouring tests
-    @GameTest(template = TEMPLATE, batch = "flux_lightning")
-    public static void lightningLeavesAPuddle(GameTestHelper helper) {
-        flux(helper, BASE * 4);
-        helper.setBlock(HERE.below(), Blocks.STONE);
-        BlockPos at = helper.absolutePos(HERE);
-
-        RandomSource random = RandomSource.create(3L);
-        FluxEvents.Trouble happened = null;
-        for (int i = 0; i < 200 && (happened == null || !happened.name().equals("lightning")); i++) {
-            happened = FluxEvents.strikeAt(helper.getLevel(), at, random);
-            // clear clouds and mobs: a cloud blocks lightning and a mob draws the bolt
-            helper.getLevel().getEntitiesOfClass(TaintCloud.class, helper.getBounds().inflate(40)).forEach(TaintCloud::discard);
-            helper.getLevel().getEntitiesOfClass(net.minecraft.world.entity.Mob.class, helper.getBounds().inflate(40))
-                    .forEach(net.minecraft.world.entity.Entity::discard);
-        }
-        helper.assertTrue(happened != null && happened.name().equals("lightning"), "lightning should have struck by now");
-        helper.assertBlockState(HERE, state -> state.is(ModBlocks.FLUX_GOO.get())
-                && state.getValue(FluxGooBlock.LEVEL) == FluxGooBlock.FULL, () -> "a full puddle should be where it struck");
-        helper.succeed();
-    }
-
-    @GameTest(template = TEMPLATE)
-    public static void aCloudRainsGooAtThePriceOfFlux(GameTestHelper helper) {
-        flux(helper, BASE);
-        helper.setBlock(HERE.below(), Blocks.STONE);
-        TaintCloud cloud = new TaintCloud(helper.getLevel(), helper.absolutePos(HERE.above(10)), 600);
-        helper.getLevel().addFreshEntity(cloud);
-
-        int before = fluxLeft(helper);
-        helper.assertTrue(cloud.rain(helper.absolutePos(HERE)), "the cloud should have left a puddle on the stone");
-        helper.assertBlockPresent(ModBlocks.FLUX_GOO.get(), HERE);
-        helper.assertTrue(fluxLeft(helper) == before - 1, "and the land should have paid one flux for it");
-
-        helper.assertTrue(!cloud.rain(helper.absolutePos(HERE)), "and it should not pile goo on goo");
-        helper.succeed();
-    }
 }
