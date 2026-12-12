@@ -31,7 +31,6 @@ import net.neoforged.neoforge.network.PacketDistributor;
 
 public class ThaumonomiconScreen extends Screen {
     private static final ResourceLocation SHEET = Alchemia.id("textures/gui/research_browser.png");
-    private static final ResourceLocation OVERLAY = Alchemia.id("textures/gui/research_overlay.png");
     private static final int SHEET_SIZE = 256;
 
     private static final int MARGIN = 16;
@@ -42,7 +41,6 @@ public class ThaumonomiconScreen extends Screen {
     private static final int ICON = 16;
     private static final int SKY_REPEAT = 256;
     private static final double BACK_DRIFT = 2.0;
-    private static final double OVER_DRIFT = 1.5;
     private static final float ZOOM_MIN = 1F;
     private static final float ZOOM_MAX = 2F;
     private static final float ZOOM_STEP = 0.25F;
@@ -229,7 +227,6 @@ public class ThaumonomiconScreen extends Screen {
         if (open != null) {
             drawSkyLayer(graphics, open.background(), BACK_DRIFT);
         }
-        drawSkyLayer(graphics, OVERLAY, OVER_DRIFT);
     }
 
     private void drawSkyLayer(GuiGraphics graphics, ResourceLocation texture, double drift) {

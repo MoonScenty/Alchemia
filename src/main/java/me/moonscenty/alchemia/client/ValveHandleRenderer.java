@@ -25,7 +25,6 @@ public class ValveHandleRenderer implements BlockEntityRenderer<ValveTubeBlockEn
     private static final float SHUT = 360.0F;
     private static final float PER_TICK = 20.0F;
 
-    private static final LegacyCached<ModelPart> RING = LegacyCached.field(LegacyAssets.VALVE, "ValveRing");
     private static final LegacyCached<ModelPart> ROD = LegacyCached.field(LegacyAssets.VALVE, "ValveRod");
 
     public ValveHandleRenderer(BlockEntityRendererProvider.Context context) {
@@ -38,9 +37,8 @@ public class ValveHandleRenderer implements BlockEntityRenderer<ValveTubeBlockEn
         if (!(state.getBlock() instanceof ValveTubeBlock)) {
             return;
         }
-        ModelPart ring = RING.get();
         ModelPart rod = ROD.get();
-        if (ring == null || rod == null) {
+        if (rod == null) {
             return;
         }
         boolean open = state.getValue(ValveTubeBlock.OPEN);
@@ -54,7 +52,6 @@ public class ValveHandleRenderer implements BlockEntityRenderer<ValveTubeBlockEn
         pose.mulPose(Axis.YP.rotationDegrees(-turned * 1.5F));
         pose.translate(0.0, -0.03 - turned / SHUT * 0.09, 0.0);
         var buffer = buffers.getBuffer(RenderType.entityCutoutNoCull(TEXTURE));
-        ring.render(pose, buffer, light, OverlayTexture.NO_OVERLAY);
         pose.pushPose();
         pose.scale(0.75F, 1.0F, 0.75F);
         rod.render(pose, buffer, light, OverlayTexture.NO_OVERLAY);
@@ -74,8 +71,6 @@ public class ValveHandleRenderer implements BlockEntityRenderer<ValveTubeBlockEn
     }
 
     static ModelPart rod() {
-        ModelPart ring = RING.get();
-        ModelPart rod = ROD.get();
-        return ring != null && rod != null ? rod : null;
+        return ROD.get();
     }
 }

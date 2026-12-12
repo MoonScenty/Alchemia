@@ -100,13 +100,12 @@ public class PechModel extends EntityModel<Pech> implements ArmedModel {
         if (generation != bakedFrom) {
             bakedFrom = generation;
             var model = LegacyModels.get(LegacyAssets.PECH);
-            var biped = model.map(LegacyModelBaker::humanoid).orElse(null);
-            head = biped == null ? null : biped.part("head");
-            body = biped == null ? null : biped.part("body");
-            rightArm = biped == null ? null : biped.part("right_arm");
-            leftArm = biped == null ? null : biped.part("left_arm");
-            rightLeg = biped == null ? null : biped.part("right_leg");
-            leftLeg = biped == null ? null : biped.part("left_leg");
+            head = model.map(read -> LegacyModelBaker.field(read, "Head")).orElse(null);
+            body = model.map(read -> LegacyModelBaker.field(read, "Body")).orElse(null);
+            rightArm = model.map(read -> LegacyModelBaker.field(read, "RightArm")).orElse(null);
+            leftArm = model.map(read -> LegacyModelBaker.field(read, "LeftArm")).orElse(null);
+            rightLeg = model.map(read -> LegacyModelBaker.field(read, "RightLeg")).orElse(null);
+            leftLeg = model.map(read -> LegacyModelBaker.field(read, "LeftLeg")).orElse(null);
             jowls = model.map(read -> LegacyModelBaker.field(read, "Jowls")).orElse(null);
             lowerPack = model.map(read -> LegacyModelBaker.field(read, "LowerPack")).orElse(null);
             upperPack = model.map(read -> LegacyModelBaker.field(read, "UpperPack")).orElse(null);

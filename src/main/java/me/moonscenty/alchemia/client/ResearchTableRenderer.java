@@ -28,6 +28,7 @@ import net.minecraft.world.level.block.state.BlockState;
 public class ResearchTableRenderer implements BlockEntityRenderer<ResearchTableBlockEntity> {
     public static final ModelResourceLocation QUILL = ModelResourceLocation.standalone(Alchemia.id("block/research_table_quill"));
     private static final ResourceLocation LEGACY_TEXTURE = Alchemia.id("textures/entity/research_table.png");
+    private static final ResourceLocation SCROLL_TEXTURE = Alchemia.id("textures/entity/research_table_scroll.png");
     private static final int RIBBON = 0xFF999999;
     private static final float LEGACY_QUILL_SCALE = 0.5F;
     private static final float LEGACY_QUILL_THICK = 0.0625F;
@@ -79,8 +80,9 @@ public class ResearchTableRenderer implements BlockEntityRenderer<ResearchTableB
         }));
         var buffer = buffers.getBuffer(RenderType.entityCutoutNoCull(LEGACY_TEXTURE));
         if (notes) {
-            parts.scrollTube().render(pose, buffer, light, OverlayTexture.NO_OVERLAY);
-            parts.scrollRibbon().render(pose, buffer, light, OverlayTexture.NO_OVERLAY, RIBBON);
+            var scroll = buffers.getBuffer(RenderType.entityCutoutNoCull(SCROLL_TEXTURE));
+            parts.scrollTube().render(pose, scroll, light, OverlayTexture.NO_OVERLAY);
+            parts.scrollRibbon().render(pose, scroll, light, OverlayTexture.NO_OVERLAY, RIBBON);
         }
         if (tools) {
             parts.inkwell().render(pose, buffer, light, OverlayTexture.NO_OVERLAY);

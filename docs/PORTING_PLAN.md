@@ -1,6 +1,6 @@
 # 포팅 계획
 
-Alchemia는 **Thaumcraft를 Minecraft 1.21.1에서 돌아가게 해 주는 애드온**이다. 플레이어가 가진 Thaumcraft 4와 Thaumcraft 5 jar가 있어야 하고, 게임플레이는 Thaumcraft 1.8.9-5.2.4(클래스 910개)를 따라 Minecraft 1.21.1 / NeoForge 21.1에서 다시 작성하며, 그림·모델·소리는 두 jar에서 실행할 때 읽어 온다.
+Alchemia는 **Thaumcraft를 Minecraft 1.21.1에서 돌아가게 해 주는 애드온**이다. 플레이어가 가진 Thaumcraft 4 jar가 있어야 하고, 게임플레이는 Thaumcraft 1.8.9-5.2.4(클래스 910개)를 따라 Minecraft 1.21.1 / NeoForge 21.1에서 다시 작성하며, 그림·모델·소리는 jar에서 실행할 때 읽어 온다. 2026-12-13부터 Thaumcraft 4를 바탕으로 옮기고 있다(아래 **Thaumcraft 4로 옮기기**).
 
 **현황 (2026-10-25)**: 0~14단계가 모두 들어왔다. 그 뒤 원본과 하나하나 대조해(`docs/AUDIT_TC5.md`, 2026-10-16) 빠진 것과 어긋난 것을 채우고 있다(아래 **14단계 뒤**). 대조에서 "기능째 없는 것"은 모두 채웠고, 남은 것은 동작·수치가 원본과 다른 것들이다. 그 밖에 남은 것은 직접 플레이해 본 뒤의 숫자 밸런스와 게임 안에서 눈과 귀로 확인할 것(렌더·소리)이다.
 
@@ -19,6 +19,17 @@ python tools/remap_srg.py MCP-919/conf decompiled/thaumcraft src/thaumcraft
 ```
 
 결과: 910개 파일, 이름 54,409개 치환, 698개 미매핑(대부분 Forge 추가분·람다 파라미터).
+
+Thaumcraft 4(2026-12-13)는 1.7.10 매핑으로 LegacyModdingMC/LegacyMappings(클래스마다 Tiny v2 파일, 이름공간 `srg named`)를 쓴다.
+
+```bash
+cd ~/Desktop/thaumref
+git clone --depth 1 -b 1.7.10 https://github.com/LegacyModdingMC/LegacyMappings legacymappings
+java -Xmx3G -jar <vineflower.jar> --only=thaumcraft Thaumcraft-1.7.10-4.2.3.5.jar tc4/decompiled
+python tools/remap_tiny.py legacymappings/mappings tc4/decompiled/thaumcraft tc4/src/thaumcraft
+```
+
+결과: 855개 파일, 이름 51,335개 치환, 402개 미매핑(대부분 `EntityWatcher`에 남은 1.8 이름). 디컴파일에 실패한 메서드 7개는 `tc4/decompile.log`에 있다.
 
 ## 원본 기능 목록
 
@@ -43,7 +54,7 @@ python tools/remap_srg.py MCP-919/conf decompiled/thaumcraft src/thaumcraft
 
 ## 에셋
 
-그림·모델·파티클은 원본 Thaumcraft 4·5 jar에서 실행할 때 읽어 온다(`client/legacy/`, 규칙은 [PORTING_CONVENTIONS.md](PORTING_CONVENTIONS.md)). 두 jar는 실행 필수다.
+그림·모델·파티클은 원본 Thaumcraft 4 jar에서 실행할 때 읽어 온다(`client/legacy/`, 규칙은 [PORTING_CONVENTIONS.md](PORTING_CONVENTIONS.md)). jar는 실행 필수다. 2026-12-13까지는 Thaumcraft 5 jar도 읽었다.
 
 **2026-10-10에 대체 그림·모델을 정리했다.** 그전까지는 jar가 없을 때를 위해 MoonScenty가 그린 그림과 Blockbench 모델(OBJ 기둥·안정기·충전기·증류기, 완드 45종, 룬 큐브 매트릭스, 단계별 결정 등)과 렌더러의 "jar가 없으면" 갈래를 두었는데, jar가 필수가 되면서 모두 걷어냈다. 아래 단계별 기록에 남은 "jar가 없으면 …" 문장은 그때의 기록이다. 지운 것은 git 기록에 있다.
 
@@ -1383,9 +1394,24 @@ python tools/remap_srg.py MCP-919/conf decompiled/thaumcraft src/thaumcraft
   - [x] **2차 대조 5-13 주입 효과 나머지** (2026-11-14). 흐름 끝, 거울 건너편 흐름, 플럭스 사고의 오염 입자. 자세한 값은 대조 문서의 "고친 것". 이로써 2차 대조 §5가 모두 닫혔다.
     - 원본과 다른 점: 일하는 동안 가운데 받침대 위의 룬 입자와 렌더러 후광은 없다. 고리 재료는 60틱 동안 부서지는 입자로 흘러드는 대신 한 줄기 흐름으로 간다. 비우기 봉인은 일을 만들 때의 개수를 가져간다(원본은 골렘이 닿았을 때 칸의 개수).
 
+### Thaumcraft 4로 옮기기 (2026-12-13~)
+
+게임플레이는 아직 TC5다. 먼저 에셋 쪽에서 TC5를 걷어냈다.
+
+- [x] **1단계: 에셋에서 TC5 걷어내기** (2026-12-13)
+  - `LegacyEdition`에는 FOUR만 남았다. `LegacyAssets`의 출처는 모두 TC4 jar 경로이고, 코드 모델 28개도 TC4 클래스에서 읽는다(Automated Crossbow·Node Magnet은 TC4에 없어 뺐다).
+  - TC4에 같은 그림이 있으면 이름이 달라도 옮겼다(예: 연구 분류 아이콘 `misc/r_*`, 장신구 `bauble_*`·`runic_*`, Eldritch Eye·Runed Tablet·Primordial Pearl은 `eldritch_object*`, 고대 돌은 `es_*`·`er_*`).
+  - Pech는 TC4 모델이 사람 뼈대가 아니라 제 필드(`Head`, `Body` …)를 쓰므로 그 필드를 읽는다. Research Table의 두루마리는 TC4처럼 `restable2` 시트로 그린다. Thaumonomicon의 덧그림 층은 TC4에 없어 뺐다. `poof`는 바닐라 `random/fizz`(TC4도 그 소리), `scan`은 소리가 없다.
+  - TC4에 없는 것 131개(그림 91, 모델 40)는 `LegacyAssets.withoutFour`에 출처 없이 적었다. 게임에서는 빠진 그림·모델로 보인다.
+- [ ] **2단계: 빈 것 채우기**
+  - TC5 JSON 블록 모양을 쓰던 블록(Research Table, Arcane Workbench, Crucible, 받침대, 양초, 램프, Arcane Ear, Focal Manipulator, Infernal Furnace, Mnemonic Matrix, 탁자, 제련로 보조 장치 등): TC4 렌더러·블록 그림(`lamp_side/top`, `arcaneear*`, `crucible1~6`, `pipe_*`, `pedestal_*`, `metalbase` …)을 보고 우리 JSON을 새로 짓는다.
+  - TC4가 코드로 그리던 것: 밸브 고리(밸브 그림을 두께 있게, 지금은 막대만 그린다), Research Table 몸체(TC4는 두 칸짜리라 지금은 잉크병·두루마리만), 완드·지팡이·관·결정 메시.
+  - TC4에 없는 TC5 기능의 그림: 골렘·봉인·포탑·노드 자석·Aura Totem·Pattern Crafter·Dioptra·Levitator·Redstone Relay·Water Jug·Recharge Pedestal, 놋쇠·판·톱니, 양고기·토끼 조각, 화려한 장신구, Verdant Heart, 깃발 아이템, 오염 통나무·바위·성장·구체·간헐천, 타우미움·공허 제련로, 고대·엘드리치 주입 행렬과 기둥, Eldritch Lock, 번개 고리, 상 3종(aversio, praemunio, desiderium), 포커스 3종(builder, grapple, shard)과 업그레이드 2종(persistent, sticky). 게임플레이를 TC4로 옮기며 없앨지 남길지 정한다.
+  - 배치가 TC5와 다른 시트: Research Table 화면(`guiresearchtable2`), 연구 목록(`gui_research`), `hud`, `nodes`, `particles`·`particles2`, 주입 행렬. 화면에서 보고 좌표를 맞춘다.
+
 ## 미결 사항
 
-- **에셋**: 원본 그림·모델·소리는 저장소에 넣지 않고 플레이어의 Thaumcraft 4·5 jar에서 실행할 때 읽어 온다(위 **에셋**). 원본에 없는 것을 새로 그려야 할 때만 목록을 만들어 MoonScenty에게 확인받는다.
+- **에셋**: 원본 그림·모델·소리는 저장소에 넣지 않고 플레이어의 Thaumcraft 4 jar에서 실행할 때 읽어 온다(위 **에셋**). 원본에 없는 것을 새로 그려야 할 때만 목록을 만들어 MoonScenty에게 확인받는다.
 - **미발견 상 가리기** (2026-09-20 결정, 원본과 다름): 원본은 Shift만 누르면 모든 상이 그대로 보이고 연구와 무관하다. Alchemia는 **아이템은 항상 보이되, 아직 발견하지 못한 상은 물음표(`textures/aspect/unknown.png`)로 가린다.**
   - 아이템 단위가 아니라 상 단위(35종)로 잠그므로, 아이템마다 스캔할 필요 없이 스캔할수록 세상이 선명해진다.
   - 검토했으나 택하지 않은 방식: 원본 그대로 두기 / 스캔한 아이템만 보이기 / 타우모노미콘 보유 시 해금.

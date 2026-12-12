@@ -6,9 +6,10 @@ Thaumcraft 5.2.4 (MC 1.8.9)의 기능을 Minecraft 1.21.1 / NeoForge 21.1 로 �
 
 - 원본 코드를 복사하거나 줄 단위로 옮기지 않는다. 디컴파일 소스는 **기능·수치·동작을 확인하는 용도**로만 읽고, 구현은 1.21.1 방식으로 새로 작성한다.
 - 원본의 텍스처·모델·사운드·문서 텍스트도 저장소에 넣지 않는다 (Thaumcraft는 All Rights Reserved).
-- **원본 에셋은 플레이어의 jar에서 읽어 온다.** 게임의 `mods/` 폴더에 Thaumcraft 4(1.7.10)와 5(1.8.9) jar를 두면 `client/legacy/`가 실행 중에 필요한 것만 꺼내 내장 리소스팩으로 내준다. 디스크에 풀어 놓지 않는다. 개발 중에는 `run/mods/`이고 `run/`은 이미 `.gitignore`에 있다. FML은 두 jar를 옛 Forge용이라며 건너뛰고(`ModDiscoverer`의 경고 한 줄) 아무것도 불러오지 않는다. 클라이언트는 그 경고를 시작할 때 화면(`LoadingErrorScreen`)으로도 띄우는데, 오류가 없고 경고가 모두 원본 jar에 대한 것이면 `OriginalJarWarnings`가 그 화면을 건너뛴다(화면의 비공개 필드를 이름으로 읽으므로 NeoForge가 바뀌면 다시 볼 것). 2026-10-21까지는 따로 둔 `legacy/` 폴더였다.
-  - 무엇을 어디서 꺼낼지는 `LegacyAssets`에 단계별로 적는다. 우리 파일 경로 하나에 원본 경로를 TC5, TC4 순으로 적고, 먼저 찾은 쪽을 쓴다.
-  - **두 jar는 실행 필수다**(2026-10-10). 클라이언트는 시작할 때(`AlchemiaClient` → `LegacyAssetImporter.missingJars()`) 둘 다 있는지 보고, 하나라도 없으면 타이틀 화면 대신 `MissingJarsScreen`을 띄운다(2026-10-15부터). 빠진 jar의 CurseForge 다운로드 페이지(바닐라 링크 확인 창을 거친다), `mods` 폴더 열기, 게임 종료 버튼이 있고 Esc로 닫히지 않는다. 원본 라이선스상 배포는 작성자만 할 수 있으므로 자동으로 내려받지 않는다. jar는 이름이 아니라 안의 `mcmod.info` 버전으로 가린다. 데이터 생성(`runData`)과 게임 테스트 서버는 그림을 쓰지 않으므로 검사하지 않는다.
+- **원본 에셋은 플레이어의 jar에서 읽어 온다.** 게임의 `mods/` 폴더에 Thaumcraft 4(1.7.10) jar를 두면 `client/legacy/`가 실행 중에 필요한 것만 꺼내 내장 리소스팩으로 내준다. 디스크에 풀어 놓지 않는다. 개발 중에는 `run/mods/`이고 `run/`은 이미 `.gitignore`에 있다. FML은 이 jar를 옛 Forge용이라며 건너뛰고(`ModDiscoverer`의 경고 한 줄) 아무것도 불러오지 않는다. 클라이언트는 그 경고를 시작할 때 화면(`LoadingErrorScreen`)으로도 띄우는데, 오류가 없고 경고가 모두 원본 jar에 대한 것이면 `OriginalJarWarnings`가 그 화면을 건너뛴다(화면의 비공개 필드를 이름으로 읽으므로 NeoForge가 바뀌면 다시 볼 것). 2026-10-21까지는 따로 둔 `legacy/` 폴더였다.
+  - 무엇을 어디서 꺼낼지는 `LegacyAssets`에 단계별로 적는다. 우리 파일 경로 하나에 TC4 jar 안의 경로를 적는다. 2026-12-13부터 TC5 jar는 읽지 않는다(그전에는 TC5, TC4 순으로 찾았다).
+  - TC4에 같은 것이 없는 우리 파일은 `withoutFour`에 출처 없이 적는다. datagen은 이것도 "있는 파일"로 알고, 게임에서는 빠진 그림·모델로 보이며 가져오기 로그의 "Not in the jars" 목록에 나온다. 이 목록이 TC4로 옮기는 2단계의 할 일이다.
+  - **TC4 jar는 실행 필수다**(2026-10-10, 2026-12-13까지는 TC5 jar도). 클라이언트는 시작할 때(`AlchemiaClient` → `LegacyAssetImporter.missingJars()`) jar가 있는지 보고, 없으면 타이틀 화면 대신 `MissingJarsScreen`을 띄운다(2026-10-15부터). 빠진 jar의 CurseForge 다운로드 페이지(바닐라 링크 확인 창을 거친다), `mods` 폴더 열기, 게임 종료 버튼이 있고 Esc로 닫히지 않는다. 원본 라이선스상 배포는 작성자만 할 수 있으므로 자동으로 내려받지 않는다. jar는 이름이 아니라 안의 `mcmod.info` 버전으로 가린다. 데이터 생성(`runData`)과 게임 테스트 서버는 그림을 쓰지 않으므로 검사하지 않는다.
   - **저장소에는 대체 그림·모델을 두지 않는다**(2026-10-10 정리). 원본에 있는 것은 전부 jar에서 오고, 렌더러에도 "jar가 없으면" 갈래가 없다. 저장소에 남는 것은 원본에 없는 것(심층암 광석, 노드 배치기 등)과, 원본 그림을 입히는 모양 일부(단지의 액체·라벨, 관 화살표, 작업대)뿐이다.
   - 블록·아이템 모델 파일은 원본 그림 경로(`block/legacy/…`, `item/legacy/…`)를 그대로 쓴다. datagen은 jar 없이 돌므로 `DataGenerators.knowImported`가 `LegacyAssets`의 대상 경로를 "있는 파일"로 알려 준다. 새 원본 그림을 모델에서 쓰려면 `LegacyAssets`에 먼저 적는다.
   - 원본이 회색 그림에 코드로 색을 입혔으면(`getColorFromItemStack`, `colorMultiplier`) `.tinted()`로 색을 구워 넣는다. 색은 jar 안의 클래스를 `javap -c`로 열어 확인한다.
@@ -36,6 +37,8 @@ Thaumcraft 5.2.4 (MC 1.8.9)의 기능을 Minecraft 1.21.1 / NeoForge 21.1 로 �
 - `C:\Users\im\Desktop\thaumref\decompiled\` — Vineflower 원출력 (SRG 이름, assets 포함)
 - `C:\Users\im\Desktop\thaumref\tools\remap_srg.py` — SRG → MCP 이름 치환 스크립트. 매핑·분석용 도구는 모드 동작에 필요한 코드가 아니므로 저장소가 아닌 이 폴더에 둔다.
 - `C:\Users\im\Desktop\thaumref\MCP-919\` — MCP 1.8.9 매핑(`conf/*.csv`)과 바닐라 1.8.9 소스(`src/`)
+- `C:\Users\im\Desktop\thaumref\tc4\src\thaumcraft\` — Thaumcraft 1.7.10-4.2.3.5 디컴파일 + 이름 적용본(2026-12-13). `tc4\decompiled\`가 Vineflower 원출력이다.
+- `C:\Users\im\Desktop\thaumref\legacymappings\` — LegacyModdingMC/LegacyMappings(1.7.10 Tiny v2 매핑), `tools\remap_tiny.py`가 읽는다.
 - 주요 진입점: `api/blocks/BlocksTC`, `api/items/ItemsTC`, `common/config/Config*.java` (블록·아이템·레시피·연구·상 등록)
 
 ## 코드 규칙

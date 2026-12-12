@@ -7,6 +7,10 @@
 ## 0. 켜기 전후
 
 - [x] 원본 jar 두 개를 빼고 켜면 `MissingJarsScreen`이 뜬다. 넣고 다시 켜면 뜨지 않는다.
+- [ ] TC4 jar만 두고 켜도 `MissingJarsScreen`이 뜨지 않는다(2026-12-13부터 TC5 jar는 읽지 않는다). TC4 jar를 빼면 뜬다.
+- [ ] 로그의 "Imported 623 of 754 files from the original {FOUR=623}"와 "Not in the jars" 131개가 `LegacyAssets.withoutFour` 목록과 같다.
+- [ ] TC4로 옮긴 그림이 제자리에 나온다: 연구 분류 아이콘, 장신구, 고대·엘드리치 돌, Pech(머리·팔다리가 따로 움직인다), Research Table 두루마리, 밸브 막대.
+- [ ] 배치가 TC5와 다를 수 있는 시트(Research Table 화면, 연구 목록, HUD, 노드, 파티클, 주입 행렬)가 어긋나지 않는지 본다. 어긋나면 PORTING_PLAN "Thaumcraft 4로 옮기기" 2단계에 적는다.
 - [x] 원본 에셋 리소스팩이 켜져 있다. 로그에 빠진 텍스처·모델·소리 경고가 없다.
   - 2026-11-15 로그: 원본 파일 950개를 모두 읽었고, 원본 모델 30개를 코드에서 꺼냈다.
   - 그 로그에서 Shock·Sapping의 블록 모양 파일이 없다는 경고가 나와 고쳤다. 다시 켠 로그에서 사라진 것을 확인했다.

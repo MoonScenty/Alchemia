@@ -192,9 +192,7 @@
   },
   "scan": {
     "subtitle": "subtitles.alchemia.golem.order",
-    "sounds": [
-      "alchemia:legacy/scan"
-    ]
+    "sounds": []
   },
   "wand": {
     "subtitle": "subtitles.alchemia.made",
@@ -291,8 +289,7 @@
   "poof": {
     "subtitle": "subtitles.alchemia.poof",
     "sounds": [
-      "alchemia:legacy/poof1",
-      "alchemia:legacy/poof2"
+      "minecraft:random/fizz"
     ]
   },
   "spill": {

@@ -44,10 +44,6 @@ public record LegacyAsset(String target, List<Source> sources, Transform transfo
         return new LegacyAsset(target, List.copyOf(more), transform, model);
     }
 
-    public LegacyAsset five(String path) {
-        return from(LegacyEdition.FIVE, path);
-    }
-
     public LegacyAsset four(String path) {
         return from(LegacyEdition.FOUR, path);
     }
