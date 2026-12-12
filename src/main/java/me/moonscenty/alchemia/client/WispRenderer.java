@@ -14,14 +14,19 @@ import net.minecraft.client.renderer.entity.EntityRenderer;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
 import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.util.Mth;
 
 public class WispRenderer extends EntityRenderer<Wisp> {
-    private static final ResourceLocation HALO = Alchemia.id("textures/entity/node_halo.png");
+    private static final ResourceLocation WISP = Alchemia.id("textures/entity/wisp.png");
     private static final ResourceLocation SHEET = Alchemia.id("textures/misc/legacy_particles.png");
     private static final int FRAMES = 16;
+    private static final int WISP_CELLS = 4;
     private static final int SPARKLE_ROW = 5;
     private static final int SHEET_CELLS = 16;
-    private static final float SIZE = 0.75F;
+    private static final float MIDDLE = 0.45F;
+    private static final float WISP_SIZE = 1.0F;
+    private static final float SPARKLE_SIZE = 0.4F;
+    private static final float SPARKLE_SWAY = 0.1F;
 
     public WispRenderer(EntityRendererProvider.Context context) {
         super(context);
@@ -35,24 +40,32 @@ public class WispRenderer extends EntityRenderer<Wisp> {
         }
         int frame = wisp.tickCount % FRAMES;
         int colour = wisp.aspect() == null ? 0 : wisp.aspect().value().color();
+        if (wisp.hurtTime > 0) {
+            colour = 0xFF0000 | (int) (((colour >> 8) & 0xFF) * 255 / 300.0F) << 8
+                    | (int) ((colour & 0xFF) * 255 / 300.0F);
+        }
         pose.pushPose();
+        pose.translate(0.0F, MIDDLE, 0.0F);
         pose.mulPose(entityRenderDispatcher.cameraOrientation());
         Matrix4f matrix = pose.last().pose();
-        facing(buffers.getBuffer(LegacyRenderTypes.glow(HALO)), matrix, frame / (float) FRAMES,
-                (frame + 1) / (float) FRAMES, 0.0F, 1.0F, colour);
+        float column = (frame % WISP_CELLS) / (float) WISP_CELLS;
+        float line = (frame / WISP_CELLS) / (float) WISP_CELLS;
+        facing(buffers.getBuffer(LegacyRenderTypes.glow(WISP)), matrix, WISP_SIZE, column,
+                column + 1.0F / WISP_CELLS, line, line + 1.0F / WISP_CELLS, colour);
         float row = SPARKLE_ROW / (float) SHEET_CELLS;
-        facing(buffers.getBuffer(LegacyRenderTypes.glow(SHEET)), matrix, frame / (float) SHEET_CELLS,
+        float sparkle = SPARKLE_SIZE + Mth.sin((wisp.tickCount + partial) / 10.0F) * SPARKLE_SWAY;
+        facing(buffers.getBuffer(LegacyRenderTypes.glow(SHEET)), matrix, sparkle, frame / (float) SHEET_CELLS,
                 (frame + 1) / (float) SHEET_CELLS, row, row + 1.0F / SHEET_CELLS, 0xFFFFFF);
         pose.popPose();
         super.render(wisp, yaw, partial, pose, buffers, light);
     }
 
-    private static void facing(VertexConsumer into, Matrix4f matrix, float u0, float u1, float v0, float v1,
-            int colour) {
-        corner(into, matrix, -SIZE, -SIZE, u0, v1, colour);
-        corner(into, matrix, SIZE, -SIZE, u1, v1, colour);
-        corner(into, matrix, SIZE, SIZE, u1, v0, colour);
-        corner(into, matrix, -SIZE, SIZE, u0, v0, colour);
+    private static void facing(VertexConsumer into, Matrix4f matrix, float size, float u0, float u1, float v0,
+            float v1, int colour) {
+        corner(into, matrix, -size, -size, u0, v1, colour);
+        corner(into, matrix, size, -size, u1, v1, colour);
+        corner(into, matrix, size, size, u1, v0, colour);
+        corner(into, matrix, -size, size, u0, v0, colour);
     }
 
     private static void corner(VertexConsumer into, Matrix4f matrix, float x, float y, float u, float v, int colour) {
@@ -62,6 +75,6 @@ public class WispRenderer extends EntityRenderer<Wisp> {
 
     @Override
     public ResourceLocation getTextureLocation(Wisp wisp) {
-        return HALO;
+        return WISP;
     }
 }

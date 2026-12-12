@@ -1403,11 +1403,22 @@ python tools/remap_tiny.py legacymappings/mappings tc4/decompiled/thaumcraft tc4
   - TC4에 같은 그림이 있으면 이름이 달라도 옮겼다(예: 연구 분류 아이콘 `misc/r_*`, 장신구 `bauble_*`·`runic_*`, Eldritch Eye·Runed Tablet·Primordial Pearl은 `eldritch_object*`, 고대 돌은 `es_*`·`er_*`).
   - Pech는 TC4 모델이 사람 뼈대가 아니라 제 필드(`Head`, `Body` …)를 쓰므로 그 필드를 읽는다. Research Table의 두루마리는 TC4처럼 `restable2` 시트로 그린다. Thaumonomicon의 덧그림 층은 TC4에 없어 뺐다. `poof`는 바닐라 `random/fizz`(TC4도 그 소리), `scan`은 소리가 없다.
   - TC4에 없는 것 131개(그림 91, 모델 40)는 `LegacyAssets.withoutFour`에 출처 없이 적었다. 게임에서는 빠진 그림·모델로 보인다.
+  - **TC4 소스로 하나씩 대조** (2026-12-13): 아이템 그림은 등록 클래스·메타·`en_US.lang` 이름으로, 블록은 `getIcon`(면·메타)으로, 모델 시트·GUI는 그 파일을 묶는 렌더러·화면으로, 잘라 쓰는 시트는 TC4가 쓰는 칸으로 맞춰 봤다. 바로잡은 것:
+    - Phial 내용물은 `essence`(`phialoverlay`는 jar에만 있고 쓰이지 않음). Amber Block 윗면은 `amberblock_top`.
+    - Void Robe 아이템은 TC4에서 염색되는 쪽이 `…over` 파일이라 밑그림·덧그림을 맞바꿨다.
+    - 파편 색은 상 색이 아니라 `BlockCustomOreItem.colors`. Silverwood Leaves는 `0x889AAA`를 곱한다.
+    - `nodes.png`: TC4에는 후광(25줄)이 없어 노드 후광을 뺐다. 종류 줄은 TC4와 같은 순서이고, 섞기는 TC4대로 DARK·TAINTED만 반투명, HUNGRY는 0.75배.
+    - Wisp는 TC4처럼 `misc/wisp.png` 4×4 프레임 + 파티클 5줄, 몸 가운데(+0.45)에 그린다. 원본은 프레임 크기 필드를 0으로 둔 채 나눠 UV가 깨져 있었는데, 의도대로 4×4로 그린다.
+    - Fortress 투구·다리는 TC4처럼 0.5 모델(`FORTRESS_ARMOUR_LOWER`).
+    - 맞는 것으로 확인: 효과 아이콘 9칸, Arcane Stone(메타 6 `pedestal_top`, 7 `arcane_stone`), Ancient Stone·Rock·Eldritch 돌 그림, 연금 화로·받침대·스파 면, 장신구·자원·장비 아이콘 전부, 모델 생성자 인자(Taintacle 10/6/14, Cube 0/32, 갑옷 1.0/0.5).
 - [ ] **2단계: 빈 것 채우기**
   - TC5 JSON 블록 모양을 쓰던 블록(Research Table, Arcane Workbench, Crucible, 받침대, 양초, 램프, Arcane Ear, Focal Manipulator, Infernal Furnace, Mnemonic Matrix, 탁자, 제련로 보조 장치 등): TC4 렌더러·블록 그림(`lamp_side/top`, `arcaneear*`, `crucible1~6`, `pipe_*`, `pedestal_*`, `metalbase` …)을 보고 우리 JSON을 새로 짓는다.
   - TC4가 코드로 그리던 것: 밸브 고리(밸브 그림을 두께 있게, 지금은 막대만 그린다), Research Table 몸체(TC4는 두 칸짜리라 지금은 잉크병·두루마리만), 완드·지팡이·관·결정 메시.
   - TC4에 없는 TC5 기능의 그림: 골렘·봉인·포탑·노드 자석·Aura Totem·Pattern Crafter·Dioptra·Levitator·Redstone Relay·Water Jug·Recharge Pedestal, 놋쇠·판·톱니, 양고기·토끼 조각, 화려한 장신구, Verdant Heart, 깃발 아이템, 오염 통나무·바위·성장·구체·간헐천, 타우미움·공허 제련로, 고대·엘드리치 주입 행렬과 기둥, Eldritch Lock, 번개 고리, 상 3종(aversio, praemunio, desiderium), 포커스 3종(builder, grapple, shard)과 업그레이드 2종(persistent, sticky). 게임플레이를 TC4로 옮기며 없앨지 남길지 정한다.
-  - 배치가 TC5와 다른 시트: Research Table 화면(`guiresearchtable2`), 연구 목록(`gui_research`), `hud`, `nodes`, `particles`·`particles2`, 주입 행렬. 화면에서 보고 좌표를 맞춘다.
+  - 배치가 TC5와 다른 시트: Research Table 화면(`guiresearchtable2`), 연구 목록(`gui_research`), `hud`, 주입 행렬. 화면에서 보고 좌표를 맞춘다.
+  - `particles2.png`: TC4는 위 12줄만 있고 TC5가 그 아래를 새로 그렸다. 그 칸을 쓰는 효과는 지금 빈 칸을 그린다 — Aura 연기(`AuraEffects`), Crucible 거품 셋(`CrucibleEffects`), 교단 연기(`CultEffects`), 오염(`TaintEffects`), Golem(`GolemEffects`). TC4에서 같은 자리에 쓰던 효과를 찾아 옮긴다. `particles.png`는 Golem이 쓰는 13~15칸만 다르다.
+  - `nodes.png` 7줄(ASTRAL)은 TC4에 없다.
+  - 동작 차이: Ancient Rock은 TC4가 위치로 2×2를 깐다(지금은 무작위). Greatwood 잎은 TC4가 바이옴 잎 색을 섞는다(지금은 기본 잎 색). Runed Stone은 `es_5~es_8` 넷 중 하나(지금은 셋). Eldritch Lock은 앞면 `deco_2`·나머지 `deco_3`. 결정은 파편과 같은 `BlockCustomOreItem.colors`를 쓴다.
 
 ## 미결 사항
 

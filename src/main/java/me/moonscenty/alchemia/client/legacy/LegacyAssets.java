@@ -4,9 +4,7 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
-import java.util.function.Supplier;
 
-import me.moonscenty.alchemia.aspect.Aspect;
 import me.moonscenty.alchemia.aura.node.NodeType;
 import me.moonscenty.alchemia.registry.ModAspects;
 import me.moonscenty.alchemia.wand.FocusUpgrade;
@@ -14,11 +12,21 @@ import me.moonscenty.alchemia.wand.FocusUpgrade;
 public final class LegacyAssets {
     // ColorizerFoliage.getFoliageColorBasic()
     private static final int FOLIAGE = 0x48B518;
+    // BlockMagicalLeaves.colorMultiplier
+    private static final int SILVERWOOD = 0x889AAA;
+    // BlockCustomOreItem.colors
+    private static final int AIR_SHARD = 0xFFFF7E;
+    private static final int FIRE_SHARD = 0xFF3C01;
+    private static final int WATER_SHARD = 0x0090FF;
+    private static final int EARTH_SHARD = 0x00A000;
+    private static final int ORDER_SHARD = 0xEECCFF;
+    private static final int ENTROPY_SHARD = 0x555577;
     private static final int EFFECT_CELL = 18;
     private static final int EFFECT_TOP = 198;
     private static final int NODE_CELL = 64;
 
     public static final String FORTRESS_ARMOUR = "fortress_armour";
+    public static final String FORTRESS_ARMOUR_LOWER = "fortress_armour_lower";
 
     public static final String ROBE = "robe";
     public static final String ROBE_SKIRT = "robe_skirt";
@@ -90,6 +98,7 @@ public final class LegacyAssets {
 
     public static final Map<String, List<LegacyModelSource>> MODELS = Map.ofEntries(
             model(FORTRESS_ARMOUR, "gear/ModelFortressArmor", "(F)V", 1.0F),
+            model(FORTRESS_ARMOUR_LOWER, "gear/ModelFortressArmor", "(F)V", 0.5F),
             model(ROBE, "gear/ModelRobe", "(F)V", 1.0F),
             model(ROBE_SKIRT, "gear/ModelRobe", "(F)V", 0.5F),
             model(VALVE, "ModelTubeValve", "()V"),
@@ -226,8 +235,7 @@ public final class LegacyAssets {
 
         all.add(LegacyAsset.of("textures/entity/node_core.png").four("textures/misc/nodes.png")
                 .cropped(0, 0, 32 * NODE_CELL, NODE_CELL));
-        all.add(LegacyAsset.of("textures/entity/node_halo.png").four("textures/misc/nodes.png")
-                .cropped(0, 25 * NODE_CELL, 16 * NODE_CELL, NODE_CELL));
+        all.add(LegacyAsset.of("textures/entity/wisp.png").four("textures/misc/wisp.png"));
         all.add(LegacyAsset.of("textures/entity/node_types.png").four("textures/misc/nodes.png")
                 .cropped(0, NODE_CELL, 32 * NODE_CELL, NodeType.values().length * NODE_CELL));
         all.add(LegacyAsset.of("textures/entity/node_bubble.png").four("textures/misc/node_bubble.png"));
@@ -341,7 +349,7 @@ public final class LegacyAssets {
         all.add(item("jar_label", "label"));
         all.add(item("jar_label_overlay", "label_over"));
         all.add(item("phial", "phial"));
-        all.add(item("phial_contents", "phialoverlay"));
+        all.add(item("phial_contents", "essence"));
         all.add(item("void_seed", "voidseed"));
         all.add(item("void_ingot", "voidingot"));
         all.add(item("void_nugget", "nuggetvoid"));
@@ -537,10 +545,11 @@ public final class LegacyAssets {
         all.add(item("cloth_boots", "clothboots"));
         all.add(item("cloth_boots_overlay", "clothbootsover"));
         all.add(item("void_robe_helm", "voidrobehelm"));
-        all.add(item("void_robe_chest", "voidrobechest"));
-        all.add(item("void_robe_chest_overlay", "voidrobechestover"));
-        all.add(item("void_robe_legs", "voidrobelegs"));
-        all.add(item("void_robe_legs_overlay", "voidrobelegsover"));
+        // the original's dyed pass is the file named "over"
+        all.add(item("void_robe_chest", "voidrobechestover"));
+        all.add(item("void_robe_chest_overlay", "voidrobechest"));
+        all.add(item("void_robe_legs", "voidrobelegsover"));
+        all.add(item("void_robe_legs_overlay", "voidrobelegs"));
     }
 
     private static void metalGear(List<LegacyAsset> all, String ours, String original) {
@@ -654,12 +663,12 @@ public final class LegacyAssets {
         all.add(item("copper_cluster", "clustercopper"));
         all.add(item("cinnabar_cluster", "clustercinnabar"));
 
-        all.add(shard("air", ModAspects.AIR));
-        all.add(shard("fire", ModAspects.FIRE));
-        all.add(shard("water", ModAspects.WATER));
-        all.add(shard("earth", ModAspects.EARTH));
-        all.add(shard("order", ModAspects.ORDER));
-        all.add(shard("entropy", ModAspects.ENTROPY));
+        all.add(shard("air", AIR_SHARD));
+        all.add(shard("fire", FIRE_SHARD));
+        all.add(shard("water", WATER_SHARD));
+        all.add(shard("earth", EARTH_SHARD));
+        all.add(shard("order", ORDER_SHARD));
+        all.add(shard("entropy", ENTROPY_SHARD));
         all.add(item("flux_shard", "shard_balanced").tinted(() -> ModAspects.FLUX.get().color()));
         all.add(item("balanced_shard", "shard_balanced"));
 
@@ -679,7 +688,7 @@ public final class LegacyAssets {
         all.add(block("silverwood_log_top", "silverwoodtop"));
         all.add(block("silverwood_planks", "planks_silverwood"));
         all.add(block("silverwood_sapling", "silverwoodsapling"));
-        all.add(block("silverwood_leaves", "silverwoodleaves"));
+        all.add(block("silverwood_leaves", "silverwoodleaves").tinted(SILVERWOOD));
 
         all.add(block("shimmerleaf", "shimmerleaf"));
         all.add(block("ethereal_bloom", "purifier_seed"));
@@ -692,7 +701,7 @@ public final class LegacyAssets {
         all.add(block("vishroom", "manashroom"));
 
         all.add(block("amber_block", "amberblock"));
-        all.add(block("amber_block_top", "amberblock"));
+        all.add(block("amber_block_top", "amberblock_top"));
         all.add(block("amber_bricks", "amberbrick"));
         all.add(block("arcane_stone", "pedestal_top"));
         all.add(block("arcane_stone_2", "pedestal_top"));
@@ -752,8 +761,8 @@ public final class LegacyAssets {
         }
     }
 
-    private static LegacyAsset shard(String name, Supplier<Aspect> aspect) {
-        return item(name + "_shard", "shard").tinted(() -> aspect.get().color());
+    private static LegacyAsset shard(String name, int colour) {
+        return item(name + "_shard", "shard").tinted(colour);
     }
 
     private static LegacyAsset item(String target, String original) {

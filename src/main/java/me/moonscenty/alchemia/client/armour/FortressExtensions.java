@@ -24,6 +24,7 @@ public class FortressExtensions implements IClientItemExtensions {
     public static final FortressExtensions INSTANCE = new FortressExtensions();
 
     private final LegacyArmourModel model = new LegacyArmourModel(LegacyAssets.FORTRESS_ARMOUR);
+    private final LegacyArmourModel lower = new LegacyArmourModel(LegacyAssets.FORTRESS_ARMOUR_LOWER);
 
     private FortressExtensions() {
     }
@@ -31,7 +32,8 @@ public class FortressExtensions implements IClientItemExtensions {
     @Override
     public HumanoidModel<?> getHumanoidArmorModel(LivingEntity wearer, ItemStack stack, EquipmentSlot slot,
             HumanoidModel<?> flat) {
-        Optional<LegacyArmourModel.Worn> fortress = model.get();
+        Optional<LegacyArmourModel.Worn> fortress = (slot == EquipmentSlot.CHEST || slot == EquipmentSlot.FEET
+                ? model : lower).get();
         if (fortress.isEmpty()) {
             return flat;
         }

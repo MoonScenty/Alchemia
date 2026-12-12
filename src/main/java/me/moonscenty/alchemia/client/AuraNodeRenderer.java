@@ -26,21 +26,16 @@ import net.minecraft.util.Mth;
 
 public class AuraNodeRenderer extends EntityRenderer<AuraNode> {
     private static final ResourceLocation CORE = Alchemia.id("textures/entity/node_core.png");
-    private static final ResourceLocation HALO = Alchemia.id("textures/entity/node_halo.png");
     private static final ResourceLocation TAG_BACK = Alchemia.id("textures/aspect/background.png");
     private static final ResourceLocation UNKNOWN = Alchemia.id("textures/aspect/unknown.png");
     private static final ResourceLocation TYPES = Alchemia.id("textures/entity/node_types.png");
     private static final int CORE_FRAMES = 32;
-    private static final int HALO_FRAMES = 16;
     private static final float CORE_ALPHA = 0.75F;
-    private static final float HALO_ALPHA = 0.9F;
-    private static final float HALO_SIZE = 0.7F;
     private static final float TYPE_SIZE = 1.0F / 3.0F;
+    private static final float HUNGRY_SIZE = 0.75F;
 
     private static final float LEAST = 0.15F;
     private static final float PER_SIZE = AuraGeneration.BASE * 1.5F;
-    private static final float BEAT_DEPTH = 0.2F;
-    private static final float BEAT_LENGTH = 8.0F;
 
     private static final double LABEL_WITHIN = 30.0;
     private static final double LABEL_FADE = 25.0;
@@ -77,7 +72,6 @@ public class AuraNodeRenderer extends EntityRenderer<AuraNode> {
         Holder<Aspect> aspect = node.aspect();
         int colour = aspect == null ? 0x888888 : aspect.value().color();
         float size = LEAST + node.getSize() / PER_SIZE;
-        float age = node.tickCount + partialTick;
 
         pose.pushPose();
         pose.mulPose(entityRenderDispatcher.cameraOrientation());
@@ -85,14 +79,12 @@ public class AuraNodeRenderer extends EntityRenderer<AuraNode> {
         int frame = node.tickCount % CORE_FRAMES;
         drawFacing(pose, buffers, LegacyRenderTypes.glow(CORE), frame, CORE_FRAMES, 0, 1, size, colour,
                 CORE_ALPHA * clarity);
-        float beat = 1.0F - Mth.sin(age / BEAT_LENGTH) * BEAT_DEPTH;
-        drawFacing(pose, buffers, LegacyRenderTypes.glow(HALO), node.tickCount % HALO_FRAMES, HALO_FRAMES, 0, 1,
-                size * beat * HALO_SIZE, colour, HALO_ALPHA * clarity);
         NodeType type = node.type();
-        RenderType kind = type == NodeType.HUNGRY ? RenderType.entityTranslucent(TYPES)
+        RenderType kind = type == NodeType.DARK || type == NodeType.TAINTED ? RenderType.entityTranslucent(TYPES)
                 : LegacyRenderTypes.glow(TYPES);
+        float typeSize = size * TYPE_SIZE * (type == NodeType.HUNGRY ? HUNGRY_SIZE : 1.0F);
         drawFacing(pose, buffers, kind, frame, CORE_FRAMES, type.ordinal(), NodeType.values().length,
-                size * TYPE_SIZE, 0xFFFFFF, clarity);
+                typeSize, 0xFFFFFF, clarity);
 
         pose.popPose();
 
