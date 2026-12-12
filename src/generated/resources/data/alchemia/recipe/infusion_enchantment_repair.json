@@ -1,21 +1,19 @@
 {
   "type": "alchemia:infusion",
   "central": {
-    "tag": "minecraft:pickaxes"
+    "tag": "alchemia:enchantable/repair"
   },
-  "enchants": "refining",
+  "enchants": "alchemia:repair",
   "essentia": {
-    "alchemia:ordo": 16,
-    "alchemia:permutatio": 12
+    "alchemia:fabrico": 10,
+    "alchemia:ordo": 10,
+    "alchemia:praecantatio": 8
   },
   "instability": 4,
   "research": "alchemia:infusion_enchantment",
   "ring": [
     {
-      "item": "alchemia:knowledge_fragment"
-    },
-    {
-      "item": "minecraft:enchanted_book"
+      "item": "minecraft:anvil"
     },
     {
       "item": "alchemia:salis_mundus"

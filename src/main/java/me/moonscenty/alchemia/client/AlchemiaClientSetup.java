@@ -16,7 +16,6 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import me.moonscenty.alchemia.block.entity.JarBlockEntity;
 import me.moonscenty.alchemia.client.particle.EssenceParticle;
-import me.moonscenty.alchemia.client.particle.MarkParticle;
 import me.moonscenty.alchemia.client.particle.SparkleParticle;
 import me.moonscenty.alchemia.registry.ModBlocks;
 import me.moonscenty.alchemia.Alchemia;
@@ -252,7 +251,6 @@ public class AlchemiaClientSetup {
         // legacy particles draw straight off their sheets, so there are no sprites to register
         event.registerSpecial(ModParticles.SPARKLE.get(), new SparkleParticle.Maker());
         event.registerSpecial(ModParticles.ESSENCE.get(), new EssenceParticle.Maker());
-        event.registerSpecial(ModParticles.MARK.get(), new MarkParticle.Maker());
     }
 
     @SubscribeEvent
@@ -280,6 +278,7 @@ public class AlchemiaClientSetup {
         event.registerBlockEntityRenderer(ModBlockEntities.ELDRITCH_LOCK.get(), EldritchLockRenderer::new);
         event.registerBlockEntityRenderer(ModBlockEntities.CRAB_SPAWNER.get(), CrabSpawnerRenderer::new);
         event.registerEntityRenderer(ModEntities.AURA_NODE.get(), AuraNodeRenderer::new);
+        event.registerEntityRenderer(ModEntities.FOLLOWING_ITEM.get(), net.minecraft.client.renderer.entity.ItemEntityRenderer::new);
         event.registerEntityRenderer(ModEntities.PRIMAL_ARROW.get(), PrimalArrowRenderer::new);
         event.registerEntityRenderer(ModEntities.ALUMENTUM.get(),
                 net.minecraft.client.renderer.entity.NoopRenderer::new);

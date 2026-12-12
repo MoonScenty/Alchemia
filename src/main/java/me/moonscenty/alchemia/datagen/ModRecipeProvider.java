@@ -9,7 +9,6 @@ import me.moonscenty.alchemia.Alchemia;
 import me.moonscenty.alchemia.crafting.ArcaneShapedRecipe;
 import me.moonscenty.alchemia.crafting.ArcaneShapelessRecipe;
 import me.moonscenty.alchemia.crafting.InfusionRecipe;
-import me.moonscenty.alchemia.enchantment.InfusionEnchantment;
 import me.moonscenty.alchemia.crafting.LabelRecipe;
 import me.moonscenty.alchemia.crafting.CrucibleRecipe;
 import me.moonscenty.alchemia.aspect.AspectList;
@@ -38,6 +37,7 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.tags.ItemTags;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.item.Item;
+import net.minecraft.world.item.enchantment.Enchantments;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.block.Blocks;
@@ -815,48 +815,95 @@ public class ModRecipeProvider extends RecipeProvider {
                 "elemental_tools");
     }
 
+    // original's ConfigRecipes.initializeInfusionEnchantmentRecipes; every ring also takes a Salis Mundus
     private void enchantments(RecipeOutput output) {
-        enchantment(output, InfusionEnchantment.COLLECTOR,
-                AspectList.of(ModAspects.GREED, 16).add(ModAspects.WATER, 24),
-                List.of(Ingredient.of(ModItems.KNOWLEDGE_FRAGMENT),
-                        Ingredient.of(Items.ENCHANTED_BOOK), Ingredient.of(Items.LEAD)));
-        enchantment(output, InfusionEnchantment.DESTRUCTIVE,
-                AspectList.of(ModAspects.WEAPON, 48).add(ModAspects.ENTROPY, 64),
-                List.of(Ingredient.of(ModItems.KNOWLEDGE_FRAGMENT),
-                        Ingredient.of(Items.ENCHANTED_BOOK), Ingredient.of(Items.TNT)));
-        enchantment(output, InfusionEnchantment.BURROWING,
-                AspectList.of(ModAspects.SENSES, 24).add(ModAspects.EARTH, 32),
-                List.of(Ingredient.of(ModItems.KNOWLEDGE_FRAGMENT),
-                        Ingredient.of(Items.ENCHANTED_BOOK), Ingredient.of(Items.RABBIT_FOOT)));
-        enchantment(output, InfusionEnchantment.REFINING,
-                AspectList.of(ModAspects.ORDER, 16).add(ModAspects.EXCHANGE, 12),
-                List.of(Ingredient.of(ModItems.KNOWLEDGE_FRAGMENT),
-                        Ingredient.of(Items.ENCHANTED_BOOK), Ingredient.of(ModItems.SALIS_MUNDUS)));
-        enchantment(output, InfusionEnchantment.SOUNDING,
-                AspectList.of(ModAspects.SENSES, 8).add(ModAspects.FIRE, 12),
-                List.of(Ingredient.of(ModItems.KNOWLEDGE_FRAGMENT),
-                        Ingredient.of(Items.ENCHANTED_BOOK), Ingredient.of(Items.MAP)));
-        enchantment(output, InfusionEnchantment.ARCING,
-                AspectList.of(ModAspects.ENERGY, 8).add(ModAspects.AIR, 12),
-                List.of(Ingredient.of(ModItems.KNOWLEDGE_FRAGMENT),
-                        Ingredient.of(Items.ENCHANTED_BOOK), Ingredient.of(Items.REDSTONE_BLOCK)));
-        enchantment(output, InfusionEnchantment.ESSENCE,
-                AspectList.of(ModAspects.BEAST, 8).add(ModAspects.TAINT, 12),
-                List.of(Ingredient.of(ModItems.KNOWLEDGE_FRAGMENT),
-                        Ingredient.of(Items.ENCHANTED_BOOK), Ingredient.of(ModItems.CRYSTALLIZED_ESSENCE)));
+        enchantment(output, me.moonscenty.alchemia.enchantment.ModEnchantments.REPAIR,
+                ModTags.Items.REPAIR_ENCHANTABLE, 4,
+                AspectList.of(ModAspects.MAGIC, 8).add(ModAspects.CRAFT, 10).add(ModAspects.ORDER, 10),
+                Items.ANVIL);
+        enchantment(output, me.moonscenty.alchemia.enchantment.ModEnchantments.HASTE,
+                ModTags.Items.HASTE_ENCHANTABLE, 3,
+                AspectList.of(ModAspects.MAGIC, 4).add(ModAspects.TRAVEL, 8).add(ModAspects.FLIGHT, 8),
+                ModBlocks.NITOR);
+        enchantment(output, Enchantments.PROTECTION, ItemTags.ARMOR_ENCHANTABLE, 1,
+                AspectList.of(ModAspects.MAGIC, 4).add(ModAspects.ARMOR, 8), Items.IRON_INGOT);
+        enchantment(output, Enchantments.FIRE_PROTECTION, ItemTags.ARMOR_ENCHANTABLE, 1,
+                AspectList.of(ModAspects.MAGIC, 4).add(ModAspects.ARMOR, 4).add(ModAspects.FIRE, 4),
+                Items.IRON_INGOT, Items.MAGMA_CREAM);
+        enchantment(output, Enchantments.BLAST_PROTECTION, ItemTags.ARMOR_ENCHANTABLE, 1,
+                AspectList.of(ModAspects.MAGIC, 4).add(ModAspects.ARMOR, 4).add(ModAspects.ENTROPY, 4),
+                Items.IRON_INGOT, Items.GUNPOWDER);
+        enchantment(output, Enchantments.PROJECTILE_PROTECTION, ItemTags.ARMOR_ENCHANTABLE, 1,
+                AspectList.of(ModAspects.MAGIC, 4).add(ModAspects.ARMOR, 4).add(ModAspects.FLIGHT, 4),
+                Items.IRON_INGOT, Items.ARROW);
+        enchantment(output, Enchantments.FEATHER_FALLING, ItemTags.FOOT_ARMOR_ENCHANTABLE, 1,
+                AspectList.of(ModAspects.MAGIC, 4).add(ModAspects.AIR, 4).add(ModAspects.FLIGHT, 4),
+                Items.FEATHER);
+        enchantment(output, Enchantments.RESPIRATION, ItemTags.HEAD_ARMOR_ENCHANTABLE, 2,
+                AspectList.of(ModAspects.MAGIC, 4).add(ModAspects.AIR, 8).add(ModAspects.WATER, 8),
+                Items.SUGAR_CANE);
+        enchantment(output, Enchantments.AQUA_AFFINITY, ItemTags.HEAD_ARMOR_ENCHANTABLE, 2,
+                AspectList.of(ModAspects.MAGIC, 4).add(ModAspects.MOTION, 8).add(ModAspects.WATER, 8),
+                Items.SUGAR_CANE, Items.SLIME_BALL);
+        enchantment(output, Enchantments.THORNS, ItemTags.ARMOR_ENCHANTABLE, 2,
+                AspectList.of(ModAspects.MAGIC, 4).add(ModAspects.WEAPON, 8).add(ModAspects.PLANT, 8),
+                Items.DEAD_BUSH, Items.QUARTZ);
+        enchantment(output, Enchantments.SHARPNESS, ItemTags.SHARP_WEAPON_ENCHANTABLE, 2,
+                AspectList.of(ModAspects.MAGIC, 4).add(ModAspects.WEAPON, 8), Items.IRON_SWORD);
+        enchantment(output, Enchantments.SMITE, ItemTags.WEAPON_ENCHANTABLE, 2,
+                AspectList.of(ModAspects.MAGIC, 4).add(ModAspects.WEAPON, 4).add(ModAspects.UNDEAD, 4),
+                Items.IRON_SWORD, Items.GLOWSTONE_DUST);
+        enchantment(output, Enchantments.BANE_OF_ARTHROPODS, ItemTags.WEAPON_ENCHANTABLE, 2,
+                AspectList.of(ModAspects.MAGIC, 4).add(ModAspects.WEAPON, 4).add(ModAspects.BEAST, 4),
+                Items.IRON_SWORD, ModItems.AMBER);
+        enchantment(output, Enchantments.KNOCKBACK, ItemTags.SWORD_ENCHANTABLE, 1,
+                AspectList.of(ModAspects.MAGIC, 4).add(ModAspects.WEAPON, 3).add(ModAspects.MOTION, 3),
+                Items.PISTON);
+        enchantment(output, Enchantments.FIRE_ASPECT, ItemTags.FIRE_ASPECT_ENCHANTABLE, 3,
+                AspectList.of(ModAspects.MAGIC, 4).add(ModAspects.WEAPON, 4).add(ModAspects.FIRE, 8),
+                Items.IRON_SWORD, Items.BLAZE_POWDER);
+        enchantment(output, Enchantments.LOOTING, ItemTags.SWORD_ENCHANTABLE, 3,
+                AspectList.of(ModAspects.MAGIC, 4).add(ModAspects.WEAPON, 4).add(ModAspects.GREED, 8),
+                Items.IRON_SWORD, Items.DIAMOND);
+        enchantment(output, Enchantments.EFFICIENCY, ItemTags.MINING_ENCHANTABLE, 2,
+                AspectList.of(ModAspects.MAGIC, 4).add(ModAspects.TOOL, 4).add(ModAspects.ORDER, 4),
+                Items.IRON_PICKAXE);
+        enchantment(output, Enchantments.SILK_TOUCH, ItemTags.MINING_LOOT_ENCHANTABLE, 5,
+                AspectList.of(ModAspects.MAGIC, 16).add(ModAspects.TOOL, 16).add(ModAspects.ORDER, 16)
+                        .add(ModAspects.HARVEST, 16).add(ModAspects.MINE, 16),
+                Items.IRON_PICKAXE, Items.COBWEB);
+        enchantment(output, Enchantments.UNBREAKING, ItemTags.DURABILITY_ENCHANTABLE, 2,
+                AspectList.of(ModAspects.MAGIC, 4).add(ModAspects.TOOL, 4).add(ModAspects.ORDER, 8),
+                Items.IRON_PICKAXE, Items.OBSIDIAN);
+        enchantment(output, Enchantments.FORTUNE, ItemTags.MINING_LOOT_ENCHANTABLE, 3,
+                AspectList.of(ModAspects.MAGIC, 4).add(ModAspects.TOOL, 4).add(ModAspects.GREED, 8),
+                Items.IRON_PICKAXE, Items.DIAMOND);
+        enchantment(output, Enchantments.POWER, ItemTags.BOW_ENCHANTABLE, 2,
+                AspectList.of(ModAspects.MAGIC, 4).add(ModAspects.WEAPON, 8), Items.BOW);
+        enchantment(output, Enchantments.PUNCH, ItemTags.BOW_ENCHANTABLE, 2,
+                AspectList.of(ModAspects.MAGIC, 4).add(ModAspects.WEAPON, 3).add(ModAspects.MOTION, 3),
+                Items.PISTON);
+        enchantment(output, Enchantments.FLAME, ItemTags.BOW_ENCHANTABLE, 3,
+                AspectList.of(ModAspects.MAGIC, 4).add(ModAspects.WEAPON, 4).add(ModAspects.FIRE, 8),
+                Items.BOW, Items.BLAZE_POWDER);
+        enchantment(output, Enchantments.INFINITY, ItemTags.BOW_ENCHANTABLE, 5,
+                AspectList.of(ModAspects.MAGIC, 8).add(ModAspects.WEAPON, 16).add(ModAspects.VOID, 16)
+                        .add(ModAspects.EXCHANGE, 16),
+                Items.BOW, Items.ARROW);
     }
 
-    private void enchantment(RecipeOutput output, InfusionEnchantment which, AspectList essentia,
-            List<Ingredient> ring) {
-        String name = "infusion_enchantment_" + which.getSerializedName();
-        Ingredient takes = net.neoforged.neoforge.common.crafting.CompoundIngredient.of(
-                which.goesOn().stream().map(Ingredient::of).toArray(Ingredient[]::new));
-        output.accept(Alchemia.id(name), new InfusionRecipe(takes, ring, ItemStack.EMPTY, essentia,
-                INFUSION_ENCHANTMENT_INSTABILITY, Optional.of(Alchemia.id("infusion_enchantment")),
-                Optional.of(which)), null);
+    private void enchantment(RecipeOutput output, net.minecraft.resources.ResourceKey<
+            net.minecraft.world.item.enchantment.Enchantment> which, TagKey<Item> takes, int instability,
+            AspectList essentia, net.minecraft.world.level.ItemLike... ring) {
+        List<Ingredient> wanted = new java.util.ArrayList<>();
+        for (var item : ring) {
+            wanted.add(Ingredient.of(item));
+        }
+        wanted.add(Ingredient.of(ModItems.SALIS_MUNDUS));
+        output.accept(Alchemia.id("infusion_enchantment_" + which.location().getPath()),
+                new InfusionRecipe(Ingredient.of(takes), wanted, ItemStack.EMPTY, essentia, instability,
+                        Optional.of(Alchemia.id("infusion_enchantment")), Optional.of(which)), null);
     }
-
-    private static final int INFUSION_ENCHANTMENT_INSTABILITY = 4;
 
     private static List<Ingredient> salis(int many) {
         return java.util.Collections.nCopies(many, Ingredient.of(ModItems.SALIS_MUNDUS));

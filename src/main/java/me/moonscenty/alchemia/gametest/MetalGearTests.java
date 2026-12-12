@@ -1,7 +1,6 @@
 package me.moonscenty.alchemia.gametest;
 
 import me.moonscenty.alchemia.Alchemia;
-import me.moonscenty.alchemia.enchantment.InfusionEnchantment;
 import me.moonscenty.alchemia.registry.ModItems;
 import net.minecraft.core.BlockPos;
 import net.minecraft.gametest.framework.GameTest;
@@ -30,10 +29,12 @@ public class MetalGearTests {
         helper.assertTrue(new ItemStack(ModItems.METAL_ARMOUR.get("void_helmet").get()).is(ItemTags.HEAD_ARMOR),
                 "and a helmet is worn on the head");
 
-        helper.assertTrue(InfusionEnchantment.DESTRUCTIVE.fits(tool("thaumium_pickaxe")),
-                "so an altar will work destructive into it");
-        helper.assertTrue(InfusionEnchantment.ESSENCE.fits(tool("void_sword")),
-                "and essence into the sword");
+        var enchantments = helper.getLevel().registryAccess()
+                .registryOrThrow(net.minecraft.core.registries.Registries.ENCHANTMENT);
+        helper.assertTrue(enchantments.getHolderOrThrow(net.minecraft.world.item.enchantment.Enchantments.FORTUNE)
+                .value().canEnchant(tool("thaumium_pickaxe")), "so an altar will work fortune into it");
+        helper.assertTrue(enchantments.getHolderOrThrow(net.minecraft.world.item.enchantment.Enchantments.SHARPNESS)
+                .value().canEnchant(tool("void_sword")), "and sharpness into the sword");
         helper.succeed();
     }
 

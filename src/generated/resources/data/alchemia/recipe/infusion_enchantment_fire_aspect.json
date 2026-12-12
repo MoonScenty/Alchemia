@@ -1,0 +1,25 @@
+{
+  "type": "alchemia:infusion",
+  "central": {
+    "tag": "minecraft:enchantable/fire_aspect"
+  },
+  "enchants": "minecraft:fire_aspect",
+  "essentia": {
+    "alchemia:ignis": 8,
+    "alchemia:praecantatio": 4,
+    "alchemia:telum": 4
+  },
+  "instability": 3,
+  "research": "alchemia:infusion_enchantment",
+  "ring": [
+    {
+      "item": "minecraft:iron_sword"
+    },
+    {
+      "item": "minecraft:blaze_powder"
+    },
+    {
+      "item": "alchemia:salis_mundus"
+    }
+  ]
+}

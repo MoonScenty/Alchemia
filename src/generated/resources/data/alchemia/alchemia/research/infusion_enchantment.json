@@ -10,35 +10,103 @@
     },
     {
       "type": "recipe",
-      "recipe": "alchemia:infusion_enchantment_collector"
+      "recipe": "alchemia:infusion_enchantment_repair"
     },
     {
       "type": "recipe",
-      "recipe": "alchemia:infusion_enchantment_destructive"
+      "recipe": "alchemia:infusion_enchantment_haste"
     },
     {
       "type": "recipe",
-      "recipe": "alchemia:infusion_enchantment_burrowing"
+      "recipe": "alchemia:infusion_enchantment_protection"
     },
     {
       "type": "recipe",
-      "recipe": "alchemia:infusion_enchantment_refining"
+      "recipe": "alchemia:infusion_enchantment_fire_protection"
     },
     {
       "type": "recipe",
-      "recipe": "alchemia:infusion_enchantment_sounding"
+      "recipe": "alchemia:infusion_enchantment_blast_protection"
     },
     {
       "type": "recipe",
-      "recipe": "alchemia:infusion_enchantment_arcing"
+      "recipe": "alchemia:infusion_enchantment_projectile_protection"
     },
     {
       "type": "recipe",
-      "recipe": "alchemia:infusion_enchantment_essence"
+      "recipe": "alchemia:infusion_enchantment_feather_falling"
+    },
+    {
+      "type": "recipe",
+      "recipe": "alchemia:infusion_enchantment_respiration"
+    },
+    {
+      "type": "recipe",
+      "recipe": "alchemia:infusion_enchantment_aqua_affinity"
+    },
+    {
+      "type": "recipe",
+      "recipe": "alchemia:infusion_enchantment_thorns"
+    },
+    {
+      "type": "recipe",
+      "recipe": "alchemia:infusion_enchantment_sharpness"
+    },
+    {
+      "type": "recipe",
+      "recipe": "alchemia:infusion_enchantment_smite"
+    },
+    {
+      "type": "recipe",
+      "recipe": "alchemia:infusion_enchantment_bane_of_arthropods"
+    },
+    {
+      "type": "recipe",
+      "recipe": "alchemia:infusion_enchantment_knockback"
+    },
+    {
+      "type": "recipe",
+      "recipe": "alchemia:infusion_enchantment_fire_aspect"
+    },
+    {
+      "type": "recipe",
+      "recipe": "alchemia:infusion_enchantment_looting"
+    },
+    {
+      "type": "recipe",
+      "recipe": "alchemia:infusion_enchantment_efficiency"
+    },
+    {
+      "type": "recipe",
+      "recipe": "alchemia:infusion_enchantment_silk_touch"
+    },
+    {
+      "type": "recipe",
+      "recipe": "alchemia:infusion_enchantment_unbreaking"
+    },
+    {
+      "type": "recipe",
+      "recipe": "alchemia:infusion_enchantment_fortune"
+    },
+    {
+      "type": "recipe",
+      "recipe": "alchemia:infusion_enchantment_power"
+    },
+    {
+      "type": "recipe",
+      "recipe": "alchemia:infusion_enchantment_punch"
+    },
+    {
+      "type": "recipe",
+      "recipe": "alchemia:infusion_enchantment_flame"
+    },
+    {
+      "type": "recipe",
+      "recipe": "alchemia:infusion_enchantment_infinity"
     }
   ],
   "parents": [
-    "alchemia:elemental_tools"
+    "alchemia:brain_jar"
   ],
   "requirements": {
     "alchemia:cognitio": 3,

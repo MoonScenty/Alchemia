@@ -1,0 +1,25 @@
+{
+  "type": "alchemia:infusion",
+  "central": {
+    "tag": "minecraft:enchantable/head_armor"
+  },
+  "enchants": "minecraft:aqua_affinity",
+  "essentia": {
+    "alchemia:aqua": 8,
+    "alchemia:motus": 8,
+    "alchemia:praecantatio": 4
+  },
+  "instability": 2,
+  "research": "alchemia:infusion_enchantment",
+  "ring": [
+    {
+      "item": "minecraft:sugar_cane"
+    },
+    {
+      "item": "minecraft:slime_ball"
+    },
+    {
+      "item": "alchemia:salis_mundus"
+    }
+  ]
+}

@@ -8,32 +8,35 @@ import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 
 import me.moonscenty.alchemia.aspect.AspectList;
-import me.moonscenty.alchemia.enchantment.InfusionEnchantment;
-import me.moonscenty.alchemia.enchantment.InfusionEnchantments;
 import me.moonscenty.alchemia.item.FortressArmorItem;
 import me.moonscenty.alchemia.item.HelmFitting;
+import net.minecraft.core.Holder;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.core.NonNullList;
+import net.minecraft.core.registries.Registries;
 import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.network.codec.StreamCodec;
+import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.crafting.Ingredient;
 import net.minecraft.world.item.crafting.Recipe;
 import net.minecraft.world.item.crafting.RecipeSerializer;
 import net.minecraft.world.item.crafting.RecipeType;
+import net.minecraft.world.item.enchantment.Enchantment;
 import net.minecraft.world.level.Level;
 
 // The ring matches as a bag, never by position. With enchants or fits set, the result is the central item itself
-// with one more enchantment or helm fitting; augments adds one runic hardening, costs scaling with what it holds.
+// with one more level of that enchantment or a helm fitting; augments adds one runic hardening, costs scaling with
+// what it holds.
 public record InfusionRecipe(Ingredient central, List<Ingredient> ring, ItemStack result, AspectList essentia,
                              int instability, Optional<ResourceLocation> research,
-                             Optional<InfusionEnchantment> enchants,
+                             Optional<ResourceKey<Enchantment>> enchants,
                              Optional<HelmFitting> fits, boolean augments) implements Recipe<InfusionInput> {
 
     public InfusionRecipe(Ingredient central, List<Ingredient> ring, ItemStack result, AspectList essentia,
-            int instability, Optional<ResourceLocation> research, Optional<InfusionEnchantment> enchants,
+            int instability, Optional<ResourceLocation> research, Optional<ResourceKey<Enchantment>> enchants,
             Optional<HelmFitting> fits) {
         this(central, ring, result, essentia, instability, research, enchants, fits, false);
     }
@@ -44,7 +47,7 @@ public record InfusionRecipe(Ingredient central, List<Ingredient> ring, ItemStac
     }
 
     public InfusionRecipe(Ingredient central, List<Ingredient> ring, ItemStack result, AspectList essentia,
-            int instability, Optional<ResourceLocation> research, Optional<InfusionEnchantment> enchants) {
+            int instability, Optional<ResourceLocation> research, Optional<ResourceKey<Enchantment>> enchants) {
         this(central, ring, result, essentia, instability, research, enchants, Optional.empty(), false);
     }
 
@@ -55,14 +58,14 @@ public record InfusionRecipe(Ingredient central, List<Ingredient> ring, ItemStac
     // augmentation's essentia doubles with every shield point already held
     public AspectList essentiaFor(ItemStack central) {
         if (enchants.isPresent()) {
-            // original's: the level being worked, plus a third for every other enchantment already on it
-            var on = me.moonscenty.alchemia.enchantment.InfusionEnchantments.on(central);
-            int others = on.size() - (on.containsKey(enchants.get()) ? 1 : 0);
-            float times = me.moonscenty.alchemia.enchantment.InfusionEnchantments.level(central, enchants.get()) + 1
-                    + others * 0.33F;
+            // original: the level already held, plus a tenth for each level of every other enchantment
+            float more = 0.0F;
+            for (var held : central.getEnchantments().entrySet()) {
+                more += held.getKey().is(enchants.get()) ? held.getIntValue() : held.getIntValue() * 0.1F;
+            }
             AspectList scaled = AspectList.EMPTY;
             for (var aspect : essentia.sortedByName()) {
-                int amount = (int) (essentia.get(aspect) * times);
+                int amount = essentia.get(aspect) + (int) (essentia.get(aspect) * more);
                 if (amount > 0) {
                     scaled = scaled.add(aspect, amount);
                 }
@@ -78,9 +81,45 @@ public record InfusionRecipe(Ingredient central, List<Ingredient> ring, ItemStac
                 .add(me.moonscenty.alchemia.registry.ModAspects.ENERGY, vis);
     }
 
-    // augmentation's grows by one with every second point
+    // augmentation's grows by one with every second point; enchanting's by half of every level already held
     public int instabilityFor(ItemStack central) {
+        if (enchants.isPresent()) {
+            int levels = 0;
+            for (var held : central.getEnchantments().entrySet()) {
+                levels += held.getIntValue();
+            }
+            return levels / 2 + instability;
+        }
         return augments ? 5 + held(central) / 2 : instability;
+    }
+
+    // original: a third of the first level's least cost, again for each level already held
+    public int experienceFor(ItemStack central, HolderLookup.Provider registries) {
+        return enchantment(registries)
+                .map(found -> Math.max(1, found.value().getMinCost(1) / 3)
+                        * (1 + central.getEnchantments().getLevel(found)))
+                .orElse(0);
+    }
+
+    private Optional<Holder.Reference<Enchantment>> enchantment(HolderLookup.Provider registries) {
+        return enchants.flatMap(key -> registries.lookupOrThrow(Registries.ENCHANTMENT).get(key));
+    }
+
+    // original: only a single damageable item, short of the top level, holding nothing it clashes with
+    private boolean takes(ItemStack held, Holder<Enchantment> enchantment) {
+        if (held.getMaxStackSize() != 1 || !held.isDamageableItem() || !enchantment.value().canEnchant(held)) {
+            return false;
+        }
+        for (var on : held.getEnchantments().entrySet()) {
+            if (on.getKey().equals(enchantment)) {
+                if (on.getIntValue() >= enchantment.value().getMaxLevel()) {
+                    return false;
+                }
+            } else if (!Enchantment.areCompatible(enchantment, on.getKey())) {
+                return false;
+            }
+        }
+        return true;
     }
 
     @Override
@@ -99,8 +138,8 @@ public record InfusionRecipe(Ingredient central, List<Ingredient> ring, ItemStac
         if (!central.test(input.central()) || input.ring().size() != ring.size()) {
             return false;
         }
-        // the same step can't be sold twice
-        if (enchants.isPresent() && !InfusionEnchantments.roomFor(input.central(), enchants.get())) {
+        if (enchants.isPresent() && !enchantment(level.registryAccess())
+                .filter(found -> takes(input.central(), found)).isPresent()) {
             return false;
         }
         // one fitting per helm
@@ -136,8 +175,11 @@ public record InfusionRecipe(Ingredient central, List<Ingredient> ring, ItemStac
         if (fits.isPresent()) {
             return FortressArmorItem.wearing(input.central(), fits.get());
         }
-        return enchants.map(which -> InfusionEnchantments.raised(input.central(), which))
-                .orElseGet(result::copy);
+        return enchantment(registries).map(found -> {
+            ItemStack raised = input.central().copy();
+            raised.enchant(found, raised.getEnchantments().getLevel(found) + 1);
+            return raised;
+        }).orElseGet(result::copy);
     }
 
     @Override
@@ -184,7 +226,8 @@ public record InfusionRecipe(Ingredient central, List<Ingredient> ring, ItemStac
                         com.mojang.serialization.Codec.INT.optionalFieldOf("instability", 0)
                                 .forGetter(InfusionRecipe::instability),
                         Codecs.RESEARCH.forGetter(InfusionRecipe::research),
-                        InfusionEnchantment.CODEC.optionalFieldOf("enchants").forGetter(InfusionRecipe::enchants),
+                        ResourceKey.codec(Registries.ENCHANTMENT).optionalFieldOf("enchants")
+                                .forGetter(InfusionRecipe::enchants),
                         HelmFitting.CODEC.optionalFieldOf("fits").forGetter(InfusionRecipe::fits),
                         com.mojang.serialization.Codec.BOOL.optionalFieldOf("augments", false)
                                 .forGetter(InfusionRecipe::augments))
@@ -203,8 +246,8 @@ public record InfusionRecipe(Ingredient central, List<Ingredient> ring, ItemStac
                         int instability = ByteBufCodecs.VAR_INT.decode(buffer);
                         Optional<ResourceLocation> research =
                                 ByteBufCodecs.optional(ResourceLocation.STREAM_CODEC).decode(buffer);
-                        Optional<InfusionEnchantment> enchants =
-                                ByteBufCodecs.optional(InfusionEnchantment.STREAM_CODEC).decode(buffer);
+                        Optional<ResourceKey<Enchantment>> enchants =
+                                ByteBufCodecs.optional(ResourceKey.streamCodec(Registries.ENCHANTMENT)).decode(buffer);
                         Optional<HelmFitting> fits =
                                 ByteBufCodecs.optional(HelmFitting.STREAM_CODEC).decode(buffer);
                         boolean augments = ByteBufCodecs.BOOL.decode(buffer);
@@ -220,7 +263,7 @@ public record InfusionRecipe(Ingredient central, List<Ingredient> ring, ItemStac
                         AspectList.STREAM_CODEC.encode(buffer, recipe.essentia());
                         ByteBufCodecs.VAR_INT.encode(buffer, recipe.instability());
                         ByteBufCodecs.optional(ResourceLocation.STREAM_CODEC).encode(buffer, recipe.research());
-                        ByteBufCodecs.optional(InfusionEnchantment.STREAM_CODEC)
+                        ByteBufCodecs.optional(ResourceKey.streamCodec(Registries.ENCHANTMENT))
                                 .encode(buffer, recipe.enchants());
                         ByteBufCodecs.optional(HelmFitting.STREAM_CODEC).encode(buffer, recipe.fits());
                         ByteBufCodecs.BOOL.encode(buffer, recipe.augments());

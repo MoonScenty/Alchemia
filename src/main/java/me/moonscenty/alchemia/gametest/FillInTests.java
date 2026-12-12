@@ -61,8 +61,8 @@ public class FillInTests {
         boolean fragment = recipes.getAllRecipesFor(me.moonscenty.alchemia.crafting.ModRecipes.INFUSION.get())
                 .stream().filter(holder -> holder.value().enchants().isPresent())
                 .allMatch(holder -> holder.value().ring().stream().map(Ingredient::getItems)
-                        .anyMatch(items -> items.length > 0 && items[0].is(ModItems.KNOWLEDGE_FRAGMENT.get())));
-        helper.assertTrue(fragment, "every enchanting ring has a knowledge fragment");
+                        .anyMatch(items -> items.length > 0 && items[0].is(ModItems.SALIS_MUNDUS.get())));
+        helper.assertTrue(fragment, "every enchanting ring has a Salis Mundus");
         helper.succeed();
     }
 }

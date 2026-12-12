@@ -9,6 +9,7 @@ import me.moonscenty.alchemia.player.ModAttachments;
 import me.moonscenty.alchemia.player.PlayerKnowledge;
 import me.moonscenty.alchemia.registry.ModAspects;
 import me.moonscenty.alchemia.registry.ModBlocks;
+import me.moonscenty.alchemia.crafting.InfusionInput;
 import me.moonscenty.alchemia.registry.ModItems;
 import me.moonscenty.alchemia.registry.ModWandParts;
 import net.minecraft.core.BlockPos;
@@ -404,13 +405,49 @@ public class InfusionTests {
     @GameTest(template = TEMPLATE)
     public static void enchantingCostsMoreOnAWorkedTool(GameTestHelper helper) {
         var recipe = (me.moonscenty.alchemia.crafting.InfusionRecipe) helper.getLevel().getRecipeManager()
-                .byKey(Alchemia.id("infusion_enchantment_collector")).orElseThrow().value();
+                .byKey(Alchemia.id("infusion_enchantment_fortune")).orElseThrow().value();
+        var enchantments = helper.getLevel().registryAccess()
+                .registryOrThrow(net.minecraft.core.registries.Registries.ENCHANTMENT);
         ItemStack plain = new ItemStack(Items.IRON_PICKAXE);
-        ItemStack worked = me.moonscenty.alchemia.enchantment.InfusionEnchantments.raised(plain.copy(),
-                me.moonscenty.alchemia.enchantment.InfusionEnchantment.REFINING);
-        helper.assertValueEqual(recipe.essentiaFor(plain).get(ModAspects.GREED), 16, "the plain price");
-        helper.assertValueEqual(recipe.essentiaFor(worked).get(ModAspects.GREED), (int) (16 * 1.33F),
-                "a third again for one other enchantment");
+        ItemStack sturdy = plain.copy();
+        sturdy.enchant(enchantments.getHolderOrThrow(net.minecraft.world.item.enchantment.Enchantments.UNBREAKING), 3);
+        ItemStack lucky = plain.copy();
+        lucky.enchant(enchantments.getHolderOrThrow(net.minecraft.world.item.enchantment.Enchantments.FORTUNE), 1);
+        helper.assertValueEqual(recipe.essentiaFor(plain).get(ModAspects.GREED), 8, "the plain price");
+        helper.assertValueEqual(recipe.essentiaFor(sturdy).get(ModAspects.GREED), 10,
+                "a tenth more for each level of something else");
+        helper.assertValueEqual(recipe.essentiaFor(lucky).get(ModAspects.GREED), 16, "twice for the second level");
+        helper.assertValueEqual(recipe.instabilityFor(sturdy), 4, "half the levels held shake it more");
+        helper.assertValueEqual(recipe.experienceFor(plain, helper.getLevel().registryAccess()), 5,
+                "a third of the table's least cost");
+        helper.assertValueEqual(recipe.experienceFor(lucky, helper.getLevel().registryAccess()), 10,
+                "again for each level held");
+        helper.succeed();
+    }
+
+    @GameTest(template = TEMPLATE)
+    public static void enchantingKeepsTheTablesRules(GameTestHelper helper) {
+        var recipe = (me.moonscenty.alchemia.crafting.InfusionRecipe) helper.getLevel().getRecipeManager()
+                .byKey(Alchemia.id("infusion_enchantment_fortune")).orElseThrow().value();
+        var enchantments = helper.getLevel().registryAccess()
+                .registryOrThrow(net.minecraft.core.registries.Registries.ENCHANTMENT);
+        java.util.List<ItemStack> ring = java.util.List.of(new ItemStack(Items.IRON_PICKAXE),
+                new ItemStack(Items.DIAMOND), new ItemStack(ModItems.SALIS_MUNDUS.get()));
+        ItemStack plain = new ItemStack(Items.DIAMOND_PICKAXE);
+        helper.assertTrue(recipe.matches(new InfusionInput(plain, ring), helper.getLevel()), "a pickaxe takes it");
+        ItemStack silky = plain.copy();
+        silky.enchant(enchantments.getHolderOrThrow(net.minecraft.world.item.enchantment.Enchantments.SILK_TOUCH), 1);
+        helper.assertFalse(recipe.matches(new InfusionInput(silky, ring), helper.getLevel()),
+                "but not beside silk touch");
+        ItemStack full = plain.copy();
+        full.enchant(enchantments.getHolderOrThrow(net.minecraft.world.item.enchantment.Enchantments.FORTUNE), 3);
+        helper.assertFalse(recipe.matches(new InfusionInput(full, ring), helper.getLevel()), "nor past the top");
+        helper.assertFalse(recipe.matches(new InfusionInput(new ItemStack(Items.IRON_SWORD), ring),
+                helper.getLevel()), "nor on a sword");
+
+        ItemStack made = recipe.assemble(new InfusionInput(plain, ring), helper.getLevel().registryAccess());
+        helper.assertValueEqual(made.getEnchantments().getLevel(enchantments
+                .getHolderOrThrow(net.minecraft.world.item.enchantment.Enchantments.FORTUNE)), 1, "one level on");
         helper.succeed();
     }
 }

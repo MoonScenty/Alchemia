@@ -16,6 +16,10 @@ public final class BlockSparkles {
     private BlockSparkles() {
     }
 
+    public static void at(net.minecraft.world.level.Level level, BlockPos pos, int colour, int count) {
+        around((ClientLevel) level, pos, colour, count);
+    }
+
     public static void around(ClientLevel level, BlockPos pos, int colour, int count) {
         RandomSource random = level.random;
         float r = (colour >> 16 & 0xFF) / 255.0F;

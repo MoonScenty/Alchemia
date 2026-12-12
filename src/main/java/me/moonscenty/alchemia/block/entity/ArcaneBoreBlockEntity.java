@@ -10,8 +10,6 @@ import com.mojang.authlib.GameProfile;
 import me.moonscenty.alchemia.aura.AuraHandler;
 import me.moonscenty.alchemia.block.ArcaneBoreBaseBlock;
 import me.moonscenty.alchemia.block.ArcaneBoreBlock;
-import me.moonscenty.alchemia.enchantment.InfusionEnchantment;
-import me.moonscenty.alchemia.enchantment.InfusionEnchantments;
 import me.moonscenty.alchemia.item.Clusters;
 import me.moonscenty.alchemia.menu.ArcaneBoreMenu;
 import me.moonscenty.alchemia.registry.ModAspects;
@@ -80,6 +78,8 @@ public class ArcaneBoreBlockEntity extends SyncedBlockEntity implements Containe
 
     private int area;
     private int speed;
+    private static final float CLUSTERS = 0.2F;
+    private static final float CLUSTERS_PER_FORTUNE = 0.075F;
     private int fortune;
 
     private int spiral;
@@ -220,11 +220,10 @@ public class ArcaneBoreBlockEntity extends SyncedBlockEntity implements Containe
             drops.add(loose.getItem().copy());
             loose.discard();
         }
-        int refining = InfusionEnchantments.level(contents.get(SLOT_PICK), InfusionEnchantment.REFINING)
-                + (FocusUpgrades.has(contents.get(SLOT_FOCUS), FocusUpgrade.DOWSING) ? 1 : 0);
+        // original: fortune is lost under silk touch, and only fortune betters the odds
+        float clusters = CLUSTERS + (whole ? 0 : fortune) * CLUSTERS_PER_FORTUNE;
         for (ItemStack drop : drops) {
-            ItemStack out = !whole && refining > 0
-                    ? Clusters.maybe(drop, (refining + 1) * 0.125F, level.random) : drop;
+            ItemStack out = !whole && clusters() ? Clusters.maybe(drop, clusters, level.random) : drop;
             eject(level, out, base);
         }
         level.blockEvent(worldPosition, getBlockState().getBlock(), DUG, 0);
@@ -421,9 +420,9 @@ public class ArcaneBoreBlockEntity extends SyncedBlockEntity implements Containe
         return fortune;
     }
 
-    public int refining() {
-        return InfusionEnchantments.level(contents.get(SLOT_PICK), InfusionEnchantment.REFINING)
-                + (FocusUpgrades.has(contents.get(SLOT_FOCUS), FocusUpgrade.DOWSING) ? 1 : 0);
+    public boolean clusters() {
+        return contents.get(SLOT_PICK).getItem() instanceof me.moonscenty.alchemia.item.tool.ElementalPickaxeItem
+                || FocusUpgrades.has(contents.get(SLOT_FOCUS), FocusUpgrade.DOWSING);
     }
 
     public boolean silk() {

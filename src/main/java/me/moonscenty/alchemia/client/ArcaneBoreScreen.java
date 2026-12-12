@@ -51,8 +51,8 @@ public class ArcaneBoreScreen extends AbstractContainerScreen<ArcaneBoreMenu> {
                 0xFFFFFF);
         graphics.drawString(font, Component.translatable("gui.alchemia.arcane_bore.other"), 0, 24, 0xFFFFFF);
         int line = 0;
-        if (bore.refining() > 0) {
-            graphics.drawString(font, Component.translatable("gui.alchemia.arcane_bore.refining", bore.refining()),
+        if (bore.clusters()) {
+            graphics.drawString(font, Component.translatable("gui.alchemia.arcane_bore.clusters"),
                     4, 34 + 9 * line++, 0xC0C0C0);
         }
         if (bore.fortune() > 0) {

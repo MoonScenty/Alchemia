@@ -38,6 +38,17 @@ public class ModEntities {
 
 
 
+    public static final DeferredHolder<EntityType<?>, EntityType<me.moonscenty.alchemia.entity.FollowingItem>>
+            FOLLOWING_ITEM = ENTITIES.register("following_item", () -> EntityType.Builder
+                    .<me.moonscenty.alchemia.entity.FollowingItem>of(me.moonscenty.alchemia.entity.FollowingItem::new,
+                            MobCategory.MISC)
+                    .sized(0.25F, 0.25F)
+                    .eyeHeight(0.2125F)
+                    .clientTrackingRange(4)
+                    .updateInterval(20)
+                    .noSummon()
+                    .build("following_item"));
+
     public static final DeferredHolder<EntityType<?>, EntityType<PechBlast>> PECH_BLAST =
             ENTITIES.register("pech_blast", () -> EntityType.Builder
                     .<PechBlast>of(PechBlast::new, MobCategory.MISC)

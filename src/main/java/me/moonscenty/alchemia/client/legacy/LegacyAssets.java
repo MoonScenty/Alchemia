@@ -226,6 +226,7 @@ public final class LegacyAssets {
         all.add(LegacyAsset.of("textures/entity/node_core.png").four("textures/misc/nodes.png")
                 .cropped(0, 0, 32 * NODE_CELL, NODE_CELL));
         all.add(LegacyAsset.of("textures/entity/wisp.png").four("textures/misc/wisp.png"));
+        all.add(LegacyAsset.of("textures/misc/warded_glass.png").four("textures/blocks/wardedglass.png"));
         all.add(LegacyAsset.of("textures/entity/node_types.png").four("textures/misc/nodes.png")
                 .cropped(0, NODE_CELL, 32 * NODE_CELL, NodeType.values().length * NODE_CELL));
         all.add(LegacyAsset.of("textures/entity/node_bubble.png").four("textures/misc/node_bubble.png"));

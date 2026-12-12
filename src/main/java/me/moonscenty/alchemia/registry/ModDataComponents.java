@@ -1,13 +1,10 @@
 package me.moonscenty.alchemia.registry;
 
-import java.util.Map;
-
 import com.mojang.serialization.Codec;
 
 import me.moonscenty.alchemia.Alchemia;
 import me.moonscenty.alchemia.aspect.Aspect;
 import me.moonscenty.alchemia.aspect.AspectList;
-import me.moonscenty.alchemia.enchantment.InfusionEnchantment;
 import me.moonscenty.alchemia.item.HelmFitting;
 import me.moonscenty.alchemia.research.ResearchNote;
 import me.moonscenty.alchemia.wand.FocusUpgrade;
@@ -151,14 +148,6 @@ public class ModDataComponents {
                     .persistent(AspectList.CODEC)
                     .networkSynchronized(AspectList.STREAM_CODEC)
                     .build());
-
-    public static final DeferredHolder<DataComponentType<?>, DataComponentType<Map<InfusionEnchantment, Integer>>>
-            INFUSION_ENCHANTMENTS = COMPONENTS.register("infusion_enchantments",
-                    () -> DataComponentType.<Map<InfusionEnchantment, Integer>>builder()
-                            .persistent(Codec.unboundedMap(InfusionEnchantment.CODEC, Codec.INT))
-                            .networkSynchronized(ByteBufCodecs.map(java.util.LinkedHashMap::new,
-                                    InfusionEnchantment.STREAM_CODEC, ByteBufCodecs.VAR_INT))
-                            .build());
 
     public static final DeferredHolder<DataComponentType<?>, DataComponentType<Integer>> RUNIC_HARDENING =
             COMPONENTS.register("runic_hardening", () -> DataComponentType.<Integer>builder()

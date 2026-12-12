@@ -60,6 +60,25 @@ public class ElementalShovelItem extends ShovelItem {
         return any ? InteractionResult.CONSUME : InteractionResult.PASS;
     }
 
+    // original: three by three across the face struck; the struck block itself costs no wear
+    @Override
+    public boolean mineBlock(ItemStack stack, Level level, BlockState state, BlockPos at,
+            net.minecraft.world.entity.LivingEntity miner) {
+        if (miner.isShiftKeyDown() || !(miner instanceof Player player)) {
+            return super.mineBlock(stack, level, state, at, miner);
+        }
+        if (level instanceof net.minecraft.server.level.ServerLevel server && digs(stack, state)) {
+            ElementalTools.dig(server, player, stack, at, TRAIL, ElementalShovelItem::digs);
+        }
+        return true;
+    }
+
+    private static final int TRAIL = 3;
+
+    private static boolean digs(ItemStack stack, BlockState state) {
+        return stack.isCorrectToolForDrops(state) || state.is(net.minecraft.tags.BlockTags.MINEABLE_WITH_SHOVEL);
+    }
+
     private static BlockState laid(Player player, BlockState laying) {
         if (player.isCreative() || takeOne(player, new ItemStack(laying.getBlock()))) {
             return laying;

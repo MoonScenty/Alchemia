@@ -392,7 +392,7 @@ python tools/remap_tiny.py legacymappings/mappings tc4/decompiled/thaumcraft tc4
       - **한 번만 읽는다.** 일이 시작될 때 읽고 그 뒤로는 보지 않으니, 도중에 돌을 갈아 끼워도 시작할 때의 값으로 간다. 고리와 불안정이 이미 그 규칙이다. 일이 끝나면 20과 100으로 돌아간다.
       - 표식을 새기고 새긴 자리를 물들였다. 가까이서는 갈매기와 마름모가, 멀리서는 따뜻한 빛과 차가운 빛이 어느 쪽인지 말한다. 제단 밑에 깔아 두고 다시 안 건드리는 물건이라 멀리서 읽혀야 한다. 끌은 룬 돌들이 쓰는 것과 같다 (`tools/gen_matrix_stones.py`).
     - [x] **타우미움·공허 캡을 두 단계로** — 작업대는 불활성 주조물을 만들고 제단이 완성한다. 값은 원본대로: 타우미움은 살리스 셋에 불안정 5(`potentia 12 · auram 6`), 공허는 넷에 8(`potentia/vacuos/alienis/auram 각 18`). 주조물 그림은 완성된 캡에서 색기를 빼고 한 단계 어둡게 한 것이다 — 원본은 완성된 것이 세 컷으로 일렁여서 구별하는데, 정지 그림에서는 광으로 대신할 수밖에 없다 (`tools/gen_inert_caps.py`).
-    - [x] **주입 마법부여** — 작업대가 팔지 않는 것을 제단이 도구에 얹는다. 운도 없고 담아 둘 책도 없다.
+    - [x] **주입 마법부여** — 작업대가 팔지 않는 것을 제단이 도구에 얹는다. 운도 없고 담아 둘 책도 없다. (2026-12-13: 아래 TC5 체계는 걷어내고 TC4 방식으로 바꿨다. 아래 "주입 마법부여를 TC4로" 참고)
       - 어디에 붙는지는 **아이템 태그**로 적는다. 원본은 도구에게 제 부류를 물었는데, 1.8.9가 같은 질문을 할 수 있는 방식이 그것이었다. 태그면 다른 모드 도구도 그냥 걸린다.
       - 데이터 컴포넌트 `infusion_enchantments`는 `Map<종류, 단계>`다. 같은 것을 두 번 걸면 옆에 붙는 것이 아니라 깊어지고, 갈 데까지 간 도구는 그대로 돌아온다 — **제단은 같은 한 걸음을 두 번 팔지 않는다.**
       - `InfusionRecipe`에 `enchants` 칸을 하나 더했다. 그 칸이 적혀 있으면 결과는 들어간 물건에 한 단계가 얹힌 것이고, 제단은 적힌 결과를 읽는 대신 레시피에게 물어본다. 흐름 코덱은 조각이 일곱이라 손으로 썼다(합치는 도구가 여섯에서 멈춘다).
@@ -1315,7 +1315,7 @@ python tools/remap_tiny.py legacymappings/mappings tc4/decompiled/thaumcraft tc4
       - 오염 땅의 곡괭이·도끼 태그는 채굴 속도를 위해 그대로 둔다. 드랍에는 도구를 요구하지 않는다.
       - 오염 땅이 흙으로 돌아가는 설정(`soilToDirt`)은 옮기지 않았다. 오염 주민의 집 찾기(`MoveIndoors`, `RestrictOpenDoor`)도 1.21 마을 구조에 대응이 없어 옮기지 않았다.
   - [x] **2차 대조 5-5 주입 마법부여와 장비, 5-8 제작과 상** (2026-11-10). 자세한 값은 대조 문서의 "고친 것".
-    - 굴착과 파괴가 더 부수는 블록은 `InfusionEnchantmentEvents.harvest`를 거친다. 도구째 드랍을 돌리고 `BreakEvent`는 내지 않는다.
+    - (2026-12-13 걷어냄) 굴착과 파괴가 더 부수는 블록은 `InfusionEnchantmentEvents.harvest`를 거쳤다. 지금은 `ElementalTools.harvest`가 같은 일을 한다.
     - 상 유추는 `Aspects.fromRecipes`에 원본 순서대로 있다.
     - 거대나무 원목 연료는 데이터 맵이 `logs_that_burn` 태그에 지므로 `FurnaceFuelBurnTimeEvent`로 준다.
     - 원본과 다른 점:
@@ -1434,7 +1434,14 @@ python tools/remap_tiny.py legacymappings/mappings tc4/decompiled/thaumcraft tc4
   - 아이템·엔티티 상은 TC4 `ConfigAspects`대로 새로 적었다. 광석 사전 이름과 나무·색 종류로 갈라진 1.21 물건(문, 배, 울타리 문, 테라코타, 유리 등)은 태그로 묶는다. TC4가 적지 않은 것은 레시피에서 유추하고, 엔티티는 상이 없다(TC4 `ScanManager`). Raw Iron·Gold·Copper는 Raw Cinnabar처럼 광석 값을 쓴다.
   - Pech·Wisp의 종류별 상, 포커스 업그레이드 상, Runic 덧씌우기 비용, Pech가 값을 쳐 주는 기준(lucrum)도 TC4대로다.
   - TC5 상을 쓰던 레시피·연구는 TC4 값으로 바꿨다(Runic 장신구, Void Robes, Fortress, 가면, Fertility Lamp, Primal Crusher, 금·철 너깃 변환, 연구 15개). TC4와 갈래가 다른 연구(thaumium_gear, void_gear, elemental_tools, runic_special, aura_preserve)는 TC4의 대응 상(tutamen·telum·lucrum)으로만 바꿨다. 나머지 레시피·연구의 상 값은 아직 TC5다.
-  - 남은 TC5 기능: 주입 마법부여(Collector·Destructive·Burrowing·Refining·Sounding·Arcing·Essence)는 TC4에 없다. TC4는 바닐라 인챈트와 Haste·Repair를 주입으로 붙인다. 원소 도구·Primal Crusher·Arcane Bore가 이 체계에 기대고 있어 따로 정한다. 그때까지 그 레시피의 상은 대응 상(lucrum·telum)으로 둔다.
+- [x] **주입 마법부여를 TC4로** (2026-12-13)
+  - TC5 주입 마법부여 일곱(Collector·Destructive·Burrowing·Refining·Sounding·Arcing·Essence)과 그 데이터 컴포넌트·툴팁·탐지 파티클을 지웠다.
+  - 제단은 TC4 `InfusionEnchantmentRecipe`대로 바닐라 인챈트와 Haste·Repair를 한 단계씩 붙인다. 레시피 24개는 TC4 `initializeInfusionEnchantmentRecipes`의 재료·상·불안정 그대로이고, 붙는 물건은 1.21 인챈트의 `enchantable` 태그로 고른다. 한 개짜리 내구도 있는 물건만, 최고 단계 아래에서, 함께 붙지 않는 인챈트가 없을 때만 받는다.
+  - 값: 에센시아는 이미 지닌 단계만큼 더 들고, 다른 인챈트 단계마다 10분의 1이 붙는다. 불안정은 지닌 단계 합의 절반을 더한다. 경험치는 인챈트의 1단계 최소 비용의 3분의 1에 (지닌 단계+1)을 곱한 만큼, 에센시아보다 먼저 10칸 안 플레이어에게서 1초에 한 레벨씩 거둔다(마법 피해 0~1). 줄 사람이 없으면 3분의 1 확률로 에센시아가 하나씩 는다. 연구 부모는 TC4대로 brain_jar다.
+  - 원소 도구는 TC4 동작을 도구 안에 직접 지녔다. 도끼: 원목을 치면 친 원목은 남기고 이어진 줄기의 먼 끝을 벤다(`BreakEvent`를 취소하고 클라이언트는 `canAttackBlock`으로 미리 부수지 않는다). 곡괭이: 맞은 것에 불, 우클릭으로 8칸 안 광석·물·용암을 5초 동안 벽 너머로 보여 준다(내구도 5, TC4 `startScan`/`showScannedBlocks`, 그림은 `nodes.png`와 `wardedglass.png`). 검: 맞은 것 둘레의 몹에게 한 번씩 온전한 타격. 삽·Primal Crusher: 친 면 기준 3×3, 주변 칸마다 내구도 1. 괭이: 3×3 갈기, 그 밖에는 뼛가루, 거대나무·은나무 묘목은 내구도 5·25로 바로 키운다.
+  - 도끼·삽·Primal Crusher가 더 부순 블록의 드랍은 TC4 `EntityFollowingItem`처럼 부순 이에게 날아온다(`entity/FollowingItem`, 꼬리 거품·반짝이).
+  - 천연 군집: 핵의 곡괭이·Primal Crusher로 캔 드랍은 0.2+행운×0.075 확률로 군집이 된다(TC4 `harvestEvent`). Arcane Bore는 곡괭이가 핵의 곡괭이이거나 포커스에 Dowsing이 있을 때 같은 확률을 쓴다(섬세한 손길이면 행운 0).
+  - 원본과 다른 점: TC4 묘목은 뼛가루를 받지 않지만 우리 묘목은 받는다(괭이는 TC4처럼 묘목을 먼저 본다).
 - [ ] **2단계: 빈 것 채우기**
   - TC5 JSON 블록 모양을 쓰던 블록(Research Table, Arcane Workbench, Crucible, 받침대, 양초, 램프, Arcane Ear, Focal Manipulator, Infernal Furnace, Mnemonic Matrix, 탁자 등): TC4 렌더러·블록 그림(`lamp_side/top`, `arcaneear*`, `crucible1~6`, `pipe_*`, `pedestal_*`, `metalbase` …)을 보고 우리 JSON을 새로 짓는다.
   - TC4가 코드로 그리던 것: 밸브 고리(밸브 그림을 두께 있게, 지금은 막대만 그린다), Research Table 몸체(TC4는 두 칸짜리라 지금은 잉크병·두루마리만), 완드·지팡이·관·결정 메시.

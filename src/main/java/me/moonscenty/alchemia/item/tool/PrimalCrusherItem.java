@@ -18,6 +18,25 @@ public class PrimalCrusherItem extends DiggerItem implements WarpingGear {
         super(tier, ModTags.Blocks.MINEABLE_PRIMAL_CRUSHER, properties);
     }
 
+    // original: three by three across the face struck, as the earthmover's shovel
+    @Override
+    public boolean mineBlock(ItemStack stack, Level level, net.minecraft.world.level.block.state.BlockState state,
+            net.minecraft.core.BlockPos at, net.minecraft.world.entity.LivingEntity miner) {
+        if (miner.isShiftKeyDown() || !(miner instanceof Player player)) {
+            return super.mineBlock(stack, level, state, at, miner);
+        }
+        if (level instanceof net.minecraft.server.level.ServerLevel server && digs(stack, state)) {
+            ElementalTools.dig(server, player, stack, at, TRAIL, PrimalCrusherItem::digs);
+        }
+        return true;
+    }
+
+    private static final int TRAIL = 2;
+
+    private static boolean digs(ItemStack stack, net.minecraft.world.level.block.state.BlockState state) {
+        return stack.isCorrectToolForDrops(state) || state.is(ModTags.Blocks.MINEABLE_PRIMAL_CRUSHER);
+    }
+
     @Override
     public int warp(ItemStack stack, Player holder) {
         return WARP;

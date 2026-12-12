@@ -1,8 +1,6 @@
 package me.moonscenty.alchemia.gametest;
 
 import me.moonscenty.alchemia.Alchemia;
-import me.moonscenty.alchemia.enchantment.InfusionEnchantment;
-import me.moonscenty.alchemia.enchantment.InfusionEnchantments;
 import me.moonscenty.alchemia.item.Clusters;
 import me.moonscenty.alchemia.item.WarpingGear;
 import me.moonscenty.alchemia.item.tool.ElementalShovelItem;
@@ -57,25 +55,28 @@ public class ElementalToolTests {
     }
 
     @GameTest(template = TEMPLATE)
-    public static void eachComesWithItsWorkings(GameTestHelper helper) {
-        helper.assertTrue(InfusionEnchantments.has(tool("elemental_axe"), InfusionEnchantment.BURROWING)
-                && InfusionEnchantments.has(tool("elemental_axe"), InfusionEnchantment.COLLECTOR),
-                "the axe fells from the top and sends what falls home");
-        helper.assertValueEqual(InfusionEnchantments.level(tool("elemental_pickaxe"), InfusionEnchantment.SOUNDING),
-                2, "the pickaxe sounds twice as deep");
-        helper.assertTrue(InfusionEnchantments.has(tool("elemental_pickaxe"), InfusionEnchantment.REFINING),
-                "and refines");
-        helper.assertValueEqual(InfusionEnchantments.level(tool("elemental_sword"), InfusionEnchantment.ARCING), 2,
-                "the sword sweeps");
-        helper.assertTrue(InfusionEnchantments.has(tool("elemental_shovel"), InfusionEnchantment.DESTRUCTIVE),
-                "the shovel digs a square");
-        ItemStack crusher = new ItemStack(ModItems.PRIMAL_CRUSHER.get());
-        helper.assertTrue(InfusionEnchantments.has(crusher, InfusionEnchantment.DESTRUCTIVE)
-                && InfusionEnchantments.has(crusher, InfusionEnchantment.REFINING), "the crusher both");
-
-        ItemStack raised = InfusionEnchantments.raised(tool("elemental_pickaxe"), InfusionEnchantment.SOUNDING);
-        helper.assertValueEqual(InfusionEnchantments.level(raised, InfusionEnchantment.SOUNDING), 3,
-                "and an altar can still take one further");
+    public static void theShovelDigsASquareAcrossTheFaceStruck(GameTestHelper helper) {
+        Player digger = helper.makeMockPlayer(GameType.SURVIVAL);
+        ItemStack shovel = tool("elemental_shovel");
+        digger.setItemInHand(InteractionHand.MAIN_HAND, shovel);
+        BlockPos struck = new BlockPos(8, 2, 8);
+        for (int x = -1; x <= 1; x++) {
+            for (int z = -1; z <= 1; z++) {
+                helper.setBlock(struck.offset(x, 0, z), Blocks.DIRT);
+            }
+        }
+        BlockPos where = helper.absolutePos(struck);
+        digger.moveTo(where.getX() + 0.5, where.getY() + 2.0, where.getZ() + 0.5, 0.0F, 90.0F);
+        shovel.mineBlock(helper.getLevel(), Blocks.DIRT.defaultBlockState(), where, digger);
+        for (int x = -1; x <= 1; x++) {
+            for (int z = -1; z <= 1; z++) {
+                if (x != 0 || z != 0) {
+                    helper.assertBlockPresent(Blocks.AIR, struck.offset(x, 0, z));
+                }
+            }
+        }
+        helper.assertBlockPresent(Blocks.DIRT, struck);
+        helper.assertValueEqual(shovel.getDamageValue(), 8, "a wear for each of the eight");
         helper.succeed();
     }
 

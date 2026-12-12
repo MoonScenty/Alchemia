@@ -8,7 +8,7 @@
 
 - [x] 원본 jar 두 개를 빼고 켜면 `MissingJarsScreen`이 뜬다. 넣고 다시 켜면 뜨지 않는다.
 - [ ] TC4 jar만 두고 켜도 `MissingJarsScreen`이 뜨지 않는다(2026-12-13부터 TC5 jar는 읽지 않는다). TC4 jar를 빼면 뜬다.
-- [ ] 로그의 "Imported 631 of 676 files from the original {FOUR=631}"와 "Not in the jars" 45개가 `LegacyAssets.withoutFour` 목록과 같다.
+- [ ] 로그의 "Imported 632 of 677 files from the original {FOUR=632}"와 "Not in the jars" 45개가 `LegacyAssets.withoutFour` 목록과 같다.
 - [ ] TC4로 옮긴 그림이 제자리에 나온다: 연구 분류 아이콘, 장신구, 고대·엘드리치 돌, Pech(머리·팔다리가 따로 움직인다), Research Table 두루마리, 밸브 막대.
 - [ ] TC4 대조로 바로잡은 것: Phial 내용물 색, Void Robe 아이템 염색, Amber Block 윗면, 파편 색, Silverwood Leaves 색, 노드(후광 없음·DARK/TAINTED 반투명), Wisp(몸 가운데의 빛 덩어리), Fortress 투구·다리.
 - [ ] TC4대로 옮긴 파티클: Crucible 제작 때 거품이 크게 끓어오른다, Cauldron을 Crucible로 바꾸면 반짝인다, 주입 완성·실패·제단 세우기 때 반짝이가 보인다, Cultist가 바닐라 연기와 함께 나온다, 빈 칸 사각형으로 그려지는 파티클이 없다.

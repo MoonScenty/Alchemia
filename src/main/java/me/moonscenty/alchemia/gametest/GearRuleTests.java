@@ -1,18 +1,12 @@
 package me.moonscenty.alchemia.gametest;
 
-import java.util.ArrayList;
-import java.util.List;
-
 import me.moonscenty.alchemia.Alchemia;
-import me.moonscenty.alchemia.enchantment.InfusionEnchantment;
-import me.moonscenty.alchemia.enchantment.InfusionEnchantments;
 import me.moonscenty.alchemia.item.FortressArmourEvents;
 import me.moonscenty.alchemia.item.LootBagItem;
 import me.moonscenty.alchemia.item.PrimalArrowItem;
 import me.moonscenty.alchemia.item.ThaumostaticHarnessItem;
 import me.moonscenty.alchemia.player.effect.ModEffects;
 import me.moonscenty.alchemia.registry.ModDataComponents;
-import me.moonscenty.alchemia.registry.ModEntities;
 import me.moonscenty.alchemia.registry.ModItems;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.Registries;
@@ -23,7 +17,6 @@ import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.animal.Cow;
-import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.entity.monster.Zombie;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ArmorItem;
@@ -34,7 +27,6 @@ import net.minecraft.world.level.GameType;
 import net.minecraft.world.level.block.Blocks;
 import net.neoforged.neoforge.common.CommonHooks;
 import net.neoforged.neoforge.common.NeoForge;
-import net.neoforged.neoforge.event.entity.living.LivingDropsEvent;
 import net.neoforged.neoforge.event.level.BlockEvent;
 import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
@@ -93,71 +85,37 @@ public class GearRuleTests {
     }
 
     @GameTest(template = TEMPLATE)
-    public static void anArcIsAHalfBlowOnTheNeighbour(GameTestHelper helper) {
+    public static void theZephyrSwordStrikesWhatStandsAbout(GameTestHelper helper) {
         Zombie struck = zombie(helper, HERE);
         Zombie beside = zombie(helper, HERE.east());
         float whole = beside.getHealth();
         Player player = helper.makeMockPlayer(GameType.SURVIVAL);
         player.setItemInHand(InteractionHand.MAIN_HAND,
-                InfusionEnchantments.raised(new ItemStack(Items.WOODEN_PICKAXE), InfusionEnchantment.ARCING));
+                new ItemStack(ModItems.ELEMENTAL_TOOLS.get("elemental_sword").get()));
         CommonHooks.onPlayerAttackTarget(player, struck);
-        float lost = whole - beside.getHealth();
-        float full = (float) player.getAttributeValue(net.minecraft.world.entity.ai.attributes.Attributes.ATTACK_DAMAGE);
-        helper.assertTrue(lost > 0.0F && lost <= full * 0.5F + 0.01F, "only half a blow, lost " + lost);
+        helper.assertTrue(beside.getHealth() < whole, "the one beside should be struck too");
         helper.succeed();
     }
 
     @GameTest(template = TEMPLATE)
-    public static void arcingAndEssenceFitAnyTool(GameTestHelper helper) {
-        helper.assertTrue(InfusionEnchantment.ARCING.fits(new ItemStack(Items.IRON_PICKAXE)), "arcing on a pickaxe");
-        helper.assertTrue(InfusionEnchantment.ESSENCE.fits(new ItemStack(Items.IRON_SHOVEL)), "essence on a shovel");
-        helper.succeed();
-    }
-
-    @GameTest(template = TEMPLATE)
-    public static void burrowingWalksTheWholeSeamAndSparesTheTool(GameTestHelper helper) {
-        for (int east = 0; east < 5; east++) {
-            helper.setBlock(HERE.east(east), Blocks.IRON_ORE);
+    public static void theStreamAxeFellsFromTheFarEnd(GameTestHelper helper) {
+        for (int up = 0; up < 5; up++) {
+            helper.setBlock(HERE.above(up), Blocks.OAK_LOG);
         }
         Player player = helper.makeMockPlayer(GameType.SURVIVAL);
-        ItemStack pick = InfusionEnchantments.raised(new ItemStack(Items.DIAMOND_PICKAXE), InfusionEnchantment.BURROWING);
-        player.setItemInHand(InteractionHand.MAIN_HAND, pick);
-        breakWith(helper, player, HERE);
-        helper.assertBlockPresent(Blocks.IRON_ORE, HERE.east(3));
-        helper.assertBlockPresent(Blocks.AIR, HERE.east(4));
-        helper.assertValueEqual(player.getMainHandItem().getDamageValue(), 0, "burrowing costs the tool nothing");
-        helper.succeed();
-    }
-
-    @GameTest(template = TEMPLATE)
-    public static void burrowingKeepsTheToolsSilkTouch(GameTestHelper helper) {
-        helper.setBlock(HERE, Blocks.IRON_ORE);
-        helper.setBlock(HERE.east(), Blocks.IRON_ORE);
-        Player player = helper.makeMockPlayer(GameType.SURVIVAL);
-        ItemStack pick = InfusionEnchantments.raised(new ItemStack(Items.DIAMOND_PICKAXE), InfusionEnchantment.BURROWING);
-        pick.enchant(helper.getLevel().registryAccess().registryOrThrow(Registries.ENCHANTMENT)
-                .getHolderOrThrow(Enchantments.SILK_TOUCH), 1);
-        player.setItemInHand(InteractionHand.MAIN_HAND, pick);
-        breakWith(helper, player, HERE);
-        helper.assertTrue(helper.getLevel().getEntitiesOfClass(ItemEntity.class, helper.getBounds().inflate(2.0)).stream()
-                .anyMatch(item -> item.getItem().is(Items.IRON_ORE)), "the ore should come away whole");
-        helper.succeed();
-    }
-
-    @GameTest(template = TEMPLATE)
-    public static void aCollectorSwordGathersWhatTheMobDrops(GameTestHelper helper) {
-        Zombie dead = zombie(helper, HERE);
-        Player player = helper.makeMockPlayer(GameType.SURVIVAL);
         player.setItemInHand(InteractionHand.MAIN_HAND,
-                InfusionEnchantments.raised(new ItemStack(Items.IRON_SWORD), InfusionEnchantment.COLLECTOR));
-        List<ItemEntity> drops = new ArrayList<>();
-        drops.add(new ItemEntity(helper.getLevel(), dead.getX(), dead.getY(), dead.getZ(), new ItemStack(Items.ROTTEN_FLESH)));
-        LivingDropsEvent event = new LivingDropsEvent(dead, helper.getLevel().damageSources().playerAttack(player), drops,
-                true);
+                new ItemStack(ModItems.ELEMENTAL_TOOLS.get("elemental_axe").get()));
+        BlockPos where = helper.absolutePos(HERE);
+        BlockEvent.BreakEvent event = new BlockEvent.BreakEvent(helper.getLevel(), where,
+                helper.getLevel().getBlockState(where), player);
         NeoForge.EVENT_BUS.post(event);
-        helper.assertTrue(event.getDrops().stream().noneMatch(item -> item.getItem().is(Items.ROTTEN_FLESH)),
-                "nothing left on the ground");
-        helper.assertTrue(player.getInventory().contains(new ItemStack(Items.ROTTEN_FLESH)), "and it is in the pack");
+        helper.assertTrue(event.isCanceled(), "the struck log stays");
+        helper.assertBlockPresent(Blocks.OAK_LOG, HERE);
+        helper.assertBlockPresent(Blocks.OAK_LOG, HERE.above(3));
+        helper.assertBlockPresent(Blocks.AIR, HERE.above(4));
+        helper.assertTrue(helper.getLevel().getEntitiesOfClass(me.moonscenty.alchemia.entity.FollowingItem.class,
+                helper.getBounds().inflate(2.0)).stream().anyMatch(item -> item.getItem().is(Items.OAK_LOG)),
+                "and the top one flies to the feller");
         helper.succeed();
     }
 

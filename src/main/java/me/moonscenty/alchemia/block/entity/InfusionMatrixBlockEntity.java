@@ -52,6 +52,8 @@ public class InfusionMatrixBlockEntity extends SyncedBlockEntity {
     private static final int UNDER = 2;
     // original's value
     private static final int EATS_FOR = 5;
+    private static final double XP_REACH = 10.0;
+    private static final int XP_PAUSE = 20;
     // mishap chance per step: instability in MISHAP
     private static final int MISHAP = 500;
     // instability cap
@@ -72,6 +74,7 @@ public class InfusionMatrixBlockEntity extends SyncedBlockEntity {
     private int recipeShake;
     private List<ItemStack> remaining = List.of();
     private int eating;
+    private int experience;
     private List<ResourceLocation> asked = List.of();
     private int cycle = CYCLE;
     private int cost = FULL_COST;
@@ -330,6 +333,7 @@ public class InfusionMatrixBlockEntity extends SyncedBlockEntity {
         central = under.held().copy();
         remaining = standing.stream().map(ItemStack::copy).toList();
         eating = 0;
+        experience = recipe.experienceFor(under.held(), level.registryAccess());
         // not capped at WORST here; only shake() caps it (original)
         recipeShake = recipe.instabilityFor(under.held());
         instability = recipeShake + symmetry(level);
@@ -391,6 +395,10 @@ public class InfusionMatrixBlockEntity extends SyncedBlockEntity {
             return;
         }
 
+        if (experience > 0) {
+            spend(level, pos);
+            return;
+        }
         if (!owed.isEmpty()) {
             drink(level, pos);
             return;
@@ -400,6 +408,37 @@ public class InfusionMatrixBlockEntity extends SyncedBlockEntity {
             return;
         }
         eat(level);
+    }
+
+    // original: a level from whoever stands near, a second apart; with none to give, the essentia owed creeps up
+    private void spend(ServerLevel level, BlockPos pos) {
+        List<Player> near = level.getEntitiesOfClass(Player.class, new net.minecraft.world.phys.AABB(pos)
+                .inflate(XP_REACH));
+        if (near.isEmpty()) {
+            return;
+        }
+        for (Player giving : near) {
+            if (giving.experienceLevel > 0) {
+                giving.giveExperienceLevels(-1);
+                experience--;
+                giving.hurt(level.damageSources().magic(), level.random.nextInt(2));
+                EssentiaReach.thread(level, giving.blockPosition().above(), pos, 0xC8B4FF);
+                level.playSound(null, giving.getX(), giving.getY(), giving.getZ(), SoundEvents.FIRE_EXTINGUISH,
+                        SoundSource.PLAYERS, 1.0F, 2.0F + level.random.nextFloat() * 0.4F);
+                counter = Math.max(1, cycle / 2) - XP_PAUSE;
+                changed();
+                return;
+            }
+        }
+        if (!asked.isEmpty() && level.random.nextInt(3) == 0) {
+            ResourceLocation more = asked.get(level.random.nextInt(asked.size()));
+            me.moonscenty.alchemia.registry.ModAspects.REGISTRY.getHolder(more)
+                    .ifPresent(aspect -> owed = owed.add(aspect, 1));
+            if (level.random.nextInt(Math.max(1, 50 - recipeShake * 2)) == 0) {
+                shake();
+            }
+            changed();
+        }
     }
 
     // original: recipe order, and one aspect not found leaves the jars unsought for ten seconds
@@ -468,14 +507,6 @@ public class InfusionMatrixBlockEntity extends SyncedBlockEntity {
         // assembled rather than read off the recipe: enchanting recipes return the input itself
         ItemStack before = under.held();
         ItemStack made = recipe.assemble(new InfusionInput(before, List.of()), level.registryAccess());
-        // each prior infusion enchantment gives a 1 in 10 chance of warp
-        if (recipe.enchants().isPresent()) {
-            int already = me.moonscenty.alchemia.enchantment.InfusionEnchantments.on(before).size();
-            if (level.random.nextInt(10) < already) {
-                made.set(me.moonscenty.alchemia.registry.ModDataComponents.WARP.get(),
-                        made.getOrDefault(me.moonscenty.alchemia.registry.ModDataComponents.WARP.get(), 0) + 1);
-            }
-        }
         under.hold(made);
         level.blockEvent(under.getBlockPos(), under.getBlockState().getBlock(), ArcanePedestalBlockEntity.DONE, 0);
         if (worker != null) {
@@ -500,6 +531,7 @@ public class InfusionMatrixBlockEntity extends SyncedBlockEntity {
         remaining = List.of();
         asked = List.of();
         eating = 0;
+        experience = 0;
         recipeShake = 0;
         instability = 0;
         counter = 0;
@@ -584,6 +616,7 @@ public class InfusionMatrixBlockEntity extends SyncedBlockEntity {
         instability = tag.getInt("instability");
         recipeShake = tag.getInt("recipe_shake");
         eating = tag.getInt("eating");
+        experience = tag.getInt("experience");
         var context = registries.createSerializationContext(NbtOps.INSTANCE);
         central = tag.contains("central")
                 ? ItemStack.CODEC.parse(context, tag.get("central")).result().orElse(ItemStack.EMPTY)
@@ -619,6 +652,7 @@ public class InfusionMatrixBlockEntity extends SyncedBlockEntity {
         tag.putInt("instability", instability);
         tag.putInt("recipe_shake", recipeShake);
         tag.putInt("eating", eating);
+        tag.putInt("experience", experience);
         var context = registries.createSerializationContext(NbtOps.INSTANCE);
         if (!central.isEmpty()) {
             ItemStack.CODEC.encodeStart(context, central).result().ifPresent(written -> tag.put("central", written));

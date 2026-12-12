@@ -101,10 +101,8 @@ public class ModItems {
 
     public static final DeferredItem<Item> PRIMAL_CRUSHER = ITEMS.register("primal_crusher",
             () -> new me.moonscenty.alchemia.item.tool.PrimalCrusherItem(ModTiers.PRIMAL,
-                    me.moonscenty.alchemia.item.tool.ElementalTools.carrying(new Item.Properties().attributes(
-                                    net.minecraft.world.item.DiggerItem.createAttributes(ModTiers.PRIMAL, 3.5F, -2.8F)),
-                            me.moonscenty.alchemia.enchantment.InfusionEnchantment.DESTRUCTIVE, 1,
-                            me.moonscenty.alchemia.enchantment.InfusionEnchantment.REFINING, 1)));
+                    new Item.Properties().rarity(net.minecraft.world.item.Rarity.EPIC).attributes(
+                                    net.minecraft.world.item.DiggerItem.createAttributes(ModTiers.PRIMAL, 3.5F, -2.8F))));
     public static final Map<String, DeferredItem<Item>> METAL_ARMOUR = registerMetalArmour();
 
     public static final Map<String, DeferredItem<RobeItem>> ROBES = registerRobes();
@@ -504,30 +502,24 @@ public class ModItems {
         Map<String, DeferredItem<Item>> made = new java.util.LinkedHashMap<>();
         made.put("elemental_axe", ITEMS.register("elemental_axe",
                 () -> new me.moonscenty.alchemia.item.tool.ElementalAxeItem(tier,
-                        me.moonscenty.alchemia.item.tool.ElementalTools.carrying(new Item.Properties()
-                                        .attributes(AxeItem.createAttributes(tier, 6.0F, -3.1F)),
-                                me.moonscenty.alchemia.enchantment.InfusionEnchantment.BURROWING, 1,
-                                me.moonscenty.alchemia.enchantment.InfusionEnchantment.COLLECTOR, 1))));
+                        new Item.Properties().rarity(net.minecraft.world.item.Rarity.RARE)
+                                        .attributes(AxeItem.createAttributes(tier, 6.0F, -3.1F)))));
         made.put("elemental_pickaxe", ITEMS.register("elemental_pickaxe",
                 () -> new me.moonscenty.alchemia.item.tool.ElementalPickaxeItem(tier,
-                        me.moonscenty.alchemia.item.tool.ElementalTools.carrying(new Item.Properties()
-                                        .attributes(PickaxeItem.createAttributes(tier, 1.0F, -2.8F)),
-                                me.moonscenty.alchemia.enchantment.InfusionEnchantment.REFINING, 1,
-                                me.moonscenty.alchemia.enchantment.InfusionEnchantment.SOUNDING, 2))));
+                        new Item.Properties().rarity(net.minecraft.world.item.Rarity.RARE)
+                                        .attributes(PickaxeItem.createAttributes(tier, 1.0F, -2.8F)))));
         made.put("elemental_sword", ITEMS.register("elemental_sword",
                 () -> new me.moonscenty.alchemia.item.tool.ElementalSwordItem(tier,
-                        me.moonscenty.alchemia.item.tool.ElementalTools.carrying(new Item.Properties()
-                                        .attributes(SwordItem.createAttributes(tier, 4, -2.4F)),
-                                me.moonscenty.alchemia.enchantment.InfusionEnchantment.ARCING, 2))));
+                        new Item.Properties().rarity(net.minecraft.world.item.Rarity.RARE)
+                                        .attributes(SwordItem.createAttributes(tier, 4, -2.4F)))));
         made.put("elemental_shovel", ITEMS.register("elemental_shovel",
                 () -> new me.moonscenty.alchemia.item.tool.ElementalShovelItem(tier,
-                        me.moonscenty.alchemia.item.tool.ElementalTools.carrying(new Item.Properties()
-                                        .attributes(ShovelItem.createAttributes(tier, 1.5F, -3.0F)),
-                                me.moonscenty.alchemia.enchantment.InfusionEnchantment.DESTRUCTIVE, 1))));
+                        new Item.Properties().rarity(net.minecraft.world.item.Rarity.RARE)
+                                        .attributes(ShovelItem.createAttributes(tier, 1.5F, -3.0F)))));
         made.put("elemental_hoe", ITEMS.register("elemental_hoe",
                 () -> new me.moonscenty.alchemia.item.tool.ElementalHoeItem(tier,
-                        me.moonscenty.alchemia.item.tool.ElementalTools.carrying(new Item.Properties()
-                                .attributes(HoeItem.createAttributes(tier, -tier.getAttackDamageBonus(), -1.0F))))));
+                        new Item.Properties().rarity(net.minecraft.world.item.Rarity.RARE)
+                                .attributes(HoeItem.createAttributes(tier, -tier.getAttackDamageBonus(), -1.0F)))));
         return Collections.unmodifiableMap(made);
     }
 

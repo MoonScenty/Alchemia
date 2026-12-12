@@ -220,10 +220,17 @@ public class ModResearchProvider {
 
         entry(context, "infusion_enchantment", ModResearch.THAUMATURGY, Items.ENCHANTED_BOOK, 9, 2,
                 AspectList.of(ModAspects.MAGIC, 6).add(ModAspects.MIND, 3).add(ModAspects.WEAPON, 3).add(ModAspects.ARMOR, 3).add(ModAspects.TOOL, 3),
-                List.of("elemental_tools"), false, NodeShape.PLAIN, 3,
-                "infusion_enchantment_collector", "infusion_enchantment_destructive",
-                "infusion_enchantment_burrowing", "infusion_enchantment_refining", "infusion_enchantment_sounding",
-                "infusion_enchantment_arcing", "infusion_enchantment_essence");
+                List.of("brain_jar"), false, NodeShape.PLAIN, 3,
+                "infusion_enchantment_repair", "infusion_enchantment_haste", "infusion_enchantment_protection",
+                "infusion_enchantment_fire_protection", "infusion_enchantment_blast_protection",
+                "infusion_enchantment_projectile_protection", "infusion_enchantment_feather_falling",
+                "infusion_enchantment_respiration", "infusion_enchantment_aqua_affinity",
+                "infusion_enchantment_thorns", "infusion_enchantment_sharpness", "infusion_enchantment_smite",
+                "infusion_enchantment_bane_of_arthropods", "infusion_enchantment_knockback",
+                "infusion_enchantment_fire_aspect", "infusion_enchantment_looting",
+                "infusion_enchantment_efficiency", "infusion_enchantment_silk_touch",
+                "infusion_enchantment_unbreaking", "infusion_enchantment_fortune", "infusion_enchantment_power",
+                "infusion_enchantment_punch", "infusion_enchantment_flame", "infusion_enchantment_infinity");
 
         entry(context, "sceptre", ModResearch.THAUMATURGY, ModItems.PRIMAL_CHARM, 7, 5,
                 AspectList.of(ModAspects.TOOL, 6).add(ModAspects.CRAFT, 6).add(ModAspects.PLANT, 6)

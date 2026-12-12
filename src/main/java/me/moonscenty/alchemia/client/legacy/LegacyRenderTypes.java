@@ -42,6 +42,18 @@ public final class LegacyRenderTypes extends RenderType {
                     .setWriteMaskState(COLOR_WRITE)
                     .createCompositeState(false)));
 
+    // drawn over everything, as the original turned depth testing off
+    private static final Function<ResourceLocation, RenderType> GLOW_THROUGH = Util.memoize(texture -> create(
+            "alchemia_legacy_glow_through", DefaultVertexFormat.NEW_ENTITY, VertexFormat.Mode.QUADS, 1536, false,
+            true, CompositeState.builder()
+                    .setShaderState(RENDERTYPE_EYES_SHADER)
+                    .setTextureState(new TextureStateShard(texture, false, false))
+                    .setTransparencyState(ADD_BY_ALPHA)
+                    .setCullState(NO_CULL)
+                    .setDepthTestState(NO_DEPTH_TEST)
+                    .setWriteMaskState(COLOR_WRITE)
+                    .createCompositeState(false)));
+
     private static final RenderType MIRROR_PORTAL = create("alchemia_mirror_portal", DefaultVertexFormat.POSITION,
             VertexFormat.Mode.QUADS, 256, false, false, CompositeState.builder()
                     .setShaderState(RENDERTYPE_END_PORTAL_SHADER)
@@ -66,5 +78,9 @@ public final class LegacyRenderTypes extends RenderType {
 
     public static RenderType glowBothSides(ResourceLocation texture) {
         return GLOW_BOTH_SIDES.apply(texture);
+    }
+
+    public static RenderType glowThrough(ResourceLocation texture) {
+        return GLOW_THROUGH.apply(texture);
     }
 }

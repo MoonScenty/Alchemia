@@ -4,7 +4,6 @@ import com.mojang.serialization.MapCodec;
 
 import me.moonscenty.alchemia.Alchemia;
 import me.moonscenty.alchemia.particle.EssenceOptions;
-import me.moonscenty.alchemia.particle.MarkOptions;
 import me.moonscenty.alchemia.particle.SparkleOptions;
 import net.minecraft.core.particles.ParticleOptions;
 import net.minecraft.core.particles.ParticleType;
@@ -23,9 +22,6 @@ public final class ModParticles {
 
     public static final DeferredHolder<ParticleType<?>, ParticleType<EssenceOptions>> ESSENCE =
             register("essence", EssenceOptions.CODEC, EssenceOptions.STREAM_CODEC);
-
-    public static final DeferredHolder<ParticleType<?>, ParticleType<MarkOptions>> MARK =
-            register("mark", MarkOptions.CODEC, MarkOptions.STREAM_CODEC);
 
     private ModParticles() {
     }

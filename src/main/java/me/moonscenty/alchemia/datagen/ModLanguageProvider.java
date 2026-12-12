@@ -6,7 +6,6 @@ import java.util.Map;
 import me.moonscenty.alchemia.Alchemia;
 import me.moonscenty.alchemia.block.CrystalType;
 import me.moonscenty.alchemia.player.effect.ModEffects;
-import me.moonscenty.alchemia.enchantment.InfusionEnchantment;
 import me.moonscenty.alchemia.registry.ModBlocks;
 import me.moonscenty.alchemia.registry.ModItems;
 import me.moonscenty.alchemia.registry.StoneSet;
@@ -200,7 +199,6 @@ public abstract class ModLanguageProvider extends LanguageProvider {
         addItem(ModItems.GOGGLES, pick("Goggles of Revealing", "계시의 고글"));
         add("item.alchemia.crystallized_essence.of", pick("Crystallized %s", "결정화된 %s"));
         add("item.alchemia.crystallized_essence.holding", pick("One point of %s", "%s 한 점"));
-        addInfusionEnchantments();
         elementalTools();
         addBlock(ModBlocks.NITOR, pick("Nitor", "니토르"));
         addItem(ModItems.VOID_SEED, pick("Void Seed", "공허 씨앗"));
@@ -544,6 +542,7 @@ public abstract class ModLanguageProvider extends LanguageProvider {
         addBlock(ModBlocks.TAINT_CRUST, pick("Crusted Taint", "오염 껍질"));
         addBlock(ModBlocks.FLUX_GOO, pick("Flux Goo", "플럭스 구스"));
         add("entity.alchemia.aura_node", pick("Aura Node", "오라 노드"));
+        add("entity.alchemia.following_item", pick("Following Item", "따라오는 물건"));
         add("flux_event.alchemia.warp", pick("The nearby aura suddenly twists and warps, leaving your thoughts in a shambles.",
                 "주변의 오라가 갑자기 비틀리며 생각이 헝클어진다."));
         add("flux_event.alchemia.sickness", pick("The local aura momentarily becomes unstable, hampering your magical ability.",
@@ -718,8 +717,8 @@ public abstract class ModLanguageProvider extends LanguageProvider {
                  "They stop almost nothing. What they are worth is the walking: a step up a whole block without jumping, a push along the ground, a hold on the air that is not quite flying, and a fall that is forgotten as fast as it happens. Somebody who spends the day between a works and a mine will not take them off for a suit that stops arrows.",
                  "막아 주는 것은 거의 없다. 값어치는 걷는 데 있다. 뛰지 않고 한 칸을 오르고, 땅을 밀어 나아가고, 허공에서도 발이 듣고, 떨어지는 동안 떨어진 것이 잊힌다. 하루를 공방과 광산 사이에서 보내는 사람은 화살을 막아 주는 갑옷을 위해 이것을 벗지 않는다."},
                 {"infusion_enchantment", "Infusion Enchantment", "주입 마법부여",
-                 "An altar will put on a tool what no table will sell. There is no gambling and no book to keep it in: the tool goes under the matrix, the price is paid in essentia, and it comes back with one more thing about it. Collector sends what is broken to the one who broke it. Destructive takes the eight blocks round the one struck, where the tool would have served for them anyway. Burrowing brings a seam or a trunk apart from its far end. Refining makes ore come up now and then as a cluster, which smelts to twice the metal. Sounding taps the stone and shows what is behind it for a moment, at five swings' wear. Arcing carries a blow to whatever is standing beside what was struck. Essence makes what is killed give up a little of what it was made of -- the one way to essentia that wants no smelter, and so the meanest of them. Crouch and the digging ones go quiet.",
-                 "작업대가 팔지 않는 것을 제단은 도구에 얹는다. 운에 맡길 것도, 담아 둘 책도 없다. 도구를 결계 아래에 두고 에센시아로 값을 치르면 한 가지를 더 지니고 돌아온다. 수집은 부순 것을 부순 이에게 보낸다. 파괴는 때린 칸 둘레 여덟을 같이 가져가되, 그 도구로 캘 수 있는 것만 가져간다. 굴착은 광맥이나 줄기를 먼 끝에서부터 허문다. 정련은 광석이 이따금 군집으로 나오게 한다. 제련하면 두 배다. 탐지는 돌을 두드려 돌 너머를 잠시 보여 주고, 그 대가로 도구가 다섯 번 닳는다. 전이는 때린 것 옆에 선 것에도 같은 매를 옮긴다. 정수는 죽인 것이 제 만들어진 바를 조금 내놓게 한다 -- 제련로 없이 에센시아를 얻는 유일한 길이고, 그래서 한 번에 주는 것이 적다. 웅크리면 캐는 것들은 조용해진다."},
+                 "An enchanting table works blind and charges dearly. The altar does neither: the tool goes under the matrix, the ring is laid, and it comes back with one more level of exactly what was asked for. The essentia is only part of the price. Some of it is life, and the matrix takes that as levels of experience from whoever is standing near, one at a time and not quite painlessly; if nobody near has any to give, the essentia it wants keeps climbing while it waits. A second level costs twice the first, and every level of anything else already on the tool adds a tenth more and makes the work less steady. What will not sit together on a table will not sit together here either. Two workings no table offers come with it: haste, for the feet, and repair, which slowly undoes wear.",
+                 "마법 부여대는 눈을 가린 채 일하고 값도 비싸게 받는다. 제단은 둘 다 하지 않는다. 도구를 결계 아래에 두고 둘레에 재료를 놓으면, 청한 그것이 정확히 한 단계 더 붙어서 돌아온다. 에센시아는 값의 일부일 뿐이다. 나머지는 생기이고, 결계는 그것을 가까이 선 사람의 경험치에서 한 단계씩, 그리 아프지 않게만은 아니게 거둬 간다. 가까이 줄 사람이 없으면 기다리는 동안 원하는 에센시아가 자꾸 늘어난다. 두 번째 단계는 첫 단계의 두 배가 들고, 도구에 이미 붙은 다른 것의 단계마다 값이 십분의 일씩 오르며 작업도 그만큼 불안해진다. 부여대에서 함께 붙지 않는 것은 여기서도 함께 붙지 않는다. 부여대가 내놓지 않는 둘도 함께 딸려 온다. 발을 재게 하는 신속, 그리고 닳은 것을 천천히 되돌리는 수리다."},
                 {"fortress_armour", "Fortress Armour", "요새 갑옷",
                  "A finished suit of thaumium goes under the matrix and comes back out as plate. It stops what void metal stops and lasts as long as the thaumium it was, which no single metal manages, and no enchanting table will ever be offered better steel. The more of the four is worn the less any one blow gets through, and a blow of fire or a blast is turned worse than a blade is. Falling does not wear it at all -- whatever the ground does to the wearer, it does nothing to the plate. A mask worked onto the helm does more than look: the grinning devil keeps the worst of warp at bay, the angry ghost withers what strikes its wearer, and the sipping fiend drinks a little life from what its wearer strikes.",
                  "완성된 타우미움 한 벌을 결계 아래에 두면 판금이 되어 나온다. 공허 금속이 막는 만큼 막으면서 원래의 타우미움만큼 간다. 어느 금속 하나로도 둘 다 되지 않는다. 마법 탁자가 이보다 나은 쇠를 받아 본 적도 없다. 넷 중 많이 갖춰 입을수록 한 대가 덜 들어오고, 불과 폭발은 칼날보다 더 많이 튕겨 낸다. 떨어지는 것으로는 닳지 않는다. 땅이 입은 사람에게 무슨 짓을 하든 판금에는 아무 짓도 하지 않는다. 투구에 씌운 가면은 모양만이 아니다. 웃는 악귀는 뒤틀림의 해를 덜어 주고, 성난 망령은 쓴 사람을 친 것을 시들게 하며, 들이켜는 마귀는 쓴 사람이 친 것에게서 생명을 조금 마신다."},
@@ -1250,7 +1249,7 @@ public abstract class ModLanguageProvider extends LanguageProvider {
         add("gui.alchemia.arcane_bore.width", pick("Width: %s", "너비: %s"));
         add("gui.alchemia.arcane_bore.speed", pick("Speed: +%s", "속도: +%s"));
         add("gui.alchemia.arcane_bore.other", pick("Other properties:", "그 밖의 성질:"));
-        add("gui.alchemia.arcane_bore.refining", pick("Refining %s", "정련 %s"));
+        add("gui.alchemia.arcane_bore.clusters", pick("Native Clusters", "천연 군집"));
         add("gui.alchemia.arcane_bore.fortune", pick("Fortune %s", "행운 %s"));
         add("gui.alchemia.arcane_bore.silk", pick("Silk Touch", "섬세한 손길"));
         add("block.alchemia.thaumatorium", pick("Thaumatorium", "타우마토리움"));
@@ -1281,16 +1280,6 @@ public abstract class ModLanguageProvider extends LanguageProvider {
         add("item.alchemia.elemental_shovel.laying.0", pick("Laying flat against the face", "면에 납작하게 깐다"));
         add("item.alchemia.elemental_shovel.laying.1", pick("Laying upright out of the face", "면에서 세로로 세운다"));
         add("item.alchemia.elemental_shovel.laying.2", pick("Laying across out of the face", "면에서 가로로 뻗는다"));
-    }
-
-    private void addInfusionEnchantments() {
-        add(InfusionEnchantment.COLLECTOR.key(), pick("Collector", "수집"));
-        add(InfusionEnchantment.DESTRUCTIVE.key(), pick("Destructive", "파괴"));
-        add(InfusionEnchantment.BURROWING.key(), pick("Burrowing", "굴착"));
-        add(InfusionEnchantment.REFINING.key(), pick("Refining", "정련"));
-        add(InfusionEnchantment.SOUNDING.key(), pick("Sounding", "탐지"));
-        add(InfusionEnchantment.ARCING.key(), pick("Arcing", "전이"));
-        add(InfusionEnchantment.ESSENCE.key(), pick("Essence", "정수"));
     }
 
     private void addWandCap(String cap, String english, String korean) {
