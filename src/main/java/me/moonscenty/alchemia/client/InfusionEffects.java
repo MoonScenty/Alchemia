@@ -2,13 +2,23 @@ package me.moonscenty.alchemia.client;
 
 import me.moonscenty.alchemia.block.entity.ArcanePedestalBlockEntity;
 import me.moonscenty.alchemia.block.entity.InfusionMatrixBlockEntity;
+import me.moonscenty.alchemia.client.particle.ParticleBudget;
+import me.moonscenty.alchemia.registry.ModSounds;
 import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Vec3i;
+import net.minecraft.sounds.SoundSource;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.LevelEvent;
 
 public final class InfusionEffects {
+    // TilePedestal.receiveClientEvent, BlockStoneDevice.onBlockEventReceived
+    private static final int BURST = 0xC000C0;
+    private static final int PILLAR = 0xB680FF;
+
     private InfusionEffects() {
     }
 
@@ -20,15 +30,21 @@ public final class InfusionEffects {
         double y = stand.getY() + 1.5;
         double z = stand.getZ() + 0.5;
         if (id == ArcanePedestalBlockEntity.BURST) {
-            CrucibleEffects.bamf(client, x, y, z, 0.75F, 0.0F, 0.5F, true, false);
+            for (int i = 0; i < ParticleBudget.scale(5); i++) {
+                BlockSparkles.around(client, stand.above(), BURST, 2);
+            }
             BlockPos matrix = stand.offset(ArcanePedestalBlockEntity.unpack(data));
             RandomSource random = client.random;
             EldritchEffects.arc(client, matrix.getX() + 0.5, matrix.getY() + 0.5, matrix.getZ() + 0.5, x, y, z,
                     0.3F - random.nextFloat() * 0.1F, 0.0F, 0.3F - random.nextFloat() * 0.1F);
+            client.playLocalSound(x, y, z, ModSounds.ZAP.get(), SoundSource.BLOCKS, 0.1F,
+                    1.0F + random.nextFloat() * 0.2F, false);
         } else if (id == ArcanePedestalBlockEntity.DONE) {
-            CrucibleEffects.bamf(client, x, y, z, 0.5F, 0.1F, 0.6F, true, false);
+            for (int i = 0; i < ParticleBudget.scale(10); i++) {
+                BlockSparkles.around(client, stand.above(), BlockSparkles.ANY_COLOUR, 2);
+            }
         } else if (id == ArcanePedestalBlockEntity.POLLUTED) {
-            for (int i = 0; i < Math.min(me.moonscenty.alchemia.client.particle.ParticleBudget.scale(20), data); i++) {
+            for (int i = 0; i < Math.min(ParticleBudget.scale(20), data); i++) {
                 TaintEffects.pollution(client, stand);
             }
         }
@@ -38,13 +54,12 @@ public final class InfusionEffects {
         if (!(level instanceof ClientLevel client)) {
             return;
         }
-        CrucibleEffects.bamf(client, matrix.getX() + 0.5, matrix.getY() + 0.5, matrix.getZ() + 0.5,
-                0.5F, 0.1F, 0.6F, true, false);
         for (Vec3i corner : InfusionMatrixBlockEntity.CORNERS) {
             for (int up = 0; up <= 1; up++) {
                 BlockPos at = matrix.offset(corner).above(up);
-                CrucibleEffects.bamf(client, at.getX() + 0.5, at.getY() + 0.5, at.getZ() + 0.5,
-                        0.5F, 0.1F, 0.6F, true, false);
+                BlockSparkles.around(client, at, PILLAR, 2);
+                client.levelEvent(LevelEvent.PARTICLES_DESTROY_BLOCK, at,
+                        Block.getId(Blocks.STONE_BRICKS.defaultBlockState()));
             }
         }
     }

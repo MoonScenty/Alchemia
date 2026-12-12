@@ -379,8 +379,7 @@ public class WandItem extends Item implements VisHolder, Rechargeable {
             if (!level.isClientSide) {
                 level.setBlockAndUpdate(pos, ModBlocks.CRUCIBLE.get().defaultBlockState());
                 level.playSound(null, pos, ModSounds.WAND.get(), SoundSource.BLOCKS, 1.0F, 1.0F);
-                level.playSound(null, pos, ModSounds.POOF.get(), SoundSource.BLOCKS, 0.4F,
-                        1.0F + (float) level.random.nextGaussian() * 0.05F);
+                level.blockEvent(pos, ModBlocks.CRUCIBLE.get(), me.moonscenty.alchemia.block.entity.CrucibleBlockEntity.FORMED, 1);
             }
             return InteractionResult.sidedSuccess(level.isClientSide);
         }

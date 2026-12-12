@@ -108,14 +108,6 @@ public abstract class Cultist extends Monster {
         }
     }
 
-    @Override
-    public void spawnAnim() {
-        if (level().isClientSide) {
-            me.moonscenty.alchemia.client.CultEffects.arrive(this);
-        } else {
-            level().broadcastEntityEvent(this, (byte) 20);
-        }
-    }
 
     @Override
     public void addAdditionalSaveData(CompoundTag tag) {

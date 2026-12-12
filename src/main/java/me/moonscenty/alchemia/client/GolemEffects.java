@@ -33,16 +33,8 @@ public final class GolemEffects {
         }
         if (golem.has(GolemTrait.FLYER) && (!golem.onGround() || golem.tickCount % 5 == 0)) {
             RandomSource random = level.random;
-            Minecraft.getInstance().particleEngine.add(new GenericParticle(level, golem.getX(), golem.getY() + 0.1,
-                    golem.getZ(), random.nextGaussian() / 100.0, -0.1, random.nextGaussian() / 100.0,
-                    LegacySheet.GLOW_2, 8)
-                    .lasts(40 + random.nextInt(20))
-                    .opacity(0.2F, 0.0F)
-                    .cells(24, 1, 1)
-                    .size(2.0F, 8.0F)
-                    .slows(1.0)
-                    .collides()
-                    .spins(random.nextFloat() * 360.0F, random.nextBoolean() ? -1.0F : 1.0F));
+            add(new VentParticle(level, golem.getX(), golem.getY() + 0.1, golem.getZ(),
+                    random.nextGaussian() / 10.0, -1.0, random.nextGaussian() / 10.0, 0xFFFFFF));
         }
         if (golem.has(GolemTrait.WHEELED)) {
             roll(golem, level);
@@ -92,18 +84,9 @@ public final class GolemEffects {
             case Golem.FOLLOWS -> add(new GenericParticle(level, x, y, z, 0.0, 0.0, 0.0, LegacySheet.COVER, 16)
                     .lasts(6).opacity(0.5F, 0.5F).cells(176 + (random.nextBoolean() ? 0 : 3), 3, 1)
                     .size(2.0F, 2.0F));
-            case Golem.STAYS -> add(new GenericParticle(level, x, y, z, 0.0, 0.01, 0.0, LegacySheet.COVER, 16)
-                    .lasts(20).colour(1.0F, 1.0F, 0.1F).opacity(0.5F, 0.5F).cells(14, 1, 1).size(2.0F, 2.0F));
-            case Golem.RANKS_UP -> {
-                for (int puff = 0; puff < 5; puff++) {
-                    float size = 0.3F + random.nextFloat() * 0.4F;
-                    add(new GenericParticle(level, x, y - 0.1, z, random.nextGaussian() * 0.01F,
-                            random.nextFloat() * 0.02, random.nextGaussian() * 0.01F, LegacySheet.COVER, 16)
-                            .lasts(20 + random.nextInt(20)).opacity(0.5F, 0.5F).cells(13, 1, 1).size(size, size));
-                }
+            // TC4 has no pictures for these
+            case Golem.STAYS, Golem.RANKS_UP, 6 -> {
             }
-            case 6 -> add(new GenericParticle(level, x, y, z, 0.0, 0.025, 0.0, LegacySheet.COVER, 16)
-                    .lasts(10).colour(0.1F, 1.0F, 1.0F).opacity(0.5F, 0.5F).cells(15, 1, 1).size(2.0F, 2.0F));
             default -> add(new GenericParticle(level, x, y, z, 0.0, 0.05, 0.0, LegacySheet.COVER, 16)
                     .lasts(10).opacity(0.5F, 0.5F).cells(160, 10, 1).size(2.0F, 2.0F));
         }

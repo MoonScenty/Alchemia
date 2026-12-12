@@ -6,9 +6,8 @@ import java.util.Map;
 import java.util.WeakHashMap;
 
 import me.moonscenty.alchemia.client.particle.CrumbParticle;
-import me.moonscenty.alchemia.client.particle.GenericParticle;
-import me.moonscenty.alchemia.client.particle.LegacySheet;
 import me.moonscenty.alchemia.client.particle.SwarmParticle;
+import me.moonscenty.alchemia.client.particle.VentParticle;
 import me.moonscenty.alchemia.entity.TaintSwarm;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.multiplayer.ClientLevel;
@@ -23,6 +22,7 @@ import net.minecraft.world.item.Items;
 
 public final class TaintEffects {
     private static final int FLIES = 25;
+    private static final int POLLUTION = 0xFF4CE5;
     private static final Map<TaintSwarm, List<SwarmParticle>> SWARMS = new WeakHashMap<>();
 
     private TaintEffects() {
@@ -37,17 +37,9 @@ public final class TaintEffects {
             return;
         }
         RandomSource random = level.random;
-        Minecraft.getInstance().particleEngine.add(new GenericParticle(level,
+        Minecraft.getInstance().particleEngine.add(new VentParticle(level,
                 at.getX() + 0.2F + random.nextFloat() * 0.6F, at.getY() + 0.2F + random.nextFloat() * 0.6F,
-                at.getZ() + 0.2F + random.nextFloat() * 0.6F, (random.nextFloat() - random.nextFloat()) * 0.005,
-                0.02, (random.nextFloat() - random.nextFloat()) * 0.005, LegacySheet.COVER_2, 8)
-                .lasts(400 + random.nextInt(100))
-                .colour(1.0F, 0.3F, 0.9F)
-                .opacity(0.5F, 0.0F)
-                .cells(24, 1, 1)
-                .size(2.0F, 5.0F)
-                .slows(1.0)
-                .spins(random.nextFloat() * 360.0F, random.nextBoolean() ? -1.0F : 1.0F));
+                at.getZ() + 0.2F + random.nextFloat() * 0.6F, 0.0, 1.0, 0.0, POLLUTION).scaled(1.5F));
     }
 
     public static void swarm(TaintSwarm swarm) {

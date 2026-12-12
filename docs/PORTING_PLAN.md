@@ -231,13 +231,13 @@ python tools/remap_tiny.py legacymappings/mappings tc4/decompiled/thaumcraft tc4
       - 코어·후광도 원본 수치로 맞췄다: 코어 불투명도 0.75, 후광 크기 0.7배·불투명도 0.9. 섞는 방식도 원본처럼 **알파만큼 빛을 더한다**(`LegacyRenderTypes.glow`). 바닐라 `energySwirl`은 알파를 무시해, 멀어질수록 흐려지는 처리가 실제로는 먹지 않고 있었다.
       - 원본은 상마다 섞는 방식(`getBlend`)이 달랐는데 우리 상에는 그 값이 없어 모두 더하기로 그린다.
     - **파티클도 원본이다**(2026-10-10). 원본 바이트코드에서 효과마다 쓰는 파티클 클래스와 시트 칸, 움직임 수치를 읽어 옮겼다.
-      - **그리는 틀**: 원본은 자기 파티클 엔진에서 두 시트(`particles.png` 256², `particles2.png` 512²)를 네 층으로 그렸다 — 0층 첫 시트 더하기, 1층 첫 시트 덮기, 2·3층 둘째 시트 같은 식, 깊이 쓰기 없음. `LegacySheet`가 그 네 층이고 시트는 아틀라스로 자르지 않고 통째로 가져와 칸 단위로 그린다(`LegacyParticle`).
+      - **그리는 틀**: 원본은 자기 파티클 엔진에서 두 시트(`particles.png` 256², `particles2.png` 512²)를 네 층으로 그렸다 — 0층 첫 시트 더하기, 1층 첫 시트 덮기, 2·3층 둘째 시트 같은 식, 깊이 쓰기 없음. `LegacySheet`가 그 층이고(TC4로 옮기며 첫 시트 두 층만 남음) 시트는 아틀라스로 자르지 않고 통째로 가져와 칸 단위로 그린다(`LegacyParticle`).
       - **니토르**(`FXWisp`): 움직임까지 원본이다(2026-10-10). 원본 `TileNitor`처럼 매 틱 염료 지도색의 큰 빛구슬(크기 0.5, 위로 −0.025)과 옅은 노란 작은 빛구슬(0.25, −0.02)을 가운데에서 내보내고, 각각 위쪽 둘레의 한 점을 향해 수명 동안 흘러간다. 확률은 원본처럼 파티클 설정에 따라 1/5~1/8, 1/7~1/13이다. 우리가 만들었던 Mote 파티클은 지웠다.
-      - **도가니**(`FXBubble`·`FXGeneric`·`FXWispyOrb`): 끓는 동안 매 틱 표면 거품, 가득 찼을 때 테두리를 타고 흘러내리는 거품, 녹은 상 색 거품(1/6), 무언가 녹으면 끓어오름(블록 이벤트), 레시피가 나오면 보라 "펑"(불꽃·옅은 위습·섬광·남는 연기). 블록의 무작위 틱은 원본처럼 용암 터지는 소리만 낸다.
+      - **도가니**(`FXBubble`): 끓는 동안 매 틱 표면 거품, 가득 찼을 때 테두리를 타고 흘러내리는 거품, 녹은 상 색 거품(1/6), 무언가 녹으면 끓어오름(블록 이벤트), 레시피가 나오면 더 세게 끓어오름(TC4, 2026-12-13). 블록의 무작위 틱은 원본처럼 용암 터지는 소리만 낸다.
       - **제련로**: 원본도 바닐라 불꽃·연기를 앞면에서 매번 낸다. 위로 피어오르던 구름은 원본에 없어 뺐다(원본의 증기 분출은 우리에게 없는 배출구 블록 몫).
       - **충전기**(`FXVisSparkle`): 마지막에 빨아들인 상 색 반짝임이 근처 블록에서 수정 쪽으로 빨려 든다. 원본처럼 **허락된 양을 다 채운 번에만** 보인다(`WandItem.chargeFrom`).
       - **시머리프·비스룸**(`FXWisp`): 옅은 청록 빛이 제자리에서 부풀었다 사라지고, 비스룸은 보라 빛이 줄어들며 천천히 가라앉는다. 시더펄은 원본도 바닐라 연기·불꽃이고 퍼짐만 원본(0.1)에 맞췄다.
-      - **오염 구름**: 큰 보라 연기 덩이(둘째 시트 176~207칸을 한 번 재생)와, 바닐라 비처럼 떨어져 슬라임 부스러기를 튀기는 플럭스 비(`FXBreakingFade`), 그 빗소리. 원본이 따로 그리던 빗줄기 판은 파티클이 아니라 옮기지 않았다.
+      - **오염 구름**: 큰 보라 연기 덩이(TC4로 옮기며 Vent 연기로 바꿈)와, 바닐라 비처럼 떨어져 슬라임 부스러기를 튀기는 플럭스 비(`FXBreakingFade`), 그 빗소리. 원본이 따로 그리던 빗줄기 판은 파티클이 아니라 옮기지 않았다.
       - **에센시아 흐름**: 원본은 GLE 라이브러리로 그린 꿈틀대는 관이라 옮기지 않고, 원본 안에 남아 있던 단순한 방울(`FXEssentiaTrail`, 25번 칸)을 쓴다 — 상 색 방울이 흔들리다 끌려가 도착하며 줄어든다. 한 번 옮길 때 세 방울.
       - **감지 마법부여**: 광석마다 원본의 푸른 반짝임(80~95칸 반복)이 두드린 블록에서 한 틱에 한 블록씩 퍼져 나가며 뜬다. 원본은 벽 너머로 보였는데, 파티클은 한 패스를 함께 써서 깊이 검사를 끈 채 둘 수 없으므로 보이는 곳에만 그린다.
       - **원본과 일부러 다른 점**: 원본 `FXGeneric`은 투명도·크기를 **그리는 프레임마다** 깎아 프레임률에 따라 결과가 달랐다(20fps에서만 맞음). 여기서는 의도대로 틱마다, 수명에 걸쳐 고르게 바꾼다.
@@ -1410,13 +1410,18 @@ python tools/remap_tiny.py legacymappings/mappings tc4/decompiled/thaumcraft tc4
     - `nodes.png`: TC4에는 후광(25줄)이 없어 노드 후광을 뺐다. 종류 줄은 TC4와 같은 순서이고, 섞기는 TC4대로 DARK·TAINTED만 반투명, HUNGRY는 0.75배.
     - Wisp는 TC4처럼 `misc/wisp.png` 4×4 프레임 + 파티클 5줄, 몸 가운데(+0.45)에 그린다. 원본은 프레임 크기 필드를 0으로 둔 채 나눠 UV가 깨져 있었는데, 의도대로 4×4로 그린다.
     - Fortress 투구·다리는 TC4처럼 0.5 모델(`FORTRESS_ARMOUR_LOWER`).
+    - 파티클: TC4 `particles2.png`에는 TC5가 새로 그린 아래 줄이 없다. 그 칸을 쓰던 효과를 TC4 효과로 옮겼다.
+      - Crucible 제작은 TC4처럼 세기 5로 끓어오르고, Cauldron을 Crucible로 바꿀 때 반짝인다(`ClientProxy.blockSparkle`, `BlockSparkles`).
+      - 주입: 튕겨 나간 받침대 위 자홍 반짝이와 `zap` 소리, 완성된 받침대 위 무지개 반짝이, 제단을 세울 때 모서리 기둥의 연보라 반짝이와 돌벽돌 부스러기.
+      - Cultist 등장은 TC4처럼 바닐라 연기.
+      - TC4에 없는 TC5 기능(오염 구름, 오염, 날아다니는 Golem)은 TC4 Vent 연기로 대신 그린다. Golem 감정 중 TC4 시트에 그림이 없는 셋(STAYS·RANKS_UP·6)은 그리지 않는다.
+      - 이제 `particles2.png`는 쓰지 않아 가져오지 않는다.
     - 맞는 것으로 확인: 효과 아이콘 9칸, Arcane Stone(메타 6 `pedestal_top`, 7 `arcane_stone`), Ancient Stone·Rock·Eldritch 돌 그림, 연금 화로·받침대·스파 면, 장신구·자원·장비 아이콘 전부, 모델 생성자 인자(Taintacle 10/6/14, Cube 0/32, 갑옷 1.0/0.5).
 - [ ] **2단계: 빈 것 채우기**
   - TC5 JSON 블록 모양을 쓰던 블록(Research Table, Arcane Workbench, Crucible, 받침대, 양초, 램프, Arcane Ear, Focal Manipulator, Infernal Furnace, Mnemonic Matrix, 탁자, 제련로 보조 장치 등): TC4 렌더러·블록 그림(`lamp_side/top`, `arcaneear*`, `crucible1~6`, `pipe_*`, `pedestal_*`, `metalbase` …)을 보고 우리 JSON을 새로 짓는다.
   - TC4가 코드로 그리던 것: 밸브 고리(밸브 그림을 두께 있게, 지금은 막대만 그린다), Research Table 몸체(TC4는 두 칸짜리라 지금은 잉크병·두루마리만), 완드·지팡이·관·결정 메시.
   - TC4에 없는 TC5 기능의 그림: 골렘·봉인·포탑·노드 자석·Aura Totem·Pattern Crafter·Dioptra·Levitator·Redstone Relay·Water Jug·Recharge Pedestal, 놋쇠·판·톱니, 양고기·토끼 조각, 화려한 장신구, Verdant Heart, 깃발 아이템, 오염 통나무·바위·성장·구체·간헐천, 타우미움·공허 제련로, 고대·엘드리치 주입 행렬과 기둥, Eldritch Lock, 번개 고리, 상 3종(aversio, praemunio, desiderium), 포커스 3종(builder, grapple, shard)과 업그레이드 2종(persistent, sticky). 게임플레이를 TC4로 옮기며 없앨지 남길지 정한다.
   - 배치가 TC5와 다른 시트: Research Table 화면(`guiresearchtable2`), 연구 목록(`gui_research`), `hud`, 주입 행렬. 화면에서 보고 좌표를 맞춘다.
-  - `particles2.png`: TC4는 위 12줄만 있고 TC5가 그 아래를 새로 그렸다. 그 칸을 쓰는 효과는 지금 빈 칸을 그린다 — Aura 연기(`AuraEffects`), Crucible 거품 셋(`CrucibleEffects`), 교단 연기(`CultEffects`), 오염(`TaintEffects`), Golem(`GolemEffects`). TC4에서 같은 자리에 쓰던 효과를 찾아 옮긴다. `particles.png`는 Golem이 쓰는 13~15칸만 다르다.
   - `nodes.png` 7줄(ASTRAL)은 TC4에 없다.
   - 동작 차이: Ancient Rock은 TC4가 위치로 2×2를 깐다(지금은 무작위). Greatwood 잎은 TC4가 바이옴 잎 색을 섞는다(지금은 기본 잎 색). Runed Stone은 `es_5~es_8` 넷 중 하나(지금은 셋). Eldritch Lock은 앞면 `deco_2`·나머지 `deco_3`. 결정은 파편과 같은 `BlockCustomOreItem.colors`를 쓴다.
 

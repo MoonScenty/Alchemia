@@ -341,7 +341,6 @@ public final class LegacyAssets {
         all.add(LegacyAsset.of("textures/particle/mote.png").four("textures/misc/particles.png")
                 .cropped(0, 224, 32, 32));
         all.add(LegacyAsset.of("textures/misc/legacy_particles.png").four("textures/misc/particles.png"));
-        all.add(LegacyAsset.of("textures/misc/legacy_particles2.png").four("textures/misc/particles2.png"));
 
         all.add(item("alumentum", "alumentum"));
         all.add(item("crystallized_essence", "crystalessence"));

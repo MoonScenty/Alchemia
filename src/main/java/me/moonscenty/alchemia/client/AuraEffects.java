@@ -2,10 +2,9 @@ package me.moonscenty.alchemia.client;
 
 import me.moonscenty.alchemia.aura.TaintCloud;
 import me.moonscenty.alchemia.client.particle.CrumbParticle;
-import me.moonscenty.alchemia.client.particle.GenericParticle;
 import me.moonscenty.alchemia.client.particle.GlowWispParticle;
-import me.moonscenty.alchemia.client.particle.LegacySheet;
 import me.moonscenty.alchemia.client.particle.ParticleBudget;
+import me.moonscenty.alchemia.client.particle.VentParticle;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.client.particle.Particle;
@@ -26,6 +25,7 @@ import net.minecraft.world.phys.shapes.VoxelShape;
 
 public final class AuraEffects {
     private static final int PUFFS_WITHIN = 18;
+    private static final int CLOUD = 0xFF7FFF;
     private static final int RAIN_WITHIN = 16;
 
     private static int rainSound;
@@ -64,16 +64,8 @@ public final class AuraEffects {
         for (int i = 0; i < ParticleBudget.scale(1); i++) {
             BlockPos puff = at.offset(random.nextInt(PUFFS_WITHIN) - random.nextInt(PUFFS_WITHIN), 1,
                     random.nextInt(PUFFS_WITHIN) - random.nextInt(PUFFS_WITHIN));
-            float size = 25.0F + 15.0F * random.nextFloat();
-            add(new GenericParticle(level, puff.getX() + random.nextFloat(), puff.getY() + random.nextFloat(),
-                    puff.getZ() + random.nextFloat(), 0.0, -random.nextFloat() * 0.15, 0.0, LegacySheet.COVER_2, 16)
-                    .lasts(32 + random.nextInt(4))
-                    .colour(1.0F, 0.5F, 1.0F)
-                    .opacity(0.3F, 0.3F)
-                    .cells(176, 32, 1)
-                    .size(size, size)
-                    .spins(random.nextFloat() * 360.0F, random.nextBoolean()
-                            ? -1.0F - random.nextFloat() : 1.0F + random.nextFloat()));
+            add(new VentParticle(level, puff.getX() + random.nextFloat(), puff.getY() + random.nextFloat(),
+                    puff.getZ() + random.nextFloat(), 0.0, -1.0, 0.0, CLOUD).scaled(8.0F + 5.0F * random.nextFloat()));
         }
     }
 

@@ -5,10 +5,7 @@ import java.util.List;
 import me.moonscenty.alchemia.aspect.Aspect;
 import me.moonscenty.alchemia.block.entity.CrucibleBlockEntity;
 import me.moonscenty.alchemia.client.particle.BubbleParticle;
-import me.moonscenty.alchemia.client.particle.GenericParticle;
-import me.moonscenty.alchemia.client.particle.LegacySheet;
 import me.moonscenty.alchemia.client.particle.ParticleBudget;
-import me.moonscenty.alchemia.client.particle.WispParticle;
 import me.moonscenty.alchemia.registry.ModSounds;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.multiplayer.ClientLevel;
@@ -79,83 +76,10 @@ public final class CrucibleEffects {
         }
     }
 
-    public static void crafted(Level level, BlockPos pos) {
+    public static void formed(Level level, BlockPos pos) {
         if (level instanceof ClientLevel client) {
-            client.playLocalSound(pos.getX() + 0.5, pos.getY() + 0.5, pos.getZ() + 0.5, ModSounds.SPILL.get(),
-                    SoundSource.BLOCKS, 0.2F, 1.0F, false);
-            bamf(client, pos.getX() + 0.5, pos.getY() + 1.25, pos.getZ() + 0.5, 0.5F, 0.1F, 0.6F, true, true);
-            client.playLocalSound(pos.getX() + 0.5, pos.getY() + 1.25, pos.getZ() + 0.5, ModSounds.POOF.get(),
-                    SoundSource.BLOCKS, 0.4F, 1.0F + (float) client.random.nextGaussian() * 0.05F, false);
+            BlockSparkles.around(client, pos, BlockSparkles.ANY_COLOUR, 5);
         }
-    }
-
-    public static void bamf(ClientLevel level, double x, double y, double z, float r, float g, float b,
-            boolean flair, boolean up) {
-        RandomSource random = level.random;
-        for (int i = 0; i < ParticleBudget.scale(3) + random.nextInt(3) + 1; i++) {
-            double xd = flung(random, 0.05F, 0.05F);
-            double yd = flung(random, 0.05F, 0.05F);
-            double zd = flung(random, 0.05F, 0.05F);
-            if (up) {
-                yd = Math.abs(yd) * (i + 2);
-            }
-            int lasts = 20 + random.nextInt(15);
-            float scale = 4.0F + random.nextFloat() * 3.0F;
-            add(new GenericParticle(level, x + xd * 2.0, y + (up ? -0.5F + random.nextFloat() * 0.1F : yd * 2.0),
-                    z + zd * 2.0, xd / 2.0, yd / 2.0, zd / 2.0, LegacySheet.COVER_2, 8)
-                    .lasts(lasts)
-                    .colour(tinge(random, r), tinge(random, g), tinge(random, b))
-                    .opacity(1.0F, 0.5F)
-                    .cells(59, 5, 1)
-                    .size(3.0F, scale)
-                    .slows(0.7)
-                    .spins(random.nextFloat() * 360.0F, random.nextBoolean() ? -1.0F : 1.0F)
-                    .collides());
-        }
-        if (flair) {
-            for (int i = 0; i < ParticleBudget.scale(3) + random.nextInt(3); i++) {
-                double xd = flung(random, 0.1F, 0.05F);
-                double yd = flung(random, 0.1F, 0.05F);
-                double zd = flung(random, 0.1F, 0.05F);
-                add(new WispParticle(level, x + xd * 2.0, y + yd * 2.0, z + zd * 2.0, xd, yd, zd,
-                        15 + random.nextInt(10), 0.5F));
-            }
-            add(new GenericParticle(level, x, y, z, 0.0, 0.0, 0.0, LegacySheet.GLOW_2, 8)
-                    .lasts(10)
-                    .colour(1.0F, 0.9F, 1.0F)
-                    .opacity(1.0F, 0.0F)
-                    .cells(37, 1, 1)
-                    .size(10.0F + random.nextFloat() * 2.0F, 0.0F)
-                    .spins(random.nextFloat() * 360.0F, (float) random.nextGaussian()));
-        }
-        for (int i = 0; i < ParticleBudget.scale(flair ? 1 : 0) + random.nextInt(3); i++) {
-            double xd = flung(random, 0.0025F, 0.005F);
-            double yd = flung(random, 0.0025F, 0.005F);
-            double zd = flung(random, 0.0025F, 0.005F);
-            if (up) {
-                yd = Math.abs(yd);
-            }
-            add(new GenericParticle(level, x + xd * 5.0, y + yd * 5.0, z + zd * 5.0, xd, yd, zd,
-                    LegacySheet.GLOW_2, 8)
-                    .lasts(75 + random.nextInt(75 + 20 * i))
-                    .colours((0.9F + random.nextFloat() * 0.1F + r) / 2.0F, (0.1F + g) / 2.0F,
-                            (0.5F + random.nextFloat() * 0.1F + b) / 2.0F,
-                            0.1F + random.nextFloat() * 0.1F, 0.0F, 0.5F + random.nextFloat() * 0.1F)
-                    .opacity(0.75F, 0.0F)
-                    .cells(28 + random.nextInt(4), 1, 1)
-                    .size(5.0F, 10.0F + random.nextFloat() * 4.0F)
-                    .spins(random.nextFloat() * 360.0F, random.nextBoolean()
-                            ? -3.0F - random.nextFloat() * 3.0F : 3.0F + random.nextFloat() * 3.0F)
-                    .collides());
-        }
-    }
-
-    private static double flung(RandomSource random, float least, float more) {
-        return (least + random.nextFloat() * more) * (random.nextBoolean() ? -1 : 1);
-    }
-
-    private static float tinge(RandomSource random, float band) {
-        return Math.clamp(band * (1.0F + (float) random.nextGaussian() * 0.1F), 0.0F, 1.0F);
     }
 
     private static void add(Particle particle) {

@@ -57,7 +57,7 @@ public class CrucibleBlockEntity extends SyncedBlockEntity {
     private int touches;
 
     private static final int BOIL_UP = 2;
-    private static final int CRAFTED = 99;
+    public static final int FORMED = 1;
 
     public CrucibleBlockEntity(BlockPos pos, BlockState state) {
         super(ModBlockEntities.CRUCIBLE.get(), pos, state);
@@ -101,9 +101,9 @@ public class CrucibleBlockEntity extends SyncedBlockEntity {
 
     @Override
     public boolean triggerEvent(int id, int data) {
-        if (id == CRAFTED) {
+        if (id == FORMED) {
             if (level != null && level.isClientSide) {
-                CrucibleEffects.crafted(level, worldPosition);
+                CrucibleEffects.formed(level, worldPosition);
             }
             return true;
         }
@@ -191,7 +191,7 @@ public class CrucibleBlockEntity extends SyncedBlockEntity {
             level.blockEvent(pos, getBlockState().getBlock(), BOIL_UP, 1);
         }
         if (crafted) {
-            level.blockEvent(pos, getBlockState().getBlock(), CRAFTED, 0);
+            level.blockEvent(pos, getBlockState().getBlock(), BOIL_UP, 5);
         }
         if (melted || crafted) {
             changed();

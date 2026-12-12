@@ -14,9 +14,7 @@ import net.minecraft.resources.ResourceLocation;
 
 public enum LegacySheet implements ParticleRenderType {
     GLOW("legacy_particles", true),
-    COVER("legacy_particles", false),
-    GLOW_2("legacy_particles2", true),
-    COVER_2("legacy_particles2", false);
+    COVER("legacy_particles", false);
 
     private final ResourceLocation texture;
     private final boolean adds;
