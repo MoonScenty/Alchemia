@@ -9,49 +9,29 @@
       "alchemia:sensus": 1
     },
     "#c:dusts/redstone": {
+      "alchemia:machina": 1,
       "alchemia:potentia": 2
     },
-    "#c:end_stones": {
-      "alchemia:tenebrae": 1,
-      "alchemia:terra": 1
+    "#c:dyes": {
+      "alchemia:sensus": 1
     },
     "#c:gems/diamond": {
-      "alchemia:desiderium": 4,
+      "alchemia:lucrum": 4,
       "alchemia:vitreus": 4
     },
     "#c:gems/emerald": {
-      "alchemia:desiderium": 5,
+      "alchemia:lucrum": 5,
       "alchemia:vitreus": 4
     },
     "#c:gems/lapis": {
       "alchemia:sensus": 1
     },
-    "#c:gems/quartz": {
-      "alchemia:potentia": 1,
+    "#c:glass_blocks": {
       "alchemia:vitreus": 1
-    },
-    "#c:gravels": {
-      "alchemia:terra": 2
     },
     "#c:ingots/copper": {
       "alchemia:metallum": 3,
       "alchemia:permutatio": 1
-    },
-    "#c:ingots/gold": {
-      "alchemia:desiderium": 2,
-      "alchemia:metallum": 3
-    },
-    "#c:ingots/iron": {
-      "alchemia:metallum": 4
-    },
-    "#c:netherracks": {
-      "alchemia:ignis": 1,
-      "alchemia:terra": 2
-    },
-    "#c:obsidians": {
-      "alchemia:ignis": 2,
-      "alchemia:tenebrae": 1,
-      "alchemia:terra": 2
     },
     "#c:ores/amber": {
       "alchemia:terra": 1,
@@ -60,52 +40,131 @@
     },
     "#c:ores/cinnabar": {
       "alchemia:metallum": 2,
-      "alchemia:mortuus": 1,
       "alchemia:permutatio": 2,
+      "alchemia:terra": 1,
+      "alchemia:venenum": 1
+    },
+    "#c:ores/coal": {
+      "alchemia:ignis": 1,
+      "alchemia:potentia": 2,
+      "alchemia:terra": 1
+    },
+    "#c:ores/copper": {
+      "alchemia:metallum": 2,
+      "alchemia:permutatio": 1,
+      "alchemia:terra": 1
+    },
+    "#c:ores/diamond": {
+      "alchemia:lucrum": 3,
+      "alchemia:terra": 1,
+      "alchemia:vitreus": 3
+    },
+    "#c:ores/emerald": {
+      "alchemia:lucrum": 4,
+      "alchemia:terra": 1,
+      "alchemia:vitreus": 3
+    },
+    "#c:ores/gold": {
+      "alchemia:lucrum": 1,
+      "alchemia:metallum": 2,
+      "alchemia:terra": 1
+    },
+    "#c:ores/iron": {
+      "alchemia:metallum": 3,
+      "alchemia:terra": 1
+    },
+    "#c:ores/lapis": {
+      "alchemia:sensus": 3,
+      "alchemia:terra": 1
+    },
+    "#c:ores/quartz": {
+      "alchemia:terra": 1,
+      "alchemia:vitreus": 3
+    },
+    "#c:ores/redstone": {
+      "alchemia:machina": 2,
+      "alchemia:potentia": 2,
+      "alchemia:terra": 1
+    },
+    "#c:raw_materials/copper": {
+      "alchemia:metallum": 2,
+      "alchemia:permutatio": 1,
+      "alchemia:terra": 1
+    },
+    "#c:raw_materials/gold": {
+      "alchemia:lucrum": 1,
+      "alchemia:metallum": 2,
+      "alchemia:terra": 1
+    },
+    "#c:raw_materials/iron": {
+      "alchemia:metallum": 3,
+      "alchemia:terra": 1
+    },
+    "#c:sands": {
+      "alchemia:perditio": 1,
       "alchemia:terra": 1
     },
     "#c:stones": {
       "alchemia:terra": 2
     },
-    "#minecraft:dirt": {
-      "alchemia:terra": 2
+    "#minecraft:boats": {
+      "alchemia:aqua": 4,
+      "alchemia:iter": 4
     },
-    "#minecraft:fishes": {
-      "alchemia:aqua": 1,
-      "alchemia:bestia": 2,
-      "alchemia:victus": 1
+    "#minecraft:fence_gates": {
+      "alchemia:iter": 1,
+      "alchemia:machina": 1
     },
     "#minecraft:leaves": {
       "alchemia:herba": 1
     },
     "#minecraft:logs": {
-      "alchemia:herba": 4
+      "alchemia:arbor": 4
     },
     "#minecraft:planks": {
-      "alchemia:herba": 1
-    },
-    "#minecraft:sand": {
-      "alchemia:perditio": 1,
-      "alchemia:terra": 1
+      "alchemia:arbor": 1
     },
     "#minecraft:saplings": {
-      "alchemia:herba": 3
+      "alchemia:arbor": 1,
+      "alchemia:herba": 2
     },
     "#minecraft:small_flowers": {
       "alchemia:herba": 1,
       "alchemia:sensus": 1,
       "alchemia:victus": 1
     },
-    "#minecraft:wool": {
-      "alchemia:bestia": 2,
-      "alchemia:fabrico": 1
+    "#minecraft:terracotta": {
+      "alchemia:ignis": 1,
+      "alchemia:sensus": 1,
+      "alchemia:terra": 3
     },
-    "alchemia:air_crystal": {
-      "alchemia:aer": 4,
-      "alchemia:vitreus": 2
+    "#minecraft:wooden_buttons": {
+      "alchemia:machina": 1
+    },
+    "#minecraft:wooden_doors": {
+      "alchemia:machina": 1,
+      "alchemia:motus": 1
+    },
+    "#minecraft:wooden_pressure_plates": {
+      "alchemia:machina": 1,
+      "alchemia:sensus": 1
+    },
+    "#minecraft:wooden_slabs": {
+      "alchemia:arbor": 1
+    },
+    "#minecraft:wooden_stairs": {
+      "alchemia:arbor": 1
+    },
+    "#minecraft:wooden_trapdoors": {
+      "alchemia:motus": 1
+    },
+    "#minecraft:wool": {
+      "alchemia:fabrico": 1,
+      "alchemia:pannus": 4
     },
     "alchemia:air_shard": {
       "alchemia:aer": 2,
+      "alchemia:praecantatio": 1,
       "alchemia:vitreus": 1
     },
     "alchemia:amber": {
@@ -113,9 +172,9 @@
       "alchemia:vitreus": 2
     },
     "alchemia:ancient_doorway": {
-      "alchemia:alienis": 1,
-      "alchemia:metallum": 1,
-      "alchemia:vinculum": 1
+      "alchemia:alienis": 8,
+      "alchemia:sensus": 4,
+      "alchemia:vacuos": 8
     },
     "alchemia:ancient_rock": {
       "alchemia:alienis": 1,
@@ -125,89 +184,79 @@
       "alchemia:alienis": 1,
       "alchemia:terra": 1
     },
-    "alchemia:ancient_tile": {
-      "alchemia:alienis": 1,
-      "alchemia:terra": 1
-    },
     "alchemia:apprentice_ring_air": {
-      "alchemia:aer": 5,
-      "alchemia:auram": 2,
-      "alchemia:metallum": 1
+      "alchemia:praecantatio": 5
     },
     "alchemia:apprentice_ring_earth": {
-      "alchemia:auram": 2,
-      "alchemia:metallum": 1,
-      "alchemia:terra": 5
+      "alchemia:praecantatio": 5
     },
     "alchemia:apprentice_ring_entropy": {
-      "alchemia:auram": 2,
-      "alchemia:metallum": 1,
-      "alchemia:perditio": 5
+      "alchemia:praecantatio": 5
     },
     "alchemia:apprentice_ring_fire": {
-      "alchemia:auram": 2,
-      "alchemia:ignis": 5,
-      "alchemia:metallum": 1
+      "alchemia:praecantatio": 5
     },
     "alchemia:apprentice_ring_order": {
-      "alchemia:auram": 2,
-      "alchemia:metallum": 1,
-      "alchemia:ordo": 5
+      "alchemia:praecantatio": 5
     },
     "alchemia:apprentice_ring_water": {
-      "alchemia:aqua": 5,
-      "alchemia:auram": 2,
-      "alchemia:metallum": 1
+      "alchemia:praecantatio": 5
+    },
+    "alchemia:arcane_ear": {
+      "alchemia:sensus": 4
     },
     "alchemia:arcane_stone": {
-      "alchemia:potentia": 1,
+      "alchemia:praecantatio": 1,
       "alchemia:terra": 1
     },
     "alchemia:arcane_stone_bricks": {
-      "alchemia:potentia": 1,
+      "alchemia:praecantatio": 1,
       "alchemia:terra": 1
     },
-    "alchemia:balanced_shard": {
-      "alchemia:aer": 2,
-      "alchemia:aqua": 2,
-      "alchemia:ignis": 2,
-      "alchemia:ordo": 2,
-      "alchemia:perditio": 2,
-      "alchemia:terra": 2,
-      "alchemia:vitreus": 1
+    "alchemia:arcane_workbench": {
+      "alchemia:fabrico": 4,
+      "alchemia:instrumentum": 1
+    },
+    "alchemia:banner": {
+      "alchemia:alienis": 1,
+      "alchemia:arbor": 2,
+      "alchemia:pannus": 3
     },
     "alchemia:beef_chunk": {
-      "alchemia:victus": 1
+      "alchemia:fames": 1
     },
     "alchemia:black_tallow_candle": {
-      "alchemia:lux": 1,
-      "alchemia:victus": 1
+      "alchemia:corpus": 1,
+      "alchemia:lux": 2,
+      "alchemia:praecantatio": 1
     },
     "alchemia:blue_tallow_candle": {
-      "alchemia:lux": 1,
-      "alchemia:victus": 1
+      "alchemia:corpus": 1,
+      "alchemia:lux": 2,
+      "alchemia:praecantatio": 1
     },
     "alchemia:brown_tallow_candle": {
-      "alchemia:lux": 1,
-      "alchemia:victus": 1
+      "alchemia:corpus": 1,
+      "alchemia:lux": 2,
+      "alchemia:praecantatio": 1
     },
     "alchemia:chicken_chunk": {
-      "alchemia:victus": 1
+      "alchemia:fames": 1
     },
     "alchemia:cinderpearl": {
-      "alchemia:auram": 1,
       "alchemia:herba": 2,
-      "alchemia:ignis": 2
+      "alchemia:ignis": 2,
+      "alchemia:praecantatio": 2
     },
     "alchemia:cinnabar_cluster": {
       "alchemia:metallum": 4,
-      "alchemia:mortuus": 1,
       "alchemia:ordo": 1,
       "alchemia:permutatio": 4,
-      "alchemia:terra": 1
+      "alchemia:terra": 1,
+      "alchemia:venenum": 2
     },
     "alchemia:coin": {
-      "alchemia:desiderium": 1
+      "alchemia:lucrum": 1
     },
     "alchemia:copper_cluster": {
       "alchemia:metallum": 5,
@@ -215,10 +264,10 @@
       "alchemia:permutatio": 2,
       "alchemia:terra": 1
     },
-    "alchemia:crimson_blade": {
+    "alchemia:crimson_banner": {
       "alchemia:alienis": 1,
-      "alchemia:metallum": 4,
-      "alchemia:mortuus": 1
+      "alchemia:arbor": 2,
+      "alchemia:pannus": 3
     },
     "alchemia:crimson_boots": {
       "alchemia:alienis": 1,
@@ -236,104 +285,128 @@
       "alchemia:alienis": 1,
       "alchemia:metallum": 5
     },
+    "alchemia:crimson_praetor_chest": {
+      "alchemia:alienis": 2,
+      "alchemia:metallum": 5
+    },
+    "alchemia:crimson_praetor_helm": {
+      "alchemia:alienis": 2,
+      "alchemia:metallum": 5
+    },
+    "alchemia:crimson_praetor_legs": {
+      "alchemia:alienis": 2,
+      "alchemia:metallum": 5
+    },
     "alchemia:crimson_rites": {
       "alchemia:alienis": 3,
       "alchemia:cognitio": 5,
+      "alchemia:praecantatio": 3,
       "alchemia:spiritus": 3
     },
     "alchemia:crimson_robe_chest": {
       "alchemia:alienis": 1,
-      "alchemia:bestia": 1,
-      "alchemia:metallum": 3
+      "alchemia:metallum": 3,
+      "alchemia:pannus": 2
     },
     "alchemia:crimson_robe_helm": {
       "alchemia:alienis": 1,
-      "alchemia:bestia": 1,
-      "alchemia:metallum": 3
+      "alchemia:metallum": 3,
+      "alchemia:pannus": 2
     },
     "alchemia:crimson_robe_legs": {
       "alchemia:alienis": 1,
-      "alchemia:bestia": 1,
-      "alchemia:metallum": 3
+      "alchemia:metallum": 3,
+      "alchemia:pannus": 2
     },
-    "alchemia:crusted_stone": {
-      "alchemia:alienis": 1,
-      "alchemia:terra": 1,
-      "alchemia:victus": 1
+    "alchemia:crucible": {
+      "alchemia:fabrico": 4,
+      "alchemia:metallum": 21,
+      "alchemia:praecantatio": 4
     },
     "alchemia:cyan_tallow_candle": {
-      "alchemia:lux": 1,
-      "alchemia:victus": 1
-    },
-    "alchemia:earth_crystal": {
-      "alchemia:terra": 4,
-      "alchemia:vitreus": 2
+      "alchemia:corpus": 1,
+      "alchemia:lux": 2,
+      "alchemia:praecantatio": 1
     },
     "alchemia:earth_shard": {
+      "alchemia:praecantatio": 1,
       "alchemia:terra": 2,
       "alchemia:vitreus": 1
     },
     "alchemia:eldritch_eye": {
       "alchemia:alienis": 5,
       "alchemia:auram": 3,
+      "alchemia:praecantatio": 3,
       "alchemia:sensus": 3,
       "alchemia:spiritus": 3
     },
     "alchemia:eldritch_stone": {
-      "alchemia:alienis": 1,
-      "alchemia:terra": 1
-    },
-    "alchemia:entropy_crystal": {
-      "alchemia:perditio": 4,
-      "alchemia:vitreus": 2
+      "alchemia:alienis": 8,
+      "alchemia:sensus": 4,
+      "alchemia:vacuos": 8
     },
     "alchemia:entropy_shard": {
       "alchemia:perditio": 2,
+      "alchemia:praecantatio": 1,
       "alchemia:vitreus": 1
     },
-    "alchemia:fire_crystal": {
-      "alchemia:ignis": 4,
-      "alchemia:vitreus": 2
+    "alchemia:essentia_smelter": {
+      "alchemia:aqua": 8,
+      "alchemia:fabrico": 8,
+      "alchemia:praecantatio": 8
     },
     "alchemia:fire_shard": {
       "alchemia:ignis": 2,
+      "alchemia:praecantatio": 1,
       "alchemia:vitreus": 1
     },
     "alchemia:fish_chunk": {
-      "alchemia:victus": 1
+      "alchemia:fames": 1
+    },
+    "alchemia:focus_pech": {
+      "alchemia:alienis": 5,
+      "alchemia:perditio": 5,
+      "alchemia:praecantatio": 5,
+      "alchemia:telum": 5,
+      "alchemia:venenum": 5
     },
     "alchemia:glowing_crusted_stone": {
       "alchemia:alienis": 1,
       "alchemia:lux": 1,
-      "alchemia:terra": 1,
-      "alchemia:victus": 1
+      "alchemia:terra": 1
     },
     "alchemia:glyphed_stone": {
       "alchemia:alienis": 1,
-      "alchemia:cognitio": 1,
-      "alchemia:metallum": 1
+      "alchemia:cognitio": 2,
+      "alchemia:terra": 1
+    },
+    "alchemia:goggles_of_revealing": {
+      "alchemia:sensus": 4
     },
     "alchemia:gold_cluster": {
-      "alchemia:desiderium": 2,
+      "alchemia:lucrum": 2,
       "alchemia:metallum": 4,
       "alchemia:ordo": 1,
       "alchemia:terra": 1
     },
     "alchemia:gray_tallow_candle": {
-      "alchemia:lux": 1,
-      "alchemia:victus": 1
+      "alchemia:corpus": 1,
+      "alchemia:lux": 2,
+      "alchemia:praecantatio": 1
     },
     "alchemia:greatwood_log": {
-      "alchemia:herba": 3,
-      "alchemia:victus": 1
+      "alchemia:arbor": 3,
+      "alchemia:praecantatio": 1
     },
     "alchemia:greatwood_sapling": {
+      "alchemia:arbor": 1,
       "alchemia:herba": 2,
-      "alchemia:victus": 2
+      "alchemia:praecantatio": 1
     },
     "alchemia:green_tallow_candle": {
-      "alchemia:lux": 1,
-      "alchemia:victus": 1
+      "alchemia:corpus": 1,
+      "alchemia:lux": 2,
+      "alchemia:praecantatio": 1
     },
     "alchemia:iron_cluster": {
       "alchemia:metallum": 6,
@@ -344,63 +417,57 @@
       "alchemia:cognitio": 8
     },
     "alchemia:light_blue_tallow_candle": {
-      "alchemia:lux": 1,
-      "alchemia:victus": 1
+      "alchemia:corpus": 1,
+      "alchemia:lux": 2,
+      "alchemia:praecantatio": 1
     },
     "alchemia:light_gray_tallow_candle": {
-      "alchemia:lux": 1,
-      "alchemia:victus": 1
+      "alchemia:corpus": 1,
+      "alchemia:lux": 2,
+      "alchemia:praecantatio": 1
     },
     "alchemia:lime_tallow_candle": {
-      "alchemia:lux": 1,
-      "alchemia:victus": 1
+      "alchemia:corpus": 1,
+      "alchemia:lux": 2,
+      "alchemia:praecantatio": 1
+    },
+    "alchemia:loot_bag_common": {
+      "alchemia:lucrum": 8
+    },
+    "alchemia:loot_bag_rare": {
+      "alchemia:lucrum": 32
+    },
+    "alchemia:loot_bag_uncommon": {
+      "alchemia:lucrum": 16
     },
     "alchemia:magenta_tallow_candle": {
-      "alchemia:lux": 1,
-      "alchemia:victus": 1
+      "alchemia:corpus": 1,
+      "alchemia:lux": 2,
+      "alchemia:praecantatio": 1
     },
     "alchemia:orange_tallow_candle": {
-      "alchemia:lux": 1,
-      "alchemia:victus": 1
-    },
-    "alchemia:order_crystal": {
-      "alchemia:ordo": 4,
-      "alchemia:vitreus": 2
+      "alchemia:corpus": 1,
+      "alchemia:lux": 2,
+      "alchemia:praecantatio": 1
     },
     "alchemia:order_shard": {
       "alchemia:ordo": 2,
+      "alchemia:praecantatio": 1,
       "alchemia:vitreus": 1
     },
+    "alchemia:phial": {
+      "alchemia:vacuos": 1
+    },
     "alchemia:pink_tallow_candle": {
-      "alchemia:lux": 1,
-      "alchemia:victus": 1
+      "alchemia:corpus": 1,
+      "alchemia:lux": 2,
+      "alchemia:praecantatio": 1
     },
     "alchemia:pork_chunk": {
-      "alchemia:victus": 1
+      "alchemia:fames": 1
     },
     "alchemia:primal_arrow_air": {
-      "alchemia:aer": 1,
-      "alchemia:aversio": 1
-    },
-    "alchemia:primal_arrow_earth": {
-      "alchemia:aversio": 1,
-      "alchemia:terra": 1
-    },
-    "alchemia:primal_arrow_entropy": {
-      "alchemia:aversio": 1,
-      "alchemia:perditio": 1
-    },
-    "alchemia:primal_arrow_fire": {
-      "alchemia:aversio": 1,
-      "alchemia:ignis": 1
-    },
-    "alchemia:primal_arrow_order": {
-      "alchemia:aversio": 1,
-      "alchemia:ordo": 1
-    },
-    "alchemia:primal_arrow_water": {
-      "alchemia:aqua": 1,
-      "alchemia:aversio": 1
+      "alchemia:telum": 1
     },
     "alchemia:primordial_pearl": {
       "alchemia:aer": 16,
@@ -408,238 +475,816 @@
       "alchemia:ignis": 16,
       "alchemia:ordo": 16,
       "alchemia:perditio": 16,
-      "alchemia:terra": 16,
-      "alchemia:vitium": 16
-    },
-    "alchemia:protection_ring": {
-      "alchemia:metallum": 1,
-      "alchemia:potentia": 3,
-      "alchemia:praemunio": 3
+      "alchemia:terra": 16
     },
     "alchemia:purple_tallow_candle": {
-      "alchemia:lux": 1,
-      "alchemia:victus": 1
+      "alchemia:corpus": 1,
+      "alchemia:lux": 2,
+      "alchemia:praecantatio": 1
     },
     "alchemia:quicksilver": {
       "alchemia:metallum": 3,
-      "alchemia:mortuus": 1,
-      "alchemia:permutatio": 2
+      "alchemia:permutatio": 2,
+      "alchemia:venenum": 1
     },
     "alchemia:quicksilver_drop": {
       "alchemia:metallum": 1
     },
     "alchemia:raw_cinnabar": {
       "alchemia:metallum": 2,
-      "alchemia:mortuus": 1,
       "alchemia:permutatio": 2,
-      "alchemia:terra": 1
+      "alchemia:terra": 1,
+      "alchemia:venenum": 1
     },
     "alchemia:red_tallow_candle": {
-      "alchemia:lux": 1,
-      "alchemia:victus": 1
+      "alchemia:corpus": 1,
+      "alchemia:lux": 2,
+      "alchemia:praecantatio": 1
+    },
+    "alchemia:research_table": {
+      "alchemia:cognitio": 4,
+      "alchemia:instrumentum": 1
+    },
+    "alchemia:runed_tablet": {
+      "alchemia:cognitio": 4,
+      "alchemia:machina": 4,
+      "alchemia:vinculum": 4
     },
     "alchemia:salis_mundus": {
-      "alchemia:potentia": 2,
-      "alchemia:vitium": 2
+      "alchemia:aer": 2,
+      "alchemia:aqua": 1,
+      "alchemia:ignis": 1,
+      "alchemia:ordo": 1,
+      "alchemia:perditio": 1,
+      "alchemia:praecantatio": 3,
+      "alchemia:terra": 1
     },
     "alchemia:shimmerleaf": {
-      "alchemia:auram": 2,
       "alchemia:herba": 2,
-      "alchemia:potentia": 1
+      "alchemia:permutatio": 2,
+      "alchemia:praecantatio": 2
     },
     "alchemia:silverwood_log": {
-      "alchemia:auram": 1,
-      "alchemia:herba": 3
+      "alchemia:arbor": 3,
+      "alchemia:ordo": 1,
+      "alchemia:praecantatio": 1
     },
     "alchemia:silverwood_sapling": {
-      "alchemia:auram": 2,
-      "alchemia:herba": 2
+      "alchemia:arbor": 1,
+      "alchemia:herba": 2,
+      "alchemia:praecantatio": 1
+    },
+    "alchemia:taint_crust": {
+      "alchemia:arbor": 1,
+      "alchemia:vitium": 3
+    },
+    "alchemia:taint_fibre": {
+      "alchemia:victus": 1,
+      "alchemia:vitium": 2
+    },
+    "alchemia:taint_soil": {
+      "alchemia:terra": 1,
+      "alchemia:vitium": 3
     },
     "alchemia:taint_tendril": {
-      "alchemia:auram": 1,
-      "alchemia:desiderium": 1,
+      "alchemia:fames": 1,
+      "alchemia:lucrum": 1,
       "alchemia:vitium": 2
     },
     "alchemia:tainted_goo": {
-      "alchemia:aqua": 1,
-      "alchemia:auram": 1,
-      "alchemia:vitium": 2
+      "alchemia:limus": 1,
+      "alchemia:vitium": 3
     },
     "alchemia:thaumium_nugget": {
       "alchemia:metallum": 1
     },
-    "alchemia:vis_stone": {
-      "alchemia:auram": 2,
-      "alchemia:metallum": 1,
-      "alchemia:potentia": 5
+    "alchemia:thaumonomicon": {
+      "alchemia:cognitio": 8,
+      "alchemia:praecantatio": 2
+    },
+    "alchemia:triple_meat_treat": {
+      "alchemia:sano": 1
     },
     "alchemia:vishroom": {
-      "alchemia:auram": 1,
       "alchemia:herba": 2,
-      "alchemia:mortuus": 1,
-      "alchemia:perditio": 1
-    },
-    "alchemia:water_crystal": {
-      "alchemia:aqua": 4,
-      "alchemia:vitreus": 2
+      "alchemia:praecantatio": 2,
+      "alchemia:venenum": 1
     },
     "alchemia:water_shard": {
       "alchemia:aqua": 2,
+      "alchemia:praecantatio": 1,
       "alchemia:vitreus": 1
     },
     "alchemia:white_tallow_candle": {
-      "alchemia:lux": 1,
-      "alchemia:victus": 1
+      "alchemia:corpus": 1,
+      "alchemia:lux": 2,
+      "alchemia:praecantatio": 1
     },
     "alchemia:wispy_essence": {
-      "alchemia:auram": 1
+      "alchemia:auram": 2
+    },
+    "alchemia:wooden_table": {
+      "alchemia:instrumentum": 1
     },
     "alchemia:yellow_tallow_candle": {
-      "alchemia:lux": 1,
-      "alchemia:victus": 1
+      "alchemia:corpus": 1,
+      "alchemia:lux": 2,
+      "alchemia:praecantatio": 1
     },
     "alchemia:zombie_brain": {
       "alchemia:cognitio": 4,
-      "alchemia:exanimis": 2,
-      "alchemia:victus": 2
+      "alchemia:corpus": 2,
+      "alchemia:exanimis": 2
     },
-    "minecraft:amethyst_shard": {
-      "alchemia:sensus": 1,
-      "alchemia:vitreus": 3
+    "minecraft:activator_rail": {
+      "alchemia:machina": 2
+    },
+    "minecraft:anvil": {
+      "alchemia:fabrico": 2,
+      "alchemia:instrumentum": 2,
+      "alchemia:metallum": 64
     },
     "minecraft:apple": {
-      "alchemia:herba": 2,
-      "alchemia:victus": 1
+      "alchemia:fames": 1,
+      "alchemia:messis": 2
+    },
+    "minecraft:arrow": {
+      "alchemia:telum": 1
+    },
+    "minecraft:baked_potato": {
+      "alchemia:fames": 2,
+      "alchemia:messis": 1
+    },
+    "minecraft:beacon": {
+      "alchemia:auram": 2,
+      "alchemia:permutatio": 2,
+      "alchemia:praecantatio": 2
+    },
+    "minecraft:bedrock": {
+      "alchemia:perditio": 16,
+      "alchemia:tenebrae": 16,
+      "alchemia:terra": 16,
+      "alchemia:vacuos": 16
     },
     "minecraft:beef": {
-      "alchemia:bestia": 2,
-      "alchemia:terra": 1,
-      "alchemia:victus": 1
+      "alchemia:bestia": 1,
+      "alchemia:corpus": 4,
+      "alchemia:victus": 2
     },
     "minecraft:blaze_rod": {
       "alchemia:ignis": 4,
-      "alchemia:potentia": 2
+      "alchemia:praecantatio": 2
     },
     "minecraft:bone": {
-      "alchemia:mortuus": 2,
-      "alchemia:victus": 1
+      "alchemia:corpus": 1,
+      "alchemia:mortuus": 2
+    },
+    "minecraft:book": {
+      "alchemia:cognitio": 3
+    },
+    "minecraft:bookshelf": {
+      "alchemia:cognitio": 8
+    },
+    "minecraft:bowl": {
+      "alchemia:vacuos": 1
+    },
+    "minecraft:brewing_stand": {
+      "alchemia:aqua": 2,
+      "alchemia:fabrico": 2
+    },
+    "minecraft:brick": {
+      "alchemia:ignis": 1,
+      "alchemia:terra": 1
+    },
+    "minecraft:brown_mushroom": {
+      "alchemia:herba": 1,
+      "alchemia:tenebrae": 1,
+      "alchemia:terra": 1
+    },
+    "minecraft:brown_mushroom_block": {
+      "alchemia:herba": 2,
+      "alchemia:tenebrae": 1,
+      "alchemia:terra": 1
+    },
+    "minecraft:bucket": {
+      "alchemia:metallum": 8,
+      "alchemia:vacuos": 1
     },
     "minecraft:cactus": {
       "alchemia:aqua": 1,
       "alchemia:herba": 3,
       "alchemia:perditio": 1
     },
+    "minecraft:cake": {
+      "alchemia:aqua": 4,
+      "alchemia:fames": 4,
+      "alchemia:victus": 4
+    },
     "minecraft:carrot": {
-      "alchemia:herba": 1,
-      "alchemia:sensus": 1,
-      "alchemia:victus": 1
+      "alchemia:fames": 1,
+      "alchemia:messis": 1,
+      "alchemia:sensus": 1
+    },
+    "minecraft:carrot_on_a_stick": {
+      "alchemia:iter": 4
+    },
+    "minecraft:chainmail_boots": {
+      "alchemia:metallum": 7
+    },
+    "minecraft:chainmail_chestplate": {
+      "alchemia:metallum": 12
+    },
+    "minecraft:chainmail_helmet": {
+      "alchemia:metallum": 8
+    },
+    "minecraft:chainmail_leggings": {
+      "alchemia:metallum": 11
     },
     "minecraft:charcoal": {
       "alchemia:ignis": 2,
       "alchemia:potentia": 2
     },
+    "minecraft:chest": {
+      "alchemia:vacuos": 4
+    },
     "minecraft:chicken": {
-      "alchemia:aer": 1,
-      "alchemia:bestia": 2,
-      "alchemia:victus": 1
+      "alchemia:bestia": 1,
+      "alchemia:corpus": 3,
+      "alchemia:victus": 2
+    },
+    "minecraft:chipped_anvil": {
+      "alchemia:fabrico": 2,
+      "alchemia:instrumentum": 2,
+      "alchemia:metallum": 64
+    },
+    "minecraft:chiseled_sandstone": {
+      "alchemia:praecantatio": 1
+    },
+    "minecraft:chiseled_stone_bricks": {
+      "alchemia:ordo": 1,
+      "alchemia:terra": 1
+    },
+    "minecraft:clay": {
+      "alchemia:aqua": 3,
+      "alchemia:terra": 3
     },
     "minecraft:clay_ball": {
       "alchemia:aqua": 1,
       "alchemia:terra": 1
     },
+    "minecraft:clock": {
+      "alchemia:machina": 2
+    },
     "minecraft:coal": {
       "alchemia:ignis": 2,
       "alchemia:potentia": 2
     },
-    "minecraft:cobbled_deepslate": {
+    "minecraft:coarse_dirt": {
+      "alchemia:terra": 2
+    },
+    "minecraft:cobweb": {
+      "alchemia:pannus": 1,
+      "alchemia:vinculum": 2
+    },
+    "minecraft:cod": {
+      "alchemia:aqua": 1,
+      "alchemia:corpus": 3,
+      "alchemia:victus": 1
+    },
+    "minecraft:cooked_beef": {
+      "alchemia:corpus": 4,
+      "alchemia:fabrico": 1,
+      "alchemia:fames": 4
+    },
+    "minecraft:cooked_chicken": {
+      "alchemia:corpus": 4,
+      "alchemia:fabrico": 1,
+      "alchemia:fames": 3
+    },
+    "minecraft:cooked_cod": {
+      "alchemia:corpus": 4,
+      "alchemia:fabrico": 1,
+      "alchemia:fames": 3
+    },
+    "minecraft:cooked_porkchop": {
+      "alchemia:corpus": 3,
+      "alchemia:fabrico": 1,
+      "alchemia:fames": 3
+    },
+    "minecraft:cooked_salmon": {
+      "alchemia:corpus": 4,
+      "alchemia:fabrico": 1,
+      "alchemia:fames": 3
+    },
+    "minecraft:cookie": {
+      "alchemia:fames": 1
+    },
+    "minecraft:cracked_stone_bricks": {
       "alchemia:perditio": 1,
-      "alchemia:tenebrae": 1,
       "alchemia:terra": 1
+    },
+    "minecraft:crafting_table": {
+      "alchemia:fabrico": 4
+    },
+    "minecraft:creeper_head": {
+      "alchemia:ignis": 2,
+      "alchemia:mortuus": 4,
+      "alchemia:perditio": 2,
+      "alchemia:spiritus": 4
+    },
+    "minecraft:cut_sandstone": {
+      "alchemia:ordo": 1
+    },
+    "minecraft:damaged_anvil": {
+      "alchemia:fabrico": 2,
+      "alchemia:instrumentum": 2,
+      "alchemia:metallum": 64
+    },
+    "minecraft:daylight_detector": {
+      "alchemia:lux": 3,
+      "alchemia:machina": 3,
+      "alchemia:sensus": 2
     },
     "minecraft:dead_bush": {
       "alchemia:herba": 1,
       "alchemia:perditio": 1
     },
-    "minecraft:deepslate": {
-      "alchemia:tenebrae": 1,
+    "minecraft:detector_rail": {
+      "alchemia:machina": 1,
+      "alchemia:sensus": 1
+    },
+    "minecraft:diamond_horse_armor": {
+      "alchemia:bestia": 2,
+      "alchemia:tutamen": 6
+    },
+    "minecraft:dirt": {
       "alchemia:terra": 2
+    },
+    "minecraft:dispenser": {
+      "alchemia:machina": 1,
+      "alchemia:permutatio": 1,
+      "alchemia:vacuos": 1
+    },
+    "minecraft:dragon_egg": {
+      "alchemia:alienis": 8,
+      "alchemia:bestia": 8,
+      "alchemia:praecantatio": 8
+    },
+    "minecraft:dropper": {
+      "alchemia:machina": 1,
+      "alchemia:permutatio": 1,
+      "alchemia:vacuos": 1
     },
     "minecraft:egg": {
       "alchemia:bestia": 1,
+      "alchemia:limus": 1,
       "alchemia:victus": 1
+    },
+    "minecraft:enchanted_book": {
+      "alchemia:cognitio": 3
+    },
+    "minecraft:enchanted_golden_apple": {
+      "alchemia:praecantatio": 4,
+      "alchemia:sano": 8
+    },
+    "minecraft:enchanting_table": {
+      "alchemia:fabrico": 4,
+      "alchemia:praecantatio": 8
+    },
+    "minecraft:end_portal_frame": {
+      "alchemia:alienis": 4,
+      "alchemia:iter": 4,
+      "alchemia:machina": 4
+    },
+    "minecraft:end_stone": {
+      "alchemia:tenebrae": 1,
+      "alchemia:terra": 1
+    },
+    "minecraft:ender_chest": {
+      "alchemia:iter": 2,
+      "alchemia:permutatio": 2,
+      "alchemia:vacuos": 4
+    },
+    "minecraft:ender_eye": {
+      "alchemia:sensus": 4
     },
     "minecraft:ender_pearl": {
       "alchemia:alienis": 4,
-      "alchemia:motus": 4
+      "alchemia:iter": 4,
+      "alchemia:praecantatio": 2
+    },
+    "minecraft:farmland": {
+      "alchemia:meto": 2,
+      "alchemia:terra": 1
     },
     "minecraft:feather": {
       "alchemia:aer": 1,
       "alchemia:volatus": 2
     },
+    "minecraft:fern": {
+      "alchemia:aer": 1,
+      "alchemia:herba": 1
+    },
+    "minecraft:fishing_rod": {
+      "alchemia:aqua": 1,
+      "alchemia:instrumentum": 1
+    },
     "minecraft:flint": {
       "alchemia:instrumentum": 1,
       "alchemia:terra": 1
+    },
+    "minecraft:flint_and_steel": {
+      "alchemia:ignis": 4
+    },
+    "minecraft:flower_pot": {
+      "alchemia:herba": 1,
+      "alchemia:vacuos": 1
+    },
+    "minecraft:furnace": {
+      "alchemia:ignis": 2
     },
     "minecraft:ghast_tear": {
       "alchemia:aqua": 1,
       "alchemia:exanimis": 4,
       "alchemia:spiritus": 4
     },
-    "minecraft:glass": {
-      "alchemia:vitreus": 1
+    "minecraft:glass_bottle": {
+      "alchemia:vacuos": 1
+    },
+    "minecraft:glowstone": {
+      "alchemia:lux": 10,
+      "alchemia:sensus": 3
+    },
+    "minecraft:gold_ingot": {
+      "alchemia:lucrum": 2,
+      "alchemia:metallum": 3
+    },
+    "minecraft:gold_nugget": {
+      "alchemia:metallum": 1
+    },
+    "minecraft:golden_apple": {
+      "alchemia:praecantatio": 2,
+      "alchemia:sano": 4
+    },
+    "minecraft:golden_carrot": {
+      "alchemia:sensus": 2
+    },
+    "minecraft:golden_horse_armor": {
+      "alchemia:bestia": 2,
+      "alchemia:tutamen": 4
+    },
+    "minecraft:grass_block": {
+      "alchemia:herba": 1,
+      "alchemia:terra": 1
+    },
+    "minecraft:gravel": {
+      "alchemia:terra": 2
     },
     "minecraft:gunpowder": {
       "alchemia:ignis": 4,
       "alchemia:perditio": 4
     },
+    "minecraft:heavy_weighted_pressure_plate": {
+      "alchemia:machina": 1,
+      "alchemia:sensus": 1
+    },
+    "minecraft:hopper": {
+      "alchemia:machina": 1,
+      "alchemia:permutatio": 1,
+      "alchemia:vacuos": 1
+    },
     "minecraft:ice": {
       "alchemia:gelum": 4
     },
-    "minecraft:leather": {
+    "minecraft:infested_chiseled_stone_bricks": {
+      "alchemia:bestia": 1,
+      "alchemia:terra": 2,
+      "alchemia:vinculum": 1
+    },
+    "minecraft:infested_cobblestone": {
+      "alchemia:bestia": 1,
+      "alchemia:terra": 2,
+      "alchemia:vinculum": 1
+    },
+    "minecraft:infested_cracked_stone_bricks": {
+      "alchemia:bestia": 1,
+      "alchemia:terra": 2,
+      "alchemia:vinculum": 1
+    },
+    "minecraft:infested_mossy_stone_bricks": {
+      "alchemia:bestia": 1,
+      "alchemia:terra": 2,
+      "alchemia:vinculum": 1
+    },
+    "minecraft:infested_stone": {
+      "alchemia:bestia": 1,
+      "alchemia:terra": 2,
+      "alchemia:vinculum": 1
+    },
+    "minecraft:infested_stone_bricks": {
+      "alchemia:bestia": 1,
+      "alchemia:terra": 2,
+      "alchemia:vinculum": 1
+    },
+    "minecraft:iron_door": {
+      "alchemia:machina": 2,
+      "alchemia:motus": 1
+    },
+    "minecraft:iron_horse_armor": {
       "alchemia:bestia": 2,
-      "alchemia:praemunio": 1
+      "alchemia:tutamen": 2
+    },
+    "minecraft:iron_ingot": {
+      "alchemia:metallum": 4
+    },
+    "minecraft:iron_nugget": {
+      "alchemia:metallum": 1
+    },
+    "minecraft:jukebox": {
+      "alchemia:aer": 4,
+      "alchemia:machina": 2,
+      "alchemia:sensus": 4
+    },
+    "minecraft:large_fern": {
+      "alchemia:aer": 1,
+      "alchemia:herba": 1
+    },
+    "minecraft:lava_bucket": {
+      "alchemia:ignis": 4,
+      "alchemia:metallum": 8,
+      "alchemia:terra": 1,
+      "alchemia:vacuos": 1
+    },
+    "minecraft:leather": {
+      "alchemia:bestia": 1,
+      "alchemia:pannus": 2,
+      "alchemia:tutamen": 1
+    },
+    "minecraft:lever": {
+      "alchemia:machina": 1
+    },
+    "minecraft:light_weighted_pressure_plate": {
+      "alchemia:machina": 1,
+      "alchemia:sensus": 1
+    },
+    "minecraft:lilac": {
+      "alchemia:aer": 1,
+      "alchemia:herba": 1
+    },
+    "minecraft:lily_pad": {
+      "alchemia:aqua": 1,
+      "alchemia:herba": 2
+    },
+    "minecraft:melon": {
+      "alchemia:messis": 2
+    },
+    "minecraft:melon_seeds": {
+      "alchemia:herba": 1
     },
     "minecraft:melon_slice": {
-      "alchemia:victus": 1
+      "alchemia:fames": 1
     },
-    "minecraft:mutton": {
+    "minecraft:milk_bucket": {
+      "alchemia:aqua": 2,
+      "alchemia:fames": 2,
+      "alchemia:metallum": 8,
+      "alchemia:sano": 2,
+      "alchemia:vacuos": 1
+    },
+    "minecraft:minecart": {
+      "alchemia:iter": 4,
+      "alchemia:machina": 2
+    },
+    "minecraft:mossy_cobblestone": {
+      "alchemia:herba": 1,
+      "alchemia:praecantatio": 1,
+      "alchemia:terra": 1
+    },
+    "minecraft:mossy_stone_bricks": {
+      "alchemia:herba": 1,
+      "alchemia:terra": 1
+    },
+    "minecraft:mushroom_stew": {
+      "alchemia:fames": 4
+    },
+    "minecraft:music_disc_11": {
+      "alchemia:aer": 4,
+      "alchemia:lucrum": 4,
+      "alchemia:sensus": 4
+    },
+    "minecraft:music_disc_13": {
+      "alchemia:aer": 4,
+      "alchemia:aqua": 4,
+      "alchemia:lucrum": 4,
+      "alchemia:sensus": 4
+    },
+    "minecraft:music_disc_blocks": {
+      "alchemia:aer": 4,
+      "alchemia:instrumentum": 4,
+      "alchemia:lucrum": 4,
+      "alchemia:sensus": 4
+    },
+    "minecraft:music_disc_cat": {
+      "alchemia:aer": 4,
+      "alchemia:bestia": 4,
+      "alchemia:lucrum": 4,
+      "alchemia:sensus": 4
+    },
+    "minecraft:music_disc_chirp": {
+      "alchemia:aer": 4,
+      "alchemia:lucrum": 4,
+      "alchemia:sensus": 4,
+      "alchemia:terra": 4
+    },
+    "minecraft:music_disc_far": {
+      "alchemia:aer": 4,
+      "alchemia:alienis": 4,
+      "alchemia:lucrum": 4,
+      "alchemia:sensus": 4
+    },
+    "minecraft:music_disc_mall": {
+      "alchemia:aer": 4,
+      "alchemia:humanus": 4,
+      "alchemia:lucrum": 4,
+      "alchemia:sensus": 4
+    },
+    "minecraft:music_disc_mellohi": {
+      "alchemia:aer": 4,
+      "alchemia:fabrico": 4,
+      "alchemia:lucrum": 4,
+      "alchemia:sensus": 4
+    },
+    "minecraft:music_disc_stal": {
+      "alchemia:aer": 4,
+      "alchemia:lucrum": 4,
+      "alchemia:sensus": 4,
+      "alchemia:tenebrae": 4
+    },
+    "minecraft:music_disc_strad": {
+      "alchemia:aer": 4,
+      "alchemia:lucrum": 4,
+      "alchemia:machina": 4,
+      "alchemia:sensus": 4
+    },
+    "minecraft:music_disc_wait": {
+      "alchemia:aer": 4,
+      "alchemia:lucrum": 4,
+      "alchemia:sensus": 4,
+      "alchemia:vinculum": 4
+    },
+    "minecraft:music_disc_ward": {
+      "alchemia:aer": 4,
+      "alchemia:lucrum": 4,
+      "alchemia:praecantatio": 4,
+      "alchemia:sensus": 4
+    },
+    "minecraft:mycelium": {
+      "alchemia:herba": 1,
+      "alchemia:terra": 1
+    },
+    "minecraft:name_tag": {
       "alchemia:bestia": 2,
-      "alchemia:terra": 1,
-      "alchemia:victus": 1
+      "alchemia:cognitio": 2
+    },
+    "minecraft:nether_brick": {
+      "alchemia:ignis": 1
+    },
+    "minecraft:nether_bricks": {
+      "alchemia:ignis": 1,
+      "alchemia:terra": 2
+    },
+    "minecraft:nether_star": {
+      "alchemia:alienis": 8,
+      "alchemia:lux": 8,
+      "alchemia:ordo": 8,
+      "alchemia:praecantatio": 8
     },
     "minecraft:nether_wart": {
       "alchemia:herba": 1,
-      "alchemia:ignis": 1
+      "alchemia:praecantatio": 1
+    },
+    "minecraft:netherrack": {
+      "alchemia:ignis": 1,
+      "alchemia:terra": 2
+    },
+    "minecraft:note_block": {
+      "alchemia:aer": 4,
+      "alchemia:machina": 1,
+      "alchemia:sensus": 4
+    },
+    "minecraft:obsidian": {
+      "alchemia:ignis": 2,
+      "alchemia:tenebrae": 1,
+      "alchemia:terra": 2
+    },
+    "minecraft:packed_ice": {
+      "alchemia:gelum": 3,
+      "alchemia:terra": 1
+    },
+    "minecraft:paper": {
+      "alchemia:cognitio": 1
+    },
+    "minecraft:peony": {
+      "alchemia:aer": 1,
+      "alchemia:herba": 1
+    },
+    "minecraft:piston": {
+      "alchemia:machina": 2,
+      "alchemia:motus": 4
+    },
+    "minecraft:player_head": {
+      "alchemia:humanus": 4,
+      "alchemia:mortuus": 4,
+      "alchemia:spiritus": 4
+    },
+    "minecraft:podzol": {
+      "alchemia:herba": 1,
+      "alchemia:terra": 1
+    },
+    "minecraft:poisonous_potato": {
+      "alchemia:messis": 1,
+      "alchemia:venenum": 2
     },
     "minecraft:porkchop": {
-      "alchemia:bestia": 2,
-      "alchemia:terra": 1,
+      "alchemia:bestia": 1,
+      "alchemia:corpus": 3,
       "alchemia:victus": 1
     },
     "minecraft:potato": {
-      "alchemia:herba": 1,
-      "alchemia:terra": 1,
+      "alchemia:fames": 1,
+      "alchemia:messis": 1,
+      "alchemia:terra": 1
+    },
+    "minecraft:potion": {
+      "alchemia:aqua": 1,
+      "alchemia:vitreus": 1
+    },
+    "minecraft:powered_rail": {
+      "alchemia:machina": 1,
+      "alchemia:potentia": 1
+    },
+    "minecraft:pufferfish": {
+      "alchemia:aqua": 1,
+      "alchemia:corpus": 3,
       "alchemia:victus": 1
     },
     "minecraft:pumpkin": {
-      "alchemia:herba": 2
+      "alchemia:messis": 2
     },
-    "minecraft:rabbit": {
-      "alchemia:bestia": 2,
-      "alchemia:terra": 1,
-      "alchemia:victus": 1
+    "minecraft:pumpkin_seeds": {
+      "alchemia:herba": 1
+    },
+    "minecraft:quartz": {
+      "alchemia:potentia": 1,
+      "alchemia:vitreus": 1
+    },
+    "minecraft:rail": {
+      "alchemia:iter": 1,
+      "alchemia:metallum": 1
+    },
+    "minecraft:red_mushroom": {
+      "alchemia:herba": 1,
+      "alchemia:ignis": 1,
+      "alchemia:tenebrae": 1
+    },
+    "minecraft:red_mushroom_block": {
+      "alchemia:herba": 2,
+      "alchemia:ignis": 1,
+      "alchemia:tenebrae": 1
+    },
+    "minecraft:redstone_torch": {
+      "alchemia:machina": 2
+    },
+    "minecraft:rose_bush": {
+      "alchemia:aer": 1,
+      "alchemia:herba": 1
     },
     "minecraft:rotten_flesh": {
-      "alchemia:humanus": 1,
-      "alchemia:victus": 2
+      "alchemia:corpus": 2,
+      "alchemia:humanus": 1
     },
+    "minecraft:saddle": {
+      "alchemia:bestia": 2,
+      "alchemia:iter": 3,
+      "alchemia:pannus": 3
+    },
+    "minecraft:salmon": {
+      "alchemia:aqua": 1,
+      "alchemia:corpus": 3,
+      "alchemia:victus": 1
+    },
+    "minecraft:sandstone": {},
     "minecraft:short_grass": {
       "alchemia:aer": 1,
       "alchemia:herba": 1
     },
+    "minecraft:skeleton_skull": {
+      "alchemia:exanimis": 4,
+      "alchemia:mortuus": 4,
+      "alchemia:spiritus": 4
+    },
     "minecraft:slime_ball": {
-      "alchemia:aqua": 1,
-      "alchemia:victus": 1
+      "alchemia:limus": 2
     },
     "minecraft:snowball": {
       "alchemia:gelum": 1
@@ -649,36 +1294,97 @@
       "alchemia:terra": 1,
       "alchemia:vinculum": 1
     },
-    "minecraft:soul_soil": {
-      "alchemia:spiritus": 1,
-      "alchemia:terra": 1,
-      "alchemia:vinculum": 1
+    "minecraft:spawner": {
+      "alchemia:bestia": 4,
+      "alchemia:exanimis": 4,
+      "alchemia:iter": 4,
+      "alchemia:praecantatio": 4
     },
     "minecraft:spider_eye": {
       "alchemia:bestia": 2,
-      "alchemia:mortuus": 1,
-      "alchemia:sensus": 2
+      "alchemia:sensus": 2,
+      "alchemia:venenum": 2
+    },
+    "minecraft:splash_potion": {
+      "alchemia:aqua": 1,
+      "alchemia:vitreus": 1
     },
     "minecraft:stick": {
-      "alchemia:herba": 1
+      "alchemia:arbor": 1
+    },
+    "minecraft:sticky_piston": {
+      "alchemia:machina": 2,
+      "alchemia:motus": 4
+    },
+    "minecraft:stone_bricks": {
+      "alchemia:terra": 2
+    },
+    "minecraft:stone_button": {
+      "alchemia:machina": 1
+    },
+    "minecraft:stone_pressure_plate": {
+      "alchemia:machina": 1,
+      "alchemia:sensus": 1
     },
     "minecraft:string": {
-      "alchemia:bestia": 2
+      "alchemia:bestia": 1,
+      "alchemia:pannus": 1
     },
     "minecraft:sugar_cane": {
       "alchemia:aer": 1,
       "alchemia:aqua": 1,
       "alchemia:herba": 1
     },
+    "minecraft:sunflower": {
+      "alchemia:aer": 1,
+      "alchemia:herba": 1
+    },
+    "minecraft:tall_grass": {
+      "alchemia:aer": 1,
+      "alchemia:herba": 1
+    },
+    "minecraft:terracotta": {
+      "alchemia:ignis": 1,
+      "alchemia:terra": 4
+    },
     "minecraft:torch": {
       "alchemia:lux": 1
+    },
+    "minecraft:tripwire_hook": {
+      "alchemia:machina": 1,
+      "alchemia:sensus": 1,
+      "alchemia:vinculum": 1
+    },
+    "minecraft:tropical_fish": {
+      "alchemia:aqua": 1,
+      "alchemia:corpus": 3,
+      "alchemia:victus": 1
     },
     "minecraft:vine": {
       "alchemia:herba": 1
     },
+    "minecraft:water_bucket": {
+      "alchemia:aqua": 4,
+      "alchemia:metallum": 8,
+      "alchemia:vacuos": 1
+    },
     "minecraft:wheat": {
-      "alchemia:herba": 2,
-      "alchemia:victus": 1
+      "alchemia:fames": 1,
+      "alchemia:messis": 2
+    },
+    "minecraft:wheat_seeds": {
+      "alchemia:herba": 1
+    },
+    "minecraft:wither_skeleton_skull": {
+      "alchemia:exanimis": 4,
+      "alchemia:mortuus": 4,
+      "alchemia:spiritus": 4,
+      "alchemia:venenum": 4
+    },
+    "minecraft:zombie_head": {
+      "alchemia:corpus": 4,
+      "alchemia:mortuus": 4,
+      "alchemia:spiritus": 4
     }
   }
 }

@@ -86,7 +86,7 @@ public class TaintCrawler extends Monster implements TaintedMob {
             lastAt = blockPosition();
             if (takes(served, lastAt)) {
                 if (random.nextFloat() < AlchemiaConfig.TAINT_SPREAD_COST.get() / 3.0F) {
-                    AuraHandler.drainAvailable(served, lastAt, ModAspects.FLUX, 1);
+                    AuraHandler.drainAvailable(served, lastAt, ModAspects.TAINT, 1);
                 }
                 served.setBlockAndUpdate(lastAt, TaintSpread.fibres(served, lastAt));
             }

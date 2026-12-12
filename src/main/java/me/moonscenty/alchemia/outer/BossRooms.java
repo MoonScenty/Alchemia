@@ -256,7 +256,7 @@ public final class BossRooms {
         int x = middle.getX();
         int y = middle.getY();
         int z = middle.getZ();
-        AuraHandler.add(level, middle, ModAspects.FLUX, AuraGeneration.BASE * 4);
+        AuraHandler.add(level, middle, ModAspects.TAINT, AuraGeneration.BASE * 4);
         // the hall goes over to tainted land, floor to ceiling, as the original turned its whole column
         BiomePaint.named(level, ModBiomes.TAINTED_LAND).ifPresent(tainted -> {
             java.util.Set<net.minecraft.world.level.chunk.LevelChunk> touched = new java.util.HashSet<>();

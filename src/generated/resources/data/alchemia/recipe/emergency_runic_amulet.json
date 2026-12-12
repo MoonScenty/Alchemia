@@ -4,8 +4,9 @@
     "item": "alchemia:runic_amulet"
   },
   "essentia": {
-    "alchemia:praemunio": 30,
-    "alchemia:terra": 50,
+    "alchemia:praecantatio": 35,
+    "alchemia:terra": 32,
+    "alchemia:tutamen": 20,
     "alchemia:vacuos": 32
   },
   "instability": 7,

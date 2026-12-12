@@ -144,7 +144,7 @@ public class AuraTicker {
                 portion = portions / PORTIONS;
                 portions = PORTIONS;
             }
-            int tolerance = aspect.value() == ModAspects.FLUX.value() ? FLUX_TOLERANCE : 1;
+            int tolerance = aspect.value() == ModAspects.TAINT.value() ? FLUX_TOLERANCE : 1;
             for (int i = 0; i < portions; i++) {
                 if (now > aura.base()) {
                     float over = (now - aura.base()) / tenth / tolerance;
@@ -192,7 +192,7 @@ public class AuraTicker {
             return aura;
         }
 
-        float reluctance = aspect.value() == ModAspects.FLUX.value() ? FLUX_RELUCTANCE : ORDINARY_RELUCTANCE;
+        float reluctance = aspect.value() == ModAspects.TAINT.value() ? FLUX_RELUCTANCE : ORDINARY_RELUCTANCE;
         int gap = (int) Math.max(LEAST_GAP, Math.min(MOST_GAP, lowest * reluctance));
         if (lowest >= here - gap) {
             return aura;
@@ -205,7 +205,7 @@ public class AuraTicker {
     }
 
     private static AuraChunk rot(AuraChunk aura, Holder<Aspect> aspect, RandomSource random) {
-        if (aspect.value() == ModAspects.FLUX.value()) {
+        if (aspect.value() == ModAspects.TAINT.value()) {
             return aura;
         }
         float floor = aura.base() / (float) STARVED;
@@ -214,7 +214,7 @@ public class AuraTicker {
             return aura;
         }
         return random.nextFloat() < (floor - here) / (aura.base() * ROT_CHANCE)
-                ? aura.add(ModAspects.FLUX, 1)
+                ? aura.add(ModAspects.TAINT, 1)
                 : aura;
     }
 }

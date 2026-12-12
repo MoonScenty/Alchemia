@@ -152,7 +152,7 @@ public class TaintFibreBlock extends Block implements Tainted {
             net.minecraft.world.item.ItemStack tool, boolean dropExperience) {
         super.spawnAfterBreak(state, level, pos, tool, dropExperience);
         if (state.getValue(GROWTH) == LUMP) {
-            me.moonscenty.alchemia.aura.AuraHandler.add(level, pos, me.moonscenty.alchemia.registry.ModAspects.FLUX,
+            me.moonscenty.alchemia.aura.AuraHandler.add(level, pos, me.moonscenty.alchemia.registry.ModAspects.TAINT,
                     3 + level.random.nextInt(3));
         }
     }

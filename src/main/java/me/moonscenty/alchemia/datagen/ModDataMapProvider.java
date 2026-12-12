@@ -1,13 +1,15 @@
 package me.moonscenty.alchemia.datagen;
 
+import static me.moonscenty.alchemia.registry.ModAspects.*;
+
 import java.util.concurrent.CompletableFuture;
 
 import me.moonscenty.alchemia.aspect.Aspect;
 import me.moonscenty.alchemia.aspect.AspectList;
 import me.moonscenty.alchemia.aspect.ModDataMaps;
 import me.moonscenty.alchemia.block.CrystalType;
-import me.moonscenty.alchemia.registry.ModAspects;
 import me.moonscenty.alchemia.registry.ModBlocks;
+import me.moonscenty.alchemia.registry.ModEntities;
 import me.moonscenty.alchemia.registry.ModItems;
 import me.moonscenty.alchemia.registry.ModTags;
 import me.moonscenty.alchemia.registry.WoodSet;
@@ -49,280 +51,392 @@ public class ModDataMapProvider extends DataMapProvider {
         }
     }
 
+    // ConfigAspects; ore-dictionary names and wood or colour families map to their tags
     private void vanillaAspects() {
-        tag(Tags.Items.STONES, a(ModAspects.EARTH, 2));
-        tag(Tags.Items.COBBLESTONES, a(ModAspects.EARTH, 1).add(ModAspects.ENTROPY, 1));
-        tag(ItemTags.DIRT, a(ModAspects.EARTH, 2));
-        tag(ItemTags.SAND, a(ModAspects.EARTH, 1).add(ModAspects.ENTROPY, 1));
-        tag(Tags.Items.GRAVELS, a(ModAspects.EARTH, 2));
-        tag(Tags.Items.OBSIDIANS, a(ModAspects.EARTH, 2).add(ModAspects.FIRE, 2).add(ModAspects.DARKNESS, 1));
-        tag(Tags.Items.NETHERRACKS, a(ModAspects.EARTH, 2).add(ModAspects.FIRE, 1));
-        tag(Tags.Items.END_STONES, a(ModAspects.EARTH, 1).add(ModAspects.DARKNESS, 1));
-        item(Items.SOUL_SAND, a(ModAspects.EARTH, 1).add(ModAspects.TRAP, 1).add(ModAspects.SOUL, 1));
-        item(Items.SOUL_SOIL, a(ModAspects.EARTH, 1).add(ModAspects.TRAP, 1).add(ModAspects.SOUL, 1));
-        item(Items.CLAY_BALL, a(ModAspects.WATER, 1).add(ModAspects.EARTH, 1));
-        item(Items.FLINT, a(ModAspects.EARTH, 1).add(ModAspects.TOOL, 1));
-        item(Items.GLASS, a(ModAspects.CRYSTAL, 1));
-        item(Items.DEEPSLATE, a(ModAspects.EARTH, 2).add(ModAspects.DARKNESS, 1));
-        item(Items.COBBLED_DEEPSLATE, a(ModAspects.EARTH, 1).add(ModAspects.ENTROPY, 1).add(ModAspects.DARKNESS, 1));
+        tag(Tags.Items.STONES, a(EARTH, 2));
+        tag(Tags.Items.COBBLESTONES, a(EARTH, 1).add(ENTROPY, 1));
+        tag(ItemTags.LOGS, a(TREE, 4));
+        tag(ItemTags.PLANKS, a(TREE, 1));
+        tag(ItemTags.WOODEN_SLABS, a(TREE, 1));
+        tag(ItemTags.WOODEN_STAIRS, a(TREE, 1));
+        item(Items.STICK, a(TREE, 1));
+        tag(ItemTags.SAPLINGS, a(TREE, 1).add(PLANT, 2));
+        tag(ItemTags.LEAVES, a(PLANT, 1));
+        tag(Tags.Items.DYES, a(SENSES, 1));
+        tag(Tags.Items.GEMS_LAPIS, a(SENSES, 1));
 
-        tag(ItemTags.LOGS, a(ModAspects.PLANT, 4));
-        tag(ItemTags.PLANKS, a(ModAspects.PLANT, 1));
-        tag(ItemTags.SAPLINGS, a(ModAspects.PLANT, 3));
-        tag(ItemTags.LEAVES, a(ModAspects.PLANT, 1));
-        item(Items.STICK, a(ModAspects.PLANT, 1));
+        tag(Tags.Items.ORES_LAPIS, a(EARTH, 1).add(SENSES, 3));
+        tag(Tags.Items.ORES_DIAMOND, a(EARTH, 1).add(GREED, 3).add(CRYSTAL, 3));
+        tag(Tags.Items.GEMS_DIAMOND, a(CRYSTAL, 4).add(GREED, 4));
+        tag(Tags.Items.ORES_REDSTONE, a(EARTH, 1).add(ENERGY, 2).add(MECHANISM, 2));
+        tag(Tags.Items.ORES_EMERALD, a(EARTH, 1).add(GREED, 4).add(CRYSTAL, 3));
+        tag(Tags.Items.GEMS_EMERALD, a(CRYSTAL, 4).add(GREED, 5));
+        tag(Tags.Items.ORES_QUARTZ, a(EARTH, 1).add(CRYSTAL, 3));
+        item(Items.QUARTZ, a(CRYSTAL, 1).add(ENERGY, 1));
+        item(Items.GOLD_NUGGET, a(METAL, 1));
+        item(Items.IRON_NUGGET, a(METAL, 1));
+        tag(Tags.Items.ORES_IRON, a(EARTH, 1).add(METAL, 3));
+        tag(Tags.Items.RAW_MATERIALS_IRON, a(EARTH, 1).add(METAL, 3));
+        item(Items.IRON_INGOT, a(METAL, 4));
+        tag(Tags.Items.ORES_GOLD, a(EARTH, 1).add(METAL, 2).add(GREED, 1));
+        tag(Tags.Items.RAW_MATERIALS_GOLD, a(EARTH, 1).add(METAL, 2).add(GREED, 1));
+        item(Items.GOLD_INGOT, a(METAL, 3).add(GREED, 2));
+        tag(Tags.Items.ORES_COAL, a(EARTH, 1).add(ENERGY, 2).add(FIRE, 1));
+        item(Items.COAL, a(ENERGY, 2).add(FIRE, 2));
+        item(Items.CHARCOAL, a(ENERGY, 2).add(FIRE, 2));
+        tag(Tags.Items.DUSTS_REDSTONE, a(ENERGY, 2).add(MECHANISM, 1));
+        tag(Tags.Items.DUSTS_GLOWSTONE, a(SENSES, 1).add(LIGHT, 2));
+        item(Items.GLOWSTONE, a(SENSES, 3).add(LIGHT, 10));
+        tag(Tags.Items.INGOTS_COPPER, a(METAL, 3).add(EXCHANGE, 1));
+        tag(Tags.Items.ORES_COPPER, a(METAL, 2).add(EARTH, 1).add(EXCHANGE, 1));
+        tag(Tags.Items.RAW_MATERIALS_COPPER, a(METAL, 2).add(EARTH, 1).add(EXCHANGE, 1));
 
-        tag(Tags.Items.INGOTS_IRON, a(ModAspects.METAL, 4));
-        tag(Tags.Items.INGOTS_GOLD, a(ModAspects.METAL, 3).add(ModAspects.DESIRE, 2));
-        tag(Tags.Items.INGOTS_COPPER, a(ModAspects.METAL, 3).add(ModAspects.EXCHANGE, 1));
-        tag(Tags.Items.GEMS_DIAMOND, a(ModAspects.CRYSTAL, 4).add(ModAspects.DESIRE, 4));
-        tag(Tags.Items.GEMS_EMERALD, a(ModAspects.CRYSTAL, 4).add(ModAspects.DESIRE, 5));
-        tag(Tags.Items.GEMS_QUARTZ, a(ModAspects.CRYSTAL, 1).add(ModAspects.ENERGY, 1));
-        tag(Tags.Items.GEMS_LAPIS, a(ModAspects.SENSES, 1));
-        tag(Tags.Items.DUSTS_REDSTONE, a(ModAspects.ENERGY, 2));
-        tag(Tags.Items.DUSTS_GLOWSTONE, a(ModAspects.SENSES, 1).add(ModAspects.LIGHT, 2));
-        item(Items.AMETHYST_SHARD, a(ModAspects.CRYSTAL, 3).add(ModAspects.SENSES, 1));
-        item(Items.COAL, a(ModAspects.ENERGY, 2).add(ModAspects.FIRE, 2));
-        item(Items.CHARCOAL, a(ModAspects.ENERGY, 2).add(ModAspects.FIRE, 2));
-
-        item(Items.LEATHER, a(ModAspects.BEAST, 2).add(ModAspects.PROTECT, 1));
-        item(Items.FEATHER, a(ModAspects.FLIGHT, 2).add(ModAspects.AIR, 1));
-        item(Items.STRING, a(ModAspects.BEAST, 2));
-        item(Items.BONE, a(ModAspects.DEATH, 2).add(ModAspects.LIFE, 1));
-        item(Items.GUNPOWDER, a(ModAspects.FIRE, 4).add(ModAspects.ENTROPY, 4));
-        item(Items.SLIME_BALL, a(ModAspects.WATER, 1).add(ModAspects.LIFE, 1));
-        item(Items.ENDER_PEARL, a(ModAspects.ELDRITCH, 4).add(ModAspects.MOTION, 4));
-        item(Items.BLAZE_ROD, a(ModAspects.FIRE, 4).add(ModAspects.ENERGY, 2));
-        item(Items.GHAST_TEAR, a(ModAspects.WATER, 1).add(ModAspects.UNDEAD, 4).add(ModAspects.SOUL, 4));
-        item(Items.SPIDER_EYE, a(ModAspects.SENSES, 2).add(ModAspects.BEAST, 2).add(ModAspects.DEATH, 1));
-        item(Items.ROTTEN_FLESH, a(ModAspects.MAN, 1).add(ModAspects.LIFE, 2));
-        item(me.moonscenty.alchemia.registry.ModItems.ZOMBIE_BRAIN.get(),
-                a(ModAspects.LIFE, 2).add(ModAspects.MIND, 4).add(ModAspects.UNDEAD, 2));
-        item(Items.EGG, a(ModAspects.LIFE, 1).add(ModAspects.BEAST, 1));
-        me.moonscenty.alchemia.registry.ModItems.MEAT_CHUNKS.values()
-                .forEach(chunk -> item(chunk.get(), a(ModAspects.LIFE, 1)));
-        tag(ItemTags.WOOL, a(ModAspects.BEAST, 2).add(ModAspects.CRAFT, 1));
-
-        item(Items.WHEAT, a(ModAspects.PLANT, 2).add(ModAspects.LIFE, 1));
-        item(Items.APPLE, a(ModAspects.PLANT, 2).add(ModAspects.LIFE, 1));
-        item(Items.CARROT, a(ModAspects.PLANT, 1).add(ModAspects.LIFE, 1).add(ModAspects.SENSES, 1));
-        item(Items.POTATO, a(ModAspects.PLANT, 1).add(ModAspects.LIFE, 1).add(ModAspects.EARTH, 1));
-        item(Items.SUGAR_CANE, a(ModAspects.PLANT, 1).add(ModAspects.WATER, 1).add(ModAspects.AIR, 1));
-        item(Items.CACTUS, a(ModAspects.PLANT, 3).add(ModAspects.WATER, 1).add(ModAspects.ENTROPY, 1));
-        item(Items.MELON_SLICE, a(ModAspects.LIFE, 1));
-        item(Items.PUMPKIN, a(ModAspects.PLANT, 2));
-        item(Items.NETHER_WART, a(ModAspects.PLANT, 1).add(ModAspects.FIRE, 1));
-        item(Items.VINE, a(ModAspects.PLANT, 1));
-        item(Items.SHORT_GRASS, a(ModAspects.PLANT, 1).add(ModAspects.AIR, 1));
-        item(Items.DEAD_BUSH, a(ModAspects.PLANT, 1).add(ModAspects.ENTROPY, 1));
-        tag(ItemTags.SMALL_FLOWERS, a(ModAspects.PLANT, 1).add(ModAspects.LIFE, 1).add(ModAspects.SENSES, 1));
-
-        AspectList meat = a(ModAspects.BEAST, 2).add(ModAspects.LIFE, 1).add(ModAspects.EARTH, 1);
-        for (ItemLike cut : new ItemLike[] {Items.BEEF, Items.PORKCHOP, Items.MUTTON, Items.RABBIT}) {
-            item(cut, meat);
+        item(Items.BEDROCK, a(VOID, 16).add(ENTROPY, 16).add(EARTH, 16).add(DARKNESS, 16));
+        item(Items.DIRT, a(EARTH, 2));
+        item(Items.COARSE_DIRT, a(EARTH, 2));
+        item(Items.PODZOL, a(EARTH, 1).add(PLANT, 1));
+        item(Items.FARMLAND, a(EARTH, 1).add(HARVEST, 2));
+        tag(Tags.Items.SANDS, a(EARTH, 1).add(ENTROPY, 1));
+        item(Items.GRASS_BLOCK, a(EARTH, 1).add(PLANT, 1));
+        item(Items.CLAY_BALL, a(WATER, 1).add(EARTH, 1));
+        item(Items.END_STONE, a(EARTH, 1).add(DARKNESS, 1));
+        item(Items.GRAVEL, a(EARTH, 2));
+        item(Items.MYCELIUM, a(EARTH, 1).add(PLANT, 1));
+        item(Items.CLAY, a(EARTH, 3).add(WATER, 3));
+        tag(ItemTags.TERRACOTTA, a(EARTH, 3).add(FIRE, 1).add(SENSES, 1));
+        item(Items.TERRACOTTA, a(EARTH, 4).add(FIRE, 1));
+        item(Items.BRICK, a(EARTH, 1).add(FIRE, 1));
+        item(Items.NETHER_BRICK, a(FIRE, 1));
+        item(Items.SOUL_SAND, a(EARTH, 1).add(TRAP, 1).add(SOUL, 1));
+        item(Items.NETHERRACK, a(EARTH, 2).add(FIRE, 1));
+        item(Items.NETHER_BRICKS, a(EARTH, 2).add(FIRE, 1));
+        tag(Tags.Items.GLASS_BLOCKS, a(CRYSTAL, 1));
+        item(Items.MOSSY_COBBLESTONE, a(EARTH, 1).add(PLANT, 1).add(MAGIC, 1));
+        item(Items.OBSIDIAN, a(EARTH, 2).add(FIRE, 2).add(DARKNESS, 1));
+        for (ItemLike infested : new ItemLike[] {Items.INFESTED_STONE, Items.INFESTED_COBBLESTONE,
+                Items.INFESTED_STONE_BRICKS, Items.INFESTED_MOSSY_STONE_BRICKS, Items.INFESTED_CRACKED_STONE_BRICKS,
+                Items.INFESTED_CHISELED_STONE_BRICKS}) {
+            item(infested, a(EARTH, 2).add(BEAST, 1).add(TRAP, 1));
         }
-        item(Items.CHICKEN, a(ModAspects.BEAST, 2).add(ModAspects.LIFE, 1).add(ModAspects.AIR, 1));
-        tag(ItemTags.FISHES, a(ModAspects.WATER, 1).add(ModAspects.BEAST, 2).add(ModAspects.LIFE, 1));
+        item(Items.STONE_BRICKS, a(EARTH, 2));
+        item(Items.MOSSY_STONE_BRICKS, a(EARTH, 1).add(PLANT, 1));
+        item(Items.CRACKED_STONE_BRICKS, a(EARTH, 1).add(ENTROPY, 1));
+        item(Items.CHISELED_STONE_BRICKS, a(EARTH, 1).add(ORDER, 1));
+        item(Items.SANDSTONE, AspectList.EMPTY);
+        item(Items.CHISELED_SANDSTONE, a(MAGIC, 1));
+        item(Items.CUT_SANDSTONE, a(ORDER, 1));
+        for (ItemLike grass : new ItemLike[] {Items.SHORT_GRASS, Items.FERN, Items.TALL_GRASS, Items.LARGE_FERN,
+                Items.SUNFLOWER, Items.LILAC, Items.ROSE_BUSH, Items.PEONY}) {
+            item(grass, a(PLANT, 1).add(AIR, 1));
+        }
+        item(Items.LILY_PAD, a(PLANT, 2).add(WATER, 1));
+        item(Items.DEAD_BUSH, a(PLANT, 1).add(ENTROPY, 1));
+        item(Items.VINE, a(PLANT, 1));
+        item(Items.WHEAT_SEEDS, a(PLANT, 1));
+        item(Items.MELON_SEEDS, a(PLANT, 1));
+        item(Items.PUMPKIN_SEEDS, a(PLANT, 1));
+        item(Items.MELON_SLICE, a(HUNGER, 1));
+        item(Items.NETHER_WART, a(PLANT, 1).add(MAGIC, 1));
+        tag(ItemTags.SMALL_FLOWERS, a(PLANT, 1).add(LIFE, 1).add(SENSES, 1));
+        item(Items.CACTUS, a(PLANT, 3).add(WATER, 1).add(ENTROPY, 1));
+        item(Items.BROWN_MUSHROOM, a(PLANT, 1).add(DARKNESS, 1).add(EARTH, 1));
+        item(Items.RED_MUSHROOM, a(PLANT, 1).add(DARKNESS, 1).add(FIRE, 1));
+        item(Items.BROWN_MUSHROOM_BLOCK, a(PLANT, 2).add(DARKNESS, 1).add(EARTH, 1));
+        item(Items.RED_MUSHROOM_BLOCK, a(PLANT, 2).add(DARKNESS, 1).add(FIRE, 1));
+        item(Items.SUGAR_CANE, a(PLANT, 1).add(WATER, 1).add(AIR, 1));
+        item(Items.WHEAT, a(CROP, 2).add(HUNGER, 1));
+        item(Items.APPLE, a(CROP, 2).add(HUNGER, 1));
+        item(Items.CARROT, a(CROP, 1).add(HUNGER, 1).add(SENSES, 1));
+        item(Items.POTATO, a(CROP, 1).add(HUNGER, 1).add(EARTH, 1));
+        item(Items.BAKED_POTATO, a(CROP, 1).add(HUNGER, 2));
+        item(Items.POISONOUS_POTATO, a(CROP, 1).add(POISON, 2));
+        item(Items.PUMPKIN, a(CROP, 2));
+        item(Items.MELON, a(CROP, 2));
+        item(Items.NAME_TAG, a(MIND, 2).add(BEAST, 2));
+        item(Items.IRON_HORSE_ARMOR, a(ARMOR, 2).add(BEAST, 2));
+        item(Items.GOLDEN_HORSE_ARMOR, a(ARMOR, 4).add(BEAST, 2));
+        item(Items.DIAMOND_HORSE_ARMOR, a(ARMOR, 6).add(BEAST, 2));
+        item(Items.ICE, a(COLD, 4));
+        item(Items.PACKED_ICE, a(COLD, 3).add(EARTH, 1));
+        item(Items.SNOWBALL, a(COLD, 1));
+        item(Items.COOKIE, a(HUNGER, 1));
+        item(Items.POTION, a(WATER, 1).add(CRYSTAL, 1));
+        item(Items.SPLASH_POTION, a(WATER, 1).add(CRYSTAL, 1));
+        item(Items.TORCH, a(LIGHT, 1));
+        item(Items.COBWEB, a(TRAP, 2).add(CLOTH, 1));
+        item(Items.FLINT, a(EARTH, 1).add(TOOL, 1));
+        item(Items.STRING, a(BEAST, 1).add(CLOTH, 1));
+        item(Items.SLIME_BALL, a(SLIME, 2));
+        item(Items.LEATHER, a(CLOTH, 2).add(BEAST, 1).add(ARMOR, 1));
+        item(Items.ROTTEN_FLESH, a(MAN, 1).add(FLESH, 2));
+        item(Items.FEATHER, a(FLIGHT, 2).add(AIR, 1));
+        item(Items.BONE, a(DEATH, 2).add(FLESH, 1));
+        item(Items.EGG, a(SLIME, 1).add(LIFE, 1).add(BEAST, 1));
+        item(Items.SPIDER_EYE, a(SENSES, 2).add(BEAST, 2).add(POISON, 2));
+        item(Items.GUNPOWDER, a(FIRE, 4).add(ENTROPY, 4));
+        tag(ItemTags.WOOL, a(CLOTH, 4).add(CRAFT, 1));
+        for (ItemLike fish : new ItemLike[] {Items.COD, Items.SALMON, Items.TROPICAL_FISH, Items.PUFFERFISH}) {
+            item(fish, a(FLESH, 3).add(LIFE, 1).add(WATER, 1));
+        }
+        item(Items.COOKED_COD, a(CRAFT, 1).add(FLESH, 4).add(HUNGER, 3));
+        item(Items.COOKED_SALMON, a(CRAFT, 1).add(FLESH, 4).add(HUNGER, 3));
+        item(Items.CHICKEN, a(FLESH, 3).add(LIFE, 2).add(BEAST, 1));
+        item(Items.COOKED_CHICKEN, a(CRAFT, 1).add(FLESH, 4).add(HUNGER, 3));
+        item(Items.PORKCHOP, a(FLESH, 3).add(LIFE, 1).add(BEAST, 1));
+        item(Items.COOKED_PORKCHOP, a(CRAFT, 1).add(FLESH, 3).add(HUNGER, 3));
+        item(Items.BEEF, a(FLESH, 4).add(LIFE, 2).add(BEAST, 1));
+        item(Items.COOKED_BEEF, a(CRAFT, 1).add(FLESH, 4).add(HUNGER, 4));
+        item(Items.BLAZE_ROD, a(FIRE, 4).add(MAGIC, 2));
+        item(Items.SADDLE, a(BEAST, 2).add(CLOTH, 3).add(TRAVEL, 3));
+        item(Items.ENDER_PEARL, a(ELDRITCH, 4).add(MAGIC, 2).add(TRAVEL, 4));
+        item(Items.GHAST_TEAR, a(WATER, 1).add(UNDEAD, 4).add(SOUL, 4));
+        item(Items.SKELETON_SKULL, a(DEATH, 4).add(SOUL, 4).add(UNDEAD, 4));
+        item(Items.WITHER_SKELETON_SKULL, a(DEATH, 4).add(SOUL, 4).add(UNDEAD, 4).add(POISON, 4));
+        item(Items.ZOMBIE_HEAD, a(DEATH, 4).add(SOUL, 4).add(FLESH, 4));
+        item(Items.PLAYER_HEAD, a(DEATH, 4).add(SOUL, 4).add(MAN, 4));
+        item(Items.CREEPER_HEAD, a(DEATH, 4).add(SOUL, 4).add(ENTROPY, 2).add(FIRE, 2));
+        disc(Items.MUSIC_DISC_11, null);
+        disc(Items.MUSIC_DISC_13, WATER);
+        disc(Items.MUSIC_DISC_CAT, BEAST);
+        disc(Items.MUSIC_DISC_CHIRP, EARTH);
+        disc(Items.MUSIC_DISC_FAR, ELDRITCH);
+        disc(Items.MUSIC_DISC_MALL, MAN);
+        disc(Items.MUSIC_DISC_MELLOHI, CRAFT);
+        disc(Items.MUSIC_DISC_STAL, DARKNESS);
+        disc(Items.MUSIC_DISC_STRAD, MECHANISM);
+        disc(Items.MUSIC_DISC_WARD, MAGIC);
+        disc(Items.MUSIC_DISC_BLOCKS, TOOL);
+        disc(Items.MUSIC_DISC_WAIT, TRAP);
+        item(Items.NETHER_STAR, a(ELDRITCH, 8).add(MAGIC, 8).add(ORDER, 8).add(LIGHT, 8));
+        item(Items.CHAINMAIL_HELMET, a(METAL, 8));
+        item(Items.CHAINMAIL_CHESTPLATE, a(METAL, 12));
+        item(Items.CHAINMAIL_LEGGINGS, a(METAL, 11));
+        item(Items.CHAINMAIL_BOOTS, a(METAL, 7));
+        item(Items.PAPER, a(MIND, 1));
+        item(Items.BOOK, a(MIND, 3));
+        item(Items.ENCHANTED_BOOK, a(MIND, 3));
+        item(Items.BOOKSHELF, a(MIND, 8));
+        item(Items.DRAGON_EGG, a(ELDRITCH, 8).add(BEAST, 8).add(MAGIC, 8));
+        item(Items.END_PORTAL_FRAME, a(ELDRITCH, 4).add(MECHANISM, 4).add(TRAVEL, 4));
+        item(Items.SPAWNER, a(BEAST, 4).add(TRAVEL, 4).add(UNDEAD, 4).add(MAGIC, 4));
+        item(Items.ENDER_EYE, a(SENSES, 4));
+        item(Items.ARROW, a(WEAPON, 1));
+        item(Items.GLASS_BOTTLE, a(VOID, 1));
+        item(Items.CHEST, a(VOID, 4));
+        item(Items.GOLDEN_APPLE, a(MAGIC, 2).add(HEAL, 4));
+        item(Items.ENCHANTED_GOLDEN_APPLE, a(MAGIC, 4).add(HEAL, 8));
+        item(Items.BOWL, a(VOID, 1));
+        item(Items.MUSHROOM_STEW, a(HUNGER, 4));
+        item(Items.MINECART, a(MECHANISM, 2).add(TRAVEL, 4));
+        item(Items.IRON_DOOR, a(MECHANISM, 2).add(MOTION, 1));
+        tag(ItemTags.WOODEN_DOORS, a(MECHANISM, 1).add(MOTION, 1));
+        tag(ItemTags.BOATS, a(WATER, 4).add(TRAVEL, 4));
+        item(Items.FLINT_AND_STEEL, a(FIRE, 4));
+        item(Items.FISHING_ROD, a(WATER, 1).add(TOOL, 1));
+        AspectList bucket = a(METAL, 8).add(VOID, 1);
+        item(Items.BUCKET, bucket);
+        item(Items.WATER_BUCKET, bucket.add(WATER, 4));
+        item(Items.LAVA_BUCKET, bucket.add(FIRE, 4).add(EARTH, 1));
+        item(Items.MILK_BUCKET, bucket.add(HUNGER, 2).add(HEAL, 2).add(WATER, 2));
+        item(Items.CAKE, a(WATER, 4).add(HUNGER, 4).add(LIFE, 4));
+        item(Items.BREWING_STAND, a(CRAFT, 2).add(WATER, 2));
+        item(Items.STONE_BUTTON, a(MECHANISM, 1));
+        item(Items.RAIL, a(METAL, 1).add(TRAVEL, 1));
+        item(Items.DETECTOR_RAIL, a(MECHANISM, 1).add(SENSES, 1));
+        item(Items.POWERED_RAIL, a(MECHANISM, 1).add(ENERGY, 1));
+        item(Items.ACTIVATOR_RAIL, a(MECHANISM, 2));
+        tag(ItemTags.FENCE_GATES, a(MECHANISM, 1).add(TRAVEL, 1));
+        tag(ItemTags.WOODEN_PRESSURE_PLATES, a(MECHANISM, 1).add(SENSES, 1));
+        item(Items.STONE_PRESSURE_PLATE, a(MECHANISM, 1).add(SENSES, 1));
+        item(Items.LIGHT_WEIGHTED_PRESSURE_PLATE, a(MECHANISM, 1).add(SENSES, 1));
+        item(Items.HEAVY_WEIGHTED_PRESSURE_PLATE, a(MECHANISM, 1).add(SENSES, 1));
+        item(Items.LEVER, a(MECHANISM, 1));
+        item(Items.REDSTONE_TORCH, a(MECHANISM, 2));
+        item(Items.PISTON, a(MECHANISM, 2).add(MOTION, 4));
+        item(Items.STICKY_PISTON, a(MECHANISM, 2).add(MOTION, 4));
+        item(Items.JUKEBOX, a(SENSES, 4).add(MECHANISM, 2).add(AIR, 4));
+        item(Items.NOTE_BLOCK, a(SENSES, 4).add(MECHANISM, 1).add(AIR, 4));
+        tag(ItemTags.WOODEN_TRAPDOORS, a(MOTION, 1));
+        item(Items.FURNACE, a(FIRE, 2));
+        item(Items.ENCHANTING_TABLE, a(MAGIC, 8).add(CRAFT, 4));
+        item(Items.CRAFTING_TABLE, a(CRAFT, 4));
+        item(Items.CLOCK, a(MECHANISM, 2));
+        for (ItemLike anvil : new ItemLike[] {Items.ANVIL, Items.CHIPPED_ANVIL, Items.DAMAGED_ANVIL}) {
+            item(anvil, a(METAL, 64).add(CRAFT, 2).add(TOOL, 2));
+        }
+        item(Items.BEACON, a(AURA, 2).add(MAGIC, 2).add(EXCHANGE, 2));
+        tag(ItemTags.WOODEN_BUTTONS, a(MECHANISM, 1));
+        item(Items.CARROT_ON_A_STICK, a(TRAVEL, 4));
+        item(Items.FLOWER_POT, a(VOID, 1).add(PLANT, 1));
+        item(Items.GOLDEN_CARROT, a(SENSES, 2));
+        item(Items.ENDER_CHEST, a(EXCHANGE, 2).add(TRAVEL, 2).add(VOID, 4));
+        for (ItemLike mover : new ItemLike[] {Items.HOPPER, Items.DROPPER, Items.DISPENSER}) {
+            item(mover, a(MECHANISM, 1).add(EXCHANGE, 1).add(VOID, 1));
+        }
+        item(Items.TRIPWIRE_HOOK, a(SENSES, 1).add(MECHANISM, 1).add(TRAP, 1));
+        item(Items.DAYLIGHT_DETECTOR, a(SENSES, 2).add(LIGHT, 3).add(MECHANISM, 3));
+    }
 
-        item(Items.ICE, a(ModAspects.COLD, 4));
-        item(Items.SNOWBALL, a(ModAspects.COLD, 1));
-        item(Items.TORCH, a(ModAspects.LIGHT, 1));
+    private void disc(ItemLike disc, Holder<Aspect> theme) {
+        AspectList base = a(SENSES, 4).add(AIR, 4);
+        item(disc, (theme == null ? base : base.add(theme, 4)).add(GREED, 4));
     }
 
     private void modAspects() {
-        item(ModItems.AMBER, a(ModAspects.TRAP, 2).add(ModAspects.CRYSTAL, 2));
-        item(ModItems.QUICKSILVER, a(ModAspects.METAL, 3).add(ModAspects.DEATH, 1).add(ModAspects.EXCHANGE, 2));
-        AspectList cinnabar = a(ModAspects.EARTH, 1).add(ModAspects.METAL, 2).add(ModAspects.EXCHANGE, 2).add(ModAspects.DEATH, 1);
-        item(ModItems.RAW_CINNABAR, cinnabar);
-        tag(ModTags.Items.ORES_AMBER, a(ModAspects.EARTH, 1).add(ModAspects.TRAP, 3).add(ModAspects.CRYSTAL, 2));
+        item(ModItems.AMBER, a(TRAP, 2).add(CRYSTAL, 2));
+        item(ModItems.QUICKSILVER, a(METAL, 3).add(POISON, 1).add(EXCHANGE, 2));
+        AspectList cinnabar = a(EARTH, 1).add(METAL, 2).add(EXCHANGE, 2).add(POISON, 1);
         tag(ModTags.Items.ORES_CINNABAR, cinnabar);
-
+        item(ModItems.RAW_CINNABAR, cinnabar);
+        tag(ModTags.Items.ORES_AMBER, a(EARTH, 1).add(TRAP, 3).add(CRYSTAL, 2));
         for (CrystalType type : CrystalType.values()) {
-            Holder<Aspect> aspect = type.aspect();
-            item(ModItems.SHARDS.get(type), a(aspect, 2).add(ModAspects.CRYSTAL, 1));
-            item(ModBlocks.CRYSTALS.get(type), a(aspect, 4).add(ModAspects.CRYSTAL, 2));
+            item(ModItems.SHARDS.get(type), a(MAGIC, 1).add(type.aspect(), 2).add(CRYSTAL, 1));
         }
-        item(ModItems.BALANCED_SHARD, AspectList.eachPrimal(2).add(ModAspects.CRYSTAL, 1));
+        item(ModItems.IRON_CLUSTER, a(ORDER, 1).add(METAL, 6).add(EARTH, 1));
+        item(ModItems.GOLD_CLUSTER, a(ORDER, 1).add(METAL, 4).add(EARTH, 1).add(GREED, 2));
+        item(ModItems.COPPER_CLUSTER, a(ORDER, 1).add(METAL, 5).add(EARTH, 1).add(EXCHANGE, 2));
+        item(ModItems.CINNABAR_CLUSTER, a(ORDER, 1).add(METAL, 4).add(EARTH, 1).add(EXCHANGE, 4).add(POISON, 2));
+        item(ModItems.QUICKSILVER_DROP, a(METAL, 1));
+        item(ModItems.THAUMIUM_NUGGET, a(METAL, 1));
 
-        item(ModItems.IRON_CLUSTER, a(ModAspects.ORDER, 1).add(ModAspects.METAL, 6).add(ModAspects.EARTH, 1));
-        item(ModItems.GOLD_CLUSTER, a(ModAspects.ORDER, 1).add(ModAspects.METAL, 4).add(ModAspects.EARTH, 1).add(ModAspects.DESIRE, 2));
-        item(ModItems.COPPER_CLUSTER, a(ModAspects.ORDER, 1).add(ModAspects.METAL, 5).add(ModAspects.EARTH, 1)
-                .add(ModAspects.EXCHANGE, 2));
-        item(ModItems.CINNABAR_CLUSTER, a(ModAspects.ORDER, 1).add(ModAspects.METAL, 4).add(ModAspects.EARTH, 1)
-                .add(ModAspects.EXCHANGE, 4).add(ModAspects.DEATH, 1));
-
-        item(ModItems.THAUMIUM_NUGGET, a(ModAspects.METAL, 1));
-        item(ModItems.QUICKSILVER_DROP, a(ModAspects.METAL, 1));
-        item(ModItems.SALIS_MUNDUS, a(ModAspects.FLUX, 2).add(ModAspects.ENERGY, 2));
-        item(ModItems.WISPY_ESSENCE, a(ModAspects.AURA, 1));
-        item(ModItems.COIN, a(ModAspects.DESIRE, 1));
-        item(ModItems.TAINTED_GOO, a(ModAspects.FLUX, 2).add(ModAspects.WATER, 1).add(ModAspects.AURA, 1));
-        item(ModItems.TAINT_TENDRIL, a(ModAspects.FLUX, 2).add(ModAspects.DESIRE, 1).add(ModAspects.AURA, 1));
-        item(ModItems.KNOWLEDGE_FRAGMENT, a(ModAspects.MIND, 8));
-
-        item(ModBlocks.GREATWOOD.log(), a(ModAspects.PLANT, 3).add(ModAspects.LIFE, 1));
-        item(ModBlocks.GREATWOOD.sapling(), a(ModAspects.PLANT, 2).add(ModAspects.LIFE, 2));
-        item(ModBlocks.SILVERWOOD.log(), a(ModAspects.PLANT, 3).add(ModAspects.AURA, 1));
-        item(ModBlocks.SILVERWOOD.sapling(), a(ModAspects.PLANT, 2).add(ModAspects.AURA, 2));
-
-        item(ModBlocks.SHIMMERLEAF, a(ModAspects.PLANT, 2).add(ModAspects.AURA, 2).add(ModAspects.ENERGY, 1));
-        item(ModBlocks.CINDERPEARL, a(ModAspects.PLANT, 2).add(ModAspects.AURA, 1).add(ModAspects.FIRE, 2));
-        item(ModBlocks.VISHROOM, a(ModAspects.PLANT, 2).add(ModAspects.DEATH, 1).add(ModAspects.AURA, 1).add(ModAspects.ENTROPY, 1));
-
-        item(ModBlocks.ARCANE_STONE, a(ModAspects.EARTH, 1).add(ModAspects.ENERGY, 1));
-        item(ModBlocks.ARCANE_STONE_BRICKS.block(), a(ModAspects.EARTH, 1).add(ModAspects.ENERGY, 1));
-        for (var old : java.util.List.of(ModBlocks.ANCIENT_STONE.block(), ModBlocks.ELDRITCH_STONE,
-                ModBlocks.ANCIENT_ROCK, ModBlocks.ANCIENT_TILE)) {
-            item(old, a(ModAspects.EARTH, 1).add(ModAspects.ELDRITCH, 1));
+        item(ModBlocks.WOODEN_TABLE, a(TOOL, 1));
+        item(ModBlocks.ARCANE_WORKBENCH, a(TOOL, 1).add(CRAFT, 4));
+        item(ModBlocks.RESEARCH_TABLE, a(TOOL, 1).add(MIND, 4));
+        item(ModBlocks.TAINT_CRUST, a(TREE, 1).add(TAINT, 3));
+        item(ModBlocks.TAINT_SOIL, a(EARTH, 1).add(TAINT, 3));
+        item(ModBlocks.TAINT_FIBRE, a(LIFE, 1).add(TAINT, 2));
+        item(ModBlocks.GREATWOOD.log(), a(TREE, 3).add(MAGIC, 1));
+        item(ModBlocks.SILVERWOOD.log(), a(TREE, 3).add(MAGIC, 1).add(ORDER, 1));
+        item(ModBlocks.GREATWOOD.sapling(), a(PLANT, 2).add(TREE, 1).add(MAGIC, 1));
+        item(ModBlocks.SILVERWOOD.sapling(), a(PLANT, 2).add(TREE, 1).add(MAGIC, 1));
+        item(ModBlocks.SHIMMERLEAF, a(PLANT, 2).add(EXCHANGE, 2).add(MAGIC, 2));
+        item(ModBlocks.CINDERPEARL, a(PLANT, 2).add(FIRE, 2).add(MAGIC, 2));
+        item(ModBlocks.VISHROOM, a(PLANT, 2).add(POISON, 1).add(MAGIC, 2));
+        item(ModBlocks.ARCANE_STONE, a(EARTH, 1).add(MAGIC, 1));
+        item(ModBlocks.ARCANE_STONE_BRICKS.block(), a(EARTH, 1).add(MAGIC, 1));
+        item(ModItems.ZOMBIE_BRAIN, a(FLESH, 2).add(MIND, 4).add(UNDEAD, 2));
+        item(ModItems.KNOWLEDGE_FRAGMENT, a(MIND, 8));
+        item(ModItems.TAINTED_GOO, a(TAINT, 3).add(SLIME, 1));
+        item(ModItems.TAINT_TENDRIL, a(TAINT, 2).add(GREED, 1).add(HUNGER, 1));
+        item(ModItems.COIN, a(GREED, 1));
+        item(ModItems.LOOT_BAG_COMMON, a(GREED, 8));
+        item(ModItems.LOOT_BAG_UNCOMMON, a(GREED, 16));
+        item(ModItems.LOOT_BAG_RARE, a(GREED, 32));
+        ModItems.MEAT_CHUNKS.values().forEach(chunk -> item(chunk.get(), a(HUNGER, 1)));
+        item(ModItems.TRIPLE_MEAT_TREAT, a(HEAL, 1));
+        // the balanced shard is boiled first from an air shard, which salis mundus inherits without the crystal
+        item(ModItems.SALIS_MUNDUS, a(MAGIC, 3).add(AIR, 2).add(FIRE, 1).add(WATER, 1).add(EARTH, 1).add(ORDER, 1)
+                .add(ENTROPY, 1));
+        // the cauldron's worth from its seven iron ingots
+        item(ModBlocks.CRUCIBLE, a(METAL, 21).add(CRAFT, 4).add(MAGIC, 4));
+        ModBlocks.TALLOW_CANDLES.values().forEach(candle -> item(candle, a(LIGHT, 2).add(FLESH, 1).add(MAGIC, 1)));
+        item(ModItems.THAUMONOMICON, a(MIND, 8).add(MAGIC, 2));
+        item(ModBlocks.ESSENTIA_SMELTER, a(MAGIC, 8).add(WATER, 8).add(CRAFT, 8));
+        item(ModItems.PHIAL, a(VOID, 1));
+        item(ModItems.WISPY_ESSENCE, a(AURA, 2));
+        item(ModItems.PRIMAL_ARROWS.get(CrystalType.AIR), a(WEAPON, 1));
+        item(ModItems.GOGGLES, a(SENSES, 4));
+        item(ModBlocks.ARCANE_EAR, a(SENSES, 4));
+        ModItems.APPRENTICE_RINGS.values().forEach(ring -> item(ring, a(MAGIC, 5)));
+        item(ModItems.FOCI.get("pech"), a(MAGIC, 5).add(POISON, 5).add(ENTROPY, 5).add(ELDRITCH, 5).add(WEAPON, 5));
+        for (String piece : new String[] {"crimson_plate_helm", "crimson_plate_chest", "crimson_plate_legs"}) {
+            item(ModItems.CRIMSON.get(piece).get(), a(METAL, 5).add(ELDRITCH, 1));
         }
-        ModItems.PRIMAL_ARROWS.forEach((type, arrow) -> item(arrow, a(ModAspects.AVERSION, 1).add(type.aspect(), 1)));
-        ModBlocks.TALLOW_CANDLES.values().forEach(candle ->
-                item(candle, a(ModAspects.LIGHT, 1).add(ModAspects.LIFE, 1)));
-        item(ModBlocks.CRUSTED_STONE, a(ModAspects.EARTH, 1).add(ModAspects.ELDRITCH, 1).add(ModAspects.LIFE, 1));
-        item(ModBlocks.GLOWING_CRUSTED_STONE,
-                a(ModAspects.EARTH, 1).add(ModAspects.ELDRITCH, 1).add(ModAspects.LIFE, 1).add(ModAspects.LIGHT, 1));
-        item(ModBlocks.ANCIENT_DOORWAY, a(ModAspects.METAL, 1).add(ModAspects.ELDRITCH, 1).add(ModAspects.TRAP, 1));
-        item(ModBlocks.GLYPHED_STONE, a(ModAspects.METAL, 1).add(ModAspects.ELDRITCH, 1).add(ModAspects.MIND, 1));
-        for (var ring : me.moonscenty.alchemia.registry.ModItems.APPRENTICE_RINGS.values()) {
-            item(ring, a(ModAspects.AURA, 2).add(ModAspects.METAL, 1).add(ring.get().primal(), 5));
+        for (String piece : new String[] {"crimson_robe_helm", "crimson_robe_chest", "crimson_robe_legs"}) {
+            item(ModItems.CRIMSON.get(piece).get(), a(METAL, 3).add(CLOTH, 2).add(ELDRITCH, 1));
         }
-        item(me.moonscenty.alchemia.registry.ModItems.VIS_STONE, a(ModAspects.AURA, 2).add(ModAspects.METAL, 1)
-                .add(ModAspects.ENERGY, 5));
-        item(me.moonscenty.alchemia.registry.ModItems.PROTECTION_RING, a(ModAspects.METAL, 1)
-                .add(ModAspects.PROTECT, 3).add(ModAspects.ENERGY, 3));
-        item(me.moonscenty.alchemia.registry.ModItems.PRIMORDIAL_PEARL, a(ModAspects.AIR, 16).add(ModAspects.EARTH, 16)
-                .add(ModAspects.FIRE, 16).add(ModAspects.WATER, 16).add(ModAspects.ORDER, 16)
-                .add(ModAspects.ENTROPY, 16).add(ModAspects.FLUX, 16));
-        item(me.moonscenty.alchemia.registry.ModItems.ELDRITCH_EYE, a(ModAspects.ELDRITCH, 5).add(ModAspects.AURA, 3)
-                .add(ModAspects.SENSES, 3).add(ModAspects.SOUL, 3));
+        for (String piece : new String[] {"crimson_praetor_helm", "crimson_praetor_chest", "crimson_praetor_legs"}) {
+            item(ModItems.CRIMSON.get(piece).get(), a(METAL, 5).add(ELDRITCH, 2));
+        }
+        item(ModItems.CRIMSON.get("crimson_boots").get(), a(METAL, 4).add(ELDRITCH, 1));
+        item(ModItems.BANNER, a(ELDRITCH, 1).add(TREE, 2).add(CLOTH, 3));
+        item(ModItems.CRIMSON_BANNER, a(ELDRITCH, 1).add(TREE, 2).add(CLOTH, 3));
+        item(ModItems.ELDRITCH_EYE, a(ELDRITCH, 5).add(AURA, 3).add(MAGIC, 3).add(SENSES, 3).add(SOUL, 3));
+        item(ModItems.CRIMSON_RITES, a(MIND, 5).add(MAGIC, 3).add(ELDRITCH, 3).add(SOUL, 3));
+        item(ModItems.RUNED_TABLET, a(TRAP, 4).add(MIND, 4).add(MECHANISM, 4));
+        item(ModItems.PRIMORDIAL_PEARL, AspectList.eachPrimal(16));
+        AspectList eldritch = a(VOID, 8).add(ELDRITCH, 8).add(SENSES, 4);
+        item(ModBlocks.ELDRITCH_STONE, eldritch);
+        item(ModBlocks.ANCIENT_DOORWAY, eldritch);
+        item(ModBlocks.GLOWING_CRUSTED_STONE, a(LIGHT, 1).add(EARTH, 1).add(ELDRITCH, 1));
+        item(ModBlocks.GLYPHED_STONE, a(MIND, 2).add(EARTH, 1).add(ELDRITCH, 1));
+        item(ModBlocks.ANCIENT_STONE.block(), a(EARTH, 1).add(ELDRITCH, 1));
+        item(ModBlocks.ANCIENT_ROCK, a(EARTH, 1).add(ELDRITCH, 1));
     }
 
+    // ConfigAspects' entity tags; anything unlisted has none
     private void mobAspects() {
-        AspectList zombie = a(ModAspects.UNDEAD, 2).add(ModAspects.MAN, 1).add(ModAspects.EARTH, 1);
-        for (EntityType<?> risen : new EntityType<?>[] {EntityType.ZOMBIE, EntityType.ZOMBIE_VILLAGER, EntityType.HUSK,
-                EntityType.DROWNED}) {
-            mob(risen, zombie);
-        }
-        mob(EntityType.GIANT, a(ModAspects.UNDEAD, 4).add(ModAspects.MAN, 3).add(ModAspects.EARTH, 3));
-        AspectList skeleton = a(ModAspects.UNDEAD, 3).add(ModAspects.MAN, 1).add(ModAspects.EARTH, 1);
-        mob(EntityType.SKELETON, skeleton);
-        mob(EntityType.STRAY, skeleton);
-        mob(EntityType.WITHER_SKELETON, a(ModAspects.UNDEAD, 4).add(ModAspects.MAN, 1).add(ModAspects.FIRE, 2));
-        mob(EntityType.CREEPER, a(ModAspects.PLANT, 2).add(ModAspects.FIRE, 2));
-        AspectList horse = a(ModAspects.BEAST, 4).add(ModAspects.EARTH, 1).add(ModAspects.AIR, 1);
+        AspectList zombie = a(UNDEAD, 2).add(MAN, 1).add(EARTH, 1);
+        mob(EntityType.ZOMBIE, zombie);
+        mob(EntityType.ZOMBIE_VILLAGER, zombie);
+        mob(EntityType.GIANT, a(UNDEAD, 4).add(MAN, 3).add(EARTH, 3));
+        mob(EntityType.SKELETON, a(UNDEAD, 3).add(MAN, 1).add(EARTH, 1));
+        mob(EntityType.WITHER_SKELETON, a(UNDEAD, 4).add(MAN, 1).add(FIRE, 2));
+        mob(EntityType.CREEPER, a(PLANT, 2).add(FIRE, 2));
+        AspectList horse = a(BEAST, 4).add(EARTH, 1).add(AIR, 1);
         for (EntityType<?> steed : new EntityType<?>[] {EntityType.HORSE, EntityType.DONKEY, EntityType.MULE,
                 EntityType.SKELETON_HORSE, EntityType.ZOMBIE_HORSE}) {
             mob(steed, horse);
         }
-        mob(EntityType.PIG, a(ModAspects.BEAST, 2).add(ModAspects.EARTH, 2));
-        mob(EntityType.EXPERIENCE_ORB, a(ModAspects.MIND, 5));
-        mob(EntityType.SHEEP, a(ModAspects.BEAST, 2).add(ModAspects.EARTH, 2));
-        mob(EntityType.COW, a(ModAspects.BEAST, 3).add(ModAspects.EARTH, 3));
-        mob(EntityType.MOOSHROOM, a(ModAspects.BEAST, 3).add(ModAspects.PLANT, 1).add(ModAspects.EARTH, 2));
-        mob(EntityType.SNOW_GOLEM, a(ModAspects.COLD, 3).add(ModAspects.WATER, 1));
-        mob(EntityType.OCELOT, a(ModAspects.BEAST, 3).add(ModAspects.ENTROPY, 3));
-        mob(EntityType.CAT, a(ModAspects.BEAST, 3).add(ModAspects.ENTROPY, 3));
-        mob(EntityType.CHICKEN, a(ModAspects.BEAST, 2).add(ModAspects.FLIGHT, 2).add(ModAspects.AIR, 1));
-        mob(EntityType.SQUID, a(ModAspects.BEAST, 2).add(ModAspects.WATER, 2));
-        mob(EntityType.WOLF, a(ModAspects.BEAST, 3).add(ModAspects.EARTH, 3));
-        mob(EntityType.BAT, a(ModAspects.BEAST, 1).add(ModAspects.FLIGHT, 1).add(ModAspects.AIR, 1));
-        mob(EntityType.BOAT, a(ModAspects.MECHANISM, 2).add(ModAspects.WATER, 2));
-        mob(EntityType.SPIDER, a(ModAspects.BEAST, 3).add(ModAspects.ENTROPY, 2));
-        mob(EntityType.SLIME, a(ModAspects.LIFE, 2).add(ModAspects.WATER, 2));
-        mob(EntityType.GHAST, a(ModAspects.UNDEAD, 3).add(ModAspects.FIRE, 2));
-        mob(EntityType.ZOMBIFIED_PIGLIN, a(ModAspects.UNDEAD, 4).add(ModAspects.FIRE, 2));
-        mob(EntityType.ENDERMAN, a(ModAspects.ELDRITCH, 4).add(ModAspects.MOTION, 2).add(ModAspects.AIR, 2));
-        mob(EntityType.CAVE_SPIDER, a(ModAspects.BEAST, 2).add(ModAspects.DEATH, 2).add(ModAspects.EARTH, 1));
-        mob(EntityType.SILVERFISH, a(ModAspects.BEAST, 1).add(ModAspects.EARTH, 1));
-        mob(EntityType.BLAZE, a(ModAspects.ELDRITCH, 4).add(ModAspects.FIRE, 1));
-        mob(EntityType.MAGMA_CUBE, a(ModAspects.WATER, 3).add(ModAspects.FIRE, 2));
-        mob(EntityType.ENDER_DRAGON, a(ModAspects.ELDRITCH, 20).add(ModAspects.BEAST, 20).add(ModAspects.ENTROPY, 20));
-        mob(EntityType.WITHER, a(ModAspects.UNDEAD, 20).add(ModAspects.ENTROPY, 20).add(ModAspects.FIRE, 15));
-        mob(EntityType.WITCH, a(ModAspects.MAN, 3).add(ModAspects.AURA, 2).add(ModAspects.FIRE, 1));
-        mob(EntityType.VILLAGER, a(ModAspects.MAN, 3).add(ModAspects.AIR, 2));
-        mob(EntityType.IRON_GOLEM, a(ModAspects.METAL, 4).add(ModAspects.EARTH, 3));
-        mob(EntityType.MINECART, a(ModAspects.MECHANISM, 3).add(ModAspects.AIR, 2));
-        mob(EntityType.CHEST_MINECART, a(ModAspects.MECHANISM, 3).add(ModAspects.AIR, 1).add(ModAspects.VOID, 1));
-        mob(EntityType.FURNACE_MINECART, a(ModAspects.MECHANISM, 3).add(ModAspects.AIR, 1).add(ModAspects.FIRE, 1));
-        mob(EntityType.TNT_MINECART, a(ModAspects.MECHANISM, 3).add(ModAspects.AIR, 1).add(ModAspects.FIRE, 1));
-        mob(EntityType.HOPPER_MINECART, a(ModAspects.MECHANISM, 3).add(ModAspects.AIR, 1).add(ModAspects.EXCHANGE, 1));
-        mob(EntityType.SPAWNER_MINECART, a(ModAspects.MECHANISM, 3).add(ModAspects.AIR, 1).add(ModAspects.AURA, 1));
-        mob(EntityType.END_CRYSTAL, a(ModAspects.ELDRITCH, 3).add(ModAspects.AURA, 3).add(ModAspects.LIFE, 3));
-        mob(EntityType.ITEM_FRAME, a(ModAspects.SENSES, 3).add(ModAspects.CRAFT, 1));
-        mob(EntityType.PAINTING, a(ModAspects.SENSES, 5).add(ModAspects.CRAFT, 3));
-        mob(EntityType.GUARDIAN, a(ModAspects.BEAST, 2).add(ModAspects.ELDRITCH, 1).add(ModAspects.WATER, 1));
-        mob(EntityType.ELDER_GUARDIAN, a(ModAspects.BEAST, 2).add(ModAspects.ELDRITCH, 1).add(ModAspects.WATER, 1));
-        mob(EntityType.RABBIT, a(ModAspects.BEAST, 1).add(ModAspects.EARTH, 1).add(ModAspects.MOTION, 1));
-        mob(EntityType.ENDERMITE, a(ModAspects.BEAST, 1).add(ModAspects.ELDRITCH, 1).add(ModAspects.MOTION, 1));
+        mob(EntityType.PIG, a(BEAST, 2).add(EARTH, 2));
+        mob(EntityType.EXPERIENCE_ORB, a(MIND, 5));
+        mob(EntityType.SHEEP, a(BEAST, 2).add(EARTH, 2));
+        mob(EntityType.COW, a(BEAST, 3).add(EARTH, 3));
+        mob(EntityType.MOOSHROOM, a(BEAST, 3).add(PLANT, 1).add(EARTH, 2));
+        mob(EntityType.SNOW_GOLEM, a(COLD, 3).add(WATER, 1));
+        mob(EntityType.OCELOT, a(BEAST, 3).add(ENTROPY, 3));
+        mob(EntityType.CAT, a(BEAST, 3).add(ENTROPY, 3));
+        mob(EntityType.CHICKEN, a(BEAST, 2).add(FLIGHT, 2).add(AIR, 1));
+        mob(EntityType.SQUID, a(BEAST, 2).add(WATER, 2));
+        mob(EntityType.WOLF, a(BEAST, 3).add(EARTH, 3));
+        mob(EntityType.BAT, a(BEAST, 1).add(FLIGHT, 1).add(AIR, 1));
+        mob(EntityType.BOAT, a(MECHANISM, 2).add(WATER, 2));
+        mob(EntityType.SPIDER, a(BEAST, 3).add(ENTROPY, 2));
+        mob(EntityType.SLIME, a(SLIME, 2).add(WATER, 2));
+        mob(EntityType.GHAST, a(UNDEAD, 3).add(FIRE, 2));
+        mob(EntityType.ZOMBIFIED_PIGLIN, a(UNDEAD, 4).add(FIRE, 2));
+        mob(EntityType.ENDERMAN, a(ELDRITCH, 4).add(TRAVEL, 2).add(AIR, 2));
+        mob(EntityType.CAVE_SPIDER, a(BEAST, 2).add(POISON, 2).add(EARTH, 1));
+        mob(EntityType.SILVERFISH, a(BEAST, 1).add(EARTH, 1));
+        mob(EntityType.BLAZE, a(ELDRITCH, 4).add(FIRE, 1));
+        mob(EntityType.MAGMA_CUBE, a(SLIME, 3).add(FIRE, 2));
+        mob(EntityType.ENDER_DRAGON, a(ELDRITCH, 20).add(BEAST, 20).add(ENTROPY, 20));
+        mob(EntityType.WITHER, a(UNDEAD, 20).add(ENTROPY, 20).add(FIRE, 15));
+        mob(EntityType.WITCH, a(MAN, 3).add(MAGIC, 2).add(FIRE, 1));
+        mob(EntityType.VILLAGER, a(MAN, 3).add(AIR, 2));
+        mob(EntityType.IRON_GOLEM, a(METAL, 4).add(EARTH, 3));
+        mob(EntityType.MINECART, a(MECHANISM, 3).add(AIR, 2));
+        mob(EntityType.CHEST_MINECART, a(MECHANISM, 3).add(AIR, 1).add(VOID, 1));
+        mob(EntityType.FURNACE_MINECART, a(MECHANISM, 3).add(AIR, 1).add(FIRE, 1));
+        mob(EntityType.TNT_MINECART, a(MECHANISM, 3).add(AIR, 1).add(FIRE, 1));
+        mob(EntityType.HOPPER_MINECART, a(MECHANISM, 3).add(AIR, 1).add(EXCHANGE, 1));
+        mob(EntityType.SPAWNER_MINECART, a(MECHANISM, 3).add(AIR, 1).add(MAGIC, 1));
+        mob(EntityType.END_CRYSTAL, a(ELDRITCH, 3).add(MAGIC, 3).add(HEAL, 3));
+        mob(EntityType.ITEM_FRAME, a(SENSES, 3).add(CLOTH, 1));
+        mob(EntityType.PAINTING, a(SENSES, 5).add(CLOTH, 3));
 
-        mob(me.moonscenty.alchemia.registry.ModEntities.AURA_NODE.get(), a(ModAspects.AURA, 10));
-        mob(me.moonscenty.alchemia.registry.ModEntities.PRIMAL_ORB.get(), a(ModAspects.AIR, 5).add(ModAspects.ENTROPY, 10)
-                .add(ModAspects.AURA, 10).add(ModAspects.ENERGY, 10));
-        mob(me.moonscenty.alchemia.registry.ModEntities.FIRE_BAT.get(),
-                a(ModAspects.BEAST, 2).add(ModAspects.FLIGHT, 1).add(ModAspects.FIRE, 2));
-        mob(me.moonscenty.alchemia.registry.ModEntities.TAINT_CRAWLER.get(), a(ModAspects.FLUX, 1).add(ModAspects.EARTH, 1));
-        mob(me.moonscenty.alchemia.registry.ModEntities.ELDRITCH_ORB.get(), a(ModAspects.ELDRITCH, 2).add(ModAspects.DEATH, 2));
-        mob(me.moonscenty.alchemia.registry.ModEntities.ELDRITCH_WARDEN.get(),
-                a(ModAspects.ELDRITCH, 8).add(ModAspects.DEATH, 4).add(ModAspects.UNDEAD, 4));
-        mob(me.moonscenty.alchemia.registry.ModEntities.ELDRITCH_GOLEM.get(),
-                a(ModAspects.ELDRITCH, 8).add(ModAspects.ENERGY, 4).add(ModAspects.MECHANISM, 4));
-        mob(me.moonscenty.alchemia.registry.ModEntities.CULTIST_LEADER.get(),
-                a(ModAspects.ELDRITCH, 8).add(ModAspects.AVERSION, 4).add(ModAspects.MAN, 4));
-        mob(me.moonscenty.alchemia.registry.ModEntities.TAINTACLE_GIANT.get(),
-                a(ModAspects.ELDRITCH, 8).add(ModAspects.WATER, 4).add(ModAspects.FLUX, 4));
-        for (EntityType<?> cultist : new EntityType<?>[] {me.moonscenty.alchemia.registry.ModEntities.CULTIST_KNIGHT.get(),
-                me.moonscenty.alchemia.registry.ModEntities.CULTIST_CLERIC.get()}) {
-            mob(cultist, a(ModAspects.ELDRITCH, 1).add(ModAspects.MAN, 2).add(ModAspects.AVERSION, 1));
-        }
-        mob(me.moonscenty.alchemia.registry.ModEntities.ELDRITCH_GUARDIAN.get(),
-                a(ModAspects.ELDRITCH, 4).add(ModAspects.DEATH, 2).add(ModAspects.UNDEAD, 4));
-        // original's value, copied there by mistake from the tainted creeper
-        mob(me.moonscenty.alchemia.registry.ModEntities.MIND_SPIDER.get(), a(ModAspects.FLUX, 2).add(ModAspects.FIRE, 2));
-        mob(me.moonscenty.alchemia.registry.ModEntities.ELDRITCH_CRAB.get(),
-                a(ModAspects.ELDRITCH, 1).add(ModAspects.BEAST, 1).add(ModAspects.TRAP, 1));
-        mob(me.moonscenty.alchemia.registry.ModEntities.INHABITED_ZOMBIE.get(),
-                a(ModAspects.ELDRITCH, 1).add(ModAspects.UNDEAD, 1).add(ModAspects.MAN, 1));
-        for (String plate : new String[] {"crimson_plate_helm", "crimson_plate_chest", "crimson_plate_legs"}) {
-            item(me.moonscenty.alchemia.registry.ModItems.CRIMSON.get(plate).get(),
-                    a(ModAspects.METAL, 5).add(ModAspects.ELDRITCH, 1));
-        }
-        for (String robe : new String[] {"crimson_robe_helm", "crimson_robe_chest", "crimson_robe_legs"}) {
-            item(me.moonscenty.alchemia.registry.ModItems.CRIMSON.get(robe).get(),
-                    a(ModAspects.METAL, 3).add(ModAspects.BEAST, 1).add(ModAspects.ELDRITCH, 1));
-        }
-        item(me.moonscenty.alchemia.registry.ModItems.CRIMSON.get("crimson_boots").get(),
-                a(ModAspects.METAL, 4).add(ModAspects.ELDRITCH, 1));
-        item(me.moonscenty.alchemia.registry.ModItems.CRIMSON_BLADE.get(),
-                a(ModAspects.METAL, 4).add(ModAspects.ELDRITCH, 1).add(ModAspects.DEATH, 1));
-        item(me.moonscenty.alchemia.registry.ModItems.CRIMSON_RITES.get(),
-                a(ModAspects.MIND, 5).add(ModAspects.ELDRITCH, 3).add(ModAspects.SOUL, 3));
-        mob(me.moonscenty.alchemia.registry.ModEntities.WISP.get(), a(ModAspects.AURA, 1).add(ModAspects.AIR, 1));
-        mob(me.moonscenty.alchemia.registry.ModEntities.TAINT_SWARM.get(),
-                a(ModAspects.FLUX, 3).add(ModAspects.AIR, 3));
-        mob(me.moonscenty.alchemia.registry.ModEntities.TAINTACLE.get(),
-                a(ModAspects.FLUX, 3).add(ModAspects.WATER, 2));
-        mob(me.moonscenty.alchemia.registry.ModEntities.TAINTACLE_TINY.get(),
-                a(ModAspects.FLUX, 1).add(ModAspects.WATER, 1));
-        mob(me.moonscenty.alchemia.registry.ModEntities.TAINTED_COW.get(),
-                a(ModAspects.FLUX, 3).add(ModAspects.EARTH, 3));
-        mob(me.moonscenty.alchemia.registry.ModEntities.TAINTED_PIG.get(),
-                a(ModAspects.FLUX, 2).add(ModAspects.EARTH, 2));
-        mob(me.moonscenty.alchemia.registry.ModEntities.TAINTED_SHEEP.get(),
-                a(ModAspects.FLUX, 2).add(ModAspects.EARTH, 2));
-        mob(me.moonscenty.alchemia.registry.ModEntities.TAINTED_CHICKEN.get(),
-                a(ModAspects.FLUX, 2).add(ModAspects.FLIGHT, 2).add(ModAspects.AIR, 1));
-        mob(me.moonscenty.alchemia.registry.ModEntities.TAINTED_VILLAGER.get(),
-                a(ModAspects.FLUX, 3).add(ModAspects.AIR, 2));
-        mob(me.moonscenty.alchemia.registry.ModEntities.TAINTED_CREEPER.get(),
-                a(ModAspects.FLUX, 2).add(ModAspects.FIRE, 2));
-        mob(me.moonscenty.alchemia.registry.ModEntities.THAUMIC_SLIME.get(),
-                a(ModAspects.LIFE, 2).add(ModAspects.WATER, 2).add(ModAspects.FLUX, 1));
-        mob(me.moonscenty.alchemia.registry.ModEntities.PECH.get(),
-                a(ModAspects.MAN, 2).add(ModAspects.AURA, 2).add(ModAspects.EXCHANGE, 2));
-        mob(me.moonscenty.alchemia.registry.ModEntities.ANGRY_ZOMBIE.get(),
-                a(ModAspects.UNDEAD, 3).add(ModAspects.MAN, 1).add(ModAspects.MIND, 1).add(ModAspects.EARTH, 1));
-        mob(me.moonscenty.alchemia.registry.ModEntities.FURIOUS_ZOMBIE.get(),
-                a(ModAspects.UNDEAD, 4).add(ModAspects.MAN, 2).add(ModAspects.MIND, 1).add(ModAspects.EARTH, 2));
+        mob(ModEntities.PRIMAL_ORB.get(), a(AIR, 5).add(ENTROPY, 10).add(MAGIC, 10).add(ENERGY, 10));
+        mob(ModEntities.FIRE_BAT.get(), a(BEAST, 2).add(FLIGHT, 1).add(FIRE, 2));
+        mob(ModEntities.PECH.get(), a(MAN, 2).add(MAGIC, 2).add(EXCHANGE, 2));
+        mob(ModEntities.THAUMIC_SLIME.get(), a(SLIME, 2).add(MAGIC, 1).add(WATER, 1));
+        mob(ModEntities.ANGRY_ZOMBIE.get(), a(UNDEAD, 3).add(MAN, 1).add(MIND, 1).add(EARTH, 1));
+        mob(ModEntities.FURIOUS_ZOMBIE.get(), a(UNDEAD, 4).add(MAN, 2).add(MIND, 1).add(EARTH, 2));
+        mob(ModEntities.TAINTACLE.get(), a(TAINT, 3).add(WATER, 2));
+        mob(ModEntities.TAINTACLE_TINY.get(), a(TAINT, 1).add(WATER, 1));
+        mob(ModEntities.TAINT_CRAWLER.get(), a(TAINT, 1).add(EARTH, 1));
+        mob(ModEntities.TAINT_SWARM.get(), a(TAINT, 3).add(AIR, 3));
+        mob(ModEntities.TAINTED_PIG.get(), a(TAINT, 2).add(EARTH, 2));
+        mob(ModEntities.TAINTED_SHEEP.get(), a(TAINT, 2).add(EARTH, 2));
+        mob(ModEntities.TAINTED_COW.get(), a(TAINT, 3).add(EARTH, 3));
+        mob(ModEntities.TAINTED_CHICKEN.get(), a(TAINT, 2).add(FLIGHT, 2).add(AIR, 1));
+        mob(ModEntities.TAINTED_VILLAGER.get(), a(TAINT, 3).add(AIR, 2));
+        mob(ModEntities.TAINTED_CREEPER.get(), a(TAINT, 2).add(FIRE, 2));
+        mob(ModEntities.MIND_SPIDER.get(), a(TAINT, 2).add(FIRE, 2));
+        mob(ModEntities.ELDRITCH_GUARDIAN.get(), a(ELDRITCH, 4).add(DEATH, 2).add(UNDEAD, 4));
+        mob(ModEntities.ELDRITCH_ORB.get(), a(ELDRITCH, 2).add(DEATH, 2));
+        mob(ModEntities.CULTIST_KNIGHT.get(), a(ELDRITCH, 1).add(MAN, 2).add(ENTROPY, 1));
+        mob(ModEntities.CULTIST_CLERIC.get(), a(ELDRITCH, 1).add(MAN, 2).add(ENTROPY, 1));
+        mob(ModEntities.WISP.get(), a(MAGIC, 1).add(AIR, 1));
     }
 
     private static AspectList a(Holder<Aspect> aspect, int amount) {
@@ -330,6 +444,9 @@ public class ModDataMapProvider extends DataMapProvider {
     }
 
     private void item(ItemLike item, AspectList aspects) {
+        if (item.asItem() == Items.AIR) {
+            throw new IllegalArgumentException("no item to give aspects");
+        }
         builder(ModDataMaps.ITEM_ASPECTS).add(item.asItem().builtInRegistryHolder(), aspects, false);
     }
 

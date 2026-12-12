@@ -16,10 +16,10 @@
     "alchemia:runic_shielding"
   ],
   "requirements": {
-    "alchemia:desiderium": 4,
-    "alchemia:ordo": 3,
+    "alchemia:lucrum": 4,
     "alchemia:permutatio": 4,
-    "alchemia:praemunio": 3
+    "alchemia:praecantatio": 3,
+    "alchemia:tutamen": 3
   },
   "row": 7
 }

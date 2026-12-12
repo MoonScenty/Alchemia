@@ -5,11 +5,11 @@
   },
   "essentia": {
     "alchemia:alienis": 16,
-    "alchemia:aversio": 16,
-    "alchemia:desiderium": 16,
     "alchemia:instrumentum": 24,
+    "alchemia:lucrum": 16,
     "alchemia:perditio": 16,
-    "alchemia:terra": 24,
+    "alchemia:perfodio": 24,
+    "alchemia:telum": 16,
     "alchemia:vacuos": 16
   },
   "instability": 6,

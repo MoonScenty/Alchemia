@@ -28,11 +28,11 @@ public class FluxGooTests {
 
     private static void flux(GameTestHelper helper, int amount) {
         helper.getLevel().getChunkAt(helper.absolutePos(HERE)).setData(ModAuraAttachment.AURA,
-                new AuraChunk(BASE, AspectList.EMPTY.add(ModAspects.FLUX, amount)));
+                new AuraChunk(BASE, AspectList.EMPTY.add(ModAspects.TAINT, amount)));
     }
 
     private static int fluxLeft(GameTestHelper helper) {
-        return AuraHandler.get(helper.getLevel(), helper.absolutePos(HERE), ModAspects.FLUX);
+        return AuraHandler.get(helper.getLevel(), helper.absolutePos(HERE), ModAspects.TAINT);
     }
 
     private static BlockState goo(int depth) {

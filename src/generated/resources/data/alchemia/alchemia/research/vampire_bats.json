@@ -13,8 +13,8 @@
     "alchemia:focal_manipulator"
   ],
   "requirements": {
-    "alchemia:desiderium": 5,
-    "alchemia:potentia": 5,
+    "alchemia:fames": 5,
+    "alchemia:praecantatio": 5,
     "alchemia:victus": 5
   },
   "row": 8,

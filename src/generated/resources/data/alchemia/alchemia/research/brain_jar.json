@@ -22,8 +22,9 @@
   ],
   "requirements": {
     "alchemia:cognitio": 3,
-    "alchemia:desiderium": 6,
-    "alchemia:exanimis": 3
+    "alchemia:exanimis": 3,
+    "alchemia:fames": 3,
+    "alchemia:lucrum": 3
   },
   "row": 2,
   "warp": 3

@@ -4,8 +4,9 @@
     "item": "alchemia:mundane_amulet"
   },
   "essentia": {
-    "alchemia:potentia": 50,
-    "alchemia:praemunio": 30
+    "alchemia:potentia": 35,
+    "alchemia:praecantatio": 35,
+    "alchemia:tutamen": 20
   },
   "instability": 4,
   "research": "alchemia:runic_shielding",

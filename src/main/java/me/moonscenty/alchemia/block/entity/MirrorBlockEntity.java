@@ -131,7 +131,7 @@ public class MirrorBlockEntity extends SyncedBlockEntity implements EssentiaHold
         }
         int each = mirror.essentia() ? ESSENTIA_A_FLUX : ITEMS_A_FLUX;
         if (mirror.instability > each) {
-            AuraHandler.add(level, pos, ModAspects.FLUX, 1);
+            AuraHandler.add(level, pos, ModAspects.TAINT, 1);
             mirror.instability -= each;
             mirror.setChanged();
         }

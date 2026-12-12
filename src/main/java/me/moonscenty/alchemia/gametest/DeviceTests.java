@@ -378,7 +378,7 @@ public class DeviceTests {
                 new me.moonscenty.alchemia.aura.AuraChunk(me.moonscenty.alchemia.aura.AuraGeneration.BASE,
                         me.moonscenty.alchemia.aspect.AspectList.EMPTY
                                 .add(me.moonscenty.alchemia.registry.ModAspects.AIR, air)
-                                .add(me.moonscenty.alchemia.registry.ModAspects.FLUX, flux)));
+                                .add(me.moonscenty.alchemia.registry.ModAspects.TAINT, flux)));
     }
 
     @GameTest(template = TEMPLATE)

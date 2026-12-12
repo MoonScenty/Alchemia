@@ -59,7 +59,7 @@ public class JarBlockEntity extends SyncedBlockEntity implements EssentiaHolder 
 
     public void pourOut() {
         if (level instanceof ServerLevel served && amount > 0) {
-            AuraHandler.add(served, worldPosition, ModAspects.FLUX, amount);
+            AuraHandler.add(served, worldPosition, ModAspects.TAINT, amount);
         }
         amount = 0;
         if (label == null) {
@@ -93,7 +93,7 @@ public class JarBlockEntity extends SyncedBlockEntity implements EssentiaHolder 
         }
         if (amount >= CAPACITY) {
             if (level instanceof ServerLevel served && served.random.nextInt(SPILLS_ONE_IN) == 0) {
-                AuraHandler.add(served, worldPosition, ModAspects.FLUX, 1);
+                AuraHandler.add(served, worldPosition, ModAspects.TAINT, 1);
             }
             return true;
         }

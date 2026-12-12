@@ -43,10 +43,10 @@
   "requirements": {
     "alchemia:aer": 3,
     "alchemia:aqua": 3,
-    "alchemia:aversio": 3,
     "alchemia:ignis": 3,
     "alchemia:ordo": 3,
     "alchemia:perditio": 3,
+    "alchemia:telum": 3,
     "alchemia:terra": 3
   },
   "row": 0

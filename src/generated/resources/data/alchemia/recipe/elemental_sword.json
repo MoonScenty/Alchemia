@@ -5,8 +5,8 @@
   },
   "essentia": {
     "alchemia:aer": 8,
-    "alchemia:aversio": 8,
-    "alchemia:motus": 8
+    "alchemia:motus": 8,
+    "alchemia:potentia": 8
   },
   "instability": 1,
   "research": "alchemia:elemental_tools",

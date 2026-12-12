@@ -23,11 +23,11 @@
   ],
   "requirements": {
     "alchemia:alienis": 6,
-    "alchemia:aversio": 6,
-    "alchemia:desiderium": 6,
     "alchemia:instrumentum": 6,
+    "alchemia:lucrum": 6,
     "alchemia:perditio": 6,
-    "alchemia:terra": 6,
+    "alchemia:perfodio": 6,
+    "alchemia:telum": 6,
     "alchemia:vacuos": 6
   },
   "row": 5,

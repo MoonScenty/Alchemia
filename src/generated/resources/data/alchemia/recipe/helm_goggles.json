@@ -5,8 +5,8 @@
   },
   "essentia": {
     "alchemia:auram": 16,
-    "alchemia:praemunio": 16,
-    "alchemia:sensus": 32
+    "alchemia:sensus": 32,
+    "alchemia:tutamen": 16
   },
   "fits": "goggles",
   "instability": 5,

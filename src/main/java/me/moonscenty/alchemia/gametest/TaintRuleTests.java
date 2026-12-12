@@ -39,7 +39,7 @@ public class TaintRuleTests {
             for (int south = -16; south <= 16; south += 16) {
                 helper.getLevel().getChunkAt(middle.offset(east, 0, south)).setData(ModAuraAttachment.AURA,
                         new AuraChunk(AuraGeneration.BASE,
-                                AspectList.EMPTY.add(ModAspects.FLUX, AuraGeneration.BASE)));
+                                AspectList.EMPTY.add(ModAspects.TAINT, AuraGeneration.BASE)));
             }
         }
     }

@@ -58,9 +58,9 @@ public class FluxGooBlock extends SettlingLayerBlock {
         int depth = state.getValue(LEVEL);
         if (depth > 0) {
             level.setBlock(pos, of(this, depth - 1), Block.UPDATE_CLIENTS);
-            AuraHandler.add(level, pos, ModAspects.FLUX, 1);
+            AuraHandler.add(level, pos, ModAspects.TAINT, 1);
         } else if (random.nextBoolean()) {
-            AuraHandler.add(level, pos, ModAspects.FLUX, 1);
+            AuraHandler.add(level, pos, ModAspects.TAINT, 1);
             level.removeBlock(pos, false);
         } else {
             level.setBlock(pos, TaintSpread.fibres(level, pos), Block.UPDATE_ALL);

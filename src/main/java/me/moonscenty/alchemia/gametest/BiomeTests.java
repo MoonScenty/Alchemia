@@ -135,7 +135,7 @@ public class BiomeTests {
     // only this chunk, so neighbouring tests' aura is left alone
     private static void flux(GameTestHelper helper, int amount) {
         helper.getLevel().getChunkAt(helper.absolutePos(HERE)).setData(ModAuraAttachment.AURA,
-                new AuraChunk(AuraGeneration.BASE, AspectList.EMPTY.add(ModAspects.FLUX, amount)));
+                new AuraChunk(AuraGeneration.BASE, AspectList.EMPTY.add(ModAspects.TAINT, amount)));
     }
 
     private static Holder<Biome> any(GameTestHelper helper, ResourceKey<Biome> key) {

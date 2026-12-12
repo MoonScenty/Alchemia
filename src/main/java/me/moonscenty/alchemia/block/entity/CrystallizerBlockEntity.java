@@ -207,7 +207,7 @@ public class CrystallizerBlockEntity extends SyncedBlockEntity implements Essent
     @Override
     public void spill() {
         if (level != null && !level.isClientSide && aspect != null) {
-            AuraHandler.add(level, worldPosition, ModAspects.FLUX, 1);
+            AuraHandler.add(level, worldPosition, ModAspects.TAINT, 1);
         }
         aspect = null;
     }

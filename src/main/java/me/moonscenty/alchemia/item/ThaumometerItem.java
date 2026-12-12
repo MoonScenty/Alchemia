@@ -36,7 +36,7 @@ public class ThaumometerItem extends Item {
         return java.util.List.of(me.moonscenty.alchemia.registry.ModAspects.AIR,
                 me.moonscenty.alchemia.registry.ModAspects.FIRE, me.moonscenty.alchemia.registry.ModAspects.WATER,
                 me.moonscenty.alchemia.registry.ModAspects.EARTH, me.moonscenty.alchemia.registry.ModAspects.ORDER,
-                me.moonscenty.alchemia.registry.ModAspects.ENTROPY, me.moonscenty.alchemia.registry.ModAspects.FLUX);
+                me.moonscenty.alchemia.registry.ModAspects.ENTROPY, me.moonscenty.alchemia.registry.ModAspects.TAINT);
     }
 
     public static int shown(ItemStack stack) {

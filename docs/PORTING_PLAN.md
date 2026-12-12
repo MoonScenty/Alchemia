@@ -98,8 +98,8 @@ python tools/remap_tiny.py legacymappings/mappings tc4/decompiled/thaumcraft tc4
     - 1.21 추가분(구리·자수정·심층암)은 원본에 대응이 없어 새로 정했다.
   - [x] D. 레시피 기반 상 유추 (`aspect/Aspects.java`): 데이터맵에 없으면 레시피를 거슬러 올라가 재료 상을 합산하고 ×0.75 ÷ 결과 개수. 순환 방지, 깊이 32, 상한 64, 마지막에 `cull()`.
     - 양쪽이 각자 계산한다. 레시피와 데이터맵 모두 클라이언트로 동기화되므로 별도 패킷이 필요 없다.
-    - 예: 철 곡괭이 = 주괴 3(metallum 4씩) + 막대 2(herba 1씩) → metallum 9, herba 1.
-    - 속성 보너스(`aspect/AspectBonuses.java`): 도구→instrumentum(등급+1), 검→aversio(등급+1), 활→aversio 3+volatus 1, 방어구→praemunio(방어력), 인챈트 38종→해당 상, 인챈트 레벨 합계→potentia. 원본처럼 합산이 아니라 최댓값으로 병합한다.
+    - 예: 철 곡괭이 = 주괴 3(metallum 4씩) + 막대 2(arbor 1씩) → metallum 9, arbor 1.
+    - 속성 보너스(`aspect/AspectBonuses.java`, TC4 `getBonusTags`): 곡괭이→perfodio, 다른 도구→instrumentum(등급+1), 괭이·가위→meto(내구도 등급), 검→telum(등급+1), 활→telum 3+volatus 1, 방어구→tutamen(방어력), TC4에 있는 인챈트 24종과 Haste·Repair→해당 상, 인챈트 레벨 합계→praecantatio. 1.7.10에 없던 인챈트는 레벨 합계에만 든다. 원본처럼 합산이 아니라 최댓값으로 병합한다.
     - 인챈트는 스택별이라 `of(ItemStack)`에서만 더해지고 캐시하지 않는다. `of(Item)`은 아이템 종류 보너스까지만 캐시한다.
     - [x] **부어 넣은 에센시아도 센다** (7·8단계가 끝나고 붙였다): 도가니 레시피는 녹아 있던 상을, 주입 레시피는 마신 에센시아를 재료와 함께 더한다. 재료만 세면 공허 씨앗이 성질 고약한 밀 씨앗으로 읽힌다 — 그것에게 일어난 일은 전부 물속에서 일어났다.
       - 비전 작업대의 비스는 일부러 뺀다. 오라에서 나와 오라로 돌아가는 것이라, 물건이 무엇으로 되어 있느냐가 아니라 작업대를 돌리는 값이다.
@@ -1427,12 +1427,18 @@ python tools/remap_tiny.py legacymappings/mappings tc4/decompiled/thaumcraft tc4
   - [x] 그 밖의 TC5 것: Fancy Amulet/Belt/Ring, Verdant Heart Band, 포커스 Builder·Grappler·Vis Shard와 그 발사체·업그레이드(Persistent, Sticky), Morphic Resonator, Mutton/Rabbit Nugget, Lesser Crimson Portal(월드 생성·뒤틀림 사건·Outer Lands 방), 결정 재배(Crystal Farmer).
   - 남긴 것 중 TC5 재료를 쓰던 레시피는 TC4 재료로 바꿨다: Focal Manipulator, Levitator, Arcane Ear, Spa, Essentia Smelter, Arcane Bore와 받침, Centrifuge, Crystallizer, Alembic, Void Robes, Fortress Ring, Thaumostatic Harness, Sanity Checker, Goggles, Arcane Pedestal, Mnemonic Matrix(Zombie Brain). Mundane Amulet/Ring/Belt는 TC4 재료(금)로 둔다. 상 비용은 아직 TC5 값이다.
   - 걷어내며 빈 TC4 자리(2단계에서 채운다): Focus of Warding, 구리·은 완드 마개, Shard 여섯으로 Crystal Cluster 만드는 레시피(연구 ORE), Advanced Alchemical Furnace(연구 ADVALCHEMYFURNACE — 그때까지 Advanced Alchemical Construct는 레시피가 없다), Node in a Jar(연구 NODEPRESERVE — 그때까지 Node Stabilizer는 부모가 없다), 뒤틀림 사건 81~84의 연구 주기, Outer Lands 미로(지금은 TC5식 방 배치에서 TC5 것만 뺐다).
-  - TC4에 있지만 TC5 방식으로 짜여 있어 지우지 않고 TC4 방식으로 바꿀 체계(2단계): 청크 오라의 비스·플럭스(TC4는 노드에서만 비스를 얻는다), 상 목록(TC5 `aversio`·`praemunio`·`desiderium`이 있고 TC4 상 몇이 없다).
+  - TC4에 있지만 TC5 방식으로 짜여 있어 지우지 않고 TC4 방식으로 바꿀 체계(2단계): 청크 오라의 비스·플럭스(TC4는 노드에서만 비스를 얻는다).
   - 원본 둘 다에 없는 1.21용 적응은 그대로 두고 따로 정한다: 심층암 광석, Raw Cinnabar, Node Placer.
+- [x] **상 목록을 TC4로** (2026-12-13)
+  - 상은 TC4 `Aspect` 48종(원소 6, 복합 42)을 같은 순서·색·조합·섞기로 둔다. TC5 `aversio`·`praemunio`·`desiderium`은 지웠고, `vitium`은 TC4 이름대로 Taint(상수 `TAINT`)다. 이름은 TC4 `en_US.lang`, 그림은 TC4 jar의 `textures/aspects`.
+  - 아이템·엔티티 상은 TC4 `ConfigAspects`대로 새로 적었다. 광석 사전 이름과 나무·색 종류로 갈라진 1.21 물건(문, 배, 울타리 문, 테라코타, 유리 등)은 태그로 묶는다. TC4가 적지 않은 것은 레시피에서 유추하고, 엔티티는 상이 없다(TC4 `ScanManager`). Raw Iron·Gold·Copper는 Raw Cinnabar처럼 광석 값을 쓴다.
+  - Pech·Wisp의 종류별 상, 포커스 업그레이드 상, Runic 덧씌우기 비용, Pech가 값을 쳐 주는 기준(lucrum)도 TC4대로다.
+  - TC5 상을 쓰던 레시피·연구는 TC4 값으로 바꿨다(Runic 장신구, Void Robes, Fortress, 가면, Fertility Lamp, Primal Crusher, 금·철 너깃 변환, 연구 15개). TC4와 갈래가 다른 연구(thaumium_gear, void_gear, elemental_tools, runic_special, aura_preserve)는 TC4의 대응 상(tutamen·telum·lucrum)으로만 바꿨다. 나머지 레시피·연구의 상 값은 아직 TC5다.
+  - 남은 TC5 기능: 주입 마법부여(Collector·Destructive·Burrowing·Refining·Sounding·Arcing·Essence)는 TC4에 없다. TC4는 바닐라 인챈트와 Haste·Repair를 주입으로 붙인다. 원소 도구·Primal Crusher·Arcane Bore가 이 체계에 기대고 있어 따로 정한다. 그때까지 그 레시피의 상은 대응 상(lucrum·telum)으로 둔다.
 - [ ] **2단계: 빈 것 채우기**
   - TC5 JSON 블록 모양을 쓰던 블록(Research Table, Arcane Workbench, Crucible, 받침대, 양초, 램프, Arcane Ear, Focal Manipulator, Infernal Furnace, Mnemonic Matrix, 탁자 등): TC4 렌더러·블록 그림(`lamp_side/top`, `arcaneear*`, `crucible1~6`, `pipe_*`, `pedestal_*`, `metalbase` …)을 보고 우리 JSON을 새로 짓는다.
   - TC4가 코드로 그리던 것: 밸브 고리(밸브 그림을 두께 있게, 지금은 막대만 그린다), Research Table 몸체(TC4는 두 칸짜리라 지금은 잉크병·두루마리만), 완드·지팡이·관·결정 메시.
-  - TC4 그림이 없는 것: Levitator·Recharge Pedestal, 깃발 아이템, 오염 성장, Eldritch Lock, 번개 고리, 상 3종(aversio, praemunio, desiderium). 게임플레이를 TC4로 옮기며 맞춘다.
+  - TC4 그림이 없는 것: Levitator·Recharge Pedestal, 깃발 아이템, 오염 성장, Eldritch Lock, 번개 고리. 게임플레이를 TC4로 옮기며 맞춘다.
   - 배치가 TC5와 다른 시트: Research Table 화면(`guiresearchtable2`), 연구 목록(`gui_research`), `hud`, 주입 행렬. 화면에서 보고 좌표를 맞춘다.
   - `nodes.png` 7줄(ASTRAL)은 TC4에 없다.
   - 동작 차이: Ancient Rock은 TC4가 위치로 2×2를 깐다(지금은 무작위). Greatwood 잎은 TC4가 바이옴 잎 색을 섞는다(지금은 기본 잎 색). Runed Stone은 `es_5~es_8` 넷 중 하나(지금은 셋). Eldritch Lock은 앞면 `deco_2`·나머지 `deco_3`. 결정은 파편과 같은 `BlockCustomOreItem.colors`를 쓴다.
@@ -1441,7 +1447,7 @@ python tools/remap_tiny.py legacymappings/mappings tc4/decompiled/thaumcraft tc4
 
 - **에셋**: 원본 그림·모델·소리는 저장소에 넣지 않고 플레이어의 Thaumcraft 4 jar에서 실행할 때 읽어 온다(위 **에셋**). 원본에 없는 것을 새로 그려야 할 때만 목록을 만들어 MoonScenty에게 확인받는다.
 - **미발견 상 가리기** (2026-09-20 결정, 원본과 다름): 원본은 Shift만 누르면 모든 상이 그대로 보이고 연구와 무관하다. Alchemia는 **아이템은 항상 보이되, 아직 발견하지 못한 상은 물음표(`textures/aspect/unknown.png`)로 가린다.**
-  - 아이템 단위가 아니라 상 단위(35종)로 잠그므로, 아이템마다 스캔할 필요 없이 스캔할수록 세상이 선명해진다.
+  - 아이템 단위가 아니라 상 단위(48종)로 잠그므로, 아이템마다 스캔할 필요 없이 스캔할수록 세상이 선명해진다.
   - 검토했으나 택하지 않은 방식: 원본 그대로 두기 / 스캔한 아이템만 보이기 / 타우모노미콘 보유 시 해금.
 - **TC4와 섞지 않는다** (2026-09-23 결정): TC4는 vis를 노드에서 거리 감쇠로 직접 뽑아서 노드 옆에 공방을 지는 것이 의미 있었고, TC5는 청크 오라라 그 감각이 약하다. 그래도 **TC5 그대로 간다.**
   - 육각 격자 퍼즐은 TC4.2에서 들어왔고 TC5가 물려받은 것이다. TC5가 바꾼 건 퍼즐이 아니라 Research Point 경제를 없앤 것뿐이다.

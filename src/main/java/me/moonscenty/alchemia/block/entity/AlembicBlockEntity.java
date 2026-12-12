@@ -141,7 +141,7 @@ public class AlembicBlockEntity extends SyncedBlockEntity implements EssentiaHol
     @Override
     public void spill() {
         if (level instanceof ServerLevel served && amount > 0) {
-            AuraHandler.add(served, worldPosition, ModAspects.FLUX, amount);
+            AuraHandler.add(served, worldPosition, ModAspects.TAINT, amount);
         }
         holding = null;
         amount = 0;

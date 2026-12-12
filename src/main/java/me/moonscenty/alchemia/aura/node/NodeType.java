@@ -114,7 +114,7 @@ public enum NodeType implements StringRepresentable {
     }
 
     private void cleanUp(AuraNode node, ServerLevel level, BlockPos at) {
-        if (AuraHandler.drain(level, at, ModAspects.FLUX, 1) && level.getRandom().nextFloat() < 0.025F) {
+        if (AuraHandler.drain(level, at, ModAspects.TAINT, 1) && level.getRandom().nextFloat() < 0.025F) {
             node.setSize(node.getSize() - 1);
             if (node.getSize() <= 0) {
                 node.discard();
@@ -127,9 +127,9 @@ public enum NodeType implements StringRepresentable {
         if (base <= 0) {
             return;
         }
-        float share = AuraHandler.get(level, at, ModAspects.FLUX) / (float) base;
+        float share = AuraHandler.get(level, at, ModAspects.TAINT) / (float) base;
         if (level.getRandom().nextFloat() > share * 0.8F) {
-            AuraHandler.recharge(level, at, ModAspects.FLUX, strengthOf(node, level), level.getRandom());
+            AuraHandler.recharge(level, at, ModAspects.TAINT, strengthOf(node, level), level.getRandom());
         }
     }
 

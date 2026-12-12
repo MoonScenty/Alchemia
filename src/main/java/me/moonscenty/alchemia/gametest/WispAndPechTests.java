@@ -37,7 +37,7 @@ public class WispAndPechTests {
         wisp.setAspect(ModAspects.FIRE);
         var scanned = Aspects.of(wisp);
         helper.assertValueEqual(scanned.get(ModAspects.FIRE), 2, "two of fire to a scan");
-        helper.assertValueEqual(scanned.get(ModAspects.AURA), 1, "and a little auram");
+        helper.assertValueEqual(scanned.get(ModAspects.MAGIC), 1, "and a little praecantatio");
         wisp.kill();
         var left = helper.getLevel().getEntitiesOfClass(ItemEntity.class, helper.getBounds().inflate(4)).stream()
                 .map(ItemEntity::getItem).filter(stack -> stack.is(ModItems.WISPY_ESSENCE.get())).findFirst();
@@ -46,7 +46,7 @@ public class WispAndPechTests {
                 .isPresent(), "of fire");
         var worth = Aspects.of(left.get());
         helper.assertValueEqual(worth.get(ModAspects.FIRE), 2, "worth two of fire");
-        helper.assertValueEqual(worth.get(ModAspects.AURA), 1, "and a breath of auram");
+        helper.assertValueEqual(worth.get(ModAspects.AURA), 2, "and auram");
         helper.succeed();
     }
 
@@ -147,7 +147,7 @@ public class WispAndPechTests {
     public static void aPechLeavesCoins(GameTestHelper helper) {
         var pech = pech(helper, new BlockPos(4, 2, 4));
         pech.setKind(me.moonscenty.alchemia.entity.Pech.MAGE);
-        helper.assertValueEqual(Aspects.of(pech).get(ModAspects.AVERSION), 2, "a mage wards off");
+        helper.assertValueEqual(Aspects.of(pech).get(ModAspects.WEAPON), 2, "a mage fights");
         helper.assertValueEqual(Aspects.of(pech).get(ModAspects.MAN), 2, "as well as being a pech");
         pech.kill();
         long coins = helper.getLevel().getEntitiesOfClass(ItemEntity.class, helper.getBounds().inflate(4)).stream()

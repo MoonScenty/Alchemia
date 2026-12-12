@@ -4,8 +4,9 @@
     "item": "alchemia:mundane_ring"
   },
   "essentia": {
-    "alchemia:potentia": 45,
-    "alchemia:praemunio": 25
+    "alchemia:potentia": 25,
+    "alchemia:praecantatio": 25,
+    "alchemia:tutamen": 10
   },
   "instability": 3,
   "research": "alchemia:runic_shielding",

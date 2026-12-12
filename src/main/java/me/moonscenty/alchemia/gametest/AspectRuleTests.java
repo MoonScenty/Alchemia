@@ -51,13 +51,13 @@ public class AspectRuleTests {
         helper.assertValueEqual(water.get(ModAspects.CRYSTAL), 1, "and glass");
 
         AspectList healing = Aspects.of(PotionContents.createItemStack(Items.POTION, Potions.STRONG_HEALING));
-        helper.assertValueEqual(healing.get(ModAspects.LIFE), 6, "strong healing is three a level");
-        helper.assertValueEqual(healing.get(ModAspects.ENERGY), 4, "and two of energy a level");
+        helper.assertValueEqual(healing.get(ModAspects.HEAL), 6, "strong healing is three a level");
+        helper.assertValueEqual(healing.get(ModAspects.MAGIC), 4, "and two of magic a level");
 
         AspectList splash = Aspects.of(PotionContents.createItemStack(Items.SPLASH_POTION, Potions.FIRE_RESISTANCE));
         helper.assertValueEqual(splash.get(ModAspects.ENTROPY), 2, "splashing is entropy");
         helper.assertValueEqual(splash.get(ModAspects.FIRE), 2, "fire resistance has its own mix");
-        helper.assertValueEqual(splash.get(ModAspects.PROTECT), 1, "of fire and protection");
+        helper.assertValueEqual(splash.get(ModAspects.ARMOR), 1, "of fire and armour");
         helper.succeed();
     }
 
@@ -66,19 +66,19 @@ public class AspectRuleTests {
         ItemStack wand = WandItem.of(ModWandParts.GREATWOOD, ModWandParts.GOLD);
         int cost = WandItem.rod(wand).craftCost() + WandItem.cap(wand).craftCost();
         AspectList carried = Aspects.of(wand);
-        helper.assertTrue(carried.get(ModAspects.ENERGY) >= cost / 2, "energy of half the parts");
+        helper.assertTrue(carried.get(ModAspects.MAGIC) >= cost / 2, "magic of half the parts");
         helper.assertTrue(carried.get(ModAspects.TOOL) >= cost / 3, "and tool of a third");
         helper.succeed();
     }
 
     @GameTest(template = TEMPLATE)
     public static void toolRanksMatchTheOriginal(GameTestHelper helper) {
-        helper.assertValueEqual(Aspects.of(Items.SHEARS).get(ModAspects.TOOL), 3, "shears");
-        helper.assertValueEqual(Aspects.of(Items.GOLDEN_HOE).get(ModAspects.TOOL), 1, "a gold hoe wears out at once");
-        helper.assertValueEqual(Aspects.of(Items.DIAMOND_HOE).get(ModAspects.TOOL), 4, "a diamond hoe");
-        helper.assertValueEqual(Aspects.of(ModItems.METAL_TOOLS.get("thaumium_pickaxe").get()).get(ModAspects.TOOL), 4,
+        helper.assertValueEqual(Aspects.of(Items.SHEARS).get(ModAspects.HARVEST), 3, "shears");
+        helper.assertValueEqual(Aspects.of(Items.GOLDEN_HOE).get(ModAspects.HARVEST), 1, "a gold hoe wears out at once");
+        helper.assertValueEqual(Aspects.of(Items.DIAMOND_HOE).get(ModAspects.HARVEST), 4, "a diamond hoe");
+        helper.assertValueEqual(Aspects.of(ModItems.METAL_TOOLS.get("thaumium_pickaxe").get()).get(ModAspects.MINE), 4,
                 "an thaumium pickaxe digs like diamond");
-        helper.assertValueEqual(Aspects.of(ModItems.METAL_TOOLS.get("void_pickaxe").get()).get(ModAspects.TOOL), 5,
+        helper.assertValueEqual(Aspects.of(ModItems.METAL_TOOLS.get("void_pickaxe").get()).get(ModAspects.MINE), 5,
                 "and a void one better");
         helper.succeed();
     }

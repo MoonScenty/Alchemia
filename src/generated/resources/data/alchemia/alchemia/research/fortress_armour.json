@@ -1,7 +1,7 @@
 {
   "category": "alchemia:artifice",
   "clues": [
-    "alchemia:praemunio"
+    "alchemia:tutamen"
   ],
   "column": 6,
   "complexity": 2,
@@ -47,7 +47,7 @@
   "requirements": {
     "alchemia:fabrico": 5,
     "alchemia:metallum": 3,
-    "alchemia:praemunio": 5
+    "alchemia:tutamen": 5
   },
   "row": 5,
   "shape": "special"

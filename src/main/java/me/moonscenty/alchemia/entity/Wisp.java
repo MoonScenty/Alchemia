@@ -319,7 +319,7 @@ public class Wisp extends FlyingMob implements Enemy, OwnAspects {
         Wisp wisp = new Wisp(level);
         wisp.moveTo(ground.getX() + 0.5, ground.getY() + 5, ground.getZ() + 0.5, 0.0F, 0.0F);
         if (random.nextInt(3) == 0) {
-            wisp.setAspect(ModAspects.FLUX);
+            wisp.setAspect(ModAspects.TAINT);
         }
         return level.addFreshEntity(wisp);
     }

@@ -21,9 +21,9 @@
     "alchemia:arcane_workbench"
   ],
   "requirements": {
-    "alchemia:aversio": 3,
-    "alchemia:exanimis": 3,
-    "alchemia:volatus": 3
+    "alchemia:aer": 3,
+    "alchemia:motus": 3,
+    "alchemia:telum": 3
   },
   "row": -1
 }

@@ -13,8 +13,8 @@
   ],
   "enchants": "destructive",
   "essentia": {
-    "alchemia:aversio": 48,
-    "alchemia:perditio": 64
+    "alchemia:perditio": 64,
+    "alchemia:telum": 48
   },
   "instability": 4,
   "research": "alchemia:infusion_enchantment",

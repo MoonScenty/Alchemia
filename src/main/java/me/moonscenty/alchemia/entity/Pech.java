@@ -220,9 +220,9 @@ public class Pech extends Monster implements RangedAttackMob, OwnAspects {
     @Override
     public AspectList ownAspects() {
         return switch (getKind()) {
-            case MAGE -> AspectList.of(ModAspects.AVERSION, 2);
-            case STALKER -> AspectList.of(ModAspects.AURA, 2);
-            default -> AspectList.of(ModAspects.DESIRE, 2);
+            case MAGE -> AspectList.of(ModAspects.WEAPON, 2);
+            case STALKER -> AspectList.of(ModAspects.MAGIC, 2);
+            default -> AspectList.of(ModAspects.GREED, 2);
         };
     }
 

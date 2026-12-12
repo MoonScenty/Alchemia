@@ -49,13 +49,13 @@ public class PlayerDataTests {
 
     @GameTest(template = TEMPLATE)
     public static void knowledgeSurvivesSavingAndLoading(GameTestHelper helper) {
-        PlayerKnowledge original = PlayerKnowledge.fresh().withAspect(ModAspects.FLUX).withResearch(Alchemia.id("basics"));
+        PlayerKnowledge original = PlayerKnowledge.fresh().withAspect(ModAspects.TAINT).withResearch(Alchemia.id("basics"));
 
         Tag saved = PlayerKnowledge.CODEC.encodeStart(NbtOps.INSTANCE, original).getOrThrow();
         PlayerKnowledge loaded = PlayerKnowledge.CODEC.parse(NbtOps.INSTANCE, saved).getOrThrow();
 
         helper.assertTrue(loaded.discoveredAspects().size() == 7, "seven aspects should have come back, got " + loaded.discoveredAspects().size());
-        helper.assertTrue(loaded.knows(ModAspects.FLUX), "vitium should have survived the trip");
+        helper.assertTrue(loaded.knows(ModAspects.TAINT), "vitium should have survived the trip");
         helper.assertTrue(loaded.hasResearch(Alchemia.id("basics")), "the research should have survived too");
         helper.succeed();
     }

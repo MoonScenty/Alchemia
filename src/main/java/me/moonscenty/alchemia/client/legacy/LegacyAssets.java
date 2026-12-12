@@ -3,7 +3,6 @@ package me.moonscenty.alchemia.client.legacy;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
-import java.util.Set;
 
 import me.moonscenty.alchemia.aura.node.NodeType;
 import me.moonscenty.alchemia.registry.ModAspects;
@@ -87,7 +86,6 @@ public final class LegacyAssets {
     private static final String MODEL_CLASSES = "thaumcraft/client/renderers/models/";
 
     private static final Map<FocusUpgrade, String> ORIGINAL_UPGRADE = originalUpgrades();
-    private static final Set<String> NOT_IN_FOUR = Set.of("aversio", "praemunio", "desiderium");
 
     public static final List<LegacyAsset> ALL = build();
 
@@ -152,9 +150,6 @@ public final class LegacyAssets {
     private static void aspects(List<LegacyAsset> all) {
         ModAspects.ASPECTS.getEntries().forEach(aspect -> {
             String tag = aspect.getId().getPath();
-            if (NOT_IN_FOUR.contains(tag)) {
-                return;
-            }
             all.add(LegacyAsset.of("textures/aspect/" + tag + ".png").four("textures/aspects/" + tag + ".png"));
         });
         all.add(LegacyAsset.of("textures/aspect/background.png").four("textures/aspects/_back.png"));

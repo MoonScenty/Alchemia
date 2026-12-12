@@ -25,10 +25,8 @@
     "alchemia:enchanted_fabric"
   ],
   "requirements": {
-    "alchemia:auram": 4,
-    "alchemia:fabrico": 3,
-    "alchemia:potentia": 2,
-    "alchemia:praemunio": 4
+    "alchemia:pannus": 3,
+    "alchemia:praecantatio": 3
   },
   "row": 2
 }

@@ -51,8 +51,7 @@ public final class PechTrades {
         if (stack.is(Items.EMERALD)) {
             return 5;
         }
-        int desire = Aspects.of(stack).get(ModAspects.DESIRE);
-        return desire > 1 ? Math.min(32, desire) : 0;
+        return Math.min(32, Aspects.of(stack).get(ModAspects.GREED));
     }
 
     public static boolean valued(ItemStack stack) {

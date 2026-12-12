@@ -86,7 +86,7 @@ public class InfernalFurnaceBlockEntity extends BlockEntity implements WorldlyCo
                 furnace.eject((ServerLevel) level, pos, recipe.get(), input);
                 level.blockEvent(pos, state.getBlock(), SMELTED, 0);
                 if (level.random.nextInt(FLUX_ONE_IN) == 0) {
-                    AuraHandler.add(level, pos.relative(furnace.mouth()), ModAspects.FLUX, 1);
+                    AuraHandler.add(level, pos.relative(furnace.mouth()), ModAspects.TAINT, 1);
                 }
                 input.shrink(1);
                 furnace.setChanged();

@@ -5,7 +5,8 @@
   },
   "essentia": {
     "alchemia:aer": 64,
-    "alchemia:praemunio": 40
+    "alchemia:praecantatio": 55,
+    "alchemia:tutamen": 33
   },
   "instability": 7,
   "research": "alchemia:runic_special",

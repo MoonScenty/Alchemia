@@ -408,8 +408,8 @@ public class InfusionTests {
         ItemStack plain = new ItemStack(Items.IRON_PICKAXE);
         ItemStack worked = me.moonscenty.alchemia.enchantment.InfusionEnchantments.raised(plain.copy(),
                 me.moonscenty.alchemia.enchantment.InfusionEnchantment.REFINING);
-        helper.assertValueEqual(recipe.essentiaFor(plain).get(ModAspects.DESIRE), 16, "the plain price");
-        helper.assertValueEqual(recipe.essentiaFor(worked).get(ModAspects.DESIRE), (int) (16 * 1.33F),
+        helper.assertValueEqual(recipe.essentiaFor(plain).get(ModAspects.GREED), 16, "the plain price");
+        helper.assertValueEqual(recipe.essentiaFor(worked).get(ModAspects.GREED), (int) (16 * 1.33F),
                 "a third again for one other enchantment");
         helper.succeed();
     }

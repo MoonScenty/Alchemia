@@ -700,7 +700,7 @@ public final class MazeBuilder {
                     }
                 }
             }
-            AuraHandler.add(level, new BlockPos(x + 8, y + 4, z + 8), ModAspects.FLUX, AuraGeneration.BASE * 5);
+            AuraHandler.add(level, new BlockPos(x + 8, y + 4, z + 8), ModAspects.TAINT, AuraGeneration.BASE * 5);
         }
         if (cell.feature == Cell.WEBBED) {
             for (int w = -3; w <= 3; w++) {

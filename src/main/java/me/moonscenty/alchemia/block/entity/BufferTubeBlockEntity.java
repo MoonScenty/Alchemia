@@ -77,7 +77,7 @@ public class BufferTubeBlockEntity extends TubeBlockEntity implements EssentiaHo
     @Override
     public void spill() {
         if (level instanceof ServerLevel served && !held.isEmpty()) {
-            AuraHandler.add(served, worldPosition, ModAspects.FLUX, held.total());
+            AuraHandler.add(served, worldPosition, ModAspects.TAINT, held.total());
         }
         held = AspectList.EMPTY;
     }

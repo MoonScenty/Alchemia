@@ -32,11 +32,11 @@ public final class TaintSpread {
     }
 
     public static boolean starved(ServerLevel level, BlockPos pos) {
-        return AuraHandler.get(level, pos, ModAspects.FLUX) < STARVES_BELOW;
+        return AuraHandler.get(level, pos, ModAspects.TAINT) < STARVES_BELOW;
     }
 
     public static void spread(ServerLevel level, BlockPos from, RandomSource random) {
-        if (!AlchemiaConfig.TAINT_SPREADS.get() || AuraHandler.get(level, from, ModAspects.FLUX) <= SPREADS_ABOVE) {
+        if (!AlchemiaConfig.TAINT_SPREADS.get() || AuraHandler.get(level, from, ModAspects.TAINT) <= SPREADS_ABOVE) {
             return;
         }
         spoil(level, from, random.nextInt(10) == 0);
@@ -78,7 +78,7 @@ public final class TaintSpread {
 
     private static void settle(ServerLevel level, BlockPos at, BlockState taint, RandomSource random, int costTimes) {
         if (random.nextFloat() < AlchemiaConfig.TAINT_SPREAD_COST.get() * costTimes) {
-            AuraHandler.drainAvailable(level, at, ModAspects.FLUX, 1);
+            AuraHandler.drainAvailable(level, at, ModAspects.TAINT, 1);
         }
         level.setBlock(at, taint, Block.UPDATE_ALL);
         level.playSound(null, at, ModSounds.ROOTS.get(), SoundSource.BLOCKS, 0.1F,

@@ -5,8 +5,8 @@
   },
   "essentia": {
     "alchemia:metallum": 24,
-    "alchemia:potentia": 16,
-    "alchemia:praemunio": 16
+    "alchemia:praecantatio": 16,
+    "alchemia:tutamen": 16
   },
   "instability": 3,
   "research": "alchemia:fortress_armour",

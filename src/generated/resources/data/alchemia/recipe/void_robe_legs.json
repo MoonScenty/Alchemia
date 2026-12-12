@@ -6,8 +6,9 @@
   "essentia": {
     "alchemia:alienis": 16,
     "alchemia:metallum": 20,
-    "alchemia:potentia": 16,
-    "alchemia:praemunio": 20,
+    "alchemia:pannus": 20,
+    "alchemia:praecantatio": 16,
+    "alchemia:tutamen": 20,
     "alchemia:vacuos": 20
   },
   "instability": 6,

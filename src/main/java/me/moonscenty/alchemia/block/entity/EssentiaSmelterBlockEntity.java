@@ -204,7 +204,7 @@ public class EssentiaSmelterBlockEntity extends SyncedBlockEntity implements Wor
         AspectList kept = made;
         int lost = 0;
         for (Holder<Aspect> aspect : made.sortedByName()) {
-            float threshold = aspect.value() == ModAspects.FLUX.value() ? keeps * FLUX_KEPT : keeps;
+            float threshold = aspect.value() == ModAspects.TAINT.value() ? keeps * FLUX_KEPT : keeps;
             for (int point = 0; point < made.get(aspect); point++) {
                 if (level.random.nextFloat() > threshold) {
                     kept = kept.reduce(aspect, 1);
@@ -213,7 +213,7 @@ public class EssentiaSmelterBlockEntity extends SyncedBlockEntity implements Wor
             }
         }
         if (lost > 0) {
-            AuraHandler.add(level, worldPosition, ModAspects.FLUX, lost);
+            AuraHandler.add(level, worldPosition, ModAspects.TAINT, lost);
         }
         return kept;
     }
@@ -238,7 +238,7 @@ public class EssentiaSmelterBlockEntity extends SyncedBlockEntity implements Wor
 
     public void spill() {
         if (level != null && !level.isClientSide && !held.isEmpty()) {
-            AuraHandler.add(level, worldPosition, ModAspects.FLUX, held.total());
+            AuraHandler.add(level, worldPosition, ModAspects.TAINT, held.total());
         }
         held = AspectList.EMPTY;
     }

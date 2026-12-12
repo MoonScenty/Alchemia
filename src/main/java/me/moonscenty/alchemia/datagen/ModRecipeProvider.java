@@ -425,41 +425,34 @@ public class ModRecipeProvider extends RecipeProvider {
                 6, "vis_amulet");
         infusion(output, "runic_amulet", Ingredient.of(ModItems.MUNDANE_AMULET),
                 List.of(charm, amber, fabric, nitor, nitor, scribing),
-                new ItemStack(ModItems.RUNIC_AMULET.get()), AspectList.of(ModAspects.PROTECT, 30)
-                        .add(ModAspects.ENERGY, 50), 4, "runic_shielding");
+                new ItemStack(ModItems.RUNIC_AMULET.get()), AspectList.of(ModAspects.ARMOR, 20).add(ModAspects.MAGIC, 35).add(ModAspects.ENERGY, 35), 4, "runic_shielding");
         infusion(output, "runic_ring", Ingredient.of(ModItems.MUNDANE_RING),
                 List.of(charm, amber, fabric, nitor, scribing),
-                new ItemStack(ModItems.RUNIC_RING.get()), AspectList.of(ModAspects.PROTECT, 25)
-                        .add(ModAspects.ENERGY, 45), 3, "runic_shielding");
+                new ItemStack(ModItems.RUNIC_RING.get()), AspectList.of(ModAspects.ARMOR, 10).add(ModAspects.MAGIC, 25).add(ModAspects.ENERGY, 25), 3, "runic_shielding");
         infusion(output, "runic_girdle", Ingredient.of(ModItems.MUNDANE_BELT),
                 List.of(charm, amber, fabric, nitor, nitor, nitor, scribing),
-                new ItemStack(ModItems.RUNIC_GIRDLE.get()), AspectList.of(ModAspects.PROTECT, 40)
-                        .add(ModAspects.ENERGY, 64), 4, "runic_shielding");
+                new ItemStack(ModItems.RUNIC_GIRDLE.get()), AspectList.of(ModAspects.ARMOR, 30).add(ModAspects.MAGIC, 50).add(ModAspects.ENERGY, 50), 4, "runic_shielding");
         infusion(output, "emergency_runic_amulet", Ingredient.of(ModItems.RUNIC_AMULET),
                 List.of(balanced, earth, earth, potion(Items.POTION, net.minecraft.world.item.alchemy.Potions.STRONG_STRENGTH),
                         earth, earth),
-                new ItemStack(ModItems.EMERGENCY_RUNIC_AMULET.get()), AspectList.of(ModAspects.PROTECT, 30)
-                        .add(ModAspects.EARTH, 50).add(ModAspects.VOID, 32), 7, "runic_special");
+                new ItemStack(ModItems.EMERGENCY_RUNIC_AMULET.get()), AspectList.of(ModAspects.ARMOR, 20).add(ModAspects.MAGIC, 35).add(ModAspects.EARTH, 32).add(ModAspects.VOID, 32), 7, "runic_special");
         infusion(output, "charged_runic_ring", Ingredient.of(ModItems.RUNIC_RING),
                 List.of(balanced, fire, fire, potion(Items.POTION, net.minecraft.world.item.alchemy.Potions.STRONG_SWIFTNESS),
                         fire, fire),
-                new ItemStack(ModItems.CHARGED_RUNIC_RING.get()), AspectList.of(ModAspects.PROTECT, 25)
-                        .add(ModAspects.ENERGY, 64), 6, "runic_special");
+                new ItemStack(ModItems.CHARGED_RUNIC_RING.get()), AspectList.of(ModAspects.ARMOR, 16).add(ModAspects.MAGIC, 16).add(ModAspects.ENERGY, 64), 6, "runic_special");
         infusion(output, "revitalizing_runic_ring", Ingredient.of(ModItems.RUNIC_RING),
                 List.of(balanced, water, water, potion(Items.POTION, net.minecraft.world.item.alchemy.Potions.LONG_REGENERATION),
                         water, water),
-                new ItemStack(ModItems.REVITALIZING_RUNIC_RING.get()), AspectList.of(ModAspects.PROTECT, 25)
-                        .add(ModAspects.WATER, 32).add(ModAspects.LIFE, 32), 6, "runic_special");
+                new ItemStack(ModItems.REVITALIZING_RUNIC_RING.get()), AspectList.of(ModAspects.ARMOR, 16).add(ModAspects.MAGIC, 16).add(ModAspects.WATER, 32).add(ModAspects.HEAL, 32), 6, "runic_special");
         infusion(output, "kinetic_runic_girdle", Ingredient.of(ModItems.RUNIC_GIRDLE),
                 List.of(balanced, air, air, potion(Items.SPLASH_POTION, net.minecraft.world.item.alchemy.Potions.STRONG_HARMING),
                         air, air),
-                new ItemStack(ModItems.KINETIC_RUNIC_GIRDLE.get()), AspectList.of(ModAspects.PROTECT, 40)
-                        .add(ModAspects.AIR, 64), 7, "runic_special");
+                new ItemStack(ModItems.KINETIC_RUNIC_GIRDLE.get()), AspectList.of(ModAspects.ARMOR, 33).add(ModAspects.MAGIC, 55).add(ModAspects.AIR, 64), 7, "runic_special");
         // the altar works the real inputs out from what is on it; this ring and essentia are for the book
         output.accept(Alchemia.id("runic_augmentation"), new InfusionRecipe(
                 Ingredient.of(ModTags.Items.RUNIC_AUGMENTABLE),
                 List.of(Ingredient.of(Items.DIAMOND), Ingredient.of(ModItems.SALIS_MUNDUS)), ItemStack.EMPTY,
-                AspectList.of(ModAspects.PROTECT, 16).add(ModAspects.CRYSTAL, 16).add(ModAspects.ENERGY, 32), 5,
+                AspectList.of(ModAspects.ARMOR, 16).add(ModAspects.MAGIC, 16).add(ModAspects.ENERGY, 32), 5,
                 Optional.of(Alchemia.id("runic_augmentation")), Optional.empty(), Optional.empty(), true), null);
     }
 
@@ -685,50 +678,47 @@ public class ModRecipeProvider extends RecipeProvider {
                 List.of(Ingredient.of(ModItems.GOGGLES), Ingredient.of(ModItems.ENCHANTED_FABRIC),
                         Ingredient.of(ModItems.ENCHANTED_FABRIC), Ingredient.of(ModItems.SALIS_MUNDUS),
                         Ingredient.of(ModItems.ENCHANTED_FABRIC), Ingredient.of(ModItems.ENCHANTED_FABRIC)),
-                AspectList.of(ModAspects.METAL, 16).add(ModAspects.SENSES, 16).add(ModAspects.PROTECT, 16)
-                        .add(ModAspects.ENERGY, 16).add(ModAspects.ELDRITCH, 16).add(ModAspects.VOID, 16));
+                AspectList.of(ModAspects.METAL, 16).add(ModAspects.SENSES, 16).add(ModAspects.ARMOR, 16).add(ModAspects.CLOTH, 16).add(ModAspects.MAGIC, 16).add(ModAspects.ELDRITCH, 16).add(ModAspects.VOID, 16));
         voidRobe(output, "void_robe_chest", "void_chestplate",
                 List.of(Ingredient.of(ModItems.ROBES.get("cloth_chest")), Ingredient.of(ModItems.VOID_INGOT),
                         Ingredient.of(ModItems.THAUMIUM_INGOT), Ingredient.of(ModItems.SALIS_MUNDUS),
                         Ingredient.of(ModItems.ENCHANTED_FABRIC), Ingredient.of(Items.LEATHER)),
-                AspectList.of(ModAspects.METAL, 24).add(ModAspects.PROTECT, 24).add(ModAspects.ENERGY, 16)
-                        .add(ModAspects.ELDRITCH, 16).add(ModAspects.VOID, 24));
+                AspectList.of(ModAspects.METAL, 24).add(ModAspects.ARMOR, 24).add(ModAspects.CLOTH, 24).add(ModAspects.MAGIC, 16).add(ModAspects.ELDRITCH, 16).add(ModAspects.VOID, 24));
         voidRobe(output, "void_robe_legs", "void_leggings",
                 List.of(Ingredient.of(ModItems.ROBES.get("cloth_legs")), Ingredient.of(ModItems.VOID_INGOT),
                         Ingredient.of(ModItems.THAUMIUM_INGOT), Ingredient.of(ModItems.SALIS_MUNDUS),
                         Ingredient.of(ModItems.ENCHANTED_FABRIC), Ingredient.of(Items.LEATHER)),
-                AspectList.of(ModAspects.METAL, 20).add(ModAspects.PROTECT, 20).add(ModAspects.ENERGY, 16)
-                        .add(ModAspects.ELDRITCH, 16).add(ModAspects.VOID, 20));
+                AspectList.of(ModAspects.METAL, 20).add(ModAspects.ARMOR, 20).add(ModAspects.CLOTH, 20).add(ModAspects.MAGIC, 16).add(ModAspects.ELDRITCH, 16).add(ModAspects.VOID, 20));
 
         fortress(output, "fortress_helm", "thaumium_helmet", 2,
                 List.of(Ingredient.of(Items.GOLD_INGOT), Ingredient.of(Items.GOLD_INGOT),
                         Ingredient.of(Items.EMERALD)),
-                AspectList.of(ModAspects.METAL, 24).add(ModAspects.PROTECT, 16).add(ModAspects.ENERGY, 16));
+                AspectList.of(ModAspects.METAL, 24).add(ModAspects.ARMOR, 16).add(ModAspects.MAGIC, 16));
         fortress(output, "fortress_chest", "thaumium_chestplate", 4,
                 List.of(Ingredient.of(Items.GOLD_INGOT), Ingredient.of(Items.LEATHER)),
-                AspectList.of(ModAspects.METAL, 24).add(ModAspects.PROTECT, 24).add(ModAspects.ENERGY, 16));
+                AspectList.of(ModAspects.METAL, 24).add(ModAspects.ARMOR, 24).add(ModAspects.MAGIC, 16));
         fortress(output, "fortress_legs", "thaumium_leggings", 3,
                 List.of(Ingredient.of(Items.GOLD_INGOT), Ingredient.of(Items.LEATHER)),
-                AspectList.of(ModAspects.METAL, 24).add(ModAspects.PROTECT, 20).add(ModAspects.ENERGY, 16));
+                AspectList.of(ModAspects.METAL, 24).add(ModAspects.ARMOR, 20).add(ModAspects.MAGIC, 16));
 
         // the input helm itself comes back, keeping its enchantments and wear
         helmFitting(output, "helm_goggles", HelmFitting.GOGGLES,
                 List.of(Ingredient.of(Items.SLIME_BALL), Ingredient.of(ModItems.GOGGLES)),
-                AspectList.of(ModAspects.SENSES, 32).add(ModAspects.AURA, 16).add(ModAspects.PROTECT, 16),
+                AspectList.of(ModAspects.SENSES, 32).add(ModAspects.AURA, 16).add(ModAspects.ARMOR, 16),
                 HELM_GOGGLES_UNSTABLE);
 
         mask(output, "mask_grinning_devil", HelmFitting.GRINNING_DEVIL,
                 List.of(Ingredient.of(Items.INK_SAC), Ingredient.of(ModBlocks.SHIMMERLEAF.get()),
                         Ingredient.of(ModItems.ZOMBIE_BRAIN)),
-                AspectList.of(ModAspects.MIND, 64).add(ModAspects.LIFE, 64).add(ModAspects.PROTECT, 16));
+                AspectList.of(ModAspects.MIND, 64).add(ModAspects.HEAL, 64).add(ModAspects.ARMOR, 16));
         mask(output, "mask_angry_ghost", HelmFitting.ANGRY_GHOST,
                 List.of(Ingredient.of(Items.BONE_MEAL), Ingredient.of(Items.POISONOUS_POTATO),
                         Ingredient.of(Items.WITHER_SKELETON_SKULL)),
-                AspectList.of(ModAspects.ENTROPY, 64).add(ModAspects.DEATH, 64).add(ModAspects.PROTECT, 16));
+                AspectList.of(ModAspects.ENTROPY, 64).add(ModAspects.DEATH, 64).add(ModAspects.ARMOR, 16));
         mask(output, "mask_sipping_fiend", HelmFitting.SIPPING_FIEND,
                 List.of(Ingredient.of(Items.RED_DYE), Ingredient.of(Items.GHAST_TEAR),
                         Ingredient.of(Items.MILK_BUCKET)),
-                AspectList.of(ModAspects.UNDEAD, 64).add(ModAspects.LIFE, 64).add(ModAspects.PROTECT, 16));
+                AspectList.of(ModAspects.UNDEAD, 64).add(ModAspects.LIFE, 64).add(ModAspects.ARMOR, 16));
 
         infusion(output, "mirror", Ingredient.of(ModItems.MIRRORED_GLASS),
                 List.of(Ingredient.of(Items.GOLD_INGOT), Ingredient.of(Items.GOLD_INGOT), Ingredient.of(Items.GOLD_INGOT),
@@ -783,15 +773,14 @@ public class ModRecipeProvider extends RecipeProvider {
                         Ingredient.of(ModItems.SHARDS.get(CrystalType.FIRE)), Ingredient.of(Items.GOLD_INGOT),
                         Ingredient.of(Items.CARROT), Ingredient.of(ModItems.SHARDS.get(CrystalType.FIRE))),
                 new ItemStack(ModBlocks.FERTILITY_LAMP.get()),
-                AspectList.of(ModAspects.BEAST, 16).add(ModAspects.LIGHT, 8).add(ModAspects.LIFE, 8)
-                        .add(ModAspects.DESIRE, 8), LAMP_UNSTABLE, "fertility_lamp");
+                AspectList.of(ModAspects.BEAST, 16).add(ModAspects.LIFE, 16).add(ModAspects.LIGHT, 8), LAMP_UNSTABLE, "fertility_lamp");
 
         elemental(output, "elemental_axe", "thaumium_axe", CrystalType.WATER, CrystalType.WATER,
                 AspectList.of(ModAspects.WATER, 16).add(ModAspects.PLANT, 8));
         elemental(output, "elemental_pickaxe", "thaumium_pickaxe", CrystalType.FIRE, CrystalType.FIRE,
                 AspectList.of(ModAspects.FIRE, 8).add(ModAspects.METAL, 8).add(ModAspects.SENSES, 8));
         elemental(output, "elemental_sword", "thaumium_sword", CrystalType.AIR, CrystalType.AIR,
-                AspectList.of(ModAspects.AIR, 8).add(ModAspects.MOTION, 8).add(ModAspects.AVERSION, 8));
+                AspectList.of(ModAspects.AIR, 8).add(ModAspects.MOTION, 8).add(ModAspects.ENERGY, 8));
         elemental(output, "elemental_shovel", "thaumium_shovel", CrystalType.EARTH, CrystalType.EARTH,
                 AspectList.of(ModAspects.EARTH, 16).add(ModAspects.CRAFT, 8));
         elemental(output, "elemental_hoe", "thaumium_hoe", CrystalType.ORDER, CrystalType.ENTROPY,
@@ -805,9 +794,7 @@ public class ModRecipeProvider extends RecipeProvider {
                         Ingredient.of(ModItems.ELEMENTAL_TOOLS.get("elemental_pickaxe")),
                         Ingredient.of(ModItems.ELEMENTAL_TOOLS.get("elemental_shovel"))),
                 new ItemStack(ModItems.PRIMAL_CRUSHER.get()),
-                AspectList.of(ModAspects.EARTH, 24).add(ModAspects.TOOL, 24).add(ModAspects.ENTROPY, 16)
-                        .add(ModAspects.VOID, 16).add(ModAspects.AVERSION, 16).add(ModAspects.ELDRITCH, 16)
-                        .add(ModAspects.DESIRE, 16),
+                AspectList.of(ModAspects.MINE, 24).add(ModAspects.TOOL, 24).add(ModAspects.ENTROPY, 16).add(ModAspects.VOID, 16).add(ModAspects.WEAPON, 16).add(ModAspects.ELDRITCH, 16).add(ModAspects.GREED, 16),
                 CRUSHER_UNSTABLE, "primal_crusher");
 
         infusion(output, "wand_cap_thaumium", Ingredient.of(ModItems.INERT_CAPS.get("thaumium")),
@@ -830,11 +817,11 @@ public class ModRecipeProvider extends RecipeProvider {
 
     private void enchantments(RecipeOutput output) {
         enchantment(output, InfusionEnchantment.COLLECTOR,
-                AspectList.of(ModAspects.DESIRE, 16).add(ModAspects.WATER, 24),
+                AspectList.of(ModAspects.GREED, 16).add(ModAspects.WATER, 24),
                 List.of(Ingredient.of(ModItems.KNOWLEDGE_FRAGMENT),
                         Ingredient.of(Items.ENCHANTED_BOOK), Ingredient.of(Items.LEAD)));
         enchantment(output, InfusionEnchantment.DESTRUCTIVE,
-                AspectList.of(ModAspects.AVERSION, 48).add(ModAspects.ENTROPY, 64),
+                AspectList.of(ModAspects.WEAPON, 48).add(ModAspects.ENTROPY, 64),
                 List.of(Ingredient.of(ModItems.KNOWLEDGE_FRAGMENT),
                         Ingredient.of(Items.ENCHANTED_BOOK), Ingredient.of(Items.TNT)));
         enchantment(output, InfusionEnchantment.BURROWING,
@@ -854,7 +841,7 @@ public class ModRecipeProvider extends RecipeProvider {
                 List.of(Ingredient.of(ModItems.KNOWLEDGE_FRAGMENT),
                         Ingredient.of(Items.ENCHANTED_BOOK), Ingredient.of(Items.REDSTONE_BLOCK)));
         enchantment(output, InfusionEnchantment.ESSENCE,
-                AspectList.of(ModAspects.BEAST, 8).add(ModAspects.FLUX, 12),
+                AspectList.of(ModAspects.BEAST, 8).add(ModAspects.TAINT, 12),
                 List.of(Ingredient.of(ModItems.KNOWLEDGE_FRAGMENT),
                         Ingredient.of(Items.ENCHANTED_BOOK), Ingredient.of(ModItems.CRYSTALLIZED_ESSENCE)));
     }
@@ -1004,13 +991,13 @@ public class ModRecipeProvider extends RecipeProvider {
                 new ItemStack(ModItems.COPPER_CLUSTER.get()), "pure_metal");
         crucible(output, "cinnabar_cluster_from_ore", Ingredient.of(ModTags.Items.ORES_CINNABAR), AspectList.of(ModAspects.METAL, 1).add(ModAspects.ORDER, 1),
                 new ItemStack(ModItems.CINNABAR_CLUSTER.get()), "pure_metal");
-        crucible(output, "iron_nugget_transmutation", Ingredient.of(Tags.Items.NUGGETS_IRON), AspectList.of(ModAspects.METAL, 2).add(ModAspects.FLUX, 1),
+        crucible(output, "iron_nugget_transmutation", Ingredient.of(Tags.Items.NUGGETS_IRON), AspectList.of(ModAspects.METAL, 2),
                 new ItemStack(Items.IRON_NUGGET, 3), "trans_metal");
-        crucible(output, "gold_nugget_transmutation", Ingredient.of(Tags.Items.NUGGETS_GOLD), AspectList.of(ModAspects.METAL, 2).add(ModAspects.DESIRE, 1).add(ModAspects.FLUX, 1),
+        crucible(output, "gold_nugget_transmutation", Ingredient.of(Tags.Items.NUGGETS_GOLD), AspectList.of(ModAspects.METAL, 2).add(ModAspects.GREED, 1),
                 new ItemStack(Items.GOLD_NUGGET, 3), "trans_metal");
         crucible(output, "ethereal_bloom", Ingredient.of(ModBlocks.SHIMMERLEAF),
                 AspectList.of(ModAspects.LIGHT, 8).add(ModAspects.PLANT, 16).add(ModAspects.LIFE, 16)
-                        .add(ModAspects.FLUX, 16),
+                        .add(ModAspects.TAINT, 16),
                 new ItemStack(ModBlocks.ETHEREAL_BLOOM.get()), "ethereal_bloom");
         for (CrystalType from : new CrystalType[] {CrystalType.AIR, CrystalType.FIRE, CrystalType.WATER,
                 CrystalType.EARTH, CrystalType.ORDER, CrystalType.ENTROPY}) {
@@ -1031,8 +1018,8 @@ public class ModRecipeProvider extends RecipeProvider {
 
         crucible(output, "bottle_taint", net.neoforged.neoforge.common.crafting.DataComponentIngredient.of(false,
                         me.moonscenty.alchemia.item.PhialItem.filled(new ItemStack(ModItems.PHIAL.get()),
-                                ModAspects.FLUX)),
-                AspectList.of(ModAspects.FLUX, 8).add(ModAspects.WATER, 8),
+                                ModAspects.TAINT)),
+                AspectList.of(ModAspects.TAINT, 8).add(ModAspects.WATER, 8),
                 new ItemStack(ModItems.BOTTLE_TAINT.get()), "bottle_taint");
         crucible(output, "liquid_death", Ingredient.of(Items.BUCKET),
                 AspectList.of(ModAspects.DEATH, 32).add(ModAspects.CRYSTAL, 32).add(ModAspects.ENTROPY, 32),
@@ -1172,7 +1159,7 @@ public class ModRecipeProvider extends RecipeProvider {
                 AspectList.of(ModAspects.DARKNESS, 8).add(ModAspects.VOID, 8).add(ModAspects.ELDRITCH, 2),
                 new ItemStack(ModItems.VOID_SEED.get()), "eldritch_minor");
         crucible(output, "void_ingot", Ingredient.of(ModItems.VOID_SEED),
-                AspectList.of(ModAspects.METAL, 7).add(ModAspects.FLUX, 1),
+                AspectList.of(ModAspects.METAL, 7).add(ModAspects.TAINT, 1),
                 new ItemStack(ModItems.VOID_INGOT.get()), "void_metal");
 
         compress(output, ModItems.VOID_NUGGET, ModTags.Items.NUGGETS_VOID,

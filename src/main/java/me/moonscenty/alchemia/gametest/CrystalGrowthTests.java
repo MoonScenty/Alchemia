@@ -29,7 +29,7 @@ public class CrystalGrowthTests {
     private static final int BASE = AuraGeneration.BASE;
 
     private static void land(GameTestHelper helper, int base, int air, int flux) {
-        AspectList aspects = AspectList.EMPTY.add(ModAspects.AIR, air).add(ModAspects.FLUX, flux);
+        AspectList aspects = AspectList.EMPTY.add(ModAspects.AIR, air).add(ModAspects.TAINT, flux);
         helper.getLevel().getChunkAt(helper.absolutePos(CRYSTAL)).setData(ModAuraAttachment.AURA, new AuraChunk(base, aspects));
     }
 

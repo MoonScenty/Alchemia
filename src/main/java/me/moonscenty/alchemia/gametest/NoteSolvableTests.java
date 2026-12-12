@@ -82,22 +82,17 @@ public class NoteSolvableTests {
         if (parts.size() != 2) {
             return null;
         }
-        ResearchNote playing = note;
-        boolean twice = parts.get(0).value() == parts.get(1).value();
-        for (Holder<Aspect> part : parts) {
-            playing = afford(aspects, playing, part);
-            if (playing == null) {
-                return null;
-            }
+        ResearchNote playing = afford(aspects, note, parts.get(0));
+        if (playing == null) {
+            return null;
         }
-        if (twice && playing.budget().get(parts.get(0)) < 2) {
-            int had = playing.budget().get(parts.get(0));
-            playing = new ResearchNote(playing.research(), playing.budget().withAmount(parts.get(0), had), playing.cells(), playing.complete());
-            playing = afford(aspects, spend(playing, parts.get(0)), parts.get(0));
-            if (playing == null || playing.budget().get(parts.get(0)) < 2) {
-                return null;
-            }
+        // the first part is set aside while the second is made, which may eat the same aspect
+        playing = afford(aspects, spend(playing, parts.get(0)), parts.get(1));
+        if (playing == null) {
+            return null;
         }
+        playing = new ResearchNote(playing.research(), playing.budget().add(parts.get(0), 1), playing.cells(),
+                playing.complete());
         Optional<Holder<Aspect>> made = NoteSolving.mixOf(aspects, parts.get(0), parts.get(1));
         if (made.isEmpty() || !NoteSolving.checkMix(playing, parts.get(0), parts.get(1), made).allowed()) {
             return null;

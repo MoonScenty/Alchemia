@@ -1,7 +1,8 @@
 {
   "category": "alchemia:artifice",
   "clues": [
-    "alchemia:herba"
+    "alchemia:lux",
+    "alchemia:messis"
   ],
   "column": -1,
   "complexity": 2,

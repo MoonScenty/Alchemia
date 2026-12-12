@@ -106,10 +106,10 @@ public class FocusUpgradeTests {
 
     @GameTest(template = TEMPLATE)
     public static void aPriceBreaksDownIntoPrimals(GameTestHelper helper) {
-        AspectList broken = AspectList.of(ModAspects.DESIRE, 100).toPrimals();
+        AspectList broken = AspectList.of(ModAspects.HUNGER, 100).toPrimals();
         helper.assertValueEqual(broken.get(ModAspects.AIR), 100, "a hundred air out of the void in it");
-        helper.assertValueEqual(broken.get(ModAspects.WATER), 200, "and water from both life and death");
-        helper.assertTrue(broken.get(ModAspects.DESIRE) == 0, "and nothing of what was asked for");
+        helper.assertValueEqual(broken.get(ModAspects.WATER), 100, "and water from the life in it");
+        helper.assertTrue(broken.get(ModAspects.HUNGER) == 0, "and nothing of what was asked for");
         helper.succeed();
     }
 

@@ -5,8 +5,9 @@
   },
   "essentia": {
     "alchemia:aqua": 32,
-    "alchemia:praemunio": 25,
-    "alchemia:victus": 32
+    "alchemia:praecantatio": 16,
+    "alchemia:sano": 32,
+    "alchemia:tutamen": 16
   },
   "instability": 6,
   "research": "alchemia:runic_special",

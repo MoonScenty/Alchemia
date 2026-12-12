@@ -1,9 +1,8 @@
 {
   "type": "alchemia:crucible",
   "aspects": {
-    "alchemia:desiderium": 1,
-    "alchemia:metallum": 2,
-    "alchemia:vitium": 1
+    "alchemia:lucrum": 1,
+    "alchemia:metallum": 2
   },
   "catalyst": {
     "tag": "c:nuggets/gold"

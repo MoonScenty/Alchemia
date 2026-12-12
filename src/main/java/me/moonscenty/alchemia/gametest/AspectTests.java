@@ -30,9 +30,9 @@ public class AspectTests {
 
     @GameTest(template = TEMPLATE)
     public static void registryHoldsEveryAspect(GameTestHelper helper) {
-        helper.assertTrue(ModAspects.REGISTRY.size() == 35, "expected 35 aspects but found " + ModAspects.REGISTRY.size());
+        helper.assertTrue(ModAspects.REGISTRY.size() == 48, "expected 48 aspects but found " + ModAspects.REGISTRY.size());
         helper.assertTrue(ModAspects.primals().size() == 6, "expected 6 primals but found " + ModAspects.primals().size());
-        helper.assertTrue(ModAspects.compounds().size() == 29, "expected 29 compounds but found " + ModAspects.compounds().size());
+        helper.assertTrue(ModAspects.compounds().size() == 42, "expected 42 compounds but found " + ModAspects.compounds().size());
         helper.assertTrue(ModAspects.AIR.get().isPrimal(), "aer should be primal");
         helper.assertTrue(!ModAspects.VOID.get().isPrimal(), "vacuos should be a compound");
         helper.succeed();
@@ -98,7 +98,7 @@ public class AspectTests {
 
     @GameTest(template = TEMPLATE)
     public static void listSurvivesSavingAndLoading(GameTestHelper helper) {
-        AspectList original = AspectList.EMPTY.add(ModAspects.SOUL, 7).add(ModAspects.FLUX, 2);
+        AspectList original = AspectList.EMPTY.add(ModAspects.SOUL, 7).add(ModAspects.TAINT, 2);
 
         Tag saved = AspectList.CODEC.encodeStart(NbtOps.INSTANCE, original).getOrThrow();
         AspectList loaded = AspectList.CODEC.parse(NbtOps.INSTANCE, saved).getOrThrow();
@@ -117,8 +117,8 @@ public class AspectTests {
         AspectList iron = Aspects.of(Items.IRON_INGOT);
         helper.assertTrue(iron.get(ModAspects.METAL) == 4, "an iron ingot should be metallum 4, was " + iron);
 
-        helper.assertTrue(Aspects.of(Items.APPLE).get(ModAspects.PLANT) == 2, "an apple should be herba 2");
-        helper.assertTrue(Aspects.of(Items.STICK).get(ModAspects.PLANT) == 1, "a stick should be herba 1");
+        helper.assertTrue(Aspects.of(Items.APPLE).get(ModAspects.CROP) == 2, "an apple should be messis 2");
+        helper.assertTrue(Aspects.of(Items.STICK).get(ModAspects.TREE) == 1, "a stick should be arbor 1");
         helper.succeed();
     }
 
@@ -128,7 +128,7 @@ public class AspectTests {
         Alchemia.LOGGER.info("iron pickaxe traced back to {}", pickaxe);
 
         helper.assertTrue(pickaxe.get(ModAspects.METAL) == 9, "the pickaxe should carry metallum 9, was " + pickaxe);
-        helper.assertTrue(pickaxe.get(ModAspects.PLANT) == 1, "the pickaxe should carry herba 1, was " + pickaxe);
+        helper.assertTrue(pickaxe.get(ModAspects.TREE) == 1, "the pickaxe should carry arbor 1, was " + pickaxe);
         helper.succeed();
     }
 
@@ -157,15 +157,15 @@ public class AspectTests {
         helper.assertTrue(Aspects.of(EntityType.ZOMBIE).get(ModAspects.UNDEAD) == 2, "a zombie should be exanimis 2");
         helper.assertTrue(Aspects.of(EntityType.COW).get(ModAspects.BEAST) == 3, "a cow should be bestia 3");
         helper.assertTrue(Aspects.of(EntityType.BLAZE).get(ModAspects.ELDRITCH) == 4, "a blaze should be alienis 4");
-        helper.assertTrue(Aspects.of(me.moonscenty.alchemia.registry.ModEntities.ELDRITCH_GOLEM.get())
-                .get(ModAspects.MECHANISM) == 4, "the eldritch golem should be machina 4");
+        helper.assertTrue(Aspects.of(me.moonscenty.alchemia.registry.ModEntities.ELDRITCH_GOLEM.get()).isEmpty(),
+                "the original lists nothing for the eldritch golem");
         helper.assertTrue(Aspects.of(EntityType.PHANTOM).isEmpty(), "an unlisted mob should come back empty");
         helper.succeed();
     }
 
     @GameTest(template = TEMPLATE)
     public static void unknownThingsComeBackEmpty(GameTestHelper helper) {
-        helper.assertTrue(Aspects.of(Items.BEDROCK).isEmpty(), "bedrock should have no aspects");
+        helper.assertTrue(Aspects.of(Items.BARRIER).isEmpty(), "a barrier should have no aspects");
         helper.assertTrue(Aspects.of(ItemStack.EMPTY).isEmpty(), "an empty stack should have no aspects");
         helper.succeed();
     }
@@ -174,20 +174,20 @@ public class AspectTests {
     public static void toolsAndArmourEarnTheirOwnAspects(GameTestHelper helper) {
         AspectList pickaxe = Aspects.of(Items.IRON_PICKAXE);
         Alchemia.LOGGER.info("iron pickaxe with bonuses: {}", pickaxe);
-        helper.assertTrue(pickaxe.get(ModAspects.TOOL) == 3, "an iron pickaxe should be instrumentum 3, was " + pickaxe);
+        helper.assertTrue(pickaxe.get(ModAspects.MINE) == 3, "an iron pickaxe should be perfodio 3, was " + pickaxe);
 
-        helper.assertTrue(Aspects.of(Items.WOODEN_PICKAXE).get(ModAspects.TOOL) == 1, "a wooden pickaxe should be instrumentum 1");
-        helper.assertTrue(Aspects.of(Items.DIAMOND_PICKAXE).get(ModAspects.TOOL) == 4, "a diamond pickaxe should be instrumentum 4");
+        helper.assertTrue(Aspects.of(Items.WOODEN_PICKAXE).get(ModAspects.MINE) == 1, "a wooden pickaxe should be perfodio 1");
+        helper.assertTrue(Aspects.of(Items.DIAMOND_PICKAXE).get(ModAspects.MINE) == 4, "a diamond pickaxe should be perfodio 4");
 
         AspectList sword = Aspects.of(Items.IRON_SWORD);
-        helper.assertTrue(sword.get(ModAspects.AVERSION) == 3, "an iron sword should be aversio 3, was " + sword);
+        helper.assertTrue(sword.get(ModAspects.WEAPON) == 3, "an iron sword should be telum 3, was " + sword);
         helper.assertTrue(sword.get(ModAspects.TOOL) == 0, "a sword is no tool");
 
         AspectList chestplate = Aspects.of(Items.IRON_CHESTPLATE);
-        helper.assertTrue(chestplate.get(ModAspects.PROTECT) == 6, "an iron chestplate should be praemunio 6, was " + chestplate);
+        helper.assertTrue(chestplate.get(ModAspects.ARMOR) == 6, "an iron chestplate should be tutamen 6, was " + chestplate);
 
         AspectList bow = Aspects.of(Items.BOW);
-        helper.assertTrue(bow.get(ModAspects.AVERSION) == 3 && bow.get(ModAspects.FLIGHT) == 1, "a bow should be aversio 3 and volatus 1");
+        helper.assertTrue(bow.get(ModAspects.WEAPON) == 3 && bow.get(ModAspects.FLIGHT) == 1, "a bow should be telum 3 and volatus 1");
         helper.succeed();
     }
 
@@ -231,9 +231,9 @@ public class AspectTests {
         AspectList keenAspects = Aspects.of(keen);
         Alchemia.LOGGER.info("plain sword {} vs sharpness IV {}", plainAspects, keenAspects);
 
-        helper.assertTrue(keenAspects.get(ModAspects.AVERSION) == 4, "sharpness IV should lift aversio to 4, was " + keenAspects);
-        helper.assertTrue(keenAspects.get(ModAspects.ENERGY) == 4, "four levels of enchanting should show as potentia 4");
-        helper.assertTrue(plainAspects.get(ModAspects.ENERGY) == 0, "an unenchanted sword should carry no potentia");
+        helper.assertTrue(keenAspects.get(ModAspects.WEAPON) == 4, "sharpness IV should lift telum to 4, was " + keenAspects);
+        helper.assertTrue(keenAspects.get(ModAspects.MAGIC) == 4, "four levels of enchanting should show as praecantatio 4");
+        helper.assertTrue(plainAspects.get(ModAspects.MAGIC) == 0, "an unenchanted sword should carry no praecantatio");
         helper.succeed();
     }
 
@@ -242,14 +242,13 @@ public class AspectTests {
         AspectList glowstone = Aspects.of(Items.GLOWSTONE_DUST);
         helper.assertTrue(glowstone.get(ModAspects.LIGHT) == 2 && glowstone.get(ModAspects.SENSES) == 1,
                 "glowstone dust should be lux 2, sensus 1, was " + glowstone);
-        helper.assertTrue(Aspects.of(Items.CHICKEN).get(ModAspects.AIR) == 1, "raw chicken carries some air");
+        helper.assertTrue(Aspects.of(Items.CHICKEN).get(ModAspects.FLESH) == 3, "raw chicken is corpus 3");
         helper.assertTrue(Aspects.of(Items.LAPIS_LAZULI).get(ModAspects.SENSES) == 1, "lapis should be sensus 1");
         helper.assertTrue(Aspects.of(Items.COPPER_INGOT).get(ModAspects.EXCHANGE) == 1, "copper should be permutatio 1");
         helper.assertTrue(Aspects.of(Items.POPPY).get(ModAspects.LIFE) == 1, "a flower should be victus 1");
         AspectList balanced = Aspects.of(ModItems.BALANCED_SHARD.get());
-        for (Holder<Aspect> primal : ModAspects.primals()) {
-            helper.assertTrue(balanced.get(primal) == 2, "a balanced shard should hold 2 of every primal, was " + balanced);
-        }
+        helper.assertTrue(balanced.get(ModAspects.MAGIC) == 1 && balanced.get(ModAspects.CRYSTAL) == 1,
+                "a balanced shard keeps the shard it was boiled from, was " + balanced);
         helper.succeed();
     }
 }

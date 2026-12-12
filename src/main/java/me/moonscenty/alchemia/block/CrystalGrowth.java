@@ -62,7 +62,7 @@ public final class CrystalGrowth {
         } else if (touching(level, pos, crystal)) {
             level.removeBlock(pos, false);
             AuraHandler.recharge(level, pos, aspect, SHRINK_REFUND, random);
-            AuraHandler.recharge(level, pos, ModAspects.FLUX, 1, random);
+            AuraHandler.recharge(level, pos, ModAspects.TAINT, 1, random);
         }
     }
 

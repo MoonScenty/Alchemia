@@ -28,10 +28,11 @@
     "alchemia:eldritch_major"
   ],
   "requirements": {
-    "alchemia:alienis": 9,
-    "alchemia:praemunio": 3,
-    "alchemia:spiritus": 6,
-    "alchemia:vacuos": 6
+    "alchemia:alienis": 3,
+    "alchemia:pannus": 3,
+    "alchemia:tenebrae": 3,
+    "alchemia:tutamen": 5,
+    "alchemia:vacuos": 5
   },
   "row": 3,
   "shape": "special"

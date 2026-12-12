@@ -11,7 +11,6 @@ import me.moonscenty.alchemia.client.CrucibleEffects;
 import me.moonscenty.alchemia.crafting.CrucibleInput;
 import me.moonscenty.alchemia.crafting.CrucibleRecipe;
 import me.moonscenty.alchemia.crafting.ModRecipes;
-import me.moonscenty.alchemia.player.PlayerKnowledge;
 import me.moonscenty.alchemia.registry.ModAspects;
 import me.moonscenty.alchemia.registry.ModBlockEntities;
 import me.moonscenty.alchemia.registry.ModSounds;
@@ -266,13 +265,13 @@ public class CrucibleBlockEntity extends SyncedBlockEntity {
         Holder<Aspect> aspect = held.get(level.random.nextInt(held.size()));
         int lost = Math.min(amount, dissolved.get(aspect));
         dissolved = dissolved.reduce(aspect, lost);
-        AuraHandler.add(level, pos, ModAspects.FLUX, lost);
+        AuraHandler.add(level, pos, ModAspects.TAINT, lost);
         changed();
     }
 
     public void spillAll() {
         if (level instanceof ServerLevel served && !dissolved.isEmpty()) {
-            AuraHandler.add(served, worldPosition, ModAspects.FLUX, dissolved.total());
+            AuraHandler.add(served, worldPosition, ModAspects.TAINT, dissolved.total());
         }
         dissolved = AspectList.EMPTY;
     }

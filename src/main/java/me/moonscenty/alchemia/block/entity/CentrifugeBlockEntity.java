@@ -140,7 +140,7 @@ public class CentrifugeBlockEntity extends SyncedBlockEntity implements Essentia
     @Override
     public void spill() {
         if (level != null && !level.isClientSide && out != null) {
-            AuraHandler.add(level, worldPosition, ModAspects.FLUX, 1);
+            AuraHandler.add(level, worldPosition, ModAspects.TAINT, 1);
         }
         out = null;
         in = null;

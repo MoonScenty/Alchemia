@@ -36,7 +36,7 @@ public class EssentiaDeviceTests {
         }
         helper.assertValueEqual(centrifuge.held().total(), 1, "one point comes out");
         var out = centrifuge.held().sortedByName().get(0).value();
-        helper.assertTrue(out == ModAspects.EXCHANGE.value() || out == ModAspects.TOOL.value(),
+        helper.assertTrue(out == ModAspects.MAN.value() || out == ModAspects.TOOL.value(),
                 "and it is one of the two crafting is made of");
         helper.succeed();
     }

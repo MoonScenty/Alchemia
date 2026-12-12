@@ -94,7 +94,7 @@ public class NodeFeature extends Feature<NoneFeatureConfiguration> {
         if (node.type() != NodeType.TAINTED) {
             return;
         }
-        AuraHandler.add(level, at, ModAspects.FLUX, TAINT_ON_ARRIVAL);
+        AuraHandler.add(level, at, ModAspects.TAINT, TAINT_ON_ARRIVAL);
         BlockState fibre = ModBlocks.TAINT_FIBRE.get().defaultBlockState();
         for (int i = 0; i < FIBRES; i++) {
             BlockPos spot = at.offset(random.nextInt(16) - random.nextInt(16), random.nextInt(16) - random.nextInt(16),

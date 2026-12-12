@@ -1,8 +1,8 @@
 {
   "category": "alchemia:artifice",
   "clues": [
-    "alchemia:victus",
-    "alchemia:desiderium"
+    "alchemia:lux",
+    "alchemia:victus"
   ],
   "column": 1,
   "complexity": 2,
@@ -26,7 +26,6 @@
   ],
   "requirements": {
     "alchemia:bestia": 6,
-    "alchemia:desiderium": 6,
     "alchemia:lux": 3,
     "alchemia:victus": 6
   },

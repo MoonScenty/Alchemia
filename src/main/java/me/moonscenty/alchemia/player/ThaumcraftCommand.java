@@ -133,8 +133,8 @@ public class ThaumcraftCommand {
 
     private static int pollute(CommandSourceStack source, int amount) throws CommandSyntaxException {
         ServerPlayer player = source.getPlayerOrException();
-        AuraHandler.add(player.level(), player.blockPosition(), ModAspects.FLUX, amount);
-        int now = AuraHandler.get(player.level(), player.blockPosition(), ModAspects.FLUX);
+        AuraHandler.add(player.level(), player.blockPosition(), ModAspects.TAINT, amount);
+        int now = AuraHandler.get(player.level(), player.blockPosition(), ModAspects.TAINT);
         source.sendSuccess(() -> Component.literal("Flux here is now " + now), false);
         return now;
     }

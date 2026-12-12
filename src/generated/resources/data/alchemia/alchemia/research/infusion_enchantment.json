@@ -41,11 +41,11 @@
     "alchemia:elemental_tools"
   ],
   "requirements": {
-    "alchemia:aversio": 3,
     "alchemia:cognitio": 3,
     "alchemia:instrumentum": 3,
-    "alchemia:potentia": 6,
-    "alchemia:praemunio": 3
+    "alchemia:praecantatio": 6,
+    "alchemia:telum": 3,
+    "alchemia:tutamen": 3
   },
   "row": 2
 }

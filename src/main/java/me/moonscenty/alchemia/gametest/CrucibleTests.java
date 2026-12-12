@@ -84,7 +84,7 @@ public class CrucibleTests {
     public static void whatRunsOverBecomesFlux(GameTestHelper helper) {
         CrucibleBlockEntity crucible = lit(helper);
         BlockPos at = helper.absolutePos(WHERE);
-        int before = AuraHandler.get(helper.getLevel(), at, ModAspects.FLUX);
+        int before = AuraHandler.get(helper.getLevel(), at, ModAspects.TAINT);
 
         drop(helper, new ItemStack(Items.IRON_INGOT, 40));
         run(helper, crucible, 1);
@@ -96,7 +96,7 @@ public class CrucibleTests {
         run(helper, crucible, over);
         helper.assertTrue(crucible.dissolved().total() <= CrucibleBlockEntity.CAPACITY,
                 "until the pot holds no more than it holds");
-        helper.assertTrue(AuraHandler.get(helper.getLevel(), at, ModAspects.FLUX) > before,
+        helper.assertTrue(AuraHandler.get(helper.getLevel(), at, ModAspects.TAINT) > before,
                 "what ran over went into the air");
         helper.succeed();
     }
@@ -110,10 +110,10 @@ public class CrucibleTests {
 
         int held = crucible.dissolved().total();
         helper.assertTrue(held > 0, "there was something in it to lose");
-        int before = AuraHandler.get(helper.getLevel(), at, ModAspects.FLUX);
+        int before = AuraHandler.get(helper.getLevel(), at, ModAspects.TAINT);
 
         helper.setBlock(WHERE, Blocks.AIR);
-        helper.assertValueEqual(AuraHandler.get(helper.getLevel(), at, ModAspects.FLUX), before + held,
+        helper.assertValueEqual(AuraHandler.get(helper.getLevel(), at, ModAspects.TAINT), before + held,
                 "all of it went into the air");
         helper.succeed();
     }

@@ -87,7 +87,7 @@ public final class InfusionMishaps {
             }
             if (how.flux) {
                 int flux = 5 + level.random.nextInt(5);
-                AuraHandler.add(level, at, ModAspects.FLUX, flux);
+                AuraHandler.add(level, at, ModAspects.TAINT, flux);
             }
             if (how.bang) {
                 level.explode(null, at.getX() + 0.5, at.getY() + 0.5, at.getZ() + 0.5, 1.0F,

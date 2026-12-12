@@ -1,7 +1,8 @@
 {
   "category": "alchemia:alchemy",
   "clues": [
-    "alchemia:mortuus"
+    "alchemia:mortuus",
+    "alchemia:venenum"
   ],
   "column": -4,
   "complexity": 2,

@@ -36,9 +36,9 @@
     "alchemia:tallow"
   ],
   "requirements": {
-    "alchemia:aqua": 3,
-    "alchemia:desiderium": 6,
-    "alchemia:potentia": 3
+    "alchemia:fabrico": 3,
+    "alchemia:lucrum": 3,
+    "alchemia:praecantatio": 3
   },
   "row": 1,
   "secondary": true

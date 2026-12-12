@@ -73,8 +73,8 @@ public record InfusionRecipe(Ingredient central, List<Ingredient> ring, ItemStac
             return essentia;
         }
         int vis = (int) (32 * Math.pow(2, held(central)));
-        return AspectList.of(me.moonscenty.alchemia.registry.ModAspects.PROTECT, vis / 2)
-                .add(me.moonscenty.alchemia.registry.ModAspects.CRYSTAL, vis / 2)
+        return AspectList.of(me.moonscenty.alchemia.registry.ModAspects.ARMOR, vis / 2)
+                .add(me.moonscenty.alchemia.registry.ModAspects.MAGIC, vis / 2)
                 .add(me.moonscenty.alchemia.registry.ModAspects.ENERGY, vis);
     }
 

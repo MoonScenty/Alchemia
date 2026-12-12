@@ -36,7 +36,7 @@ public class TaintMobTests {
 
     private static void flux(GameTestHelper helper, BlockPos at, int flux) {
         helper.getLevel().getChunkAt(helper.absolutePos(at)).setData(ModAuraAttachment.AURA,
-                new AuraChunk(AuraGeneration.BASE, AspectList.EMPTY.add(ModAspects.FLUX, flux)));
+                new AuraChunk(AuraGeneration.BASE, AspectList.EMPTY.add(ModAspects.TAINT, flux)));
     }
 
     @GameTest(template = TEMPLATE)
