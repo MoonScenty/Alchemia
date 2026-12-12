@@ -7,7 +7,6 @@ import java.util.WeakHashMap;
 
 import me.moonscenty.alchemia.client.particle.CrumbParticle;
 import me.moonscenty.alchemia.client.particle.SwarmParticle;
-import me.moonscenty.alchemia.client.particle.VentParticle;
 import me.moonscenty.alchemia.entity.TaintSwarm;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.multiplayer.ClientLevel;
@@ -22,24 +21,9 @@ import net.minecraft.world.item.Items;
 
 public final class TaintEffects {
     private static final int FLIES = 25;
-    private static final int POLLUTION = 0xFF4CE5;
     private static final Map<TaintSwarm, List<SwarmParticle>> SWARMS = new WeakHashMap<>();
 
     private TaintEffects() {
-    }
-
-    public static void pollution(Entity crawler, BlockPos at) {
-        pollution(crawler.level(), at);
-    }
-
-    public static void pollution(net.minecraft.world.level.Level world, BlockPos at) {
-        if (!(world instanceof ClientLevel level)) {
-            return;
-        }
-        RandomSource random = level.random;
-        Minecraft.getInstance().particleEngine.add(new VentParticle(level,
-                at.getX() + 0.2F + random.nextFloat() * 0.6F, at.getY() + 0.2F + random.nextFloat() * 0.6F,
-                at.getZ() + 0.2F + random.nextFloat() * 0.6F, 0.0, 1.0, 0.0, POLLUTION).scaled(1.5F));
     }
 
     public static void swarm(TaintSwarm swarm) {

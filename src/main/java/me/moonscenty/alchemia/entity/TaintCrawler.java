@@ -82,9 +82,6 @@ public class TaintCrawler extends Monster implements TaintedMob {
 
     @Override
     public void tick() {
-        if (level().isClientSide && random.nextFloat() < 0.05F) {
-            me.moonscenty.alchemia.client.TaintEffects.pollution(this, blockPosition());
-        }
         if (level() instanceof ServerLevel served && tickCount % 5 == 0 && !lastAt.equals(blockPosition())) {
             lastAt = blockPosition();
             if (takes(served, lastAt)) {

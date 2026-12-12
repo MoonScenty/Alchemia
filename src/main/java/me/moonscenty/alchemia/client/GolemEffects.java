@@ -31,11 +31,6 @@ public final class GolemEffects {
         if (!(golem.level() instanceof ClientLevel level)) {
             return;
         }
-        if (golem.has(GolemTrait.FLYER) && (!golem.onGround() || golem.tickCount % 5 == 0)) {
-            RandomSource random = level.random;
-            add(new VentParticle(level, golem.getX(), golem.getY() + 0.1, golem.getZ(),
-                    random.nextGaussian() / 10.0, -1.0, random.nextGaussian() / 10.0, 0xFFFFFF));
-        }
         if (golem.has(GolemTrait.WHEELED)) {
             roll(golem, level);
         }

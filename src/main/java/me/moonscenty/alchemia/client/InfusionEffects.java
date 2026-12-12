@@ -43,10 +43,6 @@ public final class InfusionEffects {
             for (int i = 0; i < ParticleBudget.scale(10); i++) {
                 BlockSparkles.around(client, stand.above(), BlockSparkles.ANY_COLOUR, 2);
             }
-        } else if (id == ArcanePedestalBlockEntity.POLLUTED) {
-            for (int i = 0; i < Math.min(ParticleBudget.scale(20), data); i++) {
-                TaintEffects.pollution(client, stand);
-            }
         }
     }
 
