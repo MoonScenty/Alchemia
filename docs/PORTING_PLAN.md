@@ -1501,12 +1501,16 @@ python tools/remap_tiny.py legacymappings/mappings tc4/decompiled/thaumcraft tc4
 - [x] **연구 쪽 마무리** (2026-12-13)
   - Deconstruction Table(TC4 `TileDeconstructionTable`, 연구 `deconstructor`): 상이 있는 것을 하나씩 40틱마다 부수고, 원초 상으로 푼 양의 합/80 확률로 그 원초 상 하나를 띄운다. 화면(`gui_decontable`)에서 상을 누르면 그 상의 연구 점수 1. 깔때기는 위를 뺀 면으로. 몸체는 TC4 `ModelArcaneWorkbench`에 `decontable.png`, 위에 타우모미터·돌아가는 물건·도는 상. 레시피는 TC4 arcane(엔트로피 20).
   - 연구 목록을 TC4 `GuiResearchBrowser`로 다시 지었다: 256×230 틀(`gui_research`), 224×196 지도에 배경을 위치에 맞춰 두 배로, 확대·축소 없이 끌어 옮기면 부드럽게 따라옴(마지막 자리 기억). 노드 판은 230줄(둥근·숨은·secondary·특수), 선은 흔들리는 굵은 곡선(부모·형제, 끝냄 회색·배울 수 있음 초록·아직 파랑). 탭은 왼쪽 9개, 넘치면 오른쪽에 뒤집어. 툴팁은 TC4처럼 직접 그리고(잠긴 것은 은하 문자, secondary는 상 아이콘과 양, 모자라면 깜빡임), 뒤틀림 연구 뒤엔 보랏빛 소용돌이, 새로 배운 연구·탭엔 반짝이(Esc·인벤토리 키로 닫을 때 지움), 노트를 받으면 3초 알림.
-  - 원본과 다른 점: 상을 새로 발견했을 때 `aspects`·기초 탭을 반짝이는 것은 아직 없다(TC4 `PacketAspectDiscovery`). 받침 위 타우모미터는 바닥에 떨어진 아이템 모양으로 그린다.
+  - 상을 새로 발견하면 `aspects` 연구와 기초 탭을 반짝인다(TC4 `PacketAspectDiscovery`). 지식은 첨부 데이터 동기화로 오므로 클라이언트가 틱마다 알게 된 상을 비교한다(`AspectDiscoveryWatch`). 접속 직후 2초는 이미 알던 것이 들어오는 동안이라 세지 않는다.
+  - 원본과 다른 점: 받침 위 타우모미터는 바닥에 떨어진 아이템 모양으로 그린다.
 - [x] **레시피 상 비용을 TC4로** (2026-12-13)
   - 비전·도가니·주입 레시피의 상과 양을 TC4 `ConfigRecipes`의 값으로 맞췄다. 비전 값은 TC4처럼 완드에서 ×100(센티비스)으로 빠지므로 숫자를 그대로 옮긴다.
   - 비전은 TC5 값이 몇 배씩 컸다(초점, 증류 장치, 관, 마개·막대 등). 마개·막대·지팡이 값은 TC4 `craftCost`(마개 금 3·타우미움 6·공허 9, 막대 거대나무 3·원소 6·은빛나무 9, 지팡이 8·14·24·원초 32)로 계산한다. 공허 마개는 엔트로피·질서 ×3, 불·공기 ×2.
   - 도가니·주입은 상 종류가 TC5 쪽으로 바뀌어 있던 것을 되돌렸다: `iter` 자리의 `motus`(여행자 장화, 거울 셋, 부양 띠·하네스, 휴대 구멍 초점, 엘드리치 눈), 원소 막대·은빛나무·원초 지팡이·재충전 받침대·비스 부적의 `praecantatio`, 타우미움(`praecantatio` 4), 수지(`praecantatio` 2), 공허 주괴(`metallum` 8), 정기의 꽃·목욕 소금·정신 비누의 `sano`, 액체 죽음의 `venenum`, 원소 도끼 `arbor`·곡괭이 `perfodio`·괭이 `meto`·`herba`·`terra`, 비전 천공기 `perfodio`, 성장 램프.
   - 주입 마법 부여 24가지, 룬 장신구, 요새·공허 갑옷, 가면, 비스 망 장치는 이미 TC4 값이었다.
+- [x] **짧은 정리** (2026-12-13)
+  - Void Seed 도가니 레시피는 TC4대로 `void_metal`이 연다. 레시피 그림은 그대로 `eldritch_minor` 페이지에 실린다.
+  - TC5 걷어내기 때 함께 지워졌던 이름 80개를 되살렸다: TC4 몹(오염 동물, 페크, 엘드리치 수호자·감시자·구조체, 진홍 교단)과 소환 알, Crimson Cult 갑옷·Crimson Blade·Crimson Rites, Zombie Brain, Gold Coin, Tainted Goo, Taint Tendril, Eldritch Eye, Sapping·Shock 블록 등. 이름은 TC4 lang과 대조해 Energy Orb, Crimson Portal, Ethereal Essence로 맞췄다.
 - [ ] **2단계: 빈 것 채우기**
   - TC5 JSON 블록 모양을 쓰던 블록(Research Table, Arcane Workbench, Crucible, 받침대, 양초, 램프, Arcane Ear, Focal Manipulator, Infernal Furnace, Mnemonic Matrix, 탁자 등): TC4 렌더러·블록 그림(`lamp_side/top`, `arcaneear*`, `crucible1~6`, `pipe_*`, `pedestal_*`, `metalbase` …)을 보고 우리 JSON을 새로 짓는다.
   - TC4가 코드로 그리던 것: 밸브 고리(밸브 그림을 두께 있게, 지금은 막대만 그린다), Research Table 몸체(TC4는 두 칸짜리라 지금은 잉크병·두루마리만), 완드·지팡이·관·결정 메시.

@@ -1222,7 +1222,7 @@ public class ModRecipeProvider extends RecipeProvider {
     private void voidMetal(RecipeOutput output) {
         crucible(output, "void_seed", Ingredient.of(Items.WHEAT_SEEDS),
                 AspectList.of(ModAspects.DARKNESS, 8).add(ModAspects.VOID, 8).add(ModAspects.ELDRITCH, 2),
-                new ItemStack(ModItems.VOID_SEED.get()), "eldritch_minor");
+                new ItemStack(ModItems.VOID_SEED.get()), "void_metal");
         crucible(output, "void_ingot", Ingredient.of(ModItems.VOID_SEED),
                 AspectList.of(ModAspects.METAL, 8),
                 new ItemStack(ModItems.VOID_INGOT.get()), "void_metal");

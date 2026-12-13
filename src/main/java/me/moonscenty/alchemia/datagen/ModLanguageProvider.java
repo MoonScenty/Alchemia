@@ -156,9 +156,94 @@ public abstract class ModLanguageProvider extends LanguageProvider {
 
     protected abstract String pick(String english, String korean);
 
+    // the TC4 mobs, Crimson Cult gear and drops that stayed when the TC5 things were taken out
+    private void kept() {
+        add("block.alchemia.sapping", pick("Sapping", "흡취"));
+        add("block.alchemia.shock", pick("Shock", "전격"));
+        add("entity.alchemia.angry_zombie", pick("Angry Zombie", "성난 좀비"));
+        add("entity.alchemia.aura_node", pick("Aura Node", "오라 노드"));
+        add("entity.alchemia.cultist_cleric", pick("Crimson Cleric", "진홍 사제"));
+        add("entity.alchemia.cultist_knight", pick("Crimson Knight", "진홍 기사"));
+        add("entity.alchemia.cultist_leader", pick("Crimson Praetor", "진홍 집정관"));
+        add("entity.alchemia.cultist_leader.titled", pick("Praetor %s the %s", "%2$s 집정관 %1$s"));
+        add("entity.alchemia.eldritch_crab", pick("Eldritch Crab", "엘드리치 게"));
+        add("entity.alchemia.eldritch_golem", pick("Eldritch Construct", "엘드리치 구조체"));
+        add("entity.alchemia.eldritch_golem.titled", pick("%s Eldritch Construct", "%s 엘드리치 구조체"));
+        add("entity.alchemia.eldritch_guardian", pick("Eldritch Guardian", "엘드리치 수호자"));
+        add("entity.alchemia.eldritch_orb", pick("Eldritch Orb", "엘드리치 구체"));
+        add("entity.alchemia.eldritch_warden", pick("Eldritch Warden", "엘드리치 감시자"));
+        add("entity.alchemia.eldritch_warden.titled", pick("%s the %s", "%2$s %1$s"));
+        add("entity.alchemia.firebat", pick("Firebat", "불박쥐"));
+        add("entity.alchemia.furious_zombie", pick("Furious Zombie", "격노한 좀비"));
+        add("entity.alchemia.golem_orb", pick("Energy Orb", "에너지 구체"));
+        add("entity.alchemia.greater_cultist_portal", pick("Crimson Portal", "진홍 차원문"));
+        add("entity.alchemia.inhabited_zombie", pick("Shambling Husk", "비틀거리는 껍데기"));
+        add("entity.alchemia.mind_spider", pick("Mind Spider", "정신 거미"));
+        add("entity.alchemia.pech", pick("Pech Forager", "페크 채집꾼"));
+        add("entity.alchemia.pech.mage", pick("Pech Mage", "페크 마법사"));
+        add("entity.alchemia.pech.stalker", pick("Pech Stalker", "페크 추적자"));
+        add("entity.alchemia.taint_crawler", pick("Tainted Crawler", "오염 크롤러"));
+        add("entity.alchemia.taint_swarm", pick("Taint Swarm", "오염 떼"));
+        add("entity.alchemia.taintacle", pick("Taintacle", "오염 촉수"));
+        add("entity.alchemia.taintacle_giant", pick("Giant Taintacle", "거대 오염 촉수"));
+        add("entity.alchemia.taintacle_tiny", pick("Taint Tendril", "오염 덩굴손"));
+        add("entity.alchemia.tainted_chicken", pick("Tainted Chicken", "오염된 닭"));
+        add("entity.alchemia.tainted_cow", pick("Tainted Cow", "오염된 소"));
+        add("entity.alchemia.tainted_creeper", pick("Tainted Creeper", "오염된 크리퍼"));
+        add("entity.alchemia.tainted_pig", pick("Tainted Pig", "오염된 돼지"));
+        add("entity.alchemia.tainted_sheep", pick("Tainted Sheep", "오염된 양"));
+        add("entity.alchemia.tainted_villager", pick("Tainted Villager", "오염된 주민"));
+        add("entity.alchemia.thaumic_slime", pick("Thaumic Slime", "타우믹 슬라임"));
+        add("entity.alchemia.wisp", pick("Wisp", "위습"));
+        add("item.alchemia.angry_zombie_spawn_egg", pick("Angry Zombie Spawn Egg", "성난 좀비 생성 알"));
+        add("item.alchemia.coin", pick("Gold Coin", "금화"));
+        add("item.alchemia.crimson_blade", pick("Crimson Blade", "진홍 검"));
+        add("item.alchemia.crimson_blade.sapping", pick("Greater Sapping", "큰 흡취"));
+        add("item.alchemia.crimson_boots", pick("Crimson Cult Boots", "진홍 교단 장화"));
+        add("item.alchemia.crimson_plate_chest", pick("Crimson Cult Chestplate", "진홍 교단 흉갑"));
+        add("item.alchemia.crimson_plate_helm", pick("Crimson Cult Helm", "진홍 교단 투구"));
+        add("item.alchemia.crimson_plate_legs", pick("Crimson Cult Greaves", "진홍 교단 각반"));
+        add("item.alchemia.crimson_praetor_chest", pick("Crimson Praetor Chestplate", "진홍 집정관 흉갑"));
+        add("item.alchemia.crimson_praetor_helm", pick("Crimson Praetor Helm", "진홍 집정관 투구"));
+        add("item.alchemia.crimson_praetor_legs", pick("Crimson Praetor Greaves", "진홍 집정관 각반"));
+        add("item.alchemia.crimson_rites", pick("Crimson Rites", "진홍 의식서"));
+        add("item.alchemia.crimson_rites.text.0", pick("The book is filled with strange symbols.", "낯선 기호로 가득한 책이다."));
+        add("item.alchemia.crimson_rites.text.1", pick("Use it to study it.", "써서 읽어 본다."));
+        add("item.alchemia.crimson_robe_chest", pick("Crimson Cult Robe", "진홍 교단 로브"));
+        add("item.alchemia.crimson_robe_helm", pick("Crimson Cult Hood", "진홍 교단 두건"));
+        add("item.alchemia.crimson_robe_legs", pick("Crimson Cult Leggings", "진홍 교단 바지"));
+        add("item.alchemia.cultist_cleric_spawn_egg", pick("Crimson Cleric Spawn Egg", "진홍 사제 생성 알"));
+        add("item.alchemia.cultist_knight_spawn_egg", pick("Crimson Knight Spawn Egg", "진홍 기사 생성 알"));
+        add("item.alchemia.eldritch_crab_spawn_egg", pick("Eldritch Crab Spawn Egg", "엘드리치 게 생성 알"));
+        add("item.alchemia.eldritch_eye", pick("Eldritch Eye", "엘드리치의 눈"));
+        add("item.alchemia.eldritch_guardian_spawn_egg", pick("Eldritch Guardian Spawn Egg", "엘드리치 수호자 생성 알"));
+        add("item.alchemia.firebat_spawn_egg", pick("Firebat Spawn Egg", "불박쥐 생성 알"));
+        add("item.alchemia.furious_zombie_spawn_egg", pick("Furious Zombie Spawn Egg", "격노한 좀비 생성 알"));
+        add("item.alchemia.inhabited_zombie_spawn_egg", pick("Shambling Husk Spawn Egg", "비틀거리는 껍데기 생성 알"));
+        add("item.alchemia.mind_spider_spawn_egg", pick("Mind Spider Spawn Egg", "정신 거미 생성 알"));
+        add("item.alchemia.pech_spawn_egg", pick("Pech Spawn Egg", "페크 생성 알"));
+        add("item.alchemia.taint_crawler_spawn_egg", pick("Tainted Crawler Spawn Egg", "오염 크롤러 생성 알"));
+        add("item.alchemia.taint_swarm_spawn_egg", pick("Taint Swarm Spawn Egg", "오염 떼 생성 알"));
+        add("item.alchemia.taint_tendril", pick("Taint Tendril", "오염 덩굴손"));
+        add("item.alchemia.taintacle_spawn_egg", pick("Taintacle Spawn Egg", "오염 촉수 생성 알"));
+        add("item.alchemia.tainted_chicken_spawn_egg", pick("Tainted Chicken Spawn Egg", "오염된 닭 생성 알"));
+        add("item.alchemia.tainted_cow_spawn_egg", pick("Tainted Cow Spawn Egg", "오염된 소 생성 알"));
+        add("item.alchemia.tainted_creeper_spawn_egg", pick("Tainted Creeper Spawn Egg", "오염된 크리퍼 생성 알"));
+        add("item.alchemia.tainted_goo", pick("Tainted Goo", "오염된 점액"));
+        add("item.alchemia.tainted_pig_spawn_egg", pick("Tainted Pig Spawn Egg", "오염된 돼지 생성 알"));
+        add("item.alchemia.tainted_sheep_spawn_egg", pick("Tainted Sheep Spawn Egg", "오염된 양 생성 알"));
+        add("item.alchemia.tainted_villager_spawn_egg", pick("Tainted Villager Spawn Egg", "오염된 주민 생성 알"));
+        add("item.alchemia.thaumic_slime_spawn_egg", pick("Thaumic Slime Spawn Egg", "타우믹 슬라임 생성 알"));
+        add("item.alchemia.wisp_spawn_egg", pick("Wisp Spawn Egg", "위습 생성 알"));
+        add("item.alchemia.wispy_essence", pick("Ethereal Essence", "에테르 정수"));
+        add("item.alchemia.wispy_essence.holding", pick("Two points of %s", "%s 두 점"));
+        add("item.alchemia.zombie_brain", pick("Zombie Brain", "좀비 뇌"));
+    }
+
     @Override
     protected void addTranslations() {
         add("itemGroup.alchemia", "Alchemia");
+        kept();
         add("alchemia.configuration.title", pick("Alchemia Configs", "Alchemia 설정"));
         add("alchemia.configuration.section.alchemia.client.toml", pick("Display", "표시"));
         add("alchemia.configuration.section.alchemia.client.toml.title", pick("Display", "표시"));

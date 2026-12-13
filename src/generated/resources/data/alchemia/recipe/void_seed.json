@@ -8,7 +8,7 @@
   "catalyst": {
     "item": "minecraft:wheat_seeds"
   },
-  "research": "alchemia:eldritch_minor",
+  "research": "alchemia:void_metal",
   "result": {
     "count": 1,
     "id": "alchemia:void_seed"
