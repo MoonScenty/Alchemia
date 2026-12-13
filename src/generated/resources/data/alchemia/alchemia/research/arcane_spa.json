@@ -1,0 +1,25 @@
+{
+  "category": "alchemia:alchemy",
+  "column": -6,
+  "icon": "alchemia:spa",
+  "pages": [
+    {
+      "type": "text",
+      "key": "research.alchemia.arcane_spa.page"
+    },
+    {
+      "type": "recipe",
+      "recipe": "alchemia:spa"
+    }
+  ],
+  "parents": [
+    "alchemia:bath_salts"
+  ],
+  "requirements": {
+    "alchemia:aqua": 3,
+    "alchemia:machina": 3,
+    "alchemia:ordo": 3
+  },
+  "row": -5,
+  "secondary": true
+}

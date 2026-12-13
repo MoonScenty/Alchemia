@@ -1,8 +1,9 @@
 {
   "category": "alchemia:artifice",
-  "column": 4,
+  "column": -4,
   "complexity": 2,
-  "icon": "minecraft:nether_bricks",
+  "concealed": true,
+  "icon": "minecraft:air",
   "pages": [
     {
       "type": "text",
@@ -49,7 +50,6 @@
     }
   ],
   "parents": [
-    "alchemia:primal_charm",
     "alchemia:nitor",
     "alchemia:alumentum"
   ],
@@ -60,5 +60,6 @@
     "alchemia:metallum": 3
   },
   "row": -1,
+  "texture": "alchemia:textures/gui/research_icon/infernal_furnace.png",
   "warp": 2
 }

@@ -10,7 +10,7 @@
     "III",
     "III"
   ],
-  "research": "alchemia:robes",
+  "research": "alchemia:ench_fabric",
   "result": {
     "count": 1,
     "id": "alchemia:cloth_chest"

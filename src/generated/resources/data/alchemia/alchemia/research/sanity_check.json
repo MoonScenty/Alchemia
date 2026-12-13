@@ -1,6 +1,6 @@
 {
   "category": "alchemia:eldritch",
-  "column": 3,
+  "column": 2,
   "icon": "alchemia:sanity_checker",
   "pages": [
     {
@@ -13,13 +13,12 @@
     }
   ],
   "parents": [
-    "alchemia:eldritch_minor",
-    "alchemia:infusion"
+    "alchemia:eldritch_minor"
   ],
   "requirements": {
     "alchemia:alienis": 3,
     "alchemia:cognitio": 5,
     "alchemia:sensus": 5
   },
-  "row": -1
+  "row": 2
 }

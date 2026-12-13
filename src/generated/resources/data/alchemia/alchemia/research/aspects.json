@@ -2,53 +2,15 @@
   "auto_unlock": true,
   "category": "alchemia:basics",
   "column": 0,
-  "icon": "alchemia:thaumometer",
+  "complexity": 0,
+  "icon": "minecraft:air",
   "pages": [
     {
       "type": "text",
       "key": "research.alchemia.aspects.page"
-    },
-    {
-      "type": "construct",
-      "blocks": [
-        "alchemia:wand",
-        "minecraft:bookshelf"
-      ],
-      "deep": 1,
-      "tall": 2,
-      "wide": 1
-    },
-    {
-      "type": "construct",
-      "blocks": [
-        "alchemia:scribing_tools",
-        "alchemia:wooden_table"
-      ],
-      "deep": 1,
-      "tall": 2,
-      "wide": 1
-    },
-    {
-      "type": "recipe",
-      "recipe": "alchemia:thaumometer"
-    },
-    {
-      "type": "recipe",
-      "recipe": "alchemia:wooden_table"
-    },
-    {
-      "type": "recipe",
-      "recipe": "alchemia:scribing_tools"
-    },
-    {
-      "type": "recipe",
-      "recipe": "alchemia:scribing_tools_from_bottle"
-    },
-    {
-      "type": "recipe",
-      "recipe": "alchemia:scribing_tools_refill"
     }
   ],
+  "round": true,
   "row": 0,
-  "shape": "major"
+  "texture": "alchemia:textures/gui/research_icon/aspects.png"
 }

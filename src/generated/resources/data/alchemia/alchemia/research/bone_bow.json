@@ -1,10 +1,6 @@
 {
   "category": "alchemia:artifice",
-  "clues": [
-    "alchemia:clue/bone",
-    "alchemia:clue/bow"
-  ],
-  "column": -4,
+  "column": -7,
   "hidden": true,
   "icon": "alchemia:bone_bow",
   "pages": [
@@ -17,13 +13,16 @@
       "recipe": "alchemia:bone_bow"
     }
   ],
-  "parents": [
-    "alchemia:arcane_workbench"
-  ],
   "requirements": {
     "alchemia:aer": 3,
     "alchemia:motus": 3,
     "alchemia:telum": 3
   },
-  "row": -1
+  "row": 1,
+  "triggers": {
+    "items": [
+      "minecraft:bow",
+      "minecraft:bone"
+    ]
+  }
 }

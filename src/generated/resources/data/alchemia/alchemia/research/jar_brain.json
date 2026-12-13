@@ -1,0 +1,35 @@
+{
+  "category": "alchemia:artifice",
+  "column": -5,
+  "complexity": 2,
+  "hidden": true,
+  "icon": "alchemia:brain_jar",
+  "pages": [
+    {
+      "type": "text",
+      "key": "research.alchemia.jar_brain.page"
+    },
+    {
+      "type": "recipe",
+      "recipe": "alchemia:brain_jar"
+    }
+  ],
+  "parents": [
+    "alchemia:infusion"
+  ],
+  "requirements": {
+    "alchemia:cognitio": 3,
+    "alchemia:exanimis": 3,
+    "alchemia:fames": 3,
+    "alchemia:lucrum": 3
+  },
+  "row": 9,
+  "triggers": {
+    "entities": [
+      "alchemia:angry_zombie",
+      "alchemia:furious_zombie"
+    ],
+    "items": "alchemia:zombie_brain"
+  },
+  "warp": 3
+}

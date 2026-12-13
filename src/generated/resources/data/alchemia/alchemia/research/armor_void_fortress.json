@@ -1,0 +1,39 @@
+{
+  "category": "alchemia:eldritch",
+  "column": 0,
+  "complexity": 3,
+  "concealed": true,
+  "icon": "alchemia:void_robe_helm",
+  "pages": [
+    {
+      "type": "text",
+      "key": "research.alchemia.armor_void_fortress.page"
+    },
+    {
+      "type": "recipe",
+      "recipe": "alchemia:void_robe_helm"
+    },
+    {
+      "type": "recipe",
+      "recipe": "alchemia:void_robe_chest"
+    },
+    {
+      "type": "recipe",
+      "recipe": "alchemia:void_robe_legs"
+    }
+  ],
+  "parents": [
+    "alchemia:void_metal",
+    "alchemia:ench_fabric",
+    "alchemia:eldritch_major"
+  ],
+  "requirements": {
+    "alchemia:alienis": 3,
+    "alchemia:pannus": 3,
+    "alchemia:tenebrae": 3,
+    "alchemia:tutamen": 5,
+    "alchemia:vacuos": 5
+  },
+  "row": -3,
+  "secondary": true
+}

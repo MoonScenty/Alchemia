@@ -1,0 +1,30 @@
+{
+  "category": "alchemia:thaumaturgy",
+  "column": -1,
+  "complexity": 3,
+  "concealed": true,
+  "hidden_parents": [
+    "alchemia:rod_greatwood_staff"
+  ],
+  "icon": "alchemia:wand_rod_silverwood_staff",
+  "pages": [
+    {
+      "type": "text",
+      "key": "research.alchemia.rod_silverwood_staff.page"
+    },
+    {
+      "type": "recipe",
+      "recipe": "alchemia:wand_rod_silverwood_staff"
+    }
+  ],
+  "parents": [
+    "alchemia:rod_silverwood"
+  ],
+  "requirements": {
+    "alchemia:arbor": 6,
+    "alchemia:instrumentum": 6,
+    "alchemia:praecantatio": 9
+  },
+  "row": 5,
+  "secondary": true
+}

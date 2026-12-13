@@ -1,0 +1,29 @@
+{
+  "category": "alchemia:eldritch",
+  "column": -5,
+  "icon": "minecraft:air",
+  "lost": true,
+  "pages": [
+    {
+      "type": "text",
+      "key": "research.alchemia.outer_rev.page"
+    }
+  ],
+  "parents": [
+    "alchemia:enter_outer"
+  ],
+  "requirements": {
+    "alchemia:alienis": 4,
+    "alchemia:cognitio": 4
+  },
+  "row": 3,
+  "secondary": true,
+  "special": true,
+  "texture": "alchemia:textures/gui/research_icon/outer_rev.png",
+  "triggers": {
+    "blocks": [
+      "alchemia:glyphed_stone",
+      "alchemia:eldritch_stone"
+    ]
+  }
+}

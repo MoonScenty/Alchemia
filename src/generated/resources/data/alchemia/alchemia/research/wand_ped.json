@@ -1,0 +1,29 @@
+{
+  "category": "alchemia:thaumaturgy",
+  "column": -9,
+  "complexity": 2,
+  "concealed": true,
+  "icon": "alchemia:recharge_pedestal",
+  "pages": [
+    {
+      "type": "text",
+      "key": "research.alchemia.wand_ped.page"
+    },
+    {
+      "type": "recipe",
+      "recipe": "alchemia:recharge_pedestal"
+    }
+  ],
+  "parents": [
+    "alchemia:infusion",
+    "alchemia:node_preserve",
+    "alchemia:node_stabilizer"
+  ],
+  "requirements": {
+    "alchemia:auram": 6,
+    "alchemia:permutatio": 3,
+    "alchemia:potentia": 3,
+    "alchemia:praecantatio": 3
+  },
+  "row": -6
+}

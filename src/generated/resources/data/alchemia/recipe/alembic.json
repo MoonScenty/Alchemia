@@ -19,7 +19,7 @@
     "IBI",
     "I I"
   ],
-  "research": "alchemia:distillation",
+  "research": "alchemia:distil_essentia",
   "result": {
     "count": 1,
     "id": "alchemia:alembic"

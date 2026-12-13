@@ -1,0 +1,46 @@
+{
+  "category": "alchemia:eldritch",
+  "column": 6,
+  "complexity": 3,
+  "hidden": true,
+  "hidden_parents": [
+    "alchemia:rod_silverwood_staff",
+    "alchemia:rod_bone_staff",
+    "alchemia:rod_greatwood_staff",
+    "alchemia:rod_blaze_staff",
+    "alchemia:rod_reed_staff",
+    "alchemia:rod_obsidian_staff",
+    "alchemia:rod_quartz_staff",
+    "alchemia:rod_ice_staff"
+  ],
+  "icon": "alchemia:wand_rod_primal_staff",
+  "pages": [
+    {
+      "type": "text",
+      "key": "research.alchemia.rod_primal_staff.page"
+    },
+    {
+      "type": "recipe",
+      "recipe": "alchemia:wand_rod_primal_staff"
+    }
+  ],
+  "parents": [
+    "alchemia:focus_primal"
+  ],
+  "requirements": {
+    "alchemia:aer": 9,
+    "alchemia:aqua": 9,
+    "alchemia:ignis": 9,
+    "alchemia:instrumentum": 9,
+    "alchemia:ordo": 9,
+    "alchemia:perditio": 9,
+    "alchemia:praecantatio": 12,
+    "alchemia:terra": 9
+  },
+  "row": 2,
+  "triggers": {
+    "entities": "alchemia:primal_orb",
+    "items": "alchemia:focus_primal"
+  },
+  "warp": 3
+}

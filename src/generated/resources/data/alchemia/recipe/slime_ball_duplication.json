@@ -2,7 +2,7 @@
   "type": "alchemia:crucible",
   "aspects": {
     "alchemia:aqua": 2,
-    "alchemia:victus": 1
+    "alchemia:victus": 2
   },
   "catalyst": {
     "item": "minecraft:slime_ball"

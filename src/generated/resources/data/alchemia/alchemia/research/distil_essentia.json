@@ -1,0 +1,40 @@
+{
+  "category": "alchemia:alchemy",
+  "column": 5,
+  "icon": "alchemia:essentia_smelter",
+  "pages": [
+    {
+      "type": "text",
+      "key": "research.alchemia.distil_essentia.page"
+    },
+    {
+      "type": "recipe",
+      "recipe": "alchemia:essentia_smelter"
+    },
+    {
+      "type": "recipe",
+      "recipe": "alchemia:filter"
+    },
+    {
+      "type": "recipe",
+      "recipe": "alchemia:alembic"
+    },
+    {
+      "type": "recipe",
+      "recipe": "alchemia:alchemical_construct"
+    }
+  ],
+  "parents": [
+    "alchemia:nitor",
+    "alchemia:alumentum"
+  ],
+  "requirements": {
+    "alchemia:aqua": 3,
+    "alchemia:limus": 3,
+    "alchemia:praecantatio": 3
+  },
+  "row": -1,
+  "siblings": [
+    "alchemia:jar_label"
+  ]
+}

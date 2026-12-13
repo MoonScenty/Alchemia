@@ -10,7 +10,7 @@
     "alchemia:volatus": 32
   },
   "instability": 6,
-  "research": "alchemia:thaumostatic_harness",
+  "research": "alchemia:hover_harness",
   "result": {
     "count": 1,
     "id": "alchemia:thaumostatic_harness"

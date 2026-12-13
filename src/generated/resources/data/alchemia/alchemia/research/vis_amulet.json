@@ -1,7 +1,8 @@
 {
   "category": "alchemia:thaumaturgy",
-  "column": 7,
+  "column": -9,
   "complexity": 2,
+  "concealed": true,
   "icon": "alchemia:vis_amulet",
   "pages": [
     {
@@ -14,13 +15,13 @@
     }
   ],
   "parents": [
-    "alchemia:recharge_pedestal",
-    "alchemia:infusion"
+    "alchemia:wand_ped"
   ],
   "requirements": {
     "alchemia:auram": 3,
-    "alchemia:potentia": 9,
+    "alchemia:potentia": 3,
+    "alchemia:praecantatio": 6,
     "alchemia:vacuos": 3
   },
-  "row": 0
+  "row": -8
 }

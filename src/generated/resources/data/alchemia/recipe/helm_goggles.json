@@ -10,7 +10,7 @@
   },
   "fits": "goggles",
   "instability": 5,
-  "research": "alchemia:fortress_armour",
+  "research": "alchemia:helm_goggles",
   "ring": [
     {
       "item": "minecraft:slime_ball"

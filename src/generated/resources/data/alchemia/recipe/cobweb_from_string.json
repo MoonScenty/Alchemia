@@ -1,6 +1,7 @@
 {
   "type": "alchemia:crucible",
   "aspects": {
+    "alchemia:pannus": 2,
     "alchemia:vinculum": 2
   },
   "catalyst": {

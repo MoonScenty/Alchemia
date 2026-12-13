@@ -1,0 +1,29 @@
+{
+  "category": "alchemia:artifice",
+  "column": -10,
+  "complexity": 2,
+  "concealed": true,
+  "icon": "minecraft:air",
+  "pages": [
+    {
+      "type": "text",
+      "key": "research.alchemia.mask_angry_ghost.page"
+    },
+    {
+      "type": "recipe",
+      "recipe": "alchemia:mask_angry_ghost"
+    }
+  ],
+  "parents": [
+    "alchemia:armor_fortress"
+  ],
+  "requirements": {
+    "alchemia:mortuus": 5,
+    "alchemia:perditio": 5,
+    "alchemia:tutamen": 3
+  },
+  "row": 9,
+  "secondary": true,
+  "texture": "alchemia:textures/gui/research_icon/mask_angry_ghost.png",
+  "warp": 1
+}

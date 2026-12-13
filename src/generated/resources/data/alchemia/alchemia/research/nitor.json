@@ -1,6 +1,6 @@
 {
   "category": "alchemia:alchemy",
-  "column": -3,
+  "column": 2,
   "icon": "alchemia:nitor",
   "pages": [
     {
@@ -19,5 +19,5 @@
     "alchemia:ignis": 1,
     "alchemia:lux": 3
   },
-  "row": 4
+  "row": -1
 }

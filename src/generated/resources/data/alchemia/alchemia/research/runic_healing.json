@@ -1,0 +1,28 @@
+{
+  "category": "alchemia:artifice",
+  "column": 4,
+  "complexity": 2,
+  "concealed": true,
+  "icon": "alchemia:revitalizing_runic_ring",
+  "pages": [
+    {
+      "type": "text",
+      "key": "research.alchemia.runic_healing.page"
+    },
+    {
+      "type": "recipe",
+      "recipe": "alchemia:revitalizing_runic_ring"
+    }
+  ],
+  "parents": [
+    "alchemia:runic_armor"
+  ],
+  "requirements": {
+    "alchemia:aqua": 4,
+    "alchemia:praecantatio": 3,
+    "alchemia:sano": 4,
+    "alchemia:tutamen": 3
+  },
+  "row": 3,
+  "secondary": true
+}

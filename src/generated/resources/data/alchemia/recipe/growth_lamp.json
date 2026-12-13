@@ -10,7 +10,7 @@
     "alchemia:victus": 8
   },
   "instability": 4,
-  "research": "alchemia:growth_lamp",
+  "research": "alchemia:lamp_growth",
   "result": {
     "count": 1,
     "id": "alchemia:growth_lamp"

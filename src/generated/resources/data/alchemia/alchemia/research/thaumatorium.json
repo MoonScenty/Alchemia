@@ -1,8 +1,9 @@
 {
   "category": "alchemia:alchemy",
-  "column": 6,
+  "column": 10,
   "complexity": 3,
-  "icon": "alchemia:alchemical_construct",
+  "concealed": true,
+  "icon": "minecraft:air",
   "pages": [
     {
       "type": "text",
@@ -36,7 +37,8 @@
     "alchemia:aqua": 3,
     "alchemia:fabrico": 3,
     "alchemia:permutatio": 3,
-    "alchemia:potentia": 6
+    "alchemia:praecantatio": 6
   },
-  "row": 8
+  "row": -2,
+  "texture": "alchemia:textures/gui/research_icon/thaumatorium.png"
 }

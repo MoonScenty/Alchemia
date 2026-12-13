@@ -1,9 +1,6 @@
 {
   "category": "alchemia:alchemy",
-  "clues": [
-    "alchemia:vitium"
-  ],
-  "column": -4,
+  "column": -8,
   "complexity": 2,
   "hidden": true,
   "icon": "alchemia:bottle_taint",
@@ -22,10 +19,15 @@
   ],
   "requirements": {
     "alchemia:aqua": 1,
-    "alchemia:perditio": 3,
-    "alchemia:potentia": 3,
+    "alchemia:perditio": 1,
+    "alchemia:praecantatio": 3,
     "alchemia:vitium": 5
   },
   "row": 1,
-  "warp": 1
+  "triggers": {
+    "aspects": [
+      "alchemia:vitium"
+    ]
+  },
+  "warp": 2
 }

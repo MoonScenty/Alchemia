@@ -1,6 +1,7 @@
 {
   "category": "alchemia:artifice",
-  "column": 5,
+  "column": 4,
+  "concealed": true,
   "icon": "alchemia:goggles_of_revealing",
   "pages": [
     {
@@ -13,12 +14,12 @@
     }
   ],
   "parents": [
-    "alchemia:arcane_workbench"
+    "alchemia:thaumometer"
   ],
   "requirements": {
     "alchemia:auram": 3,
-    "alchemia:potentia": 3,
+    "alchemia:praecantatio": 3,
     "alchemia:sensus": 3
   },
-  "row": 2
+  "row": 1
 }

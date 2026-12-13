@@ -1,7 +1,8 @@
 {
   "category": "alchemia:thaumaturgy",
-  "column": 5,
+  "column": 0,
   "complexity": 2,
+  "concealed": true,
   "icon": "alchemia:focus_excavation",
   "pages": [
     {
@@ -18,8 +19,8 @@
   ],
   "requirements": {
     "alchemia:perditio": 3,
-    "alchemia:potentia": 3,
-    "alchemia:terra": 6
+    "alchemia:praecantatio": 3,
+    "alchemia:terra": 3
   },
-  "row": 8
+  "row": -3
 }

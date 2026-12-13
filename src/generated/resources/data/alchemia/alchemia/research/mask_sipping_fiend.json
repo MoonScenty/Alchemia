@@ -1,0 +1,29 @@
+{
+  "category": "alchemia:artifice",
+  "column": -10,
+  "complexity": 2,
+  "concealed": true,
+  "icon": "minecraft:air",
+  "pages": [
+    {
+      "type": "text",
+      "key": "research.alchemia.mask_sipping_fiend.page"
+    },
+    {
+      "type": "recipe",
+      "recipe": "alchemia:mask_sipping_fiend"
+    }
+  ],
+  "parents": [
+    "alchemia:armor_fortress"
+  ],
+  "requirements": {
+    "alchemia:exanimis": 5,
+    "alchemia:tutamen": 3,
+    "alchemia:victus": 5
+  },
+  "row": 10,
+  "secondary": true,
+  "texture": "alchemia:textures/gui/research_icon/mask_sipping_fiend.png",
+  "warp": 1
+}

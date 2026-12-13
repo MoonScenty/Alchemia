@@ -9,7 +9,7 @@
     "alchemia:potentia": 6
   },
   "instability": 3,
-  "research": "alchemia:wand_rods",
+  "research": "alchemia:rod_reed",
   "result": {
     "count": 1,
     "id": "alchemia:wand_rod_reed"

@@ -1,0 +1,31 @@
+{
+  "auto_unlock": true,
+  "category": "alchemia:basics",
+  "column": 2,
+  "complexity": 0,
+  "icon": "alchemia:scribing_tools",
+  "pages": [
+    {
+      "type": "text",
+      "key": "research.alchemia.research.page"
+    },
+    {
+      "type": "recipe",
+      "recipe": "alchemia:thaumometer"
+    },
+    {
+      "type": "recipe",
+      "recipe": "alchemia:scribing_tools"
+    },
+    {
+      "type": "recipe",
+      "recipe": "alchemia:scribing_tools_from_bottle"
+    },
+    {
+      "type": "recipe",
+      "recipe": "alchemia:scribing_tools_refill"
+    }
+  ],
+  "round": true,
+  "row": 0
+}

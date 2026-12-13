@@ -1,8 +1,8 @@
 {
   "category": "alchemia:eldritch",
-  "column": 3,
+  "column": 4,
   "complexity": 2,
-  "hidden": true,
+  "concealed": true,
   "icon": "alchemia:focus_primal",
   "pages": [
     {
@@ -23,7 +23,7 @@
     "alchemia:ignis": 6,
     "alchemia:ordo": 6,
     "alchemia:perditio": 6,
-    "alchemia:potentia": 6,
+    "alchemia:praecantatio": 6,
     "alchemia:terra": 6
   },
   "row": 1,

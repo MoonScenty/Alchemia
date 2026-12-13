@@ -7,7 +7,7 @@
   "catalyst": {
     "tag": "c:ores/copper"
   },
-  "research": "alchemia:pure_metal",
+  "research": "alchemia:pure_copper",
   "result": {
     "count": 1,
     "id": "alchemia:copper_cluster"

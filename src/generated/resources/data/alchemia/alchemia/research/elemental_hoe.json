@@ -1,0 +1,27 @@
+{
+  "category": "alchemia:artifice",
+  "column": -7,
+  "complexity": 2,
+  "concealed": true,
+  "icon": "alchemia:elemental_hoe",
+  "pages": [
+    {
+      "type": "text",
+      "key": "research.alchemia.elemental_hoe.page"
+    },
+    {
+      "type": "recipe",
+      "recipe": "alchemia:elemental_hoe"
+    }
+  ],
+  "parents": [
+    "alchemia:thaumium",
+    "alchemia:infusion"
+  ],
+  "requirements": {
+    "alchemia:instrumentum": 3,
+    "alchemia:messis": 3,
+    "alchemia:victus": 3
+  },
+  "row": 7
+}

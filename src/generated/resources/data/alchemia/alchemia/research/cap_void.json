@@ -1,0 +1,34 @@
+{
+  "category": "alchemia:eldritch",
+  "column": 5,
+  "complexity": 3,
+  "concealed": true,
+  "icon": "alchemia:wand_cap_void",
+  "pages": [
+    {
+      "type": "text",
+      "key": "research.alchemia.cap_void.page"
+    },
+    {
+      "type": "recipe",
+      "recipe": "alchemia:wand_cap_void_inert"
+    },
+    {
+      "type": "recipe",
+      "recipe": "alchemia:wand_cap_void"
+    }
+  ],
+  "parents": [
+    "alchemia:cap_thaumium",
+    "alchemia:void_metal"
+  ],
+  "requirements": {
+    "alchemia:alienis": 5,
+    "alchemia:auram": 3,
+    "alchemia:instrumentum": 3,
+    "alchemia:praecantatio": 3,
+    "alchemia:vacuos": 5
+  },
+  "row": -1,
+  "warp": 1
+}

@@ -1,8 +1,8 @@
 {
-  "category": "alchemia:thaumaturgy",
-  "column": 4,
+  "category": "alchemia:basics",
+  "column": -6,
   "complexity": 2,
-  "icon": "alchemia:balanced_shard",
+  "icon": "minecraft:air",
   "pages": [
     {
       "type": "text",
@@ -17,6 +17,7 @@
     "alchemia:lucrum": 3,
     "alchemia:sensus": 3
   },
-  "row": -2,
-  "shape": "major"
+  "round": true,
+  "row": 2,
+  "texture": "alchemia:textures/gui/research_icon/node_preserve.png"
 }

@@ -9,7 +9,7 @@
   "catalyst": {
     "item": "alchemia:flesh_block"
   },
-  "research": "alchemia:sanity_soap",
+  "research": "alchemia:sane_soap",
   "result": {
     "count": 1,
     "id": "alchemia:sanity_soap"

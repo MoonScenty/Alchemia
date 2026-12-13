@@ -1,10 +1,6 @@
 {
   "category": "alchemia:alchemy",
-  "clues": [
-    "alchemia:mortuus",
-    "alchemia:venenum"
-  ],
-  "column": -4,
+  "column": -7,
   "complexity": 2,
   "hidden": true,
   "icon": "alchemia:liquid_death_bucket",
@@ -23,9 +19,16 @@
   ],
   "requirements": {
     "alchemia:aqua": 1,
-    "alchemia:mortuus": 5,
-    "alchemia:perditio": 5
+    "alchemia:mortuus": 3,
+    "alchemia:perditio": 1,
+    "alchemia:venenum": 3
   },
   "row": 3,
+  "triggers": {
+    "aspects": [
+      "alchemia:mortuus",
+      "alchemia:venenum"
+    ]
+  },
   "warp": 3
 }

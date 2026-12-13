@@ -1,0 +1,28 @@
+{
+  "auto_unlock": true,
+  "category": "alchemia:basics",
+  "column": 1,
+  "complexity": 0,
+  "icon": "alchemia:thaumonomicon",
+  "pages": [
+    {
+      "type": "text",
+      "key": "research.alchemia.thaumonomicon.page"
+    },
+    {
+      "type": "construct",
+      "blocks": [
+        "alchemia:wand",
+        "minecraft:bookshelf"
+      ],
+      "deep": 1,
+      "tall": 2,
+      "wide": 1
+    }
+  ],
+  "parents": [
+    "alchemia:research"
+  ],
+  "round": true,
+  "row": -2
+}

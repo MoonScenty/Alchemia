@@ -1,6 +1,7 @@
 {
   "category": "alchemia:thaumaturgy",
-  "column": 5,
+  "column": 1,
+  "concealed": true,
   "icon": "alchemia:focus_frost",
   "pages": [
     {
@@ -16,9 +17,10 @@
     "alchemia:focus_fire"
   ],
   "requirements": {
-    "alchemia:aqua": 6,
-    "alchemia:gelum": 3,
-    "alchemia:potentia": 3
+    "alchemia:aqua": 3,
+    "alchemia:gelum": 6,
+    "alchemia:praecantatio": 3
   },
-  "row": 7
+  "row": -5,
+  "secondary": true
 }

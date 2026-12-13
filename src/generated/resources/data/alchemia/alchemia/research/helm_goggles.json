@@ -1,0 +1,30 @@
+{
+  "category": "alchemia:artifice",
+  "column": -9,
+  "complexity": 2,
+  "concealed": true,
+  "hidden_parents": [
+    "alchemia:goggles"
+  ],
+  "icon": "alchemia:goggles_of_revealing",
+  "pages": [
+    {
+      "type": "text",
+      "key": "research.alchemia.helm_goggles.page"
+    },
+    {
+      "type": "recipe",
+      "recipe": "alchemia:helm_goggles"
+    }
+  ],
+  "parents": [
+    "alchemia:armor_fortress"
+  ],
+  "requirements": {
+    "alchemia:auram": 3,
+    "alchemia:sensus": 5,
+    "alchemia:tutamen": 3
+  },
+  "row": 7,
+  "secondary": true
+}

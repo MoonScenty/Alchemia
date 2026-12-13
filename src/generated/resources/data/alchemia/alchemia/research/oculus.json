@@ -1,7 +1,7 @@
 {
   "category": "alchemia:eldritch",
   "column": -2,
-  "hidden": true,
+  "concealed": true,
   "icon": "alchemia:eldritch_eye",
   "pages": [
     {
@@ -20,11 +20,12 @@
   "requirements": {
     "alchemia:alienis": 6,
     "alchemia:cognitio": 3,
-    "alchemia:motus": 6,
+    "alchemia:iter": 6,
     "alchemia:permutatio": 3,
     "alchemia:tenebrae": 3
   },
-  "row": 3,
-  "shape": "special",
+  "round": true,
+  "row": 2,
+  "special": true,
   "warp": 6
 }

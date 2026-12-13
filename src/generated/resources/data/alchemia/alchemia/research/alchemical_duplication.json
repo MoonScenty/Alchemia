@@ -1,7 +1,8 @@
 {
   "category": "alchemia:alchemy",
-  "column": -3,
-  "icon": "minecraft:gunpowder",
+  "column": -4,
+  "concealed": true,
+  "icon": "minecraft:air",
   "pages": [
     {
       "type": "text",
@@ -17,19 +18,15 @@
     },
     {
       "type": "recipe",
+      "recipe": "alchemia:clay_ball_duplication"
+    },
+    {
+      "type": "recipe",
       "recipe": "alchemia:glowstone_dust_duplication"
     },
     {
       "type": "recipe",
       "recipe": "alchemia:ink_sac_duplication"
-    },
-    {
-      "type": "recipe",
-      "recipe": "alchemia:prismarine_crystals_duplication"
-    },
-    {
-      "type": "recipe",
-      "recipe": "alchemia:prismarine_shard_duplication"
     }
   ],
   "parents": [
@@ -40,6 +37,7 @@
     "alchemia:lucrum": 3,
     "alchemia:praecantatio": 3
   },
-  "row": 1,
-  "secondary": true
+  "row": 0,
+  "secondary": true,
+  "texture": "alchemia:textures/gui/research_icon/alchemical_duplication.png"
 }

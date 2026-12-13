@@ -1,6 +1,6 @@
 {
-  "category": "alchemia:artifice",
-  "column": 3,
+  "category": "alchemia:golemancy",
+  "column": -1,
   "icon": "alchemia:hungry_chest",
   "pages": [
     {
@@ -16,6 +16,6 @@
     "alchemia:fames": 3,
     "alchemia:vacuos": 3
   },
-  "row": -1,
+  "row": 0,
   "secondary": true
 }

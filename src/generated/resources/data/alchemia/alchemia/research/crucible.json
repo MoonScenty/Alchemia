@@ -2,6 +2,7 @@
   "auto_unlock": true,
   "category": "alchemia:alchemy",
   "column": 0,
+  "complexity": 0,
   "icon": "alchemia:crucible",
   "pages": [
     {
@@ -43,6 +44,5 @@
       "recipe": "alchemia:balanced_shard_from_entropy"
     }
   ],
-  "row": 2,
-  "shape": "major"
+  "row": 0
 }

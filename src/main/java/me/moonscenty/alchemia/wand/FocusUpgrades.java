@@ -161,7 +161,7 @@ public final class FocusUpgrades {
         return all.stream().filter(upgrade -> upgrade != FocusUpgrade.VAMPIRE_BATS).toList();
     }
 
-    public static final String VAMPIRE_RESEARCH = "vampire_bats";
+    public static final String VAMPIRE_RESEARCH = "vamp_bat";
 
     public static boolean takes(ItemStack focus, FocusUpgrade upgrade) {
         int rank = nextRank(focus);

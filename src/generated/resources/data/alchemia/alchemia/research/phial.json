@@ -1,0 +1,19 @@
+{
+  "auto_unlock": true,
+  "category": "alchemia:alchemy",
+  "column": 0,
+  "complexity": 0,
+  "icon": "alchemia:phial",
+  "pages": [
+    {
+      "type": "text",
+      "key": "research.alchemia.phial.page"
+    },
+    {
+      "type": "recipe",
+      "recipe": "alchemia:phial"
+    }
+  ],
+  "round": true,
+  "row": -2
+}

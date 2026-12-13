@@ -1,0 +1,24 @@
+{
+  "category": "alchemia:thaumaturgy",
+  "column": 3,
+  "icon": "alchemia:wand_cap_gold",
+  "pages": [
+    {
+      "type": "text",
+      "key": "research.alchemia.cap_gold.page"
+    },
+    {
+      "type": "recipe",
+      "recipe": "alchemia:wand_cap_gold"
+    }
+  ],
+  "parents": [
+    "alchemia:basic_thaumaturgy"
+  ],
+  "requirements": {
+    "alchemia:instrumentum": 3,
+    "alchemia:lucrum": 3,
+    "alchemia:metallum": 3
+  },
+  "row": 2
+}

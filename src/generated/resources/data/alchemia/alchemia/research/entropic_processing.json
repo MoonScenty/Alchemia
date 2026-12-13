@@ -1,7 +1,8 @@
 {
   "category": "alchemia:alchemy",
-  "column": -3,
-  "icon": "minecraft:bone_meal",
+  "column": -6,
+  "concealed": true,
+  "icon": "minecraft:air",
   "pages": [
     {
       "type": "text",
@@ -9,33 +10,22 @@
     },
     {
       "type": "recipe",
+      "recipe": "alchemia:cracked_stone_bricks_from_stone_bricks"
+    },
+    {
+      "type": "recipe",
       "recipe": "alchemia:bone_meal_from_bone"
-    },
-    {
-      "type": "recipe",
-      "recipe": "alchemia:blaze_powder_from_blaze_rod"
-    },
-    {
-      "type": "recipe",
-      "recipe": "alchemia:leather_from_rotten_flesh"
-    },
-    {
-      "type": "recipe",
-      "recipe": "alchemia:string_from_wool"
-    },
-    {
-      "type": "recipe",
-      "recipe": "alchemia:mycelium_from_dirt"
     }
   ],
   "parents": [
-    "alchemia:tallow"
+    "alchemia:alchemical_duplication"
   ],
   "requirements": {
-    "alchemia:aqua": 3,
-    "alchemia:perditio": 6,
-    "alchemia:potentia": 3
+    "alchemia:fabrico": 1,
+    "alchemia:perditio": 3,
+    "alchemia:praecantatio": 1
   },
-  "row": 0,
-  "secondary": true
+  "row": 1,
+  "secondary": true,
+  "texture": "alchemia:textures/gui/research_icon/entropic_processing.png"
 }

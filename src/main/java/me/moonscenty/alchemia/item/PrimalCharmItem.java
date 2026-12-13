@@ -21,6 +21,8 @@ public class PrimalCharmItem extends Item {
         super(properties);
     }
 
+    private static final net.minecraft.resources.ResourceLocation FOCUS_PRIMAL = Alchemia.id("focus_primal");
+
     @Override
     public void inventoryTick(ItemStack stack, Level level, Entity holder, int slot, boolean selected) {
         if (level.isClientSide) {
@@ -36,11 +38,12 @@ public class PrimalCharmItem extends Item {
             return;
         }
         PlayerKnowledge knowledge = PlayerKnowledge.of(player);
-        if (knowledge.hasResearch(Alchemia.id("focus_primal")) || knowledge.hasResearch(Clues.FOCUS_PRIMAL)) {
+        if (knowledge.hasResearch(FOCUS_PRIMAL)
+                || knowledge.hasResearch(me.moonscenty.alchemia.research.ResearchEntry.found(FOCUS_PRIMAL))) {
             return;
         }
         player.sendSystemMessage(Component.translatable("message.alchemia.primal_charm")
                 .withStyle(ChatFormatting.DARK_PURPLE, ChatFormatting.ITALIC));
-        PlayerKnowledge.update(player, known -> known.withResearch(Clues.FOCUS_PRIMAL));
+        Clues.give(player, FOCUS_PRIMAL);
     }
 }

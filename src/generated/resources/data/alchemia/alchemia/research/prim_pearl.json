@@ -1,0 +1,29 @@
+{
+  "category": "alchemia:eldritch",
+  "column": 0,
+  "icon": "alchemia:primordial_pearl",
+  "lost": true,
+  "pages": [
+    {
+      "type": "text",
+      "key": "research.alchemia.prim_pearl.page"
+    }
+  ],
+  "parents": [
+    "alchemia:eldritch_minor"
+  ],
+  "requirements": {
+    "alchemia:aer": 8,
+    "alchemia:aqua": 8,
+    "alchemia:ignis": 8,
+    "alchemia:ordo": 8,
+    "alchemia:perditio": 8,
+    "alchemia:terra": 8
+  },
+  "row": 4,
+  "secondary": true,
+  "special": true,
+  "triggers": {
+    "items": "alchemia:primordial_pearl"
+  }
+}

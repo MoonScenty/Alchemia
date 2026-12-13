@@ -1,0 +1,39 @@
+{
+  "category": "alchemia:artifice",
+  "column": 3,
+  "complexity": 3,
+  "concealed": true,
+  "hidden_parents": [
+    "alchemia:infusion"
+  ],
+  "icon": "alchemia:runic_ring",
+  "pages": [
+    {
+      "type": "text",
+      "key": "research.alchemia.runic_armor.page"
+    },
+    {
+      "type": "recipe",
+      "recipe": "alchemia:runic_ring"
+    },
+    {
+      "type": "recipe",
+      "recipe": "alchemia:runic_amulet"
+    },
+    {
+      "type": "recipe",
+      "recipe": "alchemia:runic_girdle"
+    }
+  ],
+  "parents": [
+    "alchemia:ench_fabric"
+  ],
+  "requirements": {
+    "alchemia:aer": 3,
+    "alchemia:cognitio": 3,
+    "alchemia:potentia": 3,
+    "alchemia:praecantatio": 3,
+    "alchemia:tutamen": 6
+  },
+  "row": 4
+}

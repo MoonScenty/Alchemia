@@ -1,0 +1,27 @@
+{
+  "category": "alchemia:artifice",
+  "column": 6,
+  "concealed": true,
+  "icon": "alchemia:sinister_stone",
+  "pages": [
+    {
+      "type": "text",
+      "key": "research.alchemia.sin_stone.page"
+    },
+    {
+      "type": "recipe",
+      "recipe": "alchemia:sinister_stone"
+    }
+  ],
+  "parents": [
+    "alchemia:goggles"
+  ],
+  "requirements": {
+    "alchemia:alienis": 3,
+    "alchemia:auram": 3,
+    "alchemia:sensus": 3,
+    "alchemia:tenebrae": 3
+  },
+  "row": 2,
+  "warp": 2
+}

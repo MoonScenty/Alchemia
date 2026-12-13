@@ -1,0 +1,19 @@
+{
+  "auto_unlock": true,
+  "category": "alchemia:artifice",
+  "column": 0,
+  "complexity": 0,
+  "icon": "alchemia:wooden_table",
+  "pages": [
+    {
+      "type": "text",
+      "key": "research.alchemia.table.page"
+    },
+    {
+      "type": "recipe",
+      "recipe": "alchemia:wooden_table"
+    }
+  ],
+  "round": true,
+  "row": -1
+}

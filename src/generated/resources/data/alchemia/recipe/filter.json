@@ -11,7 +11,7 @@
   "pattern": [
     "GWG"
   ],
-  "research": "alchemia:crucible",
+  "research": "alchemia:distil_essentia",
   "result": {
     "count": 2,
     "id": "alchemia:filter"

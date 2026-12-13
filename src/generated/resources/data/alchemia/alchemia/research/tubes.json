@@ -1,6 +1,7 @@
 {
   "category": "alchemia:alchemy",
-  "column": 2,
+  "column": 7,
+  "concealed": true,
   "icon": "alchemia:tube",
   "pages": [
     {
@@ -21,12 +22,13 @@
     }
   ],
   "parents": [
-    "alchemia:distillation"
+    "alchemia:distil_essentia"
   ],
   "requirements": {
     "alchemia:aqua": 3,
-    "alchemia:permutatio": 6
+    "alchemia:permutatio": 3,
+    "alchemia:praecantatio": 3
   },
-  "row": 5,
+  "row": 0,
   "secondary": true
 }

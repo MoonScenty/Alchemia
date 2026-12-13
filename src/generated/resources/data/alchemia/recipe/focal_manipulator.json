@@ -25,7 +25,7 @@
     "SPS",
     "GTG"
   ],
-  "research": "alchemia:focal_manipulator",
+  "research": "alchemia:focal_manipulation",
   "result": {
     "count": 1,
     "id": "alchemia:focal_manipulator"

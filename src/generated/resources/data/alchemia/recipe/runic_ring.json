@@ -9,7 +9,7 @@
     "alchemia:tutamen": 10
   },
   "instability": 3,
-  "research": "alchemia:runic_shielding",
+  "research": "alchemia:runic_armor",
   "result": {
     "count": 1,
     "id": "alchemia:runic_ring"

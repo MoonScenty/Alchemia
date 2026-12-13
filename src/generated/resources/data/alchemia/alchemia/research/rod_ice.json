@@ -1,0 +1,29 @@
+{
+  "category": "alchemia:thaumaturgy",
+  "column": -7,
+  "complexity": 2,
+  "concealed": true,
+  "icon": "alchemia:wand_rod_ice",
+  "pages": [
+    {
+      "type": "text",
+      "key": "research.alchemia.rod_ice.page"
+    },
+    {
+      "type": "recipe",
+      "recipe": "alchemia:wand_rod_ice"
+    }
+  ],
+  "parents": [
+    "alchemia:rod_greatwood",
+    "alchemia:infusion"
+  ],
+  "requirements": {
+    "alchemia:aqua": 3,
+    "alchemia:gelum": 6,
+    "alchemia:instrumentum": 3,
+    "alchemia:praecantatio": 3
+  },
+  "row": 4,
+  "secondary": true
+}

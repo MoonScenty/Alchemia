@@ -1,0 +1,19 @@
+{
+  "auto_unlock": true,
+  "category": "alchemia:artifice",
+  "column": 2,
+  "complexity": 0,
+  "icon": "alchemia:thaumometer",
+  "pages": [
+    {
+      "type": "text",
+      "key": "research.alchemia.thaumometer.page"
+    },
+    {
+      "type": "recipe",
+      "recipe": "alchemia:thaumometer"
+    }
+  ],
+  "round": true,
+  "row": 1
+}

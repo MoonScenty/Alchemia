@@ -2,13 +2,17 @@
   "category": "alchemia:eldritch",
   "column": -3,
   "hidden": true,
-  "icon": "alchemia:runed_tablet",
+  "icon": "minecraft:air",
   "pages": [
     {
       "type": "text",
       "key": "research.alchemia.enter_outer.page"
     }
   ],
-  "row": 5,
-  "shape": "special"
+  "parents": [
+    "alchemia:oculus"
+  ],
+  "round": true,
+  "row": 4,
+  "texture": "alchemia:textures/gui/research_icon/enter_outer.png"
 }

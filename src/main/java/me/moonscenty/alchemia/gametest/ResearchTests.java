@@ -36,11 +36,13 @@ import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 @PrefixGameTestTemplate(false)
 public class ResearchTests {
     private static final String TEMPLATE = "empty_32x40x32";
+    // handed out by rites, warp and the portal rather than studied
+    private static final Set<String> GIVEN = Set.of("crimson", "eldritch_minor", "eldritch_major", "enter_outer");
 
     @GameTest(template = TEMPLATE)
     public static void thePackLoadsEveryBranchOfStudy(GameTestHelper helper) {
         Registry<ResearchCategory> categories = helper.getLevel().registryAccess().registryOrThrow(ModResearch.CATEGORY_KEY);
-        helper.assertTrue(categories.size() == 5, "there should be five branches of study, loaded " + categories.size());
+        helper.assertTrue(categories.size() == 6, "there should be six branches of study, loaded " + categories.size());
         helper.assertTrue(categories.containsKey(ModResearch.THAUMATURGY.location()), "thaumaturgy should be among them");
         helper.succeed();
     }
@@ -120,13 +122,14 @@ public class ResearchTests {
     @GameTest(template = TEMPLATE)
     public static void requirementsTrackWhatIsStillUnknown(GameTestHelper helper) {
         Registry<ResearchEntry> entries = helper.getLevel().registryAccess().registryOrThrow(ModResearch.ENTRY_KEY);
-        ResearchEntry crystals = entries.get(Alchemia.id("vis_crystals"));
-        helper.assertTrue(crystals != null, "the vis crystal entry should have loaded");
+        ResearchEntry crystals = entries.get(Alchemia.id("node_stabilizer"));
+        helper.assertTrue(crystals != null, "the node stabilizer entry should have loaded");
 
         PlayerKnowledge fresh = PlayerKnowledge.fresh();
-        helper.assertTrue(crystals.missingFor(fresh::knows).isPresent(), "a fresh player should not yet know vitreus or auram");
+        helper.assertTrue(crystals.missingFor(fresh::knows).isPresent(), "a fresh player should not yet know auram");
 
-        PlayerKnowledge learned = fresh.withAspect(ModAspects.CRYSTAL).withAspect(ModAspects.AURA);
+        PlayerKnowledge learned = fresh.withAspect(ModAspects.AURA).withAspect(ModAspects.ORDER)
+                .withAspect(ModAspects.ENERGY);
         helper.assertTrue(crystals.missingFor(learned::knows).isEmpty(), "once both are known nothing should be missing");
         helper.succeed();
     }
@@ -204,16 +207,11 @@ public class ResearchTests {
     @GameTest(template = TEMPLATE)
     public static void someParentsAreKnownWithoutALine(GameTestHelper helper) {
         Registry<ResearchEntry> entries = helper.getLevel().registryAccess().registryOrThrow(ModResearch.ENTRY_KEY);
-        ResearchEntry manipulator = entries.get(Alchemia.id("focal_manipulator"));
+        ResearchEntry manipulation = entries.get(Alchemia.id("focal_manipulation"));
         PlayerKnowledge fire = PlayerKnowledge.fresh().withResearch(Alchemia.id("focus_fire"));
-        helper.assertFalse(manipulator.isAvailableTo(fire), "the other foci are wanted first");
-        PlayerKnowledge all = fire;
-        for (String focus : new String[] {"focus_frost", "focus_shock", "focus_trade", "focus_excavation"}) {
-            all = all.withResearch(Alchemia.id(focus));
-        }
-        helper.assertTrue(manipulator.isAvailableTo(all), "and then it opens");
-        helper.assertValueEqual(manipulator.parents(), java.util.List.of(Alchemia.id("focus_fire")),
-                "with only the fire focus drawn to it");
+        helper.assertFalse(manipulation.isAvailableTo(fire), "infusion is wanted too");
+        helper.assertTrue(manipulation.isAvailableTo(fire.withResearch(Alchemia.id("infusion"))), "and then it opens");
+        helper.assertTrue(manipulation.parents().isEmpty(), "with no line drawn to it");
         helper.succeed();
     }
 
@@ -223,7 +221,7 @@ public class ResearchTests {
         Set<ResourceLocation> earned = new HashSet<>();
         for (ResourceLocation id : entries.keySet()) {
             ResearchEntry entry = entries.get(id);
-            if (entry.autoUnlock() || entry.onlyGiven()) {
+            if (entry.autoUnlock() || GIVEN.contains(id.getPath())) {
                 earned.add(id);
             }
         }
@@ -272,7 +270,7 @@ public class ResearchTests {
     @GameTest(template = TEMPLATE)
     public static void thePrimalCharmIsKnownFromTheStart(GameTestHelper helper) {
         Registry<ResearchEntry> entries = helper.getLevel().registryAccess().registryOrThrow(ModResearch.ENTRY_KEY);
-        helper.assertTrue(StartingResearch.fold(PlayerKnowledge.fresh(), entries).hasResearch(Alchemia.id("primal_charm")),
+        helper.assertTrue(StartingResearch.fold(PlayerKnowledge.fresh(), entries).hasResearch(Alchemia.id("basic_artiface")),
                 "the root of artifice comes free");
         helper.succeed();
     }
@@ -285,7 +283,7 @@ public class ResearchTests {
         }
         int experience = player.totalExperience;
 
-        helper.assertTrue(ResearchCompletion.complete(player, Alchemia.id("distillation")), "learnt");
+        helper.assertTrue(ResearchCompletion.complete(player, Alchemia.id("distil_essentia")), "learnt");
         helper.assertTrue(PlayerKnowledge.of(player).hasResearch(Alchemia.id("jar_label")), "the jars come with it");
         helper.assertValueEqual(player.totalExperience, experience + ResearchCompletion.EXPERIENCE,
                 "only the entry that was worked for pays");
@@ -295,7 +293,7 @@ public class ResearchTests {
     @GameTest(template = TEMPLATE)
     public static void readingTheBookPaysSiblingsStillOwed(GameTestHelper helper) {
         Player player = helper.makeMockPlayer(GameType.SURVIVAL);
-        player.setData(ModAttachments.KNOWLEDGE, PlayerKnowledge.of(player).withResearch(Alchemia.id("distillation")));
+        player.setData(ModAttachments.KNOWLEDGE, PlayerKnowledge.of(player).withResearch(Alchemia.id("distil_essentia")));
 
         ModItems.THAUMONOMICON.get().use(helper.getLevel(), player, InteractionHand.MAIN_HAND);
         helper.assertTrue(PlayerKnowledge.of(player).hasResearch(Alchemia.id("jar_label")),
@@ -307,7 +305,7 @@ public class ResearchTests {
     public static void anEntryWithNothingToStudyTakesNoNote(GameTestHelper helper) {
         Registry<ResearchEntry> entries = helper.getLevel().registryAccess().registryOrThrow(ModResearch.ENTRY_KEY);
         ResourceLocation jars = Alchemia.id("jar_label");
-        PlayerKnowledge knowledge = PlayerKnowledge.fresh().withResearch(Alchemia.id("distillation"));
+        PlayerKnowledge knowledge = PlayerKnowledge.fresh().withResearch(Alchemia.id("distil_essentia"));
         helper.assertTrue(entries.get(jars).isAvailableTo(knowledge), "its parents are known");
         helper.assertFalse(NoteRequests.isReady(knowledge, jars, entries.get(jars)), "but no note can be drawn");
         helper.succeed();

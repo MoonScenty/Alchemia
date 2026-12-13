@@ -1,0 +1,24 @@
+{
+  "category": "alchemia:alchemy",
+  "column": 0,
+  "concealed": true,
+  "icon": "minecraft:iron_nugget",
+  "pages": [
+    {
+      "type": "text",
+      "key": "research.alchemia.trans_iron.page"
+    },
+    {
+      "type": "recipe",
+      "recipe": "alchemia:iron_nugget_transmutation"
+    }
+  ],
+  "parents": [
+    "alchemia:thaumium"
+  ],
+  "requirements": {
+    "alchemia:metallum": 3,
+    "alchemia:permutatio": 3
+  },
+  "row": 5
+}

@@ -1,0 +1,28 @@
+{
+  "category": "alchemia:artifice",
+  "column": -1,
+  "complexity": 2,
+  "concealed": true,
+  "icon": "alchemia:traveller_boots",
+  "pages": [
+    {
+      "type": "text",
+      "key": "research.alchemia.boots_traveller.page"
+    },
+    {
+      "type": "recipe",
+      "recipe": "alchemia:traveller_boots"
+    }
+  ],
+  "parents": [
+    "alchemia:ench_fabric",
+    "alchemia:infusion"
+  ],
+  "requirements": {
+    "alchemia:aqua": 3,
+    "alchemia:iter": 3,
+    "alchemia:terra": 3,
+    "alchemia:volatus": 3
+  },
+  "row": 5
+}

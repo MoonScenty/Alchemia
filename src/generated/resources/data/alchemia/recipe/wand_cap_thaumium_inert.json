@@ -9,7 +9,7 @@
     "NNN",
     "N N"
   ],
-  "research": "alchemia:wand_cap_thaumium",
+  "research": "alchemia:cap_thaumium",
   "result": {
     "count": 1,
     "id": "alchemia:wand_cap_thaumium_inert"

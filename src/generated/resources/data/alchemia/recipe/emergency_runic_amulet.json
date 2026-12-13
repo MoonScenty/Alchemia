@@ -10,7 +10,7 @@
     "alchemia:vacuos": 32
   },
   "instability": 7,
-  "research": "alchemia:runic_special",
+  "research": "alchemia:runic_emergency",
   "result": {
     "count": 1,
     "id": "alchemia:emergency_runic_amulet"

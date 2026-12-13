@@ -9,7 +9,7 @@
     "alchemia:victus": 16
   },
   "instability": 4,
-  "research": "alchemia:fertility_lamp",
+  "research": "alchemia:lamp_fertility",
   "result": {
     "count": 1,
     "id": "alchemia:fertility_lamp"

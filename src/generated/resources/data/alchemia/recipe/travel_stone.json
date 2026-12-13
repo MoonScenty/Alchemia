@@ -15,7 +15,7 @@
     "SAS",
     "SBS"
   ],
-  "research": "alchemia:travel_stone",
+  "research": "alchemia:pave_travel",
   "result": {
     "count": 4,
     "id": "alchemia:travel_stone"

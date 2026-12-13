@@ -1,0 +1,27 @@
+{
+  "category": "alchemia:artifice",
+  "column": -7,
+  "complexity": 2,
+  "concealed": true,
+  "icon": "alchemia:elemental_shovel",
+  "pages": [
+    {
+      "type": "text",
+      "key": "research.alchemia.elemental_shovel.page"
+    },
+    {
+      "type": "recipe",
+      "recipe": "alchemia:elemental_shovel"
+    }
+  ],
+  "parents": [
+    "alchemia:thaumium",
+    "alchemia:infusion"
+  ],
+  "requirements": {
+    "alchemia:fabrico": 3,
+    "alchemia:instrumentum": 3,
+    "alchemia:terra": 3
+  },
+  "row": 6
+}

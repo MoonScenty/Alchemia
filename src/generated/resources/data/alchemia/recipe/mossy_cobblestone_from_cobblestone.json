@@ -1,7 +1,8 @@
 {
   "type": "alchemia:crucible",
   "aspects": {
-    "alchemia:herba": 2
+    "alchemia:herba": 2,
+    "alchemia:praecantatio": 1
   },
   "catalyst": {
     "item": "minecraft:cobblestone"

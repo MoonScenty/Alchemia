@@ -10,7 +10,7 @@
     "alchemia:permutatio": 10
   },
   "instability": 3,
-  "research": "alchemia:focus_hole",
+  "research": "alchemia:focus_portable_hole",
   "result": {
     "count": 1,
     "id": "alchemia:focus_hole"

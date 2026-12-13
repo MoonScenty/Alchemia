@@ -8,7 +8,7 @@
     "alchemia:potentia": 12
   },
   "instability": 5,
-  "research": "alchemia:wand_cap_thaumium",
+  "research": "alchemia:cap_thaumium",
   "result": {
     "count": 1,
     "id": "alchemia:wand_cap_thaumium"

@@ -1,0 +1,27 @@
+{
+  "category": "alchemia:artifice",
+  "column": 1,
+  "complexity": 3,
+  "concealed": true,
+  "icon": "alchemia:thaumostatic_harness",
+  "pages": [
+    {
+      "type": "text",
+      "key": "research.alchemia.hover_harness.page"
+    },
+    {
+      "type": "recipe",
+      "recipe": "alchemia:thaumostatic_harness"
+    }
+  ],
+  "parents": [
+    "alchemia:boots_traveller"
+  ],
+  "requirements": {
+    "alchemia:aer": 6,
+    "alchemia:iter": 6,
+    "alchemia:machina": 3,
+    "alchemia:volatus": 6
+  },
+  "row": 7
+}

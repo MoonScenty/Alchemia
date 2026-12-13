@@ -1,0 +1,27 @@
+{
+  "category": "alchemia:artifice",
+  "column": 2,
+  "complexity": 2,
+  "concealed": true,
+  "icon": "alchemia:charged_runic_ring",
+  "pages": [
+    {
+      "type": "text",
+      "key": "research.alchemia.runic_charged.page"
+    },
+    {
+      "type": "recipe",
+      "recipe": "alchemia:charged_runic_ring"
+    }
+  ],
+  "parents": [
+    "alchemia:runic_armor"
+  ],
+  "requirements": {
+    "alchemia:potentia": 6,
+    "alchemia:praecantatio": 3,
+    "alchemia:tutamen": 3
+  },
+  "row": 3,
+  "secondary": true
+}

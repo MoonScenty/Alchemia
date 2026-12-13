@@ -1,6 +1,7 @@
 {
   "category": "alchemia:artifice",
   "column": 6,
+  "concealed": true,
   "icon": "alchemia:arcane_ear",
   "pages": [
     {
@@ -17,7 +18,7 @@
   ],
   "requirements": {
     "alchemia:aer": 3,
-    "alchemia:machina": 3,
+    "alchemia:potentia": 3,
     "alchemia:sensus": 3
   },
   "row": 0

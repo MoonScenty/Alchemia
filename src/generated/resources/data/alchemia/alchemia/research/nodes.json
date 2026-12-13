@@ -1,0 +1,16 @@
+{
+  "auto_unlock": true,
+  "category": "alchemia:basics",
+  "column": -2,
+  "complexity": 0,
+  "icon": "minecraft:air",
+  "pages": [
+    {
+      "type": "text",
+      "key": "research.alchemia.nodes.page"
+    }
+  ],
+  "round": true,
+  "row": 0,
+  "texture": "alchemia:textures/gui/research_icon/nodes.png"
+}

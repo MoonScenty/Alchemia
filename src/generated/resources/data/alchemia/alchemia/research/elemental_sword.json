@@ -1,0 +1,27 @@
+{
+  "category": "alchemia:artifice",
+  "column": -7,
+  "complexity": 2,
+  "concealed": true,
+  "icon": "alchemia:elemental_sword",
+  "pages": [
+    {
+      "type": "text",
+      "key": "research.alchemia.elemental_sword.page"
+    },
+    {
+      "type": "recipe",
+      "recipe": "alchemia:elemental_sword"
+    }
+  ],
+  "parents": [
+    "alchemia:thaumium",
+    "alchemia:infusion"
+  ],
+  "requirements": {
+    "alchemia:aer": 3,
+    "alchemia:potentia": 3,
+    "alchemia:telum": 3
+  },
+  "row": 5
+}

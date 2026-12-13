@@ -1,7 +1,7 @@
 {
   "category": "alchemia:basics",
   "column": 4,
-  "icon": "alchemia:scribing_tools",
+  "icon": "minecraft:air",
   "pages": [
     {
       "type": "text",
@@ -9,12 +9,14 @@
     }
   ],
   "parents": [
-    "alchemia:aspects"
+    "alchemia:research"
   ],
   "requirements": {
     "alchemia:cognitio": 3,
     "alchemia:ordo": 3,
     "alchemia:sensus": 3
   },
-  "row": 1
+  "round": true,
+  "row": 1,
+  "texture": "alchemia:textures/gui/research_icon/researcher1.png"
 }

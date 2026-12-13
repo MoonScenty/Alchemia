@@ -1,14 +1,21 @@
 {
   "category": "alchemia:eldritch",
   "column": 1,
+  "complexity": 0,
   "hidden": true,
-  "icon": "alchemia:void_seed",
+  "icon": "minecraft:air",
   "pages": [
     {
       "type": "text",
       "key": "research.alchemia.eldritch_minor.page"
+    },
+    {
+      "type": "recipe",
+      "recipe": "alchemia:void_seed"
     }
   ],
+  "round": true,
   "row": 0,
-  "shape": "special"
+  "special": true,
+  "texture": "alchemia:textures/gui/research_icon/eldritch_minor.png"
 }

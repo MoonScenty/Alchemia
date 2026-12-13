@@ -9,7 +9,7 @@
     "alchemia:tutamen": 16
   },
   "instability": 6,
-  "research": "alchemia:runic_special",
+  "research": "alchemia:runic_charged",
   "result": {
     "count": 1,
     "id": "alchemia:charged_runic_ring"

@@ -4,34 +4,42 @@ import java.util.List;
 import java.util.Optional;
 
 import com.mojang.serialization.Codec;
+import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 
+import me.moonscenty.alchemia.aspect.Aspect;
 import me.moonscenty.alchemia.aspect.AspectList;
+import me.moonscenty.alchemia.player.PlayerKnowledge;
+import me.moonscenty.alchemia.registry.ModAspects;
 import net.minecraft.core.Holder;
+import net.minecraft.core.HolderSet;
+import net.minecraft.core.RegistryCodecs;
 import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.block.Block;
 
+// original's ResearchItem
 public record ResearchEntry(
         ResourceKey<ResearchCategory> category,
         AspectList requirements,
         int column,
         int row,
         Holder<Item> icon,
+        Optional<ResourceLocation> texture,
         List<ResourceLocation> parents,
-        List<ResearchPage> pages,
-        boolean autoUnlock,
-        NodeShape shape,
-        int complexity,
-        boolean hidden,
-        int warp,
-        List<ResourceLocation> siblings,
-        List<ResourceLocation> clues,
         List<ResourceLocation> hiddenParents,
-        boolean secondary) {
+        List<ResourceLocation> siblings,
+        List<ResearchPage> pages,
+        int complexity,
+        int warp,
+        Flags flags,
+        Triggers triggers) {
 
     public static final Codec<ResearchEntry> CODEC = RecordCodecBuilder.create(instance -> instance.group(
             ResourceKey.codec(ModResearch.CATEGORY_KEY).fieldOf("category").forGetter(ResearchEntry::category),
@@ -39,21 +47,67 @@ public record ResearchEntry(
             Codec.INT.fieldOf("column").forGetter(ResearchEntry::column),
             Codec.INT.fieldOf("row").forGetter(ResearchEntry::row),
             BuiltInRegistries.ITEM.holderByNameCodec().fieldOf("icon").forGetter(ResearchEntry::icon),
+            ResourceLocation.CODEC.optionalFieldOf("texture").forGetter(ResearchEntry::texture),
             ResourceLocation.CODEC.listOf().optionalFieldOf("parents", List.of()).forGetter(ResearchEntry::parents),
-            ResearchPage.CODEC.listOf().optionalFieldOf("pages", List.of()).forGetter(ResearchEntry::pages),
-            Codec.BOOL.optionalFieldOf("auto_unlock", false).forGetter(ResearchEntry::autoUnlock),
-            NodeShape.CODEC.optionalFieldOf("shape", NodeShape.PLAIN).forGetter(ResearchEntry::shape),
-            Codec.intRange(1, 3).optionalFieldOf("complexity", 1).forGetter(ResearchEntry::complexity),
-            Codec.BOOL.optionalFieldOf("hidden", false).forGetter(ResearchEntry::hidden),
-            Codec.intRange(0, 100).optionalFieldOf("warp", 0).forGetter(ResearchEntry::warp),
-            ResourceLocation.CODEC.listOf().optionalFieldOf("siblings", List.of()).forGetter(ResearchEntry::siblings),
-            ResourceLocation.CODEC.listOf().optionalFieldOf("clues", List.of()).forGetter(ResearchEntry::clues),
             ResourceLocation.CODEC.listOf().optionalFieldOf("hidden_parents", List.of())
                     .forGetter(ResearchEntry::hiddenParents),
-            Codec.BOOL.optionalFieldOf("secondary", false).forGetter(ResearchEntry::secondary))
+            ResourceLocation.CODEC.listOf().optionalFieldOf("siblings", List.of()).forGetter(ResearchEntry::siblings),
+            ResearchPage.CODEC.listOf().optionalFieldOf("pages", List.of()).forGetter(ResearchEntry::pages),
+            Codec.intRange(0, 3).optionalFieldOf("complexity", 1).forGetter(ResearchEntry::complexity),
+            Codec.intRange(0, 100).optionalFieldOf("warp", 0).forGetter(ResearchEntry::warp),
+            Flags.CODEC.forGetter(ResearchEntry::flags),
+            Triggers.CODEC.optionalFieldOf("triggers", Triggers.NONE).forGetter(ResearchEntry::triggers))
             .apply(instance, ResearchEntry::new));
 
-    // original's: secondary research is bought with levels, the root of what it asks
+    public record Flags(boolean autoUnlock, boolean round, boolean special, boolean secondary, boolean concealed,
+            boolean hidden, boolean lost) {
+        public static final Flags NONE = new Flags(false, false, false, false, false, false, false);
+        public static final MapCodec<Flags> CODEC = RecordCodecBuilder.mapCodec(instance -> instance.group(
+                Codec.BOOL.optionalFieldOf("auto_unlock", false).forGetter(Flags::autoUnlock),
+                Codec.BOOL.optionalFieldOf("round", false).forGetter(Flags::round),
+                Codec.BOOL.optionalFieldOf("special", false).forGetter(Flags::special),
+                Codec.BOOL.optionalFieldOf("secondary", false).forGetter(Flags::secondary),
+                Codec.BOOL.optionalFieldOf("concealed", false).forGetter(Flags::concealed),
+                Codec.BOOL.optionalFieldOf("hidden", false).forGetter(Flags::hidden),
+                Codec.BOOL.optionalFieldOf("lost", false).forGetter(Flags::lost))
+                .apply(instance, Flags::new));
+    }
+
+    // original's item, entity and aspect triggers: scanning one of them can turn up hidden or lost research
+    public record Triggers(HolderSet<Item> items, HolderSet<Block> blocks, HolderSet<EntityType<?>> entities,
+            List<Holder<Aspect>> aspects) {
+        public static final Triggers NONE = new Triggers(HolderSet.empty(), HolderSet.empty(), HolderSet.empty(),
+                List.of());
+        public static final Codec<Triggers> CODEC = RecordCodecBuilder.create(instance -> instance.group(
+                RegistryCodecs.homogeneousList(Registries.ITEM).optionalFieldOf("items", HolderSet.empty())
+                        .forGetter(Triggers::items),
+                RegistryCodecs.homogeneousList(Registries.BLOCK).optionalFieldOf("blocks", HolderSet.empty())
+                        .forGetter(Triggers::blocks),
+                RegistryCodecs.homogeneousList(Registries.ENTITY_TYPE).optionalFieldOf("entities", HolderSet.empty())
+                        .forGetter(Triggers::entities),
+                ModAspects.REGISTRY.holderByNameCodec().listOf().optionalFieldOf("aspects", List.of())
+                        .forGetter(Triggers::aspects))
+                .apply(instance, Triggers::new));
+
+        public boolean any() {
+            return items.size() > 0 || blocks.size() > 0 || entities.size() > 0 || !aspects.isEmpty();
+        }
+    }
+
+    public boolean autoUnlock() {
+        return flags.autoUnlock();
+    }
+
+    public boolean secondary() {
+        return flags.secondary();
+    }
+
+    // original's "@" keys: the mark that hidden or lost research has turned up
+    public static ResourceLocation found(ResourceLocation id) {
+        return ResourceLocation.fromNamespaceAndPath(id.getNamespace(), "found/" + id.getPath());
+    }
+
+    // original: a solved note is worth the root of what it asks, in levels, when bought outright
     public int experience() {
         int total = requirements.total();
         return total > 0 ? Math.max(1, (int) Math.sqrt(total)) : 0;
@@ -75,31 +129,32 @@ public record ResearchEntry(
         return Component.translatable("research." + id.getNamespace() + "." + id.getPath() + ".description");
     }
 
-    // hidden entries show once everything they wait on is met; with nothing to wait on, only once given
-    public boolean isShownTo(me.moonscenty.alchemia.player.PlayerKnowledge knowledge, ResourceLocation id) {
-        return knowledge.hasResearch(id) || !hidden || !onlyGiven() && isAvailableTo(knowledge);
+    public boolean isFound(PlayerKnowledge knowledge, ResourceLocation id) {
+        return knowledge.hasResearch(found(id));
     }
 
-    public boolean onlyGiven() {
-        return hidden && parents.isEmpty() && hiddenParents.isEmpty() && clues.isEmpty();
+    // original's research browser
+    public boolean isShownTo(PlayerKnowledge knowledge, ResourceLocation id) {
+        if (knowledge.hasResearch(id) || isFound(knowledge, id)) {
+            return true;
+        }
+        return !flags.lost() && !flags.hidden() && (!flags.concealed() || isAvailableTo(knowledge));
     }
 
-    public boolean isAvailableTo(me.moonscenty.alchemia.player.PlayerKnowledge knowledge) {
-        return parentsKnown(knowledge) && cluesMet(knowledge);
+    // original's lines run only to research that could be shown for its own sake
+    public boolean leadsTo(PlayerKnowledge knowledge, ResourceLocation id) {
+        return !flags.lost() && (!flags.hidden() || isFound(knowledge, id))
+                && (!flags.concealed() || isAvailableTo(knowledge));
     }
 
-    public boolean parentsKnown(me.moonscenty.alchemia.player.PlayerKnowledge knowledge) {
+    public boolean isAvailableTo(PlayerKnowledge knowledge) {
         return parents.stream().allMatch(knowledge::hasResearch)
                 && hiddenParents.stream().allMatch(knowledge::hasResearch);
     }
 
-    public boolean cluesMet(me.moonscenty.alchemia.player.PlayerKnowledge knowledge) {
-        return clues.stream().allMatch(clue -> Clues.met(knowledge, clue));
-    }
-
-    public Optional<AspectList> missingFor(java.util.function.Predicate<Holder<me.moonscenty.alchemia.aspect.Aspect>> knows) {
+    public Optional<AspectList> missingFor(java.util.function.Predicate<Holder<Aspect>> knows) {
         AspectList missing = AspectList.EMPTY;
-        for (Holder<me.moonscenty.alchemia.aspect.Aspect> aspect : requirements.sortedByName()) {
+        for (Holder<Aspect> aspect : requirements.sortedByName()) {
             if (!knows.test(aspect)) {
                 missing = missing.add(aspect, requirements.get(aspect));
             }

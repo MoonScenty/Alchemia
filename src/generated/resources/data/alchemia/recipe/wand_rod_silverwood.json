@@ -13,7 +13,7 @@
     "alchemia:terra": 9
   },
   "instability": 5,
-  "research": "alchemia:wand_rods",
+  "research": "alchemia:rod_silverwood",
   "result": {
     "count": 1,
     "id": "alchemia:wand_rod_silverwood"

@@ -1,0 +1,24 @@
+{
+  "category": "alchemia:alchemy",
+  "column": -2,
+  "concealed": true,
+  "icon": "alchemia:iron_cluster",
+  "pages": [
+    {
+      "type": "text",
+      "key": "research.alchemia.pure_iron.page"
+    },
+    {
+      "type": "recipe",
+      "recipe": "alchemia:iron_cluster_from_ore"
+    }
+  ],
+  "parents": [
+    "alchemia:thaumium"
+  ],
+  "requirements": {
+    "alchemia:metallum": 3,
+    "alchemia:ordo": 3
+  },
+  "row": 5
+}

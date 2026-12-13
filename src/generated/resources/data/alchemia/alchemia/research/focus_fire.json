@@ -1,6 +1,6 @@
 {
   "category": "alchemia:thaumaturgy",
-  "column": 3,
+  "column": 2,
   "icon": "alchemia:focus_fire",
   "pages": [
     {
@@ -13,13 +13,11 @@
     }
   ],
   "parents": [
-    "alchemia:wand"
+    "alchemia:basic_thaumaturgy"
   ],
   "requirements": {
-    "alchemia:aer": 3,
-    "alchemia:ignis": 6,
-    "alchemia:potentia": 3
+    "alchemia:ignis": 3,
+    "alchemia:praecantatio": 3
   },
-  "row": 7,
-  "shape": "major"
+  "row": -2
 }

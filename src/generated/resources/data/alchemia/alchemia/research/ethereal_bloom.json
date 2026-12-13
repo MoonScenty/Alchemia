@@ -1,10 +1,8 @@
 {
   "category": "alchemia:alchemy",
-  "clues": [
-    "alchemia:vitium"
-  ],
-  "column": -4,
+  "column": -2,
   "complexity": 2,
+  "concealed": true,
   "hidden": true,
   "icon": "alchemia:ethereal_bloom",
   "pages": [
@@ -18,13 +16,18 @@
     }
   ],
   "parents": [
-    "alchemia:alchemical_manufacture"
+    "alchemia:crucible"
   ],
   "requirements": {
     "alchemia:herba": 6,
-    "alchemia:lux": 1,
-    "alchemia:victus": 3,
+    "alchemia:praecantatio": 1,
+    "alchemia:sano": 3,
     "alchemia:vitium": 6
   },
-  "row": 2
+  "row": -3,
+  "triggers": {
+    "aspects": [
+      "alchemia:vitium"
+    ]
+  }
 }

@@ -1,11 +1,12 @@
 {
   "category": "alchemia:thaumaturgy",
-  "clues": [
-    "alchemia:clue/bat"
-  ],
-  "column": 1,
+  "column": 3,
   "complexity": 2,
   "hidden": true,
+  "hidden_parents": [
+    "alchemia:focus_fire",
+    "alchemia:infusion"
+  ],
   "icon": "alchemia:focus_hellbat",
   "pages": [
     {
@@ -17,16 +18,18 @@
       "recipe": "alchemia:focus_hellbat"
     }
   ],
-  "parents": [
-    "alchemia:focus_fire",
-    "alchemia:infusion"
-  ],
   "requirements": {
     "alchemia:bestia": 6,
     "alchemia:ignis": 3,
-    "alchemia:motus": 3,
-    "alchemia:potentia": 3
+    "alchemia:iter": 3,
+    "alchemia:praecantatio": 3
   },
-  "row": 7,
+  "row": -7,
+  "triggers": {
+    "aspects": [
+      "alchemia:ignis"
+    ],
+    "entities": "alchemia:firebat"
+  },
   "warp": 2
 }

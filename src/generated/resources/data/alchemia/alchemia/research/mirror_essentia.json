@@ -1,7 +1,8 @@
 {
   "category": "alchemia:artifice",
-  "column": 0,
+  "column": -1,
   "complexity": 2,
+  "concealed": true,
   "icon": "alchemia:mirror_essentia",
   "pages": [
     {
@@ -19,8 +20,8 @@
   "requirements": {
     "alchemia:alienis": 3,
     "alchemia:aqua": 3,
-    "alchemia:motus": 6,
-    "alchemia:potentia": 3
+    "alchemia:iter": 6,
+    "alchemia:praecantatio": 3
   },
   "row": 10,
   "secondary": true

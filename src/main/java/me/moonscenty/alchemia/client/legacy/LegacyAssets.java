@@ -182,7 +182,7 @@ public final class LegacyAssets {
         all.add(item("scribing_tools", "inkwell"));
         all.add(LegacyAsset.of("textures/misc/script.png").four("textures/misc/script.png"));
 
-        String[] branches = {"basics", "thaumaturgy", "alchemy", "artifice", "eldritch"};
+        String[] branches = {"basics", "thaumaturgy", "alchemy", "artifice", "golemancy", "eldritch"};
         for (String branch : branches) {
             all.add(LegacyAsset.of("textures/gui/research_background/" + branch + ".png")
                     .four(branch.equals("eldritch") ? "textures/gui/gui_researchbackeldritch.png"
@@ -207,10 +207,27 @@ public final class LegacyAssets {
         all.add(LegacyAsset.of("textures/gui/research_category/basics.png")
                 .four("textures/items/thaumonomiconcheat.png"));
         String[][] tabs = {{"thaumaturgy", "r_thaumaturgy"}, {"alchemy", "r_crucible"}, {"artifice", "r_artifice"},
-                {"eldritch", "r_eldritch"}};
+                {"golemancy", "r_golemancy"}, {"eldritch", "r_eldritch"}};
         for (String[] tab : tabs) {
             all.add(LegacyAsset.of("textures/gui/research_category/" + tab[0] + ".png")
                     .four("textures/misc/" + tab[1] + ".png"));
+        }
+        // research drawn with a picture of its own rather than an item
+        String[][] icons = {{"aspects", "misc/r_aspects"}, {"pech", "misc/r_pech"}, {"nodes", "misc/r_nodes"},
+                {"warp", "misc/r_warp"}, {"enchant", "misc/r_enchant"}, {"node_tapper1", "misc/r_nodetap1"},
+                {"node_preserve", "misc/r_nodepreserve"}, {"node_tapper2", "misc/r_nodetap2"},
+                {"researcher1", "misc/r_researcher1"}, {"researcher2", "misc/r_researcher2"},
+                {"eldritch_minor", "misc/r_eldritchminor"}, {"eldritch_major", "misc/r_eldritchmajor"},
+                {"enter_outer", "misc/r_outer"}, {"outer_rev", "misc/r_outerrev"},
+                {"infernal_furnace", "misc/r_infernalfurnace"}, {"runic_augmentation", "misc/r_runicupg"},
+                {"infusion_enchantment", "misc/r_enchant"}, {"mask_grinning_devil", "misc/r_mask0"},
+                {"mask_angry_ghost", "misc/r_mask1"}, {"mask_sipping_fiend", "misc/r_mask2"},
+                {"alchemical_duplication", "misc/r_alchmult"}, {"alchemical_manufacture", "misc/r_alchman"},
+                {"entropic_processing", "misc/r_alchent"}, {"thaumatorium", "blocks/alchemyblock"},
+                {"vamp_bat", "foci/vampirebats"}};
+        for (String[] icon : icons) {
+            all.add(LegacyAsset.of("textures/gui/research_icon/" + icon[0] + ".png")
+                    .four("textures/" + icon[1] + ".png"));
         }
     }
 

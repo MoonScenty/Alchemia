@@ -1,0 +1,27 @@
+{
+  "category": "alchemia:artifice",
+  "column": 2,
+  "complexity": 2,
+  "concealed": true,
+  "icon": "alchemia:kinetic_runic_girdle",
+  "pages": [
+    {
+      "type": "text",
+      "key": "research.alchemia.runic_kinetic.page"
+    },
+    {
+      "type": "recipe",
+      "recipe": "alchemia:kinetic_runic_girdle"
+    }
+  ],
+  "parents": [
+    "alchemia:runic_armor"
+  ],
+  "requirements": {
+    "alchemia:aer": 6,
+    "alchemia:praecantatio": 3,
+    "alchemia:tutamen": 3
+  },
+  "row": 5,
+  "secondary": true
+}

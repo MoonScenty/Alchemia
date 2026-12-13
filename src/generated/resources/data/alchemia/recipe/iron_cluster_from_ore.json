@@ -7,7 +7,7 @@
   "catalyst": {
     "tag": "c:ores/iron"
   },
-  "research": "alchemia:pure_metal",
+  "research": "alchemia:pure_iron",
   "result": {
     "count": 1,
     "id": "alchemia:iron_cluster"

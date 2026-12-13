@@ -51,7 +51,7 @@ public class InfusionTests {
     private static Player scholar(GameTestHelper helper) {
         Player player = helper.makeMockPlayer(GameType.SURVIVAL);
         player.setData(ModAttachments.KNOWLEDGE,
-                PlayerKnowledge.of(player).withResearch(Alchemia.id("wand_rods"))
+                PlayerKnowledge.of(player).withResearch(Alchemia.id("rod_obsidian"))
                         .withResearch(Alchemia.id("infusion")));
         return player;
     }
@@ -355,7 +355,7 @@ public class InfusionTests {
                 (InfusionMatrixBlockEntity) helper.getLevel().getBlockEntity(helper.absolutePos(MATRIX));
         Player player = helper.makeMockPlayer(GameType.SURVIVAL);
         player.setData(ModAttachments.KNOWLEDGE,
-                PlayerKnowledge.of(player).withResearch(Alchemia.id("wand_cap_thaumium"))
+                PlayerKnowledge.of(player).withResearch(Alchemia.id("cap_thaumium"))
                         .withResearch(Alchemia.id("infusion")));
         matrix.wake(player, wand());
         helper.assertValueEqual(matrix.wake(player, wand()), InfusionMatrixBlockEntity.Woken.STARTED,

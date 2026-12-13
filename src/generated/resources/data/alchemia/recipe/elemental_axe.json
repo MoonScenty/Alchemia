@@ -8,7 +8,7 @@
     "alchemia:herba": 8
   },
   "instability": 1,
-  "research": "alchemia:elemental_tools",
+  "research": "alchemia:elemental_axe",
   "result": {
     "count": 1,
     "id": "alchemia:elemental_axe"

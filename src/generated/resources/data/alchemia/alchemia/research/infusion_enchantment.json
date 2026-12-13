@@ -1,8 +1,9 @@
 {
-  "category": "alchemia:thaumaturgy",
-  "column": 9,
+  "category": "alchemia:artifice",
+  "column": -6,
   "complexity": 3,
-  "icon": "minecraft:enchanted_book",
+  "concealed": true,
+  "icon": "minecraft:air",
   "pages": [
     {
       "type": "text",
@@ -106,7 +107,7 @@
     }
   ],
   "parents": [
-    "alchemia:brain_jar"
+    "alchemia:jar_brain"
   ],
   "requirements": {
     "alchemia:cognitio": 3,
@@ -115,5 +116,6 @@
     "alchemia:telum": 3,
     "alchemia:tutamen": 3
   },
-  "row": 2
+  "row": 11,
+  "texture": "alchemia:textures/gui/research_icon/infusion_enchantment.png"
 }

@@ -1,7 +1,8 @@
 {
   "category": "alchemia:thaumaturgy",
-  "column": 7,
+  "column": 0,
   "complexity": 3,
+  "concealed": true,
   "icon": "alchemia:primal_charm",
   "pages": [
     {
@@ -14,13 +15,13 @@
     }
   ],
   "parents": [
-    "alchemia:wand_rods"
+    "alchemia:rod_silverwood"
   ],
   "requirements": {
+    "alchemia:arbor": 6,
     "alchemia:fabrico": 6,
-    "alchemia:herba": 6,
     "alchemia:instrumentum": 6,
-    "alchemia:potentia": 9
+    "alchemia:praecantatio": 9
   },
-  "row": 5
+  "row": 4
 }

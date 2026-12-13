@@ -9,7 +9,7 @@
     "alchemia:sensus": 10
   },
   "instability": 4,
-  "research": "alchemia:brain_jar",
+  "research": "alchemia:jar_brain",
   "result": {
     "count": 1,
     "id": "alchemia:brain_jar"

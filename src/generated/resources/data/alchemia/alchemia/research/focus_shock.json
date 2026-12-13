@@ -1,6 +1,7 @@
 {
   "category": "alchemia:thaumaturgy",
-  "column": 4,
+  "column": 3,
+  "concealed": true,
   "icon": "alchemia:focus_shock",
   "pages": [
     {
@@ -16,9 +17,10 @@
     "alchemia:focus_fire"
   ],
   "requirements": {
-    "alchemia:aer": 6,
-    "alchemia:ignis": 3,
-    "alchemia:potentia": 3
+    "alchemia:aer": 3,
+    "alchemia:potentia": 6,
+    "alchemia:praecantatio": 3
   },
-  "row": 6
+  "row": -5,
+  "secondary": true
 }

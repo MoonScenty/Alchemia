@@ -2,13 +2,15 @@
   "auto_unlock": true,
   "category": "alchemia:basics",
   "column": 0,
-  "icon": "minecraft:ender_pearl",
+  "complexity": 0,
+  "icon": "minecraft:air",
   "pages": [
     {
       "type": "text",
       "key": "research.alchemia.warp.page"
     }
   ],
+  "round": true,
   "row": 2,
-  "shape": "major"
+  "texture": "alchemia:textures/gui/research_icon/warp.png"
 }

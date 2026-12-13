@@ -10,7 +10,7 @@
     "alchemia:vacuos": 18
   },
   "instability": 8,
-  "research": "alchemia:void_metal",
+  "research": "alchemia:cap_void",
   "result": {
     "count": 1,
     "id": "alchemia:wand_cap_void"

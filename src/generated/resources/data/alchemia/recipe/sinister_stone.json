@@ -10,7 +10,7 @@
     "alchemia:tenebrae": 8
   },
   "instability": 5,
-  "research": "alchemia:sinister_stone",
+  "research": "alchemia:sin_stone",
   "result": {
     "count": 1,
     "id": "alchemia:sinister_stone"

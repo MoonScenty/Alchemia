@@ -1,0 +1,25 @@
+{
+  "category": "alchemia:artifice",
+  "column": 6,
+  "icon": "alchemia:barrier_stone",
+  "pages": [
+    {
+      "type": "text",
+      "key": "research.alchemia.pave_ward.page"
+    },
+    {
+      "type": "recipe",
+      "recipe": "alchemia:barrier_stone"
+    }
+  ],
+  "parents": [
+    "alchemia:arcane_stone"
+  ],
+  "requirements": {
+    "alchemia:bestia": 3,
+    "alchemia:motus": 3,
+    "alchemia:vinculum": 3
+  },
+  "row": -4,
+  "secondary": true
+}

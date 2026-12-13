@@ -12,11 +12,9 @@ import me.moonscenty.alchemia.player.ModAttachments;
 import me.moonscenty.alchemia.player.PlayerKnowledge;
 import me.moonscenty.alchemia.registry.ModDataComponents;
 import me.moonscenty.alchemia.registry.ModItems;
-import me.moonscenty.alchemia.research.Clues;
 import me.moonscenty.alchemia.research.ModResearch;
 import me.moonscenty.alchemia.research.NoteGeneration;
 import me.moonscenty.alchemia.research.NoteRequests;
-import me.moonscenty.alchemia.research.RecipeGates;
 import me.moonscenty.alchemia.research.ResearchCategory;
 import me.moonscenty.alchemia.research.ResearchEntry;
 import me.moonscenty.alchemia.research.ResearchNote;
@@ -92,7 +90,7 @@ public class ResearchRuleTests {
     @GameTest(template = TEMPLATE)
     public static void theOriginalsStartingResearchIsKnownAtOnce(GameTestHelper helper) {
         PlayerKnowledge start = StartingResearch.fold(PlayerKnowledge.of(reader(helper)), entries(helper));
-        for (String id : new String[] {"crucible", "warp", "arcane_stone", "enchanted_fabric"}) {
+        for (String id : new String[] {"crucible", "warp", "arcane_stone", "basic_thaumaturgy"}) {
             helper.assertTrue(start.hasResearch(Alchemia.id(id)), id + " should be known from the start");
         }
         helper.succeed();
@@ -109,12 +107,12 @@ public class ResearchRuleTests {
 
     @GameTest(template = TEMPLATE)
     public static void theSimplestNotesAreNeverTorn(GameTestHelper helper) {
-        ResearchEntry amber = entries(helper).get(Alchemia.id("amber"));
-        helper.assertValueEqual(amber.complexity(), 1, "amber is the simplest kind");
+        ResearchEntry amber = entries(helper).get(Alchemia.id("focus_fire"));
+        helper.assertValueEqual(amber.complexity(), 1, "the fire focus is the simplest kind");
         Set<Integer> sizes = new HashSet<>();
         RandomSource random = RandomSource.create(1L);
         for (int i = 0; i < 20; i++) {
-            sizes.add(NoteGeneration.draw(Alchemia.id("amber"), amber, random).cells().size());
+            sizes.add(NoteGeneration.draw(Alchemia.id("focus_fire"), amber, random).cells().size());
         }
         helper.assertValueEqual(sizes.size(), 1, "every board should be whole");
         helper.succeed();
@@ -138,17 +136,6 @@ public class ResearchRuleTests {
     public static void carriedThingsSpareTheAuraOnlyOnceLearned(GameTestHelper helper) {
         helper.assertFalse(AuraHandler.spares(reader(helper)), "not at first");
         helper.assertTrue(AuraHandler.spares(reader(helper, "aura_preserve")), "but after the aura preserver");
-        helper.succeed();
-    }
-
-    @GameTest(template = TEMPLATE)
-    public static void theOldPedestalsWantTheirStoneSeen(GameTestHelper helper) {
-        var research = java.util.Optional.of(Alchemia.id("infusion"));
-        PlayerKnowledge infused = PlayerKnowledge.of(reader(helper, "infusion"));
-        helper.assertFalse(RecipeGates.known(infused, Alchemia.id("ancient_pedestal"), research),
-                "infusion alone is not enough");
-        helper.assertTrue(RecipeGates.known(infused.withResearch(Clues.ANCIENT_STONE), Alchemia.id("ancient_pedestal"),
-                research), "with ancient stone seen it is");
         helper.succeed();
     }
 

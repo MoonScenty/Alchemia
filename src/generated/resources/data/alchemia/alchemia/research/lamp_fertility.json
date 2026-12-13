@@ -1,0 +1,33 @@
+{
+  "category": "alchemia:artifice",
+  "column": -2,
+  "complexity": 2,
+  "hidden": true,
+  "icon": "alchemia:fertility_lamp",
+  "pages": [
+    {
+      "type": "text",
+      "key": "research.alchemia.lamp_fertility.page"
+    },
+    {
+      "type": "recipe",
+      "recipe": "alchemia:fertility_lamp"
+    }
+  ],
+  "parents": [
+    "alchemia:arcane_lamp",
+    "alchemia:infusion"
+  ],
+  "requirements": {
+    "alchemia:bestia": 6,
+    "alchemia:lux": 3,
+    "alchemia:victus": 6
+  },
+  "row": 3,
+  "triggers": {
+    "aspects": [
+      "alchemia:lux",
+      "alchemia:victus"
+    ]
+  }
+}

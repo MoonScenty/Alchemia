@@ -1,0 +1,23 @@
+{
+  "auto_unlock": true,
+  "category": "alchemia:basics",
+  "column": -2,
+  "complexity": 0,
+  "icon": "alchemia:greatwood_sapling",
+  "pages": [
+    {
+      "type": "text",
+      "key": "research.alchemia.plants.page"
+    },
+    {
+      "type": "recipe",
+      "recipe": "alchemia:greatwood_planks"
+    },
+    {
+      "type": "recipe",
+      "recipe": "alchemia:silverwood_planks"
+    }
+  ],
+  "round": true,
+  "row": -4
+}

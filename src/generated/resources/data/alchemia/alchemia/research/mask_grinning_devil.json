@@ -1,0 +1,28 @@
+{
+  "category": "alchemia:artifice",
+  "column": -10,
+  "complexity": 2,
+  "concealed": true,
+  "icon": "minecraft:air",
+  "pages": [
+    {
+      "type": "text",
+      "key": "research.alchemia.mask_grinning_devil.page"
+    },
+    {
+      "type": "recipe",
+      "recipe": "alchemia:mask_grinning_devil"
+    }
+  ],
+  "parents": [
+    "alchemia:armor_fortress"
+  ],
+  "requirements": {
+    "alchemia:cognitio": 5,
+    "alchemia:sano": 5,
+    "alchemia:tutamen": 3
+  },
+  "row": 8,
+  "secondary": true,
+  "texture": "alchemia:textures/gui/research_icon/mask_grinning_devil.png"
+}

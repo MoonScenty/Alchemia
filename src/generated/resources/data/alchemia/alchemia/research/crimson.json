@@ -1,6 +1,7 @@
 {
-  "category": "alchemia:eldritch",
+  "category": "alchemia:basics",
   "column": 0,
+  "complexity": 0,
   "hidden": true,
   "icon": "alchemia:crimson_rites",
   "pages": [
@@ -9,10 +10,8 @@
       "key": "research.alchemia.crimson.page"
     }
   ],
-  "row": 2,
-  "shape": "special",
-  "siblings": [
-    "alchemia:eldritch_minor"
-  ],
+  "round": true,
+  "row": 4,
+  "special": true,
   "warp": 3
 }

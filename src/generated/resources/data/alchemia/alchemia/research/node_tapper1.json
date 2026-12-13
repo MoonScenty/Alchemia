@@ -1,8 +1,8 @@
 {
-  "category": "alchemia:thaumaturgy",
-  "column": 4,
+  "category": "alchemia:basics",
+  "column": -4,
   "complexity": 2,
-  "icon": "alchemia:wand",
+  "icon": "minecraft:air",
   "pages": [
     {
       "type": "text",
@@ -10,7 +10,7 @@
     }
   ],
   "parents": [
-    "alchemia:wand"
+    "alchemia:nodes"
   ],
   "requirements": {
     "alchemia:auram": 3,
@@ -18,6 +18,7 @@
     "alchemia:permutatio": 3,
     "alchemia:praecantatio": 3
   },
-  "row": 0,
-  "shape": "major"
+  "round": true,
+  "row": 1,
+  "texture": "alchemia:textures/gui/research_icon/node_tapper1.png"
 }

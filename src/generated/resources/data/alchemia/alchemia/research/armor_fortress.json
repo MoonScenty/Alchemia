@@ -1,0 +1,40 @@
+{
+  "category": "alchemia:artifice",
+  "column": -8,
+  "complexity": 2,
+  "hidden": true,
+  "icon": "alchemia:fortress_helm",
+  "pages": [
+    {
+      "type": "text",
+      "key": "research.alchemia.armor_fortress.page"
+    },
+    {
+      "type": "recipe",
+      "recipe": "alchemia:fortress_helm"
+    },
+    {
+      "type": "recipe",
+      "recipe": "alchemia:fortress_chest"
+    },
+    {
+      "type": "recipe",
+      "recipe": "alchemia:fortress_legs"
+    }
+  ],
+  "parents": [
+    "alchemia:thaumium",
+    "alchemia:infusion_enchantment"
+  ],
+  "requirements": {
+    "alchemia:fabrico": 5,
+    "alchemia:metallum": 3,
+    "alchemia:tutamen": 5
+  },
+  "row": 9,
+  "triggers": {
+    "aspects": [
+      "alchemia:tutamen"
+    ]
+  }
+}

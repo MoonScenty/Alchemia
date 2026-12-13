@@ -7,7 +7,7 @@
   "catalyst": {
     "tag": "c:ingots/iron"
   },
-  "research": "alchemia:metallurgy",
+  "research": "alchemia:thaumium",
   "result": {
     "count": 1,
     "id": "alchemia:thaumium_ingot"

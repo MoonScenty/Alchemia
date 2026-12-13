@@ -2,6 +2,7 @@
   "category": "alchemia:artifice",
   "column": -3,
   "complexity": 2,
+  "concealed": true,
   "icon": "alchemia:arcane_bore",
   "pages": [
     {
@@ -25,7 +26,7 @@
     "alchemia:instrumentum": 3,
     "alchemia:machina": 3,
     "alchemia:motus": 3,
-    "alchemia:terra": 6
+    "alchemia:perfodio": 6
   },
   "row": 8
 }

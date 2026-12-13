@@ -1,0 +1,27 @@
+{
+  "category": "alchemia:artifice",
+  "column": -7,
+  "complexity": 2,
+  "concealed": true,
+  "icon": "alchemia:elemental_axe",
+  "pages": [
+    {
+      "type": "text",
+      "key": "research.alchemia.elemental_axe.page"
+    },
+    {
+      "type": "recipe",
+      "recipe": "alchemia:elemental_axe"
+    }
+  ],
+  "parents": [
+    "alchemia:thaumium",
+    "alchemia:infusion"
+  ],
+  "requirements": {
+    "alchemia:aqua": 3,
+    "alchemia:instrumentum": 3,
+    "alchemia:motus": 3
+  },
+  "row": 4
+}

@@ -7,7 +7,7 @@
   "catalyst": {
     "tag": "c:ores/gold"
   },
-  "research": "alchemia:pure_metal",
+  "research": "alchemia:pure_gold",
   "result": {
     "count": 1,
     "id": "alchemia:gold_cluster"

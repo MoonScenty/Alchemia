@@ -1,9 +1,6 @@
 {
   "category": "alchemia:artifice",
-  "clues": [
-    "alchemia:lux"
-  ],
-  "column": 0,
+  "column": -3,
   "icon": "alchemia:arcane_lamp",
   "pages": [
     {
@@ -16,7 +13,6 @@
     }
   ],
   "parents": [
-    "alchemia:primal_charm",
     "alchemia:nitor"
   ],
   "requirements": {
@@ -24,6 +20,6 @@
     "alchemia:sensus": 3,
     "alchemia:tenebrae": 3
   },
-  "row": -1,
+  "row": 1,
   "secondary": true
 }

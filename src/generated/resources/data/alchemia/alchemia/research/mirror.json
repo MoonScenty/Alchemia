@@ -1,8 +1,5 @@
 {
   "category": "alchemia:artifice",
-  "clues": [
-    "alchemia:clue/teleport"
-  ],
   "column": -1,
   "complexity": 2,
   "hidden": true,
@@ -22,9 +19,21 @@
   ],
   "requirements": {
     "alchemia:alienis": 3,
-    "alchemia:motus": 6,
+    "alchemia:iter": 6,
     "alchemia:tenebrae": 3,
     "alchemia:vitreus": 3
   },
-  "row": 9
+  "row": 8,
+  "triggers": {
+    "blocks": [
+      "minecraft:nether_portal",
+      "minecraft:end_portal",
+      "minecraft:end_portal_frame"
+    ],
+    "entities": "minecraft:enderman",
+    "items": [
+      "minecraft:ender_pearl",
+      "minecraft:end_portal_frame"
+    ]
+  }
 }

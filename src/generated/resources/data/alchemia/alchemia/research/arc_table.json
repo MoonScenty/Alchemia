@@ -1,0 +1,28 @@
+{
+  "auto_unlock": true,
+  "category": "alchemia:artifice",
+  "column": -1,
+  "complexity": 0,
+  "icon": "alchemia:arcane_workbench",
+  "pages": [
+    {
+      "type": "text",
+      "key": "research.alchemia.arc_table.page"
+    },
+    {
+      "type": "construct",
+      "blocks": [
+        "alchemia:wand",
+        "alchemia:wooden_table"
+      ],
+      "deep": 1,
+      "tall": 2,
+      "wide": 1
+    }
+  ],
+  "parents": [
+    "alchemia:table"
+  ],
+  "round": true,
+  "row": -3
+}

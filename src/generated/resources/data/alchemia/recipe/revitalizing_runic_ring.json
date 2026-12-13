@@ -10,7 +10,7 @@
     "alchemia:tutamen": 16
   },
   "instability": 6,
-  "research": "alchemia:runic_special",
+  "research": "alchemia:runic_healing",
   "result": {
     "count": 1,
     "id": "alchemia:revitalizing_runic_ring"

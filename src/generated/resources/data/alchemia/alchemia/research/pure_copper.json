@@ -1,0 +1,26 @@
+{
+  "category": "alchemia:alchemy",
+  "column": -4,
+  "concealed": true,
+  "icon": "alchemia:copper_cluster",
+  "pages": [
+    {
+      "type": "text",
+      "key": "research.alchemia.pure_copper.page"
+    },
+    {
+      "type": "recipe",
+      "recipe": "alchemia:copper_cluster_from_ore"
+    }
+  ],
+  "parents": [
+    "alchemia:pure_iron"
+  ],
+  "requirements": {
+    "alchemia:metallum": 3,
+    "alchemia:ordo": 2,
+    "alchemia:permutatio": 1
+  },
+  "row": 5,
+  "secondary": true
+}

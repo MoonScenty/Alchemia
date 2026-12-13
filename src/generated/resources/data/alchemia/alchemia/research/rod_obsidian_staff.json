@@ -1,0 +1,31 @@
+{
+  "category": "alchemia:thaumaturgy",
+  "column": -9,
+  "complexity": 2,
+  "concealed": true,
+  "hidden_parents": [
+    "alchemia:rod_greatwood_staff"
+  ],
+  "icon": "alchemia:wand_rod_obsidian_staff",
+  "pages": [
+    {
+      "type": "text",
+      "key": "research.alchemia.rod_obsidian_staff.page"
+    },
+    {
+      "type": "recipe",
+      "recipe": "alchemia:wand_rod_obsidian_staff"
+    }
+  ],
+  "parents": [
+    "alchemia:rod_obsidian"
+  ],
+  "requirements": {
+    "alchemia:ignis": 3,
+    "alchemia:instrumentum": 3,
+    "alchemia:praecantatio": 3,
+    "alchemia:terra": 6
+  },
+  "row": 2,
+  "secondary": true
+}

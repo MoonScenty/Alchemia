@@ -101,7 +101,7 @@ public class CultTests {
         Player player = helper.makeMockPlayer(GameType.SURVIVAL);
         var entry = helper.getLevel().registryAccess().registryOrThrow(ModResearch.ENTRY_KEY)
                 .get(CrimsonRitesItem.RESEARCH);
-        helper.assertTrue(entry != null && entry.hidden(), "the cult's research is hidden");
+        helper.assertTrue(entry != null && entry.flags().hidden(), "the cult's research is hidden");
         helper.assertFalse(NoteRequests.isReady(PlayerKnowledge.fresh(), CrimsonRitesItem.RESEARCH, entry),
                 "and no note can be written for it");
         player.setItemInHand(InteractionHand.MAIN_HAND, ModItems.CRIMSON_RITES.toStack());
@@ -109,8 +109,6 @@ public class CultTests {
         helper.assertTrue(PlayerKnowledge.of(player).hasResearch(CrimsonRitesItem.RESEARCH), "the reader knows it");
         helper.assertValueEqual(WarpData.of(player).of(WarpData.Kind.PERMANENT), 2, "and is marked for it");
         helper.assertValueEqual(WarpData.of(player).of(WarpData.Kind.STICKY), 1, "with a point that sticks");
-        helper.assertTrue(PlayerKnowledge.of(player).hasResearch(me.moonscenty.alchemia.Alchemia.id("eldritch_minor")),
-                "and the minor eldritch lore along with it");
         helper.assertTrue(player.getMainHandItem().is(ModItems.CRIMSON_RITES.get()), "and the book is still there");
         helper.succeed();
     }

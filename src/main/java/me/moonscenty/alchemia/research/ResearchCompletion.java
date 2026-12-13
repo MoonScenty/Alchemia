@@ -6,7 +6,6 @@ import me.moonscenty.alchemia.player.PlayerKnowledge;
 import me.moonscenty.alchemia.player.WarpData;
 import me.moonscenty.alchemia.player.WarpHandler;
 import net.minecraft.core.Registry;
-import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.player.Player;
@@ -82,7 +81,7 @@ public final class ResearchCompletion {
     private static boolean ready(Player player, ResourceLocation id) {
         PlayerKnowledge knowledge = PlayerKnowledge.of(player);
         return entries(player).getOptional(id)
-                .map(entry -> entry.parentsKnown(knowledge))
+                .map(entry -> entry.isAvailableTo(knowledge))
                 .orElse(false);
     }
 

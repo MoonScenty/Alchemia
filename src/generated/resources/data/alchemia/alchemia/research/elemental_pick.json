@@ -1,0 +1,27 @@
+{
+  "category": "alchemia:artifice",
+  "column": -7,
+  "complexity": 2,
+  "concealed": true,
+  "icon": "alchemia:elemental_pickaxe",
+  "pages": [
+    {
+      "type": "text",
+      "key": "research.alchemia.elemental_pick.page"
+    },
+    {
+      "type": "recipe",
+      "recipe": "alchemia:elemental_pickaxe"
+    }
+  ],
+  "parents": [
+    "alchemia:thaumium",
+    "alchemia:infusion"
+  ],
+  "requirements": {
+    "alchemia:ignis": 3,
+    "alchemia:instrumentum": 3,
+    "alchemia:sensus": 3
+  },
+  "row": 3
+}

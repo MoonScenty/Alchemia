@@ -19,7 +19,7 @@
     "T T",
     "PRP"
   ],
-  "research": "alchemia:tube_filter",
+  "research": "alchemia:centrifuge",
   "result": {
     "count": 1,
     "id": "alchemia:tube_buffer"

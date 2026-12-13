@@ -1,6 +1,6 @@
 {
   "category": "alchemia:thaumaturgy",
-  "column": 2,
+  "column": 4,
   "icon": "alchemia:focus_pouch",
   "pages": [
     {
@@ -13,12 +13,13 @@
     }
   ],
   "parents": [
-    "alchemia:wand"
+    "alchemia:focus_fire"
   ],
   "requirements": {
     "alchemia:instrumentum": 3,
+    "alchemia:praecantatio": 3,
     "alchemia:vacuos": 6
   },
-  "row": 0,
+  "row": -1,
   "secondary": true
 }

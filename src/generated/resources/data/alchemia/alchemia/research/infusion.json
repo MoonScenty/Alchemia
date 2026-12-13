@@ -1,7 +1,8 @@
 {
-  "category": "alchemia:thaumaturgy",
-  "column": 7,
+  "category": "alchemia:artifice",
+  "column": -4,
   "complexity": 2,
+  "concealed": true,
   "icon": "alchemia:infusion_matrix",
   "pages": [
     {
@@ -61,14 +62,12 @@
     }
   ],
   "parents": [
-    "alchemia:primal_charm",
-    "alchemia:distillation"
+    "alchemia:distil_essentia"
   ],
   "requirements": {
     "alchemia:fabrico": 6,
     "alchemia:machina": 3,
-    "alchemia:potentia": 6
+    "alchemia:praecantatio": 6
   },
-  "row": 2,
-  "shape": "major"
+  "row": 5
 }

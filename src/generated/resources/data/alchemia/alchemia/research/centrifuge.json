@@ -1,7 +1,8 @@
 {
   "category": "alchemia:alchemy",
-  "column": 5,
+  "column": 10,
   "complexity": 2,
+  "concealed": true,
   "icon": "alchemia:centrifuge",
   "pages": [
     {
@@ -11,6 +12,10 @@
     {
       "type": "recipe",
       "recipe": "alchemia:centrifuge"
+    },
+    {
+      "type": "recipe",
+      "recipe": "alchemia:tube_buffer"
     }
   ],
   "parents": [
@@ -18,9 +23,9 @@
   ],
   "requirements": {
     "alchemia:fabrico": 3,
+    "alchemia:perditio": 3,
     "alchemia:permutatio": 3,
-    "alchemia:potentia": 3,
-    "alchemia:vitium": 3
+    "alchemia:praecantatio": 3
   },
-  "row": 5
+  "row": 0
 }

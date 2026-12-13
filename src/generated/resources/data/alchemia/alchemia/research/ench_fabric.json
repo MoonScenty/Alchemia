@@ -1,0 +1,33 @@
+{
+  "category": "alchemia:artifice",
+  "column": 0,
+  "icon": "alchemia:enchanted_fabric",
+  "pages": [
+    {
+      "type": "text",
+      "key": "research.alchemia.ench_fabric.page"
+    },
+    {
+      "type": "recipe",
+      "recipe": "alchemia:enchanted_fabric"
+    },
+    {
+      "type": "recipe",
+      "recipe": "alchemia:cloth_chest"
+    },
+    {
+      "type": "recipe",
+      "recipe": "alchemia:cloth_legs"
+    },
+    {
+      "type": "recipe",
+      "recipe": "alchemia:cloth_boots"
+    }
+  ],
+  "requirements": {
+    "alchemia:pannus": 3,
+    "alchemia:praecantatio": 3
+  },
+  "row": 3,
+  "secondary": true
+}

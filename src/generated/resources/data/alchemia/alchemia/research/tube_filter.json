@@ -1,6 +1,8 @@
 {
   "category": "alchemia:alchemy",
-  "column": 3,
+  "column": 9,
+  "complexity": 2,
+  "concealed": true,
   "icon": "alchemia:tube_filter",
   "pages": [
     {
@@ -18,14 +20,6 @@
     {
       "type": "recipe",
       "recipe": "alchemia:tube_oneway"
-    },
-    {
-      "type": "recipe",
-      "recipe": "alchemia:tube_buffer"
-    },
-    {
-      "type": "recipe",
-      "recipe": "alchemia:alchemical_construct"
     }
   ],
   "parents": [
@@ -34,8 +28,9 @@
   "requirements": {
     "alchemia:aqua": 3,
     "alchemia:ordo": 3,
-    "alchemia:permutatio": 6
+    "alchemia:permutatio": 3,
+    "alchemia:praecantatio": 3
   },
-  "row": 6,
+  "row": 1,
   "secondary": true
 }

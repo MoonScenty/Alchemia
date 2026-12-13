@@ -1,7 +1,8 @@
 {
   "auto_unlock": true,
   "category": "alchemia:artifice",
-  "column": 3,
+  "column": 5,
+  "complexity": 0,
   "icon": "alchemia:arcane_stone",
   "pages": [
     {
@@ -17,5 +18,6 @@
       "recipe": "alchemia:arcane_stone_bricks_from_arcane_stone"
     }
   ],
-  "row": 2
+  "round": true,
+  "row": -2
 }

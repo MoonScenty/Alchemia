@@ -1,15 +1,12 @@
 {
   "category": "alchemia:alchemy",
-  "column": -3,
-  "icon": "minecraft:clay_ball",
+  "column": -5,
+  "concealed": true,
+  "icon": "minecraft:air",
   "pages": [
     {
       "type": "text",
       "key": "research.alchemia.alchemical_manufacture.page"
-    },
-    {
-      "type": "recipe",
-      "recipe": "alchemia:clay_ball_from_dirt"
     },
     {
       "type": "recipe",
@@ -22,24 +19,17 @@
     {
       "type": "recipe",
       "recipe": "alchemia:ice_from_snow"
-    },
-    {
-      "type": "recipe",
-      "recipe": "alchemia:lava_bucket_from_bucket"
-    },
-    {
-      "type": "recipe",
-      "recipe": "alchemia:grass_block_from_dirt"
     }
   ],
   "parents": [
-    "alchemia:tallow"
+    "alchemia:alchemical_duplication"
   ],
   "requirements": {
-    "alchemia:aqua": 3,
-    "alchemia:fabrico": 6,
-    "alchemia:potentia": 3
+    "alchemia:fabrico": 3,
+    "alchemia:permutatio": 3,
+    "alchemia:praecantatio": 3
   },
-  "row": 3,
-  "secondary": true
+  "row": -2,
+  "secondary": true,
+  "texture": "alchemia:textures/gui/research_icon/alchemical_manufacture.png"
 }

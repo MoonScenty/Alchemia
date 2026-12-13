@@ -13,7 +13,6 @@ import me.moonscenty.alchemia.aspect.AspectList;
 import me.moonscenty.alchemia.network.RequestNote;
 import me.moonscenty.alchemia.player.PlayerKnowledge;
 import me.moonscenty.alchemia.research.ModResearch;
-import me.moonscenty.alchemia.research.NodeShape;
 import me.moonscenty.alchemia.research.NoteRequests;
 import me.moonscenty.alchemia.research.ResearchCategory;
 import me.moonscenty.alchemia.research.ResearchEntry;
@@ -179,14 +178,16 @@ public class ThaumonomiconScreen extends Screen {
             if (!research.category().equals(openCategory)) {
                 continue;
             }
-            if (!research.isShownTo(knowledge, entry.getKey().location())) {
+            ResourceLocation id = entry.getKey().location();
+            boolean known = knowledge.hasResearch(id);
+            if (!known && !research.leadsTo(knowledge, id)) {
                 continue;
             }
-            float[] colour = lineColour(research, entry.getKey().location(), knowledge);
+            float[] colour = lineColour(research, id, knowledge);
             for (ResourceLocation parentId : research.parents()) {
                 ResearchEntry parent = entries.get(parentId);
                 if (parent != null && parent.category().equals(openCategory)
-                        && parent.isShownTo(knowledge, parentId)) {
+                        && (known || knowledge.hasResearch(parentId) || parent.isShownTo(knowledge, parentId))) {
                     drawLine(graphics, research.column(), research.row(), parent.column(), parent.row(), colour);
                 }
             }
@@ -263,13 +264,17 @@ public class ThaumonomiconScreen extends Screen {
         RenderSystem.enableBlend();
         RenderSystem.defaultBlendFunc();
         graphics.setColor(bright, bright, bright, 1F);
-        int from = research.shape() == NodeShape.MAJOR ? PLATE_ROUND : PLATE_SQUARE;
+        int from = research.flags().round() ? PLATE_ROUND : PLATE_SQUARE;
         graphics.blit(SHEET, x - 8, y - 8, from, PLATE_ROW, PLATE, PLATE, SHEET_SIZE, SHEET_SIZE);
-        if (research.shape() == NodeShape.SPECIAL) {
+        if (research.flags().special()) {
             graphics.blit(SHEET, x - 8, y - 8, PLATE_BRACKETS, PLATE_ROW, PLATE, PLATE, SHEET_SIZE, SHEET_SIZE);
         }
         graphics.setColor(1F, 1F, 1F, 1F);
-        graphics.renderItem(research.iconStack(), x, y);
+        if (research.texture().isPresent()) {
+            graphics.blit(research.texture().get(), x, y, 0, 0, ICON, ICON, ICON, ICON);
+        } else {
+            graphics.renderItem(research.iconStack(), x, y);
+        }
         if (bright < 1F) {
             // items cannot be tinted, so unknown nodes are shaded over instead
             int shade = Math.round((1F - bright) * 0xC0);
@@ -432,20 +437,8 @@ public class ThaumonomiconScreen extends Screen {
         if (knowledge.hasResearch(id)) {
             lines.add(Component.translatable("research.alchemia.known").withStyle(ChatFormatting.GREEN));
             lines.add(Component.translatable("research.alchemia.open").withStyle(ChatFormatting.DARK_GRAY));
-        } else if (!research.parentsKnown(knowledge)) {
+        } else if (!research.isAvailableTo(knowledge)) {
             lines.add(Component.translatable("research.alchemia.locked").withStyle(ChatFormatting.DARK_GRAY));
-        } else if (!research.cluesMet(knowledge)) {
-            List<Component> aspects = research.clues().stream()
-                    .filter(clue -> !me.moonscenty.alchemia.research.Clues.met(knowledge, clue))
-                    .flatMap(clue -> me.moonscenty.alchemia.registry.ModAspects.REGISTRY.getOptional(clue).stream())
-                    .map(aspect -> (Component) aspect.displayName()).toList();
-            if (!aspects.isEmpty()) {
-                lines.add(Component.translatable("research.alchemia.needs_knowledge",
-                        aspects.stream().reduce((a, b) -> Component.empty().append(a).append(", ").append(b))
-                                .orElse(Component.empty())).withStyle(ChatFormatting.DARK_PURPLE));
-            } else {
-                lines.add(Component.translatable("research.alchemia.needs_clue").withStyle(ChatFormatting.DARK_PURPLE));
-            }
         } else if (research.secondary()) {
             boolean affords = me.moonscenty.alchemia.research.ResearchPurchase.affords(minecraft.player, research);
             lines.add(Component.translatable(affords ? "research.alchemia.purchase" : "research.alchemia.short",

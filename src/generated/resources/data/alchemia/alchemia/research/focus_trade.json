@@ -2,6 +2,7 @@
   "category": "alchemia:thaumaturgy",
   "column": 4,
   "complexity": 2,
+  "concealed": true,
   "icon": "alchemia:focus_trade",
   "pages": [
     {
@@ -18,8 +19,8 @@
   ],
   "requirements": {
     "alchemia:permutatio": 6,
-    "alchemia:potentia": 3,
+    "alchemia:praecantatio": 3,
     "alchemia:terra": 3
   },
-  "row": 9
+  "row": -3
 }

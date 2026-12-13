@@ -15,7 +15,7 @@
     "SAS",
     "SBS"
   ],
-  "research": "alchemia:barrier_stone",
+  "research": "alchemia:pave_ward",
   "result": {
     "count": 4,
     "id": "alchemia:barrier_stone"

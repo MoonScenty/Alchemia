@@ -43,7 +43,7 @@ public class ResearchNoteItem extends Item {
             }
             ResearchEntry entry = server.registryAccess()
                     .registryOrThrow(me.moonscenty.alchemia.research.ModResearch.ENTRY_KEY).get(note.research());
-            if (entry != null && !entry.parentsKnown(knowledge)) {
+            if (entry != null && !entry.isAvailableTo(knowledge)) {
                 server.displayClientMessage(Component.translatable("research.alchemia.cant_understand"), false);
                 return InteractionResultHolder.fail(held);
             }

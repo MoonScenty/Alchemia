@@ -1,0 +1,23 @@
+{
+  "auto_unlock": true,
+  "category": "alchemia:thaumaturgy",
+  "column": 0,
+  "complexity": 0,
+  "icon": "alchemia:wand",
+  "pages": [
+    {
+      "type": "text",
+      "key": "research.alchemia.basic_thaumaturgy.page"
+    },
+    {
+      "type": "recipe",
+      "recipe": "alchemia:wand_cap_iron"
+    },
+    {
+      "type": "recipe",
+      "recipe": "alchemia:wand"
+    }
+  ],
+  "round": true,
+  "row": 0
+}

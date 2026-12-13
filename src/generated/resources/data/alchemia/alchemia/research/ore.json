@@ -1,0 +1,15 @@
+{
+  "auto_unlock": true,
+  "category": "alchemia:basics",
+  "column": -2,
+  "complexity": 0,
+  "icon": "alchemia:cinnabar_ore",
+  "pages": [
+    {
+      "type": "text",
+      "key": "research.alchemia.ore.page"
+    }
+  ],
+  "round": true,
+  "row": -2
+}

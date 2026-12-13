@@ -18,6 +18,7 @@ public class ModResearch {
     public static final ResourceKey<ResearchCategory> THAUMATURGY = category("thaumaturgy");
     public static final ResourceKey<ResearchCategory> ALCHEMY = category("alchemy");
     public static final ResourceKey<ResearchCategory> ARTIFICE = category("artifice");
+    public static final ResourceKey<ResearchCategory> GOLEMANCY = category("golemancy");
     public static final ResourceKey<ResearchCategory> ELDRITCH = category("eldritch");
 
     @SubscribeEvent

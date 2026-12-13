@@ -1,115 +1,81 @@
 package me.moonscenty.alchemia.research;
 
+import java.util.ArrayList;
 import java.util.List;
-import java.util.function.Predicate;
+import java.util.Map;
 
-import me.moonscenty.alchemia.Alchemia;
-import me.moonscenty.alchemia.entity.AngryZombie;
+import me.moonscenty.alchemia.aspect.Aspect;
+import me.moonscenty.alchemia.aspect.AspectList;
 import me.moonscenty.alchemia.player.PlayerKnowledge;
-import me.moonscenty.alchemia.registry.ModAspects;
-import me.moonscenty.alchemia.registry.ModBlocks;
-import me.moonscenty.alchemia.registry.ModItems;
 import me.moonscenty.alchemia.registry.ModSounds;
 import net.minecraft.ChatFormatting;
+import net.minecraft.core.Holder;
 import net.minecraft.network.chat.Component;
+import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.sounds.SoundSource;
-import net.minecraft.world.entity.ambient.Bat;
-import net.minecraft.world.entity.monster.EnderMan;
 import net.minecraft.world.entity.player.Player;
-import net.minecraft.world.item.Item;
-import net.minecraft.world.item.Items;
-import net.minecraft.world.level.block.Block;
-import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.item.ItemStack;
 
-// The original's !/@ keys: either an aspect to know, or a clue stored as research under alchemia:clue/...
+// original's createClue: what a scan turns up of hidden and lost research
 public final class Clues {
-    public static final ResourceLocation BAT = clue("bat");
-    public static final ResourceLocation TELEPORT = clue("teleport");
-    public static final ResourceLocation BONE = clue("bone");
-    public static final ResourceLocation BOW = clue("bow");
-    public static final ResourceLocation ARROW = clue("arrow");
-    public static final ResourceLocation BRAIN = clue("brain");
-    public static final ResourceLocation BATH_SALTS = clue("bath_salts");
-    public static final ResourceLocation OUTER_MOB = clue("outer_mob");
-    public static final ResourceLocation OUTER_BOSS = clue("outer_boss");
-    public static final ResourceLocation ANCIENT_STONE = clue("ancient_stone");
-    public static final ResourceLocation ELDRITCH_STONE = clue("eldritch_stone");
-    public static final ResourceLocation GLYPHED_STONE = clue("glyphed_stone");
-    public static final ResourceLocation PRIMORDIAL_PEARL = clue("primordial_pearl");
-    public static final ResourceLocation FOCUS_PRIMAL = clue("focus_primal");
-    // a research rather than a clue: scanning a golem of any kind teaches it outright
-
-    private static final List<Found> FOUND = List.of(
-            new Found(BAT, target -> target instanceof ScanTarget.OfEntity seen && seen.entity() instanceof Bat),
-            new Found(TELEPORT, target -> is(target, Items.ENDER_PEARL)
-                    || isBlock(target, Blocks.NETHER_PORTAL, Blocks.END_PORTAL, Blocks.END_PORTAL_FRAME,
-                            ModBlocks.ELDRITCH_PORTAL.get())
-                    || target instanceof ScanTarget.OfEntity seen && seen.entity() instanceof EnderMan),
-            new Found(BONE, target -> is(target, Items.BONE)),
-            new Found(BOW, target -> is(target, Items.BOW)),
-            new Found(ARROW, target -> is(target, Items.ARROW)),
-            new Found(BRAIN, target -> is(target, ModItems.ZOMBIE_BRAIN.get())
-                    || target instanceof ScanTarget.OfEntity seen && seen.entity() instanceof AngryZombie),
-            new Found(OUTER_MOB, target -> target instanceof ScanTarget.OfEntity seen
-                    && seen.entity() instanceof me.moonscenty.alchemia.entity.EldritchMob),
-            new Found(OUTER_BOSS, target -> target instanceof ScanTarget.OfEntity seen
-                    && seen.entity() instanceof me.moonscenty.alchemia.entity.boss.ThaumcraftBoss),
-            new Found(ANCIENT_STONE, target -> isBlock(target, ModBlocks.ANCIENT_STONE.block().get())),
-            new Found(ELDRITCH_STONE, target -> isBlock(target, ModBlocks.ELDRITCH_STONE.get())),
-            new Found(GLYPHED_STONE, target -> isBlock(target, ModBlocks.GLYPHED_STONE.get())),
-            new Found(PRIMORDIAL_PEARL, target -> is(target, ModItems.PRIMORDIAL_PEARL.get())));
-
-    private record Found(ResourceLocation clue, Predicate<ScanTarget> in) {
-    }
-
     private Clues() {
     }
 
-    private static ResourceLocation clue(String name) {
-        return Alchemia.id("clue/" + name);
-    }
-
-    private static boolean is(ScanTarget target, Item item) {
-        return target instanceof ScanTarget.OfItem held && held.stack().is(item);
-    }
-
-    private static boolean isBlock(ScanTarget target, Block... blocks) {
-        if (!(target instanceof ScanTarget.OfBlock seen)) {
-            return false;
+    public static List<ResourceLocation> waitingOn(Player player, ScanTarget target, AspectList aspects) {
+        PlayerKnowledge knowledge = PlayerKnowledge.of(player);
+        List<ResourceLocation> found = new ArrayList<>();
+        for (Map.Entry<ResourceKey<ResearchEntry>, ResearchEntry> entry : player.level().registryAccess()
+                .registryOrThrow(ModResearch.ENTRY_KEY).entrySet()) {
+            ResourceLocation id = entry.getKey().location();
+            ResearchEntry research = entry.getValue();
+            if (research.requirements().isEmpty() || !research.flags().lost() && !research.flags().hidden()
+                    || knowledge.hasResearch(id) || research.isFound(knowledge, id)) {
+                continue;
+            }
+            if (matches(research.triggers(), target, aspects)) {
+                found.add(id);
+            }
         }
-        for (Block block : blocks) {
-            if (seen.state().is(block)) {
+        return found;
+    }
+
+    private static boolean matches(ResearchEntry.Triggers triggers, ScanTarget target, AspectList aspects) {
+        boolean thing = switch (target) {
+            case ScanTarget.OfItem held -> held.stack().is(triggers.items());
+            case ScanTarget.OfBlock seen -> seen.state().is(triggers.blocks())
+                    || new ItemStack(seen.state().getBlock()).is(triggers.items());
+            case ScanTarget.OfEntity seen -> triggers.entities().contains(seen.entity().getType().builtInRegistryHolder());
+            default -> false;
+        };
+        if (thing) {
+            return true;
+        }
+        for (Holder<Aspect> aspect : triggers.aspects()) {
+            if (aspects.get(aspect) > 0) {
                 return true;
             }
         }
         return false;
     }
 
-    public static boolean met(PlayerKnowledge knowledge, ResourceLocation clue) {
-        return ModAspects.REGISTRY.getHolder(clue).map(aspect -> knowledge.knows(aspect))
-                .orElseGet(() -> knowledge.hasResearch(clue));
+    // original: one of everything a scan turns up, at random
+    public static boolean find(Player player, ScanTarget target, AspectList aspects) {
+        List<ResourceLocation> found = waitingOn(player, target, aspects);
+        return !found.isEmpty() && give(player, found.get(player.getRandom().nextInt(found.size())));
     }
 
-    public static List<ResourceLocation> newIn(PlayerKnowledge knowledge, ScanTarget target) {
-        return FOUND.stream().filter(found -> found.in().test(target) && !knowledge.hasResearch(found.clue()))
-                .map(Found::clue).toList();
-    }
-
-    public static boolean give(Player player, ResourceLocation clue) {
+    public static boolean give(Player player, ResourceLocation research) {
+        ResourceLocation found = ResearchEntry.found(research);
         PlayerKnowledge knowledge = PlayerKnowledge.of(player);
-        if (knowledge.hasResearch(clue)) {
+        if (knowledge.hasResearch(research) || knowledge.hasResearch(found)) {
             return false;
         }
-        if (!clue.getPath().startsWith("clue/")) {
-            return ResearchCompletion.complete(player, clue);
-        }
-        PlayerKnowledge.update(player, known -> known.withResearch(clue));
+        PlayerKnowledge.update(player, known -> known.withResearch(found));
         player.displayClientMessage(Component.translatable("research.alchemia.clue").withStyle(ChatFormatting.GREEN),
                 false);
         player.level().playSound(null, player.getX(), player.getY(), player.getZ(), ModSounds.LEARN.get(),
-                SoundSource.PLAYERS, 0.3F, 1.0F + player.getRandom().nextFloat() * 0.1F);
+                SoundSource.PLAYERS, 0.2F, 1.0F + player.getRandom().nextFloat() * 0.1F);
         return true;
     }
-
 }

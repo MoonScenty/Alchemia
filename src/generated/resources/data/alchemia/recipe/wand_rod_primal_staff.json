@@ -13,7 +13,7 @@
     "alchemia:terra": 28
   },
   "instability": 8,
-  "research": "alchemia:staff_primal",
+  "research": "alchemia:rod_primal_staff",
   "result": {
     "count": 1,
     "id": "alchemia:wand_rod_primal_staff"

@@ -1,11 +1,12 @@
 {
   "category": "alchemia:eldritch",
-  "column": 1,
+  "column": 2,
   "complexity": 2,
-  "hidden": true,
+  "concealed": true,
   "hidden_parents": [
     "alchemia:void_metal",
-    "alchemia:elemental_tools"
+    "alchemia:elemental_pick",
+    "alchemia:elemental_shovel"
   ],
   "icon": "alchemia:primal_crusher",
   "pages": [
@@ -19,7 +20,7 @@
     }
   ],
   "parents": [
-    "alchemia:primordial_pearl"
+    "alchemia:prim_pearl"
   ],
   "requirements": {
     "alchemia:alienis": 6,
@@ -30,6 +31,5 @@
     "alchemia:telum": 6,
     "alchemia:vacuos": 6
   },
-  "row": 5,
-  "shape": "special"
+  "row": 5
 }

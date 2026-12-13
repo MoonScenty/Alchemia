@@ -12,7 +12,6 @@ import me.moonscenty.alchemia.player.PlayerKnowledge;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.Holder;
 import net.minecraft.network.chat.Component;
-import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.ClipContext;
@@ -55,7 +54,7 @@ public final class Scanning {
     public static boolean hasAnythingToTeach(Player player, ScanTarget target) {
         PlayerKnowledge knowledge = PlayerKnowledge.of(player);
         return target.aspects().sortedByName().stream().anyMatch(aspect -> !knowledge.knows(aspect))
-                || !Clues.newIn(knowledge, target).isEmpty();
+                || !Clues.waitingOn(player, target, target.aspects()).isEmpty();
     }
 
     // returns the aspects that were new
@@ -73,11 +72,10 @@ public final class Scanning {
         if (!learned.isEmpty()) {
             player.setData(ModAttachments.KNOWLEDGE, before.withAspects(learned));
         }
-        List<ResourceLocation> clues = Clues.newIn(before, target);
-        if (clues.isEmpty() || !learned.isEmpty()) {
+        boolean clue = Clues.find(player, target, aspects);
+        if (!clue || !learned.isEmpty()) {
             report(player, target, aspects, learned);
         }
-        clues.forEach(clue -> Clues.give(player, clue));
         return learned;
     }
 

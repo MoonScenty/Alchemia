@@ -1,0 +1,26 @@
+{
+  "category": "alchemia:alchemy",
+  "column": -4,
+  "concealed": true,
+  "icon": "alchemia:gold_cluster",
+  "pages": [
+    {
+      "type": "text",
+      "key": "research.alchemia.pure_gold.page"
+    },
+    {
+      "type": "recipe",
+      "recipe": "alchemia:gold_cluster_from_ore"
+    }
+  ],
+  "parents": [
+    "alchemia:pure_iron"
+  ],
+  "requirements": {
+    "alchemia:lucrum": 1,
+    "alchemia:metallum": 3,
+    "alchemia:ordo": 2
+  },
+  "row": 3,
+  "secondary": true
+}

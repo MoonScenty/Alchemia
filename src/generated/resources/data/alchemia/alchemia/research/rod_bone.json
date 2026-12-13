@@ -1,0 +1,30 @@
+{
+  "category": "alchemia:thaumaturgy",
+  "column": -3,
+  "complexity": 2,
+  "concealed": true,
+  "icon": "alchemia:wand_rod_bone",
+  "pages": [
+    {
+      "type": "text",
+      "key": "research.alchemia.rod_bone.page"
+    },
+    {
+      "type": "recipe",
+      "recipe": "alchemia:wand_rod_bone"
+    }
+  ],
+  "parents": [
+    "alchemia:rod_greatwood",
+    "alchemia:infusion"
+  ],
+  "requirements": {
+    "alchemia:exanimis": 3,
+    "alchemia:instrumentum": 3,
+    "alchemia:perditio": 6,
+    "alchemia:praecantatio": 3
+  },
+  "row": 0,
+  "secondary": true,
+  "warp": 1
+}

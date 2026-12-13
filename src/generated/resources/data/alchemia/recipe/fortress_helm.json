@@ -9,7 +9,7 @@
     "alchemia:tutamen": 16
   },
   "instability": 3,
-  "research": "alchemia:fortress_armour",
+  "research": "alchemia:armor_fortress",
   "result": {
     "count": 1,
     "id": "alchemia:fortress_helm"

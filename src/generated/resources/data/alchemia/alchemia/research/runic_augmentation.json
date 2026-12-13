@@ -1,7 +1,8 @@
 {
   "category": "alchemia:artifice",
-  "column": -4,
-  "icon": "alchemia:salis_mundus",
+  "column": 6,
+  "concealed": true,
+  "icon": "minecraft:air",
   "pages": [
     {
       "type": "text",
@@ -13,7 +14,7 @@
     }
   ],
   "parents": [
-    "alchemia:runic_shielding"
+    "alchemia:runic_armor"
   ],
   "requirements": {
     "alchemia:lucrum": 4,
@@ -21,5 +22,6 @@
     "alchemia:praecantatio": 3,
     "alchemia:tutamen": 3
   },
-  "row": 7
+  "row": 4,
+  "texture": "alchemia:textures/gui/research_icon/runic_augmentation.png"
 }

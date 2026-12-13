@@ -2,7 +2,7 @@
   "category": "alchemia:basics",
   "column": 3,
   "complexity": 2,
-  "icon": "alchemia:knowledge_fragment",
+  "icon": "minecraft:air",
   "pages": [
     {
       "type": "text",
@@ -15,10 +15,12 @@
   "requirements": {
     "alchemia:cognitio": 6,
     "alchemia:ordo": 3,
-    "alchemia:potentia": 3,
+    "alchemia:praecantatio": 3,
     "alchemia:sensus": 3
   },
+  "round": true,
   "row": 3,
-  "shape": "special",
+  "special": true,
+  "texture": "alchemia:textures/gui/research_icon/researcher2.png",
   "warp": 1
 }

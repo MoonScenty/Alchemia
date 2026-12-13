@@ -1,8 +1,8 @@
 {
-  "category": "alchemia:thaumaturgy",
-  "column": 6,
+  "category": "alchemia:basics",
+  "column": -3,
   "complexity": 2,
-  "icon": "alchemia:wand_rod_greatwood",
+  "icon": "minecraft:air",
   "pages": [
     {
       "type": "text",
@@ -18,6 +18,8 @@
     "alchemia:permutatio": 3,
     "alchemia:praecantatio": 3
   },
-  "row": -1,
-  "shape": "major"
+  "round": true,
+  "row": 3,
+  "special": true,
+  "texture": "alchemia:textures/gui/research_icon/node_tapper2.png"
 }

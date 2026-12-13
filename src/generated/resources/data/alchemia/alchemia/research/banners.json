@@ -1,13 +1,86 @@
 {
-  "auto_unlock": true,
   "category": "alchemia:artifice",
-  "column": 0,
+  "column": 4,
+  "hidden": true,
   "icon": "alchemia:banner",
   "pages": [
     {
       "type": "text",
       "key": "research.alchemia.banners.page"
+    },
+    {
+      "type": "recipe",
+      "recipe": "alchemia:banner_white"
+    },
+    {
+      "type": "recipe",
+      "recipe": "alchemia:banner_orange"
+    },
+    {
+      "type": "recipe",
+      "recipe": "alchemia:banner_magenta"
+    },
+    {
+      "type": "recipe",
+      "recipe": "alchemia:banner_light_blue"
+    },
+    {
+      "type": "recipe",
+      "recipe": "alchemia:banner_yellow"
+    },
+    {
+      "type": "recipe",
+      "recipe": "alchemia:banner_lime"
+    },
+    {
+      "type": "recipe",
+      "recipe": "alchemia:banner_pink"
+    },
+    {
+      "type": "recipe",
+      "recipe": "alchemia:banner_gray"
+    },
+    {
+      "type": "recipe",
+      "recipe": "alchemia:banner_light_gray"
+    },
+    {
+      "type": "recipe",
+      "recipe": "alchemia:banner_cyan"
+    },
+    {
+      "type": "recipe",
+      "recipe": "alchemia:banner_purple"
+    },
+    {
+      "type": "recipe",
+      "recipe": "alchemia:banner_blue"
+    },
+    {
+      "type": "recipe",
+      "recipe": "alchemia:banner_brown"
+    },
+    {
+      "type": "recipe",
+      "recipe": "alchemia:banner_green"
+    },
+    {
+      "type": "recipe",
+      "recipe": "alchemia:banner_red"
+    },
+    {
+      "type": "recipe",
+      "recipe": "alchemia:banner_black"
     }
   ],
-  "row": -5
+  "requirements": {
+    "alchemia:pannus": 3,
+    "alchemia:praecantatio": 1,
+    "alchemia:sensus": 3
+  },
+  "row": 8,
+  "secondary": true,
+  "triggers": {
+    "items": "alchemia:banner"
+  }
 }

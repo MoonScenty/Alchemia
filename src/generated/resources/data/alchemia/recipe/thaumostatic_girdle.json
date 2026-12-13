@@ -10,7 +10,7 @@
     "alchemia:volatus": 16
   },
   "instability": 8,
-  "research": "alchemia:thaumostatic_girdle",
+  "research": "alchemia:hover_girdle",
   "result": {
     "count": 1,
     "id": "alchemia:thaumostatic_girdle"

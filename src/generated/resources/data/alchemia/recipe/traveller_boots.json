@@ -8,7 +8,7 @@
     "alchemia:volatus": 25
   },
   "instability": 1,
-  "research": "alchemia:traveller_boots",
+  "research": "alchemia:boots_traveller",
   "result": {
     "count": 1,
     "id": "alchemia:traveller_boots"

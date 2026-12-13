@@ -1,6 +1,6 @@
 {
-  "category": "alchemia:alchemy",
-  "column": -2,
+  "category": "alchemia:eldritch",
+  "column": 2,
   "complexity": 2,
   "icon": "alchemia:void_ingot",
   "pages": [
@@ -10,31 +10,54 @@
     },
     {
       "type": "recipe",
-      "recipe": "alchemia:void_seed"
-    },
-    {
-      "type": "recipe",
       "recipe": "alchemia:void_ingot"
     },
     {
       "type": "recipe",
-      "recipe": "alchemia:wand_cap_void_inert"
+      "recipe": "alchemia:void_axe"
     },
     {
       "type": "recipe",
-      "recipe": "alchemia:wand_cap_void"
+      "recipe": "alchemia:void_sword"
+    },
+    {
+      "type": "recipe",
+      "recipe": "alchemia:void_pickaxe"
+    },
+    {
+      "type": "recipe",
+      "recipe": "alchemia:void_shovel"
+    },
+    {
+      "type": "recipe",
+      "recipe": "alchemia:void_hoe"
+    },
+    {
+      "type": "recipe",
+      "recipe": "alchemia:void_helmet"
+    },
+    {
+      "type": "recipe",
+      "recipe": "alchemia:void_chestplate"
+    },
+    {
+      "type": "recipe",
+      "recipe": "alchemia:void_leggings"
+    },
+    {
+      "type": "recipe",
+      "recipe": "alchemia:void_boots"
     }
   ],
   "parents": [
-    "alchemia:metallurgy",
+    "alchemia:thaumium",
     "alchemia:eldritch_minor"
   ],
   "requirements": {
     "alchemia:alienis": 3,
     "alchemia:metallum": 3,
-    "alchemia:vacuos": 5,
-    "alchemia:vitium": 3
+    "alchemia:tenebrae": 3,
+    "alchemia:vacuos": 5
   },
-  "row": 4,
-  "shape": "special"
+  "row": -2
 }

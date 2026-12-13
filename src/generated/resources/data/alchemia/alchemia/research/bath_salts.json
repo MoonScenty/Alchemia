@@ -1,9 +1,6 @@
 {
   "category": "alchemia:alchemy",
-  "clues": [
-    "alchemia:clue/bath_salts"
-  ],
-  "column": -1,
+  "column": -4,
   "complexity": 2,
   "hidden": true,
   "icon": "alchemia:bath_salts",
@@ -17,14 +14,11 @@
       "recipe": "alchemia:bath_salts"
     }
   ],
-  "parents": [
-    "alchemia:alchemical_manufacture"
-  ],
   "requirements": {
     "alchemia:auram": 3,
     "alchemia:cognitio": 3,
     "alchemia:ordo": 3,
-    "alchemia:victus": 3
+    "alchemia:sano": 3
   },
-  "row": 1
+  "row": -4
 }

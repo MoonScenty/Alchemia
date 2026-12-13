@@ -9,7 +9,7 @@
     "alchemia:potentia": 15
   },
   "instability": 3,
-  "research": "alchemia:recharge_pedestal",
+  "research": "alchemia:wand_ped",
   "result": {
     "count": 1,
     "id": "alchemia:recharge_pedestal"

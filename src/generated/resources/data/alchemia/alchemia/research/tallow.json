@@ -20,8 +20,8 @@
     "alchemia:crucible"
   ],
   "requirements": {
-    "alchemia:bestia": 3,
-    "alchemia:ignis": 1
+    "alchemia:corpus": 3,
+    "alchemia:praecantatio": 1
   },
-  "row": 2
+  "row": 0
 }

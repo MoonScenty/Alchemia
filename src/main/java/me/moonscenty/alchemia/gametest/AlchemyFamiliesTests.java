@@ -16,14 +16,14 @@ public class AlchemyFamiliesTests {
     @GameTest(template = TEMPLATE)
     public static void theFamiliesAreAllThere(GameTestHelper helper) {
         var recipes = helper.getLevel().getRecipeManager();
-        for (String id : new String[] {"gunpowder_duplication", "prismarine_shard_duplication", "clay_ball_from_dirt",
-                "lava_bucket_from_bucket", "bone_meal_from_bone", "string_from_wool", "iron_cluster_from_ore",
-                "cinnabar_cluster_from_ore", "gold_nugget_transmutation"}) {
+        for (String id : new String[] {"gunpowder_duplication", "clay_ball_duplication", "ice_from_snow",
+                "cracked_stone_bricks_from_stone_bricks", "bone_meal_from_bone", "iron_cluster_from_ore",
+                "gold_nugget_transmutation"}) {
             helper.assertTrue(recipes.byKey(Alchemia.id(id)).isPresent(), "no recipe " + id);
         }
         var research = helper.getLevel().registryAccess().registryOrThrow(ModResearch.ENTRY_KEY);
         for (String id : new String[] {"alchemical_duplication", "alchemical_manufacture", "entropic_processing",
-                "pure_metal", "trans_metal"}) {
+                "pure_iron", "trans_iron"}) {
             helper.assertTrue(research.containsKey(ResourceKey.create(ModResearch.ENTRY_KEY, Alchemia.id(id))),
                     "no research " + id);
         }

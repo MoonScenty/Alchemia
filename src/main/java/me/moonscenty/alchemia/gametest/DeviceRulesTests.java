@@ -131,21 +131,17 @@ public class DeviceRulesTests {
     }
 
     @GameTest(template = TEMPLATE)
-    public static void thePotPrefersTheRichestRecipeYouKnow(GameTestHelper helper) {
-        Player player = helper.makeMockPlayer(GameType.SURVIVAL);
-        player.setData(ModAttachments.KNOWLEDGE, PlayerKnowledge.of(player)
-                .withResearch(Alchemia.id("alchemical_manufacture")).withResearch(Alchemia.id("entropic_processing")));
-        AspectList both = AspectList.of(ModAspects.PLANT, 2).add(ModAspects.ENTROPY, 2);
-
-        CrucibleBlockEntity crucible = hot(helper, both);
-        crucible.putByHand(new ItemStack(Items.DIRT), player);
-        helper.assertItemEntityPresent(Items.MYCELIUM, WHERE, 3.0);
-        helper.assertItemEntityNotPresent(Items.GRASS_BLOCK, WHERE, 3.0);
-
+    public static void thePotOnlyMakesWhatYouKnow(GameTestHelper helper) {
+        AspectList entropy = AspectList.of(ModAspects.ENTROPY, 1);
         Player novice = helper.makeMockPlayer(GameType.SURVIVAL);
-        novice.setData(ModAttachments.KNOWLEDGE, PlayerKnowledge.of(novice).withResearch(Alchemia.id("alchemical_manufacture")));
-        hot(helper, both).putByHand(new ItemStack(Items.DIRT), novice);
-        helper.assertItemEntityPresent(Items.GRASS_BLOCK, WHERE, 3.0);
+        hot(helper, entropy).putByHand(new ItemStack(Items.BONE), novice);
+        helper.assertItemEntityNotPresent(Items.BONE_MEAL, WHERE, 3.0);
+
+        Player player = helper.makeMockPlayer(GameType.SURVIVAL);
+        player.setData(ModAttachments.KNOWLEDGE,
+                PlayerKnowledge.of(player).withResearch(Alchemia.id("entropic_processing")));
+        hot(helper, entropy).putByHand(new ItemStack(Items.BONE), player);
+        helper.assertItemEntityPresent(Items.BONE_MEAL, WHERE, 3.0);
         helper.succeed();
     }
 

@@ -1,0 +1,26 @@
+{
+  "category": "alchemia:alchemy",
+  "column": 8,
+  "concealed": true,
+  "icon": "alchemia:crystallizer",
+  "pages": [
+    {
+      "type": "text",
+      "key": "research.alchemia.essentia_crystal.page"
+    },
+    {
+      "type": "recipe",
+      "recipe": "alchemia:crystallizer"
+    }
+  ],
+  "parents": [
+    "alchemia:tubes"
+  ],
+  "requirements": {
+    "alchemia:aqua": 5,
+    "alchemia:permutatio": 3,
+    "alchemia:praecantatio": 5,
+    "alchemia:vitreus": 5
+  },
+  "row": -2
+}

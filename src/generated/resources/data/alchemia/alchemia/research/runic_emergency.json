@@ -1,0 +1,28 @@
+{
+  "category": "alchemia:artifice",
+  "column": 4,
+  "complexity": 2,
+  "concealed": true,
+  "icon": "alchemia:emergency_runic_amulet",
+  "pages": [
+    {
+      "type": "text",
+      "key": "research.alchemia.runic_emergency.page"
+    },
+    {
+      "type": "recipe",
+      "recipe": "alchemia:emergency_runic_amulet"
+    }
+  ],
+  "parents": [
+    "alchemia:runic_armor"
+  ],
+  "requirements": {
+    "alchemia:praecantatio": 3,
+    "alchemia:terra": 4,
+    "alchemia:tutamen": 3,
+    "alchemia:vacuos": 4
+  },
+  "row": 5,
+  "secondary": true
+}
