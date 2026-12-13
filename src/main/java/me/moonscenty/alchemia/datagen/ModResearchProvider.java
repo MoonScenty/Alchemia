@@ -58,7 +58,8 @@ public class ModResearchProvider {
         r("warp", at, null, 0, 2, 0).auto().round().picture().in(c);
         r("research", at, ModItems.SCRIBING_TOOLS.get(), 2, 0, 0).auto().round()
                 .recipes("thaumometer", "scribing_tools", "scribing_tools_from_bottle", "scribing_tools_refill").in(c);
-        r("know_frag", at, ModItems.KNOWLEDGE_FRAGMENT.get(), 3, -2, 0).auto().round().parents("research").in(c);
+        r("know_frag", at, ModItems.KNOWLEDGE_FRAGMENT.get(), 3, -2, 0).auto().round().parents("research")
+                .recipes("unknown_research_notes").in(c);
         r("thaumonomicon", at, ModItems.THAUMONOMICON.get(), 1, -2, 0).auto().round().parents("research").in(c);
         r("ore", at, ModBlocks.CINNABAR_ORE.get(), -2, -2, 0).auto().round().in(c);
         r("plants", at, ModBlocks.GREATWOOD.sapling().get(), -2, -4, 0).auto().round()
@@ -74,6 +75,8 @@ public class ModResearchProvider {
                 .picture().round().parents("research").in(c);
         r("researcher2", at, null, 3, 3, 2, ModAspects.MIND, 6, ModAspects.ORDER, 3, ModAspects.SENSES, 3,
                 ModAspects.MAGIC, 3).picture().round().special().parents("researcher1").warp(1).in(c);
+        r("research_dupe", at, null, 4, 5, 3, ModAspects.MIND, 6, ModAspects.EXCHANGE, 3, ModAspects.SENSES, 3,
+                ModAspects.GREED, 3, ModAspects.CRAFT, 3).picture().round().parents("researcher2").in(c);
         r("crimson", at, ModItems.CRIMSON_RITES.get(), 0, 4, 0).hidden().round().special().warp(3).in(c);
     }
 

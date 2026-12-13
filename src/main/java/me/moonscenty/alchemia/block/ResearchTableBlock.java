@@ -89,6 +89,13 @@ public class ResearchTableBlock extends BaseEntityBlock {
     }
 
     @Override
+    public <T extends BlockEntity> net.minecraft.world.level.block.entity.BlockEntityTicker<T> getTicker(Level level,
+            BlockState state, net.minecraft.world.level.block.entity.BlockEntityType<T> type) {
+        return level.isClientSide ? null : createTickerHelper(type,
+                me.moonscenty.alchemia.registry.ModBlockEntities.RESEARCH_TABLE.get(), ResearchTableBlockEntity::tick);
+    }
+
+    @Override
     protected RenderShape getRenderShape(BlockState state) {
         return RenderShape.MODEL;
     }
@@ -118,7 +125,7 @@ public class ResearchTableBlock extends BaseEntityBlock {
             return InteractionResult.PASS;
         }
         if (!level.isClientSide) {
-            player.openMenu(table);
+            player.openMenu(table, pos);
             level.playSound(null, pos, SoundEvents.BOOK_PAGE_TURN, SoundSource.BLOCKS, 0.7F, 1.0F);
         }
         return InteractionResult.sidedSuccess(level.isClientSide);

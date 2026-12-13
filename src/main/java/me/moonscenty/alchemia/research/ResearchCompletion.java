@@ -12,25 +12,14 @@ import net.minecraft.world.entity.player.Player;
 
 // The single path for learning research (notes, rites, warp); the testing command bypasses it.
 public final class ResearchCompletion {
-    // original's value
-    public static final int EXPERIENCE = 5;
-
     private ResearchCompletion() {
     }
 
     public static boolean complete(Player player, ResourceLocation id) {
-        return complete(player, id, true);
-    }
-
-    // bought research comes without the experience a solved note gives
-    public static boolean complete(Player player, ResourceLocation id, boolean experience) {
         if (PlayerKnowledge.of(player).hasResearch(id)) {
             return false;
         }
         announce(player, id);
-        if (experience) {
-            player.giveExperiencePoints(EXPERIENCE);
-        }
         entries(player).getOptional(id).ifPresent(entry -> {
             for (ResourceLocation sibling : entry.siblings()) {
                 if (!PlayerKnowledge.of(player).hasResearch(sibling) && ready(player, sibling)) {

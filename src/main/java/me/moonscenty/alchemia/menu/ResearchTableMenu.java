@@ -17,7 +17,13 @@ import me.moonscenty.alchemia.registry.ModSounds;
 import me.moonscenty.alchemia.research.HexGrid;
 import me.moonscenty.alchemia.research.NoteSolving;
 import me.moonscenty.alchemia.research.ResearchNote;
+import me.moonscenty.alchemia.research.ModResearch;
+import me.moonscenty.alchemia.research.ResearchEntry;
+import net.minecraft.core.BlockPos;
 import net.minecraft.core.Holder;
+import net.minecraft.network.RegistryFriendlyByteBuf;
+import net.minecraft.world.item.Items;
+import net.minecraft.world.level.Level;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
@@ -40,17 +46,22 @@ public class ResearchTableMenu extends AlchemiaMenu {
     private static final int PACK_X = 48;
     private static final int PACK_Y = 175;
 
+    // the button the original sent to copy a solved note
+    public static final int COPY_BUTTON = 5;
+
     private final Container table;
     private final ContainerLevelAccess access;
+    private final BlockPos pos;
 
-    public ResearchTableMenu(int id, Inventory inventory) {
-        this(id, inventory, new SimpleContainer(TABLE_SLOTS), ContainerLevelAccess.NULL);
+    public ResearchTableMenu(int id, Inventory inventory, RegistryFriendlyByteBuf extra) {
+        this(id, inventory, new SimpleContainer(TABLE_SLOTS), ContainerLevelAccess.NULL, extra.readBlockPos());
     }
 
-    public ResearchTableMenu(int id, Inventory inventory, Container table, ContainerLevelAccess access) {
+    public ResearchTableMenu(int id, Inventory inventory, Container table, ContainerLevelAccess access, BlockPos pos) {
         super(ModMenus.RESEARCH_TABLE.get(), id);
         this.table = table;
         this.access = access;
+        this.pos = pos;
         checkContainerSize(table, TABLE_SLOTS);
 
         addSlot(new Slot(table, SLOT_TOOLS, TOOLS_X, TABLE_Y) {
@@ -86,77 +97,155 @@ public class ResearchTableMenu extends AlchemiaMenu {
         return !tools.isEmpty() && tools.getDamageValue() < tools.getMaxDamage();
     }
 
+    // the table itself, on either side; the client's copy is kept in step by block updates
+    public ResearchTableBlockEntity desk(Level level) {
+        return level.getBlockEntity(pos) instanceof ResearchTableBlockEntity desk ? desk : null;
+    }
+
+    public boolean hasBonus(Level level, Holder<Aspect> aspect) {
+        ResearchTableBlockEntity desk = desk(level);
+        return desk != null && desk.hasBonus(aspect);
+    }
+
     public static final ResourceLocation RESEARCHER_1 = Alchemia.id("researcher1");
     public static final ResourceLocation RESEARCHER_2 = Alchemia.id("researcher2");
+    public static final ResourceLocation RESEARCH_DUPE = Alchemia.id("research_dupe");
 
     public static boolean knows(Player player, ResourceLocation research) {
         return PlayerKnowledge.of(player).hasResearch(research);
     }
 
+    public static boolean canSpend(Player player, ResearchTableMenu menu, Holder<Aspect> aspect) {
+        return PlayerKnowledge.of(player).points(aspect) > 0 || menu.hasBonus(player.level(), aspect);
+    }
+
+    // original placeAspect: a point from the reader, else the table's own; rubbing out may give it back
     public void place(Player player, HexGrid.Hex at, Optional<Holder<Aspect>> aspect) {
         ResearchNote note = note();
-        if (note == null || !hasInk()) {
+        if (note == null || !hasInk() || !NoteSolving.check(note, at, aspect).allowed()) {
             return;
         }
-        if (!NoteSolving.check(note, at, aspect).allowed()) {
-            return;
-        }
-
-        Optional<Holder<Aspect>> was = note.cellAt(at).flatMap(ResearchNote.Cell::aspect);
-        ResearchNote written = NoteSolving.place(note, at, aspect);
         float luck = player.getRandom().nextFloat();
-        if (aspect.isPresent() && knows(player, RESEARCHER_2) && luck < 0.1F) {
-            written = giveBack(player, written, aspect.get());
-        } else if (aspect.isEmpty() && was.isPresent()
-                && (knows(player, RESEARCHER_2) && luck < 0.5F || knows(player, RESEARCHER_1) && luck < 0.25F)) {
-            written = giveBack(player, written, was.get());
+        if (aspect.isPresent()) {
+            Holder<Aspect> laid = aspect.get();
+            if (!PlayerKnowledge.of(player).knows(laid) || !canSpend(player, this, laid)) {
+                return;
+            }
+            if (knows(player, RESEARCHER_2) && luck < 0.1F) {
+                ding(player);
+            } else {
+                spend(player, laid);
+            }
+        } else {
+            Optional<Holder<Aspect>> was = note.cellAt(at).flatMap(ResearchNote.Cell::aspect);
+            if (was.isPresent() && (knows(player, RESEARCHER_1) && luck < 0.25F
+                    || knows(player, RESEARCHER_2) && luck < 0.5F)) {
+                ding(player);
+                PlayerKnowledge.update(player, known -> known.withPoints(was.get(), 1));
+            }
         }
-        if (NoteSolving.isSolved(written)) {
-            written = NoteSolving.settle(written);
-            access.execute((level, pos) -> level.playSound(null, pos, ModSounds.LEARN.get(), SoundSource.BLOCKS,
+        ResearchNote written = NoteSolving.place(note, at, aspect);
+        PlayerKnowledge known = PlayerKnowledge.of(player);
+        if (NoteSolving.isSolved(written, known::knows)) {
+            written = NoteSolving.settle(written, known::knows);
+            access.execute((level, where) -> level.playSound(null, where, ModSounds.LEARN.get(), SoundSource.BLOCKS,
                     1.0F, 1.0F));
         }
         write(written);
     }
 
-    private ResearchNote giveBack(Player player, ResearchNote note, Holder<Aspect> aspect) {
-        player.level().playSound(null, player.getX(), player.getY(), player.getZ(),
-                SoundEvents.EXPERIENCE_ORB_PICKUP, SoundSource.PLAYERS, 0.2F,
-                0.9F + player.getRandom().nextFloat() * 0.2F);
-        return new ResearchNote(note.research(), note.budget().add(aspect, 1), note.cells(), note.complete());
-    }
-
-    public void spendFragment(Player player) {
-        ResearchNote note = note();
-        if (note == null || note.complete() || !hasInk() || !knows(player, RESEARCHER_1)) {
-            return;
-        }
-        Inventory inventory = player.getInventory();
-        for (int slot = 0; slot < inventory.getContainerSize(); slot++) {
-            ItemStack stack = inventory.getItem(slot);
-            if (stack.is(ModItems.KNOWLEDGE_FRAGMENT.get())) {
-                AspectList budget = note.budget();
-                for (Holder<Aspect> primal : ModAspects.primals()) {
-                    budget = budget.add(primal, 1);
-                }
-                write(new ResearchNote(note.research(), budget, note.cells(), note.complete()));
-                stack.shrink(1);
-                return;
+    private void spend(Player player, Holder<Aspect> aspect) {
+        if (PlayerKnowledge.of(player).points(aspect) > 0) {
+            PlayerKnowledge.update(player, known -> known.withPoints(aspect, -1));
+        } else {
+            ResearchTableBlockEntity desk = desk(player.level());
+            if (desk != null) {
+                desk.useBonus(aspect);
             }
         }
     }
 
+    private static void ding(Player player) {
+        player.level().playSound(null, player.getX(), player.getY(), player.getZ(),
+                SoundEvents.EXPERIENCE_ORB_PICKUP, SoundSource.PLAYERS, 0.2F,
+                0.9F + player.getRandom().nextFloat() * 0.2F);
+    }
+
+    // original PacketAspectCombinationToServer: needs no note and no ink
     public void mix(Player player, Holder<Aspect> one, Holder<Aspect> other) {
-        ResearchNote note = note();
-        if (note == null || !hasInk()) {
-            return;
-        }
         Optional<Holder<Aspect>> result = NoteSolving.mixOf(
                 player.registryAccess().registryOrThrow(ModAspects.KEY), one, other);
-        if (!NoteSolving.checkMix(note, one, other, result).allowed()) {
+        PlayerKnowledge known = PlayerKnowledge.of(player);
+        if (result.isEmpty() || !known.knows(one) || !known.knows(other) || !canSpend(player, this, one)
+                || !canSpend(player, this, other)) {
             return;
         }
-        write(NoteSolving.mix(note, one, other, result.get()));
+        spend(player, one);
+        spend(player, other);
+        me.moonscenty.alchemia.research.Scanning.gain(player, result.get(), 1);
+    }
+
+    @Override
+    public boolean clickMenuButton(Player player, int button) {
+        if (button == COPY_BUTTON) {
+            copy(player);
+            return true;
+        }
+        return false;
+    }
+
+    // original duplicate: paper, an ink sac, and the note's aspects once more for every copy made
+    public void copy(Player player) {
+        ResearchNote note = note();
+        if (note == null || !note.complete() || !knows(player, RESEARCH_DUPE)) {
+            return;
+        }
+        ResearchEntry entry = player.registryAccess().registryOrThrow(ModResearch.ENTRY_KEY).get(note.research());
+        Inventory inventory = player.getInventory();
+        if (entry == null || !inventory.contains(new ItemStack(Items.PAPER))
+                || !inventory.contains(new ItemStack(Items.INK_SAC))) {
+            return;
+        }
+        AspectList cost = copyCost(entry, note);
+        PlayerKnowledge known = PlayerKnowledge.of(player);
+        for (Holder<Aspect> aspect : cost.sortedByName()) {
+            if (known.points(aspect) < cost.get(aspect)) {
+                return;
+            }
+        }
+        PlayerKnowledge.update(player, knowledge -> {
+            for (Holder<Aspect> aspect : cost.sortedByName()) {
+                knowledge = knowledge.withPoints(aspect, -cost.get(aspect));
+            }
+            return knowledge;
+        });
+        takeOne(inventory, Items.PAPER);
+        takeOne(inventory, Items.INK_SAC);
+        ItemStack notes = noteStack();
+        notes.set(ModDataComponents.RESEARCH_NOTE.get(),
+                new ResearchNote(note.research(), note.cells(), true, note.copies() + 1));
+        notes.grow(1);
+        access.execute((level, where) -> level.playSound(null, where, ModSounds.LEARN.get(), SoundSource.BLOCKS,
+                1.0F, 1.0F));
+        table.setChanged();
+        broadcastChanges();
+    }
+
+    public static AspectList copyCost(ResearchEntry entry, ResearchNote note) {
+        AspectList cost = AspectList.EMPTY;
+        for (Holder<Aspect> aspect : entry.requirements().sortedByName()) {
+            cost = cost.add(aspect, entry.requirements().get(aspect) + note.copies());
+        }
+        return cost;
+    }
+
+    private static void takeOne(Inventory inventory, net.minecraft.world.item.Item item) {
+        for (int slot = 0; slot < inventory.getContainerSize(); slot++) {
+            if (inventory.getItem(slot).is(item)) {
+                inventory.removeItem(slot, 1);
+                return;
+            }
+        }
     }
 
     private void write(ResearchNote note) {

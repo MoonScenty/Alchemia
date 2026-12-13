@@ -12,6 +12,7 @@ import java.util.concurrent.ConcurrentHashMap;
 import java.util.List;
 import java.util.Optional;
 import java.util.Set;
+import java.util.function.Predicate;
 
 import me.moonscenty.alchemia.aspect.Aspect;
 import me.moonscenty.alchemia.aspect.AspectList;
@@ -32,16 +33,15 @@ public final class NoteSolving {
         SOLVED,
         NO_SPACE,
         PINNED,
-        SPENT,
-        NO_SUCH_MIX;
+        TAKEN,
+        BLANK;
 
         public boolean allowed() {
             return this == OK;
         }
     }
 
-    // deliberately no "has the reader met this aspect" check: the sheet only offers what mixing can make,
-    // and the gate would leave notes whose chains pass through unseen aspects unsolvable
+    // original: an aspect goes only on a blank hex, and only a written one can be rubbed off
     public static Refusal check(ResearchNote note, HexGrid.Hex at, Optional<Holder<Aspect>> aspect) {
         if (note.complete()) {
             return Refusal.SOLVED;
@@ -53,10 +53,10 @@ public final class NoteSolving {
         if (cell.pinned()) {
             return Refusal.PINNED;
         }
-        if (aspect.isEmpty()) {
-            return Refusal.OK;
+        if (aspect.isPresent() != cell.isEmpty()) {
+            return aspect.isPresent() ? Refusal.TAKEN : Refusal.BLANK;
         }
-        return note.budget().get(aspect.get()) < 1 ? Refusal.SPENT : Refusal.OK;
+        return Refusal.OK;
     }
 
     public static Optional<Holder<Aspect>> mixOf(Registry<Aspect> aspects, Holder<Aspect> one, Holder<Aspect> other) {
@@ -68,47 +68,33 @@ public final class NoteSolving {
                 .findFirst();
     }
 
-    public static Refusal checkMix(ResearchNote note, Holder<Aspect> one, Holder<Aspect> other,
-            Optional<Holder<Aspect>> result) {
-        if (note.complete()) {
-            return Refusal.SOLVED;
-        }
-        if (result.isEmpty()) {
-            return Refusal.NO_SUCH_MIX;
-        }
-        int needed = one.value() == other.value() ? 2 : 1;
-        if (note.budget().get(one) < needed || note.budget().get(other) < needed) {
-            return Refusal.SPENT;
-        }
-        return Refusal.OK;
-    }
-
-    public static ResearchNote mix(ResearchNote note, Holder<Aspect> one, Holder<Aspect> other, Holder<Aspect> result) {
-        AspectList budget = note.budget().reduce(one, 1).reduce(other, 1).add(result, 1);
-        return new ResearchNote(note.research(), budget, note.cells(), note.complete());
-    }
-
-    // lifting an aspect back off does not refund it
     public static ResearchNote place(ResearchNote note, HexGrid.Hex at, Optional<Holder<Aspect>> aspect) {
         List<ResearchNote.Cell> cells = new ArrayList<>(note.cells().size());
         for (ResearchNote.Cell cell : note.cells()) {
             cells.add(cell.at().equals(at) ? new ResearchNote.Cell(at, aspect, false) : cell);
         }
-
-        AspectList budget = aspect.map(held -> note.budget().reduce(held, 1)).orElse(note.budget());
-        return new ResearchNote(note.research(), budget, List.copyOf(cells), note.complete());
+        return note.withCells(List.copyOf(cells));
     }
 
     public static boolean isSolved(ResearchNote note) {
+        return isSolved(note, aspect -> true);
+    }
+
+    // original checkResearchCompletion: a link holds only between aspects the reader has discovered
+    public static boolean isSolved(ResearchNote note, Predicate<Holder<Aspect>> knows) {
         Set<HexGrid.Hex> pinned = new HashSet<>();
         note.pinnedCells().forEach(cell -> pinned.add(cell.at()));
         if (pinned.size() <= 1) {
             return !pinned.isEmpty();
         }
-        return reach(note, note.pinnedCells().getFirst().at()).containsAll(pinned);
+        return reach(note, note.pinnedCells().getFirst().at(), knows).containsAll(pinned);
     }
 
     public static Set<HexGrid.Hex> reach(ResearchNote note, HexGrid.Hex from) {
+        return reach(note, from, aspect -> true);
+    }
+
+    public static Set<HexGrid.Hex> reach(ResearchNote note, HexGrid.Hex from, Predicate<Holder<Aspect>> knows) {
         Set<HexGrid.Hex> seen = new HashSet<>();
         Deque<HexGrid.Hex> queue = new ArrayDeque<>();
         seen.add(from);
@@ -125,7 +111,7 @@ public final class NoteSolving {
                     continue;
                 }
                 Holder<Aspect> there = note.cellAt(next).flatMap(ResearchNote.Cell::aspect).orElse(null);
-                if (there != null && linked(held, there)) {
+                if (there != null && linked(held, there) && knows.test(held) && knows.test(there)) {
                     seen.add(next);
                     queue.add(next);
                 }
@@ -191,17 +177,6 @@ public final class NoteSolving {
             }
         }
         return isSolved(working) ? Optional.of(List.copyOf(answer)) : Optional.empty();
-    }
-
-    public static AspectList costOf(List<Placement> answer) {
-        AspectList total = AspectList.EMPTY;
-        for (Placement step : answer) {
-            AspectList cost = primalCost(step.aspect());
-            if (cost != null) {
-                total = total.add(cost);
-            }
-        }
-        return total;
     }
 
     private record Reached(HexGrid.Hex at, Holder<Aspect> aspect) {
@@ -299,15 +274,15 @@ public final class NoteSolving {
     }
 
     // rubs off anything no chain runs through, as the original did
-    public static ResearchNote settle(ResearchNote note) {
+    public static ResearchNote settle(ResearchNote note, Predicate<Holder<Aspect>> knows) {
         Set<HexGrid.Hex> kept = note.pinnedCells().isEmpty()
                 ? Set.of()
-                : reach(note, note.pinnedCells().getFirst().at());
+                : reach(note, note.pinnedCells().getFirst().at(), knows);
 
         List<ResearchNote.Cell> cells = new ArrayList<>(note.cells().size());
         for (ResearchNote.Cell cell : note.cells()) {
             cells.add(cell.pinned() || kept.contains(cell.at()) ? cell : ResearchNote.Cell.blank(cell.at()));
         }
-        return new ResearchNote(note.research(), note.budget(), List.copyOf(cells), true);
+        return new ResearchNote(note.research(), List.copyOf(cells), true, note.copies());
     }
 }

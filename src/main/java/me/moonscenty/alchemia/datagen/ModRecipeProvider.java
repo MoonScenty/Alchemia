@@ -76,6 +76,13 @@ public class ModRecipeProvider extends RecipeProvider {
                 .define('#', ModItems.COIN)
                 .unlockedBy("has_coin", has(ModItems.COIN))
                 .save(output, Alchemia.id("gold_ingot_from_coins"));
+        ItemStack unknown = new ItemStack(ModItems.RESEARCH_NOTES.get());
+        unknown.set(me.moonscenty.alchemia.registry.ModDataComponents.UNKNOWN_NOTE.get(), net.minecraft.util.Unit.INSTANCE);
+        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, unknown)
+                .pattern("KKK").pattern("KKK").pattern("KKK")
+                .define('K', ModItems.KNOWLEDGE_FRAGMENT)
+                .unlockedBy("has_fragment", has(ModItems.KNOWLEDGE_FRAGMENT))
+                .save(output, Alchemia.id("unknown_research_notes"));
         SimpleCookingRecipeBuilder.smelting(Ingredient.of(ModItems.COIN), RecipeCategory.MISC, Items.GOLD_NUGGET,
                         0.0F, 200)
                 .unlockedBy("has_coin", has(ModItems.COIN))

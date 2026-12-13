@@ -475,10 +475,11 @@ public abstract class ModLanguageProvider extends LanguageProvider {
         addItem(ModItems.THAUMONOMICON, pick("Thaumonomicon", "타우모노미콘"));
         add("research.alchemia.known", pick("Worked out", "알아냄"));
         add("research.alchemia.locked", pick("Something must come first", "먼저 알아내야 할 것이 있다"));
-        add("research.alchemia.purchase", pick("Click to learn this for %s experience levels",
-                "클릭하면 경험치 %s레벨로 배운다"));
-        add("research.alchemia.short", pick("You need %s experience levels to learn this",
-                "배우려면 경험치 %s레벨이 필요하다"));
+        add("research.alchemia.purchase", pick("Click to learn this with your research points",
+                "클릭하면 연구 점수로 배운다"));
+        add("research.alchemia.short", pick("You do not have the research points for this yet",
+                "아직 연구 점수가 모자란다"));
+        add("research.alchemia.cost", pick("%s %s", "%s %s"));
         add("research.alchemia.complete", pick("Research complete", "연구 완료"));
         add("item.alchemia.thaumometer.key", pick("Press %s to change what it reads", "%s 키로 읽을 것을 바꾼다"));
         add("item.alchemia.warping", pick("Warping %s", "뒤틀림 %s"));
@@ -524,8 +525,8 @@ public abstract class ModLanguageProvider extends LanguageProvider {
         add("message.alchemia.primal_charm", pick(
                 "Strange energies flicker around the primal charm and fade, and you are left oddly inspired...",
                 "원시 부적 주위에 이상한 기운이 일렁이다 사라진다. 묘하게 영감이 떠오른다..."));
-        add("research.alchemia.ready", pick("Ready to be worked on", "연구할 수 있다"));
-        add("research.alchemia.needs", pick("Still to be found: %s", "아직 찾지 못함: %s"));
+        add("item.alchemia.research_notes.unknown", pick("Unread Knowledge", "읽지 않은 지식"));
+        add("item.alchemia.research_notes.reveal", pick("Right-click to read it through", "우클릭해서 읽어 본다"));
         add("item.alchemia.research_notes.on", pick("Research Notes: %s", "연구 노트: %s"));
         add("item.alchemia.research_notes.unsolved", pick("Not worked out yet", "아직 풀지 못했다"));
         add("item.alchemia.research_notes.solved", pick("Worked out", "풀어냈다"));
@@ -558,8 +559,8 @@ public abstract class ModLanguageProvider extends LanguageProvider {
         add("node_modifier.alchemia.pale", pick("Pale", "흐림"));
         add("node_modifier.alchemia.fading", pick("Fading", "사그라듦"));
         add("note.alchemia.no_such_mix", pick("These two make nothing", "이 둘로는 아무것도 만들어지지 않는다"));
-        add("note.alchemia.spend_fragment", pick("Click to consume a fragment and add 1 of each primal",
-                "눌러서 조각 하나를 쓰고 원시 상을 하나씩 더한다"));
+        add("note.alchemia.copy", pick("Copy these notes", "이 노트를 베낀다"));
+        add("note.alchemia.copy_cost", pick("%s: %s", "%s: %s"));
         add("note.alchemia.pinned", pick("Pinned by the subject", "주제가 고정한 자리"));
         add("note.alchemia.would_hold", pick("This would hold", "여기라면 이어진다"));
         add("note.alchemia.would_not_hold", pick("Nothing here to hold on to", "이어 붙일 것이 없다"));
@@ -594,7 +595,10 @@ public abstract class ModLanguageProvider extends LanguageProvider {
         add("scan.alchemia.nothing_there", pick("There is nothing there to read.", "읽을 것이 없다."));
         add("scan.alchemia.nothing", pick("You learn nothing from the %s.", "%s에서는 아무것도 알아낼 수 없다."));
         add("scan.alchemia.already_known", pick("The %s holds nothing new.", "%s에는 새로운 것이 없다."));
-        add("scan.alchemia.learned", pick("From the %s you make out: %s", "%s에서 알아냈다: %s"));
+        add("scan.alchemia.learned", pick("From the %s you gain research points: %s", "%s에서 연구 점수를 얻었다: %s"));
+        add("scan.alchemia.points", pick("%s +%s", "%s +%s"));
+        add("scan.alchemia.discovered", pick("You have found a new aspect: %s", "새로운 상을 찾았다: %s"));
+        add("scan.alchemia.parent", pick("To make sense of this you must first study %s", "이걸 이해하려면 먼저 %s을(를) 알아야 한다"));
         add("scan.alchemia.hint.unread", pick("%s — not yet read", "%s — 아직 읽지 않음"));
         add("scan.alchemia.hint.read", pick("%s — nothing further", "%s — 더 알아낼 것 없음"));
 
@@ -802,8 +806,8 @@ public abstract class ModLanguageProvider extends LanguageProvider {
                  "A warded jar with obsidian and blaze powder worked into it. It holds what any jar holds, but when it is full it goes on taking essentia all the same and lets what will not fit go into the void, now and then leaving a little flux in the air. Put one at the end of a pipe run to keep it moving. It will not draw from other jars.",
                  "흑요석과 블레이즈 가루를 넣어 만든 봉인된 단지다. 다른 단지만큼 담지만, 가득 차도 에센시아를 계속 받아 들어가지 않는 것을 공허로 흘려보낸다. 그때 이따금 공기에 플럭스가 조금 남는다. 관 끝에 두면 관이 막히지 않는다. 다른 단지에서는 끌어오지 않는다."},
                 {"know_frag", "Knowledge Fragments", "지식의 조각",
-                 "Scraps of lost learning turn up in old and forgotten places. Reading one teaches a little, gone as soon as it is read.",
-                 "잊힌 옛 장소에서 잃어버린 배움의 부스러기가 나온다. 읽으면 조금 배우고, 읽자마자 사라진다."},
+                 "Scraps of lost learning turn up in old and forgotten places. Reading one gives a point or two of every primal aspect, and is gone as soon as it is read. Nine of them pieced together make a set of unread notes; reading those through may turn up research you would not have found otherwise, or else prove a false lead and leave you with most of the scraps back.",
+                 "잊힌 옛 장소에서 잃어버린 배움의 부스러기가 나온다. 하나를 읽으면 원시 상마다 연구 점수를 한두 점 얻고, 읽자마자 사라진다. 아홉 개를 맞추면 읽지 않은 노트가 된다. 읽어 보면 달리는 찾지 못했을 연구가 나오기도 하고, 헛짚은 것이라면 부스러기 대부분이 남는다."},
                 {"lamp_fertility", "Lamp of Fertility", "풍요의 램프",
                  "An arcane lamp worked on with gold, wheat and carrots. It burns victus, piped in through the face it hangs from, and every fifteen seconds it sets two grown animals of the same kind within seven blocks to courting, at two points a pair. It leaves a pen of more than seven of a kind alone.",
                  "비전 램프에 금과 밀과 당근을 먹인 것이다. 매달린 면으로 관을 대어 생명 에센시아를 태우고, 15초마다 일곱 칸 안의 다 자란 같은 종 동물 둘을 짝짓게 한다. 한 쌍에 두 점이다. 같은 종이 일곱보다 많은 우리는 건드리지 않는다."},
@@ -898,14 +902,17 @@ public abstract class ModLanguageProvider extends LanguageProvider {
                  "Scribing tools set down on a wooden table make it a research table, where research notes are worked out with ink and paper.",
                  "나무 탁자에 필기구를 내려놓으면 연구 탁자가 된다. 그 위에서 잉크와 종이로 연구 노트를 풀어낸다."},
                 {"research", "Research", "연구",
-                 "Point a thaumometer at things to learn what they are made of. What you learn is worked out on paper at a research table, joining aspects into new ones until an entry in this book is understood. Scribing tools hold the ink for it, and can be filled again.",
-                 "타우모미터로 사물을 비추면 그것이 무엇으로 이루어졌는지 알게 된다. 알아낸 것은 연구 탁자에서 종이 위에 풀어내며, 상을 이어 새로운 상을 만들다 보면 이 책의 항목 하나를 깨치게 된다. 필기구가 거기 쓸 잉크를 담으며, 다시 채울 수 있다."},
+                 "Point a thaumometer at something you have not looked at before and you gain research points in the aspects it is made of, and a few more for any aspect new to you. You cannot make sense of an aspect until you know the two it is made from. Points are spent at a research table: every aspect written on a note costs one, and two aspects can be combined into the one they make. Some places lend the table a free point now and then. Lesser entries in this book are not worked out on paper at all but bought outright with points. Scribing tools hold the ink, and can be filled again.",
+                 "타우모미터로 처음 보는 것을 비추면 그것을 이루는 상마다 연구 점수를 얻고, 처음 알게 된 상이면 몇 점을 더 얻는다. 어떤 상을 이루는 두 상을 모르면 그 상은 이해할 수 없다. 점수는 연구 탁자에서 쓴다. 노트에 상을 하나 적을 때마다 한 점이 들고, 두 상을 섞어 그 둘이 만드는 상을 얻을 수도 있다. 어떤 곳에서는 탁자가 이따금 공짜 점수를 내준다. 이 책의 작은 항목들은 종이에 풀지 않고 점수로 바로 산다. 필기구가 잉크를 담으며, 다시 채울 수 있다."},
                 {"researcher1", "Research Expertise", "연구 숙련",
-                 "You have become more efficient at performing research. Whenever you remove an aspect that you placed in a hex, there is a 25% chance that you will regain the research point. You are also able to see what aspects you need to combine to create an aspect you are hovering over. Lastly it gives you the ability to consume a knowledge fragment to add one point to each primal.",
-                 "연구가 한결 능숙해졌다. 칸에 놓았던 상을 지우면 25% 확률로 그 점을 돌려받는다. 상 위에 마우스를 올리면 그것을 만드는 데 섞을 두 상이 보인다. 마지막으로 지식의 조각 하나를 써서 원시 상을 하나씩 더할 수 있다."},
+                 "You have become more efficient at performing research. Whenever you remove an aspect that you placed in a hex, there is a 25% chance that you will regain the research point. You are also able to see what aspects you need to combine to create an aspect you are hovering over.",
+                 "연구가 한결 능숙해졌다. 칸에 놓았던 상을 지우면 25% 확률로 그 점을 돌려받는다. 상 위에 마우스를 올리면 그것을 만드는 데 섞을 두 상이 보인다."},
                 {"researcher2", "Research Mastery", "연구 통달",
                  "You have become even more efficient at performing research. Whenever you remove an aspect that you placed in a hex, there is a 50% chance that you will regain the research point. Additionally there is a 10% chance that whenever you place an aspect that it will not cost any research points to do so. Lastly you are able to combine aspects in the research table by shift-clicking on the aspect you wish to create. If you have enough of the component aspects they will automatically combine to create the clicked aspect.",
                  "연구가 더욱 능숙해졌다. 칸에 놓았던 상을 지우면 50% 확률로 그 점을 돌려받는다. 상을 놓을 때 10% 확률로 점이 들지 않는다. 마지막으로 연구 탁자에서 만들고 싶은 상을 Shift를 누른 채 누르면, 섞을 두 상이 넉넉할 때 저절로 섞여 그 상이 만들어진다."},
+                {"research_dupe", "Research Duplication", "연구 복제",
+                 "Once a set of notes is worked out you can copy it at the research table, with a sheet of paper and an ink sac from your pack. Every copy costs the research points the notes first asked for, and one more of each for every copy already made. A copy can be handed to someone else to read.",
+                 "다 풀어낸 노트는 연구 탁자에서 베낄 수 있다. 가방에 종이 한 장과 먹물 주머니가 있어야 한다. 베낄 때마다 노트가 처음 요구했던 연구 점수가 들고, 이미 베낀 횟수만큼 상마다 한 점씩 더 든다. 베낀 노트는 다른 사람에게 건네 읽게 할 수 있다."},
                 {"rod_blaze", "Blaze Rods", "블레이즈 막대",
                  "A wand rod of blaze, worked on the altar. It holds half as much again as greatwood, and slowly makes fire of its own.",
                  "제단에서 다듬은 블레이즈 막대다. 거대나무보다 절반을 더 담고, 불를 천천히 스스로 만들어 낸다."},
@@ -1137,6 +1144,7 @@ public abstract class ModLanguageProvider extends LanguageProvider {
                 {"research", "How things are found out", "알아내는 방법"},
                 {"researcher1", "Better notes", "더 나은 노트"},
                 {"researcher2", "The best notes", "가장 좋은 노트"},
+                {"research_dupe", "Notes worth sharing", "나눌 만한 노트"},
                 {"rod_blaze", "Fire in the rod", "막대 속의 불"},
                 {"rod_blaze_staff", "A staff of blaze", "블레이즈 지팡이"},
                 {"rod_bone", "Entropy in the rod", "막대 속의 엔트로피"},
@@ -1299,6 +1307,9 @@ public abstract class ModLanguageProvider extends LanguageProvider {
         });
 
         addItem(ModItems.AMBER, pick("Amber", "호박"));
+        addItem(ModItems.KNOWLEDGE_FRAGMENT, pick("Knowledge Fragment", "지식의 조각"));
+        add("item.alchemia.knowledge_fragment.help", pick("Right-click for a point or two of every primal",
+                "우클릭하면 원시 상마다 연구 점수를 한두 점 얻는다"));
         addItem(ModItems.QUICKSILVER, pick("Quicksilver", "수은"));
         addItem(ModItems.RAW_CINNABAR, pick("Raw Cinnabar", "진사 원석"));
         addItem(ModItems.IRON_CLUSTER, pick("Iron Cluster", "철 군집"));

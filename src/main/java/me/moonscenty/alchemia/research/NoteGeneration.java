@@ -6,7 +6,6 @@ import java.util.List;
 import java.util.Map;
 
 import me.moonscenty.alchemia.aspect.Aspect;
-import me.moonscenty.alchemia.aspect.AspectList;
 import me.moonscenty.alchemia.registry.ModAspects;
 import net.minecraft.core.Holder;
 import net.minecraft.resources.ResourceLocation;
@@ -15,35 +14,31 @@ import net.minecraft.util.RandomSource;
 public final class NoteGeneration {
     private static final int BASE_RADIUS = 1;
     private static final int TEARS_PER_COMPLEXITY = 2;
-    private static final int MIN_WAYS_OUT = 2;
-    // the sheet holds this much more than the found answer needs, leaving room for detours
-    private static final float SLACK = 1.5F;
-    // before giving up on tearing and handing out an untorn board
+    // original: every starting aspect keeps a way in
+    private static final int MIN_WAYS_OUT = 1;
+    // a torn sheet no chain can cross is torn again from scratch, then left whole
     private static final int ATTEMPTS = 8;
 
     private NoteGeneration() {
     }
 
+    // original createNote
     public static ResearchNote draw(ResourceLocation research, ResearchEntry entry, RandomSource random) {
         int radius = BASE_RADIUS + Math.min(3, entry.complexity());
         List<Holder<Aspect>> wanted = entry.requirements().sortedByName();
 
-        // a board that can't be crossed at all is laid out and torn again from scratch
         Map<HexGrid.Hex, ResearchNote.Cell> whole = null;
-        ResearchNote note = null;
-        for (int attempt = 0; attempt < ATTEMPTS && note == null; attempt++) {
+        for (int attempt = 0; attempt < ATTEMPTS; attempt++) {
             whole = laidOut(radius, wanted, random);
             Map<HexGrid.Hex, ResearchNote.Cell> board = new LinkedHashMap<>(whole);
             // original: the simplest notes are never torn
             tear(board, entry.complexity() > 1 ? entry.complexity() * TEARS_PER_COMPLEXITY : 0, random);
-            note = affordable(research, board, wanted.size(), radius, random);
+            ResearchNote note = new ResearchNote(research, List.copyOf(board.values()), false, 0);
+            if (NoteSolving.solve(ModAspects.REGISTRY, note).isPresent()) {
+                return note;
+            }
         }
-        if (note == null) {
-            // fall back to an untorn board: wide open, but solvable
-            note = affordable(research, whole, wanted.size(), radius, random);
-        }
-        return note != null ? note
-                : new ResearchNote(research, budget(wanted.size(), radius, random), List.copyOf(whole.values()), false);
+        return new ResearchNote(research, List.copyOf(whole.values()), false, 0);
     }
 
     private static Map<HexGrid.Hex, ResearchNote.Cell> laidOut(int radius, List<Holder<Aspect>> wanted,
@@ -59,24 +54,6 @@ public final class NoteGeneration {
         return board;
     }
 
-    // the budget is sized from an actual answer, so a board forcing dear compounds stays affordable;
-    // null when no chain crosses the board
-    private static ResearchNote affordable(ResourceLocation research, Map<HexGrid.Hex, ResearchNote.Cell> board,
-            int ends, int radius, RandomSource random) {
-        ResearchNote note = new ResearchNote(research, budget(ends, radius, random), List.copyOf(board.values()), false);
-        List<NoteSolving.Placement> answer = NoteSolving.solve(ModAspects.REGISTRY, note).orElse(null);
-        if (answer == null) {
-            return null;
-        }
-
-        AspectList needed = NoteSolving.costOf(answer).scale(SLACK);
-        AspectList budget = note.budget();
-        for (Holder<Aspect> primal : needed.sortedByName()) {
-            budget = budget.mergeMax(primal, needed.get(primal));
-        }
-        return new ResearchNote(research, budget, note.cells(), false);
-    }
-
     // gives up after a while: a small crowded board may have nothing safe left to tear
     private static void tear(Map<HexGrid.Hex, ResearchNote.Cell> board, int count, RandomSource random) {
         List<HexGrid.Hex> candidates = new ArrayList<>(board.keySet());
@@ -85,7 +62,7 @@ public final class NoteGeneration {
         while (count > 0 && attempts-- > 0 && !candidates.isEmpty()) {
             HexGrid.Hex hex = candidates.get(random.nextInt(candidates.size()));
             ResearchNote.Cell cell = board.get(hex);
-            if (cell == null || cell.pinned() || hex.equals(HexGrid.CENTRE)) {
+            if (cell == null || cell.pinned()) {
                 continue;
             }
 
@@ -110,13 +87,5 @@ public final class NoteGeneration {
             }
         }
         return false;
-    }
-
-    private static AspectList budget(int ends, int radius, RandomSource random) {
-        AspectList budget = AspectList.EMPTY;
-        for (Holder<Aspect> primal : ModAspects.primals()) {
-            budget = budget.add(primal, ends + radius + random.nextInt(radius));
-        }
-        return budget;
     }
 }

@@ -8,7 +8,6 @@ import java.util.Set;
 
 import me.moonscenty.alchemia.Alchemia;
 import me.moonscenty.alchemia.aspect.Aspect;
-import me.moonscenty.alchemia.aspect.AspectList;
 import me.moonscenty.alchemia.registry.ModAspects;
 import me.moonscenty.alchemia.research.HexGrid;
 import me.moonscenty.alchemia.research.ModResearch;
@@ -86,7 +85,7 @@ public class NoteTests {
                         id + " pinned " + note.pinnedCells().size() + " aspects, wanted " + entry.requirements().size());
                 for (ResearchNote.Cell pinned : note.pinnedCells()) {
                     long ways = pinned.at().neighbours().stream().filter(note::holds).count();
-                    helper.assertTrue(ways >= 2, id + " stranded " + pinned.at() + " with " + ways + " ways out");
+                    helper.assertTrue(ways >= 1, id + " stranded " + pinned.at() + " with " + ways + " ways out");
                 }
             }
         }
@@ -94,7 +93,7 @@ public class NoteTests {
     }
 
     @GameTest(template = TEMPLATE)
-    public static void everyNoteComesWithSomethingToSpend(GameTestHelper helper) {
+    public static void everyNoteComesUnsolved(GameTestHelper helper) {
         Registry<ResearchEntry> entries = helper.getLevel().registryAccess().registryOrThrow(ModResearch.ENTRY_KEY);
         RandomSource random = RandomSource.create(99L);
 
@@ -104,8 +103,6 @@ public class NoteTests {
                 continue;
             }
             ResearchNote note = NoteGeneration.draw(id, entry, random);
-            helper.assertTrue(note.budget().size() == 6, id + " should stock all six primals, stocked " + note.budget().size());
-            helper.assertTrue(note.budget().total() > 0, id + " was drawn with nothing to spend");
             helper.assertTrue(!note.complete(), id + " was drawn already solved");
         }
         helper.succeed();
@@ -130,13 +127,13 @@ public class NoteTests {
                 ResearchNote.Cell.pinned(left, ModAspects.EARTH),
                 ResearchNote.Cell.blank(HexGrid.CENTRE),
                 ResearchNote.Cell.pinned(right, ModAspects.EARTH));
-        ResearchNote open = new ResearchNote(ResourceLocation.parse("alchemia:test"),
-                AspectList.of(ModAspects.METAL, 2), cells, false);
+        ResearchNote open = new ResearchNote(ResourceLocation.parse("alchemia:test"), cells, false, 0);
         helper.assertTrue(!NoteSolving.isSolved(open), "the two ends are not joined yet");
 
         ResearchNote joined = NoteSolving.place(open, HexGrid.CENTRE, Optional.of(ModAspects.METAL));
         helper.assertTrue(NoteSolving.isSolved(joined), "earth-metal-earth should join the two ends");
-        helper.assertTrue(joined.budget().get(ModAspects.METAL) == 1, "laying one down should spend one");
+        helper.assertTrue(!NoteSolving.isSolved(joined, aspect -> aspect.value() != ModAspects.METAL.value()),
+                "a link the reader has not discovered does not hold");
         helper.succeed();
     }
 
@@ -146,8 +143,7 @@ public class NoteTests {
                 ResearchNote.Cell.pinned(new HexGrid.Hex(-1, 0), ModAspects.EARTH),
                 ResearchNote.Cell.blank(HexGrid.CENTRE),
                 ResearchNote.Cell.pinned(new HexGrid.Hex(1, 0), ModAspects.EARTH));
-        ResearchNote note = new ResearchNote(ResourceLocation.parse("alchemia:test"),
-                AspectList.of(ModAspects.AIR, 1), cells, false);
+        ResearchNote note = new ResearchNote(ResourceLocation.parse("alchemia:test"), cells, false, 0);
 
         ResearchNote laid = NoteSolving.place(note, HexGrid.CENTRE, Optional.of(ModAspects.AIR));
         helper.assertTrue(!NoteSolving.isSolved(laid), "air holds to neither earth, so nothing is joined");
@@ -160,16 +156,18 @@ public class NoteTests {
         List<ResearchNote.Cell> cells = List.of(
                 ResearchNote.Cell.pinned(pinned, ModAspects.EARTH),
                 ResearchNote.Cell.blank(HexGrid.CENTRE));
-        ResearchNote note = new ResearchNote(ResourceLocation.parse("alchemia:test"),
-                AspectList.of(ModAspects.METAL, 1), cells, false);
+        ResearchNote note = new ResearchNote(ResourceLocation.parse("alchemia:test"), cells, false, 0);
         helper.assertTrue(NoteSolving.check(note, HexGrid.CENTRE, Optional.of(ModAspects.METAL))
-                == NoteSolving.Refusal.OK, "an aspect the sheet holds should be allowed");
+                == NoteSolving.Refusal.OK, "an empty space should take an aspect");
         helper.assertTrue(NoteSolving.check(note, pinned, Optional.of(ModAspects.METAL))
                 == NoteSolving.Refusal.PINNED, "the subject's own aspects are not the reader's to move");
         helper.assertTrue(NoteSolving.check(note, new HexGrid.Hex(9, 9), Optional.of(ModAspects.METAL))
                 == NoteSolving.Refusal.NO_SPACE, "there is no such space on the sheet");
-        helper.assertTrue(NoteSolving.check(note, HexGrid.CENTRE, Optional.of(ModAspects.AIR))
-                == NoteSolving.Refusal.SPENT, "nothing of that is left on the sheet");
+        ResearchNote written = NoteSolving.place(note, HexGrid.CENTRE, Optional.of(ModAspects.METAL));
+        helper.assertTrue(NoteSolving.check(written, HexGrid.CENTRE, Optional.of(ModAspects.AIR))
+                == NoteSolving.Refusal.TAKEN, "a written space has to be rubbed out first");
+        helper.assertTrue(NoteSolving.check(note, HexGrid.CENTRE, Optional.empty())
+                == NoteSolving.Refusal.BLANK, "there is nothing there to rub out");
         helper.succeed();
     }
 
@@ -181,11 +179,10 @@ public class NoteTests {
                 new ResearchNote.Cell(HexGrid.CENTRE, Optional.of(ModAspects.METAL), false),
                 ResearchNote.Cell.pinned(new HexGrid.Hex(1, 0), ModAspects.EARTH),
                 new ResearchNote.Cell(stray, Optional.of(ModAspects.AIR), false));
-        ResearchNote note = new ResearchNote(ResourceLocation.parse("alchemia:test"),
-                AspectList.EMPTY, cells, false);
+        ResearchNote note = new ResearchNote(ResourceLocation.parse("alchemia:test"), cells, false, 0);
         helper.assertTrue(NoteSolving.isSolved(note), "the chain is already in place");
 
-        ResearchNote settled = NoteSolving.settle(note);
+        ResearchNote settled = NoteSolving.settle(note, aspect -> true);
         helper.assertTrue(settled.complete(), "a settled note is worked out");
         helper.assertTrue(settled.cellAt(HexGrid.CENTRE).orElseThrow().aspect().isPresent(),
                 "the aspect the chain runs through should stay");

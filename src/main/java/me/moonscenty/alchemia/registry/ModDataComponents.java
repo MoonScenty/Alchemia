@@ -82,6 +82,13 @@ public class ModDataComponents {
                     .networkSynchronized(ByteBufCodecs.VAR_INT)
                     .build());
 
+    // original: notes made from knowledge fragments, not yet read
+    public static final DeferredHolder<DataComponentType<?>, DataComponentType<net.minecraft.util.Unit>> UNKNOWN_NOTE =
+            COMPONENTS.register("unknown_note", () -> DataComponentType.<net.minecraft.util.Unit>builder()
+                    .persistent(net.minecraft.util.Unit.CODEC)
+                    .networkSynchronized(net.minecraft.network.codec.StreamCodec.unit(net.minecraft.util.Unit.INSTANCE))
+                    .build());
+
     public static final DeferredHolder<DataComponentType<?>, DataComponentType<ResearchNote>> RESEARCH_NOTE =
             COMPONENTS.register("research_note", () -> DataComponentType.<ResearchNote>builder()
                     .persistent(ResearchNote.CODEC)

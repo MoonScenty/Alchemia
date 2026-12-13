@@ -107,12 +107,6 @@ public record ResearchEntry(
         return ResourceLocation.fromNamespaceAndPath(id.getNamespace(), "found/" + id.getPath());
     }
 
-    // original: a solved note is worth the root of what it asks, in levels, when bought outright
-    public int experience() {
-        int total = requirements.total();
-        return total > 0 ? Math.max(1, (int) Math.sqrt(total)) : 0;
-    }
-
     public List<ResearchPage> pagesFor(java.util.function.Predicate<ResourceLocation> hasResearch) {
         return pages.stream().filter(page -> page.isVisibleTo(hasResearch)).toList();
     }
@@ -150,15 +144,5 @@ public record ResearchEntry(
     public boolean isAvailableTo(PlayerKnowledge knowledge) {
         return parents.stream().allMatch(knowledge::hasResearch)
                 && hiddenParents.stream().allMatch(knowledge::hasResearch);
-    }
-
-    public Optional<AspectList> missingFor(java.util.function.Predicate<Holder<Aspect>> knows) {
-        AspectList missing = AspectList.EMPTY;
-        for (Holder<Aspect> aspect : requirements.sortedByName()) {
-            if (!knows.test(aspect)) {
-                missing = missing.add(aspect, requirements.get(aspect));
-            }
-        }
-        return missing.isEmpty() ? Optional.empty() : Optional.of(missing);
     }
 }

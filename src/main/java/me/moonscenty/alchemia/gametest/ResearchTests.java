@@ -68,7 +68,7 @@ public class ResearchTests {
 
         PlayerKnowledge twice = StartingResearch.fold(once, entries);
         helper.assertTrue(twice == once, "a second login should change nothing, so the same knowledge comes back");
-        helper.assertTrue(once.discoveredAspects().equals(fresh.discoveredAspects()),
+        helper.assertTrue(once.pool().equals(fresh.pool()),
                 "handing over research must not touch which aspects are known");
         helper.succeed();
     }
@@ -116,21 +116,6 @@ public class ResearchTests {
         boolean anyOpen = entries.entrySet().stream()
                 .anyMatch(entry -> entry.getValue().isAvailableTo(fresh));
         helper.assertTrue(anyOpen, "a brand new player should have at least one entry open to them");
-        helper.succeed();
-    }
-
-    @GameTest(template = TEMPLATE)
-    public static void requirementsTrackWhatIsStillUnknown(GameTestHelper helper) {
-        Registry<ResearchEntry> entries = helper.getLevel().registryAccess().registryOrThrow(ModResearch.ENTRY_KEY);
-        ResearchEntry crystals = entries.get(Alchemia.id("node_stabilizer"));
-        helper.assertTrue(crystals != null, "the node stabilizer entry should have loaded");
-
-        PlayerKnowledge fresh = PlayerKnowledge.fresh();
-        helper.assertTrue(crystals.missingFor(fresh::knows).isPresent(), "a fresh player should not yet know auram");
-
-        PlayerKnowledge learned = fresh.withAspect(ModAspects.AURA).withAspect(ModAspects.ORDER)
-                .withAspect(ModAspects.ENERGY);
-        helper.assertTrue(crystals.missingFor(learned::knows).isEmpty(), "once both are known nothing should be missing");
         helper.succeed();
     }
 
@@ -283,12 +268,8 @@ public class ResearchTests {
         for (String parent : new String[] {"nitor", "alumentum"}) {
             player.setData(ModAttachments.KNOWLEDGE, PlayerKnowledge.of(player).withResearch(Alchemia.id(parent)));
         }
-        int experience = player.totalExperience;
-
         helper.assertTrue(ResearchCompletion.complete(player, Alchemia.id("distil_essentia")), "learnt");
         helper.assertTrue(PlayerKnowledge.of(player).hasResearch(Alchemia.id("jar_label")), "the jars come with it");
-        helper.assertValueEqual(player.totalExperience, experience + ResearchCompletion.EXPERIENCE,
-                "only the entry that was worked for pays");
         helper.succeed();
     }
 

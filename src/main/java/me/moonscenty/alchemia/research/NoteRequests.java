@@ -47,8 +47,7 @@ public final class NoteRequests {
                 // original: stubs take no note
                 && !entry.requirements().isEmpty()
                 && !entry.secondary()
-                && entry.isAvailableTo(knowledge)
-                && entry.missingFor(knowledge::knows).isEmpty();
+                && entry.isAvailableTo(knowledge);
     }
 
     public static Result give(ServerPlayer player, ResourceLocation id) {

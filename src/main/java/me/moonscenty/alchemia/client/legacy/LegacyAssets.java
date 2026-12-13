@@ -216,7 +216,7 @@ public final class LegacyAssets {
         String[][] icons = {{"aspects", "misc/r_aspects"}, {"pech", "misc/r_pech"}, {"nodes", "misc/r_nodes"},
                 {"warp", "misc/r_warp"}, {"enchant", "misc/r_enchant"}, {"node_tapper1", "misc/r_nodetap1"},
                 {"node_preserve", "misc/r_nodepreserve"}, {"node_tapper2", "misc/r_nodetap2"},
-                {"researcher1", "misc/r_researcher1"}, {"researcher2", "misc/r_researcher2"},
+                {"researcher1", "misc/r_researcher1"}, {"researcher2", "misc/r_researcher2"}, {"research_dupe", "misc/r_resdupe"},
                 {"eldritch_minor", "misc/r_eldritchminor"}, {"eldritch_major", "misc/r_eldritchmajor"},
                 {"enter_outer", "misc/r_outer"}, {"outer_rev", "misc/r_outerrev"},
                 {"infernal_furnace", "misc/r_infernalfurnace"}, {"runic_augmentation", "misc/r_runicupg"},

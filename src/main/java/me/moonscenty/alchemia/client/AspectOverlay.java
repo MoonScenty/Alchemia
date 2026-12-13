@@ -42,8 +42,10 @@ public class AspectOverlay {
         }
 
         AspectList aspects = Aspects.of(slot.getItem());
-        if (!aspects.isEmpty()) {
-            draw(event.getGuiGraphics(), screen, slot, aspects, PlayerKnowledge.of(screen.getMinecraft().player));
+        PlayerKnowledge knowledge = PlayerKnowledge.of(screen.getMinecraft().player);
+        // original: only what has been scanned shows its aspects
+        if (!aspects.isEmpty() && knowledge.hasScanned(me.moonscenty.alchemia.research.Scanning.itemKey(slot.getItem()))) {
+            draw(event.getGuiGraphics(), screen, slot, aspects, knowledge);
         }
     }
 

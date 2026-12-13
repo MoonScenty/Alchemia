@@ -56,21 +56,25 @@ public class ResearchRuleTests {
     }
 
     @GameTest(template = TEMPLATE)
-    public static void secondaryResearchIsBoughtWithLevels(GameTestHelper helper) {
+    public static void secondaryResearchIsBoughtWithPoints(GameTestHelper helper) {
         ResearchEntry jar = entries(helper).get(Alchemia.id("jar_void"));
         helper.assertTrue(jar.secondary(), "the void jar is secondary research");
-        helper.assertValueEqual(jar.experience(), 3, "and costs the root of nine");
 
         ServerPlayer poor = reader(helper, "jar_label");
-        poor.experienceLevel = 2;
-        helper.assertFalse(ResearchPurchase.buy(poor, Alchemia.id("jar_void")), "two levels are not enough");
+        helper.assertFalse(ResearchPurchase.buy(poor, Alchemia.id("jar_void")), "no points are not enough");
         helper.assertFalse(knows(poor, "jar_void"), "so nothing is learned");
 
         ServerPlayer rich = reader(helper, "jar_label");
-        rich.experienceLevel = 5;
-        helper.assertTrue(ResearchPurchase.buy(rich, Alchemia.id("jar_void")), "five are");
+        PlayerKnowledge stocked = PlayerKnowledge.of(rich);
+        for (var aspect : jar.requirements().sortedByName()) {
+            stocked = stocked.withPoints(aspect, jar.requirements().get(aspect) + 2);
+        }
+        rich.setData(me.moonscenty.alchemia.player.ModAttachments.KNOWLEDGE, stocked);
+        helper.assertTrue(ResearchPurchase.buy(rich, Alchemia.id("jar_void")), "enough points are");
         helper.assertTrue(knows(rich, "jar_void"), "and it is learned");
-        helper.assertValueEqual(rich.experienceLevel, 2, "for three levels");
+        for (var aspect : jar.requirements().sortedByName()) {
+            helper.assertValueEqual(PlayerKnowledge.of(rich).points(aspect), 2, "for what it asks");
+        }
         helper.succeed();
     }
 
@@ -122,8 +126,7 @@ public class ResearchRuleTests {
         ServerPlayer player = reader(helper);
         ItemStack note = new ItemStack(ModItems.RESEARCH_NOTES.get());
         note.set(ModDataComponents.RESEARCH_NOTE.get(),
-                new ResearchNote(Alchemia.id("jar_void"), me.moonscenty.alchemia.aspect.AspectList.EMPTY,
-                        java.util.List.of(), true));
+                new ResearchNote(Alchemia.id("jar_void"), java.util.List.of(), true, 0));
         player.setItemInHand(InteractionHand.MAIN_HAND, note);
         note.use(helper.getLevel(), player, InteractionHand.MAIN_HAND);
         helper.assertFalse(knows(player, "jar_void"), "without the jar label it cannot be understood");

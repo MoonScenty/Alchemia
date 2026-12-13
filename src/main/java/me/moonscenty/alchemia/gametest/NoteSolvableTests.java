@@ -43,11 +43,9 @@ public class NoteSolvableTests {
                 RandomSource random = RandomSource.create(id.hashCode() * 31L + round);
                 ResearchNote note = NoteGeneration.draw(id, entry, random);
                 if (solve(aspects, note).isEmpty()) {
-                    String why = NoteSolving.solve(aspects, note).isPresent()
-                            ? "the sheet cannot pay for the answer" : "no chain of aspects fits the board";
-                    beaten.add(id + " #" + round + " (" + why + ", pinned " + note.pinnedCells().stream()
+                    beaten.add(id + " #" + round + " (pinned " + note.pinnedCells().stream()
                             .map(c -> c.aspect().map(a -> a.value().tag()).orElse("?") + "@" + c.at())
-                            .toList() + ", budget " + note.budget() + ")");
+                            .toList() + ")");
                 }
             }
         }
@@ -63,44 +61,11 @@ public class NoteSolvableTests {
         }
         ResearchNote playing = note;
         for (NoteSolving.Placement step : answer) {
-            playing = afford(aspects, playing, step.aspect());
-            if (playing == null || !NoteSolving.check(playing, step.at(), Optional.of(step.aspect())).allowed()) {
+            if (!NoteSolving.check(playing, step.at(), Optional.of(step.aspect())).allowed()) {
                 return Optional.empty();
             }
             playing = NoteSolving.place(playing, step.at(), Optional.of(step.aspect()));
         }
         return NoteSolving.isSolved(playing) ? Optional.of(playing) : Optional.empty();
-    }
-
-    // --- paying for an aspect ---
-
-    private static ResearchNote afford(Registry<Aspect> aspects, ResearchNote note, Holder<Aspect> want) {
-        if (note.budget().get(want) > 0) {
-            return note;
-        }
-        List<Holder<Aspect>> parts = want.value().components().orElse(List.of());
-        if (parts.size() != 2) {
-            return null;
-        }
-        ResearchNote playing = afford(aspects, note, parts.get(0));
-        if (playing == null) {
-            return null;
-        }
-        // the first part is set aside while the second is made, which may eat the same aspect
-        playing = afford(aspects, spend(playing, parts.get(0)), parts.get(1));
-        if (playing == null) {
-            return null;
-        }
-        playing = new ResearchNote(playing.research(), playing.budget().add(parts.get(0), 1), playing.cells(),
-                playing.complete());
-        Optional<Holder<Aspect>> made = NoteSolving.mixOf(aspects, parts.get(0), parts.get(1));
-        if (made.isEmpty() || !NoteSolving.checkMix(playing, parts.get(0), parts.get(1), made).allowed()) {
-            return null;
-        }
-        return NoteSolving.mix(playing, parts.get(0), parts.get(1), made.get());
-    }
-
-    private static ResearchNote spend(ResearchNote note, Holder<Aspect> aspect) {
-        return new ResearchNote(note.research(), note.budget().reduce(aspect, 1), note.cells(), note.complete());
     }
 }

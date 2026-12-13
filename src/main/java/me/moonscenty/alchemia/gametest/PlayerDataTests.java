@@ -29,7 +29,7 @@ public class PlayerDataTests {
     @GameTest(template = TEMPLATE)
     public static void newPlayersKnowThePrimals(GameTestHelper helper) {
         PlayerKnowledge fresh = PlayerKnowledge.fresh();
-        helper.assertTrue(fresh.discoveredAspects().size() == 6, "a new player should know the six primals, knew " + fresh.discoveredAspects().size());
+        helper.assertTrue(fresh.pool().size() == 6, "a new player should know the six primals, knew " + fresh.pool().size());
         helper.assertTrue(fresh.knows(ModAspects.AIR), "aer is primal and should be known");
         helper.assertTrue(!fresh.knows(ModAspects.MAN), "humanus is compound and should not be");
         helper.succeed();
@@ -49,12 +49,15 @@ public class PlayerDataTests {
 
     @GameTest(template = TEMPLATE)
     public static void knowledgeSurvivesSavingAndLoading(GameTestHelper helper) {
-        PlayerKnowledge original = PlayerKnowledge.fresh().withAspect(ModAspects.TAINT).withResearch(Alchemia.id("basics"));
+        PlayerKnowledge original = PlayerKnowledge.fresh().withAspect(ModAspects.TAINT).withPoints(ModAspects.FIRE, 12)
+                .withScanned("item:minecraft:stone").withResearch(Alchemia.id("basics"));
 
         Tag saved = PlayerKnowledge.CODEC.encodeStart(NbtOps.INSTANCE, original).getOrThrow();
         PlayerKnowledge loaded = PlayerKnowledge.CODEC.parse(NbtOps.INSTANCE, saved).getOrThrow();
 
-        helper.assertTrue(loaded.discoveredAspects().size() == 7, "seven aspects should have come back, got " + loaded.discoveredAspects().size());
+        helper.assertTrue(loaded.pool().size() == 7, "seven aspects should have come back, got " + loaded.pool().size());
+        helper.assertValueEqual(loaded.points(ModAspects.FIRE), 12, "the research points should have come back");
+        helper.assertTrue(loaded.hasScanned("item:minecraft:stone"), "what was scanned should be remembered");
         helper.assertTrue(loaded.knows(ModAspects.TAINT), "vitium should have survived the trip");
         helper.assertTrue(loaded.hasResearch(Alchemia.id("basics")), "the research should have survived too");
         helper.succeed();

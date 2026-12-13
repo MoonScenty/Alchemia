@@ -8,6 +8,10 @@
     {
       "type": "text",
       "key": "research.alchemia.know_frag.page"
+    },
+    {
+      "type": "recipe",
+      "recipe": "alchemia:unknown_research_notes"
     }
   ],
   "parents": [

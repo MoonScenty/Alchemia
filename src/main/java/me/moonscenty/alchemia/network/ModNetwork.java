@@ -35,7 +35,6 @@ public class ModNetwork {
                 }));
         registrar.playToServer(PlaceAspect.TYPE, PlaceAspect.STREAM_CODEC, ModNetwork::onPlaceAspect);
         registrar.playToServer(MixAspects.TYPE, MixAspects.STREAM_CODEC, ModNetwork::onMixAspects);
-        registrar.playToServer(SpendFragment.TYPE, SpendFragment.STREAM_CODEC, ModNetwork::onSpendFragment);
         registrar.playToServer(ChangeFocus.TYPE, ChangeFocus.STREAM_CODEC, ModNetwork::onChangeFocus);
         registrar.playToServer(ToolSetting.TYPE, ToolSetting.STREAM_CODEC, ModNetwork::onToolSetting);
         registrar.playToServer(ChooseFocus.TYPE, ChooseFocus.STREAM_CODEC, ModNetwork::onChooseFocus);
@@ -114,10 +113,6 @@ public class ModNetwork {
     private static void onMixAspects(MixAspects payload, IPayloadContext context) {
         atTable(context, (player, table) -> aspect(payload.one()).ifPresent(one ->
                 aspect(payload.other()).ifPresent(other -> table.mix(player, one, other))));
-    }
-
-    private static void onSpendFragment(SpendFragment payload, IPayloadContext context) {
-        atTable(context, (player, table) -> table.spendFragment(player));
     }
 
     private static void atTable(IPayloadContext context, BiConsumer<ServerPlayer, ResearchTableMenu> work) {

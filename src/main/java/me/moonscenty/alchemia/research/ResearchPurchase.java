@@ -17,8 +17,15 @@ public final class ResearchPurchase {
         return entry.secondary() && !knowledge.hasResearch(id) && entry.isAvailableTo(knowledge);
     }
 
+    // original: secondary research is paid for in research points
     public static boolean affords(Player player, ResearchEntry entry) {
-        return player.getAbilities().instabuild || player.experienceLevel >= entry.experience();
+        PlayerKnowledge known = PlayerKnowledge.of(player);
+        for (var aspect : entry.requirements().sortedByName()) {
+            if (known.points(aspect) < entry.requirements().get(aspect)) {
+                return false;
+            }
+        }
+        return true;
     }
 
     public static boolean buy(ServerPlayer player, ResourceLocation id) {
@@ -30,10 +37,13 @@ public final class ResearchPurchase {
         if (!affords(player, entry)) {
             return false;
         }
-        if (!player.getAbilities().instabuild) {
-            player.giveExperienceLevels(-entry.experience());
-        }
-        ResearchCompletion.complete(player, id, false);
+        PlayerKnowledge.update(player, known -> {
+            for (var aspect : entry.requirements().sortedByName()) {
+                known = known.withPoints(aspect, -entry.requirements().get(aspect));
+            }
+            return known;
+        });
+        ResearchCompletion.complete(player, id);
         player.level().playSound(null, player.blockPosition(), ModSounds.LEARN.get(), SoundSource.PLAYERS, 0.75F, 1.0F);
         return true;
     }

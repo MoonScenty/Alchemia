@@ -4,7 +4,6 @@ import java.util.List;
 import java.util.Optional;
 
 import me.moonscenty.alchemia.Alchemia;
-import me.moonscenty.alchemia.aspect.AspectList;
 import me.moonscenty.alchemia.menu.ResearchTableMenu;
 import me.moonscenty.alchemia.player.ModAttachments;
 import me.moonscenty.alchemia.player.PlayerKnowledge;
@@ -15,7 +14,10 @@ import me.moonscenty.alchemia.research.HexGrid;
 import me.moonscenty.alchemia.research.ResearchNote;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
+import me.moonscenty.alchemia.research.ModResearch;
+import net.minecraft.core.BlockPos;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.item.Items;
 import net.minecraft.world.SimpleContainer;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.ContainerLevelAccess;
@@ -33,26 +35,28 @@ public class ResearcherTests {
     private static final HexGrid.Hex WRITTEN = HexGrid.CENTRE;
 
     private static ResearchNote note(boolean written) {
-        return new ResearchNote(ResourceLocation.parse("alchemia:test"), AspectList.of(ModAspects.AIR, PLENTY),
+        return new ResearchNote(ResourceLocation.parse("alchemia:test"),
                 List.of(ResearchNote.Cell.pinned(new HexGrid.Hex(-1, 0), ModAspects.EARTH),
                         written ? new ResearchNote.Cell(WRITTEN, Optional.of(ModAspects.AIR), false)
                                 : ResearchNote.Cell.blank(WRITTEN),
                         ResearchNote.Cell.pinned(new HexGrid.Hex(1, 0), ModAspects.EARTH)),
-                false);
+                false, 0);
     }
 
     private static ResearchTableMenu table(Player player, ResearchNote note) {
         SimpleContainer desk = new SimpleContainer(2);
         desk.setItem(ResearchTableMenu.SLOT_TOOLS, new ItemStack(ModItems.SCRIBING_TOOLS.get()));
         ItemStack sheet = new ItemStack(ModItems.RESEARCH_NOTES.get());
-        sheet.set(ModDataComponents.RESEARCH_NOTE.get(), note);
+        if (note != null) {
+            sheet.set(ModDataComponents.RESEARCH_NOTE.get(), note);
+        }
         desk.setItem(ResearchTableMenu.SLOT_NOTES, sheet);
-        return new ResearchTableMenu(0, player.getInventory(), desk, ContainerLevelAccess.NULL);
+        return new ResearchTableMenu(0, player.getInventory(), desk, ContainerLevelAccess.NULL, BlockPos.ZERO);
     }
 
     private static Player researcher(GameTestHelper helper, ResourceLocation... research) {
         Player player = helper.makeMockPlayer(GameType.SURVIVAL);
-        PlayerKnowledge knowledge = PlayerKnowledge.of(player);
+        PlayerKnowledge knowledge = PlayerKnowledge.of(player).withPoints(ModAspects.AIR, PLENTY);
         for (ResourceLocation done : research) {
             knowledge = knowledge.withResearch(done);
         }
@@ -60,24 +64,24 @@ public class ResearcherTests {
         return player;
     }
 
+    private static int air(Player player) {
+        return PlayerKnowledge.of(player).points(ModAspects.AIR);
+    }
+
     private static int givenBack(Player player) {
-        int back = 0;
+        int before = air(player);
         for (int tried = 0; tried < TRIES; tried++) {
-            ResearchTableMenu table = table(player, note(true));
-            table.place(player, WRITTEN, Optional.empty());
-            back += table.note().budget().get(ModAspects.AIR) - PLENTY;
+            table(player, note(true)).place(player, WRITTEN, Optional.empty());
         }
-        return back;
+        return air(player) - before;
     }
 
     private static int free(Player player) {
-        int free = 0;
+        int before = air(player);
         for (int tried = 0; tried < TRIES; tried++) {
-            ResearchTableMenu table = table(player, note(false));
-            table.place(player, WRITTEN, Optional.of(ModAspects.AIR));
-            free += table.note().budget().get(ModAspects.AIR) - (PLENTY - 1);
+            table(player, note(false)).place(player, WRITTEN, Optional.of(ModAspects.AIR));
         }
-        return free;
+        return TRIES - (before - air(player));
     }
 
     @GameTest(template = TEMPLATE, timeoutTicks = 200)
@@ -86,7 +90,7 @@ public class ResearcherTests {
         int expert = givenBack(researcher(helper, ResearchTableMenu.RESEARCHER_1));
         helper.assertTrue(expert > TRIES / 8 && expert < TRIES * 3 / 8, "a quarter or so to an expert: " + expert);
         int master = givenBack(researcher(helper, ResearchTableMenu.RESEARCHER_1, ResearchTableMenu.RESEARCHER_2));
-        helper.assertTrue(master > TRIES * 3 / 8 && master < TRIES * 5 / 8, "a half or so to a master: " + master);
+        helper.assertTrue(master > TRIES * 3 / 8 && master < TRIES * 3 / 4, "a half or more to a master: " + master);
         helper.succeed();
     }
 
@@ -100,23 +104,70 @@ public class ResearcherTests {
     }
 
     @GameTest(template = TEMPLATE)
-    public static void anExpertSpendsAFragment(GameTestHelper helper) {
-        Player novice = researcher(helper);
-        novice.getInventory().add(new ItemStack(ModItems.KNOWLEDGE_FRAGMENT.get()));
-        ResearchTableMenu table = table(novice, note(false));
-        table.spendFragment(novice);
-        helper.assertValueEqual(table.note().budget().get(ModAspects.FIRE), 0, "a novice cannot");
+    public static void writingNeedsAPoint(GameTestHelper helper) {
+        Player broke = researcher(helper);
+        broke.setData(ModAttachments.KNOWLEDGE, PlayerKnowledge.of(broke).withPoints(ModAspects.AIR, -PLENTY));
+        ResearchTableMenu table = table(broke, note(false));
+        table.place(broke, WRITTEN, Optional.of(ModAspects.AIR));
+        helper.assertTrue(table.note().cellAt(WRITTEN).orElseThrow().isEmpty(), "with no points nothing is written");
+        helper.succeed();
+    }
 
-        Player expert = researcher(helper, ResearchTableMenu.RESEARCHER_1);
-        expert.getInventory().add(new ItemStack(ModItems.KNOWLEDGE_FRAGMENT.get()));
-        table = table(expert, note(false));
-        table.spendFragment(expert);
+    @GameTest(template = TEMPLATE)
+    public static void mixingSpendsBothParts(GameTestHelper helper) {
+        Player player = researcher(helper);
+        player.setData(ModAttachments.KNOWLEDGE, PlayerKnowledge.of(player).withPoints(ModAspects.WATER, 1));
+        ResearchTableMenu table = table(player, null);
+        table.mix(player, ModAspects.AIR, ModAspects.WATER);
+        PlayerKnowledge known = PlayerKnowledge.of(player);
+        helper.assertValueEqual(known.points(ModAspects.AIR), PLENTY - 1, "one air for the mix");
+        helper.assertValueEqual(known.points(ModAspects.WATER), 0, "one water for the mix");
+        helper.assertTrue(known.knows(ModAspects.WEATHER), "the mix should be discovered");
+        helper.assertValueEqual(known.points(ModAspects.WEATHER), 3, "a new aspect comes with a little extra");
+
+        table.mix(player, ModAspects.AIR, ModAspects.WATER);
+        helper.assertValueEqual(PlayerKnowledge.of(player).points(ModAspects.AIR), PLENTY - 1,
+                "with no water left nothing is mixed");
+        helper.succeed();
+    }
+
+    @GameTest(template = TEMPLATE)
+    public static void aFragmentGivesEveryPrimal(GameTestHelper helper) {
+        Player player = helper.makeMockPlayer(GameType.SURVIVAL);
+        ItemStack fragment = new ItemStack(ModItems.KNOWLEDGE_FRAGMENT.get());
+        player.setItemInHand(net.minecraft.world.InteractionHand.MAIN_HAND, fragment);
+        fragment.use(helper.getLevel(), player, net.minecraft.world.InteractionHand.MAIN_HAND);
         for (var primal : ModAspects.primals()) {
-            helper.assertValueEqual(table.note().budget().get(primal), primal.value() == ModAspects.AIR.value()
-                    ? PLENTY + 1 : 1, "a point of each primal");
+            int points = PlayerKnowledge.of(player).points(primal);
+            helper.assertTrue(points >= 1 && points <= 2, "one or two of " + primal.value().tag() + ": " + points);
         }
-        helper.assertFalse(expert.getInventory().contains(new ItemStack(ModItems.KNOWLEDGE_FRAGMENT.get())),
-                "for the fragment");
+        helper.assertTrue(player.getMainHandItem().isEmpty(), "for the fragment");
+        helper.succeed();
+    }
+
+    @GameTest(template = TEMPLATE)
+    public static void aSolvedNoteCanBeCopied(GameTestHelper helper) {
+        var entries = helper.getLevel().registryAccess().registryOrThrow(ModResearch.ENTRY_KEY);
+        ResourceLocation id = Alchemia.id("research_dupe");
+        var entry = entries.get(id);
+        Player player = researcher(helper, ResearchTableMenu.RESEARCH_DUPE);
+        PlayerKnowledge rich = PlayerKnowledge.of(player);
+        for (var aspect : entry.requirements().sortedByName()) {
+            rich = rich.withPoints(aspect, entry.requirements().get(aspect) + 1);
+        }
+        player.setData(ModAttachments.KNOWLEDGE, rich);
+        player.getInventory().add(new ItemStack(Items.PAPER, 2));
+        player.getInventory().add(new ItemStack(Items.INK_SAC, 2));
+
+        ResearchTableMenu table = table(player, new ResearchNote(id, List.of(), true, 0));
+        table.copy(player);
+        helper.assertValueEqual(table.noteStack().getCount(), 2, "one copy made");
+        helper.assertValueEqual(table.note().copies(), 1, "and counted");
+        for (var aspect : entry.requirements().sortedByName()) {
+            helper.assertValueEqual(PlayerKnowledge.of(player).points(aspect), 1, "paid in full");
+        }
+        table.copy(player);
+        helper.assertValueEqual(table.noteStack().getCount(), 2, "the second copy costs more than is left");
         helper.succeed();
     }
 }

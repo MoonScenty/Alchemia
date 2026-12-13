@@ -18,7 +18,7 @@ public class ModMenus {
 
     public static final DeferredHolder<MenuType<?>, MenuType<ResearchTableMenu>> RESEARCH_TABLE =
             MENUS.register("research_table",
-                    () -> new MenuType<>(ResearchTableMenu::new, FeatureFlags.VANILLA_SET));
+                    () -> IMenuTypeExtension.create(ResearchTableMenu::new));
 
     public static final DeferredHolder<MenuType<?>, MenuType<ArcaneWorkbenchMenu>> ARCANE_WORKBENCH =
             MENUS.register("arcane_workbench",

@@ -46,6 +46,10 @@ public class ThaumcraftCommand {
                         .then(Commands.literal("all").executes(context -> discoverAll(context.getSource())))
                         .then(Commands.argument("aspect", ResourceLocationArgument.id())
                                 .executes(context -> discover(context.getSource(), ResourceLocationArgument.getId(context, "aspect")))))
+                .then(Commands.literal("points")
+                        .then(Commands.argument("amount", IntegerArgumentType.integer(-1000, 1000))
+                                .executes(context -> addPoints(context.getSource(),
+                                        IntegerArgumentType.getInteger(context, "amount")))))
                 .then(Commands.literal("forget").executes(context -> forget(context.getSource())));
     }
 
@@ -123,10 +127,12 @@ public class ThaumcraftCommand {
 
     private static int listAspects(CommandSourceStack source) throws CommandSyntaxException {
         PlayerKnowledge knowledge = PlayerKnowledge.of(source.getPlayerOrException());
-        String known = knowledge.discoveredAspects().stream().map(Aspect::tag).sorted().reduce((a, b) -> a + ", " + b).orElse("-");
-        source.sendSuccess(() -> Component.literal("Discovered " + knowledge.discoveredAspects().size()
+        String known = knowledge.discovered().stream()
+                .map(aspect -> aspect.value().tag() + " " + knowledge.points(aspect))
+                .reduce((a, b) -> a + ", " + b).orElse("-");
+        source.sendSuccess(() -> Component.literal("Discovered " + knowledge.pool().size()
                 + " of " + ModAspects.REGISTRY.size() + ": " + known), false);
-        return knowledge.discoveredAspects().size();
+        return knowledge.pool().size();
     }
 
     private static int discover(CommandSourceStack source, ResourceLocation id) throws CommandSyntaxException {
@@ -152,6 +158,18 @@ public class ThaumcraftCommand {
         });
         source.sendSuccess(() -> Component.literal("Discovered every aspect"), false);
         return ModAspects.REGISTRY.size();
+    }
+
+    // research points of every discovered aspect
+    private static int addPoints(CommandSourceStack source, int amount) throws CommandSyntaxException {
+        ServerPlayer player = source.getPlayerOrException();
+        PlayerKnowledge.update(player, knowledge -> {
+            for (Holder<Aspect> aspect : knowledge.discovered()) {
+                knowledge = knowledge.withPoints(aspect, amount);
+            }
+            return knowledge;
+        });
+        return listAspects(source);
     }
 
     private static int forget(CommandSourceStack source) throws CommandSyntaxException {

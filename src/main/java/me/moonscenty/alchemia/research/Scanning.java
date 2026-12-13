@@ -7,12 +7,16 @@ import me.moonscenty.alchemia.Alchemia;
 import me.moonscenty.alchemia.aspect.Aspect;
 import me.moonscenty.alchemia.aspect.AspectList;
 import me.moonscenty.alchemia.aura.node.AuraNodeBlockEntity;
-import me.moonscenty.alchemia.player.ModAttachments;
 import me.moonscenty.alchemia.player.PlayerKnowledge;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.Holder;
 import net.minecraft.network.chat.Component;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.monster.Creeper;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.ClipContext;
 import net.minecraft.world.level.Level;
@@ -24,6 +28,9 @@ import net.minecraft.world.phys.Vec3;
 
 public final class Scanning {
     public static final double REACH = 9.0;
+    // original's values: the scanning soft cap per aspect, and what a new aspect adds
+    public static final int SOFT_CAP = 100;
+    private static final int DISCOVERY_BONUS = 2;
 
     private Scanning() {
     }
@@ -51,48 +58,107 @@ public final class Scanning {
         return Optional.empty();
     }
 
+    // original isValidScanTarget: a thing is read only once
     public static boolean hasAnythingToTeach(Player player, ScanTarget target) {
-        PlayerKnowledge knowledge = PlayerKnowledge.of(player);
-        return target.aspects().sortedByName().stream().anyMatch(aspect -> !knowledge.knows(aspect))
-                || !Clues.waitingOn(player, target, target.aspects()).isEmpty();
+        return !PlayerKnowledge.of(player).hasScanned(key(target));
     }
 
-    // returns the aspects that were new
+    // original generateItemHash / generateEntityHash / the node's id
+    public static String key(ScanTarget target) {
+        return switch (target) {
+            case ScanTarget.OfItem held -> itemKey(held.stack());
+            case ScanTarget.OfBlock seen -> seen.state().getBlock().asItem() != Items.AIR
+                    ? itemKey(new ItemStack(seen.state().getBlock()))
+                    : "block:" + BuiltInRegistries.BLOCK.getKey(seen.state().getBlock());
+            case ScanTarget.OfEntity seen -> entityKey(seen.entity());
+            case ScanTarget.OfNode node -> "node:" + node.node().getLevel().dimension().location() + ":"
+                    + node.node().getBlockPos().asLong();
+        };
+    }
+
+    public static String itemKey(ItemStack stack) {
+        return "item:" + BuiltInRegistries.ITEM.getKey(stack.getItem());
+    }
+
+    private static String entityKey(Entity entity) {
+        String key = "entity:" + BuiltInRegistries.ENTITY_TYPE.getKey(entity.getType());
+        if (entity instanceof Player other) {
+            key += ":" + other.getGameProfile().getName();
+        }
+        if (entity instanceof LivingEntity living && living.isBaby()) {
+            key += ":child";
+        }
+        if (entity instanceof Creeper creeper) {
+            key += (creeper.getSwellDir() > 0 ? ":flashing" : "") + (creeper.isPowered() ? ":powered" : "");
+        }
+        return key;
+    }
+
+    // original completeScan: returns the points gained, empty if nothing could be read
     public static AspectList scan(Player player, ScanTarget target) {
         PlayerKnowledge before = PlayerKnowledge.of(player);
+        String key = key(target);
+        if (before.hasScanned(key)) {
+            say(player, Component.translatable("scan.alchemia.already_known", target.displayName()), ChatFormatting.GRAY);
+            return AspectList.EMPTY;
+        }
         AspectList aspects = target.aspects();
-
-        AspectList learned = AspectList.EMPTY;
+        if (aspects.isEmpty()) {
+            say(player, Component.translatable("scan.alchemia.nothing", target.displayName()), ChatFormatting.DARK_PURPLE);
+            return AspectList.EMPTY;
+        }
         for (Holder<Aspect> aspect : aspects.sortedByName()) {
-            if (!before.knows(aspect)) {
-                learned = learned.add(aspect, aspects.get(aspect));
+            if (!before.knowsParts(aspect)) {
+                Holder<Aspect> missing = aspect.value().components().orElseThrow().stream()
+                        .filter(part -> !before.knows(part)).findFirst().orElseThrow();
+                say(player, Component.translatable("scan.alchemia.parent", missing.value().displayName()),
+                        ChatFormatting.DARK_PURPLE);
+                return AspectList.EMPTY;
             }
         }
 
-        if (!learned.isEmpty()) {
-            player.setData(ModAttachments.KNOWLEDGE, before.withAspects(learned));
+        PlayerKnowledge.update(player, known -> known.withScanned(key));
+        AspectList gained = AspectList.EMPTY;
+        for (Holder<Aspect> aspect : aspects.sortedByName()) {
+            int got = gain(player, aspect, aspects.get(aspect));
+            if (got > 0) {
+                gained = gained.add(aspect, got);
+            }
         }
-        boolean clue = Clues.find(player, target, aspects);
-        if (!clue || !learned.isEmpty()) {
-            report(player, target, aspects, learned);
-        }
-        return learned;
+        report(player, target, gained);
+        Clues.find(player, target, gained);
+        return gained;
     }
 
-    private static void report(Player player, ScanTarget target, AspectList aspects, AspectList learned) {
-        if (aspects.isEmpty()) {
-            say(player, Component.translatable("scan.alchemia.nothing", target.displayName()), ChatFormatting.DARK_PURPLE);
-        } else if (learned.isEmpty()) {
-            say(player, Component.translatable("scan.alchemia.already_known", target.displayName()), ChatFormatting.GRAY);
-        } else {
-            List<Holder<Aspect>> names = learned.sortedByName();
-            Component list = names.stream()
-                    .map(aspect -> aspect.value().displayName())
-                    .reduce((a, b) -> Component.empty().append(a).append(", ").append(b))
-                    .orElse(Component.empty());
-            say(player, Component.translatable("scan.alchemia.learned", target.displayName(), list), ChatFormatting.AQUA);
-            Alchemia.LOGGER.debug("{} learned {} from {}", player.getName().getString(), learned, target.displayName().getString());
+    // original checkAndSyncAspectKnowledge: a new aspect brings two more, a full pool far fewer
+    public static int gain(Player player, Holder<Aspect> aspect, int amount) {
+        PlayerKnowledge known = PlayerKnowledge.of(player);
+        if (!known.knows(aspect)) {
+            amount += DISCOVERY_BONUS;
+            say(player, Component.translatable("scan.alchemia.discovered", aspect.value().displayName()),
+                    ChatFormatting.DARK_AQUA);
         }
+        int held = known.points(aspect);
+        if (held >= SOFT_CAP) {
+            amount = (int) Math.sqrt(amount);
+        }
+        if (amount > 1 && held >= SOFT_CAP * 1.25F) {
+            amount = 1;
+        }
+        int added = amount;
+        PlayerKnowledge.update(player, knowledge -> knowledge.withPoints(aspect, added));
+        return added;
+    }
+
+    private static void report(Player player, ScanTarget target, AspectList gained) {
+        Component list = gained.sortedByName().stream()
+                .map(aspect -> (Component) Component.translatable("scan.alchemia.points",
+                        aspect.value().displayName(), gained.get(aspect)))
+                .reduce((a, b) -> Component.empty().append(a).append(", ").append(b))
+                .orElse(Component.empty());
+        say(player, Component.translatable("scan.alchemia.learned", target.displayName(), list), ChatFormatting.AQUA);
+        Alchemia.LOGGER.debug("{} gained {} from {}", player.getName().getString(), gained,
+                target.displayName().getString());
     }
 
     private static void say(Player player, Component message, ChatFormatting colour) {

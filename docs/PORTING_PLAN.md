@@ -1459,9 +1459,9 @@ python tools/remap_tiny.py legacymappings/mappings tc4/decompiled/thaumcraft tc4
   - 찾기는 TC4 `createClue`대로다: 스캔할 때 아이템·블록·엔티티·상 조건이 맞는 숨은 연구 가운데 하나를 골라 "찾음"으로 표시한다. 뒤틀림(목욕 소금), Primal Charm(원시 포커스)도 같은 표시를 준다. TC5식 단서 묶음(Clues 상수)과 TC5 받침대의 추가 게이트는 지웠다.
   - 연구 그림은 TC4처럼 `r_*` 그림을 쓰는 항목이 있다(`research_icon/<id>`, TC4 jar에서 읽음).
   - 연금 복제·제조·엔트로피 처리 레시피를 TC4 Alt 레시피로 바꿨다(화약·슬라임·점토·발광석·먹물 / 거미줄·이끼 낀 조약돌·얼음 / 금 간 석재 벽돌·뼛가루). TC4에 없는 것은 지웠다.
-  - 빠진 항목(기능이 아직 없음): `focus_warding`, `cap_copper`, `cap_silver`, `wand_ped_foc`, `node_stabilizer_adv`, `grate`, `flux_scrub`, `warded_arcana`, `pure_tin/silver/lead`, `trans_copper/tin/silver/lead`, `node_jar`, `deconstructor`, `research_dupe`, `prim_node`, `adv_alchemy_furnace`, `essentia_reservoir`, 골렘학의 나머지. 가상 항목 `cap_iron`·`rod_wood`는 처음부터 쓰므로 두지 않는다.
+  - 빠진 항목(기능이 아직 없음): `focus_warding`, `cap_copper`, `cap_silver`, `wand_ped_foc`, `node_stabilizer_adv`, `grate`, `flux_scrub`, `warded_arcana`, `pure_tin/silver/lead`, `trans_copper/tin/silver/lead`, `node_jar`, `deconstructor`, ~~`research_dupe`~~(연구 방식과 함께 넣었다), `prim_node`, `adv_alchemy_furnace`, `essentia_reservoir`, 골렘학의 나머지. 가상 항목 `cap_iron`·`rod_wood`는 처음부터 쓰므로 두지 않는다.
   - 없는 부모를 뺀 곳: 없음(`focal_manipulation`의 `VISPOWER`는 비스 망과 함께 되돌렸다).
-  - 아직 TC5인 연구 방식(다음 몫): secondary 연구를 TC4는 상 점수로 사는데 우리는 경험치로 산다. TC4의 상 점수 주머니, 스캔한 물건 기억(지금은 같은 물건에서 여러 번 찾을 수 있다), 연구 탁자 비용, 발견 노트, `research_dupe`, 분해기, 형제 선, 연구 목록의 TC4 판 그림(`gui_research` 230줄)과 TC4 목록 화면 전체.
+  - ~~아직 TC5인 연구 방식~~ → 아래 "연구 방식을 TC4로". 남은 것: 분해기, 형제 선, 연구 목록의 TC4 판 그림(`gui_research` 230줄)과 TC4 목록 화면 전체(secondary 연구의 상 아이콘 비용 표시 포함, 지금은 툴팁 글줄).
 - [x] **비스 망을 TC4로** (2026-12-13)
   - TC4 `VisNetHandler`·`TileVisNode`대로 짓는다(`aura/visnet`). 단위는 센티비스(1/100 비스)로, 완드가 쥐는 단위와 같다.
   - 활성화된 오라 노드(원천, 범위 8): 원래 노드의 상을 원초 상으로 풀되 겹치면 큰 쪽(merge)을 남기고, 수식어(BRIGHT ×1.2·PALE ×0.8·FADING ×0.5)를 곱한 뒤 제곱근을 내림한 값을 매 틱 내놓는다. UNSTABLE은 ±2가 붙고 1/500로 다시 뽑는다. 완드로 끌어쓸 수 없다.
@@ -1487,6 +1487,17 @@ python tools/remap_tiny.py legacymappings/mappings tc4/decompiled/thaumcraft tc4
   - 나는 동안 틱마다 충전이 차고, 360틱(허리띠를 차면 288틱)마다 단지에서 에너지 1을 뺀다. 마지막 점이 빠지면 꺼진다. 달리기의 세 배 소모는 지웠다(TC4에 없음).
   - 속도는 TC4대로 0.7(+서두름 단계×0.075, 허리띠 +0.21, 최대 1), 윙윙 소리는 1.2초마다. 할인은 공기 5%, 나머지 2%. 희귀도 EPIC. 툴팁에 단지의 상(모르는 상은 숨김)과 할인을 보인다.
   - 지웠다: 하네스 연료 막대와 화면 왼쪽의 충전 계기(`ChargeMeters`, TC4에 없음), `Rechargeable`.
+- [x] **연구 방식을 TC4로** (2026-12-13)
+  - 플레이어 지식은 TC4 `aspectsDiscovered`처럼 상마다 연구 점수를 든다(키가 있으면 발견). 원초 상 여섯은 늘 있다. 스캔한 물건·블록·엔티티·노드는 키로 기억한다.
+  - 스캔은 TC4 `ScanManager`대로: 같은 것은 한 번만 읽힌다. 비원초 상의 두 부모를 모르면 "먼저 X를 알아야 한다"며 읽히지 않는다. 상마다 양만큼 점수(새 상이면 +2, 그 상 점수가 100 이상이면 제곱근, 125 이상이면 1). 단서(숨은 연구 찾기)는 그 뒤에 본다.
+  - 연구 탁자(TC4 `TileResearchTable`): 상을 적을 때마다 플레이어 점수 1(없으면 탁자 보너스 상)과 잉크가 든다. Research Mastery는 1/10로 공짜. 지울 땐 숙련 1/4·통달 1/2로 1점을 돌려받는다. 섞기는 노트·잉크 없이 두 부모를 하나씩 써서 결과 상에 1점(처음이면 발견 +2)을 준다. 노트는 이은 두 상을 플레이어가 다 알아야 풀린다. 노트 자체의 예산(TC5)과 지식 조각 버튼은 지웠다.
+  - 탁자 보너스 상: 600틱마다 둘레 ±8을 보고 TC4 확률대로 하나를 더한다(밤·어둠·하늘 없음 → 엔트로피, 높이 → 공기, 결정 → 그 상, 불·용암 → 불, 흙 → 흙, 물 → 물, 레드스톤·횃불·피스톤류 → 질서, 책장·뇌 단지 → 아무 상). TC4의 주입 광석 갈래는 그 블록이 없어 빠졌다.
+  - 노트 만들기는 TC4 `createNote`대로 부모만 있으면 되고(상 발견 조건 없음), 고정 칸은 이웃 하나만 남으면 되며 가운데를 지키지 않는다. 풀 수 없는 판을 막으려 8번까지 다시 뽑는 것은 우리 안전장치다.
+  - secondary 연구는 경험치 대신 요구 상 점수를 치르고 산다(크리에이티브도 치름). 연구를 끝내도 경험치는 없다(TC4).
+  - 지식 조각: 우클릭하면 원초 상마다 1~2점. 아홉 개로 "읽지 않은 노트"를 만들고, 읽으면 TC4 `findHiddenResearch`대로 아직 못 찾은 숨은 연구의 노트가 되거나(월드 시간/50으로 고정된 고름) 헛짚어 조각 7~9개를 돌려준다.
+  - `research_dupe`(TC4 RESEARCHDUPE): 다 푼 노트를 종이·먹물 주머니와 (요구 상+이미 베낀 수) 점수로 베낀다. 탁자 화면 왼쪽 위 버튼.
+  - 탁자 화면 상 목록은 발견한 상 전부(TC4 정렬), 점수와 보너스 반짝이를 보이고 쓸 수 없는 상은 흐리다.
+  - `/thaumcraft aspects points <양>`으로 아는 상 모두에 점수를 더한다(시험용).
 - [ ] **2단계: 빈 것 채우기**
   - TC5 JSON 블록 모양을 쓰던 블록(Research Table, Arcane Workbench, Crucible, 받침대, 양초, 램프, Arcane Ear, Focal Manipulator, Infernal Furnace, Mnemonic Matrix, 탁자 등): TC4 렌더러·블록 그림(`lamp_side/top`, `arcaneear*`, `crucible1~6`, `pipe_*`, `pedestal_*`, `metalbase` …)을 보고 우리 JSON을 새로 짓는다.
   - TC4가 코드로 그리던 것: 밸브 고리(밸브 그림을 두께 있게, 지금은 막대만 그린다), Research Table 몸체(TC4는 두 칸짜리라 지금은 잉크병·두루마리만), 완드·지팡이·관·결정 메시.
@@ -1498,10 +1509,8 @@ python tools/remap_tiny.py legacymappings/mappings tc4/decompiled/thaumcraft tc4
 ## 미결 사항
 
 - **에셋**: 원본 그림·모델·소리는 저장소에 넣지 않고 플레이어의 Thaumcraft 4 jar에서 실행할 때 읽어 온다(위 **에셋**). 원본에 없는 것을 새로 그려야 할 때만 목록을 만들어 MoonScenty에게 확인받는다.
-- **미발견 상 가리기** (2026-09-20 결정, 원본과 다름): 원본은 Shift만 누르면 모든 상이 그대로 보이고 연구와 무관하다. Alchemia는 **아이템은 항상 보이되, 아직 발견하지 못한 상은 물음표(`textures/aspect/unknown.png`)로 가린다.**
-  - 아이템 단위가 아니라 상 단위(48종)로 잠그므로, 아이템마다 스캔할 필요 없이 스캔할수록 세상이 선명해진다.
-  - 검토했으나 택하지 않은 방식: 원본 그대로 두기 / 스캔한 아이템만 보이기 / 타우모노미콘 보유 시 해금.
-- **TC4와 섞지 않는다** (2026-09-23 결정): TC4는 vis를 노드에서 거리 감쇠로 직접 뽑아서 노드 옆에 공방을 지는 것이 의미 있었고, TC5는 청크 오라라 그 감각이 약하다. 그래도 **TC5 그대로 간다.**
+- ~~**미발견 상 가리기** (2026-09-20 결정)~~ → 2026-12-13 TC4로: 상 툴팁은 TC4처럼 **스캔한 아이템에만** 뜨고, 그 안의 모르는 상은 물음표로 가린다.
+- ~~**TC4와 섞지 않는다** (2026-09-23 결정)~~ → 2026-12-13 바탕을 TC4로 옮기며 없앴다. 아래는 그때의 기록: TC4는 vis를 노드에서 거리 감쇠로 직접 뽑아서 노드 옆에 공방을 지는 것이 의미 있었고, TC5는 청크 오라라 그 감각이 약하다. 그래도 **TC5 그대로 간다.**
   - 육각 격자 퍼즐은 TC4.2에서 들어왔고 TC5가 물려받은 것이다. TC5가 바꾼 건 퍼즐이 아니라 Research Point 경제를 없앤 것뿐이다.
   - 두 모드를 실제로 합치려면 TC4를 다시 디컴파일해야 하고(매핑 다름) aspect·research API가 서로 안 맞는다. 얻는 것에 비해 비용이 크다.
   - 나중에 마음이 바뀜면 모드 합치기가 아니라 **상수 조정**으로 된다: 청크 간 확산을 느리면 노드 거리가 충전 속도를 지배하고, 거기에 Node in a Jar를 더하면 TC4의 감각이 나온다. 청크 오라는 저절로 회복하지 않고 노드만이 채우므로 토대는 이미 있다.

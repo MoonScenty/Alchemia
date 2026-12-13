@@ -2,6 +2,7 @@ package me.moonscenty.alchemia.gametest;
 
 import me.moonscenty.alchemia.Alchemia;
 import me.moonscenty.alchemia.player.ModAttachments;
+import me.moonscenty.alchemia.registry.ModAspects;
 import me.moonscenty.alchemia.player.PlayerKnowledge;
 import me.moonscenty.alchemia.research.ModResearch;
 import me.moonscenty.alchemia.research.NoteRequests;
@@ -44,14 +45,25 @@ public class HiddenResearchTests {
     @GameTest(template = TEMPLATE)
     public static void scanningABoneFindsTheBow(GameTestHelper helper) {
         Player player = helper.makeMockPlayer(GameType.SURVIVAL);
-        player.setData(ModAttachments.KNOWLEDGE, PlayerKnowledge.fresh());
-        ResourceLocation found = ResearchEntry.found(Alchemia.id("bone_bow"));
         ScanTarget bone = new ScanTarget.OfItem(new ItemStack(Items.BONE));
-        for (int scan = 0; scan < 10 && Scanning.hasAnythingToTeach(player, bone); scan++) {
-            Scanning.scan(player, bone);
+        player.setData(ModAttachments.KNOWLEDGE, PlayerKnowledge.fresh());
+        Scanning.scan(player, bone);
+        helper.assertTrue(Scanning.hasAnythingToTeach(player, bone),
+                "an aspect whose parts are unknown cannot be made sense of yet");
+
+        PlayerKnowledge learned = PlayerKnowledge.fresh();
+        for (var aspect : ModAspects.REGISTRY.holders().toList()) {
+            learned = learned.withAspect(aspect);
         }
-        helper.assertTrue(PlayerKnowledge.of(player).hasResearch(found), "the bone leads to the bow");
-        helper.assertFalse(Scanning.hasAnythingToTeach(player, bone), "and in the end there is nothing more in it");
+        player.setData(ModAttachments.KNOWLEDGE, learned);
+        var waiting = me.moonscenty.alchemia.research.Clues.waitingOn(player, bone, bone.aspects());
+        helper.assertTrue(waiting.contains(Alchemia.id("bone_bow")), "the bone points to the bow");
+        helper.assertFalse(Scanning.scan(player, bone).isEmpty(), "a reader who knows the parts learns from it");
+        PlayerKnowledge after = PlayerKnowledge.of(player);
+        helper.assertValueEqual(waiting.stream().filter(id -> after.hasResearch(ResearchEntry.found(id))).count(), 1L,
+                "and one of what it points to is found");
+        helper.assertFalse(Scanning.hasAnythingToTeach(player, bone), "and a thing is only read once");
+        helper.assertTrue(Scanning.scan(player, bone).isEmpty(), "so a second look teaches nothing");
         helper.succeed();
     }
 }

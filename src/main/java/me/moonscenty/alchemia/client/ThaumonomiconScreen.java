@@ -440,27 +440,32 @@ public class ThaumonomiconScreen extends Screen {
         } else if (!research.isAvailableTo(knowledge)) {
             lines.add(Component.translatable("research.alchemia.locked").withStyle(ChatFormatting.DARK_GRAY));
         } else if (research.secondary()) {
+            // original: the price in research points, the short ones flagged
             boolean affords = me.moonscenty.alchemia.research.ResearchPurchase.affords(minecraft.player, research);
-            lines.add(Component.translatable(affords ? "research.alchemia.purchase" : "research.alchemia.short",
-                    research.experience()).withStyle(affords ? ChatFormatting.DARK_GREEN : ChatFormatting.RED,
-                    ChatFormatting.ITALIC));
+            Component price = Component.empty();
+            List<Holder<Aspect>> order = research.requirements().sortedByAmount();
+            for (int index = 0; index < order.size(); index++) {
+                Holder<Aspect> aspect = order.get(index);
+                boolean enough = knowledge.points(aspect) >= research.requirements().get(aspect);
+                Component part = knowledge.knows(aspect)
+                        ? Component.translatable("research.alchemia.cost", aspect.value().displayName(),
+                                research.requirements().get(aspect))
+                        : Component.translatable("item.alchemia.unknown_aspect");
+                price = Component.empty().append(price).append(index > 0 ? ", " : "")
+                        .append(part.copy().withStyle(enough ? ChatFormatting.GRAY : ChatFormatting.RED));
+            }
+            lines.add(price);
+            lines.add(Component.translatable(affords ? "research.alchemia.purchase" : "research.alchemia.short")
+                    .withStyle(affords ? ChatFormatting.DARK_GREEN : ChatFormatting.RED, ChatFormatting.ITALIC));
+        } else if (carriesNote(id)) {
+            lines.add(Component.translatable("research.alchemia.has_note")
+                    .withStyle(ChatFormatting.BLUE, ChatFormatting.ITALIC));
+        } else if (canScribe()) {
+            lines.add(Component.translatable("research.alchemia.take_note")
+                    .withStyle(ChatFormatting.DARK_GREEN, ChatFormatting.ITALIC));
         } else {
-            research.missingFor(knowledge::knows).ifPresentOrElse(
-                    missing -> lines.add(Component.translatable("research.alchemia.needs", names(missing))
-                            .withStyle(ChatFormatting.DARK_PURPLE)),
-                    () -> {
-                        lines.add(Component.translatable("research.alchemia.ready").withStyle(ChatFormatting.AQUA));
-                        if (carriesNote(id)) {
-                            lines.add(Component.translatable("research.alchemia.has_note")
-                                    .withStyle(ChatFormatting.BLUE, ChatFormatting.ITALIC));
-                        } else if (canScribe()) {
-                            lines.add(Component.translatable("research.alchemia.take_note")
-                                    .withStyle(ChatFormatting.DARK_GREEN, ChatFormatting.ITALIC));
-                        } else {
-                            lines.add(Component.translatable("research.alchemia.need_scribing")
-                                    .withStyle(ChatFormatting.RED, ChatFormatting.ITALIC));
-                        }
-                    });
+            lines.add(Component.translatable("research.alchemia.need_scribing")
+                    .withStyle(ChatFormatting.RED, ChatFormatting.ITALIC));
         }
         return lines;
     }
@@ -485,18 +490,6 @@ public class ThaumonomiconScreen extends Screen {
                     && stack.getDamageValue() < stack.getMaxDamage();
         }
         return paper && ink;
-    }
-
-    private Component names(AspectList aspects) {
-        Component joined = Component.empty();
-        List<Holder<Aspect>> order = aspects.sortedByName();
-        for (int index = 0; index < order.size(); index++) {
-            if (index > 0) {
-                joined = Component.empty().append(joined).append(", ");
-            }
-            joined = Component.empty().append(joined).append(order.get(index).value().displayName());
-        }
-        return joined;
     }
 
     @Override

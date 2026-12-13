@@ -7,7 +7,6 @@ import com.mojang.serialization.Codec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 
 import me.moonscenty.alchemia.aspect.Aspect;
-import me.moonscenty.alchemia.aspect.AspectList;
 import me.moonscenty.alchemia.registry.ModAspects;
 import net.minecraft.core.Holder;
 import net.minecraft.network.RegistryFriendlyByteBuf;
@@ -15,20 +14,25 @@ import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.resources.ResourceLocation;
 
-public record ResearchNote(ResourceLocation research, AspectList budget, List<Cell> cells, boolean complete) {
+// copies: how often a solved note has been copied, each copy dearer [TileResearchTable.duplicate]
+public record ResearchNote(ResourceLocation research, List<Cell> cells, boolean complete, int copies) {
     public static final Codec<ResearchNote> CODEC = RecordCodecBuilder.create(instance -> instance.group(
             ResourceLocation.CODEC.fieldOf("research").forGetter(ResearchNote::research),
-            AspectList.CODEC.fieldOf("budget").forGetter(ResearchNote::budget),
             Cell.CODEC.listOf().fieldOf("cells").forGetter(ResearchNote::cells),
-            Codec.BOOL.optionalFieldOf("complete", false).forGetter(ResearchNote::complete))
+            Codec.BOOL.optionalFieldOf("complete", false).forGetter(ResearchNote::complete),
+            Codec.INT.optionalFieldOf("copies", 0).forGetter(ResearchNote::copies))
             .apply(instance, ResearchNote::new));
 
     public static final StreamCodec<RegistryFriendlyByteBuf, ResearchNote> STREAM_CODEC = StreamCodec.composite(
             ResourceLocation.STREAM_CODEC, ResearchNote::research,
-            AspectList.STREAM_CODEC, ResearchNote::budget,
             Cell.STREAM_CODEC.apply(ByteBufCodecs.list()), ResearchNote::cells,
             ByteBufCodecs.BOOL, ResearchNote::complete,
+            ByteBufCodecs.VAR_INT, ResearchNote::copies,
             ResearchNote::new);
+
+    public ResearchNote withCells(List<Cell> changed) {
+        return new ResearchNote(research, changed, complete, copies);
+    }
 
     // a hex missing from the list is torn out of the sheet
     public record Cell(HexGrid.Hex at, Optional<Holder<Aspect>> aspect, boolean pinned) {

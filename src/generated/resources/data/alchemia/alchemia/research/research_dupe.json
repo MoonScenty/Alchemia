@@ -1,0 +1,25 @@
+{
+  "category": "alchemia:basics",
+  "column": 4,
+  "complexity": 3,
+  "icon": "minecraft:air",
+  "pages": [
+    {
+      "type": "text",
+      "key": "research.alchemia.research_dupe.page"
+    }
+  ],
+  "parents": [
+    "alchemia:researcher2"
+  ],
+  "requirements": {
+    "alchemia:cognitio": 6,
+    "alchemia:fabrico": 3,
+    "alchemia:lucrum": 3,
+    "alchemia:permutatio": 3,
+    "alchemia:sensus": 3
+  },
+  "round": true,
+  "row": 5,
+  "texture": "alchemia:textures/gui/research_icon/research_dupe.png"
+}

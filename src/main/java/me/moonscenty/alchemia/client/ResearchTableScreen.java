@@ -19,7 +19,7 @@ import me.moonscenty.alchemia.menu.ResearchTableMenu;
 import me.moonscenty.alchemia.registry.ModItems;
 import me.moonscenty.alchemia.network.MixAspects;
 import me.moonscenty.alchemia.network.PlaceAspect;
-import me.moonscenty.alchemia.network.SpendFragment;
+import me.moonscenty.alchemia.player.PlayerKnowledge;
 import me.moonscenty.alchemia.registry.ModSounds;
 import me.moonscenty.alchemia.research.HexGrid;
 import me.moonscenty.alchemia.research.NoteSolving;
@@ -92,9 +92,15 @@ public class ResearchTableScreen extends AbstractContainerScreen<ResearchTableMe
 
     private static final int ICON = 16;
 
-    private static final int FRAGMENT_X = 40;
-    private static final int FRAGMENT_Y = 6;
-    private static final int FRAGMENT_SIZE = 20;
+    private static final ResourceLocation SPARKLE = Alchemia.id("textures/misc/legacy_particles.png");
+    private static final int SPARKLE_ROW = 80;
+    private static final float FADED = 0.33F;
+
+    private static final int COPY_X = 37;
+    private static final int COPY_Y = 5;
+    private static final int COPY_SIZE = 24;
+    private static final int COPY_FROM_X = 232;
+    private static final int COPY_FROM_Y = 200;
 
     private static final int LETTERS = 16;
     private static final int LETTER = 16;
@@ -138,7 +144,6 @@ public class ResearchTableScreen extends AbstractContainerScreen<ResearchTableMe
         drawBoard(graphics, mouseX, mouseY, partialTick);
         drawPool(graphics);
         drawButtons(graphics, mouseX, mouseY);
-        drawFragment(graphics, partialTick);
         drawDishes(graphics);
         renderTooltip(graphics, mouseX, mouseY);
         ItemStack tools = menu.toolStack();
@@ -199,10 +204,11 @@ public class ResearchTableScreen extends AbstractContainerScreen<ResearchTableMe
         graphics.disableScissor();
     }
 
-    private static Set<HexGrid.Hex> joinedToPinned(ResearchNote note) {
+    private Set<HexGrid.Hex> joinedToPinned(ResearchNote note) {
+        PlayerKnowledge known = knowledge();
         Set<HexGrid.Hex> joined = new HashSet<>();
         for (ResearchNote.Cell pinned : note.pinnedCells()) {
-            joined.addAll(NoteSolving.reach(note, pinned.at()));
+            joined.addAll(NoteSolving.reach(note, pinned.at(), known::knows));
         }
         return joined;
     }
@@ -332,18 +338,21 @@ public class ResearchTableScreen extends AbstractContainerScreen<ResearchTableMe
         return note.cellAt(at).isPresent() ? at : null;
     }
 
+    private PlayerKnowledge knowledge() {
+        return PlayerKnowledge.of(minecraft.player);
+    }
+
+    private boolean bonus(Holder<Aspect> aspect) {
+        return menu.hasBonus(minecraft.level, aspect);
+    }
+
+    private boolean spendable(Holder<Aspect> aspect) {
+        return knowledge().points(aspect) > 0 || bonus(aspect);
+    }
+
+    // original: every aspect the reader has discovered, the spent ones faded
     private List<Holder<Aspect>> pool() {
-        ResearchNote note = menu.note();
-        if (note == null) {
-            return List.of();
-        }
-        List<Holder<Aspect>> stock = new ArrayList<>();
-        for (Holder<Aspect> aspect : note.budget().sortedByName()) {
-            if (note.budget().get(aspect) > 0) {
-                stock.add(aspect);
-            }
-        }
-        return stock;
+        return knowledge().discovered();
     }
 
     private int lastPage() {
@@ -371,10 +380,6 @@ public class ResearchTableScreen extends AbstractContainerScreen<ResearchTableMe
     }
 
     private void drawPool(GuiGraphics graphics) {
-        ResearchNote note = menu.note();
-        if (note == null || note.complete()) {
-            return;
-        }
         List<Holder<Aspect>> shown = shown();
         for (int place = 0; place < shown.size(); place++) {
             Holder<Aspect> aspect = shown.get(place);
@@ -384,20 +389,28 @@ public class ResearchTableScreen extends AbstractContainerScreen<ResearchTableMe
             if (aspect.equals(held)) {
                 graphics.fill(x - 1, y - 1, x + ICON + 1, y + ICON + 1, 0x80FFD37A);
             }
-            drawAspect(graphics, aspect, x, y, 1F);
+            drawAspect(graphics, aspect, x, y, spendable(aspect) ? 1F : FADED);
             graphics.pose().pushPose();
             graphics.pose().translate(0, 0, 200);
-            graphics.drawString(font, String.valueOf(note.budget().get(aspect)),
-                    x + ICON - 6, y + ICON - 6, 0xFFFFE9C0, true);
+            int points = knowledge().points(aspect);
+            if (points > 0) {
+                graphics.pose().pushPose();
+                graphics.pose().scale(0.5F, 0.5F, 1F);
+                String amount = String.valueOf(points);
+                graphics.drawString(font, amount, 2 * x + 32 - font.width(amount), 2 * y + 32 - font.lineHeight,
+                        0xFFFFFFFF, true);
+                graphics.pose().popPose();
+            }
+            if (bonus(aspect)) {
+                RenderSystem.enableBlend();
+                int frame = 16 * (minecraft.player.tickCount % 16);
+                graphics.blit(SPARKLE, x - 4, y - 4, frame, SPARKLE_ROW, 16, 16, SHEET, SHEET);
+            }
             graphics.pose().popPose();
         }
     }
 
     private void drawButtons(GuiGraphics graphics, int mouseX, int mouseY) {
-        ResearchNote note = menu.note();
-        if (note == null || note.complete()) {
-            return;
-        }
         if (page() > 0) {
             graphics.blit(PANEL, leftPos + PREV_X, topPos + ARROW_Y, PREV_FROM_X, ARROW_FROM_Y, ARROW_W, ARROW_H,
                     SHEET, SHEET);
@@ -411,6 +424,10 @@ public class ResearchTableScreen extends AbstractContainerScreen<ResearchTableMe
             graphics.blit(PANEL, leftPos + MIX_X, topPos + MIX_Y, MIX_FROM_X,
                     pressing ? MIX_PRESSED_FROM_Y : MIX_FROM_Y, MIX_W, MIX_H, SHEET, SHEET);
         }
+        if (copyOffered()) {
+            graphics.blit(PANEL, leftPos + COPY_X, topPos + COPY_Y, COPY_FROM_X, COPY_FROM_Y, COPY_SIZE, COPY_SIZE,
+                    SHEET, SHEET);
+        }
     }
 
     private boolean knows(ResourceLocation research) {
@@ -418,23 +435,9 @@ public class ResearchTableScreen extends AbstractContainerScreen<ResearchTableMe
                 && ResearchTableMenu.knows(minecraft.player, research);
     }
 
-    private boolean fragmentOffered() {
+    private boolean copyOffered() {
         ResearchNote note = menu.note();
-        return note != null && !note.complete() && knows(ResearchTableMenu.RESEARCHER_1)
-                && minecraft.player.getInventory().contains(new ItemStack(ModItems.KNOWLEDGE_FRAGMENT.get()));
-    }
-
-    private void drawFragment(GuiGraphics graphics, float partialTick) {
-        if (!fragmentOffered()) {
-            return;
-        }
-        float swell = 1.0F + net.minecraft.util.Mth.sin((minecraft.player.tickCount + partialTick) / 4.0F) * 0.2F;
-        graphics.pose().pushPose();
-        graphics.pose().translate(leftPos + FRAGMENT_X + FRAGMENT_SIZE / 2.0F + 1,
-                topPos + FRAGMENT_Y + FRAGMENT_SIZE / 2.0F + 2, 0);
-        graphics.pose().scale(swell, swell, 1.0F);
-        graphics.renderItem(new ItemStack(ModItems.KNOWLEDGE_FRAGMENT.get()), -8, -8);
-        graphics.pose().popPose();
+        return note != null && note.complete() && knows(ResearchTableMenu.RESEARCH_DUPE);
     }
 
     private void drawParts(GuiGraphics graphics, Holder<Aspect> aspect, int mouseX, int mouseY) {
@@ -457,9 +460,12 @@ public class ResearchTableScreen extends AbstractContainerScreen<ResearchTableMe
     }
 
     private void drawDishes(GuiGraphics graphics) {
-        ResearchNote note = menu.note();
-        if (note == null || note.complete()) {
-            return;
+        // original: a dish whose aspect has run out empties itself
+        if (dishA != null && !spendable(dishA)) {
+            dishA = null;
+        }
+        if (dishB != null && !spendable(dishB)) {
+            dishB = null;
         }
         if (dishA != null) {
             drawAspect(graphics, dishA, leftPos + DISH_A_X, topPos + DISH_Y, 1F);
@@ -498,11 +504,6 @@ public class ResearchTableScreen extends AbstractContainerScreen<ResearchTableMe
 
     @Override
     public boolean mouseClicked(double mouseX, double mouseY, int button) {
-        ResearchNote note = menu.note();
-        if (note == null || note.complete()) {
-            return super.mouseClicked(mouseX, mouseY, button);
-        }
-
         if (within(mouseX, mouseY, PREV_X, ARROW_Y, ARROW_W, ARROW_H) && page() > 0) {
             page--;
             click(ModSounds.KEY.get(), 0.3F, 1.0F);
@@ -513,9 +514,8 @@ public class ResearchTableScreen extends AbstractContainerScreen<ResearchTableMe
             click(ModSounds.KEY.get(), 0.3F, 1.0F);
             return true;
         }
-
-        if (within(mouseX, mouseY, FRAGMENT_X, FRAGMENT_Y, FRAGMENT_SIZE, FRAGMENT_SIZE) && fragmentOffered()) {
-            PacketDistributor.sendToServer(new SpendFragment());
+        if (within(mouseX, mouseY, COPY_X, COPY_Y, COPY_SIZE, COPY_SIZE) && copyOffered()) {
+            minecraft.gameMode.handleInventoryButtonClick(menu.containerId, ResearchTableMenu.COPY_BUTTON);
             click(ModSounds.CAMERA_CLACK.get(), 0.4F, 1.0F);
             return true;
         }
@@ -523,12 +523,14 @@ public class ResearchTableScreen extends AbstractContainerScreen<ResearchTableMe
         List<Holder<Aspect>> shown = shown();
         for (int place = 0; place < shown.size(); place++) {
             if (over(mouseX, mouseY, poolX(place), poolY(place))) {
-                if (hasShiftDown() && knows(ResearchTableMenu.RESEARCHER_2)
-                        && makeFromParts(note, shown.get(place))) {
+                Holder<Aspect> aspect = shown.get(place);
+                if (hasShiftDown() && knows(ResearchTableMenu.RESEARCHER_2) && makeFromParts(aspect)) {
                     return true;
                 }
-                held = shown.get(place).equals(held) ? null : shown.get(place);
-                pick();
+                if (spendable(aspect)) {
+                    held = aspect.equals(held) ? null : aspect;
+                    pick();
+                }
                 return true;
             }
         }
@@ -546,21 +548,20 @@ public class ResearchTableScreen extends AbstractContainerScreen<ResearchTableMe
         if (within(mouseX, mouseY, MIX_X, MIX_Y, MIX_W, MIX_H)) {
             mixResult().ifPresent(result -> {
                 PacketDistributor.sendToServer(new MixAspects(id(dishA), id(dishB)));
-                dishA = null;
-                dishB = null;
                 click(ModSounds.CAMERA_CLACK.get(), 0.4F, 1.0F);
                 click(ModSounds.HH_ON.get(), 0.3F, 1.0F);
             });
             return true;
         }
 
-        HexGrid.Hex at = cellUnder((int) mouseX, (int) mouseY);
+        ResearchNote note = menu.note();
+        HexGrid.Hex at = note == null || note.complete() ? null : cellUnder((int) mouseX, (int) mouseY);
         if (at != null) {
             if (button == 1) {
                 PacketDistributor.sendToServer(new PlaceAspect(at, Optional.empty()));
                 click(ModSounds.HH_ON.get(), 0.3F, 1.0F);
                 click(ModSounds.ERASE.get(), 0.2F, 1.0F + random.nextFloat() * 0.1F);
-            } else if (held != null) {
+            } else if (held != null && spendable(held)) {
                 PacketDistributor.sendToServer(new PlaceAspect(at, Optional.of(id(held))));
                 click(ModSounds.HH_ON.get(), 0.3F, 1.0F);
                 click(ModSounds.WRITE.get(), 0.2F, 1.0F);
@@ -570,9 +571,9 @@ public class ResearchTableScreen extends AbstractContainerScreen<ResearchTableMe
         return super.mouseClicked(mouseX, mouseY, button);
     }
 
-    private boolean makeFromParts(ResearchNote note, Holder<Aspect> aspect) {
+    private boolean makeFromParts(Holder<Aspect> aspect) {
         List<Holder<Aspect>> parts = aspect.value().components().orElse(List.of());
-        if (parts.size() != 2 || note.budget().get(parts.get(0)) <= 0 || note.budget().get(parts.get(1)) <= 0) {
+        if (parts.size() != 2 || !spendable(parts.get(0)) || !spendable(parts.get(1))) {
             return false;
         }
         PacketDistributor.sendToServer(new MixAspects(id(parts.get(0)), id(parts.get(1))));
@@ -609,27 +610,42 @@ public class ResearchTableScreen extends AbstractContainerScreen<ResearchTableMe
                     return;
                 }
             }
-
-            List<Holder<Aspect>> shown = shown();
-            for (int place = 0; place < shown.size(); place++) {
-                if (over(mouseX, mouseY, poolX(place), poolY(place))) {
-                    graphics.renderTooltip(font, shown.get(place).value().displayName(), mouseX, mouseY);
-                    drawParts(graphics, shown.get(place), mouseX, mouseY);
-                    return;
-                }
-            }
-            if (within(mouseX, mouseY, FRAGMENT_X, FRAGMENT_Y, FRAGMENT_SIZE, FRAGMENT_SIZE) && fragmentOffered()) {
-                graphics.renderTooltip(font, Component.translatable("note.alchemia.spend_fragment"), mouseX, mouseY);
-                return;
-            }
-            if (within(mouseX, mouseY, MIX_X, MIX_Y, MIX_W, MIX_H)) {
-                graphics.renderTooltip(font, mixResult()
-                        .map(result -> result.value().displayName())
-                        .orElse(Component.translatable("note.alchemia.no_such_mix")), mouseX, mouseY);
+        }
+        List<Holder<Aspect>> shown = shown();
+        for (int place = 0; place < shown.size(); place++) {
+            if (over(mouseX, mouseY, poolX(place), poolY(place))) {
+                graphics.renderTooltip(font, shown.get(place).value().displayName(), mouseX, mouseY);
+                drawParts(graphics, shown.get(place), mouseX, mouseY);
                 return;
             }
         }
+        if (within(mouseX, mouseY, MIX_X, MIX_Y, MIX_W, MIX_H)) {
+            graphics.renderTooltip(font, mixResult()
+                    .map(result -> result.value().displayName())
+                    .orElse(Component.translatable("note.alchemia.no_such_mix")), mouseX, mouseY);
+            return;
+        }
+        if (within(mouseX, mouseY, COPY_X, COPY_Y, COPY_SIZE, COPY_SIZE) && copyOffered()) {
+            graphics.renderComponentTooltip(font, copyLines(note), mouseX, mouseY);
+            return;
+        }
         super.renderTooltip(graphics, mouseX, mouseY);
+    }
+
+    private List<Component> copyLines(ResearchNote note) {
+        List<Component> lines = new ArrayList<>();
+        lines.add(Component.translatable("note.alchemia.copy"));
+        ResearchEntry entry = minecraft.level.registryAccess()
+                .registryOrThrow(me.moonscenty.alchemia.research.ModResearch.ENTRY_KEY).get(note.research());
+        if (entry != null) {
+            var cost = ResearchTableMenu.copyCost(entry, note);
+            for (Holder<Aspect> aspect : cost.sortedByName()) {
+                boolean enough = knowledge().points(aspect) >= cost.get(aspect);
+                lines.add(Component.translatable("note.alchemia.copy_cost", aspect.value().displayName(),
+                        cost.get(aspect)).withStyle(enough ? ChatFormatting.GRAY : ChatFormatting.RED));
+            }
+        }
+        return lines;
     }
 
     private List<Component> describeCell(ResearchNote note, HexGrid.Hex at) {

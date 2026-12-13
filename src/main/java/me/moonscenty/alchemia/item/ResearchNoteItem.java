@@ -3,6 +3,10 @@ package me.moonscenty.alchemia.item;
 import java.util.List;
 
 import me.moonscenty.alchemia.registry.ModDataComponents;
+import me.moonscenty.alchemia.registry.ModItems;
+import me.moonscenty.alchemia.research.ModResearch;
+import me.moonscenty.alchemia.research.NoteGeneration;
+import net.minecraft.resources.ResourceLocation;
 import me.moonscenty.alchemia.registry.ModSounds;
 import me.moonscenty.alchemia.research.ResearchEntry;
 import me.moonscenty.alchemia.research.ResearchNote;
@@ -31,6 +35,12 @@ public class ResearchNoteItem extends Item {
     @Override
     public InteractionResultHolder<ItemStack> use(Level level, Player player, InteractionHand hand) {
         ItemStack held = player.getItemInHand(hand);
+        if (held.has(ModDataComponents.UNKNOWN_NOTE.get())) {
+            if (player instanceof ServerPlayer server) {
+                reveal(server, held);
+            }
+            return InteractionResultHolder.sidedSuccess(held, level.isClientSide);
+        }
         ResearchNote note = noteOn(held);
         if (note == null || !note.complete()) {
             return InteractionResultHolder.pass(held);
@@ -54,6 +64,41 @@ public class ResearchNoteItem extends Item {
         return InteractionResultHolder.sidedSuccess(held, level.isClientSide);
     }
 
+    // original: the fragments point at some hidden research, or prove a false lead and are mostly given back
+    private static void reveal(ServerPlayer player, ItemStack held) {
+        ResourceLocation found = hiddenResearch(player);
+        if (found == null) {
+            held.shrink(1);
+            ItemStack fragments = new ItemStack(ModItems.KNOWLEDGE_FRAGMENT.get(), 7 + player.getRandom().nextInt(3));
+            player.spawnAtLocation(fragments, player.getEyeHeight() / 2.0F);
+            player.level().playSound(null, player.blockPosition(), ModSounds.ERASE.get(), SoundSource.PLAYERS, 0.75F, 1.0F);
+            return;
+        }
+        ResearchEntry entry = player.registryAccess().registryOrThrow(ModResearch.ENTRY_KEY).get(found);
+        held.remove(ModDataComponents.UNKNOWN_NOTE.get());
+        held.set(ModDataComponents.RESEARCH_NOTE.get(), NoteGeneration.draw(found, entry, player.getRandom()));
+        player.level().playSound(null, player.blockPosition(), ModSounds.WRITE.get(), SoundSource.PLAYERS, 0.75F, 1.0F);
+    }
+
+    // original findHiddenResearch: the pick holds for a few seconds of world time
+    private static ResourceLocation hiddenResearch(ServerPlayer player) {
+        PlayerKnowledge knowledge = PlayerKnowledge.of(player);
+        List<ResourceLocation> open = new java.util.ArrayList<>();
+        player.registryAccess().registryOrThrow(ModResearch.ENTRY_KEY).entrySet().forEach(found -> {
+            ResourceLocation id = found.getKey().location();
+            ResearchEntry entry = found.getValue();
+            if (entry.flags().hidden() && !entry.requirements().isEmpty() && !knowledge.hasResearch(id)
+                    && entry.isAvailableTo(knowledge) && entry.triggers().any()) {
+                open.add(id);
+            }
+        });
+        if (open.isEmpty()) {
+            return null;
+        }
+        open.sort(java.util.Comparator.comparing(ResourceLocation::toString));
+        return open.get(net.minecraft.util.RandomSource.create(player.level().getGameTime() / 50L).nextInt(open.size()));
+    }
+
     @Override
     public Component getName(ItemStack stack) {
         ResearchNote note = noteOn(stack);
@@ -65,6 +110,11 @@ public class ResearchNoteItem extends Item {
 
     @Override
     public void appendHoverText(ItemStack stack, TooltipContext context, List<Component> lines, TooltipFlag flag) {
+        if (stack.has(ModDataComponents.UNKNOWN_NOTE.get())) {
+            lines.add(Component.translatable("item.alchemia.research_notes.unknown").withStyle(ChatFormatting.GOLD));
+            lines.add(Component.translatable("item.alchemia.research_notes.reveal").withStyle(ChatFormatting.BLUE));
+            return;
+        }
         ResearchNote note = noteOn(stack);
         if (note == null) {
             return;
