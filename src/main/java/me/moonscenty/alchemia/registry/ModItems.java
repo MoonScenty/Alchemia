@@ -121,6 +121,12 @@ public class ModItems {
 
     public static final DeferredItem<Item> PRIMAL_CHARM = ITEMS.register("primal_charm",
             () -> new me.moonscenty.alchemia.item.PrimalCharmItem(new Item.Properties().stacksTo(1).rarity(net.minecraft.world.item.Rarity.UNCOMMON)));
+    public static final DeferredItem<me.moonscenty.alchemia.item.ArcaneKeyItem> IRON_ARCANE_KEY = ITEMS.register(
+            "iron_arcane_key", () -> new me.moonscenty.alchemia.item.ArcaneKeyItem(false,
+                    new Item.Properties().rarity(net.minecraft.world.item.Rarity.UNCOMMON)));
+    public static final DeferredItem<me.moonscenty.alchemia.item.ArcaneKeyItem> GOLD_ARCANE_KEY = ITEMS.register(
+            "gold_arcane_key", () -> new me.moonscenty.alchemia.item.ArcaneKeyItem(true,
+                    new Item.Properties().rarity(net.minecraft.world.item.Rarity.UNCOMMON)));
     public static final DeferredItem<me.moonscenty.alchemia.item.ZombieBrainItem> ZOMBIE_BRAIN =
             ITEMS.register("zombie_brain", () -> new me.moonscenty.alchemia.item.ZombieBrainItem(new Item.Properties()));
     public static final Map<String, DeferredItem<me.moonscenty.alchemia.item.MeatChunkItem>> MEAT_CHUNKS =

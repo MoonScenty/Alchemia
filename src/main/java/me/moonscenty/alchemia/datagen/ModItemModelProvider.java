@@ -55,6 +55,9 @@ public class ModItemModelProvider extends ItemModelProvider {
         withExistingParent("taint_fibre", mcLoc("item/generated")).texture("layer0", modLoc("block/legacy/taint_fibres"));
         distillery();
         basicItem(ModItems.AMBER.get());
+        basicItem(ModBlocks.ARCANE_DOOR.get().asItem());
+        basicItem(ModItems.IRON_ARCANE_KEY.get());
+        basicItem(ModItems.GOLD_ARCANE_KEY.get());
         basicItem(ModItems.QUICKSILVER.get());
         basicItem(ModItems.RAW_CINNABAR.get());
         ModItems.SHARDS.values().forEach(shard -> basicItem(shard.get()));

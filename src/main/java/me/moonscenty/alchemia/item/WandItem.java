@@ -313,6 +313,15 @@ public class WandItem extends Item implements VisHolder {
     }
 
     @Override
+    public InteractionResult onItemUseFirst(ItemStack stack, UseOnContext context) {
+        if (context.getPlayer() != null && me.moonscenty.alchemia.block.Warding.unward(context.getLevel(),
+                context.getClickedPos(), context.getPlayer())) {
+            return InteractionResult.sidedSuccess(context.getLevel().isClientSide);
+        }
+        return InteractionResult.PASS;
+    }
+
+    @Override
     public InteractionResult useOn(UseOnContext context) {
         Level level = context.getLevel();
         BlockPos pos = context.getClickedPos();

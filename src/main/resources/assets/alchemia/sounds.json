@@ -105,6 +105,12 @@
       "alchemia:legacy/key"
     ]
   },
+  "doorfail": {
+    "subtitle": "subtitles.alchemia.doorfail",
+    "sounds": [
+      "alchemia:legacy/doorfail"
+    ]
+  },
   "pump": {
     "subtitle": "subtitles.alchemia.pump",
     "sounds": [

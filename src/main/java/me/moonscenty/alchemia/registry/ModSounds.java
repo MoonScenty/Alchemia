@@ -55,6 +55,7 @@ public final class ModSounds {
     public static final DeferredHolder<SoundEvent, SoundEvent> LEARN = sound("learn");
 
     public static final DeferredHolder<SoundEvent, SoundEvent> KEY = sound("key");
+    public static final DeferredHolder<SoundEvent, SoundEvent> DOOR_FAIL = sound("doorfail");
 
     public static final DeferredHolder<SoundEvent, SoundEvent> POOF = sound("poof");
     public static final DeferredHolder<SoundEvent, SoundEvent> SPILL = sound("spill");

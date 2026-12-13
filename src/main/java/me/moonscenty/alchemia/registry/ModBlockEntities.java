@@ -201,6 +201,13 @@ public class ModBlockEntities {
                     .build(null));
 
     public static final DeferredHolder<BlockEntityType<?>,
+            BlockEntityType<me.moonscenty.alchemia.block.entity.OwnedBlockEntity>> OWNED =
+            BLOCK_ENTITIES.register("owned", () -> BlockEntityType.Builder
+                    .of(me.moonscenty.alchemia.block.entity.OwnedBlockEntity::new, ModBlocks.ARCANE_DOOR.get(),
+                            ModBlocks.ARCANE_PRESSURE_PLATE.get(), ModBlocks.WARDED_GLASS.get())
+                    .build(null));
+
+    public static final DeferredHolder<BlockEntityType<?>,
             BlockEntityType<me.moonscenty.alchemia.block.entity.DeconstructionTableBlockEntity>> DECONSTRUCTION_TABLE =
             BLOCK_ENTITIES.register("deconstruction_table", () -> BlockEntityType.Builder
                     .of(me.moonscenty.alchemia.block.entity.DeconstructionTableBlockEntity::new,

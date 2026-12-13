@@ -52,6 +52,9 @@ public class AlchemiaClientSetup {
         ModBlocks.CRYSTALS.values().forEach(crystal -> crystal.get().getStateDefinition().getPossibleStates()
                 .forEach(state -> event.getModels().computeIfPresent(BlockModelShaper.stateToModelLocation(state),
                         (location, ours) -> new LegacyCrystalModel(ours, state))));
+        ModBlocks.WARDED_GLASS.get().getStateDefinition().getPossibleStates().forEach(state -> event.getModels()
+                .computeIfPresent(BlockModelShaper.stateToModelLocation(state),
+                        (location, ours) -> new WardedGlassModel(ours)));
         Stream.of(ModBlocks.TUBE, ModBlocks.TUBE_VALVE, ModBlocks.TUBE_ONEWAY, ModBlocks.TUBE_RESTRICT,
                 ModBlocks.TUBE_FILTER, ModBlocks.TUBE_BUFFER).forEach(tube -> tube.get().getStateDefinition()
                 .getPossibleStates().forEach(state -> event.getModels().computeIfPresent(
@@ -237,6 +240,7 @@ public class AlchemiaClientSetup {
         event.registerFluidType(PurifyingFluidLook.INSTANCE,
                 me.moonscenty.alchemia.registry.ModFluids.PURIFYING_TYPE.get());
         event.registerFluidType(LiquidDeathLook.INSTANCE, me.moonscenty.alchemia.registry.ModFluids.DEATH_TYPE.get());
+        event.registerBlock(WardRipples.GLASS, ModBlocks.WARDED_GLASS.get());
         event.registerBlock(PlainBreakParticles.INSTANCE,
                 ModBlocks.CRUCIBLE.get(), ModBlocks.JAR.get(), ModBlocks.VOID_JAR.get(), ModBlocks.TUBE_FILTER.get());
         ModItems.CRIMSON.values().forEach(piece -> {

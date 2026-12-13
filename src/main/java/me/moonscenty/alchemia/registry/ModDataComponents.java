@@ -83,6 +83,13 @@ public class ModDataComponents {
                     .build());
 
     // original: notes made from knowledge fragments, not yet read
+    public static final DeferredHolder<DataComponentType<?>,
+            DataComponentType<me.moonscenty.alchemia.item.ArcaneKeyItem.Lock>> KEY_LOCK =
+            COMPONENTS.register("key_lock", () -> DataComponentType.<me.moonscenty.alchemia.item.ArcaneKeyItem.Lock>builder()
+                    .persistent(me.moonscenty.alchemia.item.ArcaneKeyItem.Lock.CODEC)
+                    .networkSynchronized(me.moonscenty.alchemia.item.ArcaneKeyItem.Lock.STREAM_CODEC)
+                    .build());
+
     public static final DeferredHolder<DataComponentType<?>, DataComponentType<net.minecraft.util.Unit>> UNKNOWN_NOTE =
             COMPONENTS.register("unknown_note", () -> DataComponentType.<net.minecraft.util.Unit>builder()
                     .persistent(net.minecraft.util.Unit.CODEC)

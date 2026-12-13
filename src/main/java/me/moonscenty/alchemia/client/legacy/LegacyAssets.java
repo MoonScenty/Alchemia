@@ -619,6 +619,19 @@ public final class LegacyAssets {
                     .four("textures/blocks/" + picture + ".png"));
         }
         all.add(LegacyAsset.of("sounds/legacy/key.ogg").four("sounds/key.ogg"));
+        all.add(LegacyAsset.of("sounds/legacy/doorfail.ogg").four("sounds/doorfail.ogg"));
+        all.add(block("arcane_door_bottom", "adoorbot"));
+        all.add(block("arcane_door_top", "adoortop"));
+        all.add(item("arcane_door", "arcanedoor"));
+        all.add(item("iron_arcane_key", "keyiron"));
+        all.add(item("gold_arcane_key", "keygold"));
+        for (int setting = 0; setting < 3; setting++) {
+            all.add(block("arcane_pressure_plate_" + setting, "applate" + (setting + 1)));
+        }
+        for (int piece = 1; piece <= 47; piece++) {
+            all.add(block("warded_glass_" + piece, "warded_glass_" + piece));
+        }
+        all.add(LegacyAsset.of("textures/entity/hemis0.png").four("textures/models/hemis0.png"));
         for (String sound : List.of("spill", "bubble1", "bubble2", "bubble3", "bubble4", "jar1", "jar2", "jar3", "jar4", "page1", "page2", "crystal", "craftfail", "cameraticks", "squeek1", "squeek2", "creak1", "creak2", "rumble", "fireloop", "brain1", "brain2", "brain3", "brain4", "infuserstart", "infuser", "hhon", "hhoff", "write1", "write2", "erase", "swing1", "swing2", "heartbeat", "whispers")) {
             all.add(LegacyAsset.of("sounds/legacy/" + sound + ".ogg").four("sounds/" + sound + ".ogg"));
         }

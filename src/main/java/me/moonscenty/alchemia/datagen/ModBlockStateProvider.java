@@ -332,6 +332,21 @@ public class ModBlockStateProvider extends BlockStateProvider {
                     models().getBuilder(mirror.getId().getPath()).texture("particle", modLoc(frame))));
         }
         simpleBlockWithItem(ModBlocks.WOODEN_TABLE.get(), models().getExistingFile(modLoc("block/table_wood")));
+        doorBlockWithRenderType(ModBlocks.ARCANE_DOOR.get(), modLoc("block/arcane_door_bottom"),
+                modLoc("block/arcane_door_top"), "cutout");
+        ModelFile[][] plates = new ModelFile[3][2];
+        for (int setting = 0; setting < 3; setting++) {
+            ResourceLocation face = modLoc("block/arcane_pressure_plate_" + setting);
+            plates[setting][0] = models().pressurePlate("arcane_pressure_plate_" + setting, face);
+            plates[setting][1] = models().pressurePlateDown("arcane_pressure_plate_" + setting + "_down", face);
+        }
+        getVariantBuilder(ModBlocks.ARCANE_PRESSURE_PLATE.get()).forAllStates(state -> ConfiguredModel.builder()
+                .modelFile(plates[state.getValue(me.moonscenty.alchemia.block.ArcanePressurePlateBlock.SETTING)]
+                        [state.getValue(me.moonscenty.alchemia.block.ArcanePressurePlateBlock.PRESSED) ? 1 : 0])
+                .build());
+        simpleBlockItem(ModBlocks.ARCANE_PRESSURE_PLATE.get(), plates[0][0]);
+        simpleBlockWithItem(ModBlocks.WARDED_GLASS.get(), models().cubeAll("warded_glass", modLoc("block/warded_glass_1"))
+                .renderType("translucent"));
         horizontalBlock(ModBlocks.INFERNAL_FURNACE.get(), models().getExistingFile(modLoc("block/infernal_furnace")));
         ModelFile brick = models().getBuilder("furnace_shell_brick").texture("particle", mcLoc("block/nether_bricks"));
         ModelFile obsidian = models().getBuilder("furnace_shell_obsidian").texture("particle", mcLoc("block/obsidian"));

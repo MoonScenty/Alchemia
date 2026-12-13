@@ -1,0 +1,30 @@
+{
+  "type": "alchemia:arcane_shaped",
+  "key": {
+    "B": {
+      "item": "alchemia:zombie_brain"
+    },
+    "G": {
+      "item": "minecraft:glass"
+    },
+    "W": {
+      "item": "alchemia:greatwood_planks"
+    }
+  },
+  "pattern": [
+    "GGG",
+    "WBW",
+    "GGG"
+  ],
+  "research": "alchemia:warded_arcana",
+  "result": {
+    "count": 8,
+    "id": "alchemia:warded_glass"
+  },
+  "vis": {
+    "alchemia:aqua": 5,
+    "alchemia:ignis": 5,
+    "alchemia:ordo": 10,
+    "alchemia:terra": 5
+  }
+}

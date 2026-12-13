@@ -1,0 +1,29 @@
+{
+  "type": "alchemia:arcane_shaped",
+  "key": {
+    "B": {
+      "item": "alchemia:zombie_brain"
+    },
+    "D": {
+      "item": "alchemia:greatwood_planks"
+    },
+    "T": {
+      "item": "alchemia:thaumium_ingot"
+    }
+  },
+  "pattern": [
+    " B ",
+    "TDT"
+  ],
+  "research": "alchemia:warded_arcana",
+  "result": {
+    "count": 1,
+    "id": "alchemia:arcane_pressure_plate"
+  },
+  "vis": {
+    "alchemia:aqua": 20,
+    "alchemia:ignis": 5,
+    "alchemia:ordo": 10,
+    "alchemia:terra": 10
+  }
+}

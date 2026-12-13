@@ -1,0 +1,42 @@
+{
+  "category": "alchemia:artifice",
+  "column": -5,
+  "complexity": 2,
+  "icon": "alchemia:arcane_door",
+  "pages": [
+    {
+      "type": "text",
+      "key": "research.alchemia.warded_arcana.page"
+    },
+    {
+      "type": "recipe",
+      "recipe": "alchemia:arcane_door"
+    },
+    {
+      "type": "recipe",
+      "recipe": "alchemia:iron_arcane_key"
+    },
+    {
+      "type": "recipe",
+      "recipe": "alchemia:gold_arcane_key"
+    },
+    {
+      "type": "recipe",
+      "recipe": "alchemia:arcane_pressure_plate"
+    },
+    {
+      "type": "recipe",
+      "recipe": "alchemia:warded_glass"
+    }
+  ],
+  "parents": [
+    "alchemia:thaumium"
+  ],
+  "requirements": {
+    "alchemia:cognitio": 3,
+    "alchemia:instrumentum": 6,
+    "alchemia:machina": 3,
+    "alchemia:tutamen": 3
+  },
+  "row": -4
+}

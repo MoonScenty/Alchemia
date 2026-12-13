@@ -368,6 +368,37 @@ public class ModRecipeProvider extends RecipeProvider {
                         'T', Ingredient.of(net.minecraft.tags.ItemTags.WOODEN_TRAPDOORS)),
                 "WTW", "W W", "WWW");
 
+        arcane(output, "arcane_door", "warded_arcana", new ItemStack(ModBlocks.ARCANE_DOOR.get()),
+                AspectList.of(ModAspects.WATER, 20).add(ModAspects.ORDER, 10).add(ModAspects.EARTH, 10)
+                        .add(ModAspects.FIRE, 5),
+                Map.of('T', Ingredient.of(ModTags.Items.INGOTS_THAUMIUM),
+                        'B', Ingredient.of(ModItems.ZOMBIE_BRAIN),
+                        'D', Ingredient.of(ModBlocks.GREATWOOD.planks())),
+                "TDT", "DBD", "TDT");
+        arcane(output, "warded_glass", "warded_arcana", new ItemStack(ModBlocks.WARDED_GLASS.get(), 8),
+                AspectList.of(ModAspects.WATER, 5).add(ModAspects.ORDER, 10).add(ModAspects.EARTH, 5)
+                        .add(ModAspects.FIRE, 5),
+                Map.of('B', Ingredient.of(ModItems.ZOMBIE_BRAIN),
+                        'G', Ingredient.of(Items.GLASS),
+                        'W', Ingredient.of(ModBlocks.GREATWOOD.planks())),
+                "GGG", "WBW", "GGG");
+        arcane(output, "iron_arcane_key", "warded_arcana", new ItemStack(ModItems.IRON_ARCANE_KEY.get(), 2),
+                AspectList.of(ModAspects.WATER, 5).add(ModAspects.ORDER, 5),
+                Map.of('I', Ingredient.of(Items.IRON_INGOT),
+                        'N', Ingredient.of(net.neoforged.neoforge.common.Tags.Items.NUGGETS_IRON)),
+                "NNI", "N  ");
+        arcane(output, "gold_arcane_key", "warded_arcana", new ItemStack(ModItems.GOLD_ARCANE_KEY.get(), 2),
+                AspectList.of(ModAspects.WATER, 5).add(ModAspects.ORDER, 5),
+                Map.of('I', Ingredient.of(Items.GOLD_INGOT),
+                        'N', Ingredient.of(Items.GOLD_NUGGET)),
+                "NNI", "N  ");
+        arcane(output, "arcane_pressure_plate", "warded_arcana", new ItemStack(ModBlocks.ARCANE_PRESSURE_PLATE.get()),
+                AspectList.of(ModAspects.WATER, 20).add(ModAspects.ORDER, 10).add(ModAspects.FIRE, 5)
+                        .add(ModAspects.EARTH, 10),
+                Map.of('T', Ingredient.of(ModItems.THAUMIUM_INGOT),
+                        'B', Ingredient.of(ModItems.ZOMBIE_BRAIN),
+                        'D', Ingredient.of(ModBlocks.GREATWOOD.planks())),
+                " B ", "TDT");
         arcane(output, "levitator", "levitator", new ItemStack(ModBlocks.LEVITATOR.get()),
                 AspectList.of(ModAspects.AIR, 10).add(ModAspects.EARTH, 5),
                 Map.of('W', Ingredient.of(net.minecraft.tags.ItemTags.PLANKS),

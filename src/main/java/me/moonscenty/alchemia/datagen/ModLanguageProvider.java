@@ -328,6 +328,7 @@ public abstract class ModLanguageProvider extends LanguageProvider {
         }
         addItem(ModItems.SINISTER_STONE, pick("Sinister Lodestone", "불길한 자석"));
         add("subtitles.alchemia.key", pick("Dial clicks", "다이얼이 딸깍인다"));
+        add("subtitles.alchemia.doorfail", pick("Door holds fast", "문이 버틴다"));
         java.util.Map<net.minecraft.world.item.DyeColor, String[]> dyes = java.util.Map.ofEntries(
                 java.util.Map.entry(net.minecraft.world.item.DyeColor.WHITE, new String[] {"White", "흰색"}),
                 java.util.Map.entry(net.minecraft.world.item.DyeColor.ORANGE, new String[] {"Orange", "주황색"}),
@@ -1124,6 +1125,9 @@ public abstract class ModLanguageProvider extends LanguageProvider {
                 {"wand_ped", "Recharge Pedestal", "재충전 받침대",
                  "Travelling the countryside to fill a wand is all very well, but a pedestal that does it for you is better. Set a wand or an amulet of vis on it and it draws a point at a time, four times a second, from the aura nodes within eight blocks. It leaves each node its last point, unless the wand is the humblest kind, with iron caps or a wooden rod. A hopper can set a wand on it and take one off.",
                  "지팡이를 채우러 들판을 돌아다니는 것도 좋지만, 대신 해 주는 받침대가 더 낫다. 지팡이나 비스 부적을 올려 두면 여덟 칸 안의 오라 노드에서 1초에 네 번, 한 점씩 끌어 채운다. 노드마다 마지막 한 점은 남겨 두는데, 철 캡이나 나무 막대를 쓴 가장 수수한 지팡이라면 그것까지 가져간다. 깔때기로 지팡이를 올리고 내릴 수도 있다."},
+                {"warded_arcana", "Warded Arcana", "결계 비전",
+                 "A memory can be pressed into a thing that has none, and the first use of it is a door. An arcane door knows who set it up and opens for no one else; it cannot be broken, burned or blown apart, nothing pushes it, and redstone means nothing to it. Its owner takes it down again with a wand, and only its owner can. To let others through, cut a key: an iron key touched to the door by its owner comes away linked to it, and whoever uses that linked key on the door after that can open it for good. A gold key does the same and also lets its holder cut iron keys for the door in turn. Keys are spent when they are used. The arcane pressure plate is warded the same way and keys the same way. Its owner, or anyone holding gold access, cycles it between three settings: it triggers on everything, on everything except its own people, or on its own people alone. A door opens when a plate of its owner's, or of anyone the door lets in, is pressed beside it, and closes when that plate lets up -- so a door can open for you and stay shut for everyone else. Warded glass is only for looking through, but like the rest it is unbreakable by anyone but whoever placed it. Ender pearls thrown near any warded thing are torn apart before they land.",
+                 "기억이 없는 물건에도 기억을 눌러 담을 수 있는데, 그것을 처음 써먹은 곳이 문이다. 비전 문은 자기를 세운 사람을 알고, 그 사람에게만 열린다. 부술 수도, 태울 수도, 터뜨릴 수도 없고, 무엇도 밀어내지 못하며, 레드스톤은 아무 뜻도 없다. 거둘 때는 주인이 지팡이로 거두는데, 주인만 그럴 수 있다. 다른 사람을 들이려면 열쇠를 깎는다. 주인이 철 열쇠를 문에 대면 그 문에 이어진 열쇠가 나오고, 그 뒤로 그 열쇠를 문에 쓴 사람은 언제든 문을 열 수 있다. 금 열쇠도 같지만, 받은 사람이 그 문의 철 열쇠를 다시 깎을 수도 있게 된다. 열쇠는 쓰면 사라진다. 비전 압력판도 똑같이 지켜지고 똑같이 열쇠를 받는다. 주인이나 금 열쇠로 들어온 사람이 누르면 세 가지 설정이 돌아간다. 무엇에나 눌리거나, 제 사람만 빼고 눌리거나, 제 사람에게만 눌린다. 문 옆에 문 주인이나 문이 들이는 사람의 압력판이 있으면, 그 판이 눌릴 때 문이 열리고 떼면 닫힌다. 그러니 문이 나에게만 열리고 다른 이에게는 닫혀 있게 할 수 있다. 결계 유리는 내다보는 것 말고는 쓸모가 없지만, 다른 것들처럼 놓은 사람이 아니면 누구도 깨지 못한다. 결계가 걸린 것 가까이에 던진 엔더 진주는 떨어지기도 전에 찢겨 나간다."},
                 {"warp", "Warp", "뒤틀림",
                  "Look too long into what should not be, and it begins looking back. The damage is not to the world but to the one studying it, and it does not undo itself with rest.",
                  "있어서는 안 될 것을 오래 들여다보면, 그것도 당신을 들여다보기 시작한다. 상하는 것은 세계가 아니라 그것을 연구하는 자이며, 쉰다고 해서 되돌아오지 않는다."},
@@ -1275,6 +1279,7 @@ public abstract class ModLanguageProvider extends LanguageProvider {
                 {"vis_amulet", "Vis on the go", "들고 다니는 비스"},
                 {"void_metal", "Metal from nowhere", "어디에서도 오지 않은 금속"},
                 {"wand_ped", "A place to refill", "다시 채우는 자리"},
+                {"warded_arcana", "Keeping others out", "남을 들이지 않는 법"},
                 {"warp", "The price of knowing", "앎의 대가"},
         };
         for (String[] subtitle : subtitles) {
@@ -1494,6 +1499,36 @@ public abstract class ModLanguageProvider extends LanguageProvider {
         add("block.alchemia.levitator", pick("Arcane Levitator", "비전 부양기"));
         add("block.alchemia.levitator.range", pick("Range set to %s blocks", "범위를 %s칸으로 맞췄다"));
         add("block.alchemia.arcane_ear", pick("Arcane Ear", "비전 귀"));
+        add("block.alchemia.arcane_door", pick("Arcane Door", "비전 문"));
+        add("block.alchemia.arcane_pressure_plate", pick("Arcane Pressure Plate", "비전 압력판"));
+        add("block.alchemia.warded_glass", pick("Warded Glass", "결계 유리"));
+        add("item.alchemia.iron_arcane_key", pick("Iron Arcane Key", "비전 철 열쇠"));
+        add("item.alchemia.gold_arcane_key", pick("Gold Arcane Key", "비전 금 열쇠"));
+        add("item.alchemia.arcane_key.grants", pick("Lets its holder through the", "이 열쇠로 들어갈 수 있는 곳:"));
+        add("item.alchemia.arcane_key.door", pick("arcane door at", "비전 문 위치"));
+        add("item.alchemia.arcane_key.plate", pick("arcane pressure plate at", "비전 압력판 위치"));
+        add("item.alchemia.arcane_key.at", pick("x %s, z %s, y %s", "x %s, z %s, y %s"));
+        add("message.alchemia.key.cut_door", pick("The key now answers to this arcane door.",
+                "열쇠가 이 비전 문에 이어졌다."));
+        add("message.alchemia.key.cut_plate", pick("The key now answers to this arcane pressure plate.",
+                "열쇠가 이 비전 압력판에 이어졌다."));
+        add("message.alchemia.key.used_door", pick("This door will open for you now.", "이제 이 문이 당신에게 열린다."));
+        add("message.alchemia.key.used_door.gold", pick(" You may let others in, too.",
+                " 다른 이를 들일 수도 있다."));
+        add("message.alchemia.key.used_plate", pick("This plate now takes you for one of its own.",
+                "이제 이 압력판이 당신을 제 사람으로 여긴다."));
+        add("message.alchemia.key.used_plate.gold", pick(" You may let others in and change how it triggers, too.",
+                " 다른 이를 들이고 눌리는 방식을 바꿀 수도 있다."));
+        add("message.alchemia.key.elsewhere", pick("This key belongs to something else.",
+                "이 열쇠는 다른 것에 이어져 있다."));
+        add("message.alchemia.key.already", pick("You are already let in.", "이미 들어갈 수 있다."));
+        add("message.alchemia.door_refuses", pick("The door will not move.", "문이 꿈쩍도 하지 않는다."));
+        add("message.alchemia.plate_setting.0", pick("It now triggers on everything.", "이제 무엇에나 눌린다."));
+        add("message.alchemia.plate_setting.1", pick("It now triggers on everything but you.",
+                "이제 당신만 빼고 무엇에나 눌린다."));
+        add("message.alchemia.plate_setting.2", pick("It now triggers on you alone.", "이제 당신에게만 눌린다."));
+        add("message.alchemia.warded_pearl", pick("A warded thing nearby tears the ender pearl apart.",
+                "가까이 있는 결계가 엔더 진주를 찢어 버린다."));
         add("block.alchemia.barrier_stone", pick("Barrier Stone", "장벽석"));
         add("block.alchemia.travel_stone", pick("Paving Stone of Travel", "여행의 포석"));
         add("block.alchemia.warding_aura", pick("Warding Aura", "보호 오라"));

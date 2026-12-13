@@ -1511,6 +1511,15 @@ python tools/remap_tiny.py legacymappings/mappings tc4/decompiled/thaumcraft tc4
 - [x] **짧은 정리** (2026-12-13)
   - Void Seed 도가니 레시피는 TC4대로 `void_metal`이 연다. 레시피 그림은 그대로 `eldritch_minor` 페이지에 실린다.
   - TC5 걷어내기 때 함께 지워졌던 이름 80개를 되살렸다: TC4 몹(오염 동물, 페크, 엘드리치 수호자·감시자·구조체, 진홍 교단)과 소환 알, Crimson Cult 갑옷·Crimson Blade·Crimson Rites, Zombie Brain, Gold Coin, Tainted Goo, Taint Tendril, Eldritch Eye, Sapping·Shock 블록 등. 이름은 TC4 lang과 대조해 Energy Orb, Crimson Portal, Ethereal Essence로 맞췄다.
+- [x] **Warded Arcana** (2026-12-13)
+  - 연구 `warded_arcana`(TC4 WARDEDARCANA, 공예 −5,−4, 복잡도 2, instrumentum 6·cognitio 3·machina 3·tutamen 3, 부모 thaumium)와 비전 레시피 다섯: Arcane Door, Iron/Gold Arcane Key(둘씩), Arcane Pressure Plate, Warded Glass(여덟). 재료와 상은 TC4 `ConfigRecipes` 그대로. TC4 `Config.wardedStone`은 늘 켜진 것으로 본다.
+  - 주인 블록 엔티티 하나(`owned`)가 문 두 칸·압력판·유리의 주인과 출입 목록을 든다. TC4는 이름에 "0"/"1"을 붙여 철·금 열쇠를 구분했고, 우리는 UUID와 금 여부로 든다.
+  - 셋 다 부서지지 않고(경도 −1, 폭발 저항 999, 폭발에도 그대로, 엔티티가 못 부숨, 피스톤이 못 밂), 드롭이 없다. 주인이 지팡이로 우클릭하면 그대로 아이템이 되어 나온다(문은 두 칸 다).
+  - 문: 주인과 열쇠로 들어온 사람만 연다. 아니면 "문이 꿈쩍도 하지 않는다"와 `doorfail`. 레드스톤은 듣지 않는다. 옆(수평 넷)에 문 주인·출입자 소유의 압력판이 눌리면 열리고, 떼면 닫힌다. TC4는 문 사람 이름을 판의 접두 붙은 목록에서도 찾았는데 맞을 수 없어 판 주인만 본다.
+  - 압력판: 설정 0 무엇에나, 1 제 사람만 빼고, 2 제 사람(플레이어)만. 주인이나 금 열쇠 출입자가 우클릭해 돌린다. 감지 상자 1/8 들여 높이 1/4, 눌리면 20틱마다 다시 본다. 약한 신호 15, 강한 신호는 위쪽만. 받침 없이 떠 있어도 된다(TC4). 그림은 설정마다 `applate1~3`.
+  - 열쇠: 빈 열쇠를 주인(철은 금 출입자도)이 대면 그 자리(문은 아래 칸)에 이어진 열쇠가 나온다. 이어진 열쇠를 다른 사람이 대면 출입 목록에 들고 열쇠는 사라진다(금이면 남에게 철 열쇠를 깎아 주고 판 설정을 바꿀 수 있다). 이어진 열쇠는 반짝이고 툴팁에 위치를 보인다.
+  - 유리: `warded_glass_1~47` 연결 그림을 TC4 이웃 8칸 비트와 `connectedTextureRefByID` 표로 면마다 고른다. 맞닿은 면은 그리지 않는다. 때리면 TC4 `FXBlockWard`처럼 맞은 면에 `hemis0~15` 파문이 번진다.
+  - 결계 블록 ±5칸 안에 나타난 엔더 진주는 사라지고 던진 사람에게 알린다(TC4 `EventHandlerEntity`).
 - [ ] **2단계: 빈 것 채우기**
   - TC5 JSON 블록 모양을 쓰던 블록(Research Table, Arcane Workbench, Crucible, 받침대, 양초, 램프, Arcane Ear, Focal Manipulator, Infernal Furnace, Mnemonic Matrix, 탁자 등): TC4 렌더러·블록 그림(`lamp_side/top`, `arcaneear*`, `crucible1~6`, `pipe_*`, `pedestal_*`, `metalbase` …)을 보고 우리 JSON을 새로 짓는다.
   - TC4가 코드로 그리던 것: 밸브 고리(밸브 그림을 두께 있게, 지금은 막대만 그린다), Research Table 몸체(TC4는 두 칸짜리라 지금은 잉크병·두루마리만), 완드·지팡이·관·결정 메시.

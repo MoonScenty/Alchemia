@@ -177,6 +177,9 @@ public class ModResearchProvider {
         r("sin_stone", at, ModItems.SINISTER_STONE.get(), 6, 2, 1, ModAspects.SENSES, 3, ModAspects.DARKNESS, 3,
                 ModAspects.ELDRITCH, 3, ModAspects.AURA, 3).concealed().parents("goggles").warp(2)
                 .recipes("sinister_stone").in(c);
+        r("warded_arcana", at, ModBlocks.ARCANE_DOOR.get(), -5, -4, 2, ModAspects.TOOL, 6, ModAspects.MIND, 3,
+                ModAspects.MECHANISM, 3, ModAspects.ARMOR, 3).parents("thaumium").recipes("arcane_door",
+                "iron_arcane_key", "gold_arcane_key", "arcane_pressure_plate", "warded_glass").in(c);
         r("levitator", at, ModBlocks.LEVITATOR.get(), -3, -3, 1, ModAspects.MOTION, 3, ModAspects.FLIGHT, 3,
                 ModAspects.AIR, 3).concealed().parents("nitor").recipes("levitator").in(c);
         r("infernal_furnace", at, null, -4, -1, 2, ModAspects.FIRE, 6, ModAspects.METAL, 3, ModAspects.CRAFT, 3,
