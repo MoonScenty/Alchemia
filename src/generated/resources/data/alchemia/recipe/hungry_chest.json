@@ -19,8 +19,8 @@
     "id": "alchemia:hungry_chest"
   },
   "vis": {
-    "alchemia:aer": 15,
-    "alchemia:ordo": 15,
-    "alchemia:perditio": 15
+    "alchemia:aer": 5,
+    "alchemia:ordo": 3,
+    "alchemia:perditio": 3
   }
 }

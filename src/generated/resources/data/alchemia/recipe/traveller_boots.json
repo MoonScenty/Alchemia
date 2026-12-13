@@ -4,7 +4,7 @@
     "item": "minecraft:leather_boots"
   },
   "essentia": {
-    "alchemia:motus": 25,
+    "alchemia:iter": 25,
     "alchemia:volatus": 25
   },
   "instability": 1,

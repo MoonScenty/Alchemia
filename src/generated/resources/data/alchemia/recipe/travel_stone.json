@@ -21,7 +21,7 @@
     "id": "alchemia:travel_stone"
   },
   "vis": {
-    "alchemia:aer": 50,
-    "alchemia:terra": 50
+    "alchemia:aer": 10,
+    "alchemia:terra": 10
   }
 }

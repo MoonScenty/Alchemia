@@ -1,8 +1,7 @@
 {
   "type": "alchemia:crucible",
   "aspects": {
-    "alchemia:metallum": 7,
-    "alchemia:vitium": 1
+    "alchemia:metallum": 8
   },
   "catalyst": {
     "item": "alchemia:void_seed"

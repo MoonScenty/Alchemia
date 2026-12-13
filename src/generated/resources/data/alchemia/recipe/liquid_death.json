@@ -3,7 +3,7 @@
   "aspects": {
     "alchemia:mortuus": 32,
     "alchemia:perditio": 32,
-    "alchemia:vitreus": 32
+    "alchemia:venenum": 32
   },
   "catalyst": {
     "item": "minecraft:bucket"

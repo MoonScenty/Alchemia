@@ -21,7 +21,7 @@
     "id": "alchemia:barrier_stone"
   },
   "vis": {
-    "alchemia:ignis": 50,
-    "alchemia:ordo": 50
+    "alchemia:ignis": 10,
+    "alchemia:ordo": 10
   }
 }

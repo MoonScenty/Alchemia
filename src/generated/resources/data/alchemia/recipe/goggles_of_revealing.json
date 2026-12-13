@@ -22,11 +22,11 @@
     "id": "alchemia:goggles_of_revealing"
   },
   "vis": {
-    "alchemia:aer": 25,
-    "alchemia:aqua": 25,
-    "alchemia:ignis": 25,
-    "alchemia:ordo": 25,
-    "alchemia:perditio": 25,
-    "alchemia:terra": 25
+    "alchemia:aer": 5,
+    "alchemia:aqua": 5,
+    "alchemia:ignis": 5,
+    "alchemia:ordo": 3,
+    "alchemia:perditio": 3,
+    "alchemia:terra": 5
   }
 }

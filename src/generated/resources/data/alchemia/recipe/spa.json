@@ -28,8 +28,8 @@
     "id": "alchemia:spa"
   },
   "vis": {
-    "alchemia:aqua": 25,
-    "alchemia:ordo": 15,
-    "alchemia:terra": 15
+    "alchemia:aqua": 16,
+    "alchemia:ordo": 8,
+    "alchemia:terra": 4
   }
 }

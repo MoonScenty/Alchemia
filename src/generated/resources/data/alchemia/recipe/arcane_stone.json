@@ -19,7 +19,7 @@
     "id": "alchemia:arcane_stone"
   },
   "vis": {
-    "alchemia:ignis": 5,
-    "alchemia:terra": 5
+    "alchemia:ignis": 1,
+    "alchemia:terra": 1
   }
 }

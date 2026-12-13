@@ -22,8 +22,8 @@
     "id": "alchemia:focus_shock"
   },
   "vis": {
-    "alchemia:aer": 75,
-    "alchemia:ordo": 75,
-    "alchemia:perditio": 50
+    "alchemia:aer": 10,
+    "alchemia:ordo": 10,
+    "alchemia:perditio": 10
   }
 }

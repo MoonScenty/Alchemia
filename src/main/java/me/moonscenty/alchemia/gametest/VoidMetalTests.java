@@ -50,7 +50,7 @@ public class VoidMetalTests {
     @GameTest(template = TEMPLATE)
     public static void aVoidSeedSetsAsMetal(GameTestHelper helper) {
         CrucibleRecipe recipe = recipe(helper, "void_ingot");
-        AspectList water = AspectList.of(ModAspects.METAL, 7).add(ModAspects.TAINT, 1);
+        AspectList water = AspectList.of(ModAspects.METAL, 8);
 
         CrucibleInput ready = new CrucibleInput(new ItemStack(ModItems.VOID_SEED.get()), water);
         helper.assertTrue(recipe.matches(ready, helper.getLevel()), "the water was right");
@@ -59,7 +59,7 @@ public class VoidMetalTests {
 
         CrucibleInput clean = new CrucibleInput(new ItemStack(ModItems.VOID_SEED.get()),
                 AspectList.of(ModAspects.METAL, 7));
-        helper.assertTrue(!recipe.matches(clean, helper.getLevel()), "clean water sets nothing");
+        helper.assertTrue(!recipe.matches(clean, helper.getLevel()), "too little metallum sets nothing");
         helper.succeed();
     }
 

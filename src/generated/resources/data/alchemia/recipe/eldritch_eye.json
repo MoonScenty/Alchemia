@@ -5,7 +5,7 @@
   },
   "essentia": {
     "alchemia:alienis": 64,
-    "alchemia:motus": 16,
+    "alchemia:iter": 16,
     "alchemia:tenebrae": 16,
     "alchemia:vacuos": 16
   },

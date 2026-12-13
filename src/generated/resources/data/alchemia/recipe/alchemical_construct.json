@@ -25,7 +25,7 @@
     "id": "alchemia:alchemical_construct"
   },
   "vis": {
-    "alchemia:aqua": 50,
-    "alchemia:ordo": 50
+    "alchemia:aqua": 5,
+    "alchemia:ordo": 5
   }
 }

@@ -22,7 +22,7 @@
     "id": "alchemia:bone_bow"
   },
   "vis": {
-    "alchemia:aer": 50,
-    "alchemia:perditio": 100
+    "alchemia:aer": 16,
+    "alchemia:perditio": 32
   }
 }

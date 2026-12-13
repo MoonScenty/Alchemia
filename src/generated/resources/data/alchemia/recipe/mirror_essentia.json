@@ -5,7 +5,7 @@
   },
   "essentia": {
     "alchemia:aqua": 8,
-    "alchemia:motus": 8,
+    "alchemia:iter": 8,
     "alchemia:permutatio": 8
   },
   "instability": 2,

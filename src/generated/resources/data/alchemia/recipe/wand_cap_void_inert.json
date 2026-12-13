@@ -15,9 +15,9 @@
     "id": "alchemia:wand_cap_void_inert"
   },
   "vis": {
-    "alchemia:aer": 72,
-    "alchemia:ignis": 72,
-    "alchemia:ordo": 72,
-    "alchemia:perditio": 72
+    "alchemia:aer": 18,
+    "alchemia:ignis": 18,
+    "alchemia:ordo": 27,
+    "alchemia:perditio": 27
   }
 }

@@ -5,7 +5,7 @@
   },
   "essentia": {
     "alchemia:instrumentum": 16,
-    "alchemia:motus": 16
+    "alchemia:iter": 16
   },
   "instability": 5,
   "research": "alchemia:mirror_hand",

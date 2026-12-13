@@ -22,8 +22,8 @@
     "id": "alchemia:focus_frost"
   },
   "vis": {
-    "alchemia:aqua": 75,
-    "alchemia:ordo": 75,
-    "alchemia:perditio": 50
+    "alchemia:aqua": 10,
+    "alchemia:ordo": 10,
+    "alchemia:perditio": 10
   }
 }

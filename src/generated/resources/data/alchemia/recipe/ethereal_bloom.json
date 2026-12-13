@@ -2,9 +2,9 @@
   "type": "alchemia:crucible",
   "aspects": {
     "alchemia:herba": 16,
-    "alchemia:lux": 8,
-    "alchemia:victus": 16,
-    "alchemia:vitium": 16
+    "alchemia:praecantatio": 16,
+    "alchemia:sano": 16,
+    "alchemia:vitium": 8
   },
   "catalyst": {
     "item": "alchemia:shimmerleaf"

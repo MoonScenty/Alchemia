@@ -25,7 +25,7 @@
     "id": "alchemia:bellows"
   },
   "vis": {
-    "alchemia:aer": 25,
-    "alchemia:ordo": 10
+    "alchemia:aer": 10,
+    "alchemia:ordo": 5
   }
 }

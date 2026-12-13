@@ -14,7 +14,7 @@
     "id": "alchemia:mirrored_glass"
   },
   "vis": {
-    "alchemia:ignis": 25,
-    "alchemia:terra": 25
+    "alchemia:ignis": 10,
+    "alchemia:terra": 10
   }
 }

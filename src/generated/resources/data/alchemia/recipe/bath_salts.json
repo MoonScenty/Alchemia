@@ -1,10 +1,10 @@
 {
   "type": "alchemia:crucible",
   "aspects": {
-    "alchemia:aer": 6,
+    "alchemia:auram": 6,
     "alchemia:cognitio": 6,
     "alchemia:ordo": 6,
-    "alchemia:victus": 6
+    "alchemia:sano": 6
   },
   "catalyst": {
     "item": "alchemia:salis_mundus"

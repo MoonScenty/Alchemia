@@ -28,8 +28,8 @@
     "id": "alchemia:node_stabilizer"
   },
   "vis": {
-    "alchemia:aqua": 25,
-    "alchemia:ordo": 50,
-    "alchemia:terra": 25
+    "alchemia:aqua": 32,
+    "alchemia:ordo": 32,
+    "alchemia:terra": 32
   }
 }

@@ -15,8 +15,8 @@
     "id": "alchemia:wand_cap_thaumium_inert"
   },
   "vis": {
-    "alchemia:aer": 48,
-    "alchemia:ignis": 48,
-    "alchemia:ordo": 48
+    "alchemia:aer": 6,
+    "alchemia:ignis": 6,
+    "alchemia:ordo": 6
   }
 }

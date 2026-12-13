@@ -5,7 +5,8 @@
   },
   "essentia": {
     "alchemia:auram": 24,
-    "alchemia:potentia": 128,
+    "alchemia:potentia": 64,
+    "alchemia:praecantatio": 64,
     "alchemia:vacuos": 24
   },
   "instability": 6,

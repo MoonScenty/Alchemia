@@ -201,7 +201,7 @@ public class AspectTests {
         AspectList ingot = Aspects.of(new ItemStack(ModItems.THAUMIUM_INGOT.get()));
         Alchemia.LOGGER.info("thaumium ingot reads as {}", ingot);
         helper.assertTrue(ingot.get(ModAspects.METAL) > 0, "it is still metal, was " + ingot);
-        helper.assertTrue(ingot.get(ModAspects.ORDER) > 0, "with the ordo it was steeped in, was " + ingot);
+        helper.assertTrue(ingot.get(ModAspects.MAGIC) > 0, "with the praecantatio it was steeped in, was " + ingot);
         helper.succeed();
     }
 
@@ -209,7 +209,7 @@ public class AspectTests {
     public static void whatWasInfusedIntoItCounts(GameTestHelper helper) {
         AspectList rod = Aspects.of(new ItemStack(ModItems.WAND_RODS.get("obsidian").get()));
         Alchemia.LOGGER.info("obsidian rod reads as {}", rod);
-        helper.assertTrue(rod.get(ModAspects.ENERGY) > 0, "an infused rod carries the potentia it drank, was " + rod);
+        helper.assertTrue(rod.get(ModAspects.MAGIC) > 0, "an infused rod carries the praecantatio it drank, was " + rod);
         helper.assertTrue(rod.get(ModAspects.DARKNESS) > 0, "and the tenebrae, was " + rod);
 
         AspectList stone = Aspects.of(new ItemStack(net.minecraft.world.item.Items.OBSIDIAN));

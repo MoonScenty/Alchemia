@@ -5,9 +5,8 @@
   },
   "essentia": {
     "alchemia:herba": 16,
-    "alchemia:instrumentum": 8,
     "alchemia:lux": 8,
-    "alchemia:victus": 8
+    "alchemia:victus": 16
   },
   "instability": 4,
   "research": "alchemia:lamp_growth",

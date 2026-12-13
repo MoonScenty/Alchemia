@@ -28,7 +28,7 @@
     "id": "alchemia:levitator"
   },
   "vis": {
-    "alchemia:aer": 20,
-    "alchemia:terra": 15
+    "alchemia:aer": 10,
+    "alchemia:terra": 5
   }
 }

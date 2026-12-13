@@ -22,8 +22,8 @@
     "id": "alchemia:focus_trade"
   },
   "vis": {
-    "alchemia:ordo": 75,
-    "alchemia:perditio": 75,
-    "alchemia:terra": 50
+    "alchemia:ordo": 15,
+    "alchemia:perditio": 15,
+    "alchemia:terra": 10
   }
 }

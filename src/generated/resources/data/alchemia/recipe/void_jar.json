@@ -22,7 +22,7 @@
     "id": "alchemia:void_jar"
   },
   "vis": {
-    "alchemia:aqua": 25,
-    "alchemia:perditio": 25
+    "alchemia:aqua": 5,
+    "alchemia:perditio": 15
   }
 }

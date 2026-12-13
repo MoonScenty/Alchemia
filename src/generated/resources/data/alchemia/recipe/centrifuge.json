@@ -25,8 +25,8 @@
     "id": "alchemia:centrifuge"
   },
   "vis": {
-    "alchemia:aqua": 100,
-    "alchemia:ordo": 100,
-    "alchemia:perditio": 100
+    "alchemia:aqua": 5,
+    "alchemia:ordo": 5,
+    "alchemia:perditio": 5
   }
 }

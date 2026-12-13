@@ -15,8 +15,8 @@
     "id": "alchemia:wand_cap_gold"
   },
   "vis": {
-    "alchemia:aer": 24,
-    "alchemia:ignis": 24,
-    "alchemia:ordo": 24
+    "alchemia:aer": 3,
+    "alchemia:ignis": 3,
+    "alchemia:ordo": 3
   }
 }

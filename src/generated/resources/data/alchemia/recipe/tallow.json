@@ -1,7 +1,7 @@
 {
   "type": "alchemia:crucible",
   "aspects": {
-    "alchemia:ignis": 1
+    "alchemia:praecantatio": 2
   },
   "catalyst": {
     "item": "minecraft:rotten_flesh"

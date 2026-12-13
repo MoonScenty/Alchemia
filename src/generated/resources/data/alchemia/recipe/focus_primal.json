@@ -22,11 +22,11 @@
     "id": "alchemia:focus_primal"
   },
   "vis": {
-    "alchemia:aer": 150,
-    "alchemia:aqua": 150,
-    "alchemia:ignis": 150,
-    "alchemia:ordo": 150,
-    "alchemia:perditio": 150,
-    "alchemia:terra": 150
+    "alchemia:aer": 25,
+    "alchemia:aqua": 25,
+    "alchemia:ignis": 25,
+    "alchemia:ordo": 25,
+    "alchemia:perditio": 25,
+    "alchemia:terra": 25
   }
 }

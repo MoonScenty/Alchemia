@@ -25,7 +25,7 @@
     "id": "alchemia:alembic"
   },
   "vis": {
-    "alchemia:aer": 15,
-    "alchemia:aqua": 25
+    "alchemia:aer": 5,
+    "alchemia:aqua": 5
   }
 }

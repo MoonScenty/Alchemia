@@ -22,7 +22,7 @@
     "id": "alchemia:essentia_smelter"
   },
   "vis": {
-    "alchemia:aqua": 25,
-    "alchemia:ignis": 25
+    "alchemia:aqua": 5,
+    "alchemia:ignis": 5
   }
 }

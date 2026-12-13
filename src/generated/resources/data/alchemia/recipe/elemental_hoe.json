@@ -5,8 +5,8 @@
   },
   "essentia": {
     "alchemia:herba": 8,
-    "alchemia:ordo": 8,
-    "alchemia:perditio": 8
+    "alchemia:meto": 8,
+    "alchemia:terra": 8
   },
   "instability": 1,
   "research": "alchemia:elemental_hoe",

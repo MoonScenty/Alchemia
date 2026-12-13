@@ -25,7 +25,9 @@
     "id": "alchemia:arcane_lamp"
   },
   "vis": {
-    "alchemia:aer": 25,
-    "alchemia:ignis": 25
+    "alchemia:aer": 8,
+    "alchemia:aqua": 4,
+    "alchemia:ignis": 8,
+    "alchemia:perditio": 4
   }
 }

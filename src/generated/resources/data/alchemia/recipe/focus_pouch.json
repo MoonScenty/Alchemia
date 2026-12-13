@@ -22,8 +22,8 @@
     "id": "alchemia:focus_pouch"
   },
   "vis": {
-    "alchemia:ordo": 25,
-    "alchemia:perditio": 25,
-    "alchemia:terra": 25
+    "alchemia:ordo": 10,
+    "alchemia:perditio": 10,
+    "alchemia:terra": 10
   }
 }

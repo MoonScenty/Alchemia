@@ -22,8 +22,8 @@
     "id": "alchemia:focus_excavation"
   },
   "vis": {
-    "alchemia:ordo": 50,
-    "alchemia:perditio": 75,
-    "alchemia:terra": 75
+    "alchemia:ordo": 5,
+    "alchemia:perditio": 5,
+    "alchemia:terra": 20
   }
 }

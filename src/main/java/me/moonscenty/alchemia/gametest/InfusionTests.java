@@ -88,7 +88,7 @@ public class InfusionTests {
                 new ItemStack(ModItems.SHARDS.get(me.moonscenty.alchemia.block.CrystalType.EARTH).get()));
 
         jar(helper, MATRIX.offset(0, -2, 3), ModAspects.EARTH, 16);
-        jar(helper, MATRIX.offset(0, -2, -3), ModAspects.ENERGY, 16);
+        jar(helper, MATRIX.offset(0, -2, -3), ModAspects.MAGIC, 16);
         jar(helper, MATRIX.offset(3, -2, 3), ModAspects.DARKNESS, 16);
         return (InfusionMatrixBlockEntity) helper.getLevel().getBlockEntity(helper.absolutePos(MATRIX));
     }
@@ -272,7 +272,7 @@ public class InfusionTests {
         AspectList before = matrix.owed();
 
         jar(helper, MATRIX.offset(0, -2, 3), ModAspects.EARTH, 16);
-        jar(helper, MATRIX.offset(0, -2, -3), ModAspects.ENERGY, 16);
+        jar(helper, MATRIX.offset(0, -2, -3), ModAspects.MAGIC, 16);
         jar(helper, MATRIX.offset(3, -2, 3), ModAspects.DARKNESS, 16);
         run(helper, matrix, 2);
         helper.assertValueEqual(matrix.owed().total(), before.total(),

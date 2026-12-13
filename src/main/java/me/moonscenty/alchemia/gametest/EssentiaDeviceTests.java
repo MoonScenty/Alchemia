@@ -90,7 +90,7 @@ public class EssentiaDeviceTests {
         for (int tick = 0; tick < 200; tick++) {
             me.moonscenty.alchemia.block.entity.ThaumatoriumBlockEntity.serverTick(helper.getLevel(), at,
                     helper.getLevel().getBlockState(at), it);
-            for (var aspect : java.util.List.of(ModAspects.ORDER, ModAspects.EARTH)) {
+            for (var aspect : java.util.List.of(ModAspects.MAGIC)) {
                 if (it.wants(aspect)) {
                     it.accept(aspect);
                 }

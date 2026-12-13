@@ -6,8 +6,8 @@
   "essentia": {
     "alchemia:machina": 32,
     "alchemia:motus": 16,
+    "alchemia:perfodio": 32,
     "alchemia:potentia": 16,
-    "alchemia:terra": 32,
     "alchemia:vacuos": 16
   },
   "instability": 4,

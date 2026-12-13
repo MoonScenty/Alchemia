@@ -17,7 +17,7 @@
     "id": "alchemia:filter"
   },
   "vis": {
-    "alchemia:aqua": 15,
-    "alchemia:ordo": 15
+    "alchemia:aqua": 5,
+    "alchemia:ordo": 5
   }
 }

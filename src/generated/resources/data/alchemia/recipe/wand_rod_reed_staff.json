@@ -19,7 +19,6 @@
     "id": "alchemia:wand_rod_reed_staff"
   },
   "vis": {
-    "alchemia:aer": 56,
-    "alchemia:ordo": 56
+    "alchemia:ordo": 14
   }
 }

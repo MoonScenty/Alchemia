@@ -31,11 +31,11 @@
     "id": "alchemia:focal_manipulator"
   },
   "vis": {
-    "alchemia:aer": 150,
-    "alchemia:aqua": 150,
-    "alchemia:ignis": 150,
-    "alchemia:ordo": 150,
-    "alchemia:perditio": 150,
-    "alchemia:terra": 150
+    "alchemia:aer": 32,
+    "alchemia:aqua": 32,
+    "alchemia:ignis": 32,
+    "alchemia:ordo": 32,
+    "alchemia:perditio": 32,
+    "alchemia:terra": 32
   }
 }

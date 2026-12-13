@@ -19,7 +19,6 @@
     "id": "alchemia:wand_rod_ice_staff"
   },
   "vis": {
-    "alchemia:aqua": 56,
-    "alchemia:ordo": 56
+    "alchemia:ordo": 14
   }
 }

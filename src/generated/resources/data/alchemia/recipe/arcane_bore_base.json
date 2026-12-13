@@ -22,7 +22,7 @@
     "id": "alchemia:arcane_bore_base"
   },
   "vis": {
-    "alchemia:aer": 100,
-    "alchemia:ordo": 100
+    "alchemia:aer": 10,
+    "alchemia:ordo": 10
   }
 }

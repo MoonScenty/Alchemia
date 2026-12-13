@@ -1,7 +1,7 @@
 {
   "type": "alchemia:crucible",
   "aspects": {
-    "alchemia:aqua": 8,
+    "alchemia:praecantatio": 8,
     "alchemia:vitium": 8
   },
   "catalyst": {

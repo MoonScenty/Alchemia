@@ -19,7 +19,6 @@
     "id": "alchemia:wand_rod_blaze_staff"
   },
   "vis": {
-    "alchemia:ignis": 56,
-    "alchemia:ordo": 56
+    "alchemia:ordo": 14
   }
 }

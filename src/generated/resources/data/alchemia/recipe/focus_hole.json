@@ -5,7 +5,7 @@
   },
   "essentia": {
     "alchemia:alienis": 10,
-    "alchemia:motus": 25,
+    "alchemia:iter": 25,
     "alchemia:perditio": 25,
     "alchemia:permutatio": 10
   },

@@ -25,7 +25,7 @@
     "id": "alchemia:tube_buffer"
   },
   "vis": {
-    "alchemia:aqua": 25,
-    "alchemia:ordo": 25
+    "alchemia:aqua": 5,
+    "alchemia:ordo": 5
   }
 }

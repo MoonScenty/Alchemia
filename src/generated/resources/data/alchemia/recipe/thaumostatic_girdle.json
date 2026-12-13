@@ -5,7 +5,7 @@
   },
   "essentia": {
     "alchemia:aer": 32,
-    "alchemia:motus": 16,
+    "alchemia:iter": 16,
     "alchemia:potentia": 32,
     "alchemia:volatus": 16
   },
