@@ -1426,7 +1426,7 @@ python tools/remap_tiny.py legacymappings/mappings tc4/decompiled/thaumcraft tc4
   - [x] TC5 오염: Taint Cloud와 플럭스 비, Flux Lightning, Degraded Taint Dust·Swollen Taint·Taint Geyser·Taintwood Log·Tainted Rock·Ambient Grass, Flux Crystal·Flux Shard, Tainted Rabbit. 굶은 Taint Soil은 TC4대로 흙, Taint Crust는 Flux Goo가 된다.
   - [x] 그 밖의 TC5 것: Fancy Amulet/Belt/Ring, Verdant Heart Band, 포커스 Builder·Grappler·Vis Shard와 그 발사체·업그레이드(Persistent, Sticky), Morphic Resonator, Mutton/Rabbit Nugget, Lesser Crimson Portal(월드 생성·뒤틀림 사건·Outer Lands 방), 결정 재배(Crystal Farmer).
   - 남긴 것 중 TC5 재료를 쓰던 레시피는 TC4 재료로 바꿨다: Focal Manipulator, Levitator, Arcane Ear, Spa, Essentia Smelter, Arcane Bore와 받침, Centrifuge, Crystallizer, Alembic, Void Robes, Fortress Ring, Thaumostatic Harness, Sanity Checker, Goggles, Arcane Pedestal, Mnemonic Matrix(Zombie Brain). Mundane Amulet/Ring/Belt는 TC4 재료(금)로 둔다. ~~상 비용은 아직 TC5 값이다.~~ → 아래 "레시피 상 비용을 TC4로".
-  - 걷어내며 빈 TC4 자리(2단계에서 채운다): Focus of Warding, 구리·은 완드 마개, Shard 여섯으로 Crystal Cluster 만드는 레시피(연구 ORE), Advanced Alchemical Furnace(연구 ADVALCHEMYFURNACE — 그때까지 Advanced Alchemical Construct는 레시피가 없다), Node in a Jar(연구 NODEPRESERVE — 그때까지 Node Stabilizer는 부모가 없다), 뒤틀림 사건 81~84의 연구 주기, Outer Lands 미로(지금은 TC5식 방 배치에서 TC5 것만 뺐다).
+  - 걷어내며 빈 TC4 자리(2단계에서 채운다): Focus of Warding, 구리·은 완드 마개, Shard 여섯으로 Crystal Cluster 만드는 레시피(연구 ORE), ~~Advanced Alchemical Furnace(연구 ADVALCHEMYFURNACE — 그때까지 Advanced Alchemical Construct는 레시피가 없다)~~ → 2026-12-13 넣음, Node in a Jar(연구 NODEPRESERVE — 그때까지 Node Stabilizer는 부모가 없다), 뒤틀림 사건 81~84의 연구 주기, Outer Lands 미로(지금은 TC5식 방 배치에서 TC5 것만 뺐다).
   - ~~TC4에 있지만 TC5 방식으로 짜여 있어 지우지 않고 TC4 방식으로 바꿀 체계(2단계): 청크 오라의 비스·플럭스.~~ → "청크 오라 걷어내기"로 지웠다.
   - 원본 둘 다에 없는 1.21용 적응은 그대로 두고 따로 정한다: 심층암 광석, Raw Cinnabar, Node Placer.
 - [x] **상 목록을 TC4로** (2026-12-13)
@@ -1471,7 +1471,7 @@ python tools/remap_tiny.py legacymappings/mappings tc4/decompiled/thaumcraft tc4
   - 끌어쓸 때 노드에서 끌어쓰는 쪽으로 반짝이가 날아간다(같은 자리 0.5~0.6초에 한 번). 중계기 사이 빔은 평소 흐리고(고글이면 진함) 흐를 때 그 상 색으로 번쩍인다.
   - 플럭스 기체: 위로 오르는 유한 기체(12틱마다). 닿으면 1/10로 Flux Flu(1200틱) 또는 멀미를 주고 한 칸 줄어든다.
   - 연구 `vis_power`·`vis_charge_relay`와 레시피(Node Transducer·Vis Relay ×2·Vis Charge Relay)는 TC4 값 그대로다.
-  - 아직 없는 것: Flux Scrubber, Advanced Alchemical Furnace. Vis Exhaustion은 지금 TC5 이름인 Flux Flu로 둔다.
+  - ~~아직 없는 것: Flux Scrubber, Advanced Alchemical Furnace.~~ → 둘 다 2026-12-13에 넣었다. Vis Exhaustion은 지금 TC5 이름인 Flux Flu로 둔다.
 - [x] **청크 오라 걷어내기** (2026-12-13)
   - TC5 청크 오라(`AuraChunk`·`AuraHandler`·`AuraTicker`·`AuraGeneration`·바이옴 데이터 맵 `alchemia:aura`·`ShardTuning`)를 지웠다. 비스는 노드와 비스 망에서만, 플럭스는 플럭스 구스·기체 블록으로만 있다.
   - 비스 망에서 끄는 장치(센티비스, TC4 값): Infernal Furnace(불 5, 한 점이 한 번 빠르게), Arcane Bore(엔트로피 100을 5로 나눠 빠르기에, 모자라면 받침의 에센시아 한 점이 20), Crystallizer(5틱마다 1 + 흙 최대 20×2), Focal Manipulator(5틱마다 상마다 100까지; 값은 200×2^(단계−1), 단계×8 레벨), Mirror(흔들림이 있으면 질서 1로 양쪽을 1씩 가라앉힘). Levitator는 TC4처럼 아무것도 쓰지 않는다.
@@ -1527,6 +1527,10 @@ python tools/remap_tiny.py legacymappings/mappings tc4/decompiled/thaumcraft tc4
   - Compound Recharge Focus(`wand_ped_foc`, 마법학 −10,−7, 주입): 재충전 받침대 위에 얹으면 복합 상 한 점을 그 안의 원초 상 한 점으로 쪼개 채운다. 우클릭은 아래 받침대로 넘긴다.
   - Wand Focus: Warding(`focus_warding`, 마법학 −2,−4, 주입): 단단한 블록(블록 엔티티 없음)을 결계 블록으로 바꾼다. 결계 블록은 원래 블록의 모양·충돌·빛·소리·그림을 빌리고 부서지지 않는다. 주인이 다시 쓰면 이어진 결계가 풀린다. 비용은 TC4 0.25/0.25/0.1을 정수 비스로 올려 Terra·Ordo·Aqua 1씩(블록마다). 업그레이드는 TC4 순서, architect는 세 축(셋째가 깊이).
   - Node in a Jar(`node_jar`, 기초 −7,4): 노드 둘레 3×3×3 유리와 나무 반 블록 뚜껑을 지팡이로 치면(원초 70씩) 병이 된다. 3/4 확률로 수식이 한 단계 나빠진다. 병 속 노드는 멈추고 노드로 셈하지 않는다. 지팡이로 치면 그 자리에 풀려난다. 병이 줄어드는 TC4 크기 애니메이션은 병이 블록 모델이라 넣지 않았다.
+- [x] **중간 크기 연구 셋** (2026-12-13)
+  - Primordial Node Manipulation(`prim_node`, 엘드리치 0,6, 그림 `r_nodes_2`, 뒤틀림 1): Primordial Pearl을 노드에 쓰면 진주가 사라지고, 복합 상 기준치는 1/2 확률로 1 줄고, 원초 상은 −2~+3(연구가 있으면 −2~+6) 움직이며, 없던 원초가 0~2(연구 0~3)로 새로 생길 수 있다. 수식은 한 단계 나아질 수 있다(fading→pale→없음 1/2, 없음→bright 1/5). 그 뒤 3+0~5(연구 0~3) 세기로 터지고 둘레에 플럭스 33번을 흩는다.
+  - Essentia Reservoir(`essentia_reservoir`, 엘드리치 4,−3, 주입: Essentia Buffer 가운데, 공허 주괴 둘·병 넷): 어떤 상이든 섞어 256까지 담는다. 관은 한 면(놓은 쪽 블록)으로만 닿고, 지팡이로 치면 친 면의 반대쪽(웅크리면 친 면)으로 돌아간다. 손으로는 못 채운다. TC4 흡입 24에 맞춰 병과 다른 저장고에서는 끌어오지 않고, 병은 저장고에서 끌어간다. 비교기는 TC4 식. 부수면 16마다 플럭스 한 칸(폭발 1, 블록은 안 부숨). 몸체는 `reservoir.obj`, 속 상자는 `essentiareservoir` 그림, 액체는 담긴 상 색을 돌아가며 보인다.
+  - Advanced Alchemical Furnace(`adv_alchemy_furnace`, 엘드리치 −2,6): Advanced Alchemical Construct 레시피(비전, 공허 주괴 넷·구조체 넷·Primordial Pearl, Aqua 10·Ordo 30·Terra 10, 넷). TC4 연구 글은 진주가 남는다고 하지만 코드는 소모하므로 소모한다. 가운데 Essentia Smelter, 아래층 둘레 고급 구조체 여덟, 위층 모서리 가운데 구조체·꼭짓점 Arcane Alembic을 놓고 어느 구조체든 지팡이로 치면(Ignis·Aqua·Ordo 50) 화로가 된다. 비스 망에서 5틱마다 Ignis·Perditio·Aqua를 50(센티비스)씩 끌어 열(매번 1 식음)과 두 힘을 500까지 채운다. 위로 떨어진 아이템은 크기 ×2 열과 크기만큼의 두 힘을 내고 녹으며, 다음까지 5+(1−열/500)×100틱 쉰다. 최대 500. 에센시아는 아래층 변 가운데 넷(노즐)에서 바깥쪽으로 관이 뽑는다. 한 칸을 부수면 나머지가 원래 블록으로 돌아가고 부순 칸은 원래 아이템이 된다. 노즐 비교기는 TC4의 연산 순서대로 무엇이 있으면 1. 그림은 `adv_alch_furnace.obj`·`alch_furnace(_on)`·`alch_furnace_tank(_on)`, 거품은 TC4 `FXSlimyBubble`을 옮겼다.
 - [ ] **2단계: 빈 것 채우기**
   - TC5 JSON 블록 모양을 쓰던 블록(Research Table, Arcane Workbench, Crucible, 받침대, 양초, 램프, Arcane Ear, Focal Manipulator, Infernal Furnace, Mnemonic Matrix, 탁자 등): TC4 렌더러·블록 그림(`lamp_side/top`, `arcaneear*`, `crucible1~6`, `pipe_*`, `pedestal_*`, `metalbase` …)을 보고 우리 JSON을 새로 짓는다.
   - TC4가 코드로 그리던 것: 밸브 고리(밸브 그림을 두께 있게, 지금은 막대만 그린다), Research Table 몸체(TC4는 두 칸짜리라 지금은 잉크병·두루마리만), 완드·지팡이·관·결정 메시.

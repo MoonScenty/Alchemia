@@ -1,0 +1,82 @@
+{
+  "type": "minecraft:block",
+  "pools": [
+    {
+      "bonus_rolls": 0.0,
+      "conditions": [
+        {
+          "condition": "minecraft:survives_explosion"
+        }
+      ],
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "conditions": [
+            {
+              "block": "alchemia:advanced_alchemical_furnace",
+              "condition": "minecraft:block_state_property",
+              "properties": {
+                "part": "core"
+              }
+            }
+          ],
+          "name": "alchemia:essentia_smelter"
+        },
+        {
+          "type": "minecraft:item",
+          "conditions": [
+            {
+              "block": "alchemia:advanced_alchemical_furnace",
+              "condition": "minecraft:block_state_property",
+              "properties": {
+                "part": "nozzle"
+              }
+            }
+          ],
+          "name": "alchemia:advanced_alchemical_construct"
+        },
+        {
+          "type": "minecraft:item",
+          "conditions": [
+            {
+              "block": "alchemia:advanced_alchemical_furnace",
+              "condition": "minecraft:block_state_property",
+              "properties": {
+                "part": "top_corner"
+              }
+            }
+          ],
+          "name": "alchemia:alembic"
+        },
+        {
+          "type": "minecraft:item",
+          "conditions": [
+            {
+              "block": "alchemia:advanced_alchemical_furnace",
+              "condition": "minecraft:block_state_property",
+              "properties": {
+                "part": "top_edge"
+              }
+            }
+          ],
+          "name": "alchemia:alchemical_construct"
+        },
+        {
+          "type": "minecraft:item",
+          "conditions": [
+            {
+              "block": "alchemia:advanced_alchemical_furnace",
+              "condition": "minecraft:block_state_property",
+              "properties": {
+                "part": "bottom_corner"
+              }
+            }
+          ],
+          "name": "alchemia:advanced_alchemical_construct"
+        }
+      ],
+      "rolls": 1.0
+    }
+  ],
+  "random_sequence": "alchemia:blocks/advanced_alchemical_furnace"
+}

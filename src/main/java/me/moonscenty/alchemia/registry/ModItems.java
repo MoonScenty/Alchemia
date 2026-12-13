@@ -212,8 +212,9 @@ public class ModItems {
     public static final DeferredItem<me.moonscenty.alchemia.block.BannerItem> CRIMSON_BANNER = ITEMS.register(
             "crimson_banner", () -> new me.moonscenty.alchemia.block.BannerItem(new Item.Properties().stacksTo(16),
                     true));
-    public static final DeferredItem<Item> PRIMORDIAL_PEARL = ITEMS.register("primordial_pearl",
-            () -> new Item(new Item.Properties().fireResistant()));
+    public static final DeferredItem<me.moonscenty.alchemia.item.PrimordialPearlItem> PRIMORDIAL_PEARL =
+            ITEMS.register("primordial_pearl", () -> new me.moonscenty.alchemia.item.PrimordialPearlItem(
+                    new Item.Properties().fireResistant()));
     public static final DeferredItem<me.moonscenty.alchemia.item.LootBagItem> LOOT_BAG_COMMON = ITEMS.register(
             "loot_bag_common", () -> new me.moonscenty.alchemia.item.LootBagItem(new Item.Properties().stacksTo(16), 0));
     public static final DeferredItem<me.moonscenty.alchemia.item.LootBagItem> LOOT_BAG_UNCOMMON = ITEMS.register(

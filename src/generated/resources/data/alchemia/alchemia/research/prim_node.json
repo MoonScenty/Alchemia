@@ -1,0 +1,24 @@
+{
+  "category": "alchemia:eldritch",
+  "column": 0,
+  "icon": "minecraft:air",
+  "pages": [
+    {
+      "type": "text",
+      "key": "research.alchemia.prim_node.page"
+    }
+  ],
+  "parents": [
+    "alchemia:prim_pearl"
+  ],
+  "requirements": {
+    "alchemia:auram": 1,
+    "alchemia:ordo": 1,
+    "alchemia:perditio": 1,
+    "alchemia:praecantatio": 1
+  },
+  "row": 6,
+  "secondary": true,
+  "texture": "alchemia:textures/gui/research_icon/prim_node.png",
+  "warp": 1
+}

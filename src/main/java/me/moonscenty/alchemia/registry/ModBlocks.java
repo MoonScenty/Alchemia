@@ -427,6 +427,10 @@ public class ModBlocks {
             register("compound_recharge_focus", () -> new me.moonscenty.alchemia.block.CompoundRechargeFocusBlock(
                     BlockBehaviour.Properties.of().mapColor(MapColor.STONE).sound(SoundType.STONE)
                             .strength(3.0F, 15.0F).noOcclusion().requiresCorrectToolForDrops()));
+    public static final DeferredBlock<me.moonscenty.alchemia.block.EssentiaReservoirBlock> ESSENTIA_RESERVOIR =
+            register("essentia_reservoir", () -> new me.moonscenty.alchemia.block.EssentiaReservoirBlock(
+                    BlockBehaviour.Properties.of().mapColor(MapColor.METAL).sound(SoundType.METAL)
+                            .strength(2.0F, 10.2F).noOcclusion().requiresCorrectToolForDrops()));
     // original: warded things only their owner's wand lifts out
     public static final DeferredBlock<me.moonscenty.alchemia.block.ArcaneDoorBlock> ARCANE_DOOR = register("arcane_door",
             () -> new me.moonscenty.alchemia.block.ArcaneDoorBlock(BlockBehaviour.Properties.of()
@@ -439,6 +443,13 @@ public class ModBlocks {
                     BlockBehaviour.Properties.of().mapColor(MapColor.WOOD)
                             .sound(net.minecraft.world.level.block.SoundType.WOOD).strength(-1.0F, 999.0F)
                             .noCollission().noLootTable()
+                            .pushReaction(net.minecraft.world.level.material.PushReaction.BLOCK)));
+    // original: hardness 3, resistance 17; built by a wand, never placed
+    public static final DeferredBlock<me.moonscenty.alchemia.block.AdvancedAlchemicalFurnaceBlock>
+            ADVANCED_ALCHEMICAL_FURNACE = registerBlockOnly("advanced_alchemical_furnace",
+                    () -> new me.moonscenty.alchemia.block.AdvancedAlchemicalFurnaceBlock(BlockBehaviour.Properties.of()
+                            .mapColor(MapColor.METAL).sound(SoundType.METAL).strength(3.0F, 10.2F).noOcclusion()
+                            .requiresCorrectToolForDrops()
                             .pushReaction(net.minecraft.world.level.material.PushReaction.BLOCK)));
     // original: setResistance(999), and explosions never take it
     public static final DeferredBlock<me.moonscenty.alchemia.block.WardedBlock> WARDED = registerBlockOnly("warded",

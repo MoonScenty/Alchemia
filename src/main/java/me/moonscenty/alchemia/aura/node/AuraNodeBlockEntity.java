@@ -140,6 +140,15 @@ public class AuraNodeBlockEntity extends SyncedBlockEntity {
         base.put(aspect, value);
     }
 
+    // original setNodeVisBase: a base worn to nothing is dropped
+    public void setVisBase(Holder<Aspect> aspect, int value) {
+        if (value > 0) {
+            base.put(aspect, value);
+        } else {
+            base.remove(aspect);
+        }
+    }
+
     public void nodeChange() {
         regeneration = -1;
         changed();

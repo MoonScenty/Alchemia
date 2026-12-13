@@ -397,6 +397,11 @@ public class ModResearchProvider {
         r("prim_pearl", at, ModItems.PRIMORDIAL_PEARL.get(), 0, 4, 1, ModAspects.AIR, 8, ModAspects.EARTH, 8,
                 ModAspects.FIRE, 8, ModAspects.WATER, 8, ModAspects.ORDER, 8, ModAspects.ENTROPY, 8).lost()
                 .secondary().special().items(ModItems.PRIMORDIAL_PEARL.get()).parents("eldritch_minor").in(c);
+        r("prim_node", at, null, 0, 6, 1, ModAspects.AURA, 1, ModAspects.MAGIC, 1, ModAspects.ORDER, 1,
+                ModAspects.ENTROPY, 1).picture().secondary().warp(1).parents("prim_pearl").in(c);
+        r("adv_alchemy_furnace", at, ModBlocks.ADVANCED_ALCHEMICAL_CONSTRUCT.get(), -2, 6, 1, ModAspects.AURA, 1,
+                ModAspects.MAGIC, 1, ModAspects.ORDER, 1, ModAspects.ENTROPY, 1).secondary()
+                .parents("prim_pearl", "distil_essentia", "vis_power").recipes("advanced_alchemical_construct").in(c);
         r("primal_crusher", at, ModItems.PRIMAL_CRUSHER.get(), 2, 5, 2, ModAspects.MINE, 6, ModAspects.TOOL, 6,
                 ModAspects.ENTROPY, 6, ModAspects.VOID, 6, ModAspects.WEAPON, 6, ModAspects.ELDRITCH, 6,
                 ModAspects.GREED, 6).concealed().parents("prim_pearl")
@@ -407,6 +412,10 @@ public class ModResearchProvider {
                 ModAspects.DARKNESS, 3, ModAspects.VOID, 5).parents("thaumium", "eldritch_minor")
                 .recipes("void_ingot", "void_axe", "void_sword", "void_pickaxe", "void_shovel", "void_hoe",
                         "void_helmet", "void_chestplate", "void_leggings", "void_boots").in(c);
+        // original lists VOID twice (3 and 5); its AspectList adds them up
+        r("essentia_reservoir", at, ModBlocks.ESSENTIA_RESERVOIR.get(), 4, -3, 2, ModAspects.WATER, 5,
+                ModAspects.VOID, 8, ModAspects.EXCHANGE, 3, ModAspects.MAGIC, 5)
+                .parents("void_metal", "centrifuge", "infusion").recipes("essentia_reservoir").in(c);
         r("cap_void", at, ModItems.WAND_CAPS.get("void").get(), 5, -1, 3, ModAspects.VOID, 5, ModAspects.ELDRITCH, 5,
                 ModAspects.TOOL, 3, ModAspects.MAGIC, 3, ModAspects.AURA, 3).concealed()
                 .parents("cap_thaumium", "void_metal").warp(1).recipes("wand_cap_void_inert", "wand_cap_void").in(c);
@@ -666,6 +675,16 @@ public class ModResearchProvider {
                         air, air, air, air, ModBlocks.INFUSION_MATRIX.get(), air, air, air, air,
                         stone, air, stone, air, air, air, stone, air, stone,
                         stone, air, stone, air, ModBlocks.ARCANE_PEDESTAL.get(), air, stone, air, stone)),
+                "adv_alchemy_furnace", List.of(construct(
+                        me.moonscenty.alchemia.block.AdvancedAlchemicalFurnaceBlock.COSTS.get(), 3, 2, 3,
+                        ModBlocks.ALEMBIC.get(), ModBlocks.ALCHEMICAL_CONSTRUCT.get(), ModBlocks.ALEMBIC.get(),
+                        ModBlocks.ALCHEMICAL_CONSTRUCT.get(), air, ModBlocks.ALCHEMICAL_CONSTRUCT.get(),
+                        ModBlocks.ALEMBIC.get(), ModBlocks.ALCHEMICAL_CONSTRUCT.get(), ModBlocks.ALEMBIC.get(),
+                        ModBlocks.ADVANCED_ALCHEMICAL_CONSTRUCT.get(), ModBlocks.ADVANCED_ALCHEMICAL_CONSTRUCT.get(),
+                        ModBlocks.ADVANCED_ALCHEMICAL_CONSTRUCT.get(), ModBlocks.ADVANCED_ALCHEMICAL_CONSTRUCT.get(),
+                        ModBlocks.ESSENTIA_SMELTER.get(), ModBlocks.ADVANCED_ALCHEMICAL_CONSTRUCT.get(),
+                        ModBlocks.ADVANCED_ALCHEMICAL_CONSTRUCT.get(), ModBlocks.ADVANCED_ALCHEMICAL_CONSTRUCT.get(),
+                        ModBlocks.ADVANCED_ALCHEMICAL_CONSTRUCT.get())),
                 "thaumatorium", List.of(construct(AspectList.of(ModAspects.FIRE, 50).add(ModAspects.ORDER, 100)
                         .add(ModAspects.WATER, 100), 1, 3, 1, ModBlocks.ALCHEMICAL_CONSTRUCT.get(),
                         ModBlocks.ALCHEMICAL_CONSTRUCT.get(), ModBlocks.CRUCIBLE.get())));

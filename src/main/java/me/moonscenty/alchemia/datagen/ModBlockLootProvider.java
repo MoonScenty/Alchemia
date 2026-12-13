@@ -36,6 +36,24 @@ public class ModBlockLootProvider extends BlockLootSubProvider {
         super(Set.of(), FeatureFlags.REGISTRY.allFlags(), registries);
     }
 
+    // original getItemDropped/damageDropped: each part gives back what it was built from
+    private void advancedFurnace() {
+        var block = ModBlocks.ADVANCED_ALCHEMICAL_FURNACE.get();
+        var pool = LootPool.lootPool().setRolls(ConstantValue.exactly(1));
+        for (var part : me.moonscenty.alchemia.block.AdvancedAlchemicalFurnaceBlock.Part.values()) {
+            net.minecraft.world.level.ItemLike item = switch (part) {
+                case CORE -> ModBlocks.ESSENTIA_SMELTER.get();
+                case NOZZLE, BOTTOM_CORNER -> ModBlocks.ADVANCED_ALCHEMICAL_CONSTRUCT.get();
+                case TOP_EDGE -> ModBlocks.ALCHEMICAL_CONSTRUCT.get();
+                case TOP_CORNER -> ModBlocks.ALEMBIC.get();
+            };
+            pool.add(LootItem.lootTableItem(item).when(LootItemBlockStatePropertyCondition.hasBlockStateProperties(block)
+                    .setProperties(StatePropertiesPredicate.Builder.properties()
+                            .hasProperty(me.moonscenty.alchemia.block.AdvancedAlchemicalFurnaceBlock.PART, part))));
+        }
+        add(block, LootTable.lootTable().withPool(applyExplosionCondition(block, pool)));
+    }
+
     @Override
     protected void generate() {
         add(ModBlocks.AMBER_ORE.get(), this::createAmberOreDrops);
@@ -95,6 +113,7 @@ public class ModBlockLootProvider extends BlockLootSubProvider {
                             .include(ModDataComponents.MIRROR_LINK.get())));
         }
         add(ModBlocks.INFERNAL_FURNACE.get(), noDrop());
+        advancedFurnace();
         add(ModBlocks.FURNACE_SHELL.get(), block -> LootTable.lootTable()
                 .withPool(applyExplosionCondition(block, LootPool.lootPool().setRolls(ConstantValue.exactly(1))
                         .add(LootItem.lootTableItem(Blocks.OBSIDIAN)
@@ -119,6 +138,7 @@ public class ModBlockLootProvider extends BlockLootSubProvider {
         dropSelf(ModBlocks.HUNGRY_CHEST.get());
         dropSelf(ModBlocks.LEVITATOR.get());
         dropSelf(ModBlocks.FLUX_SCRUBBER.get());
+        dropSelf(ModBlocks.ESSENTIA_RESERVOIR.get());
         dropSelf(ModBlocks.COMPOUND_RECHARGE_FOCUS.get());
         dropSelf(ModBlocks.ITEM_GRATE.get());
         dropSelf(ModBlocks.ARCANE_EAR.get());

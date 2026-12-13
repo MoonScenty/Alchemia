@@ -342,6 +342,15 @@ public class WandItem extends Item implements VisHolder {
             return InteractionResult.sidedSuccess(level.isClientSide);
         }
 
+        BlockState reservoir = level.getBlockState(pos);
+        if (reservoir.getBlock() instanceof me.moonscenty.alchemia.block.EssentiaReservoirBlock) {
+            if (!level.isClientSide) {
+                me.moonscenty.alchemia.block.EssentiaReservoirBlock.turn(level, pos, reservoir, context.getClickedFace(),
+                        context.getPlayer() != null && context.getPlayer().isShiftKeyDown());
+            }
+            return InteractionResult.sidedSuccess(level.isClientSide);
+        }
+
         if (level.getBlockEntity(pos) instanceof me.moonscenty.alchemia.block.entity.ArcaneBoreBlockEntity bore) {
             if (!level.isClientSide) {
                 bore.aim(context.getClickedFace());
@@ -380,6 +389,15 @@ public class WandItem extends Item implements VisHolder {
         }
         if (context.getPlayer() != null && clicked.is(Blocks.GLASS)
                 && me.moonscenty.alchemia.block.NodeJarBlock.form(level, pos, context.getPlayer(),
+                        context.getItemInHand())) {
+            return InteractionResult.sidedSuccess(level.isClientSide);
+        }
+
+        // original triggers on either kind of construct
+        if (context.getPlayer() != null
+                && (level.getBlockState(pos).is(ModBlocks.ADVANCED_ALCHEMICAL_CONSTRUCT.get())
+                        || level.getBlockState(pos).is(ModBlocks.ALCHEMICAL_CONSTRUCT.get()))
+                && me.moonscenty.alchemia.block.AdvancedAlchemicalFurnaceBlock.form(level, pos, context.getPlayer(),
                         context.getItemInHand())) {
             return InteractionResult.sidedSuccess(level.isClientSide);
         }

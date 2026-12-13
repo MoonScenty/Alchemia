@@ -213,6 +213,29 @@ public class ModBlockEntities {
                     .build(null));
 
     public static final DeferredHolder<BlockEntityType<?>,
+            BlockEntityType<me.moonscenty.alchemia.block.entity.AdvancedAlchemicalFurnaceBlockEntity>>
+            ADVANCED_ALCHEMICAL_FURNACE = BLOCK_ENTITIES.register("advanced_alchemical_furnace",
+                    () -> BlockEntityType.Builder
+                            .of(me.moonscenty.alchemia.block.entity.AdvancedAlchemicalFurnaceBlockEntity::new,
+                                    ModBlocks.ADVANCED_ALCHEMICAL_FURNACE.get())
+                            .build(null));
+
+    public static final DeferredHolder<BlockEntityType<?>,
+            BlockEntityType<me.moonscenty.alchemia.block.entity.AdvancedAlchemicalFurnaceNozzleBlockEntity>>
+            ADVANCED_ALCHEMICAL_FURNACE_NOZZLE = BLOCK_ENTITIES.register("advanced_alchemical_furnace_nozzle",
+                    () -> BlockEntityType.Builder
+                            .of(me.moonscenty.alchemia.block.entity.AdvancedAlchemicalFurnaceNozzleBlockEntity::new,
+                                    ModBlocks.ADVANCED_ALCHEMICAL_FURNACE.get())
+                            .build(null));
+
+    public static final DeferredHolder<BlockEntityType<?>,
+            BlockEntityType<me.moonscenty.alchemia.block.entity.EssentiaReservoirBlockEntity>> ESSENTIA_RESERVOIR =
+            BLOCK_ENTITIES.register("essentia_reservoir", () -> BlockEntityType.Builder
+                    .of(me.moonscenty.alchemia.block.entity.EssentiaReservoirBlockEntity::new,
+                            ModBlocks.ESSENTIA_RESERVOIR.get())
+                    .build(null));
+
+    public static final DeferredHolder<BlockEntityType<?>,
             BlockEntityType<me.moonscenty.alchemia.block.entity.FluxScrubberBlockEntity>> FLUX_SCRUBBER =
             BLOCK_ENTITIES.register("flux_scrubber", () -> BlockEntityType.Builder
                     .of(me.moonscenty.alchemia.block.entity.FluxScrubberBlockEntity::new,

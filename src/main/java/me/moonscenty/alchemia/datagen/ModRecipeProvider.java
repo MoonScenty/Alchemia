@@ -561,6 +561,12 @@ public class ModRecipeProvider extends RecipeProvider {
                         'S', Ingredient.of(ModBlocks.ARCANE_STONE)),
                 "SCS", "SFS", "SSS");
 
+        arcane(output, "advanced_alchemical_construct", "adv_alchemy_furnace",
+                new ItemStack(ModBlocks.ADVANCED_ALCHEMICAL_CONSTRUCT.get(), 4),
+                AspectList.of(ModAspects.WATER, 10).add(ModAspects.ORDER, 30).add(ModAspects.EARTH, 10),
+                Map.of('A', Ingredient.of(ModBlocks.ALCHEMICAL_CONSTRUCT), 'V', Ingredient.of(ModItems.VOID_INGOT),
+                        'P', Ingredient.of(ModItems.PRIMORDIAL_PEARL)),
+                "VAV", "APA", "VAV");
         arcane(output, "alchemical_construct", "distil_essentia", new ItemStack(ModBlocks.ALCHEMICAL_CONSTRUCT.get()),
                 AspectList.of(ModAspects.WATER, 5).add(ModAspects.ORDER, 5),
                 Map.of('I', Ingredient.of(Tags.Items.INGOTS_IRON), 'V', Ingredient.of(ModBlocks.TUBE_VALVE),
@@ -841,6 +847,13 @@ public class ModRecipeProvider extends RecipeProvider {
                 new ItemStack(ModBlocks.COMPOUND_RECHARGE_FOCUS.get()),
                 AspectList.of(ModAspects.ORDER, 10).add(ModAspects.MAGIC, 15).add(ModAspects.EXCHANGE, 10), 4,
                 "wand_ped_foc");
+
+        infusion(output, "essentia_reservoir", Ingredient.of(ModBlocks.TUBE_BUFFER),
+                List.of(Ingredient.of(ModItems.VOID_INGOT), Ingredient.of(ModBlocks.JAR), Ingredient.of(ModBlocks.JAR),
+                        Ingredient.of(ModItems.VOID_INGOT), Ingredient.of(ModBlocks.JAR), Ingredient.of(ModBlocks.JAR)),
+                new ItemStack(ModBlocks.ESSENTIA_RESERVOIR.get()),
+                AspectList.of(ModAspects.WATER, 8).add(ModAspects.VOID, 8).add(ModAspects.MAGIC, 8)
+                        .add(ModAspects.EXCHANGE, 8), 6, "essentia_reservoir");
 
         infusion(output, "advanced_node_stabilizer", Ingredient.of(ModBlocks.NODE_STABILIZER),
                 List.of(Ingredient.of(ModTags.Items.NITOR), Ingredient.of(Blocks.REDSTONE_BLOCK),

@@ -37,6 +37,8 @@ public final class LegacyAssets {
     public static final String LEADER_ARMOUR = "leader_armour";
     public static final String LEADER_ARMOUR_LOWER = "leader_armour_lower";
     public static final String TAINTACLE_GIANT = "taintacle_giant";
+    public static final String ADV_FURNACE_MESH = "models/legacy/advanced_alchemical_furnace.obj";
+    public static final String RESERVOIR_MESH = "models/legacy/essentia_reservoir.obj";
     public static final String OBELISK_CAP_MESH = "models/legacy/obelisk_cap.obj";
     public static final String CRAB_VENT_MESH = "models/legacy/crabvent.obj";
     public static final String HEMIS_MESH = "models/legacy/hemis.obj";
@@ -220,6 +222,7 @@ public final class LegacyAssets {
         }
         // research drawn with a picture of its own rather than an item
         String[][] icons = {{"aspects", "misc/r_aspects"}, {"pech", "misc/r_pech"}, {"nodes", "misc/r_nodes"},
+                {"prim_node", "misc/r_nodes_2"},
                 {"warp", "misc/r_warp"}, {"enchant", "misc/r_enchant"}, {"node_tapper1", "misc/r_nodetap1"},
                 {"node_preserve", "misc/r_nodepreserve"}, {"node_tapper2", "misc/r_nodetap2"},
                 {"researcher1", "misc/r_researcher1"}, {"researcher2", "misc/r_researcher2"}, {"research_dupe", "misc/r_resdupe"},
@@ -624,6 +627,17 @@ public final class LegacyAssets {
         all.add(LegacyAsset.of("sounds/legacy/doorfail.ogg").four("sounds/doorfail.ogg"));
         all.add(LegacyAsset.of("textures/entity/flux_scrubber.png").four("textures/models/fluxscrubber.png"));
         all.add(LegacyAsset.of("textures/item/legacy/flux_scrubber.png").four("textures/models/fluxscrubber.png"));
+        all.add(LegacyAsset.of(RESERVOIR_MESH).four("textures/models/reservoir.obj"));
+        all.add(LegacyAsset.of("textures/entity/essentia_reservoir.png").four("textures/models/reservoir.png"));
+        all.add(LegacyAsset.of("textures/item/legacy/essentia_reservoir.png").four("textures/models/reservoir.png"));
+        all.add(block("essentia_reservoir", "essentiareservoir"));
+        all.add(LegacyAsset.of(ADV_FURNACE_MESH).four("textures/models/adv_alch_furnace.obj"));
+        for (String[] skin : new String[][] {{"", "alch_furnace"}, {"_on", "alch_furnace_on"},
+            {"_tank", "alch_furnace_tank"}, {"_tank_on", "alch_furnace_tank_on"}}) {
+            all.add(LegacyAsset.of("textures/entity/advanced_alchemical_furnace" + skin[0] + ".png")
+                    .four("textures/models/" + skin[1] + ".png"));
+        }
+        all.add(block("advanced_alchemical_furnace", "metalbase"));
         for (String face : List.of("side", "top", "bot")) {
             all.add(block("compound_recharge_focus_" + face, "wandpedestal_focus_" + face));
         }

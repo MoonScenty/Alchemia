@@ -116,6 +116,11 @@ public class TubeBlockEntity extends SyncedBlockEntity {
             if (sink instanceof JarBlockEntity jar && jar.voids() && route.from() instanceof JarBlockEntity) {
                 continue;
             }
+            // a reservoir pulls weaker than a jar or another reservoir (original suction 24)
+            if (sink instanceof EssentiaReservoirBlockEntity && (route.from() instanceof JarBlockEntity
+                    || route.from() instanceof EssentiaReservoirBlockEntity)) {
+                continue;
+            }
             if (turns % (route.waits() + 1) != 0) {
                 continue;
             }

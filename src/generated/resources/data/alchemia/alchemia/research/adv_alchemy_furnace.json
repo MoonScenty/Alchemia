@@ -1,0 +1,59 @@
+{
+  "category": "alchemia:eldritch",
+  "column": -2,
+  "icon": "alchemia:advanced_alchemical_construct",
+  "pages": [
+    {
+      "type": "text",
+      "key": "research.alchemia.adv_alchemy_furnace.page"
+    },
+    {
+      "type": "construct",
+      "blocks": [
+        "alchemia:alembic",
+        "alchemia:alchemical_construct",
+        "alchemia:alembic",
+        "alchemia:alchemical_construct",
+        "minecraft:air",
+        "alchemia:alchemical_construct",
+        "alchemia:alembic",
+        "alchemia:alchemical_construct",
+        "alchemia:alembic",
+        "alchemia:advanced_alchemical_construct",
+        "alchemia:advanced_alchemical_construct",
+        "alchemia:advanced_alchemical_construct",
+        "alchemia:advanced_alchemical_construct",
+        "alchemia:essentia_smelter",
+        "alchemia:advanced_alchemical_construct",
+        "alchemia:advanced_alchemical_construct",
+        "alchemia:advanced_alchemical_construct",
+        "alchemia:advanced_alchemical_construct"
+      ],
+      "cost": {
+        "alchemia:aqua": 50,
+        "alchemia:ignis": 50,
+        "alchemia:ordo": 50
+      },
+      "deep": 3,
+      "tall": 2,
+      "wide": 3
+    },
+    {
+      "type": "recipe",
+      "recipe": "alchemia:advanced_alchemical_construct"
+    }
+  ],
+  "parents": [
+    "alchemia:prim_pearl",
+    "alchemia:distil_essentia",
+    "alchemia:vis_power"
+  ],
+  "requirements": {
+    "alchemia:auram": 1,
+    "alchemia:ordo": 1,
+    "alchemia:perditio": 1,
+    "alchemia:praecantatio": 1
+  },
+  "row": 6,
+  "secondary": true
+}

@@ -67,6 +67,8 @@ public class ModBlockTagsProvider extends BlockTagsProvider {
         tag(BlockTags.MINEABLE_WITH_PICKAXE).add(ModBlocks.BARRIER_STONE.get(), ModBlocks.TRAVEL_STONE.get());
         tag(BlockTags.MINEABLE_WITH_PICKAXE).add(ModBlocks.ITEM_GRATE.get(), ModBlocks.FLUX_SCRUBBER.get(),
                 ModBlocks.COMPOUND_RECHARGE_FOCUS.get());
+        tag(BlockTags.MINEABLE_WITH_PICKAXE).add(ModBlocks.ESSENTIA_RESERVOIR.get(),
+                ModBlocks.ADVANCED_ALCHEMICAL_FURNACE.get());
         tag(BlockTags.MINEABLE_WITH_PICKAXE).add(ModBlocks.CRAB_SPAWNER.get());
         tag(BlockTags.MINEABLE_WITH_HOE).add(ModBlocks.FLESH_BLOCK.get());
         tag(BlockTags.WITHER_IMMUNE).add(ModBlocks.ANCIENT_BEDROCK.get(), ModBlocks.VACUUM.get(),

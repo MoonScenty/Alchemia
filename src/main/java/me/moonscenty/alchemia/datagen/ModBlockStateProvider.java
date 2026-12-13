@@ -382,6 +382,15 @@ public class ModBlockStateProvider extends BlockStateProvider {
         getVariantBuilder(ModBlocks.FLUX_SCRUBBER.get()).forAllStates(state -> ConfiguredModel.builder()
                 .modelFile(models().getBuilder("flux_scrubber").texture("particle", modLoc("item/legacy/flux_scrubber")))
                 .build());
+        // original's inner cube; the cage around it is drawn turned to its open face
+        var reservoir = models().getBuilder("essentia_reservoir").renderType("translucent")
+                .texture("particle", modLoc("block/essentia_reservoir"))
+                .texture("all", modLoc("block/essentia_reservoir"))
+                .element().from(2, 2, 2).to(14, 14, 14).allFaces((side, face) -> face.texture("#all")).end();
+        getVariantBuilder(ModBlocks.ESSENTIA_RESERVOIR.get()).forAllStates(state -> ConfiguredModel.builder()
+                .modelFile(reservoir).build());
+        simpleBlock(ModBlocks.ADVANCED_ALCHEMICAL_FURNACE.get(), models().getBuilder("advanced_alchemical_furnace")
+                .texture("particle", modLoc("block/advanced_alchemical_furnace")));
         simpleBlock(ModBlocks.WARDED.get(), models().getBuilder("warded").texture("particle", mcLoc("block/stone")));
         compoundRechargeFocus();
         itemGrate();

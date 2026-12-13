@@ -93,6 +93,10 @@ public class AlchemiaClientSetup {
                         Alchemia.id("item/legacy/flux_scrubber"), List.of(
                                 new LegacyMeshItemModel.Placed("Cap", fixedDown),
                                 new LegacyMeshItemModel.Placed("Tip", fixedDown))));
+        event.getModels().computeIfPresent(ModelResourceLocation.inventory(ModBlocks.ESSENTIA_RESERVOIR.getId()),
+                (location, ours) -> new LegacyMeshItemModel(ours, LegacyAssets.RESERVOIR_MESH, true,
+                        Alchemia.id("item/legacy/essentia_reservoir"), List.of(
+                                new LegacyMeshItemModel.Placed("Cylinder001", fixedDown))));
         event.getModels().computeIfPresent(ModelResourceLocation.inventory(ModItems.THAUMOMETER.getId()),
                 (location, ours) -> new LegacyScannerModel(ours));
     }
@@ -314,6 +318,9 @@ public class AlchemiaClientSetup {
         event.registerBlockEntityRenderer(ModBlockEntities.ELDRITCH_PORTAL.get(), EldritchPortalRenderer::new);
         event.registerBlockEntityRenderer(ModBlockEntities.BANNER.get(), BannerRenderer::new);
         event.registerBlockEntityRenderer(ModBlockEntities.FLUX_SCRUBBER.get(), FluxScrubberRenderer::new);
+        event.registerBlockEntityRenderer(ModBlockEntities.ESSENTIA_RESERVOIR.get(), EssentiaReservoirRenderer::new);
+        event.registerBlockEntityRenderer(ModBlockEntities.ADVANCED_ALCHEMICAL_FURNACE.get(),
+                AdvancedAlchemicalFurnaceRenderer::new);
         event.registerBlockEntityRenderer(ModBlockEntities.ELDRITCH_LOCK.get(), EldritchLockRenderer::new);
         event.registerBlockEntityRenderer(ModBlockEntities.CRAB_SPAWNER.get(), CrabSpawnerRenderer::new);
         event.registerEntityRenderer(ModEntities.ASPECT_ORB.get(), AspectOrbRenderer::new);

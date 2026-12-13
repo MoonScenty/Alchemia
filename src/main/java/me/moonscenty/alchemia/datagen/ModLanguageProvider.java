@@ -628,6 +628,7 @@ public abstract class ModLanguageProvider extends LanguageProvider {
         add("note.alchemia.not_ready", pick("There is nothing there to work on yet.", "아직 그것을 연구할 수 없다."));
         add("note.alchemia.no_paper", pick("You have no paper to write on.", "쓸 종이가 없다."));
         addBlock(ModBlocks.NODE_STABILIZER, pick("Node Stabilizer", "노드 안정기"));
+        addBlock(ModBlocks.ESSENTIA_RESERVOIR, pick("Essentia Reservoir", "에센시아 저장고"));
         addBlock(ModBlocks.NODE_JAR, pick("Node in a Jar", "병 속의 노드"));
         addBlock(ModBlocks.ADVANCED_NODE_STABILIZER, pick("Advanced Node Stabilizer", "고급 노드 안정기"));
         addBlock(ModBlocks.NODE_TRANSDUCER, pick("Node Transducer", "노드 변환기"));
@@ -983,6 +984,15 @@ public abstract class ModLanguageProvider extends LanguageProvider {
                 {"plants", "Plants and Trees", "풀과 나무",
                  "A tree that grows broader and older than any other. Its trunk thickens where lesser wood would split, and a single one will keep a workshop in timber for a season. Pale wood that draws the aura to itself, and glows faintly for it. Little that is unnatural will settle near one, which makes a grove of them a quiet place to work.",
                  "다른 어떤 나무보다 굵고 오래 자라는 나무. 약한 나무라면 갈라졌을 곳에서 오히려 줄기가 두꺼워진다. 한 그루면 작업장의 한 철 목재를 댈 수 있다. 오라를 끌어당기는 창백한 나무. 그 탓에 희미하게 빛난다. 부자연스러운 것들은 그 곁에 좀처럼 자리 잡지 못하니, 은빛나무 숲은 일하기에 조용한 곳이다."},
+                {"adv_alchemy_furnace", "Advanced Alchemical Furnace", "고급 연금술 화로",
+                 "The ordinary furnace is slow, eats fuel, and cannot take in much before its slurry turns dangerous. The pearl suggests a better way. Alchemical constructs braced with void metal and steeped in a primordial pearl's strange energy can hold far more slurry and work far faster. Set an alchemical furnace in the middle of a ring of eight advanced constructs, crown it with alchemical constructs on the edges and alembics on the corners, and strike it with a wand. Instead of fuel it is heated by fire vis from a vis relay; entropy vis tears whatever falls into it apart almost at once, and water vis keeps the slurry moving so it never settles. Toss items in from above. It needs a great deal of heat, and keeps drawing fire vis even while idle; entropy and water are spent only on what it melts. Its essentia is drawn off by tubes from the four constructs in the middle of its lower sides.",
+                 "보통 화로는 느리고, 연료를 먹으며, 슬러리가 위험해지기 전까지 많이 받지도 못한다. 진주가 더 나은 길을 알려 준다. 공허 금속으로 보강하고 태고의 진주가 내는 기묘한 기운에 담근 연금술 구조체는 훨씬 많은 슬러리를 훨씬 빨리 다룬다. 연금술 화로를 가운데 두고 고급 구조체 여덟 개로 둘러싼 뒤, 위층 모서리 가운데에는 연금술 구조체를, 꼭짓점에는 비전 증류기를 올리고 완드로 친다. 연료 대신 비스 중계기에서 오는 불 비스로 달궈지고, 엔트로피 비스는 떨어진 것을 거의 곧바로 부수며, 물 비스는 슬러리가 가라앉지 않게 계속 휘젓는다. 위에서 물건을 던져 넣는다. 열이 아주 많이 필요하고 놀고 있을 때도 불 비스를 계속 끌어가지만, 엔트로피와 물은 녹일 때만 쓴다. 에센시아는 아래층 네 옆면 가운데의 구조체에서 튜브로 뽑는다."},
+                {"essentia_reservoir", "Advanced Essentia Storage", "고급 에센시아 저장",
+                 "Jars are fine until there are too many of them. The Essentia Reservoir holds up to 256 points of essentia, and unlike a jar it does not care how many different aspects are mixed inside. It opens on one face only: that is the side a tube must meet it from. It is placed facing the block it was set against, and striking it with a wand turns the opening to the far side of the face struck, or to the struck face itself if you sneak. It cannot be filled or emptied by hand; only tubes reach it, and jars along the same line will draw from it before it draws from them. A comparator beside it reads how full it is. Breaking a full reservoir is a poor idea: everything inside escapes at once as a burst of flux.",
+                 "병은 좋지만 너무 많아지면 곤란하다. 에센시아 저장고는 에센시아를 256점까지 담으며, 병과 달리 안에 몇 가지 상이 섞이든 상관하지 않는다. 열린 면은 하나뿐이고, 튜브는 그 면으로만 닿는다. 놓을 때는 맞댄 블록 쪽을 향하며, 완드로 치면 친 면의 반대쪽으로, 웅크리고 치면 친 면 쪽으로 입구가 돌아간다. 손으로 채우거나 비울 수는 없고 튜브로만 닿으며, 같은 줄에 있는 병은 저장고가 병에서 끌어오기 전에 먼저 저장고에서 끌어간다. 비교기를 옆에 두면 얼마나 찼는지 읽을 수 있다. 가득 찬 저장고를 부수는 것은 나쁜 생각이다. 안에 든 것이 한꺼번에 플럭스가 되어 터져 나온다."},
+                {"prim_node", "Primordial Node Manipulation", "태고의 노드 다루기",
+                 "A reckless idea: press a primordial pearl into an aura node and see what the two raw sources make of each other. The pearl is spent, the node is shaken out of shape, and the blast that follows tears up the ground and leaves flux everywhere. Afterwards the node may hold more of each primal than before, may lose some of its compound aspects, and may even come out brighter. Anyone can try it; having studied it, you push the odds a little your way and the blast is a little smaller.",
+                 "무모한 생각이다. 태고의 진주를 오라 노드에 밀어 넣어 두 날것의 근원이 서로를 어떻게 바꾸는지 본다. 진주는 사라지고 노드는 모양이 흔들리며, 뒤따르는 폭발이 땅을 헤집고 사방에 플럭스를 남긴다. 그 뒤 노드는 원초 상을 전보다 더 품게 될 수도, 복합 상 일부를 잃을 수도, 더 밝아질 수도 있다. 누구나 해 볼 수 있지만, 이것을 연구해 두면 운이 조금 더 내 편으로 기울고 폭발도 조금 작아진다."},
                 {"prim_pearl", "Primordial Pearl", "태고의 진주",
                  "For once you hold a puzzle you doubt you can solve. The pearl is pure primal essence, yet nothing like the primals you know. Perhaps it is matter left over from the first moments of the world; perhaps it is something older than magic as you understand it. Whichever is true, it holds a vast and nearly limitless power, and it is time to put it to use.",
                  "이번만은 풀 수 없을 것 같은 수수께끼를 손에 쥐었다. 이 진주는 순수한 원시 기운이지만, 알고 있는 원시와는 전혀 다르다. 세상이 처음 생겨날 때 남은 물질일 수도 있고, 지금 알고 있는 마법보다 오래된 무언가일 수도 있다. 어느 쪽이든 거의 끝없는 힘을 품고 있으니, 이제 쓸 때가 되었다."},
@@ -1255,6 +1265,9 @@ public abstract class ModLanguageProvider extends LanguageProvider {
                 {"pech", "Little thieves of the woods", "숲의 작은 도둑"},
                 {"phial", "A little essentia to carry", "들고 다니는 에센시아 조금"},
                 {"plants", "Magical growth", "마법의 초목"},
+                {"adv_alchemy_furnace", "Melting made quick", "빨라진 녹이기"},
+                {"essentia_reservoir", "Room for everything", "무엇이든 담을 자리"},
+                {"prim_node", "Two sources, one node", "두 근원, 한 노드"},
                 {"prim_pearl", "What came before", "그 이전의 것"},
                 {"primal_arrow", "Arrows of the elements", "원소의 화살"},
                 {"primal_crusher", "Nothing stands before it", "앞을 막을 것이 없다"},
@@ -1523,6 +1536,7 @@ public abstract class ModLanguageProvider extends LanguageProvider {
         add("gui.alchemia.arcane_bore.clusters", pick("Native Clusters", "천연 군집"));
         add("gui.alchemia.arcane_bore.fortune", pick("Fortune %s", "행운 %s"));
         add("gui.alchemia.arcane_bore.silk", pick("Silk Touch", "섬세한 손길"));
+        addBlock(ModBlocks.ADVANCED_ALCHEMICAL_FURNACE, pick("Advanced Alchemical Furnace", "고급 연금술 화로"));
         add("block.alchemia.thaumatorium", pick("Thaumatorium", "타우마토리움"));
         add("block.alchemia.brain_jar", pick("Brain in a Jar", "단지 속 두뇌"));
         add("block.alchemia.brain_jar.xp", pick("%s xp", "경험치 %s"));

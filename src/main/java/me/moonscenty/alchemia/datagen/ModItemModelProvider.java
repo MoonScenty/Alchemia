@@ -54,6 +54,7 @@ public class ModItemModelProvider extends ItemModelProvider {
         heldAsBlock("node_stabilizer", "item/legacy/node_stabilizer");
         heldAsBlock("advanced_node_stabilizer", "item/legacy/node_stabilizer");
         heldAsBlock("flux_scrubber", "item/legacy/flux_scrubber");
+        heldAsBlock("essentia_reservoir", "item/legacy/essentia_reservoir");
         withExistingParent("taint_fibre", mcLoc("item/generated")).texture("layer0", modLoc("block/legacy/taint_fibres"));
         distillery();
         basicItem(ModItems.AMBER.get());
