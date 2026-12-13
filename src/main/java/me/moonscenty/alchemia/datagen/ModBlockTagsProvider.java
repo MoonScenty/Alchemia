@@ -34,6 +34,8 @@ public class ModBlockTagsProvider extends BlockTagsProvider {
         tag(Tags.Blocks.STORAGE_BLOCKS).addTag(ModTags.Blocks.STORAGE_BLOCKS_THAUMIUM);
         tag(BlockTags.BEACON_BASE_BLOCKS).add(ModBlocks.THAUMIUM_BLOCK.get(),
                 ModBlocks.ALCHEMICAL_CONSTRUCT.get(), ModBlocks.ADVANCED_ALCHEMICAL_CONSTRUCT.get());
+        tag(BlockTags.MINEABLE_WITH_PICKAXE).add(ModBlocks.VIS_RELAY.get(), ModBlocks.WORKBENCH_CHARGER.get(),
+                ModBlocks.NODE_TRANSDUCER.get(), ModBlocks.NODE_STABILIZER.get());
         tag(BlockTags.MINEABLE_WITH_PICKAXE).add(ModBlocks.ALCHEMICAL_CONSTRUCT.get(),
                 ModBlocks.ADVANCED_ALCHEMICAL_CONSTRUCT.get());
         tag(BlockTags.NEEDS_STONE_TOOL).add(ModBlocks.ALCHEMICAL_CONSTRUCT.get(),

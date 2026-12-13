@@ -30,6 +30,11 @@ public abstract class SettlingLayerBlock extends Block {
 
     protected abstract int full();
 
+    // gas settles upwards
+    protected Direction settlesTowards() {
+        return Direction.DOWN;
+    }
+
     protected BlockState withDepth(int depth) {
         return defaultBlockState().setValue(depthProperty(), Math.clamp(depth, 0, full()));
     }
@@ -60,7 +65,7 @@ public abstract class SettlingLayerBlock extends Block {
         int depth = state.getValue(depthProperty());
 
         // a layer over nothing falls as one
-        BlockPos below = pos.below();
+        BlockPos below = pos.relative(settlesTowards());
         if (roomAt(level, below)) {
             level.removeBlock(pos, false);
             level.setBlock(below, state, Block.UPDATE_ALL);

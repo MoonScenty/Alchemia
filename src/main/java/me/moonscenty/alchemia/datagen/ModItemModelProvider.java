@@ -269,7 +269,8 @@ public class ModItemModelProvider extends ItemModelProvider {
                 .transform(net.minecraft.world.item.ItemDisplayContext.FIRST_PERSON_RIGHT_HAND)
                 .rotation(0, 45, 0).scale(0.4F).end()
                 .end();
-        for (String device : java.util.List.of("centrifuge", "crystallizer", "arcane_bore", "arcane_bore_base")) {
+        for (String device : java.util.List.of("centrifuge", "crystallizer", "arcane_bore", "arcane_bore_base", "vis_relay",
+                "workbench_charger", "node_transducer")) {
             getBuilder(device).parent(new net.neoforged.neoforge.client.model.generators.ModelFile
                             .UncheckedModelFile("minecraft:builtin/entity"))
                     .transforms()

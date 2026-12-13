@@ -168,6 +168,33 @@ public class ModBlockEntities {
                             ModBlocks.SILVERWOOD_KNOT.get())
                     .build(null));
 
+    public static final DeferredHolder<BlockEntityType<?>,
+            BlockEntityType<me.moonscenty.alchemia.aura.visnet.VisRelayBlockEntity>> VIS_RELAY =
+            BLOCK_ENTITIES.register("vis_relay", () -> BlockEntityType.Builder
+                    .of(me.moonscenty.alchemia.aura.visnet.VisRelayBlockEntity::new, ModBlocks.VIS_RELAY.get())
+                    .build(null));
+
+    public static final DeferredHolder<BlockEntityType<?>,
+            BlockEntityType<me.moonscenty.alchemia.aura.visnet.WorkbenchChargerBlockEntity>> WORKBENCH_CHARGER =
+            BLOCK_ENTITIES.register("workbench_charger", () -> BlockEntityType.Builder
+                    .of(me.moonscenty.alchemia.aura.visnet.WorkbenchChargerBlockEntity::new,
+                            ModBlocks.WORKBENCH_CHARGER.get())
+                    .build(null));
+
+    public static final DeferredHolder<BlockEntityType<?>,
+            BlockEntityType<me.moonscenty.alchemia.aura.visnet.NodeTransducerBlockEntity>> NODE_TRANSDUCER =
+            BLOCK_ENTITIES.register("node_transducer", () -> BlockEntityType.Builder
+                    .of(me.moonscenty.alchemia.aura.visnet.NodeTransducerBlockEntity::new,
+                            ModBlocks.NODE_TRANSDUCER.get())
+                    .build(null));
+
+    public static final DeferredHolder<BlockEntityType<?>,
+            BlockEntityType<me.moonscenty.alchemia.aura.visnet.EnergizedNodeBlockEntity>> ENERGIZED_NODE =
+            BLOCK_ENTITIES.register("energized_node", () -> BlockEntityType.Builder
+                    .of(me.moonscenty.alchemia.aura.visnet.EnergizedNodeBlockEntity::new,
+                            ModBlocks.ENERGIZED_NODE.get())
+                    .build(null));
+
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<NodeStabilizerBlockEntity>> NODE_STABILIZER =
             BLOCK_ENTITIES.register("node_stabilizer", () -> BlockEntityType.Builder
                     .of(NodeStabilizerBlockEntity::new, ModBlocks.NODE_STABILIZER.get())

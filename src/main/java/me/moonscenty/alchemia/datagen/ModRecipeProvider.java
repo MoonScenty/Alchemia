@@ -124,6 +124,7 @@ public class ModRecipeProvider extends RecipeProvider {
         stonecutting(output, ModBlocks.ARCANE_STONE_BRICKS.block(), ModBlocks.ARCANE_STONE, 1);
 
         nodeStabilizer(output);
+        visNet(output);
 
         compress(output, ModItems.AMBER, ModTags.Items.GEMS_AMBER, ModBlocks.AMBER_BLOCK, ModTags.Items.STORAGE_BLOCKS_AMBER);
         quadrupleFrom(output, ModBlocks.AMBER_BRICKS, ModBlocks.AMBER_BLOCK);
@@ -165,6 +166,29 @@ public class ModRecipeProvider extends RecipeProvider {
                 .requires(plant)
                 .unlockedBy("has_input", has(plant))
                 .save(output, conversion(result, plant));
+    }
+
+    // original's NodeTransducer, NodeRelay and NodeChargeRelay
+    private void visNet(RecipeOutput output) {
+        arcane(output, "node_transducer", "vis_power", new ItemStack(ModBlocks.NODE_TRANSDUCER.get()),
+                AspectList.of(ModAspects.FIRE, 32).add(ModAspects.AIR, 32).add(ModAspects.ENTROPY, 32),
+                Map.of('S', Ingredient.of(ModBlocks.NODE_STABILIZER.get()),
+                        'C', Ingredient.of(Items.COMPARATOR),
+                        'I', Ingredient.of(Items.IRON_INGOT),
+                        'R', Ingredient.of(Blocks.REDSTONE_BLOCK),
+                        'A', Ingredient.of(ModTags.Items.NITOR)),
+                "RCR", "ISI", "RAR");
+        arcane(output, "vis_relay", "vis_power", new ItemStack(ModBlocks.VIS_RELAY.get(), 2),
+                AspectList.of(ModAspects.FIRE, 8).add(ModAspects.ORDER, 8),
+                Map.of('I', Ingredient.of(Items.IRON_INGOT),
+                        'S', Ingredient.of(ModItems.BALANCED_SHARD.get())),
+                " I ", "ISI", " I ");
+        arcane(output, "workbench_charger", "vis_charge_relay", new ItemStack(ModBlocks.WORKBENCH_CHARGER.get()),
+                AspectList.of(ModAspects.FIRE, 16).add(ModAspects.ORDER, 16).add(ModAspects.AIR, 16),
+                Map.of('I', Ingredient.of(Items.IRON_INGOT),
+                        'R', Ingredient.of(ModBlocks.VIS_RELAY.get()),
+                        'W', Ingredient.of(ModItems.WAND_RODS.get("greatwood").get())),
+                " R ", "W W", "I I");
     }
 
     private void nodeStabilizer(RecipeOutput output) {

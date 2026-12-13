@@ -536,6 +536,11 @@ public abstract class ModLanguageProvider extends LanguageProvider {
         add("note.alchemia.not_ready", pick("There is nothing there to work on yet.", "아직 그것을 연구할 수 없다."));
         add("note.alchemia.no_paper", pick("You have no paper to write on.", "쓸 종이가 없다."));
         addBlock(ModBlocks.NODE_STABILIZER, pick("Node Stabilizer", "노드 안정기"));
+        addBlock(ModBlocks.NODE_TRANSDUCER, pick("Node Transducer", "노드 변환기"));
+        addBlock(ModBlocks.VIS_RELAY, pick("Vis Relay", "비스 중계기"));
+        addBlock(ModBlocks.WORKBENCH_CHARGER, pick("Vis Charge Relay", "비스 충전 중계기"));
+        addBlock(ModBlocks.ENERGIZED_NODE, pick("Energized Aura Node", "활성화된 오라 노드"));
+        addBlock(ModBlocks.FLUX_GAS, pick("Flux Gas", "플럭스 기체"));
         addBlock(ModBlocks.TAINT_FIBRE, pick("Fibrous Taint", "오염 섬유"));
         addBlock(ModBlocks.TAINT_SOIL, pick("Tainted Soil", "오염된 흙"));
         addBlock(ModBlocks.TAINT_CRUST, pick("Crusted Taint", "오염 껍질"));
@@ -732,6 +737,12 @@ public abstract class ModLanguageProvider extends LanguageProvider {
                 {"ethereal_bloom", "Ethereal Bloom", "에테르 꽃",
                  "Shimmerleaf is overshadowed by the silverwood it grows beside, but it has a purifying nature of its own that lies dormant. Woken in a crucible, it becomes an ethereal bloom, which slowly but surely puts land corrupted by magic back the way it was, taint included: few tainted growths survive long outside their own land. It purifies only what its light falls on, out to about eight blocks.",
                  "반짝잎은 곁에 자라는 은빛나무에 가려지지만, 잠들어 있는 정화의 성질을 지녔다. 도가니에서 깨우면 에테르 꽃이 되어, 마법으로 더럽혀진 땅을 느리지만 확실하게 원래대로 되돌린다. 오염도 마찬가지다. 오염된 생장물은 제 땅을 벗어나면 오래 버티지 못한다. 빛이 닿는 곳, 약 8칸까지만 정화한다."},
+                {"vis_power", "Harnessing Vis", "비스의 이용",
+                 "A node only lets a trickle of vis through, and a drained one takes ages to recover. Pried open, it gives far more. Hold a node with a stabilizer, set a Node Transducer on top of it and give the transducer a redstone signal. The node is emptied as it charges, and in time it becomes an energized node. From then on it can no longer be tapped with a wand, but every tick it gives a little of each primal it was made of, measured in hundredths of a vis. Vis relays within eight blocks carry that on, relay to relay, each taking from one source and passing to any number of others. A shard sets a relay to one primal, and a wand steps through them; a set relay links only with unset ones or ones set alike. Take the stabilizer or the transducer away from an energized node and it bursts into flux. Cut the signal and it slowly turns back into an ordinary node with nothing in it.",
+                 "노드는 비스를 조금씩만 흘려보내고, 바닥난 노드는 회복에 오래 걸린다. 그 틈을 억지로 벌리면 훨씬 많이 나온다. 안정기로 노드를 붙잡고 그 위에 노드 변환기를 얹은 뒤 변환기에 레드스톤 신호를 준다. 노드는 충전되는 동안 비워지고, 시간이 지나면 활성화된 노드가 된다. 그때부터는 완드로 끌어쓸 수 없지만, 매 틱마다 자신을 이루던 원초 상을 백분의 일 비스 단위로 조금씩 내놓는다. 여덟 블록 안의 비스 중계기가 이것을 받아 중계기에서 중계기로 나른다. 중계기 하나는 한 곳에서만 받고 여러 곳으로 넘겨준다. 파편을 대면 중계기를 원초 상 하나에 맞추고, 완드를 대면 차례로 바뀐다. 맞춰진 중계기는 맞추지 않은 것이나 같은 상에 맞춘 것하고만 이어진다. 활성화된 노드에서 안정기나 변환기를 치우면 플럭스로 터져 버린다. 신호를 끊으면 천천히 빈 평범한 노드로 돌아간다."},
+                {"vis_charge_relay", "Vis Charging Relay", "비스 충전 중계기",
+                 "A relay made to sit on an arcane workbench. It draws from the vis net like any other relay and pours what it gets into the wand lying in the workbench, a little of each primal at a time. Slower than a pedestal or your own hand, but it never needs minding.",
+                 "아케인 작업대 위에 얹도록 만든 중계기. 다른 중계기처럼 비스 그물에서 끌어와, 작업대에 놓인 완드에 원초 상마다 조금씩 채워 넣는다. 받침대나 손으로 채우는 것보다 느리지만 지켜볼 필요가 없다."},
                 {"focal_manipulation", "Focal Manipulator", "포커스 조작기",
                  "A bench for working one more thing into a focus. Five things will go into any focus, one to a rank, and which are on offer depends on the focus and on how deep the rank is -- the shallow ones give a focus more of what it already does, and the deep ones turn it into something else. The price is levels paid up front and vis drawn out of the air afterwards, a little every few ticks, so the bench wants a thick sky above it and a while to work. Take the focus off the bench part-way and the work is lost.",
                  "포커스에 한 가지를 더 박아 넣는 자리다. 어느 포커스든 다섯까지 들어가고 등급마다 하나씩이며, 어떤 것이 올라오는지는 포커스와 등급의 깊이에 달렸다. 얕은 등급은 본래 하던 일을 더 하게 해 주고, 깊은 등급은 아예 다른 것으로 바꾼다. 값은 먼저 경험치 레벨로 치르고 그 뒤로 몇 틱마다 조금씩 공기에서 비스를 길어 올린다. 그래서 하늘이 두터운 곳에 놓아야 하고 시간이 걸린다. 도중에 포커스를 들어내면 하던 일은 사라진다."},
@@ -1074,6 +1085,8 @@ public abstract class ModLanguageProvider extends LanguageProvider {
                 {"essentia_crystal", "Essentia made solid", "굳어진 에센시아"},
                 {"ethereal_bloom", "Cleansing blossom", "정화의 꽃"},
                 {"focal_manipulation", "Reshaping a focus", "포커스를 다시 빚기"},
+                {"vis_power", "Prying a node open", "노드를 억지로 열기"},
+                {"vis_charge_relay", "A workbench that fills its wand", "완드를 채우는 작업대"},
                 {"focus_excavation", "Digging at a distance", "멀리서 파기"},
                 {"focus_fire", "Magic at your fingertips", "손끝의 마법"},
                 {"focus_frost", "Cold to the bone", "뼛속까지 차갑게"},

@@ -208,10 +208,12 @@ public class ResearchTests {
     public static void someParentsAreKnownWithoutALine(GameTestHelper helper) {
         Registry<ResearchEntry> entries = helper.getLevel().registryAccess().registryOrThrow(ModResearch.ENTRY_KEY);
         ResearchEntry manipulation = entries.get(Alchemia.id("focal_manipulation"));
-        PlayerKnowledge fire = PlayerKnowledge.fresh().withResearch(Alchemia.id("focus_fire"));
+        PlayerKnowledge fire = PlayerKnowledge.fresh().withResearch(Alchemia.id("focus_fire"))
+                .withResearch(Alchemia.id("vis_power"));
         helper.assertFalse(manipulation.isAvailableTo(fire), "infusion is wanted too");
         helper.assertTrue(manipulation.isAvailableTo(fire.withResearch(Alchemia.id("infusion"))), "and then it opens");
-        helper.assertTrue(manipulation.parents().isEmpty(), "with no line drawn to it");
+        helper.assertTrue(manipulation.parents().equals(java.util.List.of(Alchemia.id("vis_power"))),
+                "with a line drawn only from vis power");
         helper.succeed();
     }
 

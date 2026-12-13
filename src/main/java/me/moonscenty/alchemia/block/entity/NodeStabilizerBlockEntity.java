@@ -26,7 +26,9 @@ public class NodeStabilizerBlockEntity extends BlockEntity {
         if (!level.isClientSide || pos.getY() >= level.getMaxBuildHeight() - 1) {
             return;
         }
-        if (level.getBlockState(pos.above()).is(ModBlocks.AURA_NODE.get()) && !level.hasNeighborSignal(pos)) {
+        BlockState above = level.getBlockState(pos.above());
+        if ((above.is(ModBlocks.AURA_NODE.get()) || above.is(ModBlocks.ENERGIZED_NODE.get()))
+                && !level.hasNeighborSignal(pos)) {
             if (stabilizer.count < STROKE) {
                 stabilizer.count++;
             }

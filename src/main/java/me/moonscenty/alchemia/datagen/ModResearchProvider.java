@@ -138,10 +138,15 @@ public class ModResearchProvider {
                 ModAspects.ENERGY, 3, ModAspects.VOID, 3).concealed().parents("wand_ped").recipes("vis_amulet").in(c);
         r("node_stabilizer", at, ModBlocks.NODE_STABILIZER.get(), -7, -4, 1, ModAspects.AURA, 4, ModAspects.ORDER, 4,
                 ModAspects.ENERGY, 4).parents("node_preserve").recipes("node_stabilizer").in(c);
-        // original's parent VISPOWER comes with the vis net
+        r("vis_power", at, ModBlocks.NODE_TRANSDUCER.get(), -5, -6, 2, ModAspects.AURA, 3, ModAspects.MECHANISM, 3,
+                ModAspects.ENERGY, 6).special().parents("node_stabilizer").recipes("node_transducer", "vis_relay")
+                .in(c);
+        r("vis_charge_relay", at, ModBlocks.WORKBENCH_CHARGER.get(), -7, -6, 2, ModAspects.MAGIC, 3,
+                ModAspects.AURA, 3, ModAspects.MECHANISM, 3, ModAspects.ENERGY, 6).secondary().concealed()
+                .parents("vis_power", "wand_ped").hiddenParents("rod_greatwood").recipes("workbench_charger").in(c);
         r("focal_manipulation", at, ModBlocks.FOCAL_MANIPULATOR.get(), -3, -8, 2, ModAspects.MAGIC, 8,
                 ModAspects.TOOL, 8, ModAspects.CRAFT, 5, ModAspects.CRYSTAL, 5, ModAspects.ENERGY, 5)
-                .hiddenParents("infusion", "focus_fire").recipes("focal_manipulator").in(c);
+                .parents("vis_power").hiddenParents("infusion", "focus_fire").recipes("focal_manipulator").in(c);
         r("vamp_bat", at, null, 4, -8, 1, ModAspects.HUNGER, 5, ModAspects.LIFE, 5, ModAspects.MAGIC, 5).picture()
                 .secondary().parents("focus_hellbat").hiddenParents("focal_manipulation").in(c);
     }

@@ -211,7 +211,9 @@ public class AlchemiaClientSetup {
                 return DeviceItemRenderer.INSTANCE;
             }
         }, ModBlocks.CENTRIFUGE.get().asItem(), ModBlocks.CRYSTALLIZER.get().asItem(),
-                ModBlocks.ARCANE_BORE.get().asItem(), ModBlocks.ARCANE_BORE_BASE.get().asItem());
+                ModBlocks.ARCANE_BORE.get().asItem(), ModBlocks.ARCANE_BORE_BASE.get().asItem(),
+                ModBlocks.VIS_RELAY.get().asItem(), ModBlocks.WORKBENCH_CHARGER.get().asItem(),
+                ModBlocks.NODE_TRANSDUCER.get().asItem());
         event.registerItem(new net.neoforged.neoforge.client.extensions.common.IClientItemExtensions() {
             @Override
             public net.minecraft.client.renderer.BlockEntityWithoutLevelRenderer getCustomRenderer() {
@@ -329,6 +331,10 @@ public class AlchemiaClientSetup {
         event.registerEntityRenderer(ModEntities.FIRE_ORB.get(), NoopRenderer::new);
         event.registerEntityRenderer(ModEntities.SHOCK_ORB.get(), NoopRenderer::new);
         event.registerBlockEntityRenderer(ModBlockEntities.NODE_STABILIZER.get(), NodeStabilizerRenderer::new);
+        event.registerBlockEntityRenderer(ModBlockEntities.NODE_TRANSDUCER.get(), NodeTransducerRenderer::new);
+        event.registerBlockEntityRenderer(ModBlockEntities.VIS_RELAY.get(), VisRelayRenderer::new);
+        event.registerBlockEntityRenderer(ModBlockEntities.WORKBENCH_CHARGER.get(), VisRelayRenderer::new);
+        event.registerBlockEntityRenderer(ModBlockEntities.ENERGIZED_NODE.get(), EnergizedNodeRenderer::new);
         event.registerBlockEntityRenderer(ModBlockEntities.AURA_NODE.get(), AuraNodeRenderer::new);
         event.registerBlockEntityRenderer(ModBlockEntities.ARCANE_WORKBENCH.get(), ArcaneWorkbenchRenderer::new);
         event.registerBlockEntityRenderer(ModBlockEntities.CRUCIBLE.get(), CrucibleRenderer::new);

@@ -1,0 +1,30 @@
+{
+  "category": "alchemia:thaumaturgy",
+  "column": -5,
+  "complexity": 2,
+  "icon": "alchemia:node_transducer",
+  "pages": [
+    {
+      "type": "text",
+      "key": "research.alchemia.vis_power.page"
+    },
+    {
+      "type": "recipe",
+      "recipe": "alchemia:node_transducer"
+    },
+    {
+      "type": "recipe",
+      "recipe": "alchemia:vis_relay"
+    }
+  ],
+  "parents": [
+    "alchemia:node_stabilizer"
+  ],
+  "requirements": {
+    "alchemia:auram": 3,
+    "alchemia:machina": 3,
+    "alchemia:potentia": 6
+  },
+  "row": -6,
+  "special": true
+}

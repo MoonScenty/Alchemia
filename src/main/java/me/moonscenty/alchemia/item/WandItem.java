@@ -191,6 +191,15 @@ public class WandItem extends Item implements VisHolder, Rechargeable {
                 .filter(aspect -> fine(stack).get(aspect) < capacity(stack) * FINE).toList();
     }
 
+    // in hundredths, as the vis net counts
+    public static int room(ItemStack stack, Holder<Aspect> aspect) {
+        return Math.max(0, capacity(stack) * FINE - fine(stack).get(aspect));
+    }
+
+    public static void addFine(ItemStack stack, Holder<Aspect> aspect, int amount) {
+        put(stack, aspect, amount);
+    }
+
     private static int put(ItemStack stack, Holder<Aspect> aspect, int amount) {
         if (!aspect.value().isPrimal()) {
             return amount;

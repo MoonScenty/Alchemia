@@ -124,6 +124,23 @@ public class ModBlockStateProvider extends BlockStateProvider {
             return ConfiguredModel.builder().modelFile(model).build();
         });
         simpleBlockItem(ModBlocks.FLUX_GOO.get(), models().getExistingFile(modLoc("block/flux_goo_7")));
+
+        // gas gathers under a ceiling, so its layer hangs from the top
+        ResourceLocation gas = modLoc("block/flux_gas");
+        getVariantBuilder(ModBlocks.FLUX_GAS.get()).forAllStates(state -> {
+            int depth = state.getValue(me.moonscenty.alchemia.block.taint.FluxGasBlock.LEVEL);
+            int height = 2 + depth * 2;
+            ModelFile model = models().getBuilder("flux_gas_" + depth)
+                    .parent(models().getExistingFile(mcLoc("block/block")))
+                    .texture("particle", gas)
+                    .texture("gas", gas)
+                    .renderType("translucent")
+                    .element().from(0, 16 - height, 0).to(16, 16, 16)
+                    .allFaces((side, face) -> face.texture("#gas").cullface(side == Direction.DOWN ? null : side))
+                    .end();
+            return ConfiguredModel.builder().modelFile(model).build();
+        });
+        simpleBlockItem(ModBlocks.FLUX_GAS.get(), models().getExistingFile(modLoc("block/flux_gas_7")));
     }
 
     private void taintFibre() {
@@ -353,6 +370,11 @@ public class ModBlockStateProvider extends BlockStateProvider {
 
     private void nodeStabilizer() {
         drawnElsewhere(ModBlocks.NODE_STABILIZER, "item/legacy/node_stabilizer");
+        drawnElsewhere(ModBlocks.NODE_TRANSDUCER, "item/legacy/node_converter");
+        drawnElsewhere(ModBlocks.VIS_RELAY, "item/legacy/vis_relay");
+        drawnElsewhere(ModBlocks.WORKBENCH_CHARGER, "item/legacy/vis_relay");
+        simpleBlock(ModBlocks.ENERGIZED_NODE.get(),
+                models().getBuilder("energized_node").texture("particle", mcLoc("block/glass")));
         simpleBlock(ModBlocks.AURA_NODE.get(), models().getBuilder("aura_node").texture("particle", mcLoc("block/glass")));
         axisBlock(ModBlocks.SILVERWOOD_KNOT.get(), modLoc("block/silverwood_knot"), modLoc("block/silverwood_knot_top"));
     }

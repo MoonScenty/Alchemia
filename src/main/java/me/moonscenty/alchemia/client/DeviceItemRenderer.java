@@ -18,6 +18,11 @@ public class DeviceItemRenderer extends BlockEntityWithoutLevelRenderer {
         super(Minecraft.getInstance().getBlockEntityRenderDispatcher(), Minecraft.getInstance().getEntityModels());
     }
 
+    private static float clientTicks() {
+        var player = Minecraft.getInstance().player;
+        return player == null ? 0.0F : player.tickCount;
+    }
+
     @Override
     public void renderByItem(ItemStack stack, ItemDisplayContext context, PoseStack pose, MultiBufferSource buffers,
             int light, int overlay) {
@@ -29,6 +34,12 @@ public class DeviceItemRenderer extends BlockEntityWithoutLevelRenderer {
         } else if (stack.is(ModBlocks.ARCANE_BORE_BASE.get().asItem())) {
             ArcaneBoreBaseRenderer.draw(pose, buffers.getBuffer(RenderType.entityCutoutNoCull(
                     ArcaneBoreRenderer.TEXTURE)), Direction.NORTH, light, overlay);
+        } else if (stack.is(ModBlocks.VIS_RELAY.get().asItem())) {
+            VisRelayRenderer.draw(pose, buffers, Direction.UP, -1, false, false, clientTicks(), light, overlay);
+        } else if (stack.is(ModBlocks.WORKBENCH_CHARGER.get().asItem())) {
+            VisRelayRenderer.draw(pose, buffers, Direction.UP, -1, false, true, clientTicks(), light, overlay);
+        } else if (stack.is(ModBlocks.NODE_TRANSDUCER.get().asItem())) {
+            NodeTransducerRenderer.draw(pose, buffers, 0, 0, 0, light, overlay, false);
         } else if (stack.is(ModBlocks.CRYSTALLIZER.get().asItem())) {
             float partial = Minecraft.getInstance().getTimer().getGameTimeDeltaPartialTick(false);
             CrystallizerRenderer.draw(pose, buffers, Direction.UP, 0.0F, 0xFFFFFFFF,

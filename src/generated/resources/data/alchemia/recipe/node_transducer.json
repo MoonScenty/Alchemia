@@ -1,0 +1,35 @@
+{
+  "type": "alchemia:arcane_shaped",
+  "key": {
+    "A": {
+      "tag": "alchemia:nitor"
+    },
+    "C": {
+      "item": "minecraft:comparator"
+    },
+    "I": {
+      "item": "minecraft:iron_ingot"
+    },
+    "R": {
+      "item": "minecraft:redstone_block"
+    },
+    "S": {
+      "item": "alchemia:node_stabilizer"
+    }
+  },
+  "pattern": [
+    "RCR",
+    "ISI",
+    "RAR"
+  ],
+  "research": "alchemia:vis_power",
+  "result": {
+    "count": 1,
+    "id": "alchemia:node_transducer"
+  },
+  "vis": {
+    "alchemia:aer": 32,
+    "alchemia:ignis": 32,
+    "alchemia:perditio": 32
+  }
+}

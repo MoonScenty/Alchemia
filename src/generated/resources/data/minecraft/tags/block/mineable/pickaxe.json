@@ -1,5 +1,9 @@
 {
   "values": [
+    "alchemia:vis_relay",
+    "alchemia:workbench_charger",
+    "alchemia:node_transducer",
+    "alchemia:node_stabilizer",
     "alchemia:alchemical_construct",
     "alchemia:advanced_alchemical_construct",
     "#c:storage_blocks/thaumium",

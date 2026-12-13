@@ -1459,9 +1459,19 @@ python tools/remap_tiny.py legacymappings/mappings tc4/decompiled/thaumcraft tc4
   - 찾기는 TC4 `createClue`대로다: 스캔할 때 아이템·블록·엔티티·상 조건이 맞는 숨은 연구 가운데 하나를 골라 "찾음"으로 표시한다. 뒤틀림(목욕 소금), Primal Charm(원시 포커스)도 같은 표시를 준다. TC5식 단서 묶음(Clues 상수)과 TC5 받침대의 추가 게이트는 지웠다.
   - 연구 그림은 TC4처럼 `r_*` 그림을 쓰는 항목이 있다(`research_icon/<id>`, TC4 jar에서 읽음).
   - 연금 복제·제조·엔트로피 처리 레시피를 TC4 Alt 레시피로 바꿨다(화약·슬라임·점토·발광석·먹물 / 거미줄·이끼 낀 조약돌·얼음 / 금 간 석재 벽돌·뼛가루). TC4에 없는 것은 지웠다.
-  - 빠진 항목(기능이 아직 없음): `focus_warding`, `cap_copper`, `cap_silver`, `wand_ped_foc`, `node_stabilizer_adv`, `vis_power`, `vis_charge_relay`, `grate`, `flux_scrub`, `warded_arcana`, `pure_tin/silver/lead`, `trans_copper/tin/silver/lead`, `node_jar`, `deconstructor`, `research_dupe`, `prim_node`, `adv_alchemy_furnace`, `essentia_reservoir`, 골렘학의 나머지. 가상 항목 `cap_iron`·`rod_wood`는 처음부터 쓰므로 두지 않는다.
-  - 없는 부모를 뺀 곳: `focal_manipulation`의 `VISPOWER`(비스 망과 함께 되돌린다).
+  - 빠진 항목(기능이 아직 없음): `focus_warding`, `cap_copper`, `cap_silver`, `wand_ped_foc`, `node_stabilizer_adv`, `grate`, `flux_scrub`, `warded_arcana`, `pure_tin/silver/lead`, `trans_copper/tin/silver/lead`, `node_jar`, `deconstructor`, `research_dupe`, `prim_node`, `adv_alchemy_furnace`, `essentia_reservoir`, 골렘학의 나머지. 가상 항목 `cap_iron`·`rod_wood`는 처음부터 쓰므로 두지 않는다.
+  - 없는 부모를 뺀 곳: 없음(`focal_manipulation`의 `VISPOWER`는 비스 망과 함께 되돌렸다).
   - 아직 TC5인 연구 방식(다음 몫): secondary 연구를 TC4는 상 점수로 사는데 우리는 경험치로 산다. TC4의 상 점수 주머니, 스캔한 물건 기억(지금은 같은 물건에서 여러 번 찾을 수 있다), 연구 탁자 비용, 발견 노트, `research_dupe`, 분해기, 형제 선, 연구 목록의 TC4 판 그림(`gui_research` 230줄)과 TC4 목록 화면 전체.
+- [x] **비스 망을 TC4로** (2026-12-13)
+  - TC4 `VisNetHandler`·`TileVisNode`대로 짓는다(`aura/visnet`). 단위는 센티비스(1/100 비스)로, 완드가 쥐는 단위와 같다.
+  - 활성화된 오라 노드(원천, 범위 8): 원래 노드의 상을 원초 상으로 풀되 겹치면 큰 쪽(merge)을 남기고, 수식어(BRIGHT ×1.2·PALE ×0.8·FADING ×0.5)를 곱한 뒤 제곱근을 내림한 값을 매 틱 내놓는다. UNSTABLE은 ±2가 붙고 1/500로 다시 뽑는다. 완드로 끌어쓸 수 없다.
+  - 노드 변환기: 안정기(신호 없음) 위 노드 위에 얹고 신호를 주면 1000틱 동안 노드를 비우며 활성화한다. 신호를 끊으면 950틱 뒤 빈 평범한 노드로 돌아간다. 활성화된 노드는 안정기·변환기가 빠지면 폭발(블록은 안 부숨)하고 ±7 안의 빈칸 50곳에 플럭스 구스(아래)·플럭스 기체(위)를 남긴다.
+  - 비스 중계기(범위 8): 부모 하나, 자식 여럿. 시선이 막히면 끊긴다(40틱마다 다시 본다). 파편으로 원초 상에 맞추고(같은 파편·균형 파편이면 풂), 완드로 차례로 바꾼다. 맞춘 중계기는 맞추지 않은 것·같은 것과만 잇는다. 붙은 블록이 없어지면 떨어진다. 빛 10(이어짐)/2.
+  - 비스 충전 중계기: Arcane Workbench 위에서 매 틱 원초 상마다 5센티비스까지 완드에 채운다.
+  - 끌어쓸 때 노드에서 끌어쓰는 쪽으로 반짝이가 날아간다(같은 자리 0.5~0.6초에 한 번). 중계기 사이 빔은 평소 흐리고(고글이면 진함) 흐를 때 그 상 색으로 번쩍인다.
+  - 플럭스 기체: 위로 오르는 유한 기체(12틱마다). 닿으면 1/10로 Flux Flu(1200틱) 또는 멀미를 주고 한 칸 줄어든다.
+  - 연구 `vis_power`·`vis_charge_relay`와 레시피(Node Transducer·Vis Relay ×2·Vis Charge Relay)는 TC4 값 그대로다.
+  - 아직 없는 것: 비스 망에서 끌어쓰는 장치(다음 몫 "청크 오라 걷어내기"에서 Infernal Furnace·Arcane Bore·Crystallizer·Focal Manipulator·Mirror를 옮긴다), Amulet of Vis의 중계기 충전, Flux Scrubber, Advanced Alchemical Furnace. Vis Exhaustion은 지금 TC5 이름인 Flux Flu로 둔다.
 - [ ] **2단계: 빈 것 채우기**
   - TC5 JSON 블록 모양을 쓰던 블록(Research Table, Arcane Workbench, Crucible, 받침대, 양초, 램프, Arcane Ear, Focal Manipulator, Infernal Furnace, Mnemonic Matrix, 탁자 등): TC4 렌더러·블록 그림(`lamp_side/top`, `arcaneear*`, `crucible1~6`, `pipe_*`, `pedestal_*`, `metalbase` …)을 보고 우리 JSON을 새로 짓는다.
   - TC4가 코드로 그리던 것: 밸브 고리(밸브 그림을 두께 있게, 지금은 막대만 그린다), Research Table 몸체(TC4는 두 칸짜리라 지금은 잉크병·두루마리만), 완드·지팡이·관·결정 메시.

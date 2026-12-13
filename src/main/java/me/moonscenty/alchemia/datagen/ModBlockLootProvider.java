@@ -122,6 +122,9 @@ public class ModBlockLootProvider extends BlockLootSubProvider {
         dropSelf(ModBlocks.SPA.get());
         dropSelf(ModBlocks.RECHARGE_PEDESTAL.get());
         dropSelf(ModBlocks.NODE_STABILIZER.get());
+        dropSelf(ModBlocks.NODE_TRANSDUCER.get());
+        dropSelf(ModBlocks.VIS_RELAY.get());
+        dropSelf(ModBlocks.WORKBENCH_CHARGER.get());
         dropOther(ModBlocks.SILVERWOOD_KNOT.get(), ModBlocks.SILVERWOOD.log().get());
         dropSelf(ModBlocks.ARCANE_PEDESTAL.get());
         dropSelf(ModBlocks.INFUSION_MATRIX.get());
@@ -138,6 +141,7 @@ public class ModBlockLootProvider extends BlockLootSubProvider {
         add(ModBlocks.TAINT_SOIL.get(), noDrop());
         add(ModBlocks.TAINT_CRUST.get(), noDrop());
         add(ModBlocks.FLUX_GOO.get(), noDrop());
+        add(ModBlocks.FLUX_GAS.get(), noDrop());
         dropSelf(ModBlocks.AMBER_BLOCK.get());
         dropSelf(ModBlocks.AMBER_BRICKS.get());
 

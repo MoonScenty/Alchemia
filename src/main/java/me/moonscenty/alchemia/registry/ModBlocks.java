@@ -412,6 +412,40 @@ public class ModBlocks {
     public static final DeferredBlock<me.moonscenty.alchemia.aura.node.SilverwoodKnotBlock> SILVERWOOD_KNOT =
             registerBlockOnly("silverwood_knot", () -> new me.moonscenty.alchemia.aura.node.SilverwoodKnotBlock(
                     BlockBehaviour.Properties.ofFullCopy(SILVERWOOD.log().get())));
+    // --- vis network ---
+
+    public static final DeferredBlock<me.moonscenty.alchemia.aura.visnet.VisRelayBlock> VIS_RELAY =
+            register("vis_relay", () -> new me.moonscenty.alchemia.aura.visnet.VisRelayBlock(
+                    BlockBehaviour.Properties.ofFullCopy(Blocks.IRON_BLOCK).mapColor(MapColor.METAL)
+                            .strength(3.0F, 17.0F).noOcclusion()
+                            .lightLevel(state -> state.getValue(
+                                    me.moonscenty.alchemia.aura.visnet.VisRelayBlock.LIT) ? 10 : 2)));
+
+    public static final DeferredBlock<me.moonscenty.alchemia.aura.visnet.WorkbenchChargerBlock> WORKBENCH_CHARGER =
+            register("workbench_charger", () -> new me.moonscenty.alchemia.aura.visnet.WorkbenchChargerBlock(
+                    BlockBehaviour.Properties.ofFullCopy(Blocks.IRON_BLOCK).mapColor(MapColor.METAL)
+                            .strength(3.0F, 17.0F).noOcclusion()));
+
+    public static final DeferredBlock<me.moonscenty.alchemia.aura.visnet.NodeTransducerBlock> NODE_TRANSDUCER =
+            register("node_transducer", () -> new me.moonscenty.alchemia.aura.visnet.NodeTransducerBlock(
+                    BlockBehaviour.Properties.ofFullCopy(Blocks.STONE_BRICKS).mapColor(MapColor.STONE)
+                            .strength(2.0F, 12.0F).noOcclusion()));
+
+    public static final DeferredBlock<me.moonscenty.alchemia.aura.visnet.EnergizedNodeBlock> ENERGIZED_NODE =
+            registerBlockOnly("energized_node", () -> new me.moonscenty.alchemia.aura.visnet.EnergizedNodeBlock(
+                    BlockBehaviour.Properties.of().noCollission().noOcclusion().strength(2.0F, 200.0F)
+                            .lightLevel(state -> 8)
+                            .pushReaction(net.minecraft.world.level.material.PushReaction.BLOCK).noLootTable()));
+
+    public static final DeferredBlock<me.moonscenty.alchemia.block.taint.FluxGasBlock> FLUX_GAS = register("flux_gas",
+            () -> new me.moonscenty.alchemia.block.taint.FluxGasBlock(BlockBehaviour.Properties.of()
+                    .mapColor(MapColor.COLOR_PURPLE)
+                    .noOcclusion()
+                    .noCollission()
+                    .replaceable()
+                    .lightLevel(state -> 7)
+                    .pushReaction(net.minecraft.world.level.material.PushReaction.DESTROY)));
+
     public static final DeferredBlock<me.moonscenty.alchemia.aura.node.AuraNodeBlock> AURA_NODE = register("aura_node",
             () -> new me.moonscenty.alchemia.aura.node.AuraNodeBlock(BlockBehaviour.Properties.of()
                     .noCollission().noOcclusion().strength(2.0F, 200.0F).lightLevel(state -> 8)

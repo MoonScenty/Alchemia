@@ -238,6 +238,13 @@ public final class LegacyAssets {
                 .four("textures/models/node_stabilizer.png"));
         all.add(LegacyAsset.of("textures/entity/node_stabilizer_over.png")
                 .four("textures/models/node_stabilizer_over.png"));
+        all.add(LegacyAsset.of("textures/entity/node_converter.png").four("textures/models/node_converter.png"));
+        all.add(LegacyAsset.of("textures/item/legacy/node_converter.png").four("textures/models/node_converter.png"));
+        all.add(LegacyAsset.of("textures/entity/node_converter_over.png")
+                .four("textures/models/node_converter_over.png"));
+        all.add(LegacyAsset.of("textures/item/legacy/vis_relay.png").four("textures/models/vis_relay.png"));
+        all.add(LegacyAsset.of("textures/misc/energized_ring.png").four("textures/items/lightningringv.png"));
+        all.add(block("flux_gas", "fluxgas"));
 
         all.add(LegacyAsset.of("textures/entity/node_core.png").four("textures/misc/nodes.png")
                 .cropped(0, 0, 32 * NODE_CELL, NODE_CELL));

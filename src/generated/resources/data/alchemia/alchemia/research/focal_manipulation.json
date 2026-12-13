@@ -17,6 +17,9 @@
       "recipe": "alchemia:focal_manipulator"
     }
   ],
+  "parents": [
+    "alchemia:vis_power"
+  ],
   "requirements": {
     "alchemia:fabrico": 5,
     "alchemia:instrumentum": 8,
