@@ -96,6 +96,27 @@ public class WarpPolishTests {
         helper.succeed();
     }
 
+    private static int points(ServerPlayer player) {
+        return me.moonscenty.alchemia.player.PlayerKnowledge.of(player).pointsHeld().total();
+    }
+
+    // original: rolls 1-4 give one point, 81-84 up to warp/10, 85-88 nothing
+    @GameTest(template = TEMPLATE)
+    public static void whispersGiveResearchPoints(GameTestHelper helper) {
+        ServerPlayer player = stranger(helper);
+        int before = points(player);
+        WarpHandler.inflict(player, 90, 3);
+        helper.assertValueEqual(points(player), before + 1, "a low roll gives one point");
+        helper.assertValueEqual(WarpHandler.outcomeFor(90, 82).secrets(), 9, "81-84 give up to warp/10");
+        before = points(player);
+        WarpHandler.inflict(player, 90, 82);
+        int gained = points(player) - before;
+        helper.assertTrue(gained >= 1 && gained <= 9, "between one and nine, got " + gained);
+        helper.assertValueEqual(WarpHandler.outcomeFor(90, 86).secrets(), 0, "85-88 are quiet");
+        helper.assertValueEqual(WarpHandler.outcomeFor(90, 6).secrets(), 0, "and so are 5-8");
+        helper.succeed();
+    }
+
     @GameTest(template = TEMPLATE)
     public static void milkOnlyCuresTheBlur(GameTestHelper helper) {
         ServerPlayer player = stranger(helper);

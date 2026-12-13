@@ -147,11 +147,31 @@ public class WarpHandler {
                     .withStyle(net.minecraft.ChatFormatting.DARK_PURPLE, net.minecraft.ChatFormatting.ITALIC), false);
             me.moonscenty.alchemia.research.Clues.give(player, salts);
         }
-        if (lasting > 25) {
-            learn(player, me.moonscenty.alchemia.Alchemia.id("eldritch_minor"));
+        // original also hands over research points with each
+        reveal(player, lasting > 25, "eldritch_minor", 10);
+        reveal(player, lasting > 50, "eldritch_major", 20);
+    }
+
+    private static void reveal(net.minecraft.world.entity.player.Player player, boolean due, String name,
+            int secrets) {
+        net.minecraft.resources.ResourceLocation research = me.moonscenty.alchemia.Alchemia.id(name);
+        if (!due || PlayerKnowledge.of(player).hasResearch(research)) {
+            return;
         }
-        if (lasting > 50) {
-            learn(player, me.moonscenty.alchemia.Alchemia.id("eldritch_major"));
+        revealSecrets(player, secrets);
+        learn(player, research);
+    }
+
+    // original grantResearch: 1 to `times` points, each of a random primal
+    public static void revealSecrets(net.minecraft.world.entity.player.Player player, int times) {
+        RandomSource random = player.getRandom();
+        int amount = 1 + random.nextInt(Math.max(1, times));
+        var primals = me.moonscenty.alchemia.registry.ModAspects.primals();
+        for (int i = 0; i < amount; i++) {
+            var aspect = primals.get(random.nextInt(primals.size()));
+            PlayerKnowledge.update(player, known -> known.withPoints(aspect, 1));
+            player.displayClientMessage(Component.translatable("scan.alchemia.points",
+                    aspect.value().displayName(), 1).withStyle(ChatFormatting.DARK_AQUA), true);
         }
     }
 
@@ -219,23 +239,28 @@ public class WarpHandler {
     public static final int NO_MESSAGE = -1;
     private static final int CLARITY_ROLL = 76;
 
+    // secrets: how many rolls of research points the whispers may give, 0 for none
     public record Outcome(int message, Optional<Holder<MobEffect>> effect, int duration, int amplifier,
-            Summons summons, boolean stubborn) {
+            Summons summons, boolean stubborn, int secrets) {
         static Outcome whisper(int message) {
-            return new Outcome(message, Optional.empty(), 0, 0, Summons.NOTHING, false);
+            return new Outcome(message, Optional.empty(), 0, 0, Summons.NOTHING, false, 0);
         }
 
         static Outcome ail(int message, Holder<MobEffect> effect, int duration, int amplifier) {
-            return new Outcome(message, Optional.of(effect), duration, amplifier, Summons.NOTHING, false);
+            return new Outcome(message, Optional.of(effect), duration, amplifier, Summons.NOTHING, false, 0);
         }
 
         // original: cleared of its curative items, so milk does not touch it
         static Outcome stubborn(int message, Holder<MobEffect> effect, int duration, int amplifier) {
-            return new Outcome(message, Optional.of(effect), duration, amplifier, Summons.NOTHING, true);
+            return new Outcome(message, Optional.of(effect), duration, amplifier, Summons.NOTHING, true, 0);
         }
 
         static Outcome summon(int message, Summons summons) {
-            return new Outcome(message, Optional.empty(), 0, 0, summons, false);
+            return new Outcome(message, Optional.empty(), 0, 0, summons, false, 0);
+        }
+
+        static Outcome reveal(int secrets) {
+            return new Outcome(NO_MESSAGE, Optional.empty(), 0, 0, Summons.NOTHING, false, Math.max(1, secrets));
         }
     }
 
@@ -252,7 +277,9 @@ public class WarpHandler {
     public static Outcome outcomeFor(int warp, int roll) {
         int amp = Math.min(3, warp / 15);
 
-        if (roll <= 8) {
+        if (roll <= 4) {
+            return Outcome.reveal(1);
+        } else if (roll <= 8) {
             return Outcome.whisper(NO_MESSAGE);
         } else if (roll <= 12) {
             return Outcome.whisper(2);
@@ -290,8 +317,9 @@ public class WarpHandler {
             return Outcome.whisper(14);
         } else if (roll <= 80) {
             return Outcome.stubborn(5, ModEffects.UNNATURAL_HUNGER, 6000, amp);
+        } else if (roll <= 84) {
+            return Outcome.reveal(warp / 10);
         } else if (roll <= 88) {
-            // TC4 grants research on 81-84; not ported yet
             return Outcome.whisper(NO_MESSAGE);
         } else if (roll <= 92) {
             return Outcome.summon(12, Summons.SPIDERS);
@@ -312,16 +340,10 @@ public class WarpHandler {
             player.setData(ModAttachments.WARP, WarpData.of(player).eased());
             announce(player, WarpData.Kind.STICKY, -1);
         }
-        // the two mildest are only sounds
-        RandomSource random = player.getRandom();
-        if (roll <= 4) {
-            hear(player, BuiltInRegistries.SOUND_EVENT.wrapAsHolder(SoundEvents.CREEPER_PRIMED),
-                    player.getX(), player.getY(), player.getZ(), 1.0F, 0.5F);
-        } else if (roll <= 8) {
-            hear(player, SoundEvents.GENERIC_EXPLODE, player.getX() + (random.nextFloat() - 0.5F) * 20.0F,
-                    player.getY() + (random.nextFloat() - 0.5F) * 20.0F,
-                    player.getZ() + (random.nextFloat() - 0.5F) * 20.0F, 4.0F,
-                    (1.0F + (random.nextFloat() - random.nextFloat()) * 0.2F) * 0.7F);
+        if (outcome.secrets() > 0) {
+            revealSecrets(player, outcome.secrets());
+            player.sendSystemMessage(Component.translatable("warp.alchemia.secrets")
+                    .withStyle(ChatFormatting.DARK_PURPLE, ChatFormatting.ITALIC));
         }
         switch (outcome.summons()) {
             case GUARDIAN -> me.moonscenty.alchemia.entity.WarpSummons.mist(player, 1);
