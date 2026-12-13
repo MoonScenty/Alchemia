@@ -1,107 +1,92 @@
 package me.moonscenty.alchemia.block;
 
-import java.util.EnumMap;
-import java.util.Map;
+import javax.annotation.Nullable;
 
+import com.mojang.serialization.MapCodec;
+
+import me.moonscenty.alchemia.block.entity.CrystalBlockEntity;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.util.RandomSource;
 import net.minecraft.world.item.context.BlockPlaceContext;
-import net.minecraft.world.level.BlockGetter;
+import net.minecraft.world.level.Level;
 import net.minecraft.world.level.LevelAccessor;
 import net.minecraft.world.level.LevelReader;
+import net.minecraft.world.level.block.BaseEntityBlock;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.Mirror;
+import net.minecraft.world.level.block.RenderShape;
 import net.minecraft.world.level.block.Rotation;
-import net.minecraft.world.level.block.SimpleWaterloggedBlock;
+import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
-import net.minecraft.world.level.block.state.properties.BooleanProperty;
 import net.minecraft.world.level.block.state.properties.DirectionProperty;
-import net.minecraft.world.level.block.state.properties.IntegerProperty;
-import net.minecraft.world.level.material.FluidState;
-import net.minecraft.world.level.material.Fluids;
-import net.minecraft.world.phys.shapes.CollisionContext;
-import net.minecraft.world.phys.shapes.VoxelShape;
 
-public class CrystalBlock extends Block implements SimpleWaterloggedBlock {
-    public static final int MAX_AGE = 3;
-    public static final IntegerProperty AGE = BlockStateProperties.AGE_3;
+// original BlockCrystal metadata 0-6: a crafted cluster held to one face, which never grows
+public class CrystalBlock extends BaseEntityBlock {
+    public static final MapCodec<CrystalBlock> CODEC = simpleCodec(properties -> new CrystalBlock(null, properties));
     public static final DirectionProperty FACING = BlockStateProperties.FACING;
-    public static final BooleanProperty WATERLOGGED = BlockStateProperties.WATERLOGGED;
 
-    private static final int[] HEIGHTS = {3, 4, 5, 7};
-    private static final int[] INSETS = {4, 3, 3, 3};
-    private static final Map<Direction, VoxelShape[]> SHAPES = makeShapes();
-
+    @Nullable
     private final CrystalType type;
 
-    public CrystalBlock(CrystalType type, Properties properties) {
+    // a null type is the mixed cluster
+    public CrystalBlock(@Nullable CrystalType type, Properties properties) {
         super(properties);
         this.type = type;
-        registerDefaultState(stateDefinition.any().setValue(AGE, 0).setValue(FACING, Direction.UP).setValue(WATERLOGGED, false));
+        registerDefaultState(stateDefinition.any().setValue(FACING, Direction.UP));
     }
 
+    @Nullable
     public CrystalType getType() {
         return type;
     }
 
-    public static int getLightLevel(BlockState state) {
-        return 2 + state.getValue(AGE) * 3;
-    }
-
-    private static Map<Direction, VoxelShape[]> makeShapes() {
-        Map<Direction, VoxelShape[]> shapes = new EnumMap<>(Direction.class);
-        for (Direction direction : Direction.values()) {
-            VoxelShape[] byAge = new VoxelShape[MAX_AGE + 1];
-            for (int age = 0; age <= MAX_AGE; age++) {
-                int h = HEIGHTS[age];
-                int i = INSETS[age];
-                byAge[age] = switch (direction) {
-                    case UP -> Block.box(i, 0, i, 16 - i, h, 16 - i);
-                    case DOWN -> Block.box(i, 16 - h, i, 16 - i, 16, 16 - i);
-                    case NORTH -> Block.box(i, i, 16 - h, 16 - i, 16 - i, 16);
-                    case SOUTH -> Block.box(i, i, 0, 16 - i, 16 - i, h);
-                    case EAST -> Block.box(0, i, i, h, 16 - i, 16 - i);
-                    case WEST -> Block.box(16 - h, i, i, 16, 16 - i, 16 - i);
-                };
-            }
-            shapes.put(direction, byAge);
-        }
-        return shapes;
+    @Override
+    protected MapCodec<? extends BaseEntityBlock> codec() {
+        return CODEC;
     }
 
     @Override
-    protected VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {
-        return SHAPES.get(state.getValue(FACING))[state.getValue(AGE)];
+    protected RenderShape getRenderShape(BlockState state) {
+        return RenderShape.ENTITYBLOCK_ANIMATED;
+    }
+
+    @Override
+    public BlockEntity newBlockEntity(BlockPos pos, BlockState state) {
+        return new CrystalBlockEntity(pos, state);
     }
 
     @Override
     protected boolean canSurvive(BlockState state, LevelReader level, BlockPos pos) {
-        Direction direction = state.getValue(FACING);
-        BlockPos supportPos = pos.relative(direction.getOpposite());
-        return level.getBlockState(supportPos).isFaceSturdy(level, supportPos, direction);
+        Direction facing = state.getValue(FACING);
+        BlockPos support = pos.relative(facing.getOpposite());
+        return level.getBlockState(support).isFaceSturdy(level, support, facing);
     }
 
     @Override
-    protected BlockState updateShape(BlockState state, Direction direction, BlockState neighborState, LevelAccessor level, BlockPos pos, BlockPos neighborPos) {
-        if (state.getValue(WATERLOGGED)) {
-            level.scheduleTick(pos, Fluids.WATER, Fluids.WATER.getTickDelay(level));
-        }
-
+    protected BlockState updateShape(BlockState state, Direction direction, BlockState neighbour,
+            LevelAccessor level, BlockPos pos, BlockPos neighbourPos) {
         return direction == state.getValue(FACING).getOpposite() && !state.canSurvive(level, pos)
                 ? Blocks.AIR.defaultBlockState()
-                : super.updateShape(state, direction, neighborState, level, pos, neighborPos);
+                : super.updateShape(state, direction, neighbour, level, pos, neighbourPos);
     }
 
     @Override
     public BlockState getStateForPlacement(BlockPlaceContext context) {
-        LevelAccessor level = context.getLevel();
-        BlockPos pos = context.getClickedPos();
-        return defaultBlockState()
-                .setValue(WATERLOGGED, level.getFluidState(pos).getType() == Fluids.WATER)
-                .setValue(FACING, context.getClickedFace());
+        BlockState state = defaultBlockState().setValue(FACING, context.getClickedFace());
+        return state.canSurvive(context.getLevel(), context.getClickedPos()) ? state : null;
+    }
+
+    @Override
+    public void animateTick(BlockState state, Level level, BlockPos pos, RandomSource random) {
+        if (random.nextInt(17) == 0) {
+            int colour = type != null ? type.colour()
+                    : CrystalType.values()[random.nextInt(CrystalType.values().length)].colour();
+            me.moonscenty.alchemia.client.CrystalSparks.spark(level, pos, colour);
+        }
     }
 
     @Override
@@ -115,12 +100,7 @@ public class CrystalBlock extends Block implements SimpleWaterloggedBlock {
     }
 
     @Override
-    protected FluidState getFluidState(BlockState state) {
-        return state.getValue(WATERLOGGED) ? Fluids.WATER.getSource(false) : super.getFluidState(state);
-    }
-
-    @Override
     protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
-        builder.add(AGE, FACING, WATERLOGGED);
+        builder.add(FACING);
     }
 }

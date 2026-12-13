@@ -61,7 +61,11 @@ public class ModResearchProvider {
         r("know_frag", at, ModItems.KNOWLEDGE_FRAGMENT.get(), 3, -2, 0).auto().round().parents("research")
                 .recipes("unknown_research_notes").in(c);
         r("thaumonomicon", at, ModItems.THAUMONOMICON.get(), 1, -2, 0).auto().round().parents("research").in(c);
-        r("ore", at, ModBlocks.CINNABAR_ORE.get(), -2, -2, 0).auto().round().in(c);
+        R ore = r("ore", at, ModBlocks.CINNABAR_ORE.get(), -2, -2, 0).auto().round();
+        for (CrystalType type : CrystalType.values()) {
+            ore.recipes(type.getName() + "_crystal");
+        }
+        ore.recipes("mixed_crystal").in(c);
         r("plants", at, ModBlocks.GREATWOOD.sapling().get(), -2, -4, 0).auto().round()
                 .recipes("greatwood_planks", "silverwood_planks").in(c);
         r("enchant", at, null, -4, -2, 0).auto().round().picture().in(c);

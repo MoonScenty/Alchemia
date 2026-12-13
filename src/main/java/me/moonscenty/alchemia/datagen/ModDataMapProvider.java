@@ -291,6 +291,7 @@ public class ModDataMapProvider extends DataMapProvider {
         tag(ModTags.Items.ORES_AMBER, a(EARTH, 1).add(TRAP, 3).add(CRYSTAL, 2));
         for (CrystalType type : CrystalType.values()) {
             item(ModItems.SHARDS.get(type), a(MAGIC, 1).add(type.aspect(), 2).add(CRYSTAL, 1));
+            item(ModBlocks.INFUSED_STONES.get(type), a(EARTH, 1).add(type.aspect(), 3).add(CRYSTAL, 2));
         }
         item(ModItems.IRON_CLUSTER, a(ORDER, 1).add(METAL, 6).add(EARTH, 1));
         item(ModItems.GOLD_CLUSTER, a(ORDER, 1).add(METAL, 4).add(EARTH, 1).add(GREED, 2));

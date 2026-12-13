@@ -378,6 +378,12 @@ public class ModBlocks {
 
 
     public static final Map<CrystalType, DeferredBlock<CrystalBlock>> CRYSTALS = registerCrystals();
+    public static final DeferredBlock<CrystalBlock> MIXED_CRYSTAL = register("mixed_crystal",
+            () -> new CrystalBlock(null, crystal()));
+    public static final DeferredBlock<me.moonscenty.alchemia.block.StrangeCrystalBlock> STRANGE_CRYSTALS =
+            registerBlockOnly("strange_crystals", () -> new me.moonscenty.alchemia.block.StrangeCrystalBlock(crystal()));
+    public static final Map<CrystalType, DeferredBlock<me.moonscenty.alchemia.block.InfusedStoneBlock>> INFUSED_STONES =
+            registerInfusedStones();
 
     public static final DeferredBlock<NitorBlock> NITOR = register("nitor", () -> new NitorBlock(
             BlockBehaviour.Properties.of()
@@ -715,17 +721,33 @@ public class ModBlocks {
     private static Map<CrystalType, DeferredBlock<CrystalBlock>> registerCrystals() {
         Map<CrystalType, DeferredBlock<CrystalBlock>> crystals = new EnumMap<>(CrystalType.class);
         for (CrystalType type : CrystalType.values()) {
-            crystals.put(type, register(type.getName() + "_crystal", () -> new CrystalBlock(type, BlockBehaviour.Properties.of()
-                    .mapColor(MapColor.QUARTZ)
-                    .strength(0.25F)
-                    .sound(new net.neoforged.neoforge.common.util.DeferredSoundType(1.0F, 1.0F, ModSounds.CRYSTAL,
-                            ModSounds.CRYSTAL, ModSounds.CRYSTAL, ModSounds.CRYSTAL, ModSounds.CRYSTAL))
-                    .lightLevel(CrystalBlock::getLightLevel)
-                    .forceSolidOn()
-                    .noOcclusion()
-                    .pushReaction(PushReaction.DESTROY))));
+            crystals.put(type, register(type.getName() + "_crystal", () -> new CrystalBlock(type, crystal())));
         }
         return Collections.unmodifiableMap(crystals);
+    }
+
+    // original BlockCrystal: glass, hardness 0.7, light 0.5
+    private static BlockBehaviour.Properties crystal() {
+        return BlockBehaviour.Properties.of()
+                .mapColor(MapColor.QUARTZ)
+                .strength(0.7F, 0.6F)
+                .sound(new net.neoforged.neoforge.common.util.DeferredSoundType(1.0F, 1.0F, ModSounds.CRYSTAL,
+                        ModSounds.CRYSTAL, ModSounds.CRYSTAL, ModSounds.CRYSTAL, ModSounds.CRYSTAL))
+                .lightLevel(state -> 7)
+                .noOcclusion()
+                .pushReaction(PushReaction.DESTROY);
+    }
+
+    private static Map<CrystalType, DeferredBlock<me.moonscenty.alchemia.block.InfusedStoneBlock>> registerInfusedStones() {
+        Map<CrystalType, DeferredBlock<me.moonscenty.alchemia.block.InfusedStoneBlock>> stones =
+                new EnumMap<>(CrystalType.class);
+        for (CrystalType type : CrystalType.values()) {
+            // original BlockCustomOre: rock, hardness 1.5, resistance 5
+            stones.put(type, register(type.getName() + "_infused_stone",
+                    () -> new me.moonscenty.alchemia.block.InfusedStoneBlock(type, BlockBehaviour.Properties
+                            .ofFullCopy(Blocks.STONE).strength(1.5F, 3.0F))));
+        }
+        return Collections.unmodifiableMap(stones);
     }
 
     private static DeferredBlock<TaintGroundBlock> registerTaintGround(String name, TaintGroundBlock.Kind kind) {

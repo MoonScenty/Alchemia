@@ -49,9 +49,6 @@ import net.neoforged.neoforge.client.extensions.common.RegisterClientExtensionsE
 public class AlchemiaClientSetup {
     @SubscribeEvent
     public static void wrapModels(ModelEvent.ModifyBakingResult event) {
-        ModBlocks.CRYSTALS.values().forEach(crystal -> crystal.get().getStateDefinition().getPossibleStates()
-                .forEach(state -> event.getModels().computeIfPresent(BlockModelShaper.stateToModelLocation(state),
-                        (location, ours) -> new LegacyCrystalModel(ours, state))));
         event.getModels().computeIfPresent(BlockModelShaper.stateToModelLocation(ModBlocks.WARDED.get().defaultBlockState()),
                 (location, ours) -> new WardedBlockModel(ours));
         ModBlocks.WARDED_GLASS.get().getStateDefinition().getPossibleStates().forEach(state -> event.getModels()
@@ -169,8 +166,8 @@ public class AlchemiaClientSetup {
         event.register((stack, tint) -> tint == 1 ? named(stack) : PLAIN, ModItems.JAR_LABEL.get());
         event.register((stack, tint) -> tint == 0 ? inside(stack) : PLAIN, ModBlocks.JAR.get().asItem(),
                 ModBlocks.VOID_JAR.get().asItem());
-        ModBlocks.CRYSTALS.forEach((type, crystal) -> event.register(
-                (stack, tint) -> tint == 0 ? 0xFF000000 | type.aspect().value().color() : PLAIN, crystal.get().asItem()));
+        ModBlocks.INFUSED_STONES.forEach((type, stone) -> event.register(
+                (stack, tint) -> tint == 0 ? FastColor.ARGB32.opaque(type.colour()) : PLAIN, stone.get().asItem()));
         ModItems.ROBES.values().forEach(robe -> event.register(
                 (stack, tint) -> tint == 0 ? FastColor.ARGB32.opaque(RobeItem.dyed(stack)) : PLAIN, robe.get()));
     }
@@ -224,9 +221,8 @@ public class AlchemiaClientSetup {
                                      : jar.colour())
                         : 0xFFFFFF, ModBlocks.JAR.get(), ModBlocks.VOID_JAR.get());
 
-        ModBlocks.CRYSTALS.forEach((type, crystal) -> event.register(
-                (state, level, pos, tint) -> tint == LegacyCrystalModel.TINT ? type.aspect().value().color() : -1,
-                crystal.get()));
+        ModBlocks.INFUSED_STONES.forEach((type, stone) -> event.register(
+                (state, level, pos, tint) -> tint == 0 ? type.colour() : -1, stone.get()));
     }
 
     @SubscribeEvent
@@ -240,6 +236,28 @@ public class AlchemiaClientSetup {
                 ModBlocks.ARCANE_BORE.get().asItem(), ModBlocks.ARCANE_BORE_BASE.get().asItem(),
                 ModBlocks.VIS_RELAY.get().asItem(), ModBlocks.WORKBENCH_CHARGER.get().asItem(),
                 ModBlocks.NODE_TRANSDUCER.get().asItem(), ModBlocks.DECONSTRUCTION_TABLE.get().asItem());
+        event.registerItem(new net.neoforged.neoforge.client.extensions.common.IClientItemExtensions() {
+            @Override
+            public net.minecraft.client.renderer.BlockEntityWithoutLevelRenderer getCustomRenderer() {
+                return DeviceItemRenderer.INSTANCE;
+            }
+        }, java.util.stream.Stream.concat(ModBlocks.CRYSTALS.values().stream(), java.util.stream.Stream.of(
+                ModBlocks.MIXED_CRYSTAL)).map(block -> block.get().asItem())
+                .toArray(net.minecraft.world.item.Item[]::new));
+        // original BlockCustomOre.addHitEffects
+        ModBlocks.INFUSED_STONES.forEach((type, stone) -> event.registerBlock(
+                new net.neoforged.neoforge.client.extensions.common.IClientBlockExtensions() {
+                    @Override
+                    public boolean addHitEffects(net.minecraft.world.level.block.state.BlockState state,
+                            net.minecraft.world.level.Level level, net.minecraft.world.phys.HitResult target,
+                            net.minecraft.client.particle.ParticleEngine manager) {
+                        if (level instanceof net.minecraft.client.multiplayer.ClientLevel client
+                                && target instanceof net.minecraft.world.phys.BlockHitResult block) {
+                            CrystalSparks.sparkle(client, block.getBlockPos(), type.sparkle());
+                        }
+                        return false;
+                    }
+                }, stone.get()));
         event.registerItem(new net.neoforged.neoforge.client.extensions.common.IClientItemExtensions() {
             @Override
             public net.minecraft.client.renderer.BlockEntityWithoutLevelRenderer getCustomRenderer() {
@@ -319,6 +337,7 @@ public class AlchemiaClientSetup {
         event.registerBlockEntityRenderer(ModBlockEntities.BANNER.get(), BannerRenderer::new);
         event.registerBlockEntityRenderer(ModBlockEntities.FLUX_SCRUBBER.get(), FluxScrubberRenderer::new);
         event.registerBlockEntityRenderer(ModBlockEntities.ESSENTIA_RESERVOIR.get(), EssentiaReservoirRenderer::new);
+        event.registerBlockEntityRenderer(ModBlockEntities.CRYSTAL.get(), CrystalRenderer::new);
         event.registerBlockEntityRenderer(ModBlockEntities.ADVANCED_ALCHEMICAL_FURNACE.get(),
                 AdvancedAlchemicalFurnaceRenderer::new);
         event.registerBlockEntityRenderer(ModBlockEntities.ELDRITCH_LOCK.get(), EldritchLockRenderer::new);

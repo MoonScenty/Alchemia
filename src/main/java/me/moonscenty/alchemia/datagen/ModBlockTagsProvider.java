@@ -81,8 +81,10 @@ public class ModBlockTagsProvider extends BlockTagsProvider {
                 .addTag(net.minecraft.tags.BlockTags.MINEABLE_WITH_SHOVEL)
                 .addTag(ModTags.Blocks.TAINT);
         ModBlocks.TALLOW_CANDLES.values().forEach(candle -> tag(ModTags.Blocks.STABILISES_INFUSION).add(candle.get()));
+        // original IInfusionStabiliser: candles, skulls and crystals
         tag(ModTags.Blocks.STABILISES_INFUSION)
                 .addTag(BlockTags.CANDLES)
+                .addTag(ModTags.Blocks.CRYSTALS)
                 .add(Blocks.SKELETON_SKULL, Blocks.SKELETON_WALL_SKULL,
                         Blocks.WITHER_SKELETON_SKULL, Blocks.WITHER_SKELETON_WALL_SKULL,
                         Blocks.ZOMBIE_HEAD, Blocks.ZOMBIE_WALL_HEAD,
@@ -149,9 +151,8 @@ public class ModBlockTagsProvider extends BlockTagsProvider {
         ModBlocks.PLANTS.forEach(plant -> tag(BlockTags.SWORD_EFFICIENT).add(plant.get()));
 
         ModBlocks.CRYSTALS.values().forEach(crystal -> tag(ModTags.Blocks.CRYSTALS).add(crystal.get()));
-        tag(ModTags.Blocks.CRYSTAL_GROWABLE)
-                .addTag(BlockTags.BASE_STONE_OVERWORLD)
-                .addTag(BlockTags.BASE_STONE_NETHER);
+        tag(ModTags.Blocks.CRYSTALS).add(ModBlocks.MIXED_CRYSTAL.get(), ModBlocks.STRANGE_CRYSTALS.get());
+        ModBlocks.INFUSED_STONES.values().forEach(stone -> tag(BlockTags.MINEABLE_WITH_PICKAXE).add(stone.get()));
 
         tag(ModTags.Blocks.TAINT).add(ModBlocks.TAINT_FIBRE.get(), ModBlocks.TAINT_SOIL.get(),
                 ModBlocks.TAINT_CRUST.get());

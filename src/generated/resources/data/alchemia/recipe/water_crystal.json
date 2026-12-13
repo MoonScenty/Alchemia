@@ -1,0 +1,28 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "alchemia:water_shard"
+    },
+    {
+      "item": "alchemia:water_shard"
+    },
+    {
+      "item": "alchemia:water_shard"
+    },
+    {
+      "item": "alchemia:water_shard"
+    },
+    {
+      "item": "alchemia:water_shard"
+    },
+    {
+      "item": "alchemia:water_shard"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "alchemia:water_crystal"
+  }
+}

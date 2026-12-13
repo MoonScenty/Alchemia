@@ -5,6 +5,8 @@
     "alchemia:water_crystal",
     "alchemia:earth_crystal",
     "alchemia:order_crystal",
-    "alchemia:entropy_crystal"
+    "alchemia:entropy_crystal",
+    "alchemia:mixed_crystal",
+    "alchemia:strange_crystals"
   ]
 }

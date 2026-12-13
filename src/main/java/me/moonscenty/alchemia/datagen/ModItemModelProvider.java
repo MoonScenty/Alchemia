@@ -177,8 +177,6 @@ public class ModItemModelProvider extends ItemModelProvider {
             withExistingParent(name, mcLoc("item/generated")).texture("layer0", modLoc("block/" + name));
         });
 
-        ModBlocks.CRYSTALS.values().forEach(crystal -> withExistingParent(crystal.getId().getPath(),
-                mcLoc("item/generated")).texture("layer0", modLoc("item/legacy/crystal_planter")));
     }
 
     private static void held(ItemModelBuilder model, ItemDisplayContext context, float rx, float ry, float rz,
@@ -275,8 +273,11 @@ public class ModItemModelProvider extends ItemModelProvider {
                 .transform(net.minecraft.world.item.ItemDisplayContext.FIRST_PERSON_RIGHT_HAND)
                 .rotation(0, 45, 0).scale(0.4F).end()
                 .end();
-        for (String device : java.util.List.of("centrifuge", "crystallizer", "arcane_bore", "arcane_bore_base", "vis_relay",
-                "workbench_charger", "node_transducer", "deconstruction_table", "node_jar")) {
+        java.util.List<String> devices = new java.util.ArrayList<>(java.util.List.of("centrifuge", "crystallizer",
+                "arcane_bore", "arcane_bore_base", "vis_relay", "workbench_charger", "node_transducer",
+                "deconstruction_table", "node_jar", "mixed_crystal"));
+        ModBlocks.CRYSTALS.values().forEach(crystal -> devices.add(crystal.getId().getPath()));
+        for (String device : devices) {
             getBuilder(device).parent(new net.neoforged.neoforge.client.model.generators.ModelFile
                             .UncheckedModelFile("minecraft:builtin/entity"))
                     .transforms()

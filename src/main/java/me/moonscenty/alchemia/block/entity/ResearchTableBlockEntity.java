@@ -90,9 +90,12 @@ public class ResearchTableBlockEntity extends SyncedBlockEntity implements Conta
             BlockState found = level.getBlockState(at);
             Holder<Aspect> kind = null;
             int odds = 0;
-            if (found.getBlock() instanceof CrystalBlock crystal) {
+            if (found.getBlock() instanceof CrystalBlock crystal && crystal.getType() != null) {
                 kind = crystal.getType().aspect();
                 odds = 10;
+            } else if (found.getBlock() instanceof me.moonscenty.alchemia.block.InfusedStoneBlock stone) {
+                kind = stone.getType().aspect();
+                odds = 20;
             } else if (found.is(BlockTags.FIRE) || found.getFluidState().is(FluidTags.LAVA)) {
                 kind = ModAspects.FIRE;
                 odds = 20;

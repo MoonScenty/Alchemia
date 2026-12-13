@@ -236,6 +236,17 @@ public class ModBlockEntities {
                     .build(null));
 
     public static final DeferredHolder<BlockEntityType<?>,
+            BlockEntityType<me.moonscenty.alchemia.block.entity.CrystalBlockEntity>> CRYSTAL =
+            BLOCK_ENTITIES.register("crystal", () -> BlockEntityType.Builder
+                    .of(me.moonscenty.alchemia.block.entity.CrystalBlockEntity::new, java.util.stream.Stream.concat(
+                            java.util.stream.Stream.concat(ModBlocks.CRYSTALS.values().stream(),
+                                    java.util.stream.Stream.of(ModBlocks.MIXED_CRYSTAL)),
+                            java.util.stream.Stream.of(ModBlocks.STRANGE_CRYSTALS))
+                            .map(block -> (net.minecraft.world.level.block.Block) block.get())
+                            .toArray(net.minecraft.world.level.block.Block[]::new))
+                    .build(null));
+
+    public static final DeferredHolder<BlockEntityType<?>,
             BlockEntityType<me.moonscenty.alchemia.block.entity.FluxScrubberBlockEntity>> FLUX_SCRUBBER =
             BLOCK_ENTITIES.register("flux_scrubber", () -> BlockEntityType.Builder
                     .of(me.moonscenty.alchemia.block.entity.FluxScrubberBlockEntity::new,

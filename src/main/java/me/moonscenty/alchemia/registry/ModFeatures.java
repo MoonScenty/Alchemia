@@ -1,7 +1,7 @@
 package me.moonscenty.alchemia.registry;
 
 import me.moonscenty.alchemia.Alchemia;
-import me.moonscenty.alchemia.worldgen.CrystalClustersFeature;
+import me.moonscenty.alchemia.worldgen.InfusedStoneFeature;
 import me.moonscenty.alchemia.worldgen.NodeFeature;
 import me.moonscenty.alchemia.worldgen.BigTreeTrunkPlacer;
 import me.moonscenty.alchemia.worldgen.SilverwoodTrunkPlacer;
@@ -51,8 +51,8 @@ public class ModFeatures {
             com.mojang.serialization.MapCodec<me.moonscenty.alchemia.worldgen.HalloweenSpawnsModifier>> HALLOWEEN_SPAWNS =
             BIOME_MODIFIERS.register("halloween_spawns", () -> me.moonscenty.alchemia.worldgen.HalloweenSpawnsModifier.CODEC);
 
-    public static final DeferredHolder<Feature<?>, CrystalClustersFeature> CRYSTAL_CLUSTERS = FEATURES.register("crystal_clusters",
-            () -> new CrystalClustersFeature(NoneFeatureConfiguration.CODEC));
+    public static final DeferredHolder<Feature<?>, InfusedStoneFeature> INFUSED_STONE = FEATURES.register("infused_stone",
+            () -> new InfusedStoneFeature(NoneFeatureConfiguration.CODEC));
 
     public static final DeferredHolder<Feature<?>, me.moonscenty.alchemia.worldgen.EldritchRingFeature> ELDRITCH_RING =
             FEATURES.register("eldritch_ring",

@@ -37,6 +37,9 @@ public class ModBlockStateProvider extends BlockStateProvider {
         simpleBlockWithItem(ModBlocks.DEEPSLATE_CINNABAR_ORE);
 
         ModBlocks.CRYSTALS.values().forEach(this::crystal);
+        crystal(ModBlocks.MIXED_CRYSTAL);
+        crystal(ModBlocks.STRANGE_CRYSTALS);
+        ModBlocks.INFUSED_STONES.values().forEach(this::infusedStone);
 
         simpleBlockWithItem(ModBlocks.THAUMIUM_BLOCK);
 
@@ -605,7 +608,21 @@ public class ModBlockStateProvider extends BlockStateProvider {
         simpleBlock(wood.sapling().get(), models().cross(wood.sapling().getId().getPath(), blockTexture(wood.sapling().get())).renderType("cutout"));
     }
 
-    private void crystal(DeferredBlock<CrystalBlock> block) {
+    // original BlockCustomOreRenderer: stone, then the tinted ore over it at no less than light 10
+    private void infusedStone(DeferredBlock<? extends Block> block) {
+        var model = models().withExistingParent(block.getId().getPath(), mcLoc("block/block"))
+                .texture("particle", modLoc("block/legacy/infused_stone"))
+                .texture("stone", modLoc("block/legacy/infused_stone"))
+                .texture("ore", modLoc("block/legacy/infused_ore"))
+                .renderType("cutout");
+        model.element().from(0, 0, 0).to(16, 16, 16)
+                .allFaces((side, face) -> face.texture("#stone").cullface(side)).end();
+        model.element().from(0, 0, 0).to(16, 16, 16)
+                .allFaces((side, face) -> face.texture("#ore").cullface(side).tintindex(0).emissivity(10, 0)).end();
+        simpleBlockWithItem(block.get(), model);
+    }
+
+    private void crystal(DeferredBlock<? extends Block> block) {
         simpleBlock(block.get(), models().getBuilder("crystal")
                 .texture("particle", modLoc("block/legacy/crystal")).renderType("cutout"));
     }

@@ -107,6 +107,16 @@ public class ModRecipeProvider extends RecipeProvider {
         ShapelessRecipeBuilder.shapeless(RecipeCategory.TOOLS, ModItems.SCRIBING_TOOLS.get())
                 .requires(ModItems.SCRIBING_TOOLS.get()).requires(Tags.Items.DYES_BLACK)
                 .unlockedBy("has_tools", has(ModItems.SCRIBING_TOOLS.get())).save(output, Alchemia.id("scribing_tools_refill"));
+        // original Clusters0-6
+        ShapelessRecipeBuilder mixed = ShapelessRecipeBuilder.shapeless(RecipeCategory.DECORATIONS,
+                ModBlocks.MIXED_CRYSTAL.get());
+        for (CrystalType type : CrystalType.values()) {
+            ShapelessRecipeBuilder.shapeless(RecipeCategory.DECORATIONS, ModBlocks.CRYSTALS.get(type).get())
+                    .requires(ModItems.SHARDS.get(type).get(), 6)
+                    .unlockedBy("has_shard", has(ModItems.SHARDS.get(type).get())).save(output);
+            mixed.requires(ModItems.SHARDS.get(type).get());
+        }
+        mixed.unlockedBy("has_shard", has(ModItems.SHARDS.get(CrystalType.AIR).get())).save(output);
         ShapedRecipeBuilder.shaped(RecipeCategory.TOOLS, ModItems.THAUMOMETER.get())
                 .pattern(" 1 ").pattern("IGI").pattern(" 1 ")
                 .define('I', Tags.Items.INGOTS_GOLD).define('G', Tags.Items.GLASS_BLOCKS_COLORLESS)
@@ -497,8 +507,9 @@ public class ModRecipeProvider extends RecipeProvider {
                 new ItemStack(ModItems.THAUMOSTATIC_GIRDLE.get()), AspectList.of(ModAspects.FLIGHT, 16)
                         .add(ModAspects.ENERGY, 32).add(ModAspects.AIR, 32).add(ModAspects.TRAVEL, 16),
                 8, "hover_girdle");
+        Ingredient mixedCluster = Ingredient.of(ModBlocks.MIXED_CRYSTAL);
         infusion(output, "vis_amulet", Ingredient.of(ModItems.MUNDANE_AMULET),
-                List.of(charm, air, fire, charm, water, earth),
+                List.of(charm, mixedCluster, mixedCluster, charm, mixedCluster, mixedCluster),
                 new ItemStack(ModItems.VIS_AMULET.get()), AspectList.of(ModAspects.AURA, 24)
                         .add(ModAspects.ENERGY, 64).add(ModAspects.MAGIC, 64).add(ModAspects.VOID, 24),
                 6, "vis_amulet");

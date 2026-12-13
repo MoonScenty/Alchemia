@@ -66,6 +66,7 @@ python tools/remap_tiny.py legacymappings/mappings tc4/decompiled/thaumcraft tc4
 - [x] **1. 기반 자원** — datagen 구성 완료 (`./gradlew runData`)
   - [x] A. 광석·결정: 호박/진사 광석(+심층암), 결정 7종(4단계), 조각 7종+균형 조각, 진사 원석, 군집 4종, 제련 레시피, 월드젠
     - 결정의 성장·전파·플럭스 오염은 오라에 의존하므로 5단계에서 구현. 지금은 생성된 크기 그대로 유지된다.
+    - 2026-12-13: 결정은 TC4대로 바꿨다(Infused Stone 광석, 자라지 않는 결정 덩이). 아래 "결정 체계를 TC4로".
     - ~~바이옴별 결정 편향(원본 `BiomeHandler`)은 2단계 이후.~~ → 2026-11-07에 넣었다(아래 "월드 생성").
     - 군집 입수 경로(원소 곡괭이, 도가니 정제)는 9·7단계에서.
   - [x] B. 금속·기본 재료: 타우미움/황동 블록·주괴·조각·톱니바퀴·판, 철 판, 수은 방울, 살리스 문두스, 9개 압축/해체·판·톱니바퀴 조합법
@@ -187,7 +188,7 @@ python tools/remap_tiny.py legacymappings/mappings tc4/decompiled/thaumcraft tc4
     - 원본처럼 받침 위 1.5칸 자리에서 **0.5칸** 안의 노드만 붙잡는다. 노드는 노드 자석으로 그 자리까지 끌어와야 한다. 끌어당기는 힘(1/1000)과 둘째부터 밀어내는 힘(1/750)도 원본 그대로다. 노드 자석이 없던 동안 2.5칸으로 넓혀 두었다가 2026-11-08에 되돌렸다.
   - [x] **5B-3. 노드 읽기** — 타우모미터 없이는 노드가 보이지 않고, 가까이 가면 상·크기·종류가 뜨며, 스캔하면 노드의 상을 배운다
     - 드러내는 수단은 태그(`alchemia:reveals`)로 두었다. 9단계의 계시의 고글은 태그에 들어오기만 하면 된다.
-  - [x] **5B-4. 은빛나무 노드와 결정 성장**
+  - [x] **5B-4. 은빛나무 노드와 결정 성장** (결정 성장은 2026-12-13에 TC4대로 지웠다)
     - 은빛나무 세 그루 중 하나꼴로 줄기 중간에 순수 노드(크기 1/3)가 들어 있다. 트리 데코레이터(`NodeInTreeDecorator`)라 심은 묘목에서 자란 나무도 같다 (원본과 동일).
     - 결정(`CrystalGrowth`): 오라가 기준치의 1/8 아래면 한 단계씩 줄며 땅에 되돌려주고, 기준치 + BASE/16 이상이면 BASE/8을 먹고 자란다. 다 자라면 주변 바위에 씨를 뿌린다.
     - 세대(`generation` 1~4) 속성. 세대가 높을수록 느리고 작게 멈추며 4세대는 번지지 않는다 — 동굴 하나가 결정으로 차는 것을 막는 장치. **원본에도 있던 것**이다(`BlockCrystal.GENERATION`, 1~4).
@@ -1534,7 +1535,18 @@ python tools/remap_tiny.py legacymappings/mappings tc4/decompiled/thaumcraft tc4
 - [x] **작은 정리 둘** (2026-12-13)
   - 뒤틀림 사건의 연구 점수(TC4 `WarpEvents.grantResearch`): 굴림 1~4는 1점, 81~84는 1~뒤틀림/10점, 한 점마다 무작위 원초 상. 엘드리치 소·대 연구가 열릴 때도 1~10점·1~20점을 준다. 5~8과 85~88은 아무 일도 없다. 1~8에 남아 있던 TC5식 소리(크리퍼·폭발)는 지웠다.
   - 연구 상 값 대조: 우리 연구 전부의 상·복잡도·뒤틀림을 TC4 `ConfigResearch`와 맞춰 보니 이미 같았다. 없는 것은 Copper·Silver Cap, 순수·변환 금속, 골렘 연구뿐이다.
-  - Crystal Cluster 레시피는 넣지 않았다. 우리 결정은 TC5식(월드에 자라고 단계만큼 조각을 떨굼)이고 TC4는 Infused Stone 광석이 조각을 주고 결정 덩이는 만들어 쓰는(부수면 조각 여섯) 블록이라, 레시피만 넣으면 어긋난다. 결정 체계를 TC4로 옮길 때 함께 한다.
+  - ~~Crystal Cluster 레시피는 넣지 않았다.~~ → 바로 아래 "결정 체계를 TC4로"에서 체계째 옮겼다.
+- [x] **결정 체계를 TC4로** (2026-12-13). TC4 `BlockCustomOre`·`BlockCustomOreRenderer`·`BlockCrystal`·`BlockCrystalItem`·`BlockCrystalRenderer`·`TileCrystal`·`TileCrystalRenderer`·`ModelCrystal`·`TileEldritchCrystalRenderer`·`FXSpark`·`FXSparkle`·`ThaumcraftWorldGenerator`(광석)·`GenCommon`·`GenNestRoom`·`TileResearchTable.recalculateBonus`·`ConfigRecipes`(Clusters, VisAmulet)·`ConfigAspects`를 읽어 옮겼다.
+  - **Infused Stone 광석 여섯**(`<상>_infused_stone`): 돌 그림 위에 상 색으로 물든 광석 그림을 덧그리고, 덧그림은 빛 10 아래로 어두워지지 않는다. 캐면 그 상의 조각 1~(2+행운)개와 경험치 0~3, 섬세한 손길이면 블록. 아무 곡괭이나 된다. 경도 1.5·폭발 저항 3. 때리면 상 색 반짝이(`FXSparkle` 색 종류)가 튄다. 상 값은 땅 1 + 그 상 3 + 결정 2.
+  - **월드 생성**: 청크마다 8번, 0 ~ 지표−5 높이에 크기 6 광맥을 맨 돌에만 놓는다. 3분의 1은 바이옴 성향을 따른다.
+  - **Crystal Cluster 여섯 + Mixed Crystal Cluster**: 조각 여섯(혹은 상마다 하나)으로 만드는 장식 블록이다. 자라지 않는다. 놓은 면에 붙고 그 면이 사라지면 떨어진다. 부수면 조각 여섯(혼합은 상마다 하나). 경도 0.7·빛 7, 결정 소리. 원본 `ModelCrystal` 상자 여섯을 원본 난수(`메타 + x + y·z`)로 돌려 그리고, 조각마다 빛이 조금씩 일렁인다. 혼합은 가운데가 질서 색, 둘레가 공기·불·물·땅·엔트로피 색이다. 이따금 상 색 불꽃(`FXSpark`, `particles2.png`)이 튄다. 판 위 아이템도 같은 그림이다.
+  - **Strange Crystals**(아이템 없음): 바깥 땅 미로에만 난다. 원본 `vcrystal.obj`의 딱지 받침과 반투명 결정. 뒤의 블록이 공기가 되면 떨어지고, 부수면 균형 조각 하나.
+  - 결정 덩이와 Strange Crystals는 모두 **주입을 안정시킨다**(원본 `IInfusionStabiliser`).
+  - 연구 테이블 보너스: 결정 덩이는 1/10, Infused Stone은 1/20로 제 상을 준다. 혼합 덩이는 주지 않는다.
+  - Vis Amulet 주입 재료를 원본대로 Primal Charm 둘 + Mixed Crystal Cluster 넷으로 되돌렸다(그동안 조각 넷으로 대신하고 있었다).
+  - 미로 장식(`GenCommon`): 장식 칸의 2/3은 **Glowing Crusted Stone**(그동안 Eldritch Stone이었다)이고 그중 1/12은 빈 옆면에 Strange Crystals를 붙인다. 1/3·7/8은 Glyphed Stone. 나머지는 원본의 룬 돌 함정(`TileEldritchTrap`)인데 아직 없어서 벽을 그대로 둔다(그동안 색 결정을 놓았다). 둥지 방 천장은 반은 딱지, 나머지의 반은 빈자리면 Strange Crystals가 매달린다.
+  - 지운 것: TC5식 결정 성장 단계(`AGE`)·물 잠김·`CrystalClustersFeature`·`crystal_growable` 태그·`LegacyCrystalModel`. 기존 월드에 생겨 있던 결정은 블록 엔티티가 없어 보이지 않을 수 있다(부수면 조각 여섯).
+  - 남은 것: Pech 마법사 거래 목록이 아직 TC5다(TC4는 4단계에 결정 덩이 일곱, 5단계에 Focus Pouch·Vis Amulet).
 - [ ] **2단계: 빈 것 채우기**
   - TC5 JSON 블록 모양을 쓰던 블록(Research Table, Arcane Workbench, Crucible, 받침대, 양초, 램프, Arcane Ear, Focal Manipulator, Infernal Furnace, Mnemonic Matrix, 탁자 등): TC4 렌더러·블록 그림(`lamp_side/top`, `arcaneear*`, `crucible1~6`, `pipe_*`, `pedestal_*`, `metalbase` …)을 보고 우리 JSON을 새로 짓는다.
   - TC4가 코드로 그리던 것: 밸브 고리(밸브 그림을 두께 있게, 지금은 막대만 그린다), Research Table 몸체(TC4는 두 칸짜리라 지금은 잉크병·두루마리만), 완드·지팡이·관·결정 메시.

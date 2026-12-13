@@ -8,6 +8,34 @@
     {
       "type": "text",
       "key": "research.alchemia.ore.page"
+    },
+    {
+      "type": "recipe",
+      "recipe": "alchemia:air_crystal"
+    },
+    {
+      "type": "recipe",
+      "recipe": "alchemia:fire_crystal"
+    },
+    {
+      "type": "recipe",
+      "recipe": "alchemia:water_crystal"
+    },
+    {
+      "type": "recipe",
+      "recipe": "alchemia:earth_crystal"
+    },
+    {
+      "type": "recipe",
+      "recipe": "alchemia:order_crystal"
+    },
+    {
+      "type": "recipe",
+      "recipe": "alchemia:entropy_crystal"
+    },
+    {
+      "type": "recipe",
+      "recipe": "alchemia:mixed_crystal"
     }
   ],
   "round": true,

@@ -26,7 +26,16 @@ public class DeviceItemRenderer extends BlockEntityWithoutLevelRenderer {
     @Override
     public void renderByItem(ItemStack stack, ItemDisplayContext context, PoseStack pose, MultiBufferSource buffers,
             int light, int overlay) {
-        if (stack.is(ModBlocks.DECONSTRUCTION_TABLE.get().asItem())) {
+        if (stack.getItem() instanceof net.minecraft.world.item.BlockItem item
+                && item.getBlock() instanceof me.moonscenty.alchemia.block.CrystalBlock crystal) {
+            // original BlockCrystalRenderer: turned a quarter, set on its foot
+            pose.pushPose();
+            pose.translate(0.5F, 0.5F, 0.5F);
+            pose.mulPose(com.mojang.math.Axis.YP.rotationDegrees(90.0F));
+            pose.translate(-0.5F, -0.5F, -0.5F);
+            CrystalRenderer.drawCluster(pose, buffers, crystal.getType(), Direction.UP, 0, (int) clientTicks());
+            pose.popPose();
+        } else if (stack.is(ModBlocks.DECONSTRUCTION_TABLE.get().asItem())) {
             DeconstructionTableRenderer.drawTable(pose, buffers, light, overlay);
         } else if (stack.is(ModBlocks.CENTRIFUGE.get().asItem())) {
             CentrifugeRenderer.draw(pose, buffers.getBuffer(RenderType.entityCutoutNoCull(CentrifugeRenderer.TEXTURE)),

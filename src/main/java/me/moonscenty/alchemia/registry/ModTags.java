@@ -12,7 +12,6 @@ public class ModTags {
     public static class Blocks {
         public static final TagKey<Block> ELDRITCH_STONEWORK = mod("eldritch_stonework");
         public static final TagKey<Block> CRYSTALS = mod("crystals");
-        public static final TagKey<Block> CRYSTAL_GROWABLE = mod("crystal_growable");
 
         public static final TagKey<Block> CINDERPEARL_PLACEABLE = mod("cinderpearl_placeable");
 

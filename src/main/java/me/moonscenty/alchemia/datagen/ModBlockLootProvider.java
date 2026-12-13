@@ -3,7 +3,7 @@ package me.moonscenty.alchemia.datagen;
 import net.minecraft.world.level.block.Blocks;
 import java.util.Set;
 
-import me.moonscenty.alchemia.block.CrystalBlock;
+import me.moonscenty.alchemia.block.CrystalType;
 import me.moonscenty.alchemia.registry.ModBlocks;
 import me.moonscenty.alchemia.registry.ModDataComponents;
 import me.moonscenty.alchemia.registry.ModItems;
@@ -176,7 +176,25 @@ public class ModBlockLootProvider extends BlockLootSubProvider {
         ModBlocks.PLANTS.forEach(plant -> dropSelf(plant.get()));
         dropSelf(ModBlocks.NITOR.get());
 
-        ModBlocks.CRYSTALS.forEach((type, crystal) -> add(crystal.get(), createCrystalDrops(crystal.get(), ModItems.SHARDS.get(type).get())));
+        // original BlockCrystal.getDrops: six of its shard, one of each from the mixed one
+        ModBlocks.CRYSTALS.forEach((type, crystal) -> add(crystal.get(), LootTable.lootTable().withPool(
+                LootPool.lootPool().add(applyExplosionDecay(crystal.get(), LootItem.lootTableItem(
+                        ModItems.SHARDS.get(type).get()).apply(SetItemCountFunction.setCount(
+                                ConstantValue.exactly(6))))))));
+        LootTable.Builder mixed = LootTable.lootTable();
+        for (CrystalType type : CrystalType.values()) {
+            mixed.withPool(LootPool.lootPool().add(applyExplosionDecay(ModBlocks.MIXED_CRYSTAL.get(),
+                    LootItem.lootTableItem(ModItems.SHARDS.get(type).get()))));
+        }
+        add(ModBlocks.MIXED_CRYSTAL.get(), mixed);
+        dropOther(ModBlocks.STRANGE_CRYSTALS.get(), ModItems.BALANCED_SHARD.get());
+        // original BlockCustomOre.getDrops: 1 to 2 + fortune shards
+        Holder<Enchantment> fortuneOre = registries.lookupOrThrow(Registries.ENCHANTMENT)
+                .getOrThrow(Enchantments.FORTUNE);
+        ModBlocks.INFUSED_STONES.forEach((type, stone) -> add(stone.get(), createSilkTouchDispatchTable(stone.get(),
+                applyExplosionDecay(stone.get(), LootItem.lootTableItem(ModItems.SHARDS.get(type).get())
+                        .apply(SetItemCountFunction.setCount(UniformGenerator.between(1.0F, 2.0F)))
+                        .apply(ApplyBonusCount.addUniformBonusCount(fortuneOre))))));
     }
 
     // the original's: sprouts give a tendril and the lump goo, each one time in five (more with fortune)
@@ -220,16 +238,6 @@ public class ModBlockLootProvider extends BlockLootSubProvider {
         Holder<Enchantment> fortune = registries.lookupOrThrow(Registries.ENCHANTMENT).getOrThrow(Enchantments.FORTUNE);
         return createSilkTouchOrShearsDispatchTable(leaves, applyExplosionCondition(leaves, LootItem.lootTableItem(sapling))
                 .when(BonusLevelTableCondition.bonusLevelFlatChance(fortune, chances)));
-    }
-
-    private LootTable.Builder createCrystalDrops(Block block, Item shard) {
-        LootPoolSingletonContainer.Builder<?> entry = LootItem.lootTableItem(shard);
-        for (int age = 1; age <= CrystalBlock.MAX_AGE; age++) {
-            entry.apply(SetItemCountFunction.setCount(ConstantValue.exactly(age + 1))
-                    .when(LootItemBlockStatePropertyCondition.hasBlockStateProperties(block)
-                            .setProperties(StatePropertiesPredicate.Builder.properties().hasProperty(CrystalBlock.AGE, age))));
-        }
-        return LootTable.lootTable().withPool(LootPool.lootPool().add(applyExplosionDecay(block, entry)));
     }
 
     @Override

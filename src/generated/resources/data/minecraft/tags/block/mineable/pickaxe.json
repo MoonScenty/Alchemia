@@ -63,6 +63,12 @@
     "alchemia:arcane_lamp",
     "alchemia:growth_lamp",
     "alchemia:fertility_lamp",
+    "alchemia:air_infused_stone",
+    "alchemia:fire_infused_stone",
+    "alchemia:water_infused_stone",
+    "alchemia:earth_infused_stone",
+    "alchemia:order_infused_stone",
+    "alchemia:entropy_infused_stone",
     "alchemia:taint_soil",
     "alchemia:taint_crust"
   ]

@@ -49,13 +49,14 @@ public final class LegacyAssets {
     public static final String INFUSER_GLOW = "infuser_glow";
 
     public static final String BELLOWS = "bellows";
+    public static final String CRYSTAL = "crystal";
 
     public static final String RESEARCH_TABLE = "research_table";
     public static final String WORKBENCH = "workbench";
 
     public static final String PILLAR_MESH = "models/legacy/pillar.obj";
 
-    public static final String CRYSTAL_MESH = "models/legacy/crystal.obj";
+    public static final String STRANGE_CRYSTALS_MESH = "models/legacy/strange_crystals.obj";
 
     public static final String STABILIZER_MESH = "models/legacy/node_stabilizer.obj";
 
@@ -118,6 +119,7 @@ public final class LegacyAssets {
             model(BRAIN, "ModelBrain", "()V"),
             model(JAR, "ModelJar", "()V"),
             model(BELLOWS, "ModelBellows", "()V"),
+            model(CRYSTAL, "ModelCrystal", "()V"),
             model(RESEARCH_TABLE, "ModelResearchTable", "()V"),
             model(WORKBENCH, "ModelArcaneWorkbench", "()V"),
             model(INFUSER, "ModelCube", "(I)V", 0),
@@ -365,6 +367,7 @@ public final class LegacyAssets {
         all.add(LegacyAsset.of("textures/particle/mote.png").four("textures/misc/particles.png")
                 .cropped(0, 224, 32, 32));
         all.add(LegacyAsset.of("textures/misc/legacy_particles.png").four("textures/misc/particles.png"));
+        all.add(LegacyAsset.of("textures/misc/legacy_particles2.png").four("textures/misc/particles2.png"));
 
         all.add(item("alumentum", "alumentum"));
         all.add(item("crystallized_essence", "crystalessence"));
@@ -628,6 +631,12 @@ public final class LegacyAssets {
         all.add(LegacyAsset.of("textures/entity/flux_scrubber.png").four("textures/models/fluxscrubber.png"));
         all.add(LegacyAsset.of("textures/item/legacy/flux_scrubber.png").four("textures/models/fluxscrubber.png"));
         all.add(LegacyAsset.of(RESERVOIR_MESH).four("textures/models/reservoir.obj"));
+        all.add(LegacyAsset.of(STRANGE_CRYSTALS_MESH).four("textures/models/vcrystal.obj"));
+        all.add(LegacyAsset.of("textures/entity/strange_crystals.png").four("textures/models/vcrystal.png"));
+        all.add(LegacyAsset.of("textures/entity/crystal.png").four("textures/models/crystal.png"));
+        all.add(block("legacy/crystal", "crystal"));
+        all.add(block("legacy/infused_stone", "infusedorestone"));
+        all.add(block("legacy/infused_ore", "infusedore"));
         all.add(LegacyAsset.of("textures/entity/essentia_reservoir.png").four("textures/models/reservoir.png"));
         all.add(LegacyAsset.of("textures/item/legacy/essentia_reservoir.png").four("textures/models/reservoir.png"));
         all.add(block("essentia_reservoir", "essentiareservoir"));
@@ -768,11 +777,11 @@ public final class LegacyAssets {
     // no Thaumcraft 4 original yet: datagen may point at these, and the game shows them missing
     private static void withoutFour(List<LegacyAsset> all) {
         String[] textures = {
-            "block/brass_block", "block/legacy/crystal", "block/legacy/lamp_fert_off", "block/legacy/lamp_fert_on",
+            "block/brass_block", "block/legacy/lamp_fert_off", "block/legacy/lamp_fert_on",
             "block/legacy/lamp_grow_off", "block/legacy/lamp_grow_on", "block/legacy/lamp_off",
             "block/legacy/lamp_on", "block/legacy/tube", "block/legacy/void_metal", "block/nitor_core",
             "item/banner", "item/banner_cultist", "item/banner_stand", "item/banner_symbol",
-            "item/legacy/crystal_planter", "item/legacy/tube_buffer", "item/legacy/tube_filter",
+            "item/legacy/tube_buffer", "item/legacy/tube_filter",
             "item/legacy/tube_normal", "item/legacy/tube_oneway", "item/legacy/tube_restrict",
             "item/legacy/tube_valve", "item/thaumometer"};
         String[] models = {

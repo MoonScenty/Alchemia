@@ -3,7 +3,8 @@
   "biomes": "#alchemia:has_ores",
   "features": [
     "alchemia:ore_amber",
-    "alchemia:ore_cinnabar"
+    "alchemia:ore_cinnabar",
+    "alchemia:ore_infused_stone"
   ],
   "step": "underground_ores"
 }

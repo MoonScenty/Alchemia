@@ -9,44 +9,7 @@
           "functions": [
             {
               "add": false,
-              "conditions": [
-                {
-                  "block": "alchemia:entropy_crystal",
-                  "condition": "minecraft:block_state_property",
-                  "properties": {
-                    "age": "1"
-                  }
-                }
-              ],
-              "count": 2.0,
-              "function": "minecraft:set_count"
-            },
-            {
-              "add": false,
-              "conditions": [
-                {
-                  "block": "alchemia:entropy_crystal",
-                  "condition": "minecraft:block_state_property",
-                  "properties": {
-                    "age": "2"
-                  }
-                }
-              ],
-              "count": 3.0,
-              "function": "minecraft:set_count"
-            },
-            {
-              "add": false,
-              "conditions": [
-                {
-                  "block": "alchemia:entropy_crystal",
-                  "condition": "minecraft:block_state_property",
-                  "properties": {
-                    "age": "3"
-                  }
-                }
-              ],
-              "count": 4.0,
+              "count": 6.0,
               "function": "minecraft:set_count"
             },
             {

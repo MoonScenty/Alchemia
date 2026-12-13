@@ -6,8 +6,6 @@ import java.util.Random;
 
 import me.moonscenty.alchemia.aura.BiomePaint;
 import me.moonscenty.alchemia.worldgen.ModBiomes;
-import me.moonscenty.alchemia.block.CrystalBlock;
-import me.moonscenty.alchemia.block.CrystalType;
 import me.moonscenty.alchemia.block.LootBlock;
 import me.moonscenty.alchemia.block.eldritch.AncientBedrockBlock;
 import me.moonscenty.alchemia.block.eldritch.CrabSpawnerBlockEntity;
@@ -141,6 +139,11 @@ public final class MazeBuilder {
 
     private static BlockState tile() {
         return ModBlocks.ANCIENT_TILE.get().defaultBlockState();
+    }
+
+    private static BlockState strangeCrystals(Direction facing) {
+        return ModBlocks.STRANGE_CRYSTALS.get().defaultBlockState()
+                .setValue(me.moonscenty.alchemia.block.StrangeCrystalBlock.FACING, facing);
     }
 
     private static BlockState glyphed() {
@@ -286,20 +289,22 @@ public final class MazeBuilder {
         for (BlockPos at : decoCommon) {
             int exposed = exposed(at);
             if (exposed > 0 && (exposed == 1 || !voidInSight(at)) && touchesStone(at)) {
+                // original: glowing crust, glyphs, or a runed trap stone (not ported, so the wall stays)
                 int kind = world.nextInt(3) != 0 ? 0 : world.nextInt(8) != 0 ? 1 : 2;
                 switch (kind) {
-                    case 0 -> set(at, ModBlocks.ELDRITCH_STONE.get().defaultBlockState());
-                    case 1 -> set(at, glyphed());
-                    default -> {
-                        for (Direction side : SIDES) {
-                            if (level.isEmptyBlock(at.relative(side))) {
-                                CrystalType type = CrystalType.values()[world.nextInt(7)];
-                                level.setBlock(at.relative(side), ModBlocks.CRYSTALS.get(type).get().defaultBlockState()
-                                        .setValue(CrystalBlock.FACING, side)
-                                        .setValue(CrystalBlock.AGE, world.nextInt(3) + 1), Block.UPDATE_CLIENTS);
-                                break;
+                    case 0 -> {
+                        set(at, ModBlocks.GLOWING_CRUSTED_STONE.get().defaultBlockState());
+                        if (world.nextInt(12) == 0) {
+                            for (Direction side : SIDES) {
+                                if (level.isEmptyBlock(at.relative(side))) {
+                                    level.setBlock(at.relative(side), strangeCrystals(side), Block.UPDATE_CLIENTS);
+                                    break;
+                                }
                             }
                         }
+                    }
+                    case 1 -> set(at, glyphed());
+                    default -> {
                     }
                 }
             }
@@ -867,7 +872,13 @@ public final class MazeBuilder {
                 place(x + a, y + 1, z + b, CRUST);
                 place(x + a, y + 10, z + b, ROCK);
                 place(x + a, y + 9, z + b, CRUST);
-                place(x + a, y + 8, z + b, CRUST);
+                // original: crust, or now and then strange crystals hanging from the ceiling
+                BlockPos hanging = new BlockPos(x + a, y + 8, z + b);
+                if (random.nextBoolean()) {
+                    place(x + a, y + 8, z + b, CRUST);
+                } else if (random.nextBoolean() && level.isEmptyBlock(hanging)) {
+                    level.setBlock(hanging, strangeCrystals(Direction.DOWN), Block.UPDATE_CLIENTS);
+                }
             }
         }
         place(x + 8, y + 2, z + 8, CRUST);

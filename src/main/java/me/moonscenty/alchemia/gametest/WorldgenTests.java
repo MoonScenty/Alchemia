@@ -179,28 +179,30 @@ public class WorldgenTests {
         helper.succeed();
     }
 
+    // original: infused stone only takes the place of plain stone
     @GameTest(template = TEMPLATE)
-    public static void crystalsKeepOutOfWater(GameTestHelper helper) {
-        BlockPos centre = TREE_BASE.above(3);
-        for (BlockPos pos : BlockPos.betweenClosed(centre.offset(-2, -2, -2), centre.offset(2, 2, 2))) {
-            helper.setBlock(pos, Blocks.STONE);
-        }
-        for (BlockPos pos : BlockPos.betweenClosed(centre.offset(-1, -1, -1), centre.offset(1, 1, 1))) {
-            helper.setBlock(pos, Blocks.WATER);
-        }
+    public static void infusedStoneVeinsOnlyTakeStone(GameTestHelper helper) {
+        BlockPos centre = TREE_BASE.above(4);
         ServerLevel level = helper.getLevel();
         net.minecraft.util.RandomSource random = net.minecraft.util.RandomSource.create(7L);
-        for (int i = 0; i < 10; i++) {
-            helper.assertValueEqual(me.moonscenty.alchemia.worldgen.CrystalClustersFeature.cluster(level,
-                    helper.absolutePos(centre), me.moonscenty.alchemia.block.CrystalType.WATER, random), 0,
-                    "crystals grown in water");
+        var water = me.moonscenty.alchemia.block.CrystalType.WATER;
+        var stone = ModBlocks.INFUSED_STONES.get(water).get();
+        for (BlockPos pos : BlockPos.betweenClosed(centre.offset(-3, -3, -3), centre.offset(3, 3, 3))) {
+            helper.setBlock(pos, Blocks.DIRT);
         }
-        for (BlockPos pos : BlockPos.betweenClosed(centre.offset(-1, -1, -1), centre.offset(1, 1, 1))) {
-            helper.setBlock(pos, Blocks.AIR);
+        for (int i = 0; i < 5; i++) {
+            me.moonscenty.alchemia.worldgen.InfusedStoneFeature.vein(level, level.getChunkSource().getGenerator(),
+                    random, helper.absolutePos(centre), water);
         }
-        int grown = me.moonscenty.alchemia.worldgen.CrystalClustersFeature.cluster(level, helper.absolutePos(centre),
-                me.moonscenty.alchemia.block.CrystalType.WATER, random);
-        helper.assertTrue(grown > 0, "but they should grow in a dry pocket");
+        helper.assertValueEqual(count(helper, stone), 0, "infused stone in dirt");
+        for (BlockPos pos : BlockPos.betweenClosed(centre.offset(-3, -3, -3), centre.offset(3, 3, 3))) {
+            helper.setBlock(pos, Blocks.STONE);
+        }
+        for (int i = 0; i < 5; i++) {
+            me.moonscenty.alchemia.worldgen.InfusedStoneFeature.vein(level, level.getChunkSource().getGenerator(),
+                    random, helper.absolutePos(centre), water);
+        }
+        helper.assertTrue(count(helper, stone) > 0, "but it should settle into stone");
         helper.succeed();
     }
 

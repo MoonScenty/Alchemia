@@ -1,0 +1,28 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "alchemia:order_shard"
+    },
+    {
+      "item": "alchemia:order_shard"
+    },
+    {
+      "item": "alchemia:order_shard"
+    },
+    {
+      "item": "alchemia:order_shard"
+    },
+    {
+      "item": "alchemia:order_shard"
+    },
+    {
+      "item": "alchemia:order_shard"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "alchemia:order_crystal"
+  }
+}

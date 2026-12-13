@@ -273,10 +273,13 @@ public abstract class ModLanguageProvider extends LanguageProvider {
                 CrystalType.ORDER, new String[] {"Order", "질서"},
                 CrystalType.ENTROPY, new String[] {"Entropy", "엔트로피"});
         aspectNames.forEach((type, names) -> {
-            addBlock(ModBlocks.CRYSTALS.get(type), pick(names[0] + " Crystal", names[1] + " 결정"));
+            addBlock(ModBlocks.CRYSTALS.get(type), pick(names[0] + " Crystal Cluster", names[1] + " 결정 덩이"));
+            addBlock(ModBlocks.INFUSED_STONES.get(type), pick(names[0] + " Infused Stone", names[1] + " 주입석"));
             addItem(ModItems.SHARDS.get(type), pick(names[0] + " Shard", names[1] + " 조각"));
         });
         addItem(ModItems.BALANCED_SHARD, pick("Balanced Shard", "균형 조각"));
+        addBlock(ModBlocks.MIXED_CRYSTAL, pick("Mixed Crystal Cluster", "혼합 결정 덩이"));
+        addBlock(ModBlocks.STRANGE_CRYSTALS, pick("Strange Crystals", "기묘한 결정"));
 
         addBlock(ModBlocks.THAUMIUM_BLOCK, pick("Block of Thaumium", "타우미움 블록"));
         addItem(ModItems.THAUMIUM_INGOT, pick("Thaumium Ingot", "타우미움 주괴"));
@@ -966,8 +969,8 @@ public abstract class ModLanguageProvider extends LanguageProvider {
                  "It is simple, and you cannot think why the cult has never seen it. Set four eldritch eyes into the altar at the heart of a stone ring, one to a side, and touch it with a wand holding five hundred of every primal. The way over the altar opens. An eldritch eye is an ender eye worked on the altar with a void seed and gold.",
                  "너무 간단해서 교단이 왜 몰랐는지 모를 일이다. 돌 고리 한가운데 제단에 엘드리치의 눈 넷을 한 면에 하나씩 끼우고, 원시마다 오백씩 담은 완드를 대면 된다. 제단 위의 길이 열린다. 엘드리치의 눈은 엔더의 눈을 공허 씨앗과 금으로 제단에서 주입한 것이다."},
                 {"ore", "Ores", "광석",
-                 "Sap that hardened around something long ago, and held it there. It breaks out of the ore whole, and takes a polish that the stone around it never will. A metal that will not keep still, coaxed out of cinnabar by fire. It pools rather than sits, and every alchemist learns early to keep a lid on it. Where the aura runs thick, it settles into stone as crystal. Each shade of crystal carries the essence it grew out of, and the stone around it remembers that too.",
-                 "오래전 무언가를 감싼 채 굳어버린 수액. 그것은 아직 갇혀 있다. 광석에서 통째로 떨어져 나오며, 주변의 돌은 결코 내지 못할 광택을 낸다. 가만히 있지 못하는 금속. 불로 진사에서 끌어낸다. 놓아두면 앉지 않고 고이며, 연금술사라면 일찍이 뚜껑을 덮어두는 법부터 배운다. 오라가 짙게 고인 곳에서는 돌 속에 결정으로 내려앉는다. 결정의 빛깔마다 자라난 근원의 정수를 품고 있으며, 주변의 돌 또한 그것을 기억한다."},
+                 "Sap that hardened around something long ago, and held it there. It breaks out of the ore whole, and takes a polish that the stone around it never will. A metal that will not keep still, coaxed out of cinnabar by fire. It pools rather than sits, and every alchemist learns early to keep a lid on it. Where the aura runs thick, it settles into stone as crystal. Each shade of crystal carries the essence it grew out of, and the stone around it remembers that too. Six shards of one shade, or one of every shade, can be pressed back together into a cluster. A cluster does nothing but catch the light, and it comes apart into its shards again when broken.",
+                 "오래전 무언가를 감싼 채 굳어버린 수액. 그것은 아직 갇혀 있다. 광석에서 통째로 떨어져 나오며, 주변의 돌은 결코 내지 못할 광택을 낸다. 가만히 있지 못하는 금속. 불로 진사에서 끌어낸다. 놓아두면 앉지 않고 고이며, 연금술사라면 일찍이 뚜껑을 덮어두는 법부터 배운다. 오라가 짙게 고인 곳에서는 돌 속에 결정으로 내려앉는다. 결정의 빛깔마다 자라난 근원의 정수를 품고 있으며, 주변의 돌 또한 그것을 기억한다. 같은 빛깔의 조각 여섯, 또는 빛깔마다 하나씩을 눌러 붙이면 덩이가 된다. 덩이는 빛을 받아 반짝일 뿐 아무 쓸모가 없고, 깨뜨리면 다시 조각으로 흩어진다."},
                 {"outer_rev", "Revelations of the Outer Lands", "바깥 땅의 계시",
                  "Your suspicions are confirmed: this is not the home of the beings you have taken to calling the Eldritch. The place is something else entirely, and you doubt it belongs to reality as you understand it. It is as much a thing of the mind as of stone, and you cannot say whose mind could hold it. Of what is carved on its walls you have made out only a little.",
                  "의심이 맞았다. 이곳은 엘드리치라고 불러 온 존재들의 고향이 아니다. 전혀 다른 무언가이며, 알고 있는 현실에 속한 곳인지도 의심스럽다. 돌로 된 곳인 만큼이나 생각으로 된 곳이기도 한데, 그것을 담을 수 있는 생각이 누구의 것인지는 알 수 없다. 벽에 새겨진 것 가운데 읽어 낸 것은 아직 얼마 되지 않는다."},

@@ -55,7 +55,7 @@ import net.neoforged.neoforge.registries.NeoForgeRegistries;
 public class ModWorldgen {
     public static final ResourceKey<ConfiguredFeature<?, ?>> ORE_AMBER = configured("ore_amber");
     public static final ResourceKey<ConfiguredFeature<?, ?>> ORE_CINNABAR = configured("ore_cinnabar");
-    public static final ResourceKey<ConfiguredFeature<?, ?>> CRYSTALS = configured("crystals");
+    public static final ResourceKey<ConfiguredFeature<?, ?>> ORE_INFUSED_STONE = configured("ore_infused_stone");
 
     public static final ResourceKey<ConfiguredFeature<?, ?>> CINDERPEARL_PATCH = configured("cinderpearl_patch");
     public static final ResourceKey<PlacedFeature> CINDERPEARL_PATCH_PLACED = placed("cinderpearl_patch");
@@ -81,7 +81,7 @@ public class ModWorldgen {
     public static final ResourceKey<PlacedFeature> AURA_NODE_PLACED = placed("aura_node");
     public static final ResourceKey<PlacedFeature> ORE_AMBER_PLACED = placed("ore_amber");
     public static final ResourceKey<PlacedFeature> ORE_CINNABAR_PLACED = placed("ore_cinnabar");
-    public static final ResourceKey<PlacedFeature> CRYSTALS_PLACED = placed("crystals");
+    public static final ResourceKey<PlacedFeature> ORE_INFUSED_STONE_PLACED = placed("ore_infused_stone");
 
     public static final ResourceKey<ConfiguredFeature<?, ?>> MAGICAL_FOREST_TREES = configured("magical_forest_trees");
     public static final ResourceKey<PlacedFeature> MAGICAL_FOREST_TREES_PLACED = placed("magical_forest_trees");
@@ -93,7 +93,6 @@ public class ModWorldgen {
     public static final ResourceKey<PlacedFeature> VISHROOMS_BY_TREES_PLACED = placed("vishrooms_by_trees");
 
     public static final ResourceKey<BiomeModifier> ADD_ORES = biomeModifier("add_ores");
-    public static final ResourceKey<BiomeModifier> ADD_CRYSTALS = biomeModifier("add_crystals");
     public static final ResourceKey<BiomeModifier> ADD_NODES = biomeModifier("add_nodes");
     public static final ResourceKey<BiomeModifier> ADD_GREATWOOD = biomeModifier("add_greatwood");
     public static final ResourceKey<BiomeModifier> ADD_SOME_GREATWOOD = biomeModifier("add_some_greatwood");
@@ -168,7 +167,7 @@ public class ModWorldgen {
         context.register(VISHROOMS_BY_TREES, new ConfiguredFeature<>(ModFeatures.VISHROOMS_BY_TREES.get(),
                 NoneFeatureConfiguration.INSTANCE));
 
-        context.register(CRYSTALS, new ConfiguredFeature<>(ModFeatures.CRYSTAL_CLUSTERS.get(),
+        context.register(ORE_INFUSED_STONE, new ConfiguredFeature<>(ModFeatures.INFUSED_STONE.get(),
                 NoneFeatureConfiguration.INSTANCE));
     }
 
@@ -252,7 +251,7 @@ public class ModWorldgen {
         context.register(VISHROOMS_BY_TREES_PLACED, new PlacedFeature(configured.getOrThrow(VISHROOMS_BY_TREES),
                 List.of(BiomeFilter.biome())));
 
-        context.register(CRYSTALS_PLACED, new PlacedFeature(configured.getOrThrow(CRYSTALS), List.of()));
+        context.register(ORE_INFUSED_STONE_PLACED, new PlacedFeature(configured.getOrThrow(ORE_INFUSED_STONE), List.of()));
     }
 
     public static void bootstrapBiomeModifiers(BootstrapContext<BiomeModifier> context) {
@@ -262,7 +261,8 @@ public class ModWorldgen {
         HolderSet<Biome> withOres = biomes.getOrThrow(ModTags.Biomes.HAS_ORES);
 
         context.register(ADD_ORES, new BiomeModifiers.AddFeaturesBiomeModifier(withOres,
-                HolderSet.direct(placed.getOrThrow(ORE_AMBER_PLACED), placed.getOrThrow(ORE_CINNABAR_PLACED)),
+                HolderSet.direct(placed.getOrThrow(ORE_AMBER_PLACED), placed.getOrThrow(ORE_CINNABAR_PLACED),
+                        placed.getOrThrow(ORE_INFUSED_STONE_PLACED)),
                 GenerationStep.Decoration.UNDERGROUND_ORES));
 
         context.register(ADD_GREATWOOD, new BiomeModifiers.AddFeaturesBiomeModifier(biomes.getOrThrow(ModTags.Biomes.HAS_GREATWOOD),
@@ -289,8 +289,6 @@ public class ModWorldgen {
         context.register(ADD_NODES, new BiomeModifiers.AddFeaturesBiomeModifier(biomes.getOrThrow(ModTags.Biomes.HAS_NODES),
                 HolderSet.direct(placed.getOrThrow(AURA_NODE_PLACED)), GenerationStep.Decoration.TOP_LAYER_MODIFICATION));
 
-        context.register(ADD_CRYSTALS, new BiomeModifiers.AddFeaturesBiomeModifier(withOres,
-                HolderSet.direct(placed.getOrThrow(CRYSTALS_PLACED)), GenerationStep.Decoration.UNDERGROUND_DECORATION));
 
         // original's spawns
         context.register(SPAWN_ANGRY_ZOMBIES, BiomeModifiers.AddSpawnsBiomeModifier.singleSpawn(

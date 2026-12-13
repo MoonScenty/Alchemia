@@ -92,21 +92,6 @@ public final class NodeEffects {
 
     // original UtilsFX.infusedStoneSparkle with metadata 0: FXSparkle colour type 0
     private static void sparkle(ClientLevel level, BlockPos pos) {
-        RandomSource random = level.random;
-        for (int i = 0; i < ParticleBudget.scale(3); i++) {
-            int every = 3 + random.nextInt(3);
-            float scale = (random.nextFloat() * 0.5F + 0.5F) * 2.0F * 1.75F;
-            Minecraft.getInstance().particleEngine.add(new GenericParticle(level, pos.getX() + random.nextFloat(),
-                    pos.getY() + random.nextFloat(), pos.getZ() + random.nextFloat(), 0.0, 0.0, 0.0,
-                    LegacySheet.GLOW, 16)
-                    .lasts(3 * every)
-                    .colour(0.75F + random.nextFloat() * 0.25F, 0.25F + random.nextFloat() * 0.25F,
-                            0.75F + random.nextFloat() * 0.25F)
-                    .cells(64, 4, every)
-                    .loops()
-                    .slows(0.908)
-                    .falls(0.1F)
-                    .size(scale, scale / (3 * every)));
-        }
+        CrystalSparks.sparkle(level, pos, 0);
     }
 }
