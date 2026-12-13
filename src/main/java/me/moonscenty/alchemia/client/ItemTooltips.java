@@ -2,7 +2,6 @@ package me.moonscenty.alchemia.client;
 
 import me.moonscenty.alchemia.Alchemia;
 import me.moonscenty.alchemia.aspect.Aspect;
-import me.moonscenty.alchemia.item.Rechargeable;
 import me.moonscenty.alchemia.item.VisHolder;
 import me.moonscenty.alchemia.item.WandItem;
 import me.moonscenty.alchemia.item.WarpingGear;
@@ -39,9 +38,8 @@ public final class ItemTooltips {
                 lines.add(Component.translatable("item.alchemia.warping", warp).withStyle(ChatFormatting.DARK_PURPLE));
             }
         }
-        if (stack.getItem() instanceof Rechargeable charged && charged.chargeLevel(stack) >= 0.0F) {
-            lines.add(Component.translatable("item.alchemia.vis_charge", Math.round(100.0F * charged.chargeLevel(stack)))
-                    .withStyle(ChatFormatting.YELLOW));
+        if (stack.getItem() instanceof me.moonscenty.alchemia.item.ThaumostaticHarnessItem && player != null) {
+            harnessJar(lines, stack, player);
         }
         if (stack.getItem() instanceof WandItem wand && player != null) {
             wandCosts(lines, wand, stack, player);
@@ -67,6 +65,22 @@ public final class ItemTooltips {
     }
 
     // original: what the wand charges for each primal, as a share of the price, and what the fitted focus costs
+    // original: what the stored jar holds, unknown aspects hidden
+    private static void harnessJar(java.util.List<Component> lines, ItemStack harness, Player player) {
+        ItemStack jar = me.moonscenty.alchemia.item.ThaumostaticHarnessItem.jar(harness);
+        var inside = jar.get(me.moonscenty.alchemia.registry.ModDataComponents.CONTENTS.get());
+        if (inside == null) {
+            return;
+        }
+        var knowledge = me.moonscenty.alchemia.player.PlayerKnowledge.of(player);
+        for (Holder<Aspect> aspect : inside.sortedByAmount()) {
+            lines.add(knowledge.knows(aspect)
+                    ? Component.translatable("item.alchemia.thaumostatic_harness.holds", aspect.value().displayName(),
+                            inside.get(aspect))
+                    : Component.translatable("item.alchemia.unknown_aspect"));
+        }
+    }
+
     private static void wandCosts(java.util.List<Component> lines, WandItem wand, ItemStack stack, Player player) {
         ItemStack fitted = WandItem.focus(stack);
         var focus = fitted.getItem() instanceof me.moonscenty.alchemia.item.FocusItem item ? item.focus(fitted) : null;

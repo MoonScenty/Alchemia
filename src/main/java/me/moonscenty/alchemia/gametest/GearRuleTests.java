@@ -138,7 +138,7 @@ public class GearRuleTests {
         player.setOnGround(false);
         var stone = Blocks.STONE.defaultBlockState();
         ItemStack harness = new ItemStack(ModItems.THAUMOSTATIC_HARNESS.get());
-        ThaumostaticHarnessItem.setFuel(harness, 100);
+        ThaumostaticHarnessItem.setJar(harness, HarnessTests.energyJar(1));
         player.setItemSlot(EquipmentSlot.CHEST, harness);
         float idle = player.getDigSpeed(stone, helper.absolutePos(HERE));
         harness.set(ModDataComponents.HOVERING.get(), true);

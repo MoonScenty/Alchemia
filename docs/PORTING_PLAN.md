@@ -1482,7 +1482,11 @@ python tools/remap_tiny.py legacymappings/mappings tc4/decompiled/thaumcraft tc4
   - 비스 부적: TC4 `ItemAmuletVis`대로 제 안에 비스를 담는다(비스 돌 25, 비스 저장 부적 250). 5틱마다 손에 든 지팡이에 상마다 5센티비스를 붓고, 가까운 비스 중계기(26칸 안)에서 상마다 5센티비스씩 찬다.
   - Repair·룬 보호막: TC4 `consumeVisFromInventory`대로 착용한 비스 부적(전부 아니면 없음) 다음 인벤토리 끝에서부터 완드에서 치른다. Repair 값은 상마다 √(원초 양×2)×단계 센티비스, 2초마다. Arcane Bore의 곡괭이는 같은 값을 비스 망에서 모아 고친다. 룬 보호막은 공기·흙 50씩.
   - 지웠다: 타우모미터의 오라 읽기(TC4에 없음), 오라 명령, 결정 재배와 `crystal_farmer` 우클릭(TC4 결정은 자라지 않는다), 공허 마개의 충전 덤(TC4 공허 마개는 할인 0.8뿐).
-  - 아직: Thaumostatic Harness의 연료는 TC4처럼 넣어 둔 단지의 포텐시아로 옮긴다(다음 몫).
+- [x] **Thaumostatic Harness를 TC4로** (2026-12-13)
+  - TC4 `ItemHoverHarness`·`ContainerHoverHarness`·`GuiHoverHarness`·`Hover.expendCharge`대로. 손에 들고 사용하면 단지 슬롯 하나짜리 화면(TC4 `guihoverharness` 그림)이 열리고, 에너지가 든 단지(보통·공허)만 들어간다. 단지는 하네스에 붙어 다닌다.
+  - 나는 동안 틱마다 충전이 차고, 360틱(허리띠를 차면 288틱)마다 단지에서 에너지 1을 뺀다. 마지막 점이 빠지면 꺼진다. 달리기의 세 배 소모는 지웠다(TC4에 없음).
+  - 속도는 TC4대로 0.7(+서두름 단계×0.075, 허리띠 +0.21, 최대 1), 윙윙 소리는 1.2초마다. 할인은 공기 5%, 나머지 2%. 희귀도 EPIC. 툴팁에 단지의 상(모르는 상은 숨김)과 할인을 보인다.
+  - 지웠다: 하네스 연료 막대와 화면 왼쪽의 충전 계기(`ChargeMeters`, TC4에 없음), `Rechargeable`.
 - [ ] **2단계: 빈 것 채우기**
   - TC5 JSON 블록 모양을 쓰던 블록(Research Table, Arcane Workbench, Crucible, 받침대, 양초, 램프, Arcane Ear, Focal Manipulator, Infernal Furnace, Mnemonic Matrix, 탁자 등): TC4 렌더러·블록 그림(`lamp_side/top`, `arcaneear*`, `crucible1~6`, `pipe_*`, `pedestal_*`, `metalbase` …)을 보고 우리 JSON을 새로 짓는다.
   - TC4가 코드로 그리던 것: 밸브 고리(밸브 그림을 두께 있게, 지금은 막대만 그린다), Research Table 몸체(TC4는 두 칸짜리라 지금은 잉크병·두루마리만), 완드·지팡이·관·결정 메시.

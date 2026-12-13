@@ -308,6 +308,7 @@ public final class LegacyAssets {
         }
         all.add(LegacyAsset.of("textures/item/legacy/hand_mirror.png").four("textures/items/mirrorhand.png"));
         all.add(LegacyAsset.of("textures/gui/hand_mirror.png").four("textures/gui/guihandmirror.png"));
+        all.add(LegacyAsset.of("textures/gui/hover_harness.png").four("textures/gui/guihoverharness.png"));
         all.add(LegacyAsset.of("textures/misc/mirror_tunnel.png").four("textures/misc/tunnel.png"));
         all.add(LegacyAsset.of("textures/misc/mirror_field.png").four("textures/misc/particlefield.png"));
         all.add(LegacyAsset.of("textures/entity/bore.png").four("textures/models/Bore.png").forModel(BORE));

@@ -40,10 +40,16 @@ public class ModDataComponents {
 
 
 
-    public static final DeferredHolder<DataComponentType<?>, DataComponentType<Integer>> HARNESS_FUEL =
-            COMPONENTS.register("harness_fuel", () -> DataComponentType.<Integer>builder()
+    public static final DeferredHolder<DataComponentType<?>, DataComponentType<Integer>> HARNESS_CHARGE =
+            COMPONENTS.register("harness_charge", () -> DataComponentType.<Integer>builder()
                     .persistent(Codec.INT)
                     .networkSynchronized(ByteBufCodecs.VAR_INT)
+                    .build());
+
+    public static final DeferredHolder<DataComponentType<?>, DataComponentType<ItemContainerContents>> HARNESS_JAR =
+            COMPONENTS.register("harness_jar", () -> DataComponentType.<ItemContainerContents>builder()
+                    .persistent(ItemContainerContents.CODEC)
+                    .networkSynchronized(ItemContainerContents.STREAM_CODEC)
                     .build());
 
     public static final DeferredHolder<DataComponentType<?>, DataComponentType<Boolean>> HOVERING =

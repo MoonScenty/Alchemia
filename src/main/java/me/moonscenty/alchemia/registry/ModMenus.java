@@ -44,6 +44,10 @@ public class ModMenus {
             HAND_MIRROR = MENUS.register("hand_mirror",
                     () -> IMenuTypeExtension.create(me.moonscenty.alchemia.menu.HandMirrorMenu::new));
 
+    public static final DeferredHolder<MenuType<?>, MenuType<me.moonscenty.alchemia.menu.HarnessMenu>>
+            HARNESS = MENUS.register("hover_harness",
+                    () -> IMenuTypeExtension.create(me.moonscenty.alchemia.menu.HarnessMenu::new));
+
     public static final DeferredHolder<MenuType<?>, MenuType<EssentiaSmelterMenu>> ESSENTIA_SMELTER =
             MENUS.register("essentia_smelter",
                     () -> IMenuTypeExtension.create(EssentiaSmelterMenu::new));

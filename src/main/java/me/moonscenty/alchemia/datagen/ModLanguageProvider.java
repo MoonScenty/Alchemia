@@ -143,6 +143,7 @@ public abstract class ModLanguageProvider extends LanguageProvider {
             add("item.alchemia." + piece[0], pick(piece[1], piece[2]));
         }
         add("item.alchemia.vis_discount", pick("Wands spend %s%% less", "완드가 %s%% 덜 씀"));
+        add("item.alchemia.vis_discount.aspect", pick("Wands spend %s%% less %s", "%2$s: 완드가 %1$s%% 덜 씀"));
         add("item.alchemia.fortress.fitted", pick("Worked in: %s", "박아 넣음: %s"));
         add("helm_fitting.alchemia.goggles", pick("Goggles of Revealing", "계시의 고글"));
         add("helm_fitting.alchemia.grinning_devil", pick("Mask of the Grinning Devil", "웃는 악귀의 가면"));
@@ -223,7 +224,8 @@ public abstract class ModLanguageProvider extends LanguageProvider {
         add("enchantment.alchemia.repair", pick("Repair", "수리"));
         addBlock(ModBlocks.ALCHEMICAL_CONSTRUCT, pick("Alchemical Construct", "연금술 구조체"));
         addBlock(ModBlocks.ADVANCED_ALCHEMICAL_CONSTRUCT, pick("Advanced Alchemical Construct", "고급 연금술 구조체"));
-        add("item.alchemia.thaumostatic_harness.fuel", pick("Flight left: %s s", "남은 비행: %s초"));
+        add("item.alchemia.thaumostatic_harness.holds", pick("%s x %s", "%s x %s"));
+        add("item.alchemia.unknown_aspect", pick("Unknown aspect", "알 수 없는 상"));
         add("key.alchemia.hover", pick("Thaumostatic harness", "타우모스태틱 하네스"));
         add("screen.alchemia.missing_jars.title", pick("Alchemia needs the original Thaumcraft",
                 "Alchemia에는 원본 Thaumcraft가 필요합니다"));
@@ -361,7 +363,6 @@ public abstract class ModLanguageProvider extends LanguageProvider {
         add("item.alchemia.vis_amulet.vis", pick("%s %s", "%s %s"));
         addItem(ModItems.VIS_AMULET, pick("Amulet of Vis Storage", "비스 저장 부적"));
         addItem(ModItems.THAUMOSTATIC_GIRDLE, pick("Thaumostatic Girdle", "타우모스태틱 허리띠"));
-        add("item.alchemia.vis_charge", pick("Vis charge: %s%%", "비스 충전: %s%%"));
         add("item.alchemia.runic_charge", pick("Runic shield +%s", "룬 보호막 +%s"));
         addItem(ModItems.TRIPLE_MEAT_TREAT, pick("Triple Meat Treat", "세 고기 간식"));
         addItem(ModItems.MEAT_CHUNKS.get("beef"), pick("Beef Nugget", "소고기 조각"));
@@ -777,8 +778,8 @@ public abstract class ModLanguageProvider extends LanguageProvider {
                  "A belt worked with air and motion that takes a third of a block off every fall for every moment its wearer falls, which is enough that most falls do no harm at all.",
                  "공기와 움직임을 엮은 허리띠다. 착용자가 떨어지는 동안 매 순간 낙하 거리를 3분의 1블록씩 덜어 주어, 웬만한 낙하는 아무 해도 없다."},
                 {"hover_harness", "Thaumostatic Harness", "타우모스태틱 하네스",
-                 "Is it a bird? You have unlocked the secret of flight: a harness that anchors itself to the aura and lets you defy gravity. It runs on vis and has to be charged, at a recharge pedestal or by an amulet of vis; a point each of air and fire keeps it going a second, and it holds five minutes' worth. Press H while wearing it to switch it on and off; switched on, you fly as you would in creative. Sprinting while flying goes faster but burns three times the vis. Worn with a thaumostatic girdle, it flies at full speed. Even switched off, it softens a fall.",
-                 "새인가? 비행의 비밀을 풀었다. 오라에 스스로를 붙들어 매어 중력을 거스르게 해 주는 하네스다. 비스로 움직이므로 충전 받침대나 비스 부적으로 채워야 한다. 공기와 불 한 점씩이면 1초를 날고, 5분 몫을 담아 둔다. 입은 채 H를 누르면 켜고 끈다. 켜면 크리에이티브처럼 날 수 있다. 날면서 달리면 빠르지만 비스를 세 배로 쓴다. 타우모스태틱 허리띠를 함께 차면 제 속도로 난다. 꺼져 있어도 떨어질 때 충격을 줄여 준다."},
+                 "Is it a bird? You have unlocked the secret of flight: a harness that holds you up against gravity. It runs on energy: use it in your hand to open it and set in a jar holding energy, and every point in the jar keeps you aloft for eighteen seconds. Press H while wearing it to switch it on and off; switched on, you fly as you would in creative, only slower. It also takes a little off what wands spend, and more off air. Worn with a thaumostatic girdle it flies faster, but a point lasts under fifteen seconds. Even switched off, it softens a fall.",
+                 "새인가? 비행의 비밀을 풀었다. 중력을 거슬러 몸을 붙들어 주는 하네스다. 에너지로 움직인다. 손에 들고 사용해 열고 에너지가 든 단지를 넣으면, 단지의 한 점마다 18초를 떠 있는다. 입은 채 H를 누르면 켜고 끈다. 켜면 크리에이티브처럼 날 수 있지만 그보다 느리다. 완드가 쓰는 비스도 조금 덜어 주고, 공기는 더 덜어 준다. 타우모스태틱 허리띠를 함께 차면 더 빨리 날지만 한 점이 15초를 못 간다. 꺼져 있어도 떨어질 때 충격을 줄여 준다."},
                 {"hungry_chest", "Hungry Chest", "굶주린 상자",
                  "A chest in every way, except that whatever comes to rest on its lid it eats: whole stacks where there is room, part of one where there is only room for part. What will not fit stays where it fell. It never pairs into a double chest.",
                  "어느 모로 보나 상자인데, 뚜껑 위에 떨어져 멎은 것을 먹는다. 자리가 있으면 통째로, 일부만 들어가면 일부만 먹는다. 안 들어가는 것은 떨어진 자리에 남는다. 큰 상자로 이어지지 않는다."},
@@ -1093,7 +1094,7 @@ public abstract class ModLanguageProvider extends LanguageProvider {
                 {"goggles", "Seeing what is there", "거기 있는 것을 보기"},
                 {"helm_goggles", "A helm that sees", "보는 투구"},
                 {"hover_girdle", "A steadier flight", "더 안정된 비행"},
-                {"hover_harness", "Flight on vis", "비스로 나는 법"},
+                {"hover_harness", "Flight on energy", "에너지로 나는 법"},
                 {"hungry_chest", "A chest that eats", "먹어 치우는 상자"},
                 {"infernal_furnace", "The Nether, bricked up", "벽돌에 가둔 네더"},
                 {"infusion", "Binding essentia into things", "물건에 에센시아를 묶기"},

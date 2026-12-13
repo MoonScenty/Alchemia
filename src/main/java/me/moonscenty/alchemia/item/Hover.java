@@ -15,10 +15,11 @@ import net.neoforged.neoforge.event.tick.PlayerTickEvent;
 @EventBusSubscriber(modid = Alchemia.MODID)
 public final class Hover {
     private static final String LIFTED = Alchemia.MODID + ":hover_lifted";
-    // share of speed a flier keeps, and what the girdle gives back
-    private static final float DRAG = 0.825F;
-    private static final float GIRDLE = 0.175F;
+    // original: share of speed a flier keeps, and what the girdle gives back
+    private static final float DRAG = 0.7F;
+    private static final float GIRDLE = 0.21F;
     private static final float HASTE = 0.075F;
+    private static final int HUM_EVERY = 24;
 
     private Hover() {
     }
@@ -59,15 +60,13 @@ public final class Hover {
         groundedIfOuter(player, harness);
         boolean lifted = player.getPersistentData().getBoolean(LIFTED);
         boolean hover = !harness.isEmpty() && ThaumostaticHarnessItem.hovering(harness);
-        if (hover && ThaumostaticHarnessItem.fuel(harness) <= 0) {
+        if (hover && !ThaumostaticHarnessItem.burn(harness, wearsGirdle(player))) {
             harness.set(ModDataComponents.HOVERING.get(), false);
             player.level().playSound(null, player.getX(), player.getY(), player.getZ(), ModSounds.HH_OFF.get(),
                     SoundSource.PLAYERS, 0.33F, 1.0F);
             hover = false;
         }
         if (hover) {
-            ThaumostaticHarnessItem.setFuel(harness,
-                    ThaumostaticHarnessItem.fuel(harness) - (player.isSprinting() ? 3 : 1));
             player.resetFallDistance();
             lift(player, true);
         } else {
@@ -125,11 +124,9 @@ public final class Hover {
         player.setDeltaMovement(motion.x * keep, motion.y, motion.z * keep);
         long now = player.level().getGameTime();
         if (now >= player.getPersistentData().getLong(LIFTED + "_hum")) {
-            boolean running = player.isSprinting();
-            player.getPersistentData().putLong(LIFTED + "_hum", now + (running ? 20 : 24));
+            player.getPersistentData().putLong(LIFTED + "_hum", now + HUM_EVERY);
             player.level().playLocalSound(player.getX(), player.getY(), player.getZ(), ModSounds.JACOBS.get(),
-                    SoundSource.PLAYERS, running ? 0.1F : 0.05F,
-                    1.0F + player.getRandom().nextFloat() * 0.05F + (running ? 0.1F : 0.0F), false);
+                    SoundSource.PLAYERS, 0.05F, 1.0F + player.getRandom().nextFloat() * 0.05F, false);
         }
     }
 

@@ -175,6 +175,7 @@ public class AlchemiaClientSetup {
         event.register(ModMenus.ARCANE_WORKBENCH.get(), ArcaneWorkbenchScreen::new);
         event.register(ModMenus.ESSENTIA_SMELTER.get(), EssentiaSmelterScreen::new);
         event.register(ModMenus.HAND_MIRROR.get(), HandMirrorScreen::new);
+        event.register(ModMenus.HARNESS.get(), HarnessScreen::new);
         event.register(ModMenus.ARCANE_BORE.get(), ArcaneBoreScreen::new);
         event.register(ModMenus.THAUMATORIUM.get(), ThaumatoriumScreen::new);
         event.register(ModMenus.FOCUS_POUCH.get(), FocusPouchScreen::new);
