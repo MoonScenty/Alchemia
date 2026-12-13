@@ -99,6 +99,12 @@ public final class FocusUpgrades {
                 List.of(FRUGAL, ENLARGE, TREASURE, ARCHITECT),
                 List.of(FRUGAL, ENLARGE),
                 List.of(FRUGAL, ENLARGE, SILK_TOUCH)));
+        table.put("warding", List.of(
+                List.of(FRUGAL),
+                List.of(FRUGAL, ARCHITECT),
+                List.of(FRUGAL, ENLARGE),
+                List.of(FRUGAL, ENLARGE),
+                List.of(FRUGAL, ENLARGE)));
         // not Map.copyOf: iteration order matters
         return Collections.unmodifiableMap(table);
     }
@@ -146,6 +152,9 @@ public final class FocusUpgrades {
 
     // original's canApplyUpgrade
     private static boolean fits(ItemStack focus, FocusUpgrade upgrade) {
+        if (upgrade == ENLARGE && kind(focus).equals("warding")) {
+            return has(focus, ARCHITECT);
+        }
         if (upgrade == ENLARGE && kind(focus).equals("shock")) {
             return has(focus, CHAIN_LIGHTNING) || has(focus, EARTH_SHOCK);
         }

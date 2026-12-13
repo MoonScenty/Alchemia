@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "open=false": {
+      "model": "alchemia:block/item_grate_closed"
+    },
+    "open=true": {
+      "model": "alchemia:block/item_grate"
+    }
+  }
+}

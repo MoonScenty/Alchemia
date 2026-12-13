@@ -9,6 +9,8 @@ import com.mojang.blaze3d.vertex.VertexConsumer;
 import com.mojang.math.Axis;
 
 import me.moonscenty.alchemia.aspect.Aspect;
+import me.moonscenty.alchemia.aura.node.NodeModifier;
+import me.moonscenty.alchemia.aura.node.NodeType;
 import me.moonscenty.alchemia.client.legacy.LegacyRenderTypes;
 import me.moonscenty.alchemia.registry.ModAspects;
 import net.minecraft.client.Minecraft;
@@ -35,7 +37,10 @@ public class AuraNodeItemRenderer extends BlockEntityWithoutLevelRenderer {
     @Override
     public void renderByItem(ItemStack stack, ItemDisplayContext context, PoseStack pose, MultiBufferSource buffers,
             int light, int overlay) {
-        List<Holder<Aspect>> aspects = List.of(ModAspects.AIR, ModAspects.FIRE, ModAspects.EARTH, ModAspects.WATER);
+        java.util.Map<Holder<Aspect>, Integer> aspects = new java.util.LinkedHashMap<>();
+        for (Holder<Aspect> aspect : List.of(ModAspects.AIR, ModAspects.FIRE, ModAspects.EARTH, ModAspects.WATER)) {
+            aspects.put(aspect, EACH);
+        }
         pose.pushPose();
         if (context == ItemDisplayContext.GROUND) {
             pose.translate(-0.5F, -0.25F, -0.5F);
@@ -45,33 +50,53 @@ public class AuraNodeItemRenderer extends BlockEntityWithoutLevelRenderer {
         }
         pose.translate(0.5F, 0.5F, 0.5F);
         pose.scale(2.0F, 2.0F, 2.0F);
-        renderItemNode(pose, buffers, aspects);
+        renderItemNode(pose, buffers, aspects, NodeType.NORMAL, null);
         pose.mulPose(Axis.YP.rotationDegrees(90.0F));
-        renderItemNode(pose, buffers, aspects);
+        renderItemNode(pose, buffers, aspects, NodeType.NORMAL, null);
         pose.mulPose(Axis.XP.rotationDegrees(90.0F));
-        renderItemNode(pose, buffers, aspects);
+        renderItemNode(pose, buffers, aspects, NodeType.NORMAL, null);
         pose.popPose();
     }
 
-    private static void renderItemNode(PoseStack pose, MultiBufferSource buffers, List<Holder<Aspect>> aspects) {
+    // original ItemNodeRenderer.renderItemNode
+    public static void renderItemNode(PoseStack pose, MultiBufferSource buffers,
+            java.util.Map<Holder<Aspect>, Integer> aspects, NodeType type, @javax.annotation.Nullable NodeModifier modifier) {
+        if (aspects.isEmpty()) {
+            return;
+        }
         var viewer = Minecraft.getInstance().getCameraEntity();
         int ticks = viewer == null ? 0 : viewer.tickCount;
         float alpha = 0.5F;
+        if (modifier != null) {
+            alpha *= switch (modifier) {
+                case BRIGHT -> 1.5F;
+                case PALE -> 0.66F;
+                case FADING -> Mth.sin(ticks / 3.0F) * 0.25F + 0.33F;
+            };
+        }
         long now = System.nanoTime();
         int frame = (int) ((now / 40000000L + 1L) % FRAMES);
         int count = 0;
-        for (Holder<Aspect> aspect : aspects) {
+        float average = 0.0F;
+        for (Holder<Aspect> aspect : aspects.keySet()) {
             boolean flat = aspect.value().blending() == Aspect.Blending.FLAT;
             float shade = flat ? alpha * 1.5F : alpha;
+            average += aspects.get(aspect);
             float scale = Mth.sin(ticks / (14.0F - count)) * 0.25F + 0.5F;
-            scale = 0.2F + scale * (EACH / 50.0F);
+            scale = 0.2F + scale * (aspects.get(aspect) / 50.0F);
             strip(pose, buffers, flat ? LegacyRenderTypes.flatBothSides(AuraNodeRenderer.NODES)
                     : LegacyRenderTypes.glowBothSides(AuraNodeRenderer.NODES), scale, shade / aspects.size(), 0,
                     frame, aspect.value().color());
             count++;
         }
-        float scale = 0.1F + EACH / 150.0F;
-        strip(pose, buffers, LegacyRenderTypes.glowBothSides(AuraNodeRenderer.NODES), scale, alpha, 1, frame,
+        average /= aspects.size();
+        float scale = 0.1F + average / 150.0F;
+        if (type == NodeType.HUNGRY) {
+            scale *= 0.75F;
+        }
+        boolean flat = type == NodeType.DARK || type == NodeType.TAINTED;
+        strip(pose, buffers, flat ? LegacyRenderTypes.flatBothSides(AuraNodeRenderer.NODES)
+                : LegacyRenderTypes.glowBothSides(AuraNodeRenderer.NODES), scale, alpha, type.strip(), frame,
                 0xFFFFFF);
     }
 

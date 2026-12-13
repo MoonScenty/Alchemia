@@ -195,9 +195,28 @@ public class ModBlockEntities {
                             ModBlocks.ENERGIZED_NODE.get())
                     .build(null));
 
+    public static final DeferredHolder<BlockEntityType<?>,
+            BlockEntityType<me.moonscenty.alchemia.block.entity.NodeJarBlockEntity>> NODE_JAR =
+            BLOCK_ENTITIES.register("node_jar", () -> BlockEntityType.Builder
+                    .of(me.moonscenty.alchemia.block.entity.NodeJarBlockEntity::new, ModBlocks.NODE_JAR.get())
+                    .build(null));
+    public static final DeferredHolder<BlockEntityType<?>,
+            BlockEntityType<me.moonscenty.alchemia.block.entity.WardedBlockEntity>> WARDED =
+            BLOCK_ENTITIES.register("warded", () -> BlockEntityType.Builder
+                    .of(me.moonscenty.alchemia.block.entity.WardedBlockEntity::new, ModBlocks.WARDED.get())
+                    .build(null));
+
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<NodeStabilizerBlockEntity>> NODE_STABILIZER =
             BLOCK_ENTITIES.register("node_stabilizer", () -> BlockEntityType.Builder
-                    .of(NodeStabilizerBlockEntity::new, ModBlocks.NODE_STABILIZER.get())
+                    .of(NodeStabilizerBlockEntity::new, ModBlocks.NODE_STABILIZER.get(),
+                            ModBlocks.ADVANCED_NODE_STABILIZER.get())
+                    .build(null));
+
+    public static final DeferredHolder<BlockEntityType<?>,
+            BlockEntityType<me.moonscenty.alchemia.block.entity.FluxScrubberBlockEntity>> FLUX_SCRUBBER =
+            BLOCK_ENTITIES.register("flux_scrubber", () -> BlockEntityType.Builder
+                    .of(me.moonscenty.alchemia.block.entity.FluxScrubberBlockEntity::new,
+                            ModBlocks.FLUX_SCRUBBER.get())
                     .build(null));
 
     public static final DeferredHolder<BlockEntityType<?>,

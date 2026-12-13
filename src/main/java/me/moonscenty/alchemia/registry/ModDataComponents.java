@@ -64,6 +64,13 @@ public class ModDataComponents {
                     .networkSynchronized(ByteBufCodecs.VAR_INT)
                     .build());
 
+    public static final DeferredHolder<DataComponentType<?>,
+            DataComponentType<me.moonscenty.alchemia.aura.node.JarredNode>> JARRED_NODE =
+            COMPONENTS.register("jarred_node", () -> DataComponentType.<me.moonscenty.alchemia.aura.node.JarredNode>builder()
+                    .persistent(me.moonscenty.alchemia.aura.node.JarredNode.CODEC)
+                    .networkSynchronized(me.moonscenty.alchemia.aura.node.JarredNode.STREAM_CODEC)
+                    .build());
+
     public static final DeferredHolder<DataComponentType<?>, DataComponentType<Integer>> STORED_XP =
             COMPONENTS.register("stored_xp", () -> DataComponentType.<Integer>builder()
                     .persistent(Codec.INT)

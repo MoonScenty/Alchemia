@@ -1,0 +1,29 @@
+{
+  "category": "alchemia:thaumaturgy",
+  "column": -10,
+  "complexity": 3,
+  "concealed": true,
+  "icon": "alchemia:compound_recharge_focus",
+  "pages": [
+    {
+      "type": "text",
+      "key": "research.alchemia.wand_ped_foc.page"
+    },
+    {
+      "type": "recipe",
+      "recipe": "alchemia:compound_recharge_focus"
+    }
+  ],
+  "parents": [
+    "alchemia:wand_ped"
+  ],
+  "requirements": {
+    "alchemia:auram": 6,
+    "alchemia:instrumentum": 3,
+    "alchemia:permutatio": 6,
+    "alchemia:potentia": 3,
+    "alchemia:praecantatio": 6
+  },
+  "row": -7,
+  "secondary": true
+}

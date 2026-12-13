@@ -88,6 +88,10 @@ public class ModRecipeProvider extends RecipeProvider {
                 .unlockedBy("has_coin", has(ModItems.COIN))
                 .save(output, Alchemia.id("gold_nugget_from_smelting_coin"));
 
+        ShapedRecipeBuilder.shaped(RecipeCategory.REDSTONE, ModBlocks.ITEM_GRATE.get())
+                .pattern("#").pattern("T")
+                .define('#', Items.IRON_BARS).define('T', net.minecraft.tags.ItemTags.WOODEN_TRAPDOORS)
+                .unlockedBy("has_iron_bars", has(Items.IRON_BARS)).save(output);
         ShapedRecipeBuilder.shaped(RecipeCategory.DECORATIONS, ModBlocks.WOODEN_TABLE.get())
                 .pattern("SSS").pattern("W W")
                 .define('S', net.minecraft.tags.ItemTags.WOODEN_SLABS).define('W', net.minecraft.tags.ItemTags.PLANKS)
@@ -368,6 +372,14 @@ public class ModRecipeProvider extends RecipeProvider {
                         'T', Ingredient.of(net.minecraft.tags.ItemTags.WOODEN_TRAPDOORS)),
                 "WTW", "W W", "WWW");
 
+        arcane(output, "flux_scrubber", "flux_scrub", new ItemStack(ModBlocks.FLUX_SCRUBBER.get()),
+                AspectList.of(ModAspects.WATER, 16).add(ModAspects.ORDER, 16).add(ModAspects.AIR, 8),
+                Map.of('B', Ingredient.of(ModBlocks.BELLOWS),
+                        'G', Ingredient.of(Items.IRON_BARS),
+                        'T', Ingredient.of(ModBlocks.TUBE),
+                        'O', Ingredient.of(ModItems.FILTER),
+                        'S', Ingredient.of(ModBlocks.ARCANE_STONE_BRICKS.block())),
+                " B ", "GOG", "STS");
         arcane(output, "arcane_door", "warded_arcana", new ItemStack(ModBlocks.ARCANE_DOOR.get()),
                 AspectList.of(ModAspects.WATER, 20).add(ModAspects.ORDER, 10).add(ModAspects.EARTH, 10)
                         .add(ModAspects.FIRE, 5),
@@ -821,6 +833,24 @@ public class ModRecipeProvider extends RecipeProvider {
                 AspectList.of(ModAspects.MIND, 10).add(ModAspects.SENSES, 10).add(ModAspects.UNDEAD, 20),
                 4, "jar_brain");
 
+        infusion(output, "compound_recharge_focus", Ingredient.of(Items.COMPARATOR),
+                List.of(Ingredient.of(ModItems.SHARDS.get(CrystalType.EARTH)), Ingredient.of(ModItems.FILTER),
+                        Ingredient.of(ModItems.SHARDS.get(CrystalType.EARTH)), Ingredient.of(ModItems.FILTER),
+                        Ingredient.of(ModItems.SHARDS.get(CrystalType.EARTH)), Ingredient.of(ModItems.FILTER),
+                        Ingredient.of(ModItems.SHARDS.get(CrystalType.EARTH)), Ingredient.of(ModItems.FILTER)),
+                new ItemStack(ModBlocks.COMPOUND_RECHARGE_FOCUS.get()),
+                AspectList.of(ModAspects.ORDER, 10).add(ModAspects.MAGIC, 15).add(ModAspects.EXCHANGE, 10), 4,
+                "wand_ped_foc");
+
+        infusion(output, "advanced_node_stabilizer", Ingredient.of(ModBlocks.NODE_STABILIZER),
+                List.of(Ingredient.of(ModTags.Items.NITOR), Ingredient.of(Blocks.REDSTONE_BLOCK),
+                        Ingredient.of(ModItems.ALUMENTUM), Ingredient.of(Blocks.REDSTONE_BLOCK),
+                        Ingredient.of(ModTags.Items.NITOR), Ingredient.of(Blocks.REDSTONE_BLOCK),
+                        Ingredient.of(ModItems.ALUMENTUM), Ingredient.of(Blocks.REDSTONE_BLOCK)),
+                new ItemStack(ModBlocks.ADVANCED_NODE_STABILIZER.get()),
+                AspectList.of(ModAspects.AURA, 32).add(ModAspects.MAGIC, 16).add(ModAspects.ORDER, 16)
+                        .add(ModAspects.ENERGY, 16), 10, "node_stabilizer_adv");
+
         infusion(output, "recharge_pedestal", Ingredient.of(ModBlocks.ARCANE_PEDESTAL),
                 List.of(Ingredient.of(Items.GOLD_INGOT), Ingredient.of(Items.DIAMOND),
                         Ingredient.of(ModItems.PRIMAL_CHARM), Ingredient.of(Items.DIAMOND)),
@@ -1237,6 +1267,13 @@ public class ModRecipeProvider extends RecipeProvider {
                 List.of(quartz, earth, quartz, air, quartz, entropy), new ItemStack(ModItems.FOCI.get("hole").get()),
                 AspectList.of(ModAspects.TRAVEL, 25).add(ModAspects.ELDRITCH, 10).add(ModAspects.EXCHANGE, 10)
                         .add(ModAspects.ENTROPY, 25), 3, "focus_portable_hole");
+        Ingredient quicksilver = Ingredient.of(ModItems.QUICKSILVER);
+        var order = shard(me.moonscenty.alchemia.block.CrystalType.ORDER);
+        infusion(output, "focus_warding", Ingredient.of(Items.NETHER_STAR),
+                List.of(quicksilver, earth, quartz, order, quicksilver, earth, quartz, order),
+                new ItemStack(ModItems.FOCI.get("warding").get()),
+                AspectList.of(ModAspects.EARTH, 25).add(ModAspects.ARMOR, 25).add(ModAspects.ORDER, 25)
+                        .add(ModAspects.MIND, 10), 4, "focus_warding");
         infusion(output, "focus_hellbat", Ingredient.of(Items.MAGMA_CREAM),
                 List.of(quartz, fire, quartz, air, quartz, entropy),
                 new ItemStack(ModItems.FOCI.get("hellbat").get()),

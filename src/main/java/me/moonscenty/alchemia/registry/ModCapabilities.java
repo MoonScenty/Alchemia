@@ -17,6 +17,10 @@ public final class ModCapabilities {
 
     @SubscribeEvent
     public static void register(RegisterCapabilitiesEvent event) {
+        event.registerBlock(Capabilities.ItemHandler.BLOCK, (level, pos, state, entity, side) ->
+                state.getValue(me.moonscenty.alchemia.block.ItemGrateBlock.OPEN) && side == net.minecraft.core.Direction.UP
+                        ? me.moonscenty.alchemia.block.ItemGrateBlock.feed(level, pos, state) : null,
+                ModBlocks.ITEM_GRATE.get());
         event.registerBlockEntity(Capabilities.FluidHandler.BLOCK, ModBlockEntities.CRUCIBLE.get(),
                 (crucible, side) -> new CrucibleWater(crucible));
         event.registerBlockEntity(Capabilities.ItemHandler.BLOCK, ModBlockEntities.RECHARGE_PEDESTAL.get(),

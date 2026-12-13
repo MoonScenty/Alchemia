@@ -35,7 +35,8 @@ public class ModBlockTagsProvider extends BlockTagsProvider {
         tag(BlockTags.BEACON_BASE_BLOCKS).add(ModBlocks.THAUMIUM_BLOCK.get(),
                 ModBlocks.ALCHEMICAL_CONSTRUCT.get(), ModBlocks.ADVANCED_ALCHEMICAL_CONSTRUCT.get());
         tag(BlockTags.MINEABLE_WITH_PICKAXE).add(ModBlocks.VIS_RELAY.get(), ModBlocks.WORKBENCH_CHARGER.get(),
-                ModBlocks.NODE_TRANSDUCER.get(), ModBlocks.NODE_STABILIZER.get());
+                ModBlocks.NODE_TRANSDUCER.get(), ModBlocks.NODE_STABILIZER.get(),
+                ModBlocks.ADVANCED_NODE_STABILIZER.get());
         tag(BlockTags.MINEABLE_WITH_PICKAXE).add(ModBlocks.ALCHEMICAL_CONSTRUCT.get(),
                 ModBlocks.ADVANCED_ALCHEMICAL_CONSTRUCT.get());
         tag(BlockTags.NEEDS_STONE_TOOL).add(ModBlocks.ALCHEMICAL_CONSTRUCT.get(),
@@ -64,6 +65,8 @@ public class ModBlockTagsProvider extends BlockTagsProvider {
         // the knot has no item, so it stays out of the copied silverwood tag
         tag(BlockTags.LOGS).add(ModBlocks.SILVERWOOD_KNOT.get());
         tag(BlockTags.MINEABLE_WITH_PICKAXE).add(ModBlocks.BARRIER_STONE.get(), ModBlocks.TRAVEL_STONE.get());
+        tag(BlockTags.MINEABLE_WITH_PICKAXE).add(ModBlocks.ITEM_GRATE.get(), ModBlocks.FLUX_SCRUBBER.get(),
+                ModBlocks.COMPOUND_RECHARGE_FOCUS.get());
         tag(BlockTags.MINEABLE_WITH_PICKAXE).add(ModBlocks.CRAB_SPAWNER.get());
         tag(BlockTags.MINEABLE_WITH_HOE).add(ModBlocks.FLESH_BLOCK.get());
         tag(BlockTags.WITHER_IMMUNE).add(ModBlocks.ANCIENT_BEDROCK.get(), ModBlocks.VACUUM.get(),

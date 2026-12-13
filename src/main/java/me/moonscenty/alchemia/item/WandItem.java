@@ -374,6 +374,16 @@ public class WandItem extends Item implements VisHolder {
             return InteractionResult.sidedSuccess(level.isClientSide);
         }
 
+        if (context.getPlayer() != null && clicked.is(ModBlocks.NODE_JAR.get())
+                && me.moonscenty.alchemia.block.NodeJarBlock.release(level, pos, context.getPlayer())) {
+            return InteractionResult.sidedSuccess(level.isClientSide);
+        }
+        if (context.getPlayer() != null && clicked.is(Blocks.GLASS)
+                && me.moonscenty.alchemia.block.NodeJarBlock.form(level, pos, context.getPlayer(),
+                        context.getItemInHand())) {
+            return InteractionResult.sidedSuccess(level.isClientSide);
+        }
+
         if (context.getPlayer() != null && me.moonscenty.alchemia.block.ThaumatoriumBlock.form(level, pos,
                 context.getClickedFace(), context.getPlayer(), context.getItemInHand())) {
             return InteractionResult.sidedSuccess(level.isClientSide);

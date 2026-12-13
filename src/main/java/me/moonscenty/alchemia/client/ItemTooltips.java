@@ -41,6 +41,10 @@ public final class ItemTooltips {
         if (stack.getItem() instanceof me.moonscenty.alchemia.item.ThaumostaticHarnessItem && player != null) {
             harnessJar(lines, stack, player);
         }
+        var jarred = stack.get(me.moonscenty.alchemia.registry.ModDataComponents.JARRED_NODE.get());
+        if (jarred != null && player != null) {
+            jarredNode(lines, jarred, player);
+        }
         if (stack.getItem() instanceof WandItem wand && player != null) {
             wandCosts(lines, wand, stack, player);
         }
@@ -77,6 +81,21 @@ public final class ItemTooltips {
             lines.add(knowledge.knows(aspect)
                     ? Component.translatable("item.alchemia.thaumostatic_harness.holds", aspect.value().displayName(),
                             inside.get(aspect))
+                    : Component.translatable("item.alchemia.unknown_aspect"));
+        }
+    }
+
+    // original ItemJarNode: the node's kind, then its aspects, unknown ones hidden
+    private static void jarredNode(java.util.List<Component> lines, me.moonscenty.alchemia.aura.node.JarredNode node,
+            Player player) {
+        Component kind = node.type().displayName();
+        lines.add(node.modifier().map(modifier -> Component.empty().append(kind).append(", ")
+                .append(modifier.displayName())).orElse(Component.empty().append(kind)).withStyle(ChatFormatting.BLUE));
+        var knowledge = me.moonscenty.alchemia.player.PlayerKnowledge.of(player);
+        for (Holder<Aspect> aspect : node.aspects().sortedByName()) {
+            lines.add(knowledge.knows(aspect)
+                    ? Component.translatable("item.alchemia.thaumostatic_harness.holds", aspect.value().displayName(),
+                            node.aspects().get(aspect))
                     : Component.translatable("item.alchemia.unknown_aspect"));
         }
     }

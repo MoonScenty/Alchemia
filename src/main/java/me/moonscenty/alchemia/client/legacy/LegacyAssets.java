@@ -292,6 +292,8 @@ public final class LegacyAssets {
             all.add(wandPart("focus_" + focus, "items/focus_" + focus));
         }
         all.add(wandPart("focus_hole", "items/focus_portablehole"));
+        all.add(wandPart("focus_warding", "items/focus_warding"));
+        all.add(wandPart("focus_warding_ornament", "items/focus_warding_orn"));
 
         all.add(LegacyAsset.of("textures/gui/arcane_workbench.png").four("textures/gui/gui_arcaneworkbench.png"));
         all.add(LegacyAsset.of("textures/gui/focal_manipulator.png").four("textures/gui/gui_wandtable.png"));
@@ -620,6 +622,13 @@ public final class LegacyAssets {
         }
         all.add(LegacyAsset.of("sounds/legacy/key.ogg").four("sounds/key.ogg"));
         all.add(LegacyAsset.of("sounds/legacy/doorfail.ogg").four("sounds/doorfail.ogg"));
+        all.add(LegacyAsset.of("textures/entity/flux_scrubber.png").four("textures/models/fluxscrubber.png"));
+        all.add(LegacyAsset.of("textures/item/legacy/flux_scrubber.png").four("textures/models/fluxscrubber.png"));
+        for (String face : List.of("side", "top", "bot")) {
+            all.add(block("compound_recharge_focus_" + face, "wandpedestal_focus_" + face));
+        }
+        all.add(block("item_grate", "grate"));
+        all.add(block("item_grate_hatch", "grate_hatch"));
         all.add(block("arcane_door_bottom", "adoorbot"));
         all.add(block("arcane_door_top", "adoortop"));
         all.add(item("arcane_door", "arcanedoor"));

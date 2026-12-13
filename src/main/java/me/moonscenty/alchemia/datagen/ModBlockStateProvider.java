@@ -230,6 +230,53 @@ public class ModBlockStateProvider extends BlockStateProvider {
         horizontalBlock(block, state -> state.getValue(EssentiaSmelterBlock.LIT) ? on : off);
     }
 
+    // original's nine boxes: a cross on the floor and four posts at its ends
+    private void compoundRechargeFocus() {
+        var model = models().getBuilder("compound_recharge_focus")
+                .parent(models().getExistingFile(mcLoc("block/block")))
+                .texture("particle", modLoc("block/compound_recharge_focus_side"))
+                .texture("side", modLoc("block/compound_recharge_focus_side"))
+                .texture("top", modLoc("block/compound_recharge_focus_top"))
+                .texture("bottom", modLoc("block/compound_recharge_focus_bot"));
+        int[][] boxes = {{5, 0, 5, 11, 1, 11}, {1, 0, 7, 5, 1, 9}, {11, 0, 7, 15, 1, 9}, {7, 0, 1, 9, 1, 5},
+            {7, 0, 11, 9, 1, 15}, {1, 1, 7, 3, 7, 9}, {7, 1, 1, 9, 7, 3}, {13, 1, 7, 15, 7, 9}, {7, 1, 13, 9, 7, 15}};
+        for (int[] box : boxes) {
+            model.element().from(box[0], box[1], box[2]).to(box[3], box[4], box[5])
+                    .allFaces((side, face) -> face.texture(side == Direction.UP ? "#top"
+                            : side == Direction.DOWN ? "#bottom" : "#side")).end();
+        }
+        simpleBlockWithItem(ModBlocks.COMPOUND_RECHARGE_FOCUS.get(), model);
+    }
+
+    // original: a top slab with the bars drawn again inside, and a hatch plate when shut
+    private void itemGrate() {
+        ModelFile[] grates = new ModelFile[2];
+        for (int shut = 0; shut < 2; shut++) {
+            var model = models().getBuilder("item_grate" + (shut == 1 ? "_closed" : ""))
+                    .parent(models().getExistingFile(mcLoc("block/block"))).renderType("cutout")
+                    .texture("particle", modLoc("block/item_grate")).texture("grate", modLoc("block/item_grate"))
+                    .texture("hatch", modLoc("block/item_grate_hatch"));
+            model.element().from(0, 13, 0).to(16, 16, 16).allFaces((side, face) -> face.texture("#grate")).end();
+            for (float at : new float[] {3, 9}) {
+                model.element().from(at, 13, 0).to(at, 16, 16)
+                        .face(Direction.EAST).texture("#grate").end().end();
+                model.element().from(16 - at, 13, 0).to(16 - at, 16, 16)
+                        .face(Direction.WEST).texture("#grate").end().end();
+                model.element().from(0, 13, at).to(16, 16, at)
+                        .face(Direction.SOUTH).texture("#grate").end().end();
+                model.element().from(0, 13, 16 - at).to(16, 16, 16 - at)
+                        .face(Direction.NORTH).texture("#grate").end().end();
+            }
+            if (shut == 1) {
+                model.element().from(1, 14, 1).to(15, 15, 15).allFaces((side, face) -> face.texture("#hatch")).end();
+            }
+            grates[shut] = model;
+        }
+        getVariantBuilder(ModBlocks.ITEM_GRATE.get()).forAllStates(state -> ConfiguredModel.builder()
+                .modelFile(grates[state.getValue(me.moonscenty.alchemia.block.ItemGrateBlock.OPEN) ? 0 : 1]).build());
+        simpleBlockItem(ModBlocks.ITEM_GRATE.get(), grates[1]);
+    }
+
     private void drawnElsewhere(DeferredBlock<? extends Block> block, String particle) {
         simpleBlock(block.get(), models().getBuilder(block.getId().getPath()).texture("particle", modLoc(particle)));
     }
@@ -332,6 +379,12 @@ public class ModBlockStateProvider extends BlockStateProvider {
                     models().getBuilder(mirror.getId().getPath()).texture("particle", modLoc(frame))));
         }
         simpleBlockWithItem(ModBlocks.WOODEN_TABLE.get(), models().getExistingFile(modLoc("block/table_wood")));
+        getVariantBuilder(ModBlocks.FLUX_SCRUBBER.get()).forAllStates(state -> ConfiguredModel.builder()
+                .modelFile(models().getBuilder("flux_scrubber").texture("particle", modLoc("item/legacy/flux_scrubber")))
+                .build());
+        simpleBlock(ModBlocks.WARDED.get(), models().getBuilder("warded").texture("particle", mcLoc("block/stone")));
+        compoundRechargeFocus();
+        itemGrate();
         doorBlockWithRenderType(ModBlocks.ARCANE_DOOR.get(), modLoc("block/arcane_door_bottom"),
                 modLoc("block/arcane_door_top"), "cutout");
         ModelFile[][] plates = new ModelFile[3][2];
@@ -357,6 +410,7 @@ public class ModBlockStateProvider extends BlockStateProvider {
             getVariantBuilder(bore.get()).partialState().setModels(new ConfiguredModel(
                     models().getBuilder(bore.getId().getPath()).texture("particle", modLoc("block/greatwood_planks"))));
         }
+        simpleBlock(ModBlocks.NODE_JAR.get(), models().getExistingFile(modLoc("block/jar/jar")));
         simpleBlock(ModBlocks.BRAIN_JAR.get(), models().getExistingFile(modLoc("block/jar/jar")));
         getVariantBuilder(ModBlocks.THAUMATORIUM.get()).partialState().setModels(new ConfiguredModel(
                 models().getBuilder("thaumatorium").texture("particle", modLoc("block/brass_block"))));
@@ -386,6 +440,7 @@ public class ModBlockStateProvider extends BlockStateProvider {
 
     private void nodeStabilizer() {
         drawnElsewhere(ModBlocks.NODE_STABILIZER, "item/legacy/node_stabilizer");
+        drawnElsewhere(ModBlocks.ADVANCED_NODE_STABILIZER, "item/legacy/node_stabilizer");
         drawnElsewhere(ModBlocks.NODE_TRANSDUCER, "item/legacy/node_converter");
         drawnElsewhere(ModBlocks.VIS_RELAY, "item/legacy/vis_relay");
         drawnElsewhere(ModBlocks.WORKBENCH_CHARGER, "item/legacy/vis_relay");

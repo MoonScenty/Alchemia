@@ -382,6 +382,10 @@ public class ModItems {
                 .cooldown(500).casts(Thrown::primal));
         kinds.put("trade", () -> Focus.of(0x857B93, AspectList.of(ModAspects.ENTROPY, 1)
                 .add(ModAspects.EARTH, 1).add(ModAspects.ORDER, 1)).reaching(Casting.HAND, true).casts(Swapping::trade));
+        // original cost is a quarter vis of earth and order and a tenth of water; ours counts whole vis
+        kinds.put("warding", () -> Focus.of(0xFFE7CF, AspectList.of(ModAspects.EARTH, 1)
+                .add(ModAspects.ORDER, 1).add(ModAspects.WATER, 1)).reaching(Casting.HAND, true)
+                .casts(me.moonscenty.alchemia.wand.spell.Wards::cast));
 
         Map<String, DeferredItem<FocusItem>> made = new java.util.LinkedHashMap<>();
         kinds.forEach((name, kind) -> made.put(name, ITEMS.register("focus_" + name,

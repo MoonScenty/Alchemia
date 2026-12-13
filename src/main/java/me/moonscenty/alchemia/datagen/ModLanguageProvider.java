@@ -31,6 +31,11 @@ public abstract class ModLanguageProvider extends LanguageProvider {
         add("item.alchemia.focus_pouch.holding", pick("Holding %s of %s", "%s / %s 들었음"));
         add("item.alchemia.focus.upgrade_level", "%s %s");
         add("item.alchemia.focus.area", pick("Area %s × %s", "범위 %s × %s"));
+        add("item.alchemia.focus.volume", pick("Area %s × %s × %s", "범위 %s × %s × %s"));
+        add("item.alchemia.focus.changing3.0", pick("Changing every side", "모든 변을 함께 바꿈"));
+        add("item.alchemia.focus.changing3.1", pick("Changing the first side", "첫째 변을 바꿈"));
+        add("item.alchemia.focus.changing3.2", pick("Changing the second side", "둘째 변을 바꿈"));
+        add("item.alchemia.focus.changing3.3", pick("Changing the depth", "깊이를 바꿈"));
         add("item.alchemia.focus.changing.0", pick("Changing both sides", "두 변을 함께 바꿈"));
         add("item.alchemia.focus.changing.1", pick("Changing the first side", "첫째 변을 바꿈"));
         add("item.alchemia.focus.changing.2", pick("Changing the second side", "둘째 변을 바꿈"));
@@ -46,6 +51,7 @@ public abstract class ModLanguageProvider extends LanguageProvider {
                 {"hole", "Portable Hole", "이동식 구멍"},
                 {"primal", "Primal", "원시"},
                 {"trade", "Equal Trade", "등가교환"},
+                {"warding", "Warding", "수호"},
         };
         for (String[] focus : foci) {
             add("item.alchemia.focus_" + focus[0],
@@ -622,6 +628,8 @@ public abstract class ModLanguageProvider extends LanguageProvider {
         add("note.alchemia.not_ready", pick("There is nothing there to work on yet.", "아직 그것을 연구할 수 없다."));
         add("note.alchemia.no_paper", pick("You have no paper to write on.", "쓸 종이가 없다."));
         addBlock(ModBlocks.NODE_STABILIZER, pick("Node Stabilizer", "노드 안정기"));
+        addBlock(ModBlocks.NODE_JAR, pick("Node in a Jar", "병 속의 노드"));
+        addBlock(ModBlocks.ADVANCED_NODE_STABILIZER, pick("Advanced Node Stabilizer", "고급 노드 안정기"));
         addBlock(ModBlocks.NODE_TRANSDUCER, pick("Node Transducer", "노드 변환기"));
         addBlock(ModBlocks.VIS_RELAY, pick("Vis Relay", "비스 중계기"));
         addBlock(ModBlocks.WORKBENCH_CHARGER, pick("Vis Charge Relay", "비스 충전 중계기"));
@@ -831,6 +839,9 @@ public abstract class ModLanguageProvider extends LanguageProvider {
                 {"focal_manipulation", "Focal Manipulator", "포커스 조작기",
                  "A bench for working one more thing into a focus. Five things will go into any focus, one to a rank, and which are on offer depends on the focus and on how deep the rank is -- the shallow ones give a focus more of what it already does, and the deep ones turn it into something else. The price is levels paid up front and vis drawn out of the air afterwards, a little every few ticks, so the bench wants a thick sky above it and a while to work. Take the focus off the bench part-way and the work is lost.",
                  "포커스에 한 가지를 더 박아 넣는 자리다. 어느 포커스든 다섯까지 들어가고 등급마다 하나씩이며, 어떤 것이 올라오는지는 포커스와 등급의 깊이에 달렸다. 얕은 등급은 본래 하던 일을 더 하게 해 주고, 깊은 등급은 아예 다른 것으로 바꾼다. 값은 먼저 경험치 레벨로 치르고 그 뒤로 몇 틱마다 조금씩 공기에서 비스를 길어 올린다. 그래서 하늘이 두터운 곳에 놓아야 하고 시간이 걸린다. 도중에 포커스를 들어내면 하던 일은 사라진다."},
+                {"focus_warding", "Wand Focus: Warding", "완드 포커스: 수호",
+                 "Use this focus on a solid block and a ward settles over it. The block looks and behaves as it did, but no tool, creature or explosion can break or move it any more. Each block warded costs a little vis. Only the one who laid a ward can lift it: use the focus on a warded block and it, and the warded blocks joined to it, go back to how they were. Blocks that hold anything inside them cannot be warded.",
+                 "이 포커스를 단단한 블록에 쓰면 그 위에 수호가 내려앉는다. 블록은 보기에도 쓰기에도 그대로지만, 이제 어떤 도구도 생물도 폭발도 그것을 부수거나 옮기지 못한다. 블록 하나마다 비스가 조금씩 든다. 수호는 건 사람만 거둘 수 있다. 수호된 블록에 포커스를 쓰면 그 블록과 이어진 수호된 블록들이 본래대로 돌아간다. 안에 무언가를 담는 블록에는 수호를 걸 수 없다."},
                 {"focus_excavation", "Wand Focus: Excavation", "완드 포커스: 굴착",
                  "Point it at earth or stone and it is dug away. Tougher stuff, and anything that is not of the earth, takes a great deal longer.",
                  "흙이나 돌을 가리키면 파여 나간다. 단단한 것이나 흙의 것이 아닌 것은 훨씬 오래 걸린다."},
@@ -927,9 +938,15 @@ public abstract class ModLanguageProvider extends LanguageProvider {
                 {"nitor", "Nitor", "니토르",
                  "Light with nothing burning under it. It never goes out and never wants feeding, which is worth the glowstone it costs, and it hangs wherever it is put -- floor, wall, ceiling, open air. A flame that needed something to stand on would be a torch. A dye put to one changes its colour and nothing else; there are sixteen and none is the original.",
                  "밑에서 타는 것이 없는 불빛이다. 꺼지지 않고 먹일 것도 없으니 발광석 값을 한다. 바닥이든 벽이든 천장이든 허공이든 놓은 자리에 그대로 걸린다. 받칠 것이 있어야 하는 불꽃은 횃불이다. 염료를 대면 색만 바뀐다. 열여섯 가지가 있고 그중 원래 것은 없다."},
+                {"node_jar", "Node in a Jar", "병 속의 노드",
+                 "A jar can hold more than essentia. Build a large one around a node -- a three by three box of glass with the node in the middle of it and a lid of wooden slabs on top -- and strike the glass with a wand. The box shrinks around the node into a jar you can carry. The catch is rough: more often than not it leaves the node weaker than it was. Inside the jar the node is frozen as it was caught. It neither regrows nor gives vis, and whatever it had lost it will never get back. To let it go, set the jar down where you want it and use a wand on it; the jar breaks and the node stays.",
+                 "병은 에센시아 말고도 담을 수 있다. 노드 둘레에 큰 병을 짓는다. 유리로 3×3 상자를 쌓아 노드를 한가운데 두고, 위에 나무 반 블록으로 뚜껑을 덮은 뒤 지팡이로 유리를 친다. 상자는 노드를 감싼 채 들고 다닐 만한 병으로 줄어든다. 다만 붙잡는 일이 거칠어서, 대개 노드가 전보다 약해진다. 병 안의 노드는 잡힌 그대로 멈춘다. 다시 차오르지도 비스를 내주지도 않으며, 이미 잃은 것은 끝내 되찾지 못한다. 풀어 주려면 원하는 곳에 병을 내려놓고 지팡이를 쓴다. 병은 깨지고 노드는 그 자리에 남는다."},
                 {"node_preserve", "Node Preserver", "노드 보존",
                  "You can now hold back as you draw, so a node is always left with at least one vis of every aspect it holds and can grow back. Crouch to take everything anyway. A plain wooden rod or iron caps are too crude for this restraint.",
                  "끌어올 때 손을 늦출 수 있게 되어, 노드에 든 모든 상마다 적어도 비스 하나씩은 남겨 다시 자라게 한다. 그래도 전부 가져가려면 웅크리면 된다. 평범한 나무 막대나 쇠 마개로는 이만큼 조절할 수 없다."},
+                {"node_stabilizer_adv", "Advanced Node Stabilizer", "고급 노드 안정기",
+                 "An advanced stabilizer does all a lesser one does, with two differences. The node over it still cannot be drained by lesser nodes nearby, but it may now drain them in turn. And it is likelier to mend a node that is unstable or fading. The price is paid by the node it holds: not so much that the node loses vis, but even the brightest node will barely recharge at all while it sits there.",
+                 "고급 안정기는 일반 안정기가 하는 일을 다 하되 두 가지가 다르다. 위의 노드는 여전히 둘레의 약한 노드에게 비스를 빼앗기지 않지만, 이제는 거꾸로 그 노드들에게서 빼앗아 올 수 있다. 또 불안정하거나 사그라지는 노드를 고쳐 놓을 가능성도 더 높다. 그 값은 붙들린 노드가 치른다. 비스가 빠져나갈 만큼은 아니지만, 아무리 밝은 노드라도 여기 앉아 있는 동안에는 거의 다시 차오르지 않는다."},
                 {"node_stabilizer", "Node Stabilizer", "노드 안정기",
                  "Four pistons and a lock, set under a node. It reaches up and takes hold of the nearest node above it, and its pistons push further out the longer it holds. A held node is not dragged off or swallowed by another. A redstone signal makes it let go.",
                  "노드 밑에 두는 피스톤 넷과 잠금쇠. 위쪽의 가장 가까운 노드를 붙잡고, 오래 붙들수록 피스톤이 더 밀려 나온다. 붙들린 노드는 다른 노드에 끌려가거나 먹히지 않는다. 레드스톤 신호를 주면 놓아준다."},
@@ -1125,6 +1142,15 @@ public abstract class ModLanguageProvider extends LanguageProvider {
                 {"wand_ped", "Recharge Pedestal", "재충전 받침대",
                  "Travelling the countryside to fill a wand is all very well, but a pedestal that does it for you is better. Set a wand or an amulet of vis on it and it draws a point at a time, four times a second, from the aura nodes within eight blocks. It leaves each node its last point, unless the wand is the humblest kind, with iron caps or a wooden rod. A hopper can set a wand on it and take one off.",
                  "지팡이를 채우러 들판을 돌아다니는 것도 좋지만, 대신 해 주는 받침대가 더 낫다. 지팡이나 비스 부적을 올려 두면 여덟 칸 안의 오라 노드에서 1초에 네 번, 한 점씩 끌어 채운다. 노드마다 마지막 한 점은 남겨 두는데, 철 캡이나 나무 막대를 쓴 가장 수수한 지팡이라면 그것까지 가져간다. 깔때기로 지팡이를 올리고 내릴 수도 있다."},
+                {"flux_scrub", "Flux Scrubber", "플럭스 정화기",
+                 "Flux is the mess every thaumaturge leaves sooner or later, and clearing it by hand is tedious work this device does instead. Fixed to a block and fed aer vis through a vis network, it wears down flux goo and flux gas within sixteen blocks of itself, one layer at a time. Some of the magic it scrubs away is not lost: now and then it condenses a point of praecantatio, up to four held at once, which a tube can draw out through the face it is fixed to.",
+                 "플럭스는 어느 타우마투르기 술사든 언젠가 남기는 찌꺼기이고, 손으로 치우는 건 지루한 일이다. 그 일을 이 장치가 대신한다. 블록에 붙여 두고 비스 망으로 아에르 비스를 대 주면, 열여섯 칸 안의 플럭스 점액과 플럭스 가스를 한 겹씩 깎아 없앤다. 지워진 마법이 다 사라지지는 않는다. 가끔 프라이칸타티오 한 점으로 맺혀 네 점까지 모이고, 붙어 있는 면으로 관을 대면 뽑아 갈 수 있다."},
+                {"wand_ped_foc", "Compound Recharge Focus", "복합 재충전 집속기",
+                 "Plenty of nodes hold compound aspects, and until now there was no way to get at that vis. Set this focus on top of a recharge pedestal and whatever wand or amulet sits there can draw compound vis out of the nodes nearby as well. Every point of it is broken down into a single point of one of the primals it is made from, and the rest of its strength is lost -- wasteful, but a beginning.",
+                 "복합 상을 품은 노드는 흔한데, 지금껏 그 비스를 쓸 길이 없었다. 이 집속기를 재충전 받침대 위에 얹으면, 받침대에 놓인 지팡이나 부적이 둘레 노드의 복합 비스도 빨아들인다. 한 점마다 그것을 이루는 원초 상 하나의 한 점으로 쪼개지고 나머지 힘은 버려진다. 낭비지만 시작이다."},
+                {"grate", "Item Grate", "아이템 격자",
+                 "A grate set into the floor, with a hatch to shut it. Open, it lets anything dropped on it fall straight through while people and beasts walk across; shut, it holds everything. Your hand opens and shuts it, and so does redstone -- a signal shuts it. While it is open, a hopper or anything else feeding it from above drops what it is given out underneath.",
+                 "바닥에 끼우는 격자로, 덮개로 닫을 수 있다. 열려 있으면 떨어뜨린 것은 그대로 빠져나가고 사람과 짐승은 위를 걸어 다닌다. 닫혀 있으면 무엇이든 받친다. 손으로 여닫을 수 있고 레드스톤으로도 된다. 신호가 들어오면 닫힌다. 열려 있는 동안에는 깔때기 같은 것으로 위에서 넣어 준 것을 아래로 떨어뜨린다."},
                 {"warded_arcana", "Warded Arcana", "결계 비전",
                  "A memory can be pressed into a thing that has none, and the first use of it is a door. An arcane door knows who set it up and opens for no one else; it cannot be broken, burned or blown apart, nothing pushes it, and redstone means nothing to it. Its owner takes it down again with a wand, and only its owner can. To let others through, cut a key: an iron key touched to the door by its owner comes away linked to it, and whoever uses that linked key on the door after that can open it for good. A gold key does the same and also lets its holder cut iron keys for the door in turn. Keys are spent when they are used. The arcane pressure plate is warded the same way and keys the same way. Its owner, or anyone holding gold access, cycles it between three settings: it triggers on everything, on everything except its own people, or on its own people alone. A door opens when a plate of its owner's, or of anyone the door lets in, is pressed beside it, and closes when that plate lets up -- so a door can open for you and stay shut for everyone else. Warded glass is only for looking through, but like the rest it is unbreakable by anyone but whoever placed it. Ender pearls thrown near any warded thing are torn apart before they land.",
                  "기억이 없는 물건에도 기억을 눌러 담을 수 있는데, 그것을 처음 써먹은 곳이 문이다. 비전 문은 자기를 세운 사람을 알고, 그 사람에게만 열린다. 부술 수도, 태울 수도, 터뜨릴 수도 없고, 무엇도 밀어내지 못하며, 레드스톤은 아무 뜻도 없다. 거둘 때는 주인이 지팡이로 거두는데, 주인만 그럴 수 있다. 다른 사람을 들이려면 열쇠를 깎는다. 주인이 철 열쇠를 문에 대면 그 문에 이어진 열쇠가 나오고, 그 뒤로 그 열쇠를 문에 쓴 사람은 언제든 문을 열 수 있다. 금 열쇠도 같지만, 받은 사람이 그 문의 철 열쇠를 다시 깎을 수도 있게 된다. 열쇠는 쓰면 사라진다. 비전 압력판도 똑같이 지켜지고 똑같이 열쇠를 받는다. 주인이나 금 열쇠로 들어온 사람이 누르면 세 가지 설정이 돌아간다. 무엇에나 눌리거나, 제 사람만 빼고 눌리거나, 제 사람에게만 눌린다. 문 옆에 문 주인이나 문이 들이는 사람의 압력판이 있으면, 그 판이 눌릴 때 문이 열리고 떼면 닫힌다. 그러니 문이 나에게만 열리고 다른 이에게는 닫혀 있게 할 수 있다. 결계 유리는 내다보는 것 말고는 쓸모가 없지만, 다른 것들처럼 놓은 사람이 아니면 누구도 깨지 못한다. 결계가 걸린 것 가까이에 던진 엔더 진주는 떨어지기도 전에 찢겨 나간다."},
@@ -1181,6 +1207,7 @@ public abstract class ModLanguageProvider extends LanguageProvider {
                 {"focal_manipulation", "Reshaping a focus", "포커스를 다시 빚기"},
                 {"vis_power", "Prying a node open", "노드를 억지로 열기"},
                 {"vis_charge_relay", "A workbench that fills its wand", "완드를 채우는 작업대"},
+                {"focus_warding", "What is yours stays put", "내 것은 그 자리에"},
                 {"focus_excavation", "Digging at a distance", "멀리서 파기"},
                 {"focus_fire", "Magic at your fingertips", "손끝의 마법"},
                 {"focus_frost", "Cold to the bone", "뼛속까지 차갑게"},
@@ -1213,7 +1240,9 @@ public abstract class ModLanguageProvider extends LanguageProvider {
                 {"mirror_essentia", "Essentia through glass", "유리를 지나는 에센시아"},
                 {"mirror_hand", "A pocket full of elsewhere", "주머니 속의 다른 곳"},
                 {"nitor", "A flame that needs no fuel", "땔감 없는 불꽃"},
+                {"node_jar", "A node to take along", "들고 다니는 노드"},
                 {"node_preserve", "Some left for later", "나중을 위해 남겨 두기"},
+                {"node_stabilizer_adv", "Holding a node, and letting it feed", "붙들되 먹게 두기"},
                 {"node_stabilizer", "Holding a node still", "노드를 붙잡아 두기"},
                 {"node_tapper1", "A better grip", "더 단단히 쥐기"},
                 {"node_tapper2", "Drawing deep", "깊이 끌어오기"},
@@ -1279,6 +1308,9 @@ public abstract class ModLanguageProvider extends LanguageProvider {
                 {"vis_amulet", "Vis on the go", "들고 다니는 비스"},
                 {"void_metal", "Metal from nowhere", "어디에서도 오지 않은 금속"},
                 {"wand_ped", "A place to refill", "다시 채우는 자리"},
+                {"flux_scrub", "Cleaning up after yourself", "뒷정리"},
+                {"wand_ped_foc", "Every node a source", "모든 노드를 쓰기"},
+                {"grate", "A floor that lets things drop", "떨어질 것만 빠지는 바닥"},
                 {"warded_arcana", "Keeping others out", "남을 들이지 않는 법"},
                 {"warp", "The price of knowing", "앎의 대가"},
         };
@@ -1499,6 +1531,9 @@ public abstract class ModLanguageProvider extends LanguageProvider {
         add("block.alchemia.levitator", pick("Arcane Levitator", "비전 부양기"));
         add("block.alchemia.levitator.range", pick("Range set to %s blocks", "범위를 %s칸으로 맞췄다"));
         add("block.alchemia.arcane_ear", pick("Arcane Ear", "비전 귀"));
+        add("block.alchemia.flux_scrubber", pick("Flux Scrubber", "플럭스 정화기"));
+        add("block.alchemia.compound_recharge_focus", pick("Compound Recharge Focus", "복합 재충전 집속기"));
+        add("block.alchemia.item_grate", pick("Item Grate", "아이템 격자"));
         add("block.alchemia.arcane_door", pick("Arcane Door", "비전 문"));
         add("block.alchemia.arcane_pressure_plate", pick("Arcane Pressure Plate", "비전 압력판"));
         add("block.alchemia.warded_glass", pick("Warded Glass", "결계 유리"));

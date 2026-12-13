@@ -1,0 +1,28 @@
+{
+  "category": "alchemia:thaumaturgy",
+  "column": -8,
+  "complexity": 2,
+  "concealed": true,
+  "icon": "alchemia:advanced_node_stabilizer",
+  "pages": [
+    {
+      "type": "text",
+      "key": "research.alchemia.node_stabilizer_adv.page"
+    },
+    {
+      "type": "recipe",
+      "recipe": "alchemia:advanced_node_stabilizer"
+    }
+  ],
+  "parents": [
+    "alchemia:node_stabilizer"
+  ],
+  "requirements": {
+    "alchemia:auram": 9,
+    "alchemia:ordo": 6,
+    "alchemia:potentia": 6,
+    "alchemia:praecantatio": 6
+  },
+  "row": -3,
+  "secondary": true
+}

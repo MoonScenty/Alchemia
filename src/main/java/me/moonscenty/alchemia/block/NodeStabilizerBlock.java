@@ -18,12 +18,23 @@ import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.VoxelShape;
 
 public class NodeStabilizerBlock extends BaseEntityBlock {
-    public static final MapCodec<NodeStabilizerBlock> CODEC = simpleCodec(NodeStabilizerBlock::new);
+    public static final MapCodec<NodeStabilizerBlock> CODEC = com.mojang.serialization.codecs.RecordCodecBuilder
+            .mapCodec(instance -> instance.group(propertiesCodec(),
+                    com.mojang.serialization.Codec.INT.fieldOf("lock").forGetter(NodeStabilizerBlock::lock))
+                    .apply(instance, NodeStabilizerBlock::new));
 
     private static final VoxelShape SHAPE = Block.box(0, 0, 0, 16, 12, 16);
 
-    public NodeStabilizerBlock(Properties properties) {
+    // original nodeLock: 1 keeps the node from being drained, 2 also lets it drain lesser nodes
+    private final int lock;
+
+    public NodeStabilizerBlock(Properties properties, int lock) {
         super(properties);
+        this.lock = lock;
+    }
+
+    public int lock() {
+        return lock;
     }
 
     @Override

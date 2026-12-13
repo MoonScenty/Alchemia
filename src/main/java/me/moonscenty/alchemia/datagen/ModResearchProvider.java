@@ -69,6 +69,8 @@ public class ModResearchProvider {
                 ModAspects.EXCHANGE, 3).picture().round().parents("nodes").in(c);
         r("node_preserve", at, null, -6, 2, 2, ModAspects.AURA, 3, ModAspects.GREED, 3, ModAspects.SENSES, 3)
                 .picture().round().parents("node_tapper1").in(c);
+        r("node_jar", at, ModBlocks.NODE_JAR.get(), -7, 4, 3, ModAspects.AURA, 6, ModAspects.GREED, 3,
+                ModAspects.EXCHANGE, 3, ModAspects.MOTION, 3).concealed().parents("node_preserve").in(c);
         r("node_tapper2", at, null, -3, 3, 2, ModAspects.AURA, 6, ModAspects.MAGIC, 3, ModAspects.MOTION, 3,
                 ModAspects.EXCHANGE, 3).picture().special().round().parents("node_tapper1").in(c);
         r("researcher1", at, null, 4, 1, 1, ModAspects.MIND, 3, ModAspects.SENSES, 3, ModAspects.ORDER, 3)
@@ -95,6 +97,8 @@ public class ModResearchProvider {
                 .hiddenParents("focus_fire", "infusion").warp(2).in(c);
         focus(c, "excavation", "focus_excavation", 0, -3, 2, ModAspects.EARTH, 3, ModAspects.ENTROPY, 3,
                 ModAspects.MAGIC, 3).concealed().parents("focus_fire").in(c);
+        focus(c, "warding", "focus_warding", -2, -4, 3, ModAspects.EARTH, 6, ModAspects.ARMOR, 3, ModAspects.ORDER, 3,
+                ModAspects.MIND, 3).concealed().parents("focus_excavation", "infusion").in(c);
         focus(c, "shock", "focus_shock", 3, -5, 1, ModAspects.AIR, 3, ModAspects.ENERGY, 6, ModAspects.MAGIC, 3)
                 .concealed().secondary().parents("focus_fire").in(c);
         focus(c, "trade", "focus_trade", 4, -3, 2, ModAspects.EARTH, 3, ModAspects.EXCHANGE, 6, ModAspects.MAGIC, 3)
@@ -136,6 +140,9 @@ public class ModResearchProvider {
         r("rod_silverwood_staff", at, ModItems.WAND_RODS.get("silverwood_staff").get(), -1, 5, 3, ModAspects.TOOL, 6,
                 ModAspects.TREE, 6, ModAspects.MAGIC, 9).secondary().concealed().parents("rod_silverwood")
                 .hiddenParents("rod_greatwood_staff").recipes("wand_rod_silverwood_staff").in(c);
+        r("wand_ped_foc", at, ModBlocks.COMPOUND_RECHARGE_FOCUS.get(), -10, -7, 3, ModAspects.AURA, 6, ModAspects.MAGIC, 6,
+                ModAspects.EXCHANGE, 6, ModAspects.ENERGY, 3, ModAspects.TOOL, 3).secondary().concealed()
+                .parents("wand_ped").recipes("compound_recharge_focus").in(c);
         r("wand_ped", at, ModBlocks.RECHARGE_PEDESTAL.get(), -9, -6, 2, ModAspects.AURA, 6, ModAspects.MAGIC, 3,
                 ModAspects.EXCHANGE, 3, ModAspects.ENERGY, 3).concealed()
                 .parents("infusion", "node_preserve", "node_stabilizer").recipes("recharge_pedestal").in(c);
@@ -143,6 +150,9 @@ public class ModResearchProvider {
                 ModAspects.ENERGY, 3, ModAspects.VOID, 3).concealed().parents("wand_ped").recipes("vis_amulet").in(c);
         r("node_stabilizer", at, ModBlocks.NODE_STABILIZER.get(), -7, -4, 1, ModAspects.AURA, 4, ModAspects.ORDER, 4,
                 ModAspects.ENERGY, 4).parents("node_preserve").recipes("node_stabilizer").in(c);
+        r("node_stabilizer_adv", at, ModBlocks.ADVANCED_NODE_STABILIZER.get(), -8, -3, 2, ModAspects.AURA, 9,
+                ModAspects.MAGIC, 6, ModAspects.ORDER, 6, ModAspects.ENERGY, 6).secondary().concealed()
+                .parents("node_stabilizer").recipes("advanced_node_stabilizer").in(c);
         r("vis_power", at, ModBlocks.NODE_TRANSDUCER.get(), -5, -6, 2, ModAspects.AURA, 3, ModAspects.MECHANISM, 3,
                 ModAspects.ENERGY, 6).special().parents("node_stabilizer").recipes("node_transducer", "vis_relay")
                 .in(c);
@@ -162,6 +172,7 @@ public class ModResearchProvider {
                 .recipes("primal_charm", "mundane_amulet", "mundane_ring", "mundane_belt", "mirrored_glass").in(c);
         r("arcane_stone", at, ModBlocks.ARCANE_STONE.get(), 5, -2, 0).auto().round()
                 .recipes("arcane_stone", "arcane_stone_bricks_from_arcane_stone").in(c);
+        r("grate", at, ModBlocks.ITEM_GRATE.get(), 2, -1, 0).auto().round().recipes("item_grate").in(c);
         r("table", at, ModBlocks.WOODEN_TABLE.get(), 0, -1, 0).auto().round().recipes("wooden_table").in(c);
         r("arc_table", at, ModBlocks.ARCANE_WORKBENCH.get(), -1, -3, 0).auto().round().parents("table").in(c);
         r("res_table", at, ModBlocks.RESEARCH_TABLE.get(), 1, -3, 0).auto().round().parents("table").in(c);
@@ -177,6 +188,9 @@ public class ModResearchProvider {
         r("sin_stone", at, ModItems.SINISTER_STONE.get(), 6, 2, 1, ModAspects.SENSES, 3, ModAspects.DARKNESS, 3,
                 ModAspects.ELDRITCH, 3, ModAspects.AURA, 3).concealed().parents("goggles").warp(2)
                 .recipes("sinister_stone").in(c);
+        r("flux_scrub", at, ModBlocks.FLUX_SCRUBBER.get(), -8, -3, 1, ModAspects.MAGIC, 3, ModAspects.TRAP, 3,
+                ModAspects.AIR, 3, ModAspects.WATER, 3).secondary().parents("vis_power", "bellows", "tubes")
+                .hiddenParents("infusion").recipes("flux_scrubber").in(c);
         r("warded_arcana", at, ModBlocks.ARCANE_DOOR.get(), -5, -4, 2, ModAspects.TOOL, 6, ModAspects.MIND, 3,
                 ModAspects.MECHANISM, 3, ModAspects.ARMOR, 3).parents("thaumium").recipes("arcane_door",
                 "iron_arcane_key", "gold_arcane_key", "arcane_pressure_plate", "warded_glass").in(c);
@@ -629,7 +643,14 @@ public class ModResearchProvider {
         ItemLike brick = Blocks.NETHER_BRICKS;
         ItemLike rock = Blocks.OBSIDIAN;
         ItemLike stone = ModBlocks.ARCANE_STONE.get();
+        ItemLike slab = Blocks.OAK_SLAB;
+        ItemLike glass = Blocks.GLASS;
         return Map.of(
+                "node_jar", List.of(construct(me.moonscenty.alchemia.block.NodeJarBlock.COSTS.get(), 3, 4, 3,
+                        slab, slab, slab, slab, slab, slab, slab, slab, slab,
+                        glass, glass, glass, glass, glass, glass, glass, glass, glass,
+                        glass, glass, glass, glass, ModBlocks.AURA_NODE.get(), glass, glass, glass, glass,
+                        glass, glass, glass, glass, glass, glass, glass, glass, glass)),
                 "thaumonomicon", List.of(construct(AspectList.EMPTY, 1, 2, 1, ModItems.WAND.get(), Blocks.BOOKSHELF)),
                 "res_table", List.of(construct(AspectList.EMPTY, 1, 2, 1, ModItems.SCRIBING_TOOLS.get(),
                         ModBlocks.WOODEN_TABLE.get())),

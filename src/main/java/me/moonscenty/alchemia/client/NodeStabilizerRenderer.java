@@ -29,6 +29,9 @@ public class NodeStabilizerRenderer implements BlockEntityRenderer<NodeStabilize
     private static final int GLOW_RANGE = 170;
 
     private static final float SHELL = 0.9F;
+    // original: an advanced stabilizer's arms glow red, and so does its bubble
+    private static final int ADVANCED_GLOW = 0xFFFF3333;
+    private static final int ADVANCED_BUBBLE = 0xFF4444;
 
     private final Minecraft client = Minecraft.getInstance();
 
@@ -40,8 +43,10 @@ public class NodeStabilizerRenderer implements BlockEntityRenderer<NodeStabilize
             MultiBufferSource buffers, int light, int overlay) {
         float age = stabilizer.getLevel() == null ? 0 : stabilizer.getLevel().getGameTime() + partialTick;
         LegacyMesh legacy = MESH.get();
+        boolean advanced = stabilizer.getBlockState().getBlock() instanceof me.moonscenty.alchemia.block.NodeStabilizerBlock
+                block && block.lock() == 2;
         if (legacy != null) {
-            renderLegacy(legacy, stabilizer.count(), age, pose, buffers, light, overlay);
+            renderLegacy(legacy, stabilizer.count(), age, advanced, pose, buffers, light, overlay);
         }
         if (stabilizer.count() > 0) {
             // original: the bubble over the held node, brightening as the grip closes
@@ -49,7 +54,8 @@ public class NodeStabilizerRenderer implements BlockEntityRenderer<NodeStabilize
             pose.pushPose();
             pose.translate(0.5F, 1.5F, 0.5F);
             pose.mulPose(client.getEntityRenderDispatcher().cameraOrientation());
-            drawShell(pose, buffers, SHELL, (int) (stabilizer.count() / (float) NodeStabilizerBlockEntity.STROKE * pulse * 255));
+            drawShell(pose, buffers, SHELL, (int) (stabilizer.count() / (float) NodeStabilizerBlockEntity.STROKE * pulse * 255),
+                    advanced ? ADVANCED_BUBBLE : 0xFFFFFF);
             pose.popPose();
         }
     }
@@ -57,7 +63,7 @@ public class NodeStabilizerRenderer implements BlockEntityRenderer<NodeStabilize
     private static final LegacyCached<LegacyMesh> MESH = LegacyCached.flippedMesh(LegacyAssets.STABILIZER_MESH);
 
     // mesh is modelled lying down
-    private static void renderLegacy(LegacyMesh mesh, float count, float age, PoseStack pose,
+    private static void renderLegacy(LegacyMesh mesh, float count, float age, boolean advanced, PoseStack pose,
             MultiBufferSource buffers, int light, int overlay) {
         int body = mesh.group("lock");
         int arm = mesh.group("piston");
@@ -80,26 +86,26 @@ public class NodeStabilizerRenderer implements BlockEntityRenderer<NodeStabilize
             float pulse = Mth.sin((age + index * 5) / 3.0F) * 0.1F + 0.9F;
             int glow = Math.min(LightTexture.FULL_BLOCK,
                     GLOW_DIM + (int) (GLOW_RANGE * (count / NodeStabilizerBlockEntity.STROKE) * pulse));
-            mesh.render(arm, pose.last(), buffers.getBuffer(RenderType.entityCutoutNoCull(LEGACY_GLOW)), -1, glow,
-                    overlay);
+            mesh.render(arm, pose.last(), buffers.getBuffer(RenderType.entityCutoutNoCull(LEGACY_GLOW)),
+                    advanced ? ADVANCED_GLOW : -1, glow, overlay);
             pose.popPose();
         }
         pose.popPose();
     }
 
-    private static void drawShell(PoseStack pose, MultiBufferSource buffers, float size, int alpha) {
+    private static void drawShell(PoseStack pose, MultiBufferSource buffers, float size, int alpha, int rgb) {
         VertexConsumer buffer = buffers.getBuffer(me.moonscenty.alchemia.client.legacy.LegacyRenderTypes.glow(BUBBLE));
         Matrix4f matrix = pose.last().pose();
-        corner(buffer, pose, matrix, -size, -size, 0.0F, 1.0F, alpha);
-        corner(buffer, pose, matrix, size, -size, 1.0F, 1.0F, alpha);
-        corner(buffer, pose, matrix, size, size, 1.0F, 0.0F, alpha);
-        corner(buffer, pose, matrix, -size, size, 0.0F, 0.0F, alpha);
+        corner(buffer, pose, matrix, -size, -size, 0.0F, 1.0F, alpha, rgb);
+        corner(buffer, pose, matrix, size, -size, 1.0F, 1.0F, alpha, rgb);
+        corner(buffer, pose, matrix, size, size, 1.0F, 0.0F, alpha, rgb);
+        corner(buffer, pose, matrix, -size, size, 0.0F, 0.0F, alpha, rgb);
     }
 
     private static void corner(VertexConsumer buffer, PoseStack pose, Matrix4f matrix, float x, float y,
-            float u, float v, int alpha) {
+            float u, float v, int alpha, int rgb) {
         buffer.addVertex(matrix, x, y, 0.0F)
-                .setColor(255, 255, 255, alpha)
+                .setColor(rgb >> 16 & 0xFF, rgb >> 8 & 0xFF, rgb & 0xFF, alpha)
                 .setUv(u, v)
                 .setOverlay(OverlayTexture.NO_OVERLAY)
                 .setLight(0xF000F0)

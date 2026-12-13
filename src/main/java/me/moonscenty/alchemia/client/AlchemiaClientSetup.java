@@ -52,6 +52,8 @@ public class AlchemiaClientSetup {
         ModBlocks.CRYSTALS.values().forEach(crystal -> crystal.get().getStateDefinition().getPossibleStates()
                 .forEach(state -> event.getModels().computeIfPresent(BlockModelShaper.stateToModelLocation(state),
                         (location, ours) -> new LegacyCrystalModel(ours, state))));
+        event.getModels().computeIfPresent(BlockModelShaper.stateToModelLocation(ModBlocks.WARDED.get().defaultBlockState()),
+                (location, ours) -> new WardedBlockModel(ours));
         ModBlocks.WARDED_GLASS.get().getStateDefinition().getPossibleStates().forEach(state -> event.getModels()
                 .computeIfPresent(BlockModelShaper.stateToModelLocation(state),
                         (location, ours) -> new WardedGlassModel(ours)));
@@ -73,6 +75,9 @@ public class AlchemiaClientSetup {
         event.getModels().computeIfPresent(ModelResourceLocation.inventory(ModBlocks.NODE_STABILIZER.getId()),
                 (location, ours) -> new LegacyMeshItemModel(ours, LegacyAssets.STABILIZER_MESH, true,
                         Alchemia.id("item/legacy/node_stabilizer"), stabilizer));
+        event.getModels().computeIfPresent(ModelResourceLocation.inventory(ModBlocks.ADVANCED_NODE_STABILIZER.getId()),
+                (location, ours) -> new LegacyMeshItemModel(ours, LegacyAssets.STABILIZER_MESH, true,
+                        Alchemia.id("item/legacy/node_stabilizer"), stabilizer));
         List<LegacyMeshItemModel.Placed> alembic = List.of(
                 new LegacyMeshItemModel.Placed("Legs", standing),
                 new LegacyMeshItemModel.Placed("Pot", standing),
@@ -80,6 +85,14 @@ public class AlchemiaClientSetup {
         event.getModels().computeIfPresent(ModelResourceLocation.inventory(ModBlocks.ALEMBIC.getId()),
                 (location, ours) -> new LegacyMeshItemModel(ours, LegacyAssets.ALEMBIC_MESH, true,
                         Alchemia.id("item/legacy/alembic"), alembic));
+        // original draws the scrubber in the hand as it sits on a floor
+        Matrix4f fixedDown = new Matrix4f().translate(0.5F, 0.5F, 0.5F).rotateX((float) Math.toRadians(-90.0))
+                .translate(0.0F, 0.0F, -0.5F);
+        event.getModels().computeIfPresent(ModelResourceLocation.inventory(ModBlocks.FLUX_SCRUBBER.getId()),
+                (location, ours) -> new LegacyMeshItemModel(ours, LegacyAssets.OBELISK_CAP_MESH, true,
+                        Alchemia.id("item/legacy/flux_scrubber"), List.of(
+                                new LegacyMeshItemModel.Placed("Cap", fixedDown),
+                                new LegacyMeshItemModel.Placed("Tip", fixedDown))));
         event.getModels().computeIfPresent(ModelResourceLocation.inventory(ModItems.THAUMOMETER.getId()),
                 (location, ours) -> new LegacyScannerModel(ours));
     }
@@ -190,6 +203,10 @@ public class AlchemiaClientSetup {
 
     @SubscribeEvent
     public static void registerBlockColours(RegisterColorHandlersEvent.Block event) {
+        event.register((state, level, pos, tint) -> level == null || pos == null ? -1
+                : Minecraft.getInstance().getBlockColors().getColor(
+                        me.moonscenty.alchemia.block.WardedBlock.held(level, pos), level, pos, tint),
+                ModBlocks.WARDED.get());
         ModBlocks.TALLOW_CANDLES.forEach((dye, candle) -> event.register((state, level, pos, tint) ->
                 tint == 0 ? dye.getMapColor().col : 0xFFFFFF, candle.get()));
         event.register((state, level, pos, tint) ->
@@ -230,7 +247,13 @@ public class AlchemiaClientSetup {
             public net.minecraft.client.renderer.BlockEntityWithoutLevelRenderer getCustomRenderer() {
                 return AuraNodeItemRenderer.INSTANCE;
             }
-        }, ModBlocks.AURA_NODE.get().asItem());
+        }, ModBlocks.AURA_NODE.get().asItem());        event.registerItem(new net.neoforged.neoforge.client.extensions.common.IClientItemExtensions() {
+            @Override
+            public net.minecraft.client.renderer.BlockEntityWithoutLevelRenderer getCustomRenderer() {
+                return NodeJarItemRenderer.INSTANCE;
+            }
+        }, ModBlocks.NODE_JAR.get().asItem());
+
         event.registerItem(new net.neoforged.neoforge.client.extensions.common.IClientItemExtensions() {
             @Override
             public net.minecraft.client.renderer.BlockEntityWithoutLevelRenderer getCustomRenderer() {
@@ -240,6 +263,7 @@ public class AlchemiaClientSetup {
         event.registerFluidType(PurifyingFluidLook.INSTANCE,
                 me.moonscenty.alchemia.registry.ModFluids.PURIFYING_TYPE.get());
         event.registerFluidType(LiquidDeathLook.INSTANCE, me.moonscenty.alchemia.registry.ModFluids.DEATH_TYPE.get());
+        event.registerBlock(WardRipples.GLASS, ModBlocks.WARDED.get());
         event.registerBlock(WardRipples.GLASS, ModBlocks.WARDED_GLASS.get());
         event.registerBlock(PlainBreakParticles.INSTANCE,
                 ModBlocks.CRUCIBLE.get(), ModBlocks.JAR.get(), ModBlocks.VOID_JAR.get(), ModBlocks.TUBE_FILTER.get());
@@ -289,6 +313,7 @@ public class AlchemiaClientSetup {
         event.registerBlockEntityRenderer(ModBlockEntities.ELDRITCH_OBELISK.get(), EldritchObeliskRenderer::new);
         event.registerBlockEntityRenderer(ModBlockEntities.ELDRITCH_PORTAL.get(), EldritchPortalRenderer::new);
         event.registerBlockEntityRenderer(ModBlockEntities.BANNER.get(), BannerRenderer::new);
+        event.registerBlockEntityRenderer(ModBlockEntities.FLUX_SCRUBBER.get(), FluxScrubberRenderer::new);
         event.registerBlockEntityRenderer(ModBlockEntities.ELDRITCH_LOCK.get(), EldritchLockRenderer::new);
         event.registerBlockEntityRenderer(ModBlockEntities.CRAB_SPAWNER.get(), CrabSpawnerRenderer::new);
         event.registerEntityRenderer(ModEntities.ASPECT_ORB.get(), AspectOrbRenderer::new);
@@ -356,6 +381,7 @@ public class AlchemiaClientSetup {
         event.registerBlockEntityRenderer(ModBlockEntities.MIRROR.get(), MirrorRenderer::new);
         event.registerBlockEntityRenderer(ModBlockEntities.ARCANE_BORE.get(), ArcaneBoreRenderer::new);
         event.registerBlockEntityRenderer(ModBlockEntities.ARCANE_BORE_BASE.get(), ArcaneBoreBaseRenderer::new);
+        event.registerBlockEntityRenderer(ModBlockEntities.NODE_JAR.get(), NodeJarRenderer::new);
         event.registerBlockEntityRenderer(ModBlockEntities.BRAIN_JAR.get(), BrainJarRenderer::new);
         event.registerBlockEntityRenderer(ModBlockEntities.ETHEREAL_BLOOM.get(), EtherealBloomRenderer::new);
         event.registerBlockEntityRenderer(ModBlockEntities.THAUMATORIUM.get(), ThaumatoriumRenderer::new);

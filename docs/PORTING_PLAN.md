@@ -1459,7 +1459,7 @@ python tools/remap_tiny.py legacymappings/mappings tc4/decompiled/thaumcraft tc4
   - 찾기는 TC4 `createClue`대로다: 스캔할 때 아이템·블록·엔티티·상 조건이 맞는 숨은 연구 가운데 하나를 골라 "찾음"으로 표시한다. 뒤틀림(목욕 소금), Primal Charm(원시 포커스)도 같은 표시를 준다. TC5식 단서 묶음(Clues 상수)과 TC5 받침대의 추가 게이트는 지웠다.
   - 연구 그림은 TC4처럼 `r_*` 그림을 쓰는 항목이 있다(`research_icon/<id>`, TC4 jar에서 읽음).
   - 연금 복제·제조·엔트로피 처리 레시피를 TC4 Alt 레시피로 바꿨다(화약·슬라임·점토·발광석·먹물 / 거미줄·이끼 낀 조약돌·얼음 / 금 간 석재 벽돌·뼛가루). TC4에 없는 것은 지웠다.
-  - 빠진 항목(기능이 아직 없음): `focus_warding`, `cap_copper`, `cap_silver`, `wand_ped_foc`, `node_stabilizer_adv`, `grate`, `flux_scrub`, `warded_arcana`, `pure_tin/silver/lead`, `trans_copper/tin/silver/lead`, `node_jar`, ~~`deconstructor`~~·~~`research_dupe`~~(연구 방식과 함께 넣었다), `prim_node`, `adv_alchemy_furnace`, `essentia_reservoir`, 골렘학의 나머지. 가상 항목 `cap_iron`·`rod_wood`는 처음부터 쓰므로 두지 않는다.
+  - 빠진 항목(기능이 아직 없음): ~~`focus_warding`~~, `cap_copper`, `cap_silver`, ~~`wand_ped_foc`~~, ~~`node_stabilizer_adv`~~, ~~`grate`~~, ~~`flux_scrub`~~, ~~`warded_arcana`~~, `pure_tin/silver/lead`, `trans_copper/tin/silver/lead`, ~~`node_jar`~~, ~~`deconstructor`~~·~~`research_dupe`~~(연구 방식과 함께 넣었다), `prim_node`, `adv_alchemy_furnace`, `essentia_reservoir`, 골렘학의 나머지. 가상 항목 `cap_iron`·`rod_wood`는 처음부터 쓰므로 두지 않는다.
   - 없는 부모를 뺀 곳: 없음(`focal_manipulation`의 `VISPOWER`는 비스 망과 함께 되돌렸다).
   - ~~아직 TC5인 연구 방식~~ → 아래 "연구 방식을 TC4로"와 "연구 쪽 마무리".
 - [x] **비스 망을 TC4로** (2026-12-13)
@@ -1520,6 +1520,13 @@ python tools/remap_tiny.py legacymappings/mappings tc4/decompiled/thaumcraft tc4
   - 열쇠: 빈 열쇠를 주인(철은 금 출입자도)이 대면 그 자리(문은 아래 칸)에 이어진 열쇠가 나온다. 이어진 열쇠를 다른 사람이 대면 출입 목록에 들고 열쇠는 사라진다(금이면 남에게 철 열쇠를 깎아 주고 판 설정을 바꿀 수 있다). 이어진 열쇠는 반짝이고 툴팁에 위치를 보인다.
   - 유리: `warded_glass_1~47` 연결 그림을 TC4 이웃 8칸 비트와 `connectedTextureRefByID` 표로 면마다 고른다. 맞닿은 면은 그리지 않는다. 때리면 TC4 `FXBlockWard`처럼 맞은 면에 `hemis0~15` 파문이 번진다.
   - 결계 블록 ±5칸 안에 나타난 엔더 진주는 사라지고 던진 사람에게 알린다(TC4 `EventHandlerEntity`).
+- [x] **작은 연구 여섯** (2026-12-13)
+  - Item Grate(`grate`, 공예 2,−1, 자동): 열리면(기본, TC4 메타 5) 아이템만 빠지고 사람은 선다. 우클릭으로 여닫고, 신호가 들어오면 닫힌다. 위에서 넣는 아이템은 밑으로 떨어진다.
+  - Flux Scrubber(`flux_scrub`, 공예 −8,−3): 붙은 면 쪽으로 Air 비스를 빨아 ±16 안의 플럭스 점액·기체를 한 단계씩 지우고, 넷을 지울 때마다 1/4 확률로 Praecantatio 에센시아 하나(최대 4)를 붙은 면으로 내준다.
+  - Advanced Node Stabilizer(`node_stabilizer_adv`, 마법학 −8,−3, 주입): 노드를 잠금 2로 붙든다. 팔과 거품이 붉게 빛난다. 처음 목록의 "Node Transducer 연구"는 이것이었다.
+  - Compound Recharge Focus(`wand_ped_foc`, 마법학 −10,−7, 주입): 재충전 받침대 위에 얹으면 복합 상 한 점을 그 안의 원초 상 한 점으로 쪼개 채운다. 우클릭은 아래 받침대로 넘긴다.
+  - Wand Focus: Warding(`focus_warding`, 마법학 −2,−4, 주입): 단단한 블록(블록 엔티티 없음)을 결계 블록으로 바꾼다. 결계 블록은 원래 블록의 모양·충돌·빛·소리·그림을 빌리고 부서지지 않는다. 주인이 다시 쓰면 이어진 결계가 풀린다. 비용은 TC4 0.25/0.25/0.1을 정수 비스로 올려 Terra·Ordo·Aqua 1씩(블록마다). 업그레이드는 TC4 순서, architect는 세 축(셋째가 깊이).
+  - Node in a Jar(`node_jar`, 기초 −7,4): 노드 둘레 3×3×3 유리와 나무 반 블록 뚜껑을 지팡이로 치면(원초 70씩) 병이 된다. 3/4 확률로 수식이 한 단계 나빠진다. 병 속 노드는 멈추고 노드로 셈하지 않는다. 지팡이로 치면 그 자리에 풀려난다. 병이 줄어드는 TC4 크기 애니메이션은 병이 블록 모델이라 넣지 않았다.
 - [ ] **2단계: 빈 것 채우기**
   - TC5 JSON 블록 모양을 쓰던 블록(Research Table, Arcane Workbench, Crucible, 받침대, 양초, 램프, Arcane Ear, Focal Manipulator, Infernal Furnace, Mnemonic Matrix, 탁자 등): TC4 렌더러·블록 그림(`lamp_side/top`, `arcaneear*`, `crucible1~6`, `pipe_*`, `pedestal_*`, `metalbase` …)을 보고 우리 JSON을 새로 짓는다.
   - TC4가 코드로 그리던 것: 밸브 고리(밸브 그림을 두께 있게, 지금은 막대만 그린다), Research Table 몸체(TC4는 두 칸짜리라 지금은 잉크병·두루마리만), 완드·지팡이·관·결정 메시.

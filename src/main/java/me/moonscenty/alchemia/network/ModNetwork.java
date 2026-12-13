@@ -46,6 +46,9 @@ public class ModNetwork {
                 }));
         registrar.playToClient(ShieldRunes.TYPE, ShieldRunes.STREAM_CODEC, (payload, context) -> context.enqueueWork(
                 () -> me.moonscenty.alchemia.client.ShieldRunesRenderer.flare(payload.shielded(), payload.from())));
+        registrar.playToClient(BlockSparkle.TYPE, BlockSparkle.STREAM_CODEC, (payload, context) -> context.enqueueWork(
+                () -> me.moonscenty.alchemia.client.BlockSparkles.at(context.player().level(), payload.at(),
+                        payload.colour(), 7)));
         registrar.playToClient(BlockBubble.TYPE, BlockBubble.STREAM_CODEC, (payload, context) -> context.enqueueWork(
                 () -> me.moonscenty.alchemia.client.BlockBubbles.around(payload.at(), payload.colour())));
         registrar.playToClient(NodeZap.TYPE, NodeZap.STREAM_CODEC, (payload, context) -> context.enqueueWork(
@@ -99,6 +102,7 @@ public class ModNetwork {
             ItemStack held = player.getMainHandItem();
             if (held.getItem() instanceof WandItem) {
                 me.moonscenty.alchemia.wand.spell.Swapping.setArea(player, held);
+                me.moonscenty.alchemia.wand.spell.Wards.setArea(player, held);
             } else if (held.getItem() instanceof me.moonscenty.alchemia.item.tool.ElementalShovelItem) {
                 me.moonscenty.alchemia.item.tool.ElementalShovelItem.turn(player, held);
             }

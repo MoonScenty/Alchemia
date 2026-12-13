@@ -52,6 +52,8 @@ public class ModItemModelProvider extends ItemModelProvider {
         withExistingParent("focal_manipulator", modLoc("block/focal_manipulator"));
         heldAsBlock("alembic", "item/legacy/alembic");
         heldAsBlock("node_stabilizer", "item/legacy/node_stabilizer");
+        heldAsBlock("advanced_node_stabilizer", "item/legacy/node_stabilizer");
+        heldAsBlock("flux_scrubber", "item/legacy/flux_scrubber");
         withExistingParent("taint_fibre", mcLoc("item/generated")).texture("layer0", modLoc("block/legacy/taint_fibres"));
         distillery();
         basicItem(ModItems.AMBER.get());
@@ -273,7 +275,7 @@ public class ModItemModelProvider extends ItemModelProvider {
                 .rotation(0, 45, 0).scale(0.4F).end()
                 .end();
         for (String device : java.util.List.of("centrifuge", "crystallizer", "arcane_bore", "arcane_bore_base", "vis_relay",
-                "workbench_charger", "node_transducer", "deconstruction_table")) {
+                "workbench_charger", "node_transducer", "deconstruction_table", "node_jar")) {
             getBuilder(device).parent(new net.neoforged.neoforge.client.model.generators.ModelFile
                             .UncheckedModelFile("minecraft:builtin/entity"))
                     .transforms()
@@ -289,8 +291,12 @@ public class ModItemModelProvider extends ItemModelProvider {
                     .end();
         }
 
-        ModItems.FOCI.keySet().forEach(name -> withExistingParent("focus_" + name, mcLoc("item/generated"))
-                .texture("layer0", modLoc("item/wand/focus_" + name)));
+        ModItems.FOCI.keySet().stream().filter(name -> !name.equals("warding")).forEach(name -> withExistingParent(
+                "focus_" + name, mcLoc("item/generated")).texture("layer0", modLoc("item/wand/focus_" + name)));
+        // original draws the ornament under the focus
+        withExistingParent("focus_warding", mcLoc("item/generated"))
+                .texture("layer0", modLoc("item/wand/focus_warding_ornament"))
+                .texture("layer1", modLoc("item/wand/focus_warding"));
 
         // the wooden rod has no item; it is a plain stick
         for (String rod : ModItems.WAND_RODS.keySet()) {

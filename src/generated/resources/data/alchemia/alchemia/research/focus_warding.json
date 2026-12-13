@@ -1,0 +1,28 @@
+{
+  "category": "alchemia:thaumaturgy",
+  "column": -2,
+  "complexity": 3,
+  "concealed": true,
+  "icon": "alchemia:focus_warding",
+  "pages": [
+    {
+      "type": "text",
+      "key": "research.alchemia.focus_warding.page"
+    },
+    {
+      "type": "recipe",
+      "recipe": "alchemia:focus_warding"
+    }
+  ],
+  "parents": [
+    "alchemia:focus_excavation",
+    "alchemia:infusion"
+  ],
+  "requirements": {
+    "alchemia:cognitio": 3,
+    "alchemia:ordo": 3,
+    "alchemia:terra": 6,
+    "alchemia:tutamen": 3
+  },
+  "row": -4
+}

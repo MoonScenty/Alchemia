@@ -1,0 +1,44 @@
+{
+  "type": "alchemia:infusion",
+  "central": {
+    "item": "alchemia:node_stabilizer"
+  },
+  "essentia": {
+    "alchemia:auram": 32,
+    "alchemia:ordo": 16,
+    "alchemia:potentia": 16,
+    "alchemia:praecantatio": 16
+  },
+  "instability": 10,
+  "research": "alchemia:node_stabilizer_adv",
+  "result": {
+    "count": 1,
+    "id": "alchemia:advanced_node_stabilizer"
+  },
+  "ring": [
+    {
+      "tag": "alchemia:nitor"
+    },
+    {
+      "item": "minecraft:redstone_block"
+    },
+    {
+      "item": "alchemia:alumentum"
+    },
+    {
+      "item": "minecraft:redstone_block"
+    },
+    {
+      "tag": "alchemia:nitor"
+    },
+    {
+      "item": "minecraft:redstone_block"
+    },
+    {
+      "item": "alchemia:alumentum"
+    },
+    {
+      "item": "minecraft:redstone_block"
+    }
+  ]
+}

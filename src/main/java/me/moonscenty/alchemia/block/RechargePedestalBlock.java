@@ -46,6 +46,10 @@ public class RechargePedestalBlock extends BaseEntityBlock {
     @Override
     protected ItemInteractionResult useItemOn(ItemStack stack, BlockState state, Level level, BlockPos pos,
             Player player, InteractionHand hand, BlockHitResult hit) {
+        // original: the compound recharge focus in hand is set down rather than taking the wand off
+        if (stack.is(me.moonscenty.alchemia.registry.ModBlocks.COMPOUND_RECHARGE_FOCUS.get().asItem())) {
+            return ItemInteractionResult.SKIP_DEFAULT_BLOCK_INTERACTION;
+        }
         if (!(level.getBlockEntity(pos) instanceof RechargePedestalBlockEntity pedestal)
                 || !pedestal.getItem(0).isEmpty() || !RechargePedestalBlockEntity.chargeable(stack)) {
             return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;

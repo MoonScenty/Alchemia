@@ -6,6 +6,7 @@ import me.moonscenty.alchemia.Alchemia;
 import me.moonscenty.alchemia.item.WandItem;
 import me.moonscenty.alchemia.wand.ArchitectArea;
 import me.moonscenty.alchemia.wand.spell.Swapping;
+import me.moonscenty.alchemia.wand.spell.Wards;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.LevelRenderer;
 import net.minecraft.client.renderer.RenderType;
@@ -38,22 +39,27 @@ public final class TradePreview {
             return;
         }
         ItemStack wand = player.getMainHandItem();
-        if (!(wand.getItem() instanceof WandItem) || !Swapping.architect(wand)) {
+        if (!(wand.getItem() instanceof WandItem)) {
+            return;
+        }
+        boolean warding = Wards.architect(wand);
+        if (!warding && !Swapping.architect(wand)) {
             return;
         }
         BlockPos at = event.getTarget().getBlockPos();
-        if (client.level.getBlockEntity(at) != null) {
+        if (!warding && client.level.getBlockEntity(at) != null) {
             return;
         }
         Direction face = event.getTarget().getDirection();
-        ArchitectArea area = Swapping.chosen(wand);
+        ArchitectArea area = warding ? Wards.chosen(wand) : Swapping.chosen(wand);
         int beat = player.tickCount / 5;
         if (!at.equals(lastAt) || face != lastFace || !area.equals(lastArea) || beat != lastBeat) {
             lastAt = at;
             lastFace = face;
             lastArea = area;
             lastBeat = beat;
-            blocks = Swapping.area(client.level, player, wand, at, face);
+            blocks = warding ? Wards.area(client.level, player, wand, at, face)
+                    : Swapping.area(client.level, player, wand, at, face);
         }
         if (blocks.isEmpty()) {
             return;

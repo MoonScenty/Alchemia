@@ -1,0 +1,75 @@
+{
+  "category": "alchemia:basics",
+  "column": -7,
+  "complexity": 3,
+  "concealed": true,
+  "icon": "alchemia:node_jar",
+  "pages": [
+    {
+      "type": "text",
+      "key": "research.alchemia.node_jar.page"
+    },
+    {
+      "type": "construct",
+      "blocks": [
+        "minecraft:oak_slab",
+        "minecraft:oak_slab",
+        "minecraft:oak_slab",
+        "minecraft:oak_slab",
+        "minecraft:oak_slab",
+        "minecraft:oak_slab",
+        "minecraft:oak_slab",
+        "minecraft:oak_slab",
+        "minecraft:oak_slab",
+        "minecraft:glass",
+        "minecraft:glass",
+        "minecraft:glass",
+        "minecraft:glass",
+        "minecraft:glass",
+        "minecraft:glass",
+        "minecraft:glass",
+        "minecraft:glass",
+        "minecraft:glass",
+        "minecraft:glass",
+        "minecraft:glass",
+        "minecraft:glass",
+        "minecraft:glass",
+        "alchemia:aura_node",
+        "minecraft:glass",
+        "minecraft:glass",
+        "minecraft:glass",
+        "minecraft:glass",
+        "minecraft:glass",
+        "minecraft:glass",
+        "minecraft:glass",
+        "minecraft:glass",
+        "minecraft:glass",
+        "minecraft:glass",
+        "minecraft:glass",
+        "minecraft:glass",
+        "minecraft:glass"
+      ],
+      "cost": {
+        "alchemia:aer": 70,
+        "alchemia:aqua": 70,
+        "alchemia:ignis": 70,
+        "alchemia:ordo": 70,
+        "alchemia:perditio": 70,
+        "alchemia:terra": 70
+      },
+      "deep": 3,
+      "tall": 4,
+      "wide": 3
+    }
+  ],
+  "parents": [
+    "alchemia:node_preserve"
+  ],
+  "requirements": {
+    "alchemia:auram": 6,
+    "alchemia:lucrum": 3,
+    "alchemia:motus": 3,
+    "alchemia:permutatio": 3
+  },
+  "row": 4
+}

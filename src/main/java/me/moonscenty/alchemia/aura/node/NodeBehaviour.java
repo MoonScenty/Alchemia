@@ -410,8 +410,9 @@ public final class NodeBehaviour {
         int was = node.lock;
         node.lock = 0;
         BlockPos under = pos.below();
-        if (!level.hasNeighborSignal(under) && level.getBlockState(under).is(ModBlocks.NODE_STABILIZER.get())) {
-            node.lock = 1;
+        if (!level.hasNeighborSignal(under)
+                && level.getBlockState(under).getBlock() instanceof me.moonscenty.alchemia.block.NodeStabilizerBlock stabilizer) {
+            node.lock = stabilizer.lock();
         }
         if (was != node.lock) {
             node.regeneration = -1;

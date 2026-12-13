@@ -8,6 +8,7 @@ import javax.annotation.Nullable;
 import org.joml.Vector3f;
 
 import me.moonscenty.alchemia.aspect.Aspect;
+import me.moonscenty.alchemia.aspect.AspectList;
 import me.moonscenty.alchemia.aura.node.AuraNodeBlockEntity;
 import me.moonscenty.alchemia.item.WandItem;
 import me.moonscenty.alchemia.item.bauble.VisAmuletItem;
@@ -15,6 +16,7 @@ import me.moonscenty.alchemia.registry.ModAspects;
 import me.moonscenty.alchemia.registry.ModWandParts;
 import me.moonscenty.alchemia.particle.SparkleOptions;
 import me.moonscenty.alchemia.registry.ModBlockEntities;
+import me.moonscenty.alchemia.registry.ModBlocks;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.Holder;
@@ -77,27 +79,49 @@ public class RechargePedestalBlockEntity extends SyncedBlockEntity implements Wo
         if (wanted.isEmpty()) {
             return true;
         }
+        boolean compound = level.getBlockState(pos.above()).is(ModBlocks.COMPOUND_RECHARGE_FOCUS.get());
         for (BlockPos at : nodes) {
             if (!(level.getBlockEntity(at) instanceof AuraNodeBlockEntity node)) {
                 continue;
             }
             for (Holder<Aspect> aspect : wanted) {
                 if (node.amount(aspect) > keeps && node.takeFromContainer(aspect, 1)) {
-                    if (wand) {
-                        WandItem.addFine(held, aspect, WandItem.FINE);
-                    } else {
-                        VisAmuletItem.add(held, aspect, WandItem.FINE);
-                    }
-                    node.sync();
-                    changed();
-                    Vector3f target = new Vector3f(pos.getX() + 0.5F, pos.getY() + 1.5F, pos.getZ() + 0.5F);
-                    level.sendParticles(new SparkleOptions(aspect.value().color(), target), at.getX() + 0.5,
-                            at.getY() + 0.5, at.getZ() + 0.5, 1, 0.0, 0.0, 0.0, 0.0);
+                    give(level, pos, at, node, wand, aspect, aspect);
                     return true;
+                }
+            }
+            // original: with the compound focus, a compound point gives one point of a primal in it
+            if (compound) {
+                for (Holder<Aspect> mixed : List.copyOf(node.aspects().asMap().keySet())) {
+                    if (mixed.value().components().map(List::isEmpty).orElse(true)) {
+                        continue;
+                    }
+                    AspectList primals = AspectList.of(mixed, 1).toPrimals();
+                    for (Holder<Aspect> aspect : wanted) {
+                        if (primals.get(aspect) > 0 && node.amount(mixed) > keeps
+                                && node.takeFromContainer(mixed, 1)) {
+                            give(level, pos, at, node, wand, aspect, mixed);
+                            return true;
+                        }
+                    }
                 }
             }
         }
         return false;
+    }
+
+    private void give(ServerLevel level, BlockPos pos, BlockPos at, AuraNodeBlockEntity node, boolean wand,
+            Holder<Aspect> aspect, Holder<Aspect> taken) {
+        if (wand) {
+            WandItem.addFine(held, aspect, WandItem.FINE);
+        } else {
+            VisAmuletItem.add(held, aspect, WandItem.FINE);
+        }
+        node.sync();
+        changed();
+        Vector3f target = new Vector3f(pos.getX() + 0.5F, pos.getY() + 1.5F, pos.getZ() + 0.5F);
+        level.sendParticles(new SparkleOptions(taken.value().color(), target), at.getX() + 0.5,
+                at.getY() + 0.5, at.getZ() + 0.5, 1, 0.0, 0.0, 0.0, 0.0);
     }
 
     private void findNodes(ServerLevel level, BlockPos pos) {

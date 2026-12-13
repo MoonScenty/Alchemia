@@ -140,6 +140,14 @@ public class ModBlocks {
                     .sound(SoundType.WOOD)
                     .noOcclusion()));
 
+    public static final DeferredBlock<me.moonscenty.alchemia.block.NodeJarBlock> NODE_JAR = register("node_jar",
+            () -> new me.moonscenty.alchemia.block.NodeJarBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.GLASS)
+                    .mapColor(MapColor.NONE)
+                    .strength(0.3F, 12.0F)
+                    .sound(jarSound())
+                    .lightLevel(state -> 8)
+                    .noOcclusion()),
+            (block, properties) -> new BlockItem(block, properties.stacksTo(1)));
     public static final DeferredBlock<me.moonscenty.alchemia.block.BrainJarBlock> BRAIN_JAR = register("brain_jar",
             () -> new me.moonscenty.alchemia.block.BrainJarBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.GLASS)
                     .mapColor(MapColor.NONE)
@@ -331,7 +339,13 @@ public class ModBlocks {
             () -> new NodeStabilizerBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.STONE_BRICKS)
                     .mapColor(MapColor.STONE)
                     .strength(2.0F, 12.0F)
-                    .noOcclusion()));
+                    .noOcclusion(), 1));
+    public static final DeferredBlock<NodeStabilizerBlock> ADVANCED_NODE_STABILIZER =
+            register("advanced_node_stabilizer",
+            () -> new NodeStabilizerBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.STONE_BRICKS)
+                    .mapColor(MapColor.STONE)
+                    .strength(2.0F, 12.0F)
+                    .noOcclusion(), 2));
 
     // --- taint ---
 
@@ -401,6 +415,18 @@ public class ModBlocks {
                 .requiresCorrectToolForDrops();
     }
 
+    public static final DeferredBlock<me.moonscenty.alchemia.block.ItemGrateBlock> ITEM_GRATE = register("item_grate",
+            () -> new me.moonscenty.alchemia.block.ItemGrateBlock(BlockBehaviour.Properties.of()
+                    .mapColor(MapColor.METAL).sound(SoundType.METAL).strength(3.0F, 10.2F).noOcclusion()
+                    .requiresCorrectToolForDrops()));
+    public static final DeferredBlock<me.moonscenty.alchemia.block.FluxScrubberBlock> FLUX_SCRUBBER =
+            register("flux_scrubber", () -> new me.moonscenty.alchemia.block.FluxScrubberBlock(
+                    BlockBehaviour.Properties.of().mapColor(MapColor.STONE).sound(SoundType.STONE)
+                            .strength(3.0F, 15.0F).noOcclusion().requiresCorrectToolForDrops()));
+    public static final DeferredBlock<me.moonscenty.alchemia.block.CompoundRechargeFocusBlock> COMPOUND_RECHARGE_FOCUS =
+            register("compound_recharge_focus", () -> new me.moonscenty.alchemia.block.CompoundRechargeFocusBlock(
+                    BlockBehaviour.Properties.of().mapColor(MapColor.STONE).sound(SoundType.STONE)
+                            .strength(3.0F, 15.0F).noOcclusion().requiresCorrectToolForDrops()));
     // original: warded things only their owner's wand lifts out
     public static final DeferredBlock<me.moonscenty.alchemia.block.ArcaneDoorBlock> ARCANE_DOOR = register("arcane_door",
             () -> new me.moonscenty.alchemia.block.ArcaneDoorBlock(BlockBehaviour.Properties.of()
@@ -414,6 +440,12 @@ public class ModBlocks {
                             .sound(net.minecraft.world.level.block.SoundType.WOOD).strength(-1.0F, 999.0F)
                             .noCollission().noLootTable()
                             .pushReaction(net.minecraft.world.level.material.PushReaction.BLOCK)));
+    // original: setResistance(999), and explosions never take it
+    public static final DeferredBlock<me.moonscenty.alchemia.block.WardedBlock> WARDED = registerBlockOnly("warded",
+            () -> new me.moonscenty.alchemia.block.WardedBlock(BlockBehaviour.Properties.of().mapColor(MapColor.STONE)
+                    .strength(-1.0F, 599.4F).dynamicShape().noOcclusion().forceSolidOn().noLootTable()
+                    .isValidSpawn(Blocks::never)
+                    .pushReaction(net.minecraft.world.level.material.PushReaction.BLOCK)));
     public static final DeferredBlock<me.moonscenty.alchemia.block.WardedGlassBlock> WARDED_GLASS =
             register("warded_glass", () -> new me.moonscenty.alchemia.block.WardedGlassBlock(
                     BlockBehaviour.Properties.of().mapColor(MapColor.NONE)

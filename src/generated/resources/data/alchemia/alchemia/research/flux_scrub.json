@@ -1,0 +1,31 @@
+{
+  "category": "alchemia:artifice",
+  "column": -8,
+  "hidden_parents": [
+    "alchemia:infusion"
+  ],
+  "icon": "alchemia:flux_scrubber",
+  "pages": [
+    {
+      "type": "text",
+      "key": "research.alchemia.flux_scrub.page"
+    },
+    {
+      "type": "recipe",
+      "recipe": "alchemia:flux_scrubber"
+    }
+  ],
+  "parents": [
+    "alchemia:vis_power",
+    "alchemia:bellows",
+    "alchemia:tubes"
+  ],
+  "requirements": {
+    "alchemia:aer": 3,
+    "alchemia:aqua": 3,
+    "alchemia:praecantatio": 3,
+    "alchemia:vinculum": 3
+  },
+  "row": -3,
+  "secondary": true
+}

@@ -90,8 +90,8 @@ public class WandTests {
     }
 
     @GameTest(template = TEMPLATE)
-    public static void thereAreNineFociAndEachCostsSomething(GameTestHelper helper) {
-        helper.assertValueEqual(ModItems.FOCI.size(), 9, "nine foci");
+    public static void thereAreTenFociAndEachCostsSomething(GameTestHelper helper) {
+        helper.assertValueEqual(ModItems.FOCI.size(), 10, "ten foci");
         ModItems.FOCI.forEach((name, held) -> {
             FocusItem focus = held.get();
             helper.assertTrue(!focus.base().cost().isEmpty(), name + " costs something to use");

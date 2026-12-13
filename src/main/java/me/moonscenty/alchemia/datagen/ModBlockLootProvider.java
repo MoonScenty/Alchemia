@@ -77,6 +77,9 @@ public class ModBlockLootProvider extends BlockLootSubProvider {
                             .include(ModDataComponents.CONTENTS.get())
                             .include(ModDataComponents.ESSENTIA.get())));
         }
+        add(ModBlocks.NODE_JAR.get(), block -> createSingleItemTable(block).apply(
+                CopyComponentsFunction.copyComponents(CopyComponentsFunction.Source.BLOCK_ENTITY)
+                        .include(ModDataComponents.JARRED_NODE.get())));
         add(ModBlocks.BRAIN_JAR.get(), block -> createSingleItemTable(block).apply(
                 CopyComponentsFunction.copyComponents(CopyComponentsFunction.Source.BLOCK_ENTITY)
                         .include(ModDataComponents.STORED_XP.get())));
@@ -115,6 +118,9 @@ public class ModBlockLootProvider extends BlockLootSubProvider {
         dropSelf(ModBlocks.FERTILITY_LAMP.get());
         dropSelf(ModBlocks.HUNGRY_CHEST.get());
         dropSelf(ModBlocks.LEVITATOR.get());
+        dropSelf(ModBlocks.FLUX_SCRUBBER.get());
+        dropSelf(ModBlocks.COMPOUND_RECHARGE_FOCUS.get());
+        dropSelf(ModBlocks.ITEM_GRATE.get());
         dropSelf(ModBlocks.ARCANE_EAR.get());
         dropSelf(ModBlocks.BARRIER_STONE.get());
         dropSelf(ModBlocks.TRAVEL_STONE.get());
@@ -123,6 +129,7 @@ public class ModBlockLootProvider extends BlockLootSubProvider {
         dropSelf(ModBlocks.SPA.get());
         dropSelf(ModBlocks.RECHARGE_PEDESTAL.get());
         dropSelf(ModBlocks.NODE_STABILIZER.get());
+        dropSelf(ModBlocks.ADVANCED_NODE_STABILIZER.get());
         dropSelf(ModBlocks.NODE_TRANSDUCER.get());
         dropSelf(ModBlocks.VIS_RELAY.get());
         dropSelf(ModBlocks.WORKBENCH_CHARGER.get());
