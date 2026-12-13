@@ -1,13 +1,8 @@
 package me.moonscenty.alchemia.gametest;
 
 import me.moonscenty.alchemia.Alchemia;
-import me.moonscenty.alchemia.aspect.AspectList;
-import me.moonscenty.alchemia.aura.AuraChunk;
-import me.moonscenty.alchemia.aura.AuraGeneration;
 import me.moonscenty.alchemia.aura.BiomePaint;
-import me.moonscenty.alchemia.aura.ModAuraAttachment;
 import me.moonscenty.alchemia.block.taint.TaintSpread;
-import me.moonscenty.alchemia.registry.ModAspects;
 import me.moonscenty.alchemia.registry.ModBlocks;
 import me.moonscenty.alchemia.registry.ModTags;
 import me.moonscenty.alchemia.worldgen.ModBiomes;
@@ -104,38 +99,48 @@ public class BiomeTests {
     }
 
     @GameTest(template = TEMPLATE)
-    public static void spreadingTaintSpoilsTheLand(GameTestHelper helper) {
-        flux(helper, AuraGeneration.BASE);
+    public static void rootedTaintSpreadsTheLandBeside(GameTestHelper helper) {
         helper.setBlock(HERE, ModBlocks.TAINT_SOIL.get());
+        helper.setBlock(HERE.below(), ModBlocks.TAINT_SOIL.get());
+        helper.setBlock(HERE.east(), ModBlocks.TAINT_SOIL.get());
+        BiomePaint.paint(helper.getLevel(), helper.absolutePos(HERE), biome(helper, ModBiomes.TAINTED_LAND), false);
 
-        TaintSpread.spread(helper.getLevel(), helper.absolutePos(HERE), RandomSource.create(2L));
-        boolean spoiled = landIs(helper, HERE, ModBiomes.TAINTED_LAND);
-        putBack(helper, HERE);
-        helper.assertTrue(spoiled, "the land under spreading taint should have turned");
+        RandomSource random = RandomSource.create(2L);
+        boolean spread = false;
+        for (int i = 0; i < 20000 && !spread; i++) {
+            TaintSpread.spreadLand(helper.getLevel(), helper.absolutePos(HERE), random);
+            spread = besideIsTainted(helper);
+        }
+        for (int dx = -4; dx <= 4; dx += 4) {
+            for (int dz = -4; dz <= 4; dz += 4) {
+                putBack(helper, HERE.offset(dx, 0, dz));
+            }
+        }
+        helper.assertTrue(spread, "the land beside a rooted patch should turn in time");
         helper.succeed();
+    }
+
+    private static boolean besideIsTainted(GameTestHelper helper) {
+        for (int dx = -4; dx <= 4; dx += 4) {
+            for (int dz = -4; dz <= 4; dz += 4) {
+                if ((dx != 0 || dz != 0) && landIs(helper, HERE.offset(dx, 0, dz), ModBiomes.TAINTED_LAND)) {
+                    return true;
+                }
+            }
+        }
+        return false;
     }
 
     @GameTest(template = TEMPLATE)
-    public static void starvingTaintGivesTheLandBack(GameTestHelper helper) {
-        flux(helper, 0);
+    public static void taintOutsideTaintedLandDies(GameTestHelper helper) {
         helper.setBlock(HERE, ModBlocks.TAINT_SOIL.get());
-        BiomePaint.paint(helper.getLevel(), helper.absolutePos(HERE), biome(helper, ModBiomes.TAINTED_LAND), false);
-
         RandomSource random = RandomSource.create(5L);
-        for (int i = 0; i < 100 && helper.getBlockState(HERE).is(ModBlocks.TAINT_SOIL.get()); i++) {
+        for (int i = 0; i < 200 && helper.getBlockState(HERE).is(ModBlocks.TAINT_SOIL.get()); i++) {
             helper.getBlockState(HERE).randomTick(helper.getLevel(), helper.absolutePos(HERE), random);
         }
-        boolean healed = !landIs(helper, HERE, ModBiomes.TAINTED_LAND);
-        putBack(helper, HERE);
         helper.assertBlockPresent(net.minecraft.world.level.block.Blocks.DIRT, HERE);
-        helper.assertTrue(healed, "the land should no longer be tainted once the taint on it has died");
+        helper.assertFalse(landIs(helper, HERE, ModBiomes.TAINTED_LAND), "and the land stays as it was");
         helper.succeed();
-    }
-
-    // only this chunk, so neighbouring tests' aura is left alone
-    private static void flux(GameTestHelper helper, int amount) {
-        helper.getLevel().getChunkAt(helper.absolutePos(HERE)).setData(ModAuraAttachment.AURA,
-                new AuraChunk(AuraGeneration.BASE, AspectList.EMPTY.add(ModAspects.TAINT, amount)));
     }
 
     private static Holder<Biome> any(GameTestHelper helper, ResourceKey<Biome> key) {

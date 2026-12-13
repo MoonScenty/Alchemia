@@ -5,14 +5,15 @@ import java.util.List;
 import me.moonscenty.alchemia.aspect.Aspect;
 import me.moonscenty.alchemia.aspect.AspectList;
 import me.moonscenty.alchemia.aspect.Aspects;
-import me.moonscenty.alchemia.aura.AuraHandler;
+import me.moonscenty.alchemia.block.taint.FluxGasBlock;
+import me.moonscenty.alchemia.block.taint.FluxGooBlock;
 import me.moonscenty.alchemia.block.CrucibleBlock;
 import me.moonscenty.alchemia.client.CrucibleEffects;
 import me.moonscenty.alchemia.crafting.CrucibleInput;
 import me.moonscenty.alchemia.crafting.CrucibleRecipe;
 import me.moonscenty.alchemia.crafting.ModRecipes;
-import me.moonscenty.alchemia.registry.ModAspects;
 import me.moonscenty.alchemia.registry.ModBlockEntities;
+import me.moonscenty.alchemia.registry.ModBlocks;
 import me.moonscenty.alchemia.registry.ModSounds;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Holder;
@@ -53,6 +54,7 @@ public class CrucibleBlockEntity extends SyncedBlockEntity {
     private int heat;
     private AspectList dissolved = AspectList.EMPTY;
     private int counter = STARTS_AT;
+    private int overflowing;
     private int touches;
 
     private static final int BOIL_UP = 2;
@@ -123,14 +125,14 @@ public class CrucibleBlockEntity extends SyncedBlockEntity {
         if (crucible.working()) {
             crucible.swallow(served, pos);
         }
-        // overflow spills one point a tick (original's rate)
-        if (crucible.dissolved.total() > CAPACITY) {
+        // original: overflow loses a point every fifth tick
+        if (crucible.dissolved.total() > CAPACITY && ++crucible.overflowing % 5 == 0) {
             crucible.spill(served, pos, 1);
         }
         crucible.counter = Math.min(crucible.counter + 1, BOILS_OFF);
         if (crucible.counter >= BOILS_OFF && crucible.working()) {
             crucible.counter = 0;
-            crucible.spill(served, pos, 1);
+            crucible.boilOff(served, pos);
         }
     }
 
@@ -265,13 +267,67 @@ public class CrucibleBlockEntity extends SyncedBlockEntity {
         Holder<Aspect> aspect = held.get(level.random.nextInt(held.size()));
         int lost = Math.min(amount, dissolved.get(aspect));
         dissolved = dissolved.reduce(aspect, lost);
-        AuraHandler.add(level, pos, ModAspects.TAINT, lost);
+        for (int point = 0; point < lost; point++) {
+            fouls(level, pos);
+        }
         changed();
     }
 
+    // original: a compound boils down to one of its parts, a primal boils away as flux
+    private void boilOff(ServerLevel level, BlockPos pos) {
+        List<Holder<Aspect>> held = dissolved.sortedByName();
+        if (held.isEmpty()) {
+            return;
+        }
+        Holder<Aspect> aspect = held.get(level.random.nextInt(held.size()));
+        if (aspect.value().isPrimal()) {
+            aspect = held.get(level.random.nextInt(held.size()));
+        }
+        water = Math.max(0, water - 2);
+        dissolved = dissolved.reduce(aspect, 1);
+        var parts = aspect.value().components();
+        if (parts.isPresent()) {
+            dissolved = dissolved.add(parts.get().get(level.random.nextInt(2)), 1);
+        } else {
+            fouls(level, pos);
+        }
+        changed();
+    }
+
+    // TC4 TileCrucible.spill
+    public static void fouls(ServerLevel level, BlockPos pos) {
+        if (level.random.nextInt(4) != 0) {
+            return;
+        }
+        BlockPos above = pos.above();
+        BlockState there = level.getBlockState(above);
+        if (there.isAir()) {
+            level.setBlock(above, flux(level, 0), Block.UPDATE_ALL);
+        } else if ((there.is(ModBlocks.FLUX_GOO.get()) || there.is(ModBlocks.FLUX_GAS.get()))
+                && there.getValue(FluxGooBlock.LEVEL) < FluxGooBlock.FULL) {
+            level.setBlock(above, there.setValue(FluxGooBlock.LEVEL, there.getValue(FluxGooBlock.LEVEL) + 1),
+                    Block.UPDATE_ALL);
+        } else {
+            BlockPos aside = pos.offset(level.random.nextInt(3) - 1, level.random.nextInt(3) - 1,
+                    level.random.nextInt(3) - 1);
+            if (level.getBlockState(aside).isAir()) {
+                level.setBlock(aside, flux(level, 0), Block.UPDATE_ALL);
+            }
+        }
+    }
+
+    private static BlockState flux(ServerLevel level, int amount) {
+        return level.random.nextBoolean()
+                ? FluxGasBlock.of(ModBlocks.FLUX_GAS.get(), amount)
+                : FluxGooBlock.of(ModBlocks.FLUX_GOO.get(), amount);
+    }
+
+    // original spillRemnants: half the vis left fouls the air
     public void spillAll() {
-        if (level instanceof ServerLevel served && !dissolved.isEmpty()) {
-            AuraHandler.add(served, worldPosition, ModAspects.TAINT, dissolved.total());
+        if (level instanceof ServerLevel served) {
+            for (int point = 0; point < dissolved.total() / 2; point++) {
+                fouls(served, worldPosition);
+            }
         }
         dissolved = AspectList.EMPTY;
     }

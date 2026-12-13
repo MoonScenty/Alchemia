@@ -7,11 +7,12 @@ import javax.annotation.Nullable;
 
 import com.mojang.authlib.GameProfile;
 
-import me.moonscenty.alchemia.aura.AuraHandler;
 import me.moonscenty.alchemia.block.ArcaneBoreBaseBlock;
 import me.moonscenty.alchemia.block.ArcaneBoreBlock;
 import me.moonscenty.alchemia.item.Clusters;
 import me.moonscenty.alchemia.menu.ArcaneBoreMenu;
+import me.moonscenty.alchemia.aspect.Aspect;
+import me.moonscenty.alchemia.aspect.AspectList;
 import me.moonscenty.alchemia.registry.ModAspects;
 import me.moonscenty.alchemia.registry.ModBlockEntities;
 import me.moonscenty.alchemia.registry.ModBlocks;
@@ -64,10 +65,10 @@ public class ArcaneBoreBlockEntity extends SyncedBlockEntity implements Containe
     public static final int SLOT_PICK = 1;
     public static final int RADIUS = 2;
     private static final int A_POINT_DIGS = 20;
-    // max entropy held when drawing from the air
-    private static final int DRAWS = 5;
+    // hundredths of entropy asked of the vis net each tick
+    private static final int DRAWS = 100;
     private static final int REACHES = 64;
-    // digging on entropy drawn from the air is this many times slower
+    // digging with no entropy at hand is this many times slower
     private static final int SLOW = 4;
     public static final int DUG = 99;
     private static final int RUMBLES_EVERY = 24;
@@ -93,7 +94,9 @@ public class ArcaneBoreBlockEntity extends SyncedBlockEntity implements Containe
     private BlockPos dig;
 
     private float speedy;
-    private int powered;
+    private long repairCounter;
+    private AspectList repairCost = AspectList.EMPTY;
+    private AspectList repairVis = AspectList.EMPTY;
 
     private int sinceDug = 100;
     private float spin;
@@ -144,25 +147,58 @@ public class ArcaneBoreBlockEntity extends SyncedBlockEntity implements Containe
 
     void fuel() {
         speedy += A_POINT_DIGS;
-        powered += A_POINT_DIGS;
         setChanged();
     }
 
     public static void serverTick(Level level, BlockPos pos, BlockState state, ArcaneBoreBlockEntity bore) {
         ArcaneBoreBaseBlockEntity base = bore.base();
-        if (base != null && bore.wantsEssentia()) {
-            base.drawFromBeside(bore);
+        // original: entropy from the vis net first, a point of essentia from the base if that falls short
+        if (bore.wantsEssentia()) {
+            bore.speedy += me.moonscenty.alchemia.aura.visnet.VisNet.drainVis(level, pos, ModAspects.ENTROPY, DRAWS)
+                    / 5.0F;
+            if (base != null && bore.wantsEssentia()) {
+                base.drawFromBeside(bore);
+            }
         }
-        if (bore.speedy < 1 && bore.powered < DRAWS) {
-            bore.powered += AuraHandler.drainAvailable(level, pos, ModAspects.ENTROPY, DRAWS);
-        }
-        if (level.getGameTime() % me.moonscenty.alchemia.enchantment.Repair.EVERY == 0
-                && me.moonscenty.alchemia.enchantment.Repair.mend(bore.contents.get(SLOT_PICK), level, pos,
-                        level.random)) {
-            bore.setChanged();
-        }
+        bore.repair(level, pos);
         if (bore.powered(level) && bore.ready() && level instanceof ServerLevel served) {
             bore.dig(served, base);
+        }
+    }
+
+    // TC4 bore doRepair: the price is gathered from the vis net a little at a time
+    private void repair(Level level, BlockPos pos) {
+        ItemStack pick = contents.get(SLOT_PICK);
+        if (pick.isEmpty()) {
+            return;
+        }
+        if (repairCounter++ % me.moonscenty.alchemia.enchantment.Repair.EVERY == 0 && pick.isDamaged()) {
+            int points = me.moonscenty.alchemia.enchantment.Repair.level(level, pick);
+            if (points > 0) {
+                AspectList cost = me.moonscenty.alchemia.enchantment.Repair.cost(pick, points);
+                for (Holder<Aspect> aspect : cost.sortedByName()) {
+                    repairCost = repairCost.withAmount(aspect, Math.max(repairCost.get(aspect), cost.get(aspect)));
+                }
+                boolean paid = !repairCost.isEmpty();
+                for (Holder<Aspect> aspect : repairCost.sortedByName()) {
+                    paid &= repairVis.get(aspect) >= repairCost.get(aspect);
+                }
+                if (paid) {
+                    for (Holder<Aspect> aspect : repairCost.sortedByName()) {
+                        repairVis = repairVis.reduce(aspect, repairCost.get(aspect));
+                    }
+                    pick.setDamageValue(Math.max(0, pick.getDamageValue() - points));
+                    setChanged();
+                }
+            }
+        }
+        if (!repairCost.isEmpty() && repairCounter % 5 == 0) {
+            for (Holder<Aspect> aspect : repairCost.sortedByName()) {
+                if (repairVis.get(aspect) < repairCost.get(aspect)) {
+                    repairVis = repairVis.add(aspect, me.moonscenty.alchemia.aura.visnet.VisNet.drainVis(level, pos,
+                            aspect, repairCost.get(aspect)));
+                }
+            }
         }
     }
 
@@ -181,7 +217,7 @@ public class ArcaneBoreBlockEntity extends SyncedBlockEntity implements Containe
     }
 
     private void dig(ServerLevel level, @Nullable ArcaneBoreBaseBlockEntity base) {
-        if (--count > 0 || powered < 1) {
+        if (--count > 0) {
             return;
         }
         boolean did = false;
@@ -193,9 +229,6 @@ public class ArcaneBoreBlockEntity extends SyncedBlockEntity implements Containe
         if (did) {
             if (speedy > 0) {
                 speedy--;
-            }
-            if (powered > 0) {
-                powered--;
             }
         }
     }
@@ -535,7 +568,6 @@ public class ArcaneBoreBlockEntity extends SyncedBlockEntity implements Containe
         contents.clear();
         ContainerHelper.loadAllItems(tag, contents, registries);
         speedy = tag.getShort("SpeedyTime");
-        powered = (int) Math.ceil(speedy);
         dig = tag.contains("dig") ? BlockPos.of(tag.getLong("dig")) : null;
         if (level != null && level.isClientSide && dig != null && !dig.equals(lastDug)) {
             lastDug = dig;

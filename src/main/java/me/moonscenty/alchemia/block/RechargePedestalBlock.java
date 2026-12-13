@@ -47,7 +47,7 @@ public class RechargePedestalBlock extends BaseEntityBlock {
     protected ItemInteractionResult useItemOn(ItemStack stack, BlockState state, Level level, BlockPos pos,
             Player player, InteractionHand hand, BlockHitResult hit) {
         if (!(level.getBlockEntity(pos) instanceof RechargePedestalBlockEntity pedestal)
-                || !pedestal.getItem(0).isEmpty() || !me.moonscenty.alchemia.item.bauble.Recharging.chargeable(stack)) {
+                || !pedestal.getItem(0).isEmpty() || !RechargePedestalBlockEntity.chargeable(stack)) {
             return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
         }
         if (!level.isClientSide) {

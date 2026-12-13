@@ -1,7 +1,6 @@
 package me.moonscenty.alchemia.gametest;
 
 import me.moonscenty.alchemia.Alchemia;
-import me.moonscenty.alchemia.aura.AuraHandler;
 import me.moonscenty.alchemia.block.AlembicBlock;
 import me.moonscenty.alchemia.block.entity.AlembicBlockEntity;
 import me.moonscenty.alchemia.block.entity.EssentiaSmelterBlockEntity;
@@ -122,17 +121,6 @@ public class SmelterTests {
         helper.assertTrue(caughtFromFired.amount() > caughtFromCoal.amount(),
                 "and the one on alumentum poured more in the same time: "
                         + caughtFromFired.amount() + " against " + caughtFromCoal.amount());
-        helper.succeed();
-    }
-
-    @GameTest(template = TEMPLATE, timeoutTicks = 400)
-    public static void whatIsLostGoesUpAsFlux(GameTestHelper helper) {
-        BlockPos at = helper.absolutePos(WHERE);
-        int before = AuraHandler.get(helper.getLevel(), at, ModAspects.TAINT);
-        EssentiaSmelterBlockEntity smelter = smelter(helper, new ItemStack(Items.IRON_INGOT, 64));
-        run(helper, smelter, POURED);
-        helper.assertTrue(AuraHandler.get(helper.getLevel(), at, ModAspects.TAINT) > before,
-                "a plain smelter loses a fifth of what it boils, and that fifth is flux");
         helper.succeed();
     }
 }

@@ -3,16 +3,12 @@ package me.moonscenty.alchemia.item;
 import java.util.List;
 
 import me.moonscenty.alchemia.aspect.Aspect;
-import me.moonscenty.alchemia.aspect.AspectList;
-import me.moonscenty.alchemia.aura.AuraHandler;
 import me.moonscenty.alchemia.registry.ModArmorMaterials;
 import me.moonscenty.alchemia.registry.ModAspects;
 import me.moonscenty.alchemia.registry.ModDataComponents;
 import net.minecraft.ChatFormatting;
-import net.minecraft.core.BlockPos;
 import net.minecraft.core.Holder;
 import net.minecraft.network.chat.Component;
-import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ArmorItem;
 import net.minecraft.world.item.ItemStack;
@@ -37,30 +33,6 @@ public class ThaumostaticHarnessItem extends ArmorItem implements VisDiscount, R
 
     public static boolean hovering(ItemStack stack) {
         return stack.getOrDefault(ModDataComponents.HOVERING.get(), false);
-    }
-
-    public static boolean recharge(ItemStack stack, ServerLevel level, BlockPos at, int amount) {
-        if (AuraHandler.shouldSpare(level, at, ModAspects.AIR) && AuraHandler.shouldSpare(level, at, ModAspects.FIRE)) {
-            return false;
-        }
-        int fuel = fuel(stack);
-        boolean took = false;
-        for (int i = 0; i < amount && fuel < FUEL_MAX; i++) {
-            if (!AuraHandler.drain(level, at, AspectList.of(ModAspects.AIR, 1).add(ModAspects.FIRE, 1))) {
-                break;
-            }
-            fuel += PER_CHARGE;
-            took = true;
-        }
-        if (took) {
-            setFuel(stack, fuel);
-        }
-        return took;
-    }
-
-    @Override
-    public boolean charge(ItemStack stack, ServerLevel level, BlockPos at, int amount) {
-        return recharge(stack, level, at, amount);
     }
 
     @Override

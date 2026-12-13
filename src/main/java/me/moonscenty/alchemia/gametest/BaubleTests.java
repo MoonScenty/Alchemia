@@ -3,7 +3,7 @@ package me.moonscenty.alchemia.gametest;
 import java.util.List;
 
 import me.moonscenty.alchemia.Alchemia;
-import me.moonscenty.alchemia.aura.AuraHandler;
+import me.moonscenty.alchemia.item.bauble.VisAmuletItem;
 import me.moonscenty.alchemia.crafting.InfusionInput;
 import me.moonscenty.alchemia.crafting.InfusionRecipe;
 import me.moonscenty.alchemia.crafting.ModRecipes;
@@ -54,9 +54,8 @@ public class BaubleTests {
     public static void runicGearHoldsUpAShield(GameTestHelper helper) {
         Player player = helper.makeMockPlayer(GameType.SURVIVAL);
         player.moveTo(helper.absoluteVec(new BlockPos(4, 2, 4).getBottomCenter()));
-        BlockPos here = player.blockPosition();
-        AuraHandler.add(helper.getLevel(), here, ModAspects.AIR, 500);
-        AuraHandler.add(helper.getLevel(), here, ModAspects.EARTH, 500);
+        // the shield is paid for out of a carried wand
+        player.getInventory().setItem(0, WandItem.brimming(WandItem.of(ModWandParts.GREATWOOD, ModWandParts.GOLD)));
         wear(player, "ring", new ItemStack(ModItems.RUNIC_RING.get()));
         ItemStack chest = new ItemStack(ModItems.ROBES.get("cloth_chest").get());
         chest.set(ModDataComponents.RUNIC_HARDENING.get(), 2);
@@ -103,21 +102,23 @@ public class BaubleTests {
     }
 
     @GameTest(template = TEMPLATE)
-    public static void theAmuletChargesAWand(GameTestHelper helper) {
+    public static void theAmuletFillsTheWandInHand(GameTestHelper helper) {
         Player player = helper.makeMockPlayer(GameType.SURVIVAL);
         player.moveTo(helper.absoluteVec(new BlockPos(4, 2, 4).getBottomCenter()));
-        for (var primal : ModAspects.primals()) {
-            AuraHandler.add(helper.getLevel(), player.blockPosition(), primal, 500);
-        }
         ItemStack wand = WandItem.of(ModWandParts.GREATWOOD, ModWandParts.GOLD);
         player.getInventory().setItem(0, wand);
+        player.getInventory().selected = 0;
         ItemStack amulet = new ItemStack(ModItems.VIS_AMULET.get());
+        VisAmuletItem.add(amulet, ModAspects.AIR, 1000);
+        int room = WandItem.room(wand, ModAspects.AIR);
         ModItems.VIS_AMULET.get().curioTick(new SlotContext("necklace", player, 0, false, true), amulet);
-        int held = 0;
-        for (var primal : ModAspects.primals()) {
-            held += ((WandItem) wand.getItem()).held(wand, primal);
-        }
-        helper.assertTrue(held > 0, "the wand took some in");
+        helper.assertValueEqual(WandItem.room(wand, ModAspects.AIR), room - VisAmuletItem.STEP,
+                "five hundredths of aer went into the wand");
+        helper.assertValueEqual(VisAmuletItem.stored(amulet).get(ModAspects.AIR), 1000 - VisAmuletItem.STEP,
+                "out of the amulet");
+        helper.assertValueEqual(VisAmuletItem.capacity(amulet), 25000, "which holds two hundred and fifty");
+        helper.assertValueEqual(VisAmuletItem.capacity(new ItemStack(ModItems.VIS_STONE.get())), 2500,
+                "and the lesser twenty-five");
         helper.succeed();
     }
 }

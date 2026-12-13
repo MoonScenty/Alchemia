@@ -2,7 +2,6 @@ package me.moonscenty.alchemia.block.entity;
 
 import me.moonscenty.alchemia.aspect.Aspect;
 import me.moonscenty.alchemia.aspect.AspectList;
-import me.moonscenty.alchemia.aura.AuraHandler;
 import me.moonscenty.alchemia.item.FocusItem;
 import me.moonscenty.alchemia.menu.FocalManipulatorMenu;
 import me.moonscenty.alchemia.registry.ModBlockEntities;
@@ -30,7 +29,7 @@ import net.minecraft.world.level.block.state.BlockState;
 
 public class FocalManipulatorBlockEntity extends SyncedBlockEntity implements Container, MenuProvider {
     private static final int DRAWS_EVERY = 5;
-    private static final int DRAWS = 5;
+    private static final int DRAWS = 100;
 
     private final NonNullList<ItemStack> laid = NonNullList.withSize(1, ItemStack.EMPTY);
 
@@ -83,7 +82,7 @@ public class FocalManipulatorBlockEntity extends SyncedBlockEntity implements Co
 
         for (Holder<Aspect> aspect : bench.owed.sortedByAmount()) {
             int want = Math.min(DRAWS, bench.owed.get(aspect));
-            int drawn = AuraHandler.drainAvailable(level, pos, aspect, want);
+            int drawn = me.moonscenty.alchemia.aura.visnet.VisNet.drainVis(level, pos, aspect, want);
             if (drawn > 0) {
                 bench.owed = bench.owed.reduce(aspect, drawn);
             }

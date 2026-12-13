@@ -1,11 +1,9 @@
 package me.moonscenty.alchemia.gametest;
 
 import me.moonscenty.alchemia.Alchemia;
-import me.moonscenty.alchemia.aura.AuraHandler;
 import me.moonscenty.alchemia.block.ArcaneBoreBaseBlock;
 import me.moonscenty.alchemia.block.ArcaneBoreBlock;
 import me.moonscenty.alchemia.block.entity.ArcaneBoreBlockEntity;
-import me.moonscenty.alchemia.registry.ModAspects;
 import me.moonscenty.alchemia.registry.ModBlocks;
 import me.moonscenty.alchemia.registry.ModItems;
 import net.minecraft.core.BlockPos;
@@ -33,7 +31,6 @@ public class BoreTests {
         helper.setBlock(BORE, ModBlocks.ARCANE_BORE.get().defaultBlockState()
                 .setValue(ArcaneBoreBlock.FACING, Direction.NORTH));
         BlockPos at = helper.absolutePos(BORE);
-        AuraHandler.add(helper.getLevel(), at, ModAspects.ENTROPY, 200);
         ArcaneBoreBlockEntity bore = (ArcaneBoreBlockEntity) helper.getLevel().getBlockEntity(at);
         bore.setItem(ArcaneBoreBlockEntity.SLOT_FOCUS, new ItemStack(ModItems.FOCI.get("excavation").get()));
         bore.setItem(ArcaneBoreBlockEntity.SLOT_PICK, new ItemStack(Items.IRON_PICKAXE));

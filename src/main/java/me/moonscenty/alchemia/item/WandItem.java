@@ -3,11 +3,9 @@ package me.moonscenty.alchemia.item;
 import net.minecraft.world.level.block.state.BlockState;
 import java.util.List;
 
-import javax.annotation.Nullable;
 
 import me.moonscenty.alchemia.aspect.Aspect;
 import me.moonscenty.alchemia.aspect.AspectList;
-import me.moonscenty.alchemia.aura.AuraHandler;
 import me.moonscenty.alchemia.registry.ModAspects;
 import me.moonscenty.alchemia.registry.ModBlocks;
 import me.moonscenty.alchemia.registry.ModDataComponents;
@@ -43,7 +41,7 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.AbstractCauldronBlock;
 import net.minecraft.world.level.block.Blocks;
 
-public class WandItem extends Item implements VisHolder, Rechargeable {
+public class WandItem extends Item implements VisHolder {
     // vis is stored in hundredths so fractional cap discounts are not rounded away
     public static final int FINE = 100;
     private static final int DRAWS_EVERY = 5;
@@ -160,6 +158,24 @@ public class WandItem extends Item implements VisHolder, Rechargeable {
         return Math.max(VisDiscount.LEAST, rate);
     }
 
+    // original consumeAllVis for crafting: hundredths, discounted, all or none
+    public static boolean spendFine(ItemStack stack, AspectList cost, Player player) {
+        AspectList have = fine(stack);
+        AspectList asked = AspectList.EMPTY;
+        for (Holder<Aspect> aspect : cost.sortedByName()) {
+            int each = (int) (cost.get(aspect) * rate(stack, player, Spending.CRAFTING, aspect));
+            if (have.get(aspect) < each) {
+                return false;
+            }
+            asked = asked.add(aspect, each);
+        }
+        for (Holder<Aspect> aspect : asked.sortedByName()) {
+            have = have.withAmount(aspect, have.get(aspect) - asked.get(aspect));
+        }
+        stack.set(ModDataComponents.VIS.get(), have);
+        return true;
+    }
+
     public static ItemStack brimming(ItemStack stack) {
         AspectList full = AspectList.EMPTY;
         for (Holder<Aspect> aspect : ModAspects.primals()) {
@@ -217,44 +233,6 @@ public class WandItem extends Item implements VisHolder, Rechargeable {
             return;
         }
         trickle(stack, player);
-    }
-
-    @Override
-    public boolean charge(ItemStack stack, ServerLevel level, BlockPos at, int amount) {
-        return chargeFrom(stack, level, at, amount, true) != null;
-    }
-
-    public record Charged(Holder<Aspect> last, boolean full) {
-    }
-
-    // the cap bonus is added here so hand-held and charger charging both get it;
-    // devices draw even from a chunk that is nearly spent, a carried wand spares it
-    @Nullable
-    public static Charged chargeFrom(ItemStack stack, ServerLevel level, BlockPos at, int amount, boolean spare) {
-        amount += cap(stack).chargeBonus();
-        int room = capacity(stack);
-        Holder<Aspect> last = null;
-
-        java.util.List<Holder<Aspect>> roomiest = new java.util.ArrayList<>(ModAspects.primals());
-        roomiest.sort(java.util.Comparator.comparingInt((Holder<Aspect> aspect) -> fine(stack).get(aspect)));
-        for (Holder<Aspect> aspect : roomiest) {
-            if (amount <= 0) {
-                break;
-            }
-            int space = room - fine(stack).get(aspect) / FINE;
-            if (space <= 0) {
-                continue;
-            }
-            int wanted = Math.min(amount, space);
-            int drawn = spare ? AuraHandler.drainAvailableUnlessSpared(level, at, aspect, wanted)
-                    : AuraHandler.drainAvailable(level, at, aspect, wanted);
-            if (drawn > 0) {
-                put(stack, aspect, drawn * FINE);
-                amount -= drawn;
-                last = aspect;
-            }
-        }
-        return last == null ? null : new Charged(last, amount <= 0);
     }
 
     private static void trickle(ItemStack stack, Player player) {
@@ -448,10 +426,6 @@ public class WandItem extends Item implements VisHolder, Rechargeable {
                                 aspect.value().displayName(), have, room)
                         .withStyle(ChatFormatting.GRAY));
             }
-        }
-        if (cap(stack).chargeBonus() > 0) {
-            lines.add(Component.translatable("item.alchemia.wand.charge", cap(stack).chargeBonus())
-                    .withStyle(ChatFormatting.AQUA));
         }
         if (cap(stack).discount() != 1.0F) {
             lines.add(Component.translatable("item.alchemia.wand.discount",

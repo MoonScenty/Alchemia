@@ -2,10 +2,8 @@ package me.moonscenty.alchemia.gametest;
 
 import me.moonscenty.alchemia.Alchemia;
 import me.moonscenty.alchemia.aspect.Aspects;
-import me.moonscenty.alchemia.aura.AuraHandler;
 import me.moonscenty.alchemia.block.CrucibleBlock;
 import me.moonscenty.alchemia.block.entity.CrucibleBlockEntity;
-import me.moonscenty.alchemia.registry.ModAspects;
 import me.moonscenty.alchemia.registry.ModBlocks;
 import me.moonscenty.alchemia.registry.ModItems;
 import net.minecraft.core.BlockPos;
@@ -81,41 +79,42 @@ public class CrucibleTests {
     }
 
     @GameTest(template = TEMPLATE)
-    public static void whatRunsOverBecomesFlux(GameTestHelper helper) {
+    public static void whatRunsOverFoulsTheAir(GameTestHelper helper) {
         CrucibleBlockEntity crucible = lit(helper);
-        BlockPos at = helper.absolutePos(WHERE);
-        int before = AuraHandler.get(helper.getLevel(), at, ModAspects.TAINT);
-
         drop(helper, new ItemStack(Items.IRON_INGOT, 40));
         run(helper, crucible, 1);
         int over = crucible.dissolved().total();
         helper.assertTrue(over > CrucibleBlockEntity.CAPACITY + 1, "it should be over the brim, at " + over);
 
-        run(helper, crucible, 1);
-        helper.assertValueEqual(crucible.dissolved().total(), over - 1, "running over loses a point a tick");
-        run(helper, crucible, over);
+        run(helper, crucible, 5);
+        helper.assertValueEqual(crucible.dissolved().total(), over - 1, "running over loses a point every fifth tick");
+        run(helper, crucible, over * 5);
         helper.assertTrue(crucible.dissolved().total() <= CrucibleBlockEntity.CAPACITY,
                 "until the pot holds no more than it holds");
-        helper.assertTrue(AuraHandler.get(helper.getLevel(), at, ModAspects.TAINT) > before,
-                "what ran over went into the air");
+        helper.assertTrue(fluxAround(helper), "and what ran over left flux about");
         helper.succeed();
     }
 
     @GameTest(template = TEMPLATE)
     public static void breakingItLetsTheLotGo(GameTestHelper helper) {
         CrucibleBlockEntity crucible = lit(helper);
-        BlockPos at = helper.absolutePos(WHERE);
-        drop(helper, new ItemStack(Items.IRON_INGOT, 3));
+        drop(helper, new ItemStack(Items.IRON_INGOT, 20));
         run(helper, crucible, 3);
-
-        int held = crucible.dissolved().total();
-        helper.assertTrue(held > 0, "there was something in it to lose");
-        int before = AuraHandler.get(helper.getLevel(), at, ModAspects.TAINT);
+        helper.assertTrue(crucible.dissolved().total() > 40, "there was plenty in it to lose");
 
         helper.setBlock(WHERE, Blocks.AIR);
-        helper.assertValueEqual(AuraHandler.get(helper.getLevel(), at, ModAspects.TAINT), before + held,
-                "all of it went into the air");
+        helper.assertTrue(fluxAround(helper), "half of it came out as flux");
         helper.succeed();
+    }
+
+    private static boolean fluxAround(GameTestHelper helper) {
+        for (BlockPos near : BlockPos.betweenClosed(WHERE.offset(-1, -1, -1), WHERE.offset(1, 1, 1))) {
+            if (helper.getBlockState(near).is(ModBlocks.FLUX_GOO.get())
+                    || helper.getBlockState(near).is(ModBlocks.FLUX_GAS.get())) {
+                return true;
+            }
+        }
+        return false;
     }
 
     @GameTest(template = TEMPLATE, timeoutTicks = 200)

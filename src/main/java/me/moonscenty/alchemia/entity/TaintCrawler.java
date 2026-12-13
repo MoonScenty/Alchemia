@@ -1,11 +1,8 @@
 package me.moonscenty.alchemia.entity;
 
-import me.moonscenty.alchemia.AlchemiaConfig;
-import me.moonscenty.alchemia.aura.AuraHandler;
 import me.moonscenty.alchemia.block.taint.TaintSpread;
 import me.moonscenty.alchemia.block.taint.Tainted;
 import me.moonscenty.alchemia.player.effect.ModEffects;
-import me.moonscenty.alchemia.registry.ModAspects;
 import me.moonscenty.alchemia.registry.ModEntities;
 import me.moonscenty.alchemia.registry.ModItems;
 import net.minecraft.core.BlockPos;
@@ -85,9 +82,6 @@ public class TaintCrawler extends Monster implements TaintedMob {
         if (level() instanceof ServerLevel served && tickCount % 5 == 0 && !lastAt.equals(blockPosition())) {
             lastAt = blockPosition();
             if (takes(served, lastAt)) {
-                if (random.nextFloat() < AlchemiaConfig.TAINT_SPREAD_COST.get() / 3.0F) {
-                    AuraHandler.drainAvailable(served, lastAt, ModAspects.TAINT, 1);
-                }
                 served.setBlockAndUpdate(lastAt, TaintSpread.fibres(served, lastAt));
             }
         }

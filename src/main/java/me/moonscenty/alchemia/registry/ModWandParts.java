@@ -62,13 +62,13 @@ public class ModWandParts {
     // --- caps ---
 
     public static final DeferredHolder<WandCap, WandCap> IRON =
-            CAP_ENTRIES.register("iron", () -> new WandCap(1.1F, 0, 1));
+            CAP_ENTRIES.register("iron", () -> new WandCap(1.1F, 1));
     public static final DeferredHolder<WandCap, WandCap> GOLD =
-            CAP_ENTRIES.register("gold", () -> new WandCap(1.0F, 0, 3));
+            CAP_ENTRIES.register("gold", () -> new WandCap(1.0F, 3));
     public static final DeferredHolder<WandCap, WandCap> THAUMIUM =
-            CAP_ENTRIES.register("thaumium", () -> new WandCap(0.9F, 0, 6));
+            CAP_ENTRIES.register("thaumium", () -> new WandCap(0.9F, 6));
     public static final DeferredHolder<WandCap, WandCap> VOID =
-            CAP_ENTRIES.register("void", () -> new WandCap(1.0F, 3, 9));
+            CAP_ENTRIES.register("void", () -> new WandCap(0.8F, 9));
 
     private ModWandParts() {
     }

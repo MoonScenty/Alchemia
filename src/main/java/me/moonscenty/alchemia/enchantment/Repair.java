@@ -4,11 +4,9 @@ import me.moonscenty.alchemia.Alchemia;
 import me.moonscenty.alchemia.aspect.Aspect;
 import me.moonscenty.alchemia.aspect.AspectList;
 import me.moonscenty.alchemia.aspect.Aspects;
-import me.moonscenty.alchemia.aura.AuraHandler;
-import me.moonscenty.alchemia.registry.ModAspects;
-import net.minecraft.core.BlockPos;
+import me.moonscenty.alchemia.item.ThaumostaticHarnessItem;
+import me.moonscenty.alchemia.item.VisInventory;
 import net.minecraft.core.Holder;
-import net.minecraft.util.RandomSource;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
@@ -17,6 +15,7 @@ import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.event.tick.PlayerTickEvent;
 
+// TC4 EventHandlerEntity.doRepair: vis from the inventory buys back a point or two of wear
 @EventBusSubscriber(modid = Alchemia.MODID)
 public final class Repair {
     public static final int EVERY = 40;
@@ -32,28 +31,43 @@ public final class Repair {
         }
         Inventory inventory = player.getInventory();
         for (int slot = 0; slot < Inventory.getSelectionSize(); slot++) {
-            mend(inventory.items.get(slot), player.level(), player.blockPosition(), player.getRandom());
+            ItemStack held = inventory.items.get(slot);
+            if (!(held.getItem() instanceof ThaumostaticHarnessItem)) {
+                mend(held, player);
+            }
         }
         for (ItemStack worn : inventory.armor) {
-            mend(worn, player.level(), player.blockPosition(), player.getRandom());
+            mend(worn, player);
         }
     }
 
-    public static boolean mend(ItemStack stack, Level level, BlockPos pos, RandomSource random) {
+    public static int level(Level level, ItemStack stack) {
+        return Math.min(ModEnchantments.REPAIR_LEVELS, ModEnchantments.level(level, ModEnchantments.REPAIR, stack));
+    }
+
+    // in hundredths: the root of twice each primal the item is made of, times the level
+    public static AspectList cost(ItemStack stack, int points) {
+        AspectList primals = Aspects.of(stack).toPrimals();
+        AspectList cost = AspectList.EMPTY;
+        for (Holder<Aspect> aspect : primals.sortedByName()) {
+            int each = (int) Math.sqrt(primals.get(aspect) * 2.0) * points;
+            if (each > 0) {
+                cost = cost.add(aspect, each);
+            }
+        }
+        return cost;
+    }
+
+    public static boolean mend(ItemStack stack, Player player) {
         if (stack.isEmpty() || !stack.isDamaged()) {
             return false;
         }
-        int points = Math.min(ModEnchantments.REPAIR_LEVELS, ModEnchantments.level(level, ModEnchantments.REPAIR, stack));
+        int points = level(player.level(), stack);
         if (points <= 0) {
             return false;
         }
-        AspectList made = Aspects.of(stack);
-        if (made.isEmpty()) {
-            return false;
-        }
-        var choices = made.toPrimals().add(ModAspects.EARTH, 1).sortedByName();
-        Holder<Aspect> paid = choices.get(random.nextInt(choices.size()));
-        if (!AuraHandler.drainUnlessSpared(level, pos, paid, points)) {
+        AspectList cost = cost(stack, points);
+        if (cost.isEmpty() || !VisInventory.consume(player, cost)) {
             return false;
         }
         stack.setDamageValue(Math.max(0, stack.getDamageValue() - points));

@@ -5,7 +5,7 @@ import me.moonscenty.alchemia.registry.ModWandParts;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 
-public record WandCap(float discount, int chargeBonus, int craftCost) {
+public record WandCap(float discount, int craftCost) {
 
     public ResourceLocation id() {
         return ModWandParts.CAPS.getKey(this);

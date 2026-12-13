@@ -1,11 +1,7 @@
 package me.moonscenty.alchemia.gametest;
 
-import java.util.HashSet;
-import java.util.Set;
 
 import me.moonscenty.alchemia.Alchemia;
-import me.moonscenty.alchemia.aspect.Aspect;
-import me.moonscenty.alchemia.aura.AuraGeneration;
 import me.moonscenty.alchemia.aura.BiomeLeanings;
 import me.moonscenty.alchemia.worldgen.MoundFeature;
 import net.minecraft.core.BlockPos;
@@ -43,21 +39,6 @@ public class WorldRuleTests {
         }
         helper.assertTrue(count > 1, "a swamp should be more than one kind of land, was " + count);
         helper.assertValueEqual(BiomeLeanings.aura(swamp), sum / count, "and its aura their mean");
-        helper.succeed();
-    }
-
-    @GameTest(template = TEMPLATE)
-    public static void eachChunkLeansItsOwnWay(GameTestHelper helper) {
-        Holder<Biome> swamp = biome(helper, Biomes.SWAMP);
-        Set<Aspect> seen = new HashSet<>();
-        RandomSource random = RandomSource.create(1L);
-        for (int i = 0; i < 200; i++) {
-            Holder<Aspect> leaning = AuraGeneration.leaning(swamp, random);
-            if (leaning != null) {
-                seen.add(leaning.value());
-            }
-        }
-        helper.assertTrue(seen.size() > 1, "a swamp's chunks should not all lean the same way");
         helper.succeed();
     }
 

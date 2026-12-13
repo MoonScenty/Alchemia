@@ -39,10 +39,10 @@ import static me.moonscenty.alchemia.wand.FocusUpgrade.VAMPIRE_BATS;
 public final class FocusUpgrades {
     public static final int RANKS = 5;
 
-    // upgrade costs; original's values
-    private static final int LEVELS_A_RANK = 6;
-    private static final int VIS_AT_FIRST = 100;
-    private static final double DEARER = 1.5;
+    // TC4's upgrade costs, the vis in hundredths
+    private static final int LEVELS_A_RANK = 8;
+    private static final int VIS_AT_FIRST = 200;
+    private static final double DEARER = 2.0;
 
     private static final List<FocusUpgrade> PLAIN = List.of(FRUGAL, POTENCY);
 

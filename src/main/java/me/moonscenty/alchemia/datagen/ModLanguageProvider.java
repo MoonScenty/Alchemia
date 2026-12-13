@@ -356,8 +356,10 @@ public abstract class ModLanguageProvider extends LanguageProvider {
         addItem(ModItems.RUNIC_GIRDLE, pick("Girdle of Runic Shielding", "룬 보호막 허리띠"));
         addItem(ModItems.KINETIC_RUNIC_GIRDLE, pick("Kinetic Girdle of Shielding", "반동의 보호막 허리띠"));
         addItem(ModItems.VIS_STONE, pick("Vis Stone", "비스 돌"));
-        add("item.alchemia.vis_stone.text", pick("Recharges wands in hotbar", "단축바의 완드를 충전한다"));
-        addItem(ModItems.VIS_AMULET, pick("Amulet of Vis", "비스 부적"));
+        add("item.alchemia.vis_stone.text", pick("Bit by bit, fills the wand in your hand", "손에 든 완드를 조금씩 채운다"));
+        add("item.alchemia.vis_amulet.capacity", pick("Holds up to %s of each", "종류마다 %s까지 담는다"));
+        add("item.alchemia.vis_amulet.vis", pick("%s %s", "%s %s"));
+        addItem(ModItems.VIS_AMULET, pick("Amulet of Vis Storage", "비스 저장 부적"));
         addItem(ModItems.THAUMOSTATIC_GIRDLE, pick("Thaumostatic Girdle", "타우모스태틱 허리띠"));
         add("item.alchemia.vis_charge", pick("Vis charge: %s%%", "비스 충전: %s%%"));
         add("item.alchemia.runic_charge", pick("Runic shield +%s", "룬 보호막 +%s"));
@@ -434,7 +436,6 @@ public abstract class ModLanguageProvider extends LanguageProvider {
         add("item.alchemia.staff.named", pick("%s Capped %s Staff", "%s 씌운 %s 지팡이"));
         add("item.alchemia.sceptre.named", pick("%s Capped %s Sceptre", "%s 씌운 %s 셉터"));
         add("item.alchemia.wand.vis", pick("%s %s / %s", "%s %s / %s"));
-        add("item.alchemia.wand.charge", pick("Draws %s faster", "%s만큼 빨리 채워짐"));
         add("item.alchemia.wand.discount", pick("Spends %s%% more", "%s%% 더 씀"));
         add("item.alchemia.wand.focus", pick("Focus: %s", "포커스: %s"));
         add("item.alchemia.wand.focus_fitted", pick("Fitted %s", "%s 끼움"));
@@ -478,9 +479,6 @@ public abstract class ModLanguageProvider extends LanguageProvider {
         add("research.alchemia.short", pick("You need %s experience levels to learn this",
                 "배우려면 경험치 %s레벨이 필요하다"));
         add("research.alchemia.complete", pick("Research complete", "연구 완료"));
-        add("message.alchemia.thaumometer.one", pick("The thaumometer now reads %s.", "타우모미터가 이제 %s을(를) 읽는다."));
-        add("message.alchemia.thaumometer.all", pick("The thaumometer now reads the whole aura.",
-                "타우모미터가 이제 오라 전체를 읽는다."));
         add("item.alchemia.thaumometer.key", pick("Press %s to change what it reads", "%s 키로 읽을 것을 바꾼다"));
         add("item.alchemia.warping", pick("Warping %s", "뒤틀림 %s"));
         add("item.alchemia.sapless", pick("Lesser Sapping", "약한 흡수"));
@@ -549,10 +547,6 @@ public abstract class ModLanguageProvider extends LanguageProvider {
         addBlock(ModBlocks.SILVERWOOD_KNOT, pick("Silverwood Log", "은빛나무 원목"));
         add("entity.alchemia.aspect_orb", pick("Aspect Orb", "상 구슬"));
         add("entity.alchemia.following_item", pick("Following Item", "따라오는 물건"));
-        add("flux_event.alchemia.warp", pick("The nearby aura suddenly twists and warps, leaving your thoughts in a shambles.",
-                "주변의 오라가 갑자기 비틀리며 생각이 헝클어진다."));
-        add("flux_event.alchemia.sickness", pick("The local aura momentarily becomes unstable, hampering your magical ability.",
-                "이곳의 오라가 잠시 불안정해져 마법이 둔해진다."));
         add("node_type.alchemia.normal", pick("Normal", "평범함"));
         add("node_type.alchemia.unstable", pick("Unstable", "불안정함"));
         add("node_type.alchemia.dark", pick("Sinister", "불길함"));
@@ -660,8 +654,8 @@ public abstract class ModLanguageProvider extends LanguageProvider {
                  "Where artifice starts: a shard of every primal and the balanced shard that holds them, worked round a ring of gold. Nothing much is done with a charm on its own; a great deal is built round one. Quicksilver laid on the back of a pane of glass makes a mirror, which is the other thing nearly every device needs.",
                  "인공물이 시작되는 자리다. 원시마다 조각 하나와 그것들을 붙드는 균형 조각을 금 고리에 둘러 엮었다. 부적 하나로 하는 일은 별로 없지만, 이것을 둘러싸고 짓는 것은 많다. 판유리 뒤에 수은을 바르면 거울이 되는데, 장치 거의 모두가 필요로 하는 또 하나다."},
                 {"basic_thaumaturgy", "Wands", "완드",
-                 "A rod with a cap at each end, and nothing else. The caps let vis in and out; the rod decides how much of it will sit still. Held in a hand it fills itself from the air, slowly, wherever the aura has not been worked out.",
-                 "양 끝에 캡을 씌운 막대, 그게 전부다. 캡은 비스가 드나드는 문이고, 막대는 얼마나 머무를지를 정한다. 손에 들고 있으면 오라가 마르지 않은 곳에서 천천히 스스로 찬다."},
+                 "A rod with a cap at each end, and nothing else. The caps let vis in and out; the rod decides how much of it will sit still. It does not fill itself: set it on a recharge pedestal near an aura node, or wear an amulet of vis.",
+                 "양 끝에 캡을 씌운 막대, 그게 전부다. 캡은 비스가 드나드는 문이고, 막대는 얼마나 머무를지를 정한다. 스스로 차지는 않는다. 오라 노드 가까이의 재충전 받침대에 올려 두거나 비스 부적을 걸어야 한다."},
                 {"bath_salts", "Purifying Bath Salts", "정화의 목욕 소금",
                  "Warp is a danger to the most careful of thaumaturges, and for those who have dabbled a little too much its effects are more than a nuisance. These salts help. Toss them into still water and when they dissolve the water turns to a silvery purifying fluid. Step into it and it soothes away the day, warding you against warp for a while; it is used up doing so. The deeper warp has set in, the shorter the ward. The salts are fragile, and dissolve within ten seconds of being dropped, wherever they lie.",
                  "뒤틀림은 아무리 조심하는 마법사에게도 위험이고, 조금 지나치게 손댄 이에게는 성가신 정도로 끝나지 않는다. 이 소금이 도움이 된다. 고인 물에 던져 두면 녹으면서 물이 은빛 정화의 액체로 바뀐다. 그 안에 들어가면 하루의 피로가 풀리며 한동안 뒤틀림에서 지켜 준다. 그러고 나면 액체는 다 쓰인다. 뒤틀림이 깊이 박혔을수록 지켜 주는 시간은 짧다. 소금은 약해서, 떨어뜨리면 어디에 있든 10초 안에 녹아 버린다."},
@@ -723,8 +717,8 @@ public abstract class ModLanguageProvider extends LanguageProvider {
                  "Wool and string are worked together at the bench with a little of all six primals, and what comes off is cloth that will hold a working the way a wand holds vis. Nothing is made of it that could not be made of cloth; what is different is that it does not forget. A robe stops arrows about as well as a shirt does. That is not what it is for. Cloth that remembers a working sits between a wand and the air it draws from, and every price the wand is asked comes down a little. Two parts in a hundred at the chest and at the legs, one at the feet. There is no hood: a head wants something else on it, and the robe was never cut for one.",
                  "양털과 실을 작업대에서 여섯 원시를 조금씩 먹여 가며 함께 짠다. 나오는 것은 완드가 비스를 머금듯 걸린 것을 머금는 천이다. 이것으로 만드는 물건 가운데 천으로 못 만들 것은 없다. 다른 점은 이 천이 잊지 않는다는 것뿐이다. 로브가 화살을 막는 정도는 셔츠와 비슷하다. 그러자고 입는 것이 아니다. 걸린 것을 기억하는 천은 완드와 완드가 길어 올리는 공기 사이에 놓이고, 완드가 치르는 모든 값이 조금씩 내려간다. 가슴과 다리에서 백분의 이, 발에서 백분의 일. 두건은 없다. 머리에는 쓸 것이 따로 있고, 이 로브는 애초에 머리 몫을 재고 자른 것이 아니다."},
                 {"enchant", "Enchantments", "마법부여",
-                 "New enchantments, found at the enchanting table and in enchanted books. Haste goes on footwear of any kind and makes its wearer quicker on the ground; the higher its level, the quicker. On a thaumostatic harness it makes flying quicker instead. Repair goes on the tools, weapons and armour of thaumaturgy, and mends them, a little every few seconds while they are worn or in the hotbar, by drawing on the aura about them. It will not go with unbreaking.",
-                 "새 마법부여다. 마법부여대와 마법부여된 책에서 얻는다. 서두름은 어떤 신발에든 붙일 수 있고, 신은 사람을 땅에서 더 빠르게 한다. 단계가 높을수록 빠르다. 타우모스태틱 하네스에 붙이면 대신 나는 속도가 빨라진다. 수리는 마법학의 도구·무기·갑옷에 붙는다. 입거나 핫바에 두면 몇 초마다 주변 오라를 끌어 조금씩 고친다. 내구성과는 함께 붙지 않는다."},
+                 "New enchantments, found at the enchanting table and in enchanted books. Haste goes on footwear of any kind and makes its wearer quicker on the ground; the higher its level, the quicker. On a thaumostatic harness it makes flying quicker instead. Repair goes on the tools, weapons and armour of thaumaturgy, and mends them, a point or two every two seconds while they are worn or in the hotbar, paid for with vis out of an amulet of vis or a wand you carry. It will not go with unbreaking.",
+                 "새 마법부여다. 마법부여대와 마법부여된 책에서 얻는다. 서두름은 어떤 신발에든 붙일 수 있고, 신은 사람을 땅에서 더 빠르게 한다. 단계가 높을수록 빠르다. 타우모스태틱 하네스에 붙이면 대신 나는 속도가 빨라진다. 수리는 마법학의 도구·무기·갑옷에 붙는다. 입거나 핫바에 두면 2초마다 한두 점씩 고치고, 그 값은 비스 부적이나 지닌 완드의 비스로 치른다. 내구성과는 함께 붙지 않는다."},
                 {"enter_outer", "The Outer Lands", "바깥 땅",
                  "You have gone through. Beyond the altar is a maze cut out of a black rock that nothing breaks and that the stars show through, and the fog never lifts. Break through to the rock and the void behind it pours out and pulls at you. Somewhere in the maze a runed tablet lies on a pedestal under guard, and somewhere a great hall is sealed with a lock it fits. The way back is the portal you came in by.",
                  "건너왔다. 제단 너머에는 아무것도 부수지 못하고 별이 비쳐 보이는 검은 바위를 깎아 낸 미로가 있고, 안개는 걷히지 않는다. 그 바위까지 뚫으면 뒤에 있던 공허가 쏟아져 나와 몸을 끌어당긴다. 미로 어딘가에 룬 석판이 받침대 위에 지켜지고 있고, 어딘가에는 그것이 맞는 자물쇠로 잠긴 큰 방이 있다. 돌아가는 길은 들어온 차원문이다."},
@@ -816,8 +810,8 @@ public abstract class ModLanguageProvider extends LanguageProvider {
                  "An arcane lamp worked on with gold and bone meal. It burns herba, piped in through the face it hangs from, and every point is a hundred nudges to whatever is still growing within six blocks -- each nudge one more turn of growing, taken or not as the plant would take it anyway. It goes dark when it runs out.",
                  "비전 램프에 금과 뼛가루를 먹인 것이다. 매달린 면으로 관을 대어 식물 에센시아를 태우고, 한 점마다 여섯 칸 안에서 아직 자라는 것에 백 번 손을 댄다. 한 번 손댈 때마다 한 번 더 자랄 기회가 생기고, 자라고 말고는 원래 그 식물이 하던 대로다. 다 떨어지면 꺼진다."},
                 {"levitator", "Arcane Levitator", "비전 부양기",
-                 "Not flight, but the next best thing. A levitator lifts whatever is in front of it -- things dropped, animals, you -- up to eight blocks, or as far as the first solid block. Crouch over one and you are let down slowly. Put on its side it pushes along instead, holding up what it pushes; put it down facing whichever way you like, crouching to turn it round. It burns aer from the aura while it is carrying anything, more the further it reaches: an empty hand on it steps its range through four, eight, sixteen and thirty-two blocks. A redstone signal stops it.",
-                 "나는 것은 아니지만 그 다음쯤은 된다. 부양기는 앞에 있는 것 — 떨어진 물건, 동물, 당신 — 을 여덟 칸까지, 아니면 처음 막히는 블록까지 들어 올린다. 그 위에서 웅크리면 천천히 내려온다. 옆으로 눕히면 대신 밀어 보내고, 미는 동안 떠받친다. 어느 쪽으로든 놓을 수 있고, 웅크리고 놓으면 반대로 놓인다. 무엇을 나르는 동안 오라에서 공기를 태우고, 멀리 닿을수록 더 태운다. 빈손으로 누르면 범위가 넷, 여덟, 열여섯, 서른둘로 바뀐다. 레드스톤 신호가 들어오면 멈춘다."},
+                 "Not flight, but the next best thing. A levitator lifts whatever is in front of it -- things dropped, animals, you -- up to eight blocks, or as far as the first solid block. Crouch over one and you are let down slowly. Put on its side it pushes along instead, holding up what it pushes; put it down facing whichever way you like, crouching to turn it round. It asks for nothing to run on. An empty hand on it steps its range through four, eight, sixteen and thirty-two blocks. A redstone signal stops it.",
+                 "나는 것은 아니지만 그 다음쯤은 된다. 부양기는 앞에 있는 것 — 떨어진 물건, 동물, 당신 — 을 여덟 칸까지, 아니면 처음 막히는 블록까지 들어 올린다. 그 위에서 웅크리면 천천히 내려온다. 옆으로 눕히면 대신 밀어 보내고, 미는 동안 떠받친다. 어느 쪽으로든 놓을 수 있고, 웅크리고 놓으면 반대로 놓인다. 돌리는 데 드는 것은 없다. 빈손으로 누르면 범위가 넷, 여덟, 열여섯, 서른둘로 바뀐다. 레드스톤 신호가 들어오면 멈춘다."},
                 {"liquid_death", "Liquid Death", "액체 죽음",
                  "For external use only. Death, crystal and entropy steeped together in a crucible and caught in a bucket make a liquid so toxic that almost nothing keeps it from dissolving flesh, bone and harder things. Nothing alive, or with any semblance of life, survives it. What essentia a creature held as it dissolved is said to settle out as crystals.",
                  "외용으로만 쓸 것. 죽음·결정·엔트로피를 도가니에서 함께 우려 양동이에 받으면, 살과 뼈와 그보다 단단한 것까지 녹여 버리는 지독한 액체가 된다. 살아 있는 것, 살아 있는 척이라도 하는 것은 아무것도 견디지 못한다. 녹아 버린 것이 지녔던 에센시아는 결정으로 가라앉는다고 한다."},
@@ -831,11 +825,11 @@ public abstract class ModLanguageProvider extends LanguageProvider {
                  "A mask worked onto a fortress helm. The sipping fiend drinks a little life from whatever its wearer strikes.",
                  "요새 투구에 덧댄 가면이다. 들이켜는 마귀는 쓴 사람이 친 것에게서 생명을 조금 마신다."},
                 {"mirror", "Mirror Magic", "거울 마법",
-                 "Two mirrors made a pair pass to each other whatever is thrown or piped into either -- even from one world to another -- but never anything living. Put one up, hold a second against it, then put the second up wherever it should open. A pair is two and only two. A mirror taken down remembers its partner, and either can be put up again elsewhere. Moving things strains the aura, and the more is moved the more flux it lets out.",
-                 "짝을 이룬 두 거울은 어느 한쪽에 던지거나 관으로 넣은 것을 서로 건넨다. 다른 세계로도 건넨다. 살아 있는 것은 건네지 않는다. 하나를 걸고, 둘째 거울을 그것에 대었다가, 둘째를 열고 싶은 곳에 건다. 짝은 둘뿐이다. 떼어 낸 거울은 짝을 기억하니 어느 쪽이든 다른 곳에 다시 걸 수 있다. 건네는 일은 오라를 긁고, 많이 건넬수록 플럭스가 더 샌다."},
+                 "Two mirrors made a pair pass to each other whatever is thrown or piped into either -- even from one world to another -- but never anything living. Put one up, hold a second against it, then put the second up wherever it should open. A pair is two and only two. A mirror taken down remembers its partner, and either can be put up again elsewhere. Moving a great deal unsettles a pair, and an unsettled mirror is slow to pass things on; it settles with time, quicker with order drawn from the vis net.",
+                 "짝을 이룬 두 거울은 어느 한쪽에 던지거나 관으로 넣은 것을 서로 건넨다. 다른 세계로도 건넨다. 살아 있는 것은 건네지 않는다. 하나를 걸고, 둘째 거울을 그것에 대었다가, 둘째를 열고 싶은 곳에 건다. 짝은 둘뿐이다. 떼어 낸 거울은 짝을 기억하니 어느 쪽이든 다른 곳에 다시 걸 수 있다. 많이 건네면 짝이 흔들리고, 흔들린 거울은 건네는 것이 느려진다. 시간이 지나면 가라앉고, 비스 망에서 질서를 끌어오면 더 빨리 가라앉는다."},
                 {"mirror_essentia", "Essentia Mirrors", "에센시아 거울",
-                 "Essentia cannot be piped through a mirror. But an essentia mirror stands in for whatever essentia is held within eight blocks in front of its partner, so that an altar or a lamp reaching for essentia near one draws on jars by the other. It strains the aura as the other mirrors do.",
-                 "에센시아는 거울로 관을 통해 넣을 수 없다. 하지만 에센시아 거울은 짝 거울 앞 여덟 칸 안에 담긴 에센시아를 대신해 준다. 한쪽 근처에서 에센시아를 찾는 제단이나 램프가 다른 쪽 단지에서 끌어 쓴다. 다른 거울처럼 오라를 긁는다."},
+                 "Essentia cannot be piped through a mirror. But an essentia mirror stands in for whatever essentia is held within eight blocks in front of its partner, so that an altar or a lamp reaching for essentia near one draws on jars by the other. It is unsettled by use as the other mirrors are.",
+                 "에센시아는 거울로 관을 통해 넣을 수 없다. 하지만 에센시아 거울은 짝 거울 앞 여덟 칸 안에 담긴 에센시아를 대신해 준다. 한쪽 근처에서 에센시아를 찾는 제단이나 램프가 다른 쪽 단지에서 끌어 쓴다. 다른 거울처럼 쓰면 흔들린다."},
                 {"mirror_hand", "Magical Hand Mirror", "마법 손거울",
                  "A mirror on a handle. Held against a magic mirror it remembers it, even one already paired; opened anywhere, whatever is put in it comes out of that mirror. It only sends, never receives.",
                  "손잡이 달린 거울이다. 마법 거울에 대면 그것을 기억한다. 이미 짝이 있는 거울이어도 된다. 어디서든 열어서 넣은 것은 그 거울로 나온다. 보내기만 하고 받지는 않는다."},
@@ -963,8 +957,8 @@ public abstract class ModLanguageProvider extends LanguageProvider {
                  "Silverwood takes to being a staff as it took to being a rod: a silverwood staff holds three times what a greatwood rod will.",
                  "은빛나무는 막대가 될 때처럼 지팡이가 되는 것도 잘 받아들인다. 은빛나무 지팡이는 거대나무 막대의 세 배를 담는다."},
                 {"runic_armor", "Runic Shielding", "룬 보호막",
-                 "Runes cut into a bauble with a primal charm, amber and enchanted cloth hold up a shield over whoever wears it: a pool of hits that are taken before their own, shown as golden hearts. It fills again by itself, a point every two seconds, drawing a point of air and one of earth out of the aura for each, and waits four seconds after it has been beaten down before it starts. Amulet, ring and girdle hold eight, five and ten.",
-                 "부적·호박·마법부여된 천으로 장신구에 새긴 룬이 착용자 위에 보호막을 세운다. 자기 체력보다 먼저 깎이는 몇 번의 타격이고, 황금 하트로 보인다. 스스로 다시 차는데 2초마다 1씩, 그때마다 오라에서 공기와 흙을 1씩 끌어온다. 다 깎이면 4초 기다렸다가 다시 차기 시작한다. 부적·반지·허리띠가 각각 8·5·10을 든다."},
+                 "Runes cut into a bauble with a primal charm, amber and enchanted cloth hold up a shield over whoever wears it: a pool of hits that are taken before their own, shown as golden hearts. It fills again by itself, a point every two seconds, paying half a point each of air and earth out of an amulet of vis or a carried wand, and waits four seconds after it has been beaten down before it starts. Amulet, ring and girdle hold eight, five and ten.",
+                 "부적·호박·마법부여된 천으로 장신구에 새긴 룬이 착용자 위에 보호막을 세운다. 자기 체력보다 먼저 깎이는 몇 번의 타격이고, 황금 하트로 보인다. 스스로 다시 차는데 2초마다 1씩, 그때마다 비스 부적이나 지닌 완드에서 공기와 흙을 반 점씩 치른다. 다 깎이면 4초 기다렸다가 다시 차기 시작한다. 부적·반지·허리띠가 각각 8·5·10을 든다."},
                 {"runic_augmentation", "Runic Shielding Augmentation", "룬 보호막 강화",
                  "Any of the mod's armour and any bauble can be worked on the altar to hold one more point of shield: a diamond and salis mundus round it, one salis mundus more for every point it already holds, and essentia that doubles with every point. It can be done again and again, for as long as the essentia can be found.",
                  "이 모드의 갑옷이나 장신구라면 무엇이든 제단에서 보호막을 1 더 들게 할 수 있다. 둘레에 다이아몬드와 소금 문디를 놓되 이미 든 보호막마다 소금 문디를 하나씩 더 놓고, 에센시아는 1마다 두 배가 된다. 에센시아를 구할 수 있는 한 몇 번이고 거듭할 수 있다."},
@@ -1026,14 +1020,14 @@ public abstract class ModLanguageProvider extends LanguageProvider {
                  "Vicious little bloodsuckers. At the fifth rank a Nine Hells focus may be given bats that drain the life of what they bite and hand some of it back to whoever called them. The focal manipulator will not offer it until this is understood.",
                  "사나운 작은 흡혈귀들. 아홉 지옥 포커스의 5단계에서, 문 것의 생명을 빨아 일부를 부른 이에게 돌려주는 박쥐를 줄 수 있다. 이것을 알기 전에는 초점 조작기가 내놓지 않는다."},
                 {"vis_amulet", "Portable Vis Recharging", "들고 다니는 비스 충전",
-                 "An amulet that draws vis out of the aura where its wearer stands and puts it into what they carry, four times a second: the wands in the hotbar first, then whatever else is worn that a pedestal could charge. The vis stone sometimes found does the same, slowly.",
-                 "착용자가 선 곳의 오라에서 비스를 끌어와 지닌 것에 1초에 네 번 넣는 부적이다. 단축바의 완드부터, 그다음 충전 받침대가 충전할 수 있는 착용한 것. 가끔 발견되는 비스 돌도 같은 일을 느리게 한다."},
+                 "An amulet that holds vis of its own, two hundred and fifty of each primal, and pours it a little at a time into the wand in your hand. It fills from a recharge pedestal, or by itself near a vis relay. What runic shielding and repair ask for is taken from it before any wand. The vis stone sometimes found holds a tenth as much.",
+                 "원소마다 250씩 비스를 제 안에 담아 두었다가 손에 든 완드에 조금씩 부어 주는 부적이다. 재충전 받침대에서 채우거나, 비스 중계기 곁에 있으면 저절로 찬다. 룬 보호막과 수리가 요구하는 비스는 어느 완드보다 먼저 이것에서 나간다. 가끔 발견되는 비스 돌은 그 10분의 1을 담는다."},
                 {"void_metal", "Void Metal", "공허 금속",
                  "A seed steeped in darkness stops being a seed, and what it becomes, steeped again in metal, sets as an ingot. It will not set at all without a point of flux in the water: the metal wants something wrong in it. What is drawn from it gives back a third of every working, and the caps drawn from it are the last a wand will ever want. The other sort of good. It cuts faster and hits harder than anything, reaches what netherite reaches, and wears out in a hundred and fifty swings. A suit of it stops nearly what diamond stops and goes to pieces faster than leather. It is not the better metal; it is the metal for the one job that has to be done now.",
                  "어둠에 담근 씨앗은 씨앗이기를 그만두고, 그렇게 된 것을 다시 금속에 담그면 주괴로 굳는다. 물에 플럭스가 한 점 없으면 아예 굳지 않는다. 이 금속은 제 안에 잘못된 것을 원한다. 여기서 뽑아낸 캡은 일할 때마다 셋에 하나를 돌려주며, 완드가 바랄 마지막 캡이다. 다른 종류의 좋음이다. 무엇보다 빠르게 깎고 세게 치며 네더라이트가 닿는 데까지 닿는데, 백쉰 번을 휘두르면 닳아 없어진다. 갑옷은 다이아몬드에 가깝게 막으면서 가죽보다 빨리 부서진다. 더 나은 금속이 아니라, 지금 당장 해야 하는 한 가지 일을 위한 금속이다."},
                 {"wand_ped", "Recharge Pedestal", "재충전 받침대",
-                 "Travelling the countryside to fill a wand is all very well, but a pedestal that does it for you is better. Set a wand on it and it draws vis from the aura of its chunk to fill it, as much as a wand held in the hand would, twice a second. Like a wand in the hand, it leaves alone any aura run down below a tenth of what it should be. A hopper can set a wand on it and take one off.",
-                 "지팡이를 채우러 들판을 돌아다니는 것도 좋지만, 대신 해 주는 받침대가 더 낫다. 지팡이를 올려 두면 제 청크의 오라에서 비스를 끌어 채운다. 손에 든 지팡이만큼씩, 1초에 두 번이다. 손에 든 지팡이처럼, 원래의 10분의 1 밑으로 떨어진 오라는 건드리지 않는다. 깔때기로 지팡이를 올리고 내릴 수도 있다."},
+                 "Travelling the countryside to fill a wand is all very well, but a pedestal that does it for you is better. Set a wand or an amulet of vis on it and it draws a point at a time, four times a second, from the aura nodes within eight blocks. It leaves each node its last point, unless the wand is the humblest kind, with iron caps or a wooden rod. A hopper can set a wand on it and take one off.",
+                 "지팡이를 채우러 들판을 돌아다니는 것도 좋지만, 대신 해 주는 받침대가 더 낫다. 지팡이나 비스 부적을 올려 두면 여덟 칸 안의 오라 노드에서 1초에 네 번, 한 점씩 끌어 채운다. 노드마다 마지막 한 점은 남겨 두는데, 철 캡이나 나무 막대를 쓴 가장 수수한 지팡이라면 그것까지 가져간다. 깔때기로 지팡이를 올리고 내릴 수도 있다."},
                 {"warp", "Warp", "뒤틀림",
                  "Look too long into what should not be, and it begins looking back. The damage is not to the world but to the one studying it, and it does not undo itself with rest.",
                  "있어서는 안 될 것을 오래 들여다보면, 그것도 당신을 들여다보기 시작한다. 상하는 것은 세계가 아니라 그것을 연구하는 자이며, 쉰다고 해서 되돌아오지 않는다."},
@@ -1110,7 +1104,7 @@ public abstract class ModLanguageProvider extends LanguageProvider {
                 {"know_frag", "Scraps of lost lore", "잃어버린 지식의 부스러기"},
                 {"lamp_fertility", "Light for the herd", "가축을 위한 빛"},
                 {"lamp_growth", "Light for the fields", "밭을 위한 빛"},
-                {"levitator", "Rising on vis", "비스로 떠오르기"},
+                {"levitator", "Rising on nothing at all", "아무것도 없이 떠오르기"},
                 {"liquid_death", "Not for drinking", "마시지 말 것"},
                 {"mask_angry_ghost", "A face for the helm", "투구의 얼굴"},
                 {"mask_grinning_devil", "A face for the helm", "투구의 얼굴"},
@@ -1397,8 +1391,7 @@ public abstract class ModLanguageProvider extends LanguageProvider {
         add("block.alchemia.mnemonic_matrix", pick("Mnemonic Matrix", "기억 행렬"));
         add("block.alchemia.crystallizer", pick("Essentia Crystallizer", "에센시아 결정화기"));
         add("block.alchemia.levitator", pick("Arcane Levitator", "비전 부양기"));
-        add("block.alchemia.levitator.range", pick("Range set to %s blocks (%s aer a minute for each thing lifted)",
-                "범위를 %s칸으로 맞췄다 (들어 올리는 것 하나에 분당 공기 %s점)"));
+        add("block.alchemia.levitator.range", pick("Range set to %s blocks", "범위를 %s칸으로 맞췄다"));
         add("block.alchemia.arcane_ear", pick("Arcane Ear", "비전 귀"));
         add("block.alchemia.barrier_stone", pick("Barrier Stone", "장벽석"));
         add("block.alchemia.travel_stone", pick("Paving Stone of Travel", "여행의 포석"));

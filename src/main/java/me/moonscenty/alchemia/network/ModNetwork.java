@@ -55,8 +55,6 @@ public class ModNetwork {
                 () -> me.moonscenty.alchemia.client.EldritchEffects.blockArc(payload)));
         registrar.playToClient(ResearchLearned.TYPE, ResearchLearned.STREAM_CODEC, (payload, context) -> context
                 .enqueueWork(() -> me.moonscenty.alchemia.client.ResearchToast.show(payload.research())));
-        registrar.playToClient(AuraReading.TYPE, AuraReading.STREAM_CODEC, (payload, context) -> context
-                .enqueueWork(() -> me.moonscenty.alchemia.client.ThaumometerHud.read(payload)));
         registrar.playToClient(WarpVignette.TYPE, WarpVignette.STREAM_CODEC, (payload, context) -> context
                 .enqueueWork(() -> me.moonscenty.alchemia.client.WarpScreenEffects.darken(payload.ticks())));
         registrar.playToClient(Mist.TYPE, Mist.STREAM_CODEC, (payload, context) -> context.enqueueWork(
@@ -100,9 +98,7 @@ public class ModNetwork {
                 return;
             }
             ItemStack held = player.getMainHandItem();
-            if (held.getItem() instanceof me.moonscenty.alchemia.item.ThaumometerItem) {
-                me.moonscenty.alchemia.item.ThaumometerItem.cycle(player, held);
-            } else if (held.getItem() instanceof WandItem) {
+            if (held.getItem() instanceof WandItem) {
                 me.moonscenty.alchemia.wand.spell.Swapping.setArea(player, held);
             } else if (held.getItem() instanceof me.moonscenty.alchemia.item.tool.ElementalShovelItem) {
                 me.moonscenty.alchemia.item.tool.ElementalShovelItem.turn(player, held);

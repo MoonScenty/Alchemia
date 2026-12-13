@@ -207,14 +207,10 @@ public class DeviceTests {
         BlockPos at = new BlockPos(3, 2, 3);
         helper.setBlock(at, ModBlocks.LEVITATOR.get().defaultBlockState()
                 .setValue(me.moonscenty.alchemia.block.LevitatorBlock.FACING, Direction.UP));
-        var levitator = (me.moonscenty.alchemia.block.entity.LevitatorBlockEntity) helper.getBlockEntity(at);
-        // give it aer directly rather than waiting on the test plot's air
-        levitator.given(12000);
         var item = helper.spawnItem(net.minecraft.world.item.Items.FEATHER, 3.5F, 3.2F, 3.5F);
         double from = item.getY();
         helper.runAfterDelay(30, () -> {
             helper.assertTrue(item.getY() > from + 1.0, "the feather has risen, to " + (item.getY() - from));
-            helper.assertTrue(levitator.vis() < 12000, "and the lifting cost it aer");
             helper.succeed();
         });
     }
@@ -231,7 +227,6 @@ public class DeviceTests {
         levitator.stepRange();
         levitator.stepRange();
         helper.assertValueEqual(levitator.range(), 4, "and round through sixteen and thirty-two to four");
-        helper.assertValueEqual(levitator.cost(), 8, "costing twice its range");
         helper.runAfterDelay(20, () -> {
             helper.assertValueEqual(levitator.reach(), 2, "it reaches the two blocks below the stone");
             helper.succeed();
@@ -372,19 +367,15 @@ public class DeviceTests {
         helper.succeed();
     }
 
-    private static void aura(GameTestHelper helper, BlockPos at, int air, int flux) {
-        helper.getLevel().getChunkAt(helper.absolutePos(at)).setData(
-                me.moonscenty.alchemia.aura.ModAuraAttachment.AURA,
-                new me.moonscenty.alchemia.aura.AuraChunk(me.moonscenty.alchemia.aura.AuraGeneration.BASE,
-                        me.moonscenty.alchemia.aspect.AspectList.EMPTY
-                                .add(me.moonscenty.alchemia.registry.ModAspects.AIR, air)
-                                .add(me.moonscenty.alchemia.registry.ModAspects.TAINT, flux)));
-    }
-
     @GameTest(template = TEMPLATE)
     public static void aRechargePedestalFillsAWand(GameTestHelper helper) {
         BlockPos at = new BlockPos(3, 2, 3);
-        aura(helper, at, 100, 0);
+        // TC4: it draws a point at a time from an aura node within eight blocks
+        BlockPos nodeAt = at.offset(4, 2, 0);
+        me.moonscenty.alchemia.aura.node.NodeGeneration.createNodeAt(helper.getLevel(), helper.absolutePos(nodeAt),
+                me.moonscenty.alchemia.aura.node.NodeType.NORMAL, null, me.moonscenty.alchemia.aspect.AspectList
+                        .of(me.moonscenty.alchemia.registry.ModAspects.AIR, 20));
+        var node = (me.moonscenty.alchemia.aura.node.AuraNodeBlockEntity) helper.getBlockEntity(nodeAt);
         helper.setBlock(at, ModBlocks.RECHARGE_PEDESTAL.get());
         var player = helper.makeMockPlayer(net.minecraft.world.level.GameType.SURVIVAL);
         ItemStack wand = me.moonscenty.alchemia.item.WandItem.of(me.moonscenty.alchemia.registry.ModWandParts.SILVERWOOD,
@@ -394,12 +385,15 @@ public class DeviceTests {
         var pedestal = (me.moonscenty.alchemia.block.entity.RechargePedestalBlockEntity) helper.getBlockEntity(at);
         helper.assertTrue(player.getMainHandItem().isEmpty(), "the wand went onto the pedestal");
         BlockPos where = helper.absolutePos(at);
-        me.moonscenty.alchemia.block.entity.RechargePedestalBlockEntity.tick(helper.getLevel(), where,
-                helper.getLevel().getBlockState(where), pedestal);
+        for (int tick = 0; tick < 5; tick++) {
+            me.moonscenty.alchemia.block.entity.RechargePedestalBlockEntity.tick(helper.getLevel(), where,
+                    helper.getLevel().getBlockState(where), pedestal);
+        }
         ItemStack held = pedestal.getItem(0);
         int aer = ((me.moonscenty.alchemia.item.WandItem) held.getItem()).held(held,
                 me.moonscenty.alchemia.registry.ModAspects.AIR);
-        helper.assertTrue(aer > 0, "and drew aer for it, " + aer);
+        helper.assertValueEqual(aer, 1, "it drew a point of aer");
+        helper.assertValueEqual(node.amount(me.moonscenty.alchemia.registry.ModAspects.AIR), 19, "out of the node");
         helper.useBlock(at, player);
         helper.assertTrue(player.getMainHandItem().getItem() instanceof me.moonscenty.alchemia.item.WandItem,
                 "and gave it back");

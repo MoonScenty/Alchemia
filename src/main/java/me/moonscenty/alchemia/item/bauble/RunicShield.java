@@ -6,7 +6,6 @@ import java.util.UUID;
 
 import me.moonscenty.alchemia.Alchemia;
 import me.moonscenty.alchemia.aspect.AspectList;
-import me.moonscenty.alchemia.aura.AuraHandler;
 import me.moonscenty.alchemia.item.Worn;
 import me.moonscenty.alchemia.network.ShieldRunes;
 import me.moonscenty.alchemia.registry.ModAspects;
@@ -36,6 +35,7 @@ import net.neoforged.neoforge.network.PacketDistributor;
 public final class RunicShield {
     // ticks between points, the charged ring's speed-up, and the delay after breaking
     public static final int RECHARGE = 40;
+    private static final int SHIELD_COST = 50;
     public static final int CHARGED_RING_QUICKER = 10;
     public static final int BROKEN_WAIT = 80;
     private static final int RECOUNT = 100;
@@ -101,10 +101,10 @@ public final class RunicShield {
             state.next = now + BROKEN_WAIT;
             state.last = 0;
         }
-        AspectList recharge = AspectList.of(ModAspects.AIR, 1).add(ModAspects.EARTH, 1);
-        if (current < state.most && state.next < now && (AuraHandler.spares(player)
-                ? AuraHandler.drainUnlessSpared(level, player.blockPosition(), recharge)
-                : AuraHandler.drain(level, player.blockPosition(), recharge))) {
+        // TC4 shieldCost: half a point each of aer and terra from the inventory
+        AspectList recharge = AspectList.of(ModAspects.AIR, SHIELD_COST).add(ModAspects.EARTH, SHIELD_COST);
+        if (current < state.most && state.next < now
+                && me.moonscenty.alchemia.item.VisInventory.consume(player, recharge)) {
             state.next = now + Math.max(0, RECHARGE - state.charged * CHARGED_RING_QUICKER);
             player.setAbsorptionAmount(current + 1);
             state.last = current + 1;

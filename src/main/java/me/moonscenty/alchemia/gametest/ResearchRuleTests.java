@@ -7,7 +7,6 @@ import java.util.UUID;
 import com.mojang.authlib.GameProfile;
 
 import me.moonscenty.alchemia.Alchemia;
-import me.moonscenty.alchemia.aura.AuraHandler;
 import me.moonscenty.alchemia.player.ModAttachments;
 import me.moonscenty.alchemia.player.PlayerKnowledge;
 import me.moonscenty.alchemia.registry.ModDataComponents;
@@ -129,13 +128,6 @@ public class ResearchRuleTests {
         note.use(helper.getLevel(), player, InteractionHand.MAIN_HAND);
         helper.assertFalse(knows(player, "jar_void"), "without the jar label it cannot be understood");
         helper.assertValueEqual(player.getMainHandItem().getCount(), 1, "and the note is kept");
-        helper.succeed();
-    }
-
-    @GameTest(template = TEMPLATE)
-    public static void carriedThingsSpareTheAuraOnlyOnceLearned(GameTestHelper helper) {
-        helper.assertFalse(AuraHandler.spares(reader(helper)), "not at first");
-        helper.assertTrue(AuraHandler.spares(reader(helper, "aura_preserve")), "but after the aura preserver");
         helper.succeed();
     }
 

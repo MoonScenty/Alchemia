@@ -4,7 +4,6 @@ import javax.annotation.Nullable;
 
 import me.moonscenty.alchemia.aspect.Aspect;
 import me.moonscenty.alchemia.aspect.AspectList;
-import me.moonscenty.alchemia.aura.AuraHandler;
 import me.moonscenty.alchemia.block.CrystallizerBlock;
 import me.moonscenty.alchemia.essentia.EssentiaHolder;
 import me.moonscenty.alchemia.item.CrystallizedEssenceItem;
@@ -28,15 +27,11 @@ import net.neoforged.neoforge.items.ItemHandlerHelper;
 public class CrystallizerBlockEntity extends SyncedBlockEntity implements EssentiaHolder, Spills {
     private static final int WORKS_EVERY = 5;
     private static final int WORK = 200;
-    private static final int STEP = 5;
-    private static final int DRAWS = 4;
-    private static final int FUEL_A_POINT = 25;
     public static final int VENTS = 0;
     private static final int VENTS_FOR = 7;
 
     @Nullable
     private Holder<Aspect> aspect;
-    private int fuel;
     private int progress;
     private int counter;
 
@@ -61,17 +56,11 @@ public class CrystallizerBlockEntity extends SyncedBlockEntity implements Essent
                 crystallizer.drawFromBehind(level, pos);
                 crystallizer.progress = 0;
             } else {
-                if (crystallizer.fuel <= 0) {
-                    crystallizer.fuel += AuraHandler.drainAvailable(level, pos, ModAspects.EARTH, DRAWS)
-                            * FUEL_A_POINT;
-                }
-                if (crystallizer.fuel > 0) {
-                    int step = Math.min(STEP, Math.min(Math.max(1, (WORK - crystallizer.progress) / STEP),
-                            crystallizer.fuel));
-                    crystallizer.fuel -= step;
-                    crystallizer.progress += step * STEP;
-                    crystallizer.setChanged();
-                }
+                // original: a slow crawl alone, hurried by earth from the vis net
+                int wanted = Math.min(20, Math.max(1, (WORK - crystallizer.progress) / 2));
+                crystallizer.progress += 1 + me.moonscenty.alchemia.aura.visnet.VisNet.drainVis(level, pos,
+                        ModAspects.EARTH, wanted) * 2;
+                crystallizer.setChanged();
             }
         }
         if (crystallizer.aspect != null && crystallizer.progress >= WORK) {
@@ -206,9 +195,6 @@ public class CrystallizerBlockEntity extends SyncedBlockEntity implements Essent
 
     @Override
     public void spill() {
-        if (level != null && !level.isClientSide && aspect != null) {
-            AuraHandler.add(level, worldPosition, ModAspects.TAINT, 1);
-        }
         aspect = null;
     }
 
@@ -216,7 +202,6 @@ public class CrystallizerBlockEntity extends SyncedBlockEntity implements Essent
     protected void loadAdditional(CompoundTag tag, HolderLookup.Provider registries) {
         super.loadAdditional(tag, registries);
         aspect = tag.contains("Aspect") ? ModAspects.byId(tag.getString("Aspect")) : null;
-        fuel = tag.getInt("fuel");
     }
 
     @Override
@@ -225,6 +210,5 @@ public class CrystallizerBlockEntity extends SyncedBlockEntity implements Essent
         if (aspect != null) {
             tag.putString("Aspect", aspect.value().id().toString());
         }
-        tag.putInt("fuel", fuel);
     }
 }

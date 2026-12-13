@@ -4,7 +4,6 @@ import java.util.List;
 
 import org.joml.Vector3f;
 
-import me.moonscenty.alchemia.aura.AuraHandler;
 import me.moonscenty.alchemia.block.LevitatorBlock;
 import me.moonscenty.alchemia.particle.SparkleOptions;
 import me.moonscenty.alchemia.registry.ModAspects;
@@ -22,9 +21,8 @@ import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 
 public class LevitatorBlockEntity extends SyncedBlockEntity {
-    // original's values; PER_POINT is hundredths of upkeep per point of aer
+    // TC4's lifter takes no vis
     private static final int[] RANGES = {4, 8, 16, 32};
-    private static final int PER_POINT = 1200;
     private static final double PUSH = 0.1;
     private static final double MOST = 0.35;
     private static final double HOLD_UP = 0.08;
@@ -33,7 +31,6 @@ public class LevitatorBlockEntity extends SyncedBlockEntity {
     private int range = 1;
     private int reach;
     private int feeling;
-    private int vis;
 
     public LevitatorBlockEntity(BlockPos pos, BlockState state) {
         super(ModBlockEntities.LEVITATOR.get(), pos, state);
@@ -43,13 +40,7 @@ public class LevitatorBlockEntity extends SyncedBlockEntity {
     public static void tick(Level level, BlockPos pos, BlockState state, LevitatorBlockEntity levitator) {
         Direction facing = state.getValue(LevitatorBlock.FACING);
         levitator.feel(level, facing);
-        if (!level.isClientSide && levitator.vis < 10) {
-            int drawn = AuraHandler.drainAvailable(level, pos, ModAspects.AIR, 1) * PER_POINT;
-            if (drawn > 0) {
-                levitator.given(drawn);
-            }
-        }
-        if (levitator.reach > 0 && levitator.vis > 0 && state.getValue(LevitatorBlock.ENABLED)) {
+        if (levitator.reach > 0 && state.getValue(LevitatorBlock.ENABLED)) {
             levitator.lift(level, facing);
         }
     }
@@ -79,7 +70,6 @@ public class LevitatorBlockEntity extends SyncedBlockEntity {
                 facing.getStepX() * reach, facing.getStepY() * reach, facing.getStepZ() * reach);
         List<Entity> found = level.getEntitiesOfClass(Entity.class, within,
                 entity -> entity instanceof ItemEntity || entity.isPushable());
-        int before = vis;
         for (Entity entity : found) {
             if (level.isClientSide) {
                 if (entity.isControlledByLocalInstance()) {
@@ -92,19 +82,8 @@ public class LevitatorBlockEntity extends SyncedBlockEntity {
                 entity.hasImpulse = true;
             }
             entity.resetFallDistance();
-            vis -= cost();
-            if (vis <= 0) {
-                vis = 0;
-                break;
-            }
         }
-        if (!level.isClientSide) {
-            if (before > 0 && vis == 0) {
-                changed();
-            } else if (vis != before) {
-                setChanged();
-            }
-        } else if (level.random.nextFloat() < 0.2F) {
+        if (level.isClientSide && level.random.nextFloat() < 0.2F) {
             drift(level, facing);
         }
     }
@@ -153,39 +132,19 @@ public class LevitatorBlockEntity extends SyncedBlockEntity {
         return RANGES[range];
     }
 
-    public int cost() {
-        return RANGES[range] * 2;
-    }
-
     public int reach() {
         return reach;
-    }
-
-    public int vis() {
-        return vis;
-    }
-
-    public void given(int hundredths) {
-        boolean was = vis > 0;
-        vis += hundredths;
-        if (was) {
-            setChanged();
-        } else {
-            changed();
-        }
     }
 
     @Override
     protected void loadAdditional(CompoundTag tag, HolderLookup.Provider registries) {
         super.loadAdditional(tag, registries);
         range = Math.floorMod(tag.getByte("range"), RANGES.length);
-        vis = tag.getInt("vis");
     }
 
     @Override
     protected void saveAdditional(CompoundTag tag, HolderLookup.Provider registries) {
         super.saveAdditional(tag, registries);
         tag.putByte("range", (byte) range);
-        tag.putInt("vis", vis);
     }
 }

@@ -7,7 +7,6 @@ import javax.annotation.Nullable;
 
 import me.moonscenty.alchemia.aspect.Aspect;
 import me.moonscenty.alchemia.aspect.AspectList;
-import me.moonscenty.alchemia.aura.AuraHandler;
 import me.moonscenty.alchemia.block.MirrorBlock;
 import me.moonscenty.alchemia.essentia.EssentiaHolder;
 import me.moonscenty.alchemia.essentia.EssentiaReach;
@@ -37,8 +36,6 @@ public class MirrorBlockEntity extends SyncedBlockEntity implements EssentiaHold
     private static final int RETRIES_FIRST = 40;
     private static final int RETRIES_AT_MOST = 600;
     private static final int RETRIES_LATER_BY = 20;
-    private static final int ITEMS_A_FLUX = 128;
-    private static final int ESSENTIA_A_FLUX = 64;
     private static final int SETTLES_EVERY = 100;
     private static final int REACHES = 8;
     public static final int SWIRL = 1;
@@ -95,6 +92,16 @@ public class MirrorBlockEntity extends SyncedBlockEntity implements EssentiaHold
         return linked && partner != null && partner.linked && here().equals(partner.link);
     }
 
+    private void calm(int by) {
+        instability = Math.max(0, instability - by);
+        setChanged();
+        MirrorBlockEntity partner = partner();
+        if (partner != null) {
+            partner.instability = Math.max(0, partner.instability - by);
+            partner.setChanged();
+        }
+    }
+
     public void remember(GlobalPos partner) {
         link = partner;
         restore();
@@ -129,14 +136,16 @@ public class MirrorBlockEntity extends SyncedBlockEntity implements EssentiaHold
         if (!mirror.essentia()) {
             mirror.eject((ServerLevel) level);
         }
-        int each = mirror.essentia() ? ESSENTIA_A_FLUX : ITEMS_A_FLUX;
-        if (mirror.instability > each) {
-            AuraHandler.add(level, pos, ModAspects.TAINT, 1);
-            mirror.instability -= each;
-            mirror.setChanged();
-        }
         if (mirror.instability > 0 && mirror.count % SETTLES_EVERY == 0) {
             mirror.instability--;
+        }
+        // original checkInstability: order from the vis net calms both ends
+        if (mirror.instability > 0) {
+            int calmed = me.moonscenty.alchemia.aura.visnet.VisNet.drainVis(level, pos, ModAspects.ORDER,
+                    Math.min(mirror.instability, 1));
+            if (calmed > 0) {
+                mirror.calm(calmed);
+            }
         }
         if (mirror.count % mirror.retryEvery == 0) {
             if (!mirror.paired()) {

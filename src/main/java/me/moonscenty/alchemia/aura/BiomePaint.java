@@ -86,4 +86,28 @@ public final class BiomePaint {
         }
         return true;
     }
+
+    // while a chunk is still being made; nothing to tell players yet
+    public static void paintGenerating(net.minecraft.world.level.WorldGenLevel level, BlockPos at, Holder<Biome> biome) {
+        var chunk = level.getChunk(at);
+        int index = chunk.getSectionIndex(at.getY());
+        if (index < 0 || index >= chunk.getSections().length) {
+            return;
+        }
+        LevelChunkSection section = chunk.getSection(index);
+        int wantX = QuartPos.fromBlock(at.getX());
+        int wantY = QuartPos.fromBlock(at.getY());
+        int wantZ = QuartPos.fromBlock(at.getZ());
+        if (section.getNoiseBiome(wantX & 3, wantY & 3, wantZ & 3).value() == biome.value()) {
+            return;
+        }
+        BiomeResolver resolver = (x, y, z, sampler) -> x == wantX && y == wantY && z == wantZ
+                ? biome
+                : section.getNoiseBiome(x & 3, y & 3, z & 3);
+        section.fillBiomesFromNoise(resolver, level.getLevel().getChunkSource().randomState().sampler(),
+                QuartPos.fromBlock(chunk.getPos().getMinBlockX()),
+                QuartPos.fromBlock(chunk.getSectionYFromSectionIndex(index) << 4),
+                QuartPos.fromBlock(chunk.getPos().getMinBlockZ()));
+        chunk.setUnsaved(true);
+    }
 }

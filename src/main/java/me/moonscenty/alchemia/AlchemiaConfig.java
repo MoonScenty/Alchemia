@@ -6,14 +6,8 @@ public class AlchemiaConfig {
     private static final ModConfigSpec.Builder COMMON_BUILDER = new ModConfigSpec.Builder();
 
     public static final ModConfigSpec.BooleanValue TAINT_SPREADS = COMMON_BUILDER
-            .comment("Whether taint creeps across the land and flux events happen at all.",
-                    "Turn this off for a quieter world where flux only sits in the aura.")
+            .comment("Whether taint creeps across tainted land and the land itself spreads.")
             .define("taintSpreads", true);
-
-    public static final ModConfigSpec.DoubleValue TAINT_SPREAD_COST = COMMON_BUILDER
-            .comment("How often a step of taint spreading takes a point of flux out of the aura, from 0 to 1.",
-                    "Higher means taint burns itself out sooner.")
-            .defineInRange("taintSpreadCost", 0.05, 0.0, 1.0);
 
     public static final ModConfigSpec.BooleanValue CHAMPION_MOBS = COMMON_BUILDER
             .comment("Whether monsters are sometimes champions: stronger, named, and with a gift of their own.",

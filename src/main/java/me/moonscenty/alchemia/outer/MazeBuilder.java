@@ -4,8 +4,8 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Random;
 
-import me.moonscenty.alchemia.aura.AuraGeneration;
-import me.moonscenty.alchemia.aura.AuraHandler;
+import me.moonscenty.alchemia.aura.BiomePaint;
+import me.moonscenty.alchemia.worldgen.ModBiomes;
 import me.moonscenty.alchemia.block.CrystalBlock;
 import me.moonscenty.alchemia.block.CrystalType;
 import me.moonscenty.alchemia.block.LootBlock;
@@ -14,7 +14,6 @@ import me.moonscenty.alchemia.block.eldritch.CrabSpawnerBlockEntity;
 import me.moonscenty.alchemia.block.eldritch.EldritchLockBlockEntity;
 import me.moonscenty.alchemia.entity.Champions;
 import me.moonscenty.alchemia.entity.EldritchGuardian;
-import me.moonscenty.alchemia.registry.ModAspects;
 import me.moonscenty.alchemia.registry.ModBlocks;
 import me.moonscenty.alchemia.registry.ModEntities;
 import me.moonscenty.alchemia.registry.ModItems;
@@ -700,7 +699,16 @@ public final class MazeBuilder {
                     }
                 }
             }
-            AuraHandler.add(level, new BlockPos(x + 8, y + 4, z + 8), ModAspects.TAINT, AuraGeneration.BASE * 5);
+            // original: the room goes over to tainted land
+            BiomePaint.named(level.getLevel(), ModBiomes.TAINTED_LAND).ifPresent(tainted -> {
+                for (int w = -4; w <= 4; w++) {
+                    for (int h = -3; h <= 3; h++) {
+                        for (int j = -4; j <= 4; j++) {
+                            BiomePaint.paintGenerating(level, new BlockPos(x + 8 + w, y + 4 + h, z + 8 + j), tainted);
+                        }
+                    }
+                }
+            });
         }
         if (cell.feature == Cell.WEBBED) {
             for (int w = -3; w <= 3; w++) {

@@ -1,13 +1,8 @@
 package me.moonscenty.alchemia.gametest;
 
 import me.moonscenty.alchemia.Alchemia;
-import me.moonscenty.alchemia.aspect.AspectList;
-import me.moonscenty.alchemia.aura.AuraChunk;
-import me.moonscenty.alchemia.aura.AuraGeneration;
-import me.moonscenty.alchemia.aura.ModAuraAttachment;
 import me.moonscenty.alchemia.block.taint.TaintFibreBlock;
 import me.moonscenty.alchemia.block.taint.TaintSpread;
-import me.moonscenty.alchemia.registry.ModAspects;
 import me.moonscenty.alchemia.registry.ModBlocks;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -25,18 +20,6 @@ import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 public class TaintTests {
     private static final String TEMPLATE = "empty_32x40x32";
     private static final BlockPos HERE = new BlockPos(8, 4, 8);
-    private static final int BASE = AuraGeneration.BASE;
-
-    // fill all nine chunks: the structure may place the test spot in a neighbouring chunk
-    private static void flux(GameTestHelper helper, int amount) {
-        BlockPos middle = helper.absolutePos(HERE);
-        for (int east = -16; east <= 16; east += 16) {
-            for (int south = -16; south <= 16; south += 16) {
-                helper.getLevel().getChunkAt(middle.offset(east, 0, south)).setData(ModAuraAttachment.AURA,
-                        new AuraChunk(BASE, AspectList.EMPTY.add(ModAspects.TAINT, amount)));
-            }
-        }
-    }
 
     private static void spreadHard(GameTestHelper helper, BlockPos from, long seed) {
         RandomSource random = RandomSource.create(seed);
@@ -47,7 +30,7 @@ public class TaintTests {
 
     @GameTest(template = TEMPLATE)
     public static void hemmedDirtTurnsToTaintedSoil(GameTestHelper helper) {
-        flux(helper, BASE);
+        TaintLand.paint(helper, HERE);
         helper.setBlock(HERE, Blocks.DIRT);
         for (Direction side : Direction.Plane.HORIZONTAL) {
             helper.setBlock(HERE.relative(side), ModBlocks.TAINT_SOIL.get());
@@ -61,7 +44,7 @@ public class TaintTests {
 
     @GameTest(template = TEMPLATE)
     public static void obsidianIsBeyondTheTaint(GameTestHelper helper) {
-        flux(helper, BASE);
+        TaintLand.paint(helper, HERE);
         helper.setBlock(HERE, Blocks.OBSIDIAN);
         for (Direction side : Direction.values()) {
             helper.setBlock(HERE.relative(side), ModBlocks.TAINT_SOIL.get());
@@ -74,7 +57,7 @@ public class TaintTests {
 
     @GameTest(template = TEMPLATE)
     public static void fibresTakeHoldOnOpenGround(GameTestHelper helper) {
-        flux(helper, BASE);
+        TaintLand.paint(helper, HERE);
         helper.setBlock(HERE, ModBlocks.TAINT_SOIL.get());
         helper.setBlock(HERE.east(), Blocks.STONE);
         BlockPos onto = HERE.east().above();
@@ -91,8 +74,7 @@ public class TaintTests {
     }
 
     @GameTest(template = TEMPLATE)
-    public static void nothingSpreadsWithoutFlux(GameTestHelper helper) {
-        flux(helper, 0);
+    public static void nothingSpreadsOutsideTaintedLand(GameTestHelper helper) {
         helper.setBlock(HERE, ModBlocks.TAINT_SOIL.get());
         helper.setBlock(HERE.east(), Blocks.STONE);
 
@@ -103,7 +85,6 @@ public class TaintTests {
 
     @GameTest(template = TEMPLATE)
     public static void starvedSoilTurnsBackToDirt(GameTestHelper helper) {
-        flux(helper, 0);
         helper.setBlock(HERE, ModBlocks.TAINT_SOIL.get());
 
         RandomSource random = RandomSource.create(5L);
@@ -116,7 +97,7 @@ public class TaintTests {
 
     @GameTest(template = TEMPLATE)
     public static void fibresWitherOnceTheGroundUnderThemHasTurned(GameTestHelper helper) {
-        flux(helper, BASE);
+        TaintLand.paint(helper, HERE);
         // find a spot whose fibres grow nothing
         BlockPos spot = null;
         for (int x = 2; x < 30 && spot == null; x++) {

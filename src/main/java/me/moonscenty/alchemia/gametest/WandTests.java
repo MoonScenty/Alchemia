@@ -3,7 +3,6 @@ package me.moonscenty.alchemia.gametest;
 import me.moonscenty.alchemia.Alchemia;
 import io.netty.buffer.Unpooled;
 import me.moonscenty.alchemia.aspect.AspectList;
-import me.moonscenty.alchemia.aura.AuraHandler;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -29,7 +28,6 @@ import me.moonscenty.alchemia.registry.ModDataComponents;
 import me.moonscenty.alchemia.registry.ModWandParts;
 import me.moonscenty.alchemia.wand.WandCap;
 import me.moonscenty.alchemia.wand.WandRod;
-import net.minecraft.core.BlockPos;
 import net.minecraft.core.Holder;
 import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.network.RegistryFriendlyByteBuf;
@@ -75,20 +73,6 @@ public class WandTests {
         ((WandItem) thaumium.getItem()).take(thaumium, price, null, me.moonscenty.alchemia.item.VisHolder.Spending.WORKING);
         helper.assertValueEqual(((WandItem) thaumium.getItem()).held(thaumium, ModAspects.FIRE),
                 10, "the tenth it saved is still in the wand");
-        helper.succeed();
-    }
-
-    @GameTest(template = TEMPLATE)
-    public static void itDrawsFromTheAura(GameTestHelper helper) {
-        BlockPos where = helper.absolutePos(new BlockPos(2, 1, 2));
-        AuraHandler.add(helper.getLevel(), where, ModAspects.FIRE, 50);
-        int before = AuraHandler.get(helper.getLevel(), where, ModAspects.FIRE);
-        helper.assertTrue(before >= 50, "the test chunk was given fire to draw on");
-
-        int drawn = AuraHandler.drainAvailable(helper.getLevel(), where, ModAspects.FIRE, 10);
-        helper.assertTrue(drawn > 0, "there was fire to be had");
-        helper.assertValueEqual(AuraHandler.get(helper.getLevel(), where, ModAspects.FIRE),
-                before - drawn, "what the wand took is what the chunk lost");
         helper.succeed();
     }
 

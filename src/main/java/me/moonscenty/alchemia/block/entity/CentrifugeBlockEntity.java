@@ -6,7 +6,6 @@ import javax.annotation.Nullable;
 
 import me.moonscenty.alchemia.aspect.Aspect;
 import me.moonscenty.alchemia.aspect.AspectList;
-import me.moonscenty.alchemia.aura.AuraHandler;
 import me.moonscenty.alchemia.essentia.EssentiaHolder;
 import me.moonscenty.alchemia.registry.ModAspects;
 import me.moonscenty.alchemia.registry.ModBlockEntities;
@@ -139,9 +138,6 @@ public class CentrifugeBlockEntity extends SyncedBlockEntity implements Essentia
     // the point still spinning is lost, not spilled
     @Override
     public void spill() {
-        if (level != null && !level.isClientSide && out != null) {
-            AuraHandler.add(level, worldPosition, ModAspects.TAINT, 1);
-        }
         out = null;
         in = null;
     }

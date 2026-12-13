@@ -198,16 +198,12 @@ public class DistilleryTests {
         for (int one = 0; one < 5; one++) {
             alembic.accept(ModAspects.WATER);
         }
-        net.minecraft.core.BlockPos here = helper.absolutePos(START);
-        int before = me.moonscenty.alchemia.aura.AuraHandler.get(helper.getLevel(), here, ModAspects.TAINT);
         net.minecraft.world.entity.player.Player player = helper.makeMockPlayer(net.minecraft.world.level.GameType.SURVIVAL);
         helper.useBlock(START, player);
         helper.assertValueEqual(alembic.amount(), 5, "a plain click only reads it");
         player.setShiftKeyDown(true);
         helper.useBlock(START, player);
         helper.assertTrue(alembic.isEmpty(), "crouching tips it out");
-        helper.assertValueEqual(me.moonscenty.alchemia.aura.AuraHandler.get(helper.getLevel(), here, ModAspects.TAINT),
-                before + 5, "into the air as flux");
         helper.succeed();
     }
 }

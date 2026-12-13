@@ -1,13 +1,7 @@
 package me.moonscenty.alchemia.gametest;
 
 import me.moonscenty.alchemia.Alchemia;
-import me.moonscenty.alchemia.aspect.AspectList;
-import me.moonscenty.alchemia.aura.AuraChunk;
-import me.moonscenty.alchemia.aura.AuraGeneration;
-import me.moonscenty.alchemia.aura.AuraHandler;
-import me.moonscenty.alchemia.aura.ModAuraAttachment;
 import me.moonscenty.alchemia.block.taint.FluxGooBlock;
-import me.moonscenty.alchemia.registry.ModAspects;
 import me.moonscenty.alchemia.registry.ModBlocks;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -24,16 +18,6 @@ import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 public class FluxGooTests {
     private static final String TEMPLATE = "empty_32x40x32";
     private static final BlockPos HERE = new BlockPos(8, 6, 8);
-    private static final int BASE = AuraGeneration.BASE;
-
-    private static void flux(GameTestHelper helper, int amount) {
-        helper.getLevel().getChunkAt(helper.absolutePos(HERE)).setData(ModAuraAttachment.AURA,
-                new AuraChunk(BASE, AspectList.EMPTY.add(ModAspects.TAINT, amount)));
-    }
-
-    private static int fluxLeft(GameTestHelper helper) {
-        return AuraHandler.get(helper.getLevel(), helper.absolutePos(HERE), ModAspects.TAINT);
-    }
 
     private static BlockState goo(int depth) {
         return FluxGooBlock.of(ModBlocks.FLUX_GOO.get(), depth);
@@ -97,20 +81,31 @@ public class FluxGooTests {
     }
 
     @GameTest(template = TEMPLATE)
-    public static void aFilmOfGooDriesIntoFluxOrFibres(GameTestHelper helper) {
-        flux(helper, 0);
+    public static void aFilmOfGooDriesAway(GameTestHelper helper) {
         helper.setBlock(HERE.below(), Blocks.STONE);
         helper.setBlock(HERE, goo(0));
 
         RandomSource random = RandomSource.create(2L);
-        for (int i = 0; i < 100 && helper.getBlockState(HERE).is(ModBlocks.FLUX_GOO.get()); i++) {
+        for (int i = 0; i < 1000 && helper.getBlockState(HERE).is(ModBlocks.FLUX_GOO.get()); i++) {
             helper.getBlockState(HERE).randomTick(helper.getLevel(), helper.absolutePos(HERE), random);
         }
-        BlockState left = helper.getBlockState(HERE);
-        boolean fibres = left.is(ModBlocks.TAINT_FIBRE.get());
-        helper.assertTrue(fibres || left.isAir(), "the film should have dried to fibres or nothing, is " + left);
-        helper.assertTrue(fibres || fluxLeft(helper) > 0, "and if to nothing, its flux should be in the air");
+        helper.assertBlockPresent(Blocks.AIR, HERE);
         helper.succeed();
     }
 
+    @GameTest(template = TEMPLATE)
+    public static void thinGooBreathesOutGas(GameTestHelper helper) {
+        helper.setBlock(HERE.below(), Blocks.STONE);
+        RandomSource random = RandomSource.create(3L);
+        for (int i = 0; i < 5000 && !helper.getBlockState(HERE.above()).is(ModBlocks.FLUX_GAS.get()); i++) {
+            BlockState there = helper.getBlockState(HERE);
+            if (!there.is(ModBlocks.FLUX_GOO.get()) || there.getValue(FluxGooBlock.LEVEL) != 1) {
+                helper.setBlock(HERE, goo(1));
+            }
+            helper.getBlockState(HERE).randomTick(helper.getLevel(), helper.absolutePos(HERE), random);
+        }
+        helper.assertBlockPresent(ModBlocks.FLUX_GAS.get(), HERE.above());
+        helper.assertTrue(helper.getBlockState(HERE).getValue(FluxGooBlock.LEVEL) == 0, "as it thins");
+        helper.succeed();
+    }
 }

@@ -1345,7 +1345,7 @@ python tools/remap_tiny.py legacymappings/mappings tc4/decompiled/thaumcraft tc4
       - 완료 알림은 원본 전용 그림 대신 바닐라 발전과제 알림 틀을 쓴다.
       - 상을 가리킬 때 원본이 아이콘 뒤에 깔던 빛 그림은 그리지 않는다.
   - [x] **2차 대조 5-10 세계와 오라** (2026-11-10). 자세한 값은 대조 문서의 "고친 것".
-    - 청크 오라의 바이옴 값은 `AuraGeneration.strength`·`leaning`이 `BiomeLeanings` 표에서 바로 셈한다. 바이옴 데이터 맵(`alchemia:aura`)은 데이터팩이 한 바이옴을 직접 정할 때만 쓴다(생성 파일은 지웠다).
+    - ~~청크 오라의 바이옴 값은 `AuraGeneration.strength`·`leaning`이 `BiomeLeanings` 표에서 바로 셈한다.~~ 청크 오라는 지웠다(2026-12-13). `BiomeLeanings`는 노드와 결정 생성에 쓴다.
     - 언덕 상자의 두 번째 전리품은 상자를 놓을 때 바로 채우고, 첫 번째는 바닐라처럼 열 때 채운다.
     - 원본과 다른 점: 원본 설정의 특수 노드 확률과 오염 노드 생성 끄기는 옮기지 않았다. 이미 만들어진 청크의 오라는 바뀌지 않는다.
   - [x] **2차 대조 5-11 HUD와 화면** (2026-11-10). 자세한 값은 대조 문서의 "고친 것".
@@ -1427,7 +1427,7 @@ python tools/remap_tiny.py legacymappings/mappings tc4/decompiled/thaumcraft tc4
   - [x] 그 밖의 TC5 것: Fancy Amulet/Belt/Ring, Verdant Heart Band, 포커스 Builder·Grappler·Vis Shard와 그 발사체·업그레이드(Persistent, Sticky), Morphic Resonator, Mutton/Rabbit Nugget, Lesser Crimson Portal(월드 생성·뒤틀림 사건·Outer Lands 방), 결정 재배(Crystal Farmer).
   - 남긴 것 중 TC5 재료를 쓰던 레시피는 TC4 재료로 바꿨다: Focal Manipulator, Levitator, Arcane Ear, Spa, Essentia Smelter, Arcane Bore와 받침, Centrifuge, Crystallizer, Alembic, Void Robes, Fortress Ring, Thaumostatic Harness, Sanity Checker, Goggles, Arcane Pedestal, Mnemonic Matrix(Zombie Brain). Mundane Amulet/Ring/Belt는 TC4 재료(금)로 둔다. 상 비용은 아직 TC5 값이다.
   - 걷어내며 빈 TC4 자리(2단계에서 채운다): Focus of Warding, 구리·은 완드 마개, Shard 여섯으로 Crystal Cluster 만드는 레시피(연구 ORE), Advanced Alchemical Furnace(연구 ADVALCHEMYFURNACE — 그때까지 Advanced Alchemical Construct는 레시피가 없다), Node in a Jar(연구 NODEPRESERVE — 그때까지 Node Stabilizer는 부모가 없다), 뒤틀림 사건 81~84의 연구 주기, Outer Lands 미로(지금은 TC5식 방 배치에서 TC5 것만 뺐다).
-  - TC4에 있지만 TC5 방식으로 짜여 있어 지우지 않고 TC4 방식으로 바꿀 체계(2단계): 청크 오라의 비스·플럭스(TC4는 노드에서만 비스를 얻는다).
+  - ~~TC4에 있지만 TC5 방식으로 짜여 있어 지우지 않고 TC4 방식으로 바꿀 체계(2단계): 청크 오라의 비스·플럭스.~~ → "청크 오라 걷어내기"로 지웠다.
   - 원본 둘 다에 없는 1.21용 적응은 그대로 두고 따로 정한다: 심층암 광석, Raw Cinnabar, Node Placer.
 - [x] **상 목록을 TC4로** (2026-12-13)
   - 상은 TC4 `Aspect` 48종(원소 6, 복합 42)을 같은 순서·색·조합·섞기로 둔다. TC5 `aversio`·`praemunio`·`desiderium`은 지웠고, `vitium`은 TC4 이름대로 Taint(상수 `TAINT`)다. 이름은 TC4 `en_US.lang`, 그림은 TC4 jar의 `textures/aspects`.
@@ -1471,7 +1471,18 @@ python tools/remap_tiny.py legacymappings/mappings tc4/decompiled/thaumcraft tc4
   - 끌어쓸 때 노드에서 끌어쓰는 쪽으로 반짝이가 날아간다(같은 자리 0.5~0.6초에 한 번). 중계기 사이 빔은 평소 흐리고(고글이면 진함) 흐를 때 그 상 색으로 번쩍인다.
   - 플럭스 기체: 위로 오르는 유한 기체(12틱마다). 닿으면 1/10로 Flux Flu(1200틱) 또는 멀미를 주고 한 칸 줄어든다.
   - 연구 `vis_power`·`vis_charge_relay`와 레시피(Node Transducer·Vis Relay ×2·Vis Charge Relay)는 TC4 값 그대로다.
-  - 아직 없는 것: 비스 망에서 끌어쓰는 장치(다음 몫 "청크 오라 걷어내기"에서 Infernal Furnace·Arcane Bore·Crystallizer·Focal Manipulator·Mirror를 옮긴다), Amulet of Vis의 중계기 충전, Flux Scrubber, Advanced Alchemical Furnace. Vis Exhaustion은 지금 TC5 이름인 Flux Flu로 둔다.
+  - 아직 없는 것: Flux Scrubber, Advanced Alchemical Furnace. Vis Exhaustion은 지금 TC5 이름인 Flux Flu로 둔다.
+- [x] **청크 오라 걷어내기** (2026-12-13)
+  - TC5 청크 오라(`AuraChunk`·`AuraHandler`·`AuraTicker`·`AuraGeneration`·바이옴 데이터 맵 `alchemia:aura`·`ShardTuning`)를 지웠다. 비스는 노드와 비스 망에서만, 플럭스는 플럭스 구스·기체 블록으로만 있다.
+  - 비스 망에서 끄는 장치(센티비스, TC4 값): Infernal Furnace(불 5, 한 점이 한 번 빠르게), Arcane Bore(엔트로피 100을 5로 나눠 빠르기에, 모자라면 받침의 에센시아 한 점이 20), Crystallizer(5틱마다 1 + 흙 최대 20×2), Focal Manipulator(5틱마다 상마다 100까지; 값은 200×2^(단계−1), 단계×8 레벨), Mirror(흔들림이 있으면 질서 1로 양쪽을 1씩 가라앉힘). Levitator는 TC4처럼 아무것도 쓰지 않는다.
+  - 플럭스: Crucible은 넘치면 5틱마다 한 점, 끓어 날아가는 복합 상은 부분 상 하나로 풀리고 원초 상은 TC4 `spill`(1/4로 위에 구스나 기체, 차 있으면 한 단계 더, 막혔으면 둘레 빈칸)로 나간다. 깨지면 남은 양의 절반만큼 `spill`. 주입 사고의 플럭스는 받침대 위 가득 찬 구스·기체다. Alembic·Buffer Tube·Centrifuge·Jar·Essentia Smelter·Mirror·Infernal Furnace가 오라에 흘리던 플럭스는 TC4처럼 그냥 없어진다.
+  - Flux Goo는 TC4 `updateTick`대로: 2~5단은 1/25로 슬라임(작음), 6단 이상은 1/25로 슬라임(큼) 아니면 1/50로 오염 땅과 섬유가 되고, 그 밖엔 1/30로 한 단계 줄며 반은 위에 기체를 낸다.
+  - 오염은 오염 땅 바이옴 안에서만 자라고 번진다(오라 플럭스 조건을 대신함). 바깥의 섬유는 시들고, 껍질은 1/20로 구스, 흙은 1/10로 흙이 된다. 땅은 TC4 `taintBiomeSpread`대로 1/1000로, 둘 이상의 오염 블록에 붙은 자리 곁으로 번진다(우리 바이옴 칸은 4블록이라 한 칸 옆). 오염이 죽어도 땅은 되돌리지 않는다. 섬유 덩어리를 깨도 플럭스는 없다. Outer Lands 미로의 오염 방은 TC4처럼 땅을 오염 땅으로 칠한다.
+  - 재충전 받침대: TC4 `TileWandPedestal`대로 5틱마다 ±8 안의 오라 노드에서 한 점씩(노드마다 1을 남김, 쇠 마개·나무 막대는 0) 지팡이나 비스 부적에 채운다.
+  - 비스 부적: TC4 `ItemAmuletVis`대로 제 안에 비스를 담는다(비스 돌 25, 비스 저장 부적 250). 5틱마다 손에 든 지팡이에 상마다 5센티비스를 붓고, 가까운 비스 중계기(26칸 안)에서 상마다 5센티비스씩 찬다.
+  - Repair·룬 보호막: TC4 `consumeVisFromInventory`대로 착용한 비스 부적(전부 아니면 없음) 다음 인벤토리 끝에서부터 완드에서 치른다. Repair 값은 상마다 √(원초 양×2)×단계 센티비스, 2초마다. Arcane Bore의 곡괭이는 같은 값을 비스 망에서 모아 고친다. 룬 보호막은 공기·흙 50씩.
+  - 지웠다: 타우모미터의 오라 읽기(TC4에 없음), 오라 명령, 결정 재배와 `crystal_farmer` 우클릭(TC4 결정은 자라지 않는다), 공허 마개의 충전 덤(TC4 공허 마개는 할인 0.8뿐).
+  - 아직: Thaumostatic Harness의 연료는 TC4처럼 넣어 둔 단지의 포텐시아로 옮긴다(다음 몫).
 - [ ] **2단계: 빈 것 채우기**
   - TC5 JSON 블록 모양을 쓰던 블록(Research Table, Arcane Workbench, Crucible, 받침대, 양초, 램프, Arcane Ear, Focal Manipulator, Infernal Furnace, Mnemonic Matrix, 탁자 등): TC4 렌더러·블록 그림(`lamp_side/top`, `arcaneear*`, `crucible1~6`, `pipe_*`, `pedestal_*`, `metalbase` …)을 보고 우리 JSON을 새로 짓는다.
   - TC4가 코드로 그리던 것: 밸브 고리(밸브 그림을 두께 있게, 지금은 막대만 그린다), Research Table 몸체(TC4는 두 칸짜리라 지금은 잉크병·두루마리만), 완드·지팡이·관·결정 메시.

@@ -5,7 +5,6 @@ import me.moonscenty.alchemia.aspect.AspectList;
 import me.moonscenty.alchemia.aspect.Aspects;
 import me.moonscenty.alchemia.block.EssentiaSmelterBlock;
 import me.moonscenty.alchemia.essentia.EssentiaHolder;
-import me.moonscenty.alchemia.aura.AuraHandler;
 import me.moonscenty.alchemia.registry.ModAspects;
 import me.moonscenty.alchemia.menu.EssentiaSmelterMenu;
 import me.moonscenty.alchemia.registry.ModBlockEntities;
@@ -212,9 +211,6 @@ public class EssentiaSmelterBlockEntity extends SyncedBlockEntity implements Wor
                 }
             }
         }
-        if (lost > 0) {
-            AuraHandler.add(level, worldPosition, ModAspects.TAINT, lost);
-        }
         return kept;
     }
 
@@ -237,9 +233,6 @@ public class EssentiaSmelterBlockEntity extends SyncedBlockEntity implements Wor
     }
 
     public void spill() {
-        if (level != null && !level.isClientSide && !held.isEmpty()) {
-            AuraHandler.add(level, worldPosition, ModAspects.TAINT, held.total());
-        }
         held = AspectList.EMPTY;
     }
 

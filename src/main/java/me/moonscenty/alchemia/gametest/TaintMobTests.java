@@ -1,15 +1,10 @@
 package me.moonscenty.alchemia.gametest;
 
 import me.moonscenty.alchemia.Alchemia;
-import me.moonscenty.alchemia.aspect.AspectList;
-import me.moonscenty.alchemia.aura.AuraChunk;
-import me.moonscenty.alchemia.aura.AuraGeneration;
-import me.moonscenty.alchemia.aura.ModAuraAttachment;
 import me.moonscenty.alchemia.entity.TaintCrawler;
 import me.moonscenty.alchemia.entity.TaintSwarm;
 import me.moonscenty.alchemia.entity.Taintacle;
 import me.moonscenty.alchemia.entity.TaintacleTiny;
-import me.moonscenty.alchemia.registry.ModAspects;
 import me.moonscenty.alchemia.registry.ModBlocks;
 import me.moonscenty.alchemia.registry.ModEntities;
 import net.minecraft.core.BlockPos;
@@ -32,11 +27,6 @@ public class TaintMobTests {
         for (BlockPos at : over) {
             helper.setBlock(at.below(), block);
         }
-    }
-
-    private static void flux(GameTestHelper helper, BlockPos at, int flux) {
-        helper.getLevel().getChunkAt(helper.absolutePos(at)).setData(ModAuraAttachment.AURA,
-                new AuraChunk(AuraGeneration.BASE, AspectList.EMPTY.add(ModAspects.TAINT, flux)));
     }
 
     @GameTest(template = TEMPLATE)

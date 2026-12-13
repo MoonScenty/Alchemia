@@ -140,20 +140,8 @@ public class TaintFibreBlock extends Block implements Tainted {
             die(level, pos, state);
         } else if (TaintSpread.starved(level, pos)) {
             die(level, pos, state);
-            TaintSpread.heal(level, pos, random, 25);
         } else {
             TaintSpread.spread(level, pos, random);
-        }
-    }
-
-    // the original's: a broken lump lets out three to five flux
-    @Override
-    protected void spawnAfterBreak(BlockState state, ServerLevel level, BlockPos pos,
-            net.minecraft.world.item.ItemStack tool, boolean dropExperience) {
-        super.spawnAfterBreak(state, level, pos, tool, dropExperience);
-        if (state.getValue(GROWTH) == LUMP) {
-            me.moonscenty.alchemia.aura.AuraHandler.add(level, pos, me.moonscenty.alchemia.registry.ModAspects.TAINT,
-                    3 + level.random.nextInt(3));
         }
     }
 

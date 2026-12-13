@@ -2,12 +2,10 @@ package me.moonscenty.alchemia.block.entity;
 
 import java.util.List;
 
-import me.moonscenty.alchemia.aura.AuraHandler;
 import me.moonscenty.alchemia.network.BlockArc;
 import me.moonscenty.alchemia.player.WarpData;
 import me.moonscenty.alchemia.player.WarpHandler;
 import me.moonscenty.alchemia.player.effect.ModEffects;
-import me.moonscenty.alchemia.registry.ModAspects;
 import me.moonscenty.alchemia.registry.ModSounds;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
@@ -82,12 +80,18 @@ public final class InfusionMishaps {
             if (!how.gone) {
                 Containers.dropItemStack(level, at.getX(), at.getY() + 1, at.getZ(), thrown);
             }
+            // original: a full block of flux goo or gas over the stand
             if (how.splash) {
+                level.setBlock(at.above(), me.moonscenty.alchemia.block.taint.FluxGooBlock.of(
+                        me.moonscenty.alchemia.registry.ModBlocks.FLUX_GOO.get(),
+                        me.moonscenty.alchemia.block.taint.FluxGooBlock.FULL), net.minecraft.world.level.block.Block.UPDATE_ALL);
                 level.playSound(null, at, SoundEvents.GENERIC_SWIM, SoundSource.BLOCKS, 0.3F, 1.0F);
             }
             if (how.flux) {
-                int flux = 5 + level.random.nextInt(5);
-                AuraHandler.add(level, at, ModAspects.TAINT, flux);
+                level.setBlock(at.above(), me.moonscenty.alchemia.block.taint.FluxGasBlock.of(
+                        me.moonscenty.alchemia.registry.ModBlocks.FLUX_GAS.get(),
+                        me.moonscenty.alchemia.block.taint.FluxGasBlock.FULL), net.minecraft.world.level.block.Block.UPDATE_ALL);
+                level.playSound(null, at, SoundEvents.FIRE_EXTINGUISH, SoundSource.BLOCKS, 0.3F, 1.0F);
             }
             if (how.bang) {
                 level.explode(null, at.getX() + 0.5, at.getY() + 0.5, at.getZ() + 0.5, 1.0F,

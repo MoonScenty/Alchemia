@@ -7,8 +7,6 @@ import java.util.Set;
 import me.moonscenty.alchemia.Alchemia;
 import me.moonscenty.alchemia.aspect.Aspect;
 import me.moonscenty.alchemia.aspect.AspectList;
-import me.moonscenty.alchemia.aura.AuraGeneration;
-import me.moonscenty.alchemia.aura.AuraHandler;
 import me.moonscenty.alchemia.block.entity.FocalManipulatorBlockEntity;
 import me.moonscenty.alchemia.item.VisHolder;
 import me.moonscenty.alchemia.item.WandItem;
@@ -26,7 +24,6 @@ import net.minecraft.core.Direction;
 import net.minecraft.core.Holder;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
-import net.minecraft.util.RandomSource;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
@@ -99,8 +96,9 @@ public class FocusUpgradeTests {
         for (Holder<Aspect> aspect : third.sortedByName()) {
             helper.assertTrue(aspect.value().isPrimal(), "a bill is paid in primals: " + aspect.value().tag());
         }
-        helper.assertValueEqual(FocusUpgrades.levels(1), 6, "the first rank is six levels");
-        helper.assertValueEqual(FocusUpgrades.levels(5), 30, "and the fifth is thirty");
+        helper.assertValueEqual(FocusUpgrades.levels(1), 8, "the first rank is eight levels");
+        helper.assertValueEqual(FocusUpgrades.levels(5), 40, "and the fifth is forty");
+        helper.assertValueEqual(third.total(), first.total() * 4, "each rank doubles the vis");
         helper.succeed();
     }
 
@@ -219,15 +217,11 @@ public class FocusUpgradeTests {
         helper.succeed();
     }
 
-    // aura topped up: a rank costs more than a chunk holds
+    // a bright node on the vis net beside it
     private static FocalManipulatorBlockEntity bench(GameTestHelper helper, BlockPos at) {
         helper.setBlock(at, ModBlocks.FOCAL_MANIPULATOR.get());
-        BlockPos here = helper.absolutePos(at);
-        AuraGeneration.ensure(helper.getLevel(), helper.getLevel().getChunkAt(here), RandomSource.create(11L));
-        for (Holder<Aspect> primal : ModAspects.primals()) {
-            AuraHandler.add(helper.getLevel(), here, primal, 2000);
-        }
-        return (FocalManipulatorBlockEntity) helper.getLevel().getBlockEntity(here);
+        VisSource.place(helper, at.offset(3, 0, 0), 10000);
+        return (FocalManipulatorBlockEntity) helper.getLevel().getBlockEntity(helper.absolutePos(at));
     }
 
     private static ItemStack wand(String kind, FocusUpgrade... worked) {

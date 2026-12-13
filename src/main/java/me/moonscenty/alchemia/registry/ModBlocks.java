@@ -653,7 +653,6 @@ public class ModBlocks {
                     .sound(new net.neoforged.neoforge.common.util.DeferredSoundType(1.0F, 1.0F, ModSounds.CRYSTAL,
                             ModSounds.CRYSTAL, ModSounds.CRYSTAL, ModSounds.CRYSTAL, ModSounds.CRYSTAL))
                     .lightLevel(CrystalBlock::getLightLevel)
-                    .randomTicks()
                     .forceSolidOn()
                     .noOcclusion()
                     .pushReaction(PushReaction.DESTROY))));

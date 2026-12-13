@@ -1,12 +1,10 @@
 package me.moonscenty.alchemia.gametest;
 
 import me.moonscenty.alchemia.Alchemia;
-import me.moonscenty.alchemia.aura.AuraHandler;
 import me.moonscenty.alchemia.enchantment.ModEnchantments;
 import me.moonscenty.alchemia.enchantment.Repair;
 import me.moonscenty.alchemia.entity.PechTrades;
 import me.moonscenty.alchemia.registry.ModItems;
-import net.minecraft.core.BlockPos;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.gametest.framework.GameTest;
@@ -44,28 +42,30 @@ public class RepairTests {
     }
 
     @GameTest(template = TEMPLATE)
-    public static void repairMendsOutOfTheAura(GameTestHelper helper) {
+    public static void repairIsPaidOutOfACarriedWand(GameTestHelper helper) {
         var repair = helper.getLevel().registryAccess().registryOrThrow(Registries.ENCHANTMENT)
                 .getHolderOrThrow(ModEnchantments.REPAIR);
-        BlockPos pos = helper.absolutePos(new BlockPos(1, 2, 1));
+        var player = helper.makeMockPlayer(net.minecraft.world.level.GameType.SURVIVAL);
         ItemStack pick = new ItemStack(ModItems.METAL_TOOLS.get("thaumium_pickaxe").get());
         pick.setDamageValue(10);
-        helper.assertFalse(Repair.mend(pick.copy(), helper.getLevel(), pos, helper.getLevel().random),
-                "nothing without the enchantment");
+        ItemStack wand = me.moonscenty.alchemia.item.WandItem.brimming(me.moonscenty.alchemia.item.WandItem.of(
+                me.moonscenty.alchemia.registry.ModWandParts.GREATWOOD, me.moonscenty.alchemia.registry.ModWandParts.GOLD));
+        player.getInventory().setItem(5, wand);
+        helper.assertFalse(Repair.mend(pick, player), "nothing without the enchantment");
 
         ItemEnchantments.Mutable enchants = new ItemEnchantments.Mutable(ItemEnchantments.EMPTY);
         enchants.set(repair, 2);
         pick.set(DataComponents.ENCHANTMENTS, enchants.toImmutable());
-        me.moonscenty.alchemia.aspect.AspectList full = me.moonscenty.alchemia.aspect.AspectList.EMPTY;
-        for (var primal : me.moonscenty.alchemia.registry.ModAspects.primals()) {
-            full = full.add(primal, 500);
-        }
-        helper.getLevel().getChunkAt(pos).setData(me.moonscenty.alchemia.aura.ModAuraAttachment.AURA,
-                new me.moonscenty.alchemia.aura.AuraChunk(500, full));
-        int before = AuraHandler.at(helper.getLevel(), pos).aspects().total();
-        helper.assertTrue(Repair.mend(pick, helper.getLevel(), pos, helper.getLevel().random), "mends");
+        var cost = Repair.cost(pick, 2);
+        helper.assertFalse(cost.isEmpty(), "the pickaxe has a price");
+        var before = wand.get(me.moonscenty.alchemia.registry.ModDataComponents.VIS.get());
+        helper.assertTrue(Repair.mend(pick, player), "mends");
         helper.assertValueEqual(pick.getDamageValue(), 8, "two points at level two");
-        helper.assertValueEqual(AuraHandler.at(helper.getLevel(), pos).aspects().total(), before - 2, "paid out of the aura");
+        var after = wand.get(me.moonscenty.alchemia.registry.ModDataComponents.VIS.get());
+        for (var aspect : cost.sortedByName()) {
+            helper.assertValueEqual(before.get(aspect) - after.get(aspect), cost.get(aspect),
+                    "paid out of the wand: " + aspect.value().tag());
+        }
         helper.succeed();
     }
 }

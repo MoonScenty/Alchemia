@@ -2,7 +2,6 @@ package me.moonscenty.alchemia.block.entity;
 
 import java.util.Optional;
 
-import me.moonscenty.alchemia.aura.AuraHandler;
 import me.moonscenty.alchemia.block.BellowsBlock;
 import me.moonscenty.alchemia.block.InfernalFurnaceBlock;
 import me.moonscenty.alchemia.registry.ModAspects;
@@ -44,8 +43,6 @@ public class InfernalFurnaceBlockEntity extends BlockEntity implements WorldlyCo
     private static final int FAST = 80;
     private static final int A_BELLOWS_SAVES = 20;
     private static final int DRAWS = 5;
-    private static final int A_POINT_SMELTS = 5;
-    private static final int FLUX_ONE_IN = 12;
     public static final int SMELTED = 3;
 
     private final NonNullList<ItemStack> contents = NonNullList.withSize(SIZE, ItemStack.EMPTY);
@@ -85,16 +82,14 @@ public class InfernalFurnaceBlockEntity extends BlockEntity implements WorldlyCo
                 }
                 furnace.eject((ServerLevel) level, pos, recipe.get(), input);
                 level.blockEvent(pos, state.getBlock(), SMELTED, 0);
-                if (level.random.nextInt(FLUX_ONE_IN) == 0) {
-                    AuraHandler.add(level, pos.relative(furnace.mouth()), ModAspects.TAINT, 1);
-                }
                 input.shrink(1);
                 furnace.setChanged();
                 break;
             }
         }
         if (furnace.speedy <= 0) {
-            furnace.speedy = AuraHandler.drainAvailable(level, pos, ModAspects.FIRE, DRAWS) * A_POINT_SMELTS;
+            // original: hundredths of fire from the vis net, each speeding one smelt
+            furnace.speedy = me.moonscenty.alchemia.aura.visnet.VisNet.drainVis(level, pos, ModAspects.FIRE, DRAWS);
         }
         if (furnace.cookTime == 0 && !cooking) {
             for (int slot = 0; slot < SIZE; slot++) {

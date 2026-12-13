@@ -5,13 +5,14 @@ import com.mojang.serialization.Codec;
 import me.moonscenty.alchemia.aspect.Aspect;
 import me.moonscenty.alchemia.aura.BiomeLeanings;
 import me.moonscenty.alchemia.block.CrystalBlock;
-import me.moonscenty.alchemia.block.CrystalGrowth;
 import me.moonscenty.alchemia.block.CrystalType;
 import me.moonscenty.alchemia.registry.ModBlocks;
+import me.moonscenty.alchemia.registry.ModTags;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.Holder;
 import net.minecraft.util.RandomSource;
+import net.minecraft.world.level.LevelReader;
 import net.minecraft.world.level.WorldGenLevel;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.levelgen.Heightmap;
@@ -73,7 +74,7 @@ public class CrystalClustersFeature extends Feature<NoneFeatureConfiguration> {
             if (!existing.getFluidState().isEmpty() || !existing.canBeReplaced()) {
                 continue;
             }
-            Direction support = CrystalGrowth.support(level, pos, random);
+            Direction support = support(level, pos, random);
             if (support == null) {
                 continue;
             }
@@ -84,5 +85,16 @@ public class CrystalClustersFeature extends Feature<NoneFeatureConfiguration> {
             grown += size;
         }
         return grown;
+    }
+
+    private static Direction support(LevelReader level, BlockPos pos, RandomSource random) {
+        for (Direction direction : Direction.allShuffled(random)) {
+            BlockPos supportPos = pos.relative(direction);
+            BlockState state = level.getBlockState(supportPos);
+            if (state.is(ModTags.Blocks.CRYSTAL_GROWABLE) && state.isFaceSturdy(level, supportPos, direction.getOpposite())) {
+                return direction;
+            }
+        }
+        return null;
     }
 }

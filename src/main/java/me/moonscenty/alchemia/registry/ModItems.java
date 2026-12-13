@@ -245,9 +245,9 @@ public class ModItems {
     public static final DeferredItem<me.moonscenty.alchemia.item.bauble.BaubleItem> KINETIC_RUNIC_GIRDLE = runic("kinetic_runic_girdle", 9,
             me.moonscenty.alchemia.item.bauble.RunicShield.Upgrade.KINETIC, Rarity.RARE);
     public static final DeferredItem<me.moonscenty.alchemia.item.bauble.VisAmuletItem> VIS_STONE = ITEMS.register("vis_stone",
-            () -> new me.moonscenty.alchemia.item.bauble.VisAmuletItem(new Item.Properties().rarity(Rarity.UNCOMMON), 40, true));
+            () -> new me.moonscenty.alchemia.item.bauble.VisAmuletItem(new Item.Properties().rarity(Rarity.UNCOMMON), 2500, true));
     public static final DeferredItem<me.moonscenty.alchemia.item.bauble.VisAmuletItem> VIS_AMULET = ITEMS.register("vis_amulet",
-            () -> new me.moonscenty.alchemia.item.bauble.VisAmuletItem(new Item.Properties().rarity(Rarity.RARE), 5, false));
+            () -> new me.moonscenty.alchemia.item.bauble.VisAmuletItem(new Item.Properties().rarity(Rarity.RARE), 25000, false));
     public static final DeferredItem<me.moonscenty.alchemia.item.bauble.HoverGirdleItem> THAUMOSTATIC_GIRDLE = ITEMS.register("thaumostatic_girdle",
             () -> new me.moonscenty.alchemia.item.bauble.HoverGirdleItem(new Item.Properties().rarity(Rarity.RARE)));
     public static final DeferredItem<Item> TRIPLE_MEAT_TREAT = ITEMS.register("triple_meat_treat",

@@ -4,7 +4,6 @@ import java.util.Optional;
 
 import me.moonscenty.alchemia.aspect.Aspect;
 import me.moonscenty.alchemia.aspect.AspectList;
-import me.moonscenty.alchemia.aura.AuraHandler;
 import me.moonscenty.alchemia.essentia.EssentiaHolder;
 import me.moonscenty.alchemia.registry.ModAspects;
 import me.moonscenty.alchemia.registry.ModBlockEntities;
@@ -13,7 +12,6 @@ import net.minecraft.core.Direction;
 import net.minecraft.core.Holder;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.nbt.CompoundTag;
-import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
@@ -140,9 +138,6 @@ public class AlembicBlockEntity extends SyncedBlockEntity implements EssentiaHol
 
     @Override
     public void spill() {
-        if (level instanceof ServerLevel served && amount > 0) {
-            AuraHandler.add(served, worldPosition, ModAspects.TAINT, amount);
-        }
         holding = null;
         amount = 0;
     }

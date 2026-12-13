@@ -2,16 +2,13 @@ package me.moonscenty.alchemia.block.entity;
 
 import me.moonscenty.alchemia.aspect.Aspect;
 import me.moonscenty.alchemia.aspect.AspectList;
-import me.moonscenty.alchemia.aura.AuraHandler;
 import me.moonscenty.alchemia.essentia.EssentiaHolder;
-import me.moonscenty.alchemia.registry.ModAspects;
 import me.moonscenty.alchemia.registry.ModBlockEntities;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.Holder;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.nbt.CompoundTag;
-import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.level.block.state.BlockState;
 
 public class BufferTubeBlockEntity extends TubeBlockEntity implements EssentiaHolder, Spills {
@@ -76,9 +73,6 @@ public class BufferTubeBlockEntity extends TubeBlockEntity implements EssentiaHo
 
     @Override
     public void spill() {
-        if (level instanceof ServerLevel served && !held.isEmpty()) {
-            AuraHandler.add(served, worldPosition, ModAspects.TAINT, held.total());
-        }
         held = AspectList.EMPTY;
     }
 

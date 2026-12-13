@@ -111,7 +111,7 @@ public class LevitatorBlock extends BaseEntityBlock {
         if (!level.isClientSide && level.getBlockEntity(pos) instanceof LevitatorBlockEntity levitator) {
             levitator.stepRange();
             player.displayClientMessage(net.minecraft.network.chat.Component.translatable(
-                    "block.alchemia.levitator.range", levitator.range(), levitator.cost()), true);
+                    "block.alchemia.levitator.range", levitator.range()), true);
             level.playSound(null, pos, me.moonscenty.alchemia.registry.ModSounds.KEY.get(),
                     net.minecraft.sounds.SoundSource.BLOCKS, 0.5F, 1.0F);
         }

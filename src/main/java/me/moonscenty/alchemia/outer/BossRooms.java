@@ -7,11 +7,8 @@ import me.moonscenty.alchemia.entity.boss.EldritchGolem;
 import me.moonscenty.alchemia.entity.boss.EldritchWarden;
 import me.moonscenty.alchemia.entity.boss.GreaterCultistPortal;
 import me.moonscenty.alchemia.entity.boss.TaintacleGiant;
-import me.moonscenty.alchemia.aura.AuraGeneration;
-import me.moonscenty.alchemia.aura.AuraHandler;
 import me.moonscenty.alchemia.aura.BiomePaint;
 import me.moonscenty.alchemia.worldgen.ModBiomes;
-import me.moonscenty.alchemia.registry.ModAspects;
 import me.moonscenty.alchemia.registry.ModBlocks;
 import me.moonscenty.alchemia.registry.ModEntities;
 import net.minecraft.core.BlockPos;
@@ -256,7 +253,6 @@ public final class BossRooms {
         int x = middle.getX();
         int y = middle.getY();
         int z = middle.getZ();
-        AuraHandler.add(level, middle, ModAspects.TAINT, AuraGeneration.BASE * 4);
         // the hall goes over to tainted land, floor to ceiling, as the original turned its whole column
         BiomePaint.named(level, ModBiomes.TAINTED_LAND).ifPresent(tainted -> {
             java.util.Set<net.minecraft.world.level.chunk.LevelChunk> touched = new java.util.HashSet<>();

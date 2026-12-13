@@ -1,16 +1,26 @@
 package me.moonscenty.alchemia.block.entity;
 
+import java.util.ArrayList;
+import java.util.List;
+
+import javax.annotation.Nullable;
+
 import org.joml.Vector3f;
 
+import me.moonscenty.alchemia.aspect.Aspect;
+import me.moonscenty.alchemia.aura.node.AuraNodeBlockEntity;
 import me.moonscenty.alchemia.item.WandItem;
+import me.moonscenty.alchemia.item.bauble.VisAmuletItem;
+import me.moonscenty.alchemia.registry.ModAspects;
+import me.moonscenty.alchemia.registry.ModWandParts;
 import me.moonscenty.alchemia.particle.SparkleOptions;
 import me.moonscenty.alchemia.registry.ModBlockEntities;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.core.Holder;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.server.level.ServerLevel;
-import net.minecraft.util.RandomSource;
 import net.minecraft.world.Container;
 import net.minecraft.world.WorldlyContainer;
 import net.minecraft.world.entity.player.Player;
@@ -19,42 +29,83 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.BlockState;
 
 public class RechargePedestalBlockEntity extends SyncedBlockEntity implements WorldlyContainer {
-    // original's values
-    private static final int EVERY = 10;
-    private static final int AMOUNT = 5;
+    // TC4 TileWandPedestal
+    private static final int EVERY = 5;
+    private static final int REACH = 8;
+    private static final int LOOKS_AGAIN = 100;
     private static final int[] SLOTS = {0};
 
     private ItemStack held = ItemStack.EMPTY;
     private int counter;
+    @Nullable
+    private List<BlockPos> nodes;
 
     public RechargePedestalBlockEntity(BlockPos pos, BlockState state) {
         super(ModBlockEntities.RECHARGE_PEDESTAL.get(), pos, state);
     }
 
+    public static boolean chargeable(ItemStack stack) {
+        return stack.getItem() instanceof WandItem || stack.getItem() instanceof VisAmuletItem;
+    }
+
     public static void tick(Level level, BlockPos pos, BlockState state, RechargePedestalBlockEntity pedestal) {
-        if (pedestal.counter++ % EVERY != 0 || !(level instanceof ServerLevel served)
-                || !me.moonscenty.alchemia.item.bauble.Recharging.chargeable(pedestal.held)) {
+        if (!(level instanceof ServerLevel served)) {
             return;
         }
-        if (!(pedestal.held.getItem() instanceof WandItem)) {
-            if (me.moonscenty.alchemia.item.bauble.Recharging.charge(pedestal.held, served, pos, AMOUNT)) {
-                pedestal.changed();
+        if (pedestal.nodes == null) {
+            pedestal.findNodes(served, pos);
+        }
+        pedestal.counter++;
+        boolean lookAgain = false;
+        if (pedestal.counter % EVERY == 0 && !pedestal.nodes.isEmpty() && chargeable(pedestal.held)) {
+            lookAgain = !pedestal.drawOnce(served, pos);
+        }
+        if (pedestal.counter % LOOKS_AGAIN == 0 && (lookAgain || pedestal.nodes.isEmpty())) {
+            pedestal.findNodes(served, pos);
+        }
+    }
+
+    // one point from the first node that can spare it
+    private boolean drawOnce(ServerLevel level, BlockPos pos) {
+        boolean wand = held.getItem() instanceof WandItem;
+        // original: iron caps or a wooden rod may take a node's last point
+        int keeps = wand && (WandItem.cap(held) == ModWandParts.IRON.get() || WandItem.rod(held) == ModWandParts.WOOD.get())
+                ? 0 : 1;
+        List<Holder<Aspect>> wanted = ModAspects.primals().stream()
+                .filter(aspect -> wand ? WandItem.room(held, aspect) > 0 : VisAmuletItem.room(held, aspect) > 0)
+                .toList();
+        if (wanted.isEmpty()) {
+            return true;
+        }
+        for (BlockPos at : nodes) {
+            if (!(level.getBlockEntity(at) instanceof AuraNodeBlockEntity node)) {
+                continue;
             }
-            return;
+            for (Holder<Aspect> aspect : wanted) {
+                if (node.amount(aspect) > keeps && node.takeFromContainer(aspect, 1)) {
+                    if (wand) {
+                        WandItem.addFine(held, aspect, WandItem.FINE);
+                    } else {
+                        VisAmuletItem.add(held, aspect, WandItem.FINE);
+                    }
+                    node.sync();
+                    changed();
+                    Vector3f target = new Vector3f(pos.getX() + 0.5F, pos.getY() + 1.5F, pos.getZ() + 0.5F);
+                    level.sendParticles(new SparkleOptions(aspect.value().color(), target), at.getX() + 0.5,
+                            at.getY() + 0.5, at.getZ() + 0.5, 1, 0.0, 0.0, 0.0, 0.0);
+                    return true;
+                }
+            }
         }
-        WandItem.Charged charged = WandItem.chargeFrom(pedestal.held, served, pos, AMOUNT, false);
-        if (charged == null) {
-            return;
-        }
-        pedestal.changed();
-        if (charged.full()) {
-            RandomSource random = served.random;
-            BlockPos from = pos.offset(random.nextInt(3) - random.nextInt(3), 1 + random.nextInt(3),
-                    random.nextInt(3) - random.nextInt(3));
-            Vector3f target = new Vector3f(pos.getX() + 0.5F, pos.getY() + 1.5F, pos.getZ() + 0.5F);
-            served.sendParticles(new SparkleOptions(charged.last().value().color(), target),
-                    from.getX() + random.nextDouble(), from.getY() + random.nextDouble(),
-                    from.getZ() + random.nextDouble(), 1, 0.0, 0.0, 0.0, 0.0);
+        return false;
+    }
+
+    private void findNodes(ServerLevel level, BlockPos pos) {
+        nodes = new ArrayList<>();
+        for (BlockPos at : BlockPos.betweenClosed(pos.offset(-REACH, -REACH, -REACH), pos.offset(REACH, REACH, REACH))) {
+            if (level.isLoaded(at) && level.getBlockEntity(at) instanceof AuraNodeBlockEntity) {
+                nodes.add(at.immutable());
+            }
         }
     }
 
@@ -101,7 +152,7 @@ public class RechargePedestalBlockEntity extends SyncedBlockEntity implements Wo
 
     @Override
     public boolean canPlaceItem(int slot, ItemStack stack) {
-        return me.moonscenty.alchemia.item.bauble.Recharging.chargeable(stack);
+        return chargeable(stack);
     }
 
     @Override

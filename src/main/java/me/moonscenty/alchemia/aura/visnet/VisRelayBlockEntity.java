@@ -190,6 +190,10 @@ public class VisRelayBlockEntity extends VisNode {
         NEARBY_PLAYERS.clear();
     }
 
+    public static void forget(Player player) {
+        NEARBY_PLAYERS.remove(player.getUUID());
+    }
+
     // original nearbyPlayers: the relay an amulet charges from
     @Nullable
     public static VisRelayBlockEntity nearest(Player player) {

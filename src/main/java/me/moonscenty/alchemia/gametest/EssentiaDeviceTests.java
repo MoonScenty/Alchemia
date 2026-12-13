@@ -1,7 +1,6 @@
 package me.moonscenty.alchemia.gametest;
 
 import me.moonscenty.alchemia.Alchemia;
-import me.moonscenty.alchemia.aura.AuraHandler;
 import me.moonscenty.alchemia.block.CrystallizerBlock;
 import me.moonscenty.alchemia.block.entity.CentrifugeBlockEntity;
 import me.moonscenty.alchemia.block.entity.CrystallizerBlockEntity;
@@ -56,21 +55,20 @@ public class EssentiaDeviceTests {
                 .setValue(CrystallizerBlock.FACING, Direction.DOWN));
         helper.setBlock(WHERE.above(), Blocks.CHEST);
         BlockPos at = helper.absolutePos(WHERE);
-        AuraHandler.add(helper.getLevel(), at, ModAspects.EARTH, 20);
+        // earth from the vis net hurries it along
+        VisSource.place(helper, WHERE.offset(3, 0, 0), 400);
         CrystallizerBlockEntity crystallizer = (CrystallizerBlockEntity) helper.getLevel().getBlockEntity(at);
         helper.assertTrue(crystallizer.accept(ModAspects.FIRE), "it takes any aspect, the primals too");
 
-        for (int tick = 0; tick < 60; tick++) {
-            CrystallizerBlockEntity.serverTick(helper.getLevel(), at, helper.getLevel().getBlockState(at),
-                    crystallizer);
-        }
-        ChestBlockEntity chest = (ChestBlockEntity) helper.getLevel().getBlockEntity(helper.absolutePos(WHERE.above()));
-        var crystal = chest.getItem(0);
-        helper.assertTrue(crystal.getItem() instanceof CrystallizedEssenceItem, "a crystal is in the chest");
-        helper.assertTrue(CrystallizedEssenceItem.inside(crystal).map(a -> a.value() == ModAspects.FIRE.value())
-                .orElse(false), "and it is fire");
-        helper.assertTrue(crystallizer.held().isEmpty(), "and the crystallizer is ready for another");
-        helper.succeed();
+        helper.succeedWhen(() -> {
+            ChestBlockEntity chest = (ChestBlockEntity) helper.getLevel()
+                    .getBlockEntity(helper.absolutePos(WHERE.above()));
+            var crystal = chest.getItem(0);
+            helper.assertTrue(crystal.getItem() instanceof CrystallizedEssenceItem, "a crystal is in the chest");
+            helper.assertTrue(CrystallizedEssenceItem.inside(crystal).map(a -> a.value() == ModAspects.FIRE.value())
+                    .orElse(false), "and it is fire");
+            helper.assertTrue(crystallizer.held().isEmpty(), "and the crystallizer is ready for another");
+        });
     }
 
     @GameTest(template = TEMPLATE, timeoutTicks = 400)

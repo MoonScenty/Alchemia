@@ -40,7 +40,6 @@ public class TaintGroundBlock extends Block implements Tainted, Fallable {
         }
     }
 
-    private static final int DIE_CHANCE = 10;
     private static final int SLUMP_FROM = 3;
 
     private final Kind kind;
@@ -76,15 +75,17 @@ public class TaintGroundBlock extends Block implements Tainted, Fallable {
     public void die(ServerLevel level, BlockPos pos, BlockState state) {
         // BlockTaint.updateTick
         level.setBlock(pos, kind == Kind.CRUST
-                ? me.moonscenty.alchemia.registry.ModBlocks.FLUX_GOO.get().defaultBlockState()
+                ? FluxGooBlock.of(me.moonscenty.alchemia.registry.ModBlocks.FLUX_GOO.get(), FluxGooBlock.FULL)
                 : net.minecraft.world.level.block.Blocks.DIRT.defaultBlockState(), Block.UPDATE_ALL);
     }
 
     @Override
     protected void randomTick(BlockState state, ServerLevel level, BlockPos pos, RandomSource random) {
-        if (TaintSpread.starved(level, pos) && random.nextInt(DIE_CHANCE) == 0) {
-            die(level, pos, state);
-            TaintSpread.heal(level, pos, random, 25);
+        if (TaintSpread.starved(level, pos)) {
+            // TC4: crust turns to goo one time in twenty, soil to dirt one in ten
+            if (random.nextInt(kind == Kind.CRUST ? 20 : 10) == 0) {
+                die(level, pos, state);
+            }
             return;
         }
         TaintSpread.spread(level, pos, random);

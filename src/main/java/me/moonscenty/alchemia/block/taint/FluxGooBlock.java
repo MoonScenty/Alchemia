@@ -1,7 +1,7 @@
 package me.moonscenty.alchemia.block.taint;
 
-import me.moonscenty.alchemia.aura.AuraHandler;
-import me.moonscenty.alchemia.registry.ModAspects;
+import me.moonscenty.alchemia.AlchemiaConfig;
+import me.moonscenty.alchemia.registry.ModBlocks;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.util.RandomSource;
@@ -22,7 +22,6 @@ public class FluxGooBlock extends SettlingLayerBlock {
     public static final int FULL = 7;
 
     private static final int FLOW_EVERY = 5;
-    private static final int DRY_CHANCE = 4;
 
     private static final VoxelShape[] SHAPES = new VoxelShape[FULL + 1];
 
@@ -50,37 +49,40 @@ public class FluxGooBlock extends SettlingLayerBlock {
         return goo.defaultBlockState().setValue(LEVEL, Math.clamp(level, 0, FULL));
     }
 
+    // TC4 BlockFluxGoo.updateTick
     @Override
     protected void randomTick(BlockState state, ServerLevel level, BlockPos pos, RandomSource random) {
-        if (congeal(state, level, pos, random) || random.nextInt(DRY_CHANCE) != 0) {
-            return;
-        }
         int depth = state.getValue(LEVEL);
-        if (depth > 0) {
-            level.setBlock(pos, of(this, depth - 1), Block.UPDATE_CLIENTS);
-            AuraHandler.add(level, pos, ModAspects.TAINT, 1);
-        } else if (random.nextBoolean()) {
-            AuraHandler.add(level, pos, ModAspects.TAINT, 1);
-            level.removeBlock(pos, false);
-        } else {
-            level.setBlock(pos, TaintSpread.fibres(level, pos), Block.UPDATE_ALL);
+        boolean open = level.isEmptyBlock(pos.above());
+        if (depth >= 2 && depth < 6 && open && random.nextInt(25) == 0) {
+            slime(level, pos, 1);
+        } else if (depth >= 6 && open) {
+            if (random.nextInt(25) == 0) {
+                slime(level, pos, 2);
+            } else if (AlchemiaConfig.TAINT_SPREADS.get() && random.nextInt(50) == 0) {
+                TaintSpread.spoil(level, pos, true);
+                level.setBlock(pos, TaintSpread.fibres(level, pos), Block.UPDATE_ALL);
+            }
+        } else if (random.nextInt(30) == 0) {
+            if (depth == 0) {
+                level.removeBlock(pos, false);
+            } else {
+                level.setBlock(pos, of(this, depth - 1), Block.UPDATE_ALL);
+                if (random.nextBoolean() && open) {
+                    level.setBlock(pos.above(), FluxGasBlock.of(ModBlocks.FLUX_GAS.get(), 0), Block.UPDATE_ALL);
+                }
+            }
         }
     }
 
-    // original's depths
-    private static boolean congeal(BlockState state, ServerLevel level, BlockPos pos, RandomSource random) {
-        int depth = state.getValue(LEVEL);
-        if (depth < 2 || !level.isEmptyBlock(pos.above()) || random.nextInt(50) != 0) {
-            return false;
-        }
+    private static void slime(ServerLevel level, BlockPos pos, int size) {
         level.removeBlock(pos, false);
         var slime = new me.moonscenty.alchemia.entity.ThaumicSlime(level);
-        slime.setSize(depth >= 6 ? 2 : 1, true);
+        slime.setSize(size, true);
         slime.moveTo(pos.getX() + 0.5, pos.getY(), pos.getZ() + 0.5, 0.0F, 0.0F);
         level.addFreshEntity(slime);
         level.playSound(null, pos, me.moonscenty.alchemia.registry.ModSounds.GORE.get(),
                 net.minecraft.sounds.SoundSource.HOSTILE, 1.0F, 1.0F);
-        return true;
     }
 
     @Override

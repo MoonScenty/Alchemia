@@ -4,7 +4,6 @@ import org.slf4j.Logger;
 
 import com.mojang.logging.LogUtils;
 
-import me.moonscenty.alchemia.aura.ModAuraAttachment;
 import me.moonscenty.alchemia.player.ModAttachments;
 import me.moonscenty.alchemia.player.effect.ModEffects;
 import me.moonscenty.alchemia.registry.ModArmorMaterials;
@@ -63,7 +62,6 @@ public class Alchemia {
         ModWandParts.ROD_ENTRIES.register(modEventBus);
         ModWandParts.CAP_ENTRIES.register(modEventBus);
         ModAttachments.ATTACHMENTS.register(modEventBus);
-        ModAuraAttachment.ATTACHMENTS.register(modEventBus);
         ModEffects.EFFECTS.register(modEventBus);
         modEventBus.addListener(this::commonSetup);
         modEventBus.addListener(ModEntities::attributes);
