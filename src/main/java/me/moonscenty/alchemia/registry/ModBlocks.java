@@ -401,6 +401,11 @@ public class ModBlocks {
                 .requiresCorrectToolForDrops();
     }
 
+    public static final DeferredBlock<me.moonscenty.alchemia.block.DeconstructionTableBlock> DECONSTRUCTION_TABLE =
+            register("deconstruction_table", () -> new me.moonscenty.alchemia.block.DeconstructionTableBlock(
+                    BlockBehaviour.Properties.of().mapColor(MapColor.WOOD)
+                            .sound(net.minecraft.world.level.block.SoundType.WOOD).strength(2.0F).noOcclusion()
+                            .ignitedByLava()));
     public static final DeferredBlock<me.moonscenty.alchemia.block.WoodenTableBlock> WOODEN_TABLE = register("wooden_table",
             () -> new me.moonscenty.alchemia.block.WoodenTableBlock(BlockBehaviour.Properties.of()
                     .mapColor(MapColor.WOOD).sound(net.minecraft.world.level.block.SoundType.WOOD)

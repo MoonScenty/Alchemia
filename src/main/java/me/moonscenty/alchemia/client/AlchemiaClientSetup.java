@@ -173,6 +173,7 @@ public class AlchemiaClientSetup {
     public static void registerScreens(RegisterMenuScreensEvent event) {
         event.register(ModMenus.RESEARCH_TABLE.get(), ResearchTableScreen::new);
         event.register(ModMenus.ARCANE_WORKBENCH.get(), ArcaneWorkbenchScreen::new);
+        event.register(ModMenus.DECONSTRUCTION_TABLE.get(), DeconstructionTableScreen::new);
         event.register(ModMenus.ESSENTIA_SMELTER.get(), EssentiaSmelterScreen::new);
         event.register(ModMenus.HAND_MIRROR.get(), HandMirrorScreen::new);
         event.register(ModMenus.HARNESS.get(), HarnessScreen::new);
@@ -214,7 +215,7 @@ public class AlchemiaClientSetup {
         }, ModBlocks.CENTRIFUGE.get().asItem(), ModBlocks.CRYSTALLIZER.get().asItem(),
                 ModBlocks.ARCANE_BORE.get().asItem(), ModBlocks.ARCANE_BORE_BASE.get().asItem(),
                 ModBlocks.VIS_RELAY.get().asItem(), ModBlocks.WORKBENCH_CHARGER.get().asItem(),
-                ModBlocks.NODE_TRANSDUCER.get().asItem());
+                ModBlocks.NODE_TRANSDUCER.get().asItem(), ModBlocks.DECONSTRUCTION_TABLE.get().asItem());
         event.registerItem(new net.neoforged.neoforge.client.extensions.common.IClientItemExtensions() {
             @Override
             public net.minecraft.client.renderer.BlockEntityWithoutLevelRenderer getCustomRenderer() {
@@ -338,6 +339,7 @@ public class AlchemiaClientSetup {
         event.registerBlockEntityRenderer(ModBlockEntities.ENERGIZED_NODE.get(), EnergizedNodeRenderer::new);
         event.registerBlockEntityRenderer(ModBlockEntities.AURA_NODE.get(), AuraNodeRenderer::new);
         event.registerBlockEntityRenderer(ModBlockEntities.ARCANE_WORKBENCH.get(), ArcaneWorkbenchRenderer::new);
+        event.registerBlockEntityRenderer(ModBlockEntities.DECONSTRUCTION_TABLE.get(), DeconstructionTableRenderer::new);
         event.registerBlockEntityRenderer(ModBlockEntities.CRUCIBLE.get(), CrucibleRenderer::new);
         event.registerBlockEntityRenderer(ModBlockEntities.ALEMBIC.get(), AlembicRenderer::new);
         event.registerBlockEntityRenderer(ModBlockEntities.ARCANE_PEDESTAL.get(), ArcanePedestalRenderer::new);

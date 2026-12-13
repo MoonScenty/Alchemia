@@ -177,6 +177,13 @@ public class ModRecipeProvider extends RecipeProvider {
 
     // original's NodeTransducer, NodeRelay and NodeChargeRelay
     private void visNet(RecipeOutput output) {
+        arcane(output, "deconstruction_table", "deconstructor", new ItemStack(ModBlocks.DECONSTRUCTION_TABLE.get()),
+                AspectList.of(ModAspects.ENTROPY, 20),
+                Map.of('S', Ingredient.of(ModItems.THAUMOMETER),
+                        'A', Ingredient.of(Items.GOLDEN_AXE),
+                        'T', Ingredient.of(ModBlocks.WOODEN_TABLE),
+                        'P', Ingredient.of(Items.GOLDEN_PICKAXE)),
+                " S ", "ATP");
         arcane(output, "node_transducer", "vis_power", new ItemStack(ModBlocks.NODE_TRANSDUCER.get()),
                 AspectList.of(ModAspects.FIRE, 32).add(ModAspects.AIR, 32).add(ModAspects.ENTROPY, 32),
                 Map.of('S', Ingredient.of(ModBlocks.NODE_STABILIZER.get()),

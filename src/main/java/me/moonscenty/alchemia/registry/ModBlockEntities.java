@@ -200,6 +200,13 @@ public class ModBlockEntities {
                     .of(NodeStabilizerBlockEntity::new, ModBlocks.NODE_STABILIZER.get())
                     .build(null));
 
+    public static final DeferredHolder<BlockEntityType<?>,
+            BlockEntityType<me.moonscenty.alchemia.block.entity.DeconstructionTableBlockEntity>> DECONSTRUCTION_TABLE =
+            BLOCK_ENTITIES.register("deconstruction_table", () -> BlockEntityType.Builder
+                    .of(me.moonscenty.alchemia.block.entity.DeconstructionTableBlockEntity::new,
+                            ModBlocks.DECONSTRUCTION_TABLE.get())
+                    .build(null));
+
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<ArcaneWorkbenchBlockEntity>> ARCANE_WORKBENCH =
             BLOCK_ENTITIES.register("arcane_workbench", () -> BlockEntityType.Builder
                     .of(ArcaneWorkbenchBlockEntity::new, ModBlocks.ARCANE_WORKBENCH.get())

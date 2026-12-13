@@ -26,7 +26,9 @@ public class DeviceItemRenderer extends BlockEntityWithoutLevelRenderer {
     @Override
     public void renderByItem(ItemStack stack, ItemDisplayContext context, PoseStack pose, MultiBufferSource buffers,
             int light, int overlay) {
-        if (stack.is(ModBlocks.CENTRIFUGE.get().asItem())) {
+        if (stack.is(ModBlocks.DECONSTRUCTION_TABLE.get().asItem())) {
+            DeconstructionTableRenderer.drawTable(pose, buffers, light, overlay);
+        } else if (stack.is(ModBlocks.CENTRIFUGE.get().asItem())) {
             CentrifugeRenderer.draw(pose, buffers.getBuffer(RenderType.entityCutoutNoCull(CentrifugeRenderer.TEXTURE)),
                     0.0F, light, overlay);
         } else if (stack.is(ModBlocks.ARCANE_BORE.get().asItem())) {

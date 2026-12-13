@@ -325,6 +325,7 @@ public class ModBlockStateProvider extends BlockStateProvider {
     private void bellows() {
         drawnElsewhere(ModBlocks.BELLOWS, "block/greatwood_planks");
         drawnElsewhere(ModBlocks.CENTRIFUGE, "block/greatwood_planks");
+        drawnElsewhere(ModBlocks.DECONSTRUCTION_TABLE, "block/legacy/woodplain");
         for (var mirror : java.util.List.of(ModBlocks.MIRROR, ModBlocks.MIRROR_ESSENTIA)) {
             String frame = mirror == ModBlocks.MIRROR ? "block/legacy/mirrorframe" : "block/legacy/mirrorframe2";
             getVariantBuilder(mirror.get()).partialState().setModels(new ConfiguredModel(

@@ -49,6 +49,7 @@ public final class LegacyAssets {
     public static final String BELLOWS = "bellows";
 
     public static final String RESEARCH_TABLE = "research_table";
+    public static final String WORKBENCH = "workbench";
 
     public static final String PILLAR_MESH = "models/legacy/pillar.obj";
 
@@ -116,6 +117,7 @@ public final class LegacyAssets {
             model(JAR, "ModelJar", "()V"),
             model(BELLOWS, "ModelBellows", "()V"),
             model(RESEARCH_TABLE, "ModelResearchTable", "()V"),
+            model(WORKBENCH, "ModelArcaneWorkbench", "()V"),
             model(INFUSER, "ModelCube", "(I)V", 0),
             model(INFUSER_GLOW, "ModelCube", "(I)V", 32));
 
@@ -199,6 +201,10 @@ public final class LegacyAssets {
         all.add(LegacyAsset.of("textures/entity/research_table_scroll.png").four("textures/models/restable2.png")
                 .forModel(RESEARCH_TABLE));
         all.add(block("research_table_quill", "tablequill"));
+        all.add(LegacyAsset.of("textures/entity/deconstruction_table.png").four("textures/models/decontable.png")
+                .forModel(WORKBENCH));
+        all.add(LegacyAsset.of("textures/gui/deconstruction_table.png").four("textures/gui/gui_decontable.png"));
+        all.add(block("legacy/woodplain", "woodplain"));
 
         all.add(LegacyAsset.of("textures/gui/research_browser.png").four("textures/gui/gui_research.png"));
         all.add(LegacyAsset.of("textures/gui/research_book.png").four("textures/gui/gui_researchbook.png"));

@@ -20,6 +20,10 @@ public class ModMenus {
             MENUS.register("research_table",
                     () -> IMenuTypeExtension.create(ResearchTableMenu::new));
 
+    public static final DeferredHolder<MenuType<?>, MenuType<me.moonscenty.alchemia.menu.DeconstructionTableMenu>>
+            DECONSTRUCTION_TABLE = MENUS.register("deconstruction_table",
+                    () -> IMenuTypeExtension.create(me.moonscenty.alchemia.menu.DeconstructionTableMenu::new));
+
     public static final DeferredHolder<MenuType<?>, MenuType<ArcaneWorkbenchMenu>> ARCANE_WORKBENCH =
             MENUS.register("arcane_workbench",
                     () -> new MenuType<>(ArcaneWorkbenchMenu::new, FeatureFlags.VANILLA_SET));

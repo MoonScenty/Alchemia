@@ -263,6 +263,8 @@ public abstract class ModLanguageProvider extends LanguageProvider {
         ModBlocks.TALLOW_CANDLES.forEach((dye, candle) -> addBlock(candle,
                 pick(dyes.get(dye)[0] + " Tallow Candle", dyes.get(dye)[1] + " 수지 양초")));
         addBlock(ModBlocks.WOODEN_TABLE, pick("Wooden Table", "나무 탁자"));
+        addBlock(ModBlocks.DECONSTRUCTION_TABLE, pick("Deconstruction Table", "분해 탁자"));
+        add("container.alchemia.deconstruction_table", pick("Deconstruction Table", "분해 탁자"));
 
         // --- biomes ---
         add("biome.alchemia.magical_forest", pick("Magical Forest", "마법의 숲"));
@@ -473,13 +475,11 @@ public abstract class ModLanguageProvider extends LanguageProvider {
         addItem(ModItems.SCRIBING_TOOLS, pick("Scribing Tools", "필기구"));
         addItem(ModItems.RESEARCH_NOTES, pick("Research Notes", "연구 노트"));
         addItem(ModItems.THAUMONOMICON, pick("Thaumonomicon", "타우모노미콘"));
-        add("research.alchemia.known", pick("Worked out", "알아냄"));
         add("research.alchemia.locked", pick("Something must come first", "먼저 알아내야 할 것이 있다"));
         add("research.alchemia.purchase", pick("Click to learn this with your research points",
                 "클릭하면 연구 점수로 배운다"));
         add("research.alchemia.short", pick("You do not have the research points for this yet",
                 "아직 연구 점수가 모자란다"));
-        add("research.alchemia.cost", pick("%s %s", "%s %s"));
         add("research.alchemia.complete", pick("Research complete", "연구 완료"));
         add("item.alchemia.thaumometer.key", pick("Press %s to change what it reads", "%s 키로 읽을 것을 바꾼다"));
         add("item.alchemia.warping", pick("Warping %s", "뒤틀림 %s"));
@@ -585,7 +585,7 @@ public abstract class ModLanguageProvider extends LanguageProvider {
         add("note.alchemia.no_ink", pick("Your scribing tools have run dry.", "필기구의 잉크가 말랐다."));
 
         add("research.alchemia.take_note", pick("Click to draw up notes", "클릭해 연구 노트 그리기"));
-        add("research.alchemia.open", pick("Click to read", "클릭해 읽기"));
+        add("research.alchemia.popup", pick("Research notes for %s are now in your pack", "%s의 연구 노트를 가방에 넣었다"));
         add("research.alchemia.crafting", pick("On the bench", "작업대에서"));
         add("research.alchemia.arcane_crafting", pick("At the arcane workbench", "비전 작업대에서"));
         add("research.alchemia.in_crucible", pick("In the crucible", "도가니에서"));
@@ -910,6 +910,9 @@ public abstract class ModLanguageProvider extends LanguageProvider {
                 {"researcher2", "Research Mastery", "연구 통달",
                  "You have become even more efficient at performing research. Whenever you remove an aspect that you placed in a hex, there is a 50% chance that you will regain the research point. Additionally there is a 10% chance that whenever you place an aspect that it will not cost any research points to do so. Lastly you are able to combine aspects in the research table by shift-clicking on the aspect you wish to create. If you have enough of the component aspects they will automatically combine to create the clicked aspect.",
                  "연구가 더욱 능숙해졌다. 칸에 놓았던 상을 지우면 50% 확률로 그 점을 돌려받는다. 상을 놓을 때 10% 확률로 점이 들지 않는다. 마지막으로 연구 탁자에서 만들고 싶은 상을 Shift를 누른 채 누르면, 섞을 두 상이 넉넉할 때 저절로 섞여 그 상이 만들어진다."},
+                {"deconstructor", "Deconstruction Table", "분해 탁자",
+                 "When there is nothing left to point a thaumometer at, things can be taken apart instead. Put something in the deconstruction table and it is broken down, slowly, piece by piece. Every compound in it is split into its parts until only primal aspects are left, and at most one of those is made out before the rest is lost. Click the aspect the table shows to take a research point of it. The more there is in a thing, the better the chance anything is made out at all. Hoppers can feed it from the sides and below.",
+                 "타우모미터로 비춰 볼 것이 더 없을 때는 사물을 뜯어 볼 수 있다. 분해 탁자에 무언가를 넣으면 하나씩 천천히 부서진다. 그 안의 복합 상은 원초 상만 남을 때까지 쪼개지고, 그 가운데 많아야 하나만 알아낼 뿐 나머지는 사라진다. 탁자에 떠오른 상을 누르면 그 상의 연구 점수를 한 점 얻는다. 담긴 상이 많을수록 무언가를 알아낼 확률이 높다. 깔때기로 옆과 아래에서 채울 수 있다."},
                 {"research_dupe", "Research Duplication", "연구 복제",
                  "Once a set of notes is worked out you can copy it at the research table, with a sheet of paper and an ink sac from your pack. Every copy costs the research points the notes first asked for, and one more of each for every copy already made. A copy can be handed to someone else to read.",
                  "다 풀어낸 노트는 연구 탁자에서 베낄 수 있다. 가방에 종이 한 장과 먹물 주머니가 있어야 한다. 베낄 때마다 노트가 처음 요구했던 연구 점수가 들고, 이미 베낀 횟수만큼 상마다 한 점씩 더 든다. 베낀 노트는 다른 사람에게 건네 읽게 할 수 있다."},
@@ -1145,6 +1148,7 @@ public abstract class ModLanguageProvider extends LanguageProvider {
                 {"researcher1", "Better notes", "더 나은 노트"},
                 {"researcher2", "The best notes", "가장 좋은 노트"},
                 {"research_dupe", "Notes worth sharing", "나눌 만한 노트"},
+                {"deconstructor", "Taking things apart", "뜯어 보기"},
                 {"rod_blaze", "Fire in the rod", "막대 속의 불"},
                 {"rod_blaze_staff", "A staff of blaze", "블레이즈 지팡이"},
                 {"rod_bone", "Entropy in the rod", "막대 속의 엔트로피"},

@@ -2,76 +2,109 @@ package me.moonscenty.alchemia.client;
 
 import java.util.ArrayList;
 import java.util.Comparator;
+import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
+import java.util.Set;
+
+import org.joml.Matrix4f;
 
 import com.mojang.blaze3d.systems.RenderSystem;
+import com.mojang.blaze3d.vertex.BufferBuilder;
+import com.mojang.blaze3d.vertex.BufferUploader;
+import com.mojang.blaze3d.vertex.DefaultVertexFormat;
+import com.mojang.blaze3d.vertex.Tesselator;
+import com.mojang.blaze3d.vertex.VertexFormat;
 
 import me.moonscenty.alchemia.Alchemia;
 import me.moonscenty.alchemia.aspect.Aspect;
-import me.moonscenty.alchemia.aspect.AspectList;
 import me.moonscenty.alchemia.network.RequestNote;
 import me.moonscenty.alchemia.player.PlayerKnowledge;
 import me.moonscenty.alchemia.research.ModResearch;
-import me.moonscenty.alchemia.research.NoteRequests;
 import me.moonscenty.alchemia.research.ResearchCategory;
 import me.moonscenty.alchemia.research.ResearchEntry;
-import net.minecraft.ChatFormatting;
+import me.moonscenty.alchemia.research.ResearchPurchase;
 import net.minecraft.Util;
+import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.screens.Screen;
+import net.minecraft.client.renderer.GameRenderer;
 import net.minecraft.core.Holder;
 import net.minecraft.core.Registry;
 import net.minecraft.network.chat.Component;
+import net.minecraft.network.chat.FormattedText;
+import net.minecraft.network.chat.Style;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.Mth;
 import net.neoforged.neoforge.network.PacketDistributor;
 
+// original GuiResearchBrowser
 public class ThaumonomiconScreen extends Screen {
     private static final ResourceLocation SHEET = Alchemia.id("textures/gui/research_browser.png");
+    private static final ResourceLocation NODES = AuraNodeRenderer.NODES;
+    private static final ResourceLocation SPARKLE = Alchemia.id("textures/misc/legacy_particles.png");
+    private static final ResourceLocation UNKNOWN = Alchemia.id("textures/aspect/unknown.png");
+    private static final Style GALACTIC = Style.EMPTY.withFont(ResourceLocation.withDefaultNamespace("alt"));
     private static final int SHEET_SIZE = 256;
 
-    private static final int MARGIN = 16;
-    private static final int BOX_MAX_W = 352;
-    private static final int BOX_MAX_H = 240;
+    private static final int PANE_W = 256;
+    private static final int PANE_H = 230;
+    private static final int MAP_X = 16;
+    private static final int MAP_Y = 17;
+    private static final int MAP_W = 224;
+    private static final int MAP_H = 196;
+    private static final int DRAG_X = 8;
     private static final int GRID = 24;
-    private static final int PLATE = 32;
     private static final int ICON = 16;
-    private static final int SKY_REPEAT = 256;
-    private static final double BACK_DRIFT = 2.0;
-    private static final float ZOOM_MIN = 1F;
-    private static final float ZOOM_MAX = 2F;
-    private static final float ZOOM_STEP = 0.25F;
+    private static final int PLATE = 26;
+    private static final int PLATE_ROW = 230;
+    private static final int TAB = 24;
+    private static final int TABS_A_SIDE = 9;
+    private static final int TAB_ROW = 232;
 
-    private static final int FRAME_CORNER = 22;
-    private static final int FRAME_RUN = 64;
-    private static final int FRAME_FROM = 13;
-    private static final int FRAME_RUN_FROM = 48;
+    private static final int BOX = 0xC0000000;
+    private static final int SUBTITLE = 0xFF9090FF;
+    private static final int MISSING = 0xFF705050;
+    private static final int HAS_NOTE = 0xFFFFA500;
+    private static final int CAN = 0xFF87CEEB;
+    private static final int CANNOT = 0xFFDC143C;
 
-    private static final int PLATE_SQUARE = 80;
-    private static final int PLATE_HEX = 112;
-    private static final int PLATE_ROUND = 144;
-    private static final int PLATE_BRACKETS = 176;
-    private static final int PLATE_ROW = 48;
-
-    private static final int TAB_X = 1;
-    private static final int TAB_Y = 10;
-    private static final int TAB_STEP = 24;
+    // the browser remembers where it was left, as the original's statics did
+    private static int lastX = -5;
+    private static int lastY = -6;
+    private static ResourceKey<ResearchCategory> openCategory;
+    // original highlightedItem: research and tabs learned since the book was last put away
+    private static final Set<ResourceLocation> HIGHLIGHTED = new HashSet<>();
 
     private final List<ResourceKey<ResearchCategory>> categories = new ArrayList<>();
-    private ResourceKey<ResearchCategory> openCategory;
-
-    private double viewX;
-    private double viewY;
-    private float zoom = ZOOM_MIN;
+    private int mapTop;
+    private int mapLeft;
+    private int mapBottom;
+    private int mapRight;
+    private double prevX;
+    private double prevY;
+    private double mapX;
+    private double mapY;
+    private double goalX;
+    private double goalY;
     private boolean dragging;
+    private boolean hasScribeStuff;
 
     private ResearchEntry hovered;
     private ResourceLocation hoveredId;
+    private long popupUntil;
+    private Component popup = Component.empty();
 
     public ThaumonomiconScreen() {
         super(Component.translatable("item.alchemia.thaumonomicon"));
+        prevX = mapX = goalX = lastX * GRID - 141 / 2 - 12;
+        prevY = mapY = goalY = lastY * GRID - 141 / 2;
+    }
+
+    public static void highlight(ResourceLocation research, ResourceLocation category) {
+        HIGHLIGHTED.add(research);
+        HIGHLIGHTED.add(category);
     }
 
     @Override
@@ -85,6 +118,27 @@ public class ThaumonomiconScreen extends Screen {
         if ((openCategory == null || !categories.contains(openCategory)) && !categories.isEmpty()) {
             openCategory = categories.getFirst();
         }
+        updateResearch();
+    }
+
+    private void updateResearch() {
+        hasScribeStuff = canScribe();
+        int minColumn = 0;
+        int maxColumn = 0;
+        int minRow = 0;
+        int maxRow = 0;
+        for (ResearchEntry research : entries()) {
+            if (research.category().equals(openCategory)) {
+                minColumn = Math.min(minColumn, research.column());
+                maxColumn = Math.max(maxColumn, research.column());
+                minRow = Math.min(minRow, research.row());
+                maxRow = Math.max(maxRow, research.row());
+            }
+        }
+        mapTop = minColumn * GRID - 85;
+        mapLeft = minRow * GRID - 112;
+        mapBottom = maxColumn * GRID - 112;
+        mapRight = maxRow * GRID - 61;
     }
 
     private Registry<ResearchCategory> categoryRegistry() {
@@ -95,379 +149,483 @@ public class ThaumonomiconScreen extends Screen {
         return minecraft.level.registryAccess().registryOrThrow(ModResearch.ENTRY_KEY);
     }
 
-    private int boxWidth() {
-        return Math.min(width, BOX_MAX_W);
+    private int paneLeft() {
+        return (width - PANE_W) / 2;
     }
 
-    private int boxHeight() {
-        return Math.min(height, BOX_MAX_H);
-    }
-
-    private int boxLeft() {
-        return (width - boxWidth()) / 2;
-    }
-
-    private int boxTop() {
-        return (height - boxHeight()) / 2;
-    }
-
-    private int pageLeft() {
-        return boxLeft() + MARGIN;
-    }
-
-    private int pageTop() {
-        return boxTop() + MARGIN;
-    }
-
-    private int pageWidth() {
-        return boxWidth() - 2 * MARGIN;
-    }
-
-    private int pageHeight() {
-        return boxHeight() - 2 * MARGIN;
-    }
-
-    private double toWindowX(double treeX) {
-        return pageLeft() + pageWidth() / 2.0 + (treeX - viewX) / zoom;
-    }
-
-    private double toWindowY(double treeY) {
-        return pageTop() + pageHeight() / 2.0 + (treeY - viewY) / zoom;
-    }
-
-    private double toTreeX(double windowX) {
-        return viewX + (windowX - pageLeft() - pageWidth() / 2.0) * zoom;
-    }
-
-    private double toTreeY(double windowY) {
-        return viewY + (windowY - pageTop() - pageHeight() / 2.0) * zoom;
+    private int paneTop() {
+        return (height - PANE_H) / 2;
     }
 
     @Override
-    public void renderBackground(GuiGraphics graphics, int mouseX, int mouseY, float partialTick) {
-        graphics.fillGradient(0, 0, width, height, 0xB0101018, 0xC0101018);
+    public void tick() {
+        prevX = mapX;
+        prevY = mapY;
+        double dx = goalX - mapX;
+        double dy = goalY - mapY;
+        if (dx * dx + dy * dy < 4.0) {
+            mapX += dx;
+            mapY += dy;
+        } else {
+            mapX += dx * 0.85;
+            mapY += dy * 0.85;
+        }
+    }
+
+    @Override
+    public void removed() {
+        lastX = (int) ((mapX + 141 / 2 + 12.0) / GRID);
+        lastY = (int) ((mapY + 141 / 2) / GRID);
+        super.removed();
+    }
+
+    @Override
+    public boolean keyPressed(int key, int scan, int modifiers) {
+        if (key == org.lwjgl.glfw.GLFW.GLFW_KEY_ESCAPE || minecraft.options.keyInventory.matches(key, scan)) {
+            HIGHLIGHTED.clear();
+            onClose();
+            return true;
+        }
+        return super.keyPressed(key, scan, modifiers);
     }
 
     @Override
     public void render(GuiGraphics graphics, int mouseX, int mouseY, float partialTick) {
         super.render(graphics, mouseX, mouseY, partialTick);
-        drawPage(graphics, mouseX, mouseY);
-        drawFrame(graphics);
-        drawTabs(graphics);
-
-        if (hovered != null) {
-            graphics.renderComponentTooltip(font,
-                    describe(hovered, hoveredId, PlayerKnowledge.of(minecraft.player)), mouseX, mouseY);
-        } else {
-            tabTooltip(graphics, mouseX, mouseY);
+        drawBrowser(graphics, mouseX, mouseY, partialTick);
+        if (popupUntil > Util.getMillis()) {
+            int x = paneLeft() + 128;
+            int y = paneTop() + 128;
+            int half = font.wordWrapHeight(popup, 150) / 2;
+            graphics.pose().pushPose();
+            graphics.pose().translate(0, 0, 500);
+            graphics.fill(x - 78, y - half - 3, x + 78, y + half + 3, BOX);
+            graphics.drawWordWrap(font, popup, x - 75, y - half, 150, SUBTITLE);
+            graphics.pose().popPose();
+        }
+        int count = 0;
+        boolean swop = false;
+        for (ResourceKey<ResearchCategory> key : categories) {
+            if (count == TABS_A_SIDE) {
+                count = 0;
+                swop = true;
+            }
+            int x = mouseX - (paneLeft() - TAB + (swop ? 280 : 0));
+            int y = mouseY - (paneTop() + count * TAB);
+            if (x >= 0 && x < TAB && y >= 0 && y < TAB) {
+                graphics.pose().pushPose();
+                graphics.pose().translate(0, 0, 500);
+                graphics.drawString(font, ResearchCategory.displayName(key), mouseX, mouseY - 8, 0xFFFFFFFF, true);
+                graphics.pose().popPose();
+            }
+            count++;
         }
     }
 
-    private void drawPage(GuiGraphics graphics, int mouseX, int mouseY) {
-        graphics.enableScissor(pageLeft(), pageTop(), pageLeft() + pageWidth(), pageTop() + pageHeight());
-        drawSky(graphics);
+    private void drawBrowser(GuiGraphics graphics, int mouseX, int mouseY, float partial) {
+        int viewX = Mth.clamp(Mth.floor(prevX + (mapX - prevX) * partial), mapTop, mapBottom - 1);
+        int viewY = Mth.clamp(Mth.floor(prevY + (mapY - prevY) * partial), mapLeft, mapRight - 1);
+        int paneLeft = paneLeft();
+        int paneTop = paneTop();
+        int left = paneLeft + MAP_X;
+        int top = paneTop + MAP_Y;
+        PlayerKnowledge knowledge = PlayerKnowledge.of(minecraft.player);
+        float ticks = minecraft.player.tickCount + partial;
+        long sparkle = Util.getNanos() / 50000000L;
 
-        graphics.pose().pushPose();
-        graphics.pose().translate(toWindowX(0), toWindowY(0), 0);
-        graphics.pose().scale(1F / zoom, 1F / zoom, 1F);
+        graphics.enableScissor(left, top, left + MAP_W, top + MAP_H);
+        ResearchCategory open = openCategory == null ? null : categoryRegistry().get(openCategory);
+        if (open != null) {
+            int u = (int) ((float) (viewX - mapTop) / Math.abs(mapTop - mapBottom) * 288.0F) / 2;
+            int v = (int) ((float) (viewY - mapLeft) / Math.abs(mapLeft - mapRight) * 316.0F) / 2;
+            RenderSystem.enableBlend();
+            RenderSystem.defaultBlendFunc();
+            graphics.blit(open.background(), left, top, MAP_W, MAP_H, u, v, MAP_W / 2, MAP_H / 2,
+                    SHEET_SIZE, SHEET_SIZE);
+        }
 
         Registry<ResearchEntry> entries = entries();
-        PlayerKnowledge knowledge = PlayerKnowledge.of(minecraft.player);
         for (Map.Entry<ResourceKey<ResearchEntry>, ResearchEntry> entry : entries.entrySet()) {
             ResearchEntry research = entry.getValue();
             if (!research.category().equals(openCategory)) {
                 continue;
             }
             ResourceLocation id = entry.getKey().location();
+            int x = research.column() * GRID - viewX + 11 + left;
+            int y = research.row() * GRID - viewY + 11 + top;
             boolean known = knowledge.hasResearch(id);
-            if (!known && !research.leadsTo(knowledge, id)) {
-                continue;
-            }
-            float[] colour = lineColour(research, id, knowledge);
             for (ResourceLocation parentId : research.parents()) {
                 ResearchEntry parent = entries.get(parentId);
-                if (parent != null && parent.category().equals(openCategory)
-                        && (known || knowledge.hasResearch(parentId) || parent.isShownTo(knowledge, parentId))) {
-                    drawLine(graphics, research.column(), research.row(), parent.column(), parent.row(), colour);
+                if (parent == null || !parent.category().equals(openCategory)) {
+                    continue;
+                }
+                int toX = parent.column() * GRID - viewX + 11 + left;
+                int toY = parent.row() * GRID - viewY + 11 + top;
+                if (known) {
+                    drawLine(graphics, x, y, toX, toY, 0.1F, 0.1F, 0.1F, ticks, false);
+                } else if (research.leadsTo(knowledge, id)) {
+                    if (knowledge.hasResearch(parentId)) {
+                        drawLine(graphics, x, y, toX, toY, 0.0F, 1.0F, 0.0F, ticks, true);
+                    } else if ((!parent.flags().hidden() && !research.flags().lost()
+                            || parent.isFound(knowledge, parentId))
+                            && (!parent.flags().concealed() || parent.isAvailableTo(knowledge))) {
+                        drawLine(graphics, x, y, toX, toY, 0.0F, 0.0F, 1.0F, ticks, true);
+                    }
+                }
+            }
+            for (ResourceLocation siblingId : research.siblings()) {
+                ResearchEntry sibling = entries.get(siblingId);
+                if (sibling == null || !sibling.category().equals(openCategory) || sibling.parents().contains(id)) {
+                    continue;
+                }
+                int toX = sibling.column() * GRID - viewX + 11 + left;
+                int toY = sibling.row() * GRID - viewY + 11 + top;
+                if (known) {
+                    drawLine(graphics, x, y, toX, toY, 0.1F, 0.1F, 0.2F, ticks, false);
+                } else if (research.leadsTo(knowledge, id)) {
+                    if (knowledge.hasResearch(siblingId)) {
+                        drawLine(graphics, x, y, toX, toY, 0.0F, 1.0F, 0.0F, ticks, true);
+                    } else if ((!sibling.flags().hidden() || sibling.isFound(knowledge, siblingId))
+                            && (!sibling.flags().concealed() || sibling.isAvailableTo(knowledge))) {
+                        drawLine(graphics, x, y, toX, toY, 0.0F, 0.0F, 1.0F, ticks, true);
+                    }
                 }
             }
         }
 
         hovered = null;
         hoveredId = null;
-        boolean overPage = mouseX >= pageLeft() && mouseX < pageLeft() + pageWidth()
-                && mouseY >= pageTop() && mouseY < pageTop() + pageHeight();
-        double treeMouseX = toTreeX(mouseX);
-        double treeMouseY = toTreeY(mouseY);
+        boolean overMap = mouseX >= left && mouseY >= top && mouseX < left + MAP_W && mouseY < top + MAP_H;
         for (Map.Entry<ResourceKey<ResearchEntry>, ResearchEntry> entry : entries.entrySet()) {
             ResearchEntry research = entry.getValue();
-            if (!research.category().equals(openCategory)) {
-                continue;
-            }
             ResourceLocation id = entry.getKey().location();
-            if (!research.isShownTo(knowledge, id)) {
+            int dx = research.column() * GRID - viewX;
+            int dy = research.row() * GRID - viewY;
+            if (!research.category().equals(openCategory) || dx < -GRID || dy < -GRID || dx > MAP_W || dy > MAP_H
+                    || !research.isShownTo(knowledge, id)) {
                 continue;
             }
-            int x = research.column() * GRID;
-            int y = research.row() * GRID;
-            drawNode(graphics, research, id, knowledge, x, y);
-            if (overPage && treeMouseX >= x - 3 && treeMouseX < x + ICON + 3
-                    && treeMouseY >= y - 3 && treeMouseY < y + ICON + 3) {
+            int x = left + dx;
+            int y = top + dy;
+            boolean unlockable = research.isAvailableTo(knowledge);
+            float bright;
+            if (knowledge.hasResearch(id)) {
+                bright = 1.0F;
+            } else if (unlockable) {
+                bright = (float) Math.sin((Util.getMillis() % 600L) / 600.0 * Math.PI * 2.0) * 0.25F + 0.75F;
+            } else {
+                bright = 0.3F;
+            }
+            if (research.warp() > 0) {
+                drawForbidden(graphics, x + 11, y + 11, minecraft.player.tickCount);
+            }
+            RenderSystem.enableBlend();
+            RenderSystem.defaultBlendFunc();
+            graphics.setColor(bright, bright, bright, 1.0F);
+            int plate;
+            if (research.flags().round()) {
+                plate = 54;
+            } else if (research.flags().hidden()) {
+                plate = research.secondary() ? 230 : 86;
+            } else {
+                plate = research.secondary() ? 110 : 0;
+            }
+            graphics.blit(SHEET, x - 2, y - 2, plate, PLATE_ROW, PLATE, PLATE, SHEET_SIZE, SHEET_SIZE);
+            if (research.flags().special()) {
+                graphics.blit(SHEET, x - 2, y - 2, 26, PLATE_ROW, PLATE, PLATE, SHEET_SIZE, SHEET_SIZE);
+            }
+            graphics.setColor(1.0F, 1.0F, 1.0F, 1.0F);
+            if (HIGHLIGHTED.contains(id)) {
+                RenderSystem.enableBlend();
+                graphics.blit(SPARKLE, x - 5, y - 5, (int) (sparkle % 16L) * 16, 80, 16, 16, SHEET_SIZE, SHEET_SIZE);
+            }
+            if (research.texture().isPresent()) {
+                float shade = unlockable ? 1.0F : 0.2F;
+                RenderSystem.enableBlend();
+                graphics.setColor(shade, shade, shade, 1.0F);
+                graphics.blit(research.texture().get(), x + 3, y + 3, 0, 0, ICON, ICON, ICON, ICON);
+                graphics.setColor(1.0F, 1.0F, 1.0F, 1.0F);
+            } else {
+                graphics.renderItem(research.iconStack(), x + 3, y + 3);
+                if (!unlockable) {
+                    // items take no tint, so the original's darkening is laid over them
+                    graphics.pose().pushPose();
+                    graphics.pose().translate(0, 0, 200);
+                    graphics.fill(x + 3, y + 3, x + 3 + ICON, y + 3 + ICON, 0xE6000000);
+                    graphics.pose().popPose();
+                }
+            }
+            if (overMap && mouseX >= x && mouseX <= x + 22 && mouseY >= y && mouseY <= y + 22) {
                 hovered = research;
                 hoveredId = id;
             }
         }
-        graphics.pose().popPose();
         graphics.disableScissor();
-    }
 
-    private void drawSky(GuiGraphics graphics) {
-        ResearchCategory open = openCategory == null ? null : categoryRegistry().get(openCategory);
+        drawTabs(graphics, paneLeft, paneTop, sparkle);
         RenderSystem.enableBlend();
         RenderSystem.defaultBlendFunc();
-        if (open != null) {
-            drawSkyLayer(graphics, open.background(), BACK_DRIFT);
-        }
-    }
+        graphics.pose().pushPose();
+        graphics.pose().translate(0, 0, 250);
+        graphics.blit(SHEET, paneLeft, paneTop, 0, 0, PANE_W, PANE_H, SHEET_SIZE, SHEET_SIZE);
+        graphics.pose().popPose();
 
-    private void drawSkyLayer(GuiGraphics graphics, ResourceLocation texture, double drift) {
-        int w = pageWidth();
-        int h = pageHeight();
-        float u = (float) ((viewX - w * zoom / 2.0) / drift);
-        float v = (float) ((viewY - h * zoom / 2.0) / drift);
-        // sheet is declared at a quarter of its size so it tiles
-        graphics.blit(texture, pageLeft(), pageTop(), w, h, u, v, Math.round(w * zoom), Math.round(h * zoom),
-                SKY_REPEAT, SKY_REPEAT);
-    }
-
-    private static float[] lineColour(ResearchEntry research, ResourceLocation id, PlayerKnowledge knowledge) {
-        if (knowledge.hasResearch(id)) {
-            return new float[] {0.6F, 0.6F, 0.7F};
-        }
-        if (research.isAvailableTo(knowledge)) {
-            return new float[] {0.25F, 0.25F, 0.3F};
-        }
-        return new float[] {0.1F, 0.1F, 0.15F};
-    }
-
-    private void drawNode(GuiGraphics graphics, ResearchEntry research, ResourceLocation id,
-            PlayerKnowledge knowledge, int x, int y) {
-        float bright;
-        if (knowledge.hasResearch(id)) {
-            bright = 1F;
-        } else if (research.isAvailableTo(knowledge)) {
-            double phase = (Util.getMillis() % 600L) / 600.0 * Math.PI * 2.0;
-            bright = (float) (Math.sin(phase) * 0.25 + 0.75);
-        } else {
-            bright = 0.3F;
-        }
-        RenderSystem.enableBlend();
-        RenderSystem.defaultBlendFunc();
-        graphics.setColor(bright, bright, bright, 1F);
-        int from = research.flags().round() ? PLATE_ROUND : PLATE_SQUARE;
-        graphics.blit(SHEET, x - 8, y - 8, from, PLATE_ROW, PLATE, PLATE, SHEET_SIZE, SHEET_SIZE);
-        if (research.flags().special()) {
-            graphics.blit(SHEET, x - 8, y - 8, PLATE_BRACKETS, PLATE_ROW, PLATE, PLATE, SHEET_SIZE, SHEET_SIZE);
-        }
-        graphics.setColor(1F, 1F, 1F, 1F);
-        if (research.texture().isPresent()) {
-            graphics.blit(research.texture().get(), x, y, 0, 0, ICON, ICON, ICON, ICON);
-        } else {
-            graphics.renderItem(research.iconStack(), x, y);
-        }
-        if (bright < 1F) {
-            // items cannot be tinted, so unknown nodes are shaded over instead
-            int shade = Math.round((1F - bright) * 0xC0);
+        if (hovered != null) {
             graphics.pose().pushPose();
-            graphics.pose().translate(0, 0, 200);
-            graphics.fill(x, y, x + ICON, y + ICON, shade << 24);
+            graphics.pose().translate(0, 0, 400);
+            drawTooltip(graphics, hovered, hoveredId, knowledge, mouseX + 6, mouseY - 4);
             graphics.pose().popPose();
         }
     }
 
-    private void drawLine(GuiGraphics graphics, int fromColumn, int fromRow, int toColumn, int toRow,
-            float[] colour) {
-        int across = Math.abs(fromColumn - toColumn);
-        int down = Math.abs(fromRow - toRow);
-        int stepX = across == 0 ? 0 : (fromColumn - toColumn > 0 ? -1 : 1);
-        int stepY = down == 0 ? 0 : (fromRow - toRow > 0 ? -1 : 1);
-        boolean wide = across > 1 && down > 1;
-        int x = fromColumn * GRID - 4;
-        int y = fromRow * GRID - 4;
-
-        RenderSystem.enableBlend();
-        RenderSystem.defaultBlendFunc();
-        graphics.setColor(colour[0], colour[1], colour[2], 1F);
-
-        int head = stepY < 0 ? 64 : stepY > 0 ? 96 : stepX > 0 ? 160 : stepX < 0 ? 128 : -1;
-        if (head >= 0) {
-            piece(graphics, x - 4, y - 4, head, 112, 32);
-        }
-
-        int row = 1;
-        int column = 0;
-        for (; row < down - (wide ? 1 : 0); row++) {
-            piece(graphics, x + stepX * GRID * column, y + stepY * GRID * row, 0, 228, GRID);
-        }
-        int atX = x + stepX * GRID * column;
-        int atY = y + stepY * GRID * row;
-        if (wide) {
-            if (stepX < 0 && stepY > 0) {
-                piece(graphics, atX - GRID, atY, 0, 180, 2 * GRID);
-            } else if (stepX > 0 && stepY > 0) {
-                piece(graphics, atX, atY, 48, 180, 2 * GRID);
-            } else if (stepX < 0 && stepY < 0) {
-                piece(graphics, atX - GRID, atY - GRID, 96, 180, 2 * GRID);
-            } else if (stepX > 0 && stepY < 0) {
-                piece(graphics, atX, atY - GRID, 144, 180, 2 * GRID);
+    private void drawTabs(GuiGraphics graphics, int paneLeft, int paneTop, long sparkle) {
+        int count = 0;
+        boolean swop = false;
+        for (ResourceKey<ResearchCategory> key : categories) {
+            if (count == TABS_A_SIDE) {
+                count = 0;
+                swop = true;
             }
-        } else if (stepX < 0 && stepY > 0) {
-            piece(graphics, atX, atY, 48, 228, GRID);
-        } else if (stepX > 0 && stepY > 0) {
-            piece(graphics, atX, atY, 72, 228, GRID);
-        } else if (stepX < 0 && stepY < 0) {
-            piece(graphics, atX, atY, 96, 228, GRID);
-        } else if (stepX > 0 && stepY < 0) {
-            piece(graphics, atX, atY, 120, 228, GRID);
-        }
-        row += wide ? 1 : 0;
-        for (column += wide ? 2 : 1; column < across; column++) {
-            piece(graphics, x + stepX * GRID * column, y + stepY * GRID * row, 24, 228, GRID);
-        }
-        graphics.setColor(1F, 1F, 1F, 1F);
-    }
-
-    private static void piece(GuiGraphics graphics, int x, int y, int fromX, int fromY, int size) {
-        graphics.blit(SHEET, x, y, fromX, fromY, size, size, SHEET_SIZE, SHEET_SIZE);
-    }
-
-    private void drawFrame(GuiGraphics graphics) {
-        RenderSystem.enableBlend();
-        RenderSystem.defaultBlendFunc();
-        int left = boxLeft();
-        int top = boxTop();
-        int right = left + boxWidth();
-        int bottom = top + boxHeight();
-        for (int x = left + 16; x < right - 16; x += FRAME_RUN) {
-            int run = Math.min(FRAME_RUN, right - 16 - x);
-            graphics.blit(SHEET, x, top - 2, FRAME_RUN_FROM, FRAME_FROM, run, FRAME_CORNER, SHEET_SIZE, SHEET_SIZE);
-            graphics.blit(SHEET, x, bottom - 20, FRAME_RUN_FROM, FRAME_FROM, run, FRAME_CORNER,
-                    SHEET_SIZE, SHEET_SIZE);
-        }
-        for (int y = top + 16; y < bottom - 16; y += FRAME_RUN) {
-            int run = Math.min(FRAME_RUN, bottom - 16 - y);
-            graphics.blit(SHEET, left - 2, y, FRAME_FROM, FRAME_RUN_FROM, FRAME_CORNER, run, SHEET_SIZE, SHEET_SIZE);
-            graphics.blit(SHEET, right - 20, y, FRAME_FROM, FRAME_RUN_FROM, FRAME_CORNER, run,
-                    SHEET_SIZE, SHEET_SIZE);
-        }
-        corner(graphics, left - 2, top - 2);
-        corner(graphics, left - 2, bottom - 20);
-        corner(graphics, right - 20, top - 2);
-        corner(graphics, right - 20, bottom - 20);
-    }
-
-    private static void corner(GuiGraphics graphics, int x, int y) {
-        graphics.blit(SHEET, x, y, FRAME_FROM, FRAME_FROM, FRAME_CORNER, FRAME_CORNER, SHEET_SIZE, SHEET_SIZE);
-    }
-
-    private int tabX() {
-        return boxLeft() + TAB_X;
-    }
-
-    private int tabY(int index) {
-        return boxTop() + TAB_Y + index * TAB_STEP;
-    }
-
-    private void drawTabs(GuiGraphics graphics) {
-        for (int index = 0; index < categories.size(); index++) {
-            ResourceKey<ResearchCategory> key = categories.get(index);
-            int y = tabY(index);
+            boolean selected = key.equals(openCategory);
+            int s0 = swop ? 264 : 0;
+            int s1 = selected ? 0 : TAB;
+            int s2 = swop ? (selected ? 14 : 6) : (selected ? 0 : 8);
+            int y = paneTop + count * TAB;
             RenderSystem.enableBlend();
             RenderSystem.defaultBlendFunc();
-            corner(graphics, tabX() - 3, y - 3);
-            float strength = key.equals(openCategory) ? 1F : 0.66F;
-            graphics.setColor(strength, strength, strength, key.equals(openCategory) ? 1F : 0.8F);
-            graphics.blit(categoryRegistry().get(key).icon(), tabX(), y, 0, 0, ICON, ICON, ICON, ICON);
-            graphics.setColor(1F, 1F, 1F, 1F);
-        }
-    }
-
-    private void tabTooltip(GuiGraphics graphics, int mouseX, int mouseY) {
-        for (int index = 0; index < categories.size(); index++) {
-            if (overTab(index, mouseX, mouseY)) {
-                graphics.renderTooltip(font, Component.empty().append(ResearchCategory.displayName(categories.get(index)))
-                        .append(" (" + completion(categories.get(index)) + "%)"), mouseX, mouseY);
-                return;
+            if (swop) {
+                mirrored(graphics, paneLeft + s0 - 8, y, 176 + s1, TAB_ROW);
+            } else {
+                graphics.blit(SHEET, paneLeft - TAB + s0, y, 152 + s1, TAB_ROW, TAB, TAB, SHEET_SIZE, SHEET_SIZE);
             }
-        }
-    }
-
-    // original's: the share of a tab's research that is known, leaving out what everyone starts with
-    private int completion(ResourceKey<ResearchCategory> category) {
-        PlayerKnowledge knowledge = PlayerKnowledge.of(minecraft.player);
-        int all = 0;
-        int known = 0;
-        for (var entry : entries().entrySet()) {
-            if (entry.getValue().category().equals(category) && !entry.getValue().autoUnlock()) {
-                all++;
-                if (knowledge.hasResearch(entry.getKey().location())) {
-                    known++;
+            if (HIGHLIGHTED.contains(key.location())) {
+                graphics.blit(SPARKLE, paneLeft - 27 + s2 + s0, y - 4, (int) (sparkle % 16L) * 16, 80, 16, 16,
+                        SHEET_SIZE, SHEET_SIZE);
+            }
+            RenderSystem.enableBlend();
+            graphics.blit(categoryRegistry().get(key).icon(), paneLeft - 19 + s2 + s0, y + 4, 0, 0, ICON, ICON,
+                    ICON, ICON);
+            if (!selected) {
+                if (swop) {
+                    mirrored(graphics, paneLeft + s0 - 8, y, 224, TAB_ROW);
+                } else {
+                    graphics.blit(SHEET, paneLeft - TAB + s0, y, 200, TAB_ROW, TAB, TAB, SHEET_SIZE, SHEET_SIZE);
                 }
             }
+            count++;
         }
-        return all == 0 ? 0 : known * 100 / all;
     }
 
-    private boolean overTab(int index, double mouseX, double mouseY) {
-        int y = tabY(index);
-        return mouseX >= tabX() && mouseX < tabX() + ICON && mouseY >= y && mouseY < y + ICON;
+    // original drawTexturedModalRectReversed: the sheet read right to left, from the given edge
+    private static void mirrored(GuiGraphics graphics, int x, int y, int fromRight, int fromY) {
+        graphics.pose().pushPose();
+        graphics.pose().translate(x + TAB, y, 0);
+        graphics.pose().scale(-1.0F, 1.0F, 1.0F);
+        graphics.blit(SHEET, 0, 0, fromRight - TAB, fromY, TAB, TAB, SHEET_SIZE, SHEET_SIZE);
+        graphics.pose().popPose();
     }
 
-    private List<Component> describe(ResearchEntry research, ResourceLocation id, PlayerKnowledge knowledge) {
-        List<Component> lines = new ArrayList<>();
-        lines.add(ResearchEntry.displayName(id).copy().withStyle(ChatFormatting.GOLD));
-        lines.add(ResearchEntry.description(id));
-        if (research.warp() > 0) {
-            int level = Math.min(5, research.warp());
-            lines.add(Component.translatable("research.alchemia.forbidden",
-                    Component.translatable("research.alchemia.forbidden." + level))
-                    .withStyle(ChatFormatting.DARK_PURPLE, ChatFormatting.BOLD));
+    private void drawTooltip(GuiGraphics graphics, ResearchEntry research, ResourceLocation id,
+            PlayerKnowledge knowledge, int x, int y) {
+        boolean known = knowledge.hasResearch(id);
+        boolean unlockable = research.isAvailableTo(knowledge);
+        Component name = ResearchEntry.displayName(id);
+        if (!known && !unlockable) {
+            name = name.copy().withStyle(GALACTIC);
         }
-
-        if (knowledge.hasResearch(id)) {
-            lines.add(Component.translatable("research.alchemia.known").withStyle(ChatFormatting.GREEN));
-            lines.add(Component.translatable("research.alchemia.open").withStyle(ChatFormatting.DARK_GRAY));
-        } else if (!research.isAvailableTo(knowledge)) {
-            lines.add(Component.translatable("research.alchemia.locked").withStyle(ChatFormatting.DARK_GRAY));
-        } else if (research.secondary()) {
-            // original: the price in research points, the short ones flagged
-            boolean affords = me.moonscenty.alchemia.research.ResearchPurchase.affords(minecraft.player, research);
-            Component price = Component.empty();
-            List<Holder<Aspect>> order = research.requirements().sortedByAmount();
-            for (int index = 0; index < order.size(); index++) {
-                Holder<Aspect> aspect = order.get(index);
-                boolean enough = knowledge.points(aspect) >= research.requirements().get(aspect);
-                Component part = knowledge.knows(aspect)
-                        ? Component.translatable("research.alchemia.cost", aspect.value().displayName(),
-                                research.requirements().get(aspect))
-                        : Component.translatable("item.alchemia.unknown_aspect");
-                price = Component.empty().append(price).append(index > 0 ? ", " : "")
-                        .append(part.copy().withStyle(enough ? ChatFormatting.GRAY : ChatFormatting.RED));
-            }
-            lines.add(price);
-            lines.add(Component.translatable(affords ? "research.alchemia.purchase" : "research.alchemia.short")
-                    .withStyle(affords ? ChatFormatting.DARK_GREEN : ChatFormatting.RED, ChatFormatting.ITALIC));
-        } else if (carriesNote(id)) {
-            lines.add(Component.translatable("research.alchemia.has_note")
-                    .withStyle(ChatFormatting.BLUE, ChatFormatting.ITALIC));
-        } else if (canScribe()) {
-            lines.add(Component.translatable("research.alchemia.take_note")
-                    .withStyle(ChatFormatting.DARK_GREEN, ChatFormatting.ITALIC));
+        if (!unlockable) {
+            Component missing = Component.translatable("research.alchemia.locked");
+            int wide = (int) Math.max(font.width(name), font.width(missing) / 1.5F);
+            int tall = font.wordWrapHeight(missing, wide * 2);
+            graphics.fill(x - 3, y - 3, x + wide + 3, y + tall + 10, BOX);
+            half(graphics, x, y + 12, () -> graphics.drawWordWrap(font, missing, 0, 0, wide * 2, MISSING));
         } else {
-            lines.add(Component.translatable("research.alchemia.need_scribing")
-                    .withStyle(ChatFormatting.RED, ChatFormatting.ITALIC));
+            boolean secondary = !known && !research.requirements().isEmpty() && research.secondary();
+            boolean primary = !secondary && !known;
+            Component subtitle = ResearchEntry.description(id);
+            int wide = (int) Math.max(font.width(name), font.width(subtitle) / 1.9F);
+            int extra = 0;
+            if (primary) {
+                extra += 9;
+                wide = (int) Math.max(wide, font.width(Component.translatable("research.alchemia.need_scribing")) / 1.9F);
+            }
+            if (secondary) {
+                extra += 29;
+                wide = (int) Math.max(wide, font.width(Component.translatable("research.alchemia.short")) / 1.9F);
+            }
+            Component forbidden = null;
+            if (research.warp() > 0) {
+                forbidden = Component.translatable("research.alchemia.forbidden",
+                        Component.translatable("research.alchemia.forbidden." + Math.min(5, research.warp())));
+                extra += 9;
+                wide = (int) Math.max(wide, font.width(forbidden) / 1.9F);
+            }
+            int nameHeight = font.wordWrapHeight(name, Math.max(1, wide)) + 5;
+            graphics.fill(x - 3, y - 3, x + wide + 3, y + nameHeight + 6 + extra, BOX);
+            half(graphics, x, y + nameHeight - 1, () -> graphics.drawString(font, subtitle, 0, 0, SUBTITLE, true));
+            if (forbidden != null) {
+                Component warp = forbidden;
+                half(graphics, x, y + nameHeight + 8, () -> graphics.drawString(font, warp, 0, 0, 0xFFFFFFFF, true));
+                nameHeight += 9;
+            }
+            int below = y + nameHeight + 8;
+            if (primary) {
+                Component line;
+                int colour;
+                if (carriesNote(id)) {
+                    line = Component.translatable("research.alchemia.has_note");
+                    colour = HAS_NOTE;
+                } else if (hasScribeStuff) {
+                    line = Component.translatable("research.alchemia.take_note");
+                    colour = CAN;
+                } else {
+                    line = Component.translatable("research.alchemia.need_scribing");
+                    colour = CANNOT;
+                }
+                half(graphics, x, below, () -> graphics.drawString(font, line, 0, 0, colour, true));
+            } else if (secondary) {
+                boolean enough = true;
+                int place = 0;
+                for (Holder<Aspect> aspect : research.requirements().sortedByAmount()) {
+                    int wanted = research.requirements().get(aspect);
+                    if (knowledge.knows(aspect)) {
+                        float alpha = 1.0F;
+                        if (knowledge.points(aspect) < wanted) {
+                            alpha = (float) Math.sin((Util.getMillis() % 600L) / 600.0 * Math.PI * 2.0) * 0.25F
+                                    + 0.75F;
+                            enough = false;
+                        }
+                        drawTag(graphics, font, aspect.value(), wanted, x + place * ICON, below, alpha);
+                    } else {
+                        enough = false;
+                        RenderSystem.enableBlend();
+                        RenderSystem.defaultBlendFunc();
+                        graphics.setColor(0.5F, 0.5F, 0.5F, 0.5F);
+                        graphics.blit(UNKNOWN, x + place * ICON, below, 0, 0, ICON, ICON, ICON, ICON);
+                        graphics.setColor(1.0F, 1.0F, 1.0F, 1.0F);
+                    }
+                    place++;
+                }
+                Component line = Component.translatable(enough ? "research.alchemia.purchase" : "research.alchemia.short");
+                int colour = enough ? CAN : CANNOT;
+                half(graphics, x, y + nameHeight + 27, () -> graphics.drawString(font, line, 0, 0, colour, true));
+            }
         }
-        return lines;
+        int colour = unlockable ? (research.flags().special() ? 0xFFFFFF80 : 0xFFFFFFFF)
+                : (research.flags().special() ? 0xFF808040 : 0xFF808080);
+        graphics.drawString(font, name, x, y, colour, true);
+    }
+
+    private static void half(GuiGraphics graphics, int x, int y, Runnable draw) {
+        graphics.pose().pushPose();
+        graphics.pose().translate(x, y, 0);
+        graphics.pose().scale(0.5F, 0.5F, 1.0F);
+        draw.run();
+        graphics.pose().popPose();
+    }
+
+    // original UtilsFX.drawTag: the icon in its colour, the amount small and outlined in a corner
+    private static void drawTag(GuiGraphics graphics, Font font, Aspect aspect, int amount, int x, int y,
+            float alpha) {
+        RenderSystem.enableBlend();
+        RenderSystem.defaultBlendFunc();
+        int colour = aspect.color();
+        graphics.setColor(((colour >> 16) & 0xFF) / 255F, ((colour >> 8) & 0xFF) / 255F, (colour & 0xFF) / 255F,
+                alpha);
+        graphics.blit(aspect.icon(), x, y, 0, 0, ICON, ICON, ICON, ICON);
+        graphics.setColor(1.0F, 1.0F, 1.0F, 1.0F);
+        String text = String.valueOf(amount);
+        int textX = 32 - font.width(text) + x * 2;
+        int textY = 32 - font.lineHeight + y * 2;
+        graphics.pose().pushPose();
+        graphics.pose().scale(0.5F, 0.5F, 1.0F);
+        graphics.drawString(font, text, textX - 1, textY, 0xFF000000, false);
+        graphics.drawString(font, text, textX + 1, textY, 0xFF000000, false);
+        graphics.drawString(font, text, textX, textY - 1, 0xFF000000, false);
+        graphics.drawString(font, text, textX, textY + 1, 0xFF000000, false);
+        graphics.drawString(font, text, textX, textY, 0xFFFFFFFF, false);
+        graphics.pose().popPose();
+    }
+
+    // original drawLine: a thick strip that bends towards its far end, and wriggles while still to be learned
+    private static void drawLine(GuiGraphics graphics, int x, int y, int x2, int y2, float r, float g, float b,
+            float ticks, boolean wiggle) {
+        double d3 = x - x2;
+        double d4 = y - y2;
+        float distance = Mth.sqrt((float) (d3 * d3 + d4 * d4));
+        int steps = (int) (distance / 2.0F);
+        if (steps <= 0) {
+            return;
+        }
+        float dx = (float) (d3 / steps);
+        float dy = (float) (d4 / steps);
+        boolean across = Math.abs(d3) > Math.abs(d4);
+        if (across) {
+            dx *= 2.0F;
+        } else {
+            dy *= 2.0F;
+        }
+        float[][] points = new float[steps + 1][6];
+        for (int a = 0; a <= steps; a++) {
+            float r2 = r;
+            float g2 = g;
+            float b2 = b;
+            float mx = 0.0F;
+            float my = 0.0F;
+            float alpha = 0.6F;
+            if (wiggle) {
+                float phase = (float) a / steps;
+                mx = Mth.sin((ticks + a) / 7.0F) * 5.0F * (1.0F - phase);
+                my = Mth.sin((ticks + a) / 5.0F) * 5.0F * (1.0F - phase);
+                r2 = r * (1.0F - phase);
+                g2 = g * (1.0F - phase);
+                b2 = b * (1.0F - phase);
+                alpha *= phase;
+            }
+            points[a] = new float[] {x - dx * a + mx, y - dy * a + my, r2, g2, b2, alpha};
+            if (across) {
+                dx *= 1.0F - 1.0F / (steps * 3.0F / 2.0F);
+            } else {
+                dy *= 1.0F - 1.0F / (steps * 3.0F / 2.0F);
+            }
+        }
+        RenderSystem.enableBlend();
+        RenderSystem.defaultBlendFunc();
+        RenderSystem.setShader(GameRenderer::getPositionColorShader);
+        Matrix4f matrix = graphics.pose().last().pose();
+        BufferBuilder buffer = Tesselator.getInstance().begin(VertexFormat.Mode.QUADS, DefaultVertexFormat.POSITION_COLOR);
+        for (int a = 0; a < steps; a++) {
+            float[] from = points[a];
+            float[] to = points[a + 1];
+            float ex = to[0] - from[0];
+            float ey = to[1] - from[1];
+            float length = Mth.sqrt(ex * ex + ey * ey);
+            if (length < 1.0E-4F) {
+                continue;
+            }
+            // three pixels wide, as the original's line width
+            float nx = -ey / length * 1.5F;
+            float ny = ex / length * 1.5F;
+            buffer.addVertex(matrix, from[0] + nx, from[1] + ny, 0).setColor(from[2], from[3], from[4], from[5]);
+            buffer.addVertex(matrix, from[0] - nx, from[1] - ny, 0).setColor(from[2], from[3], from[4], from[5]);
+            buffer.addVertex(matrix, to[0] - nx, to[1] - ny, 0).setColor(to[2], to[3], to[4], to[5]);
+            buffer.addVertex(matrix, to[0] + nx, to[1] + ny, 0).setColor(to[2], to[3], to[4], to[5]);
+        }
+        var built = buffer.build();
+        if (built != null) {
+            BufferUploader.drawWithShader(built);
+        }
+    }
+
+    // original drawForbidden: a dark purple swirl from the node sheet behind forbidden research
+    private static void drawForbidden(GuiGraphics graphics, int x, int y, int ticks) {
+        int frames = 32;
+        int frame = frames - 1 - ticks % frames;
+        RenderSystem.enableBlend();
+        RenderSystem.defaultBlendFunc();
+        graphics.setColor(0x44 / 255F, 0x00 / 255F, 0x55 / 255F, 0.66F);
+        graphics.blit(NODES, x - 40, y - 40, 80, 80, frame, 5, 1, 1, frames, frames);
+        graphics.setColor(1.0F, 1.0F, 1.0F, 1.0F);
     }
 
     private boolean carriesNote(ResourceLocation id) {
@@ -494,34 +652,47 @@ public class ThaumonomiconScreen extends Screen {
 
     @Override
     public boolean mouseClicked(double mouseX, double mouseY, int button) {
-        for (int index = 0; index < categories.size(); index++) {
-            if (overTab(index, mouseX, mouseY)) {
-                openCategory = categories.get(index);
-                viewX = 0;
-                viewY = 0;
+        popupUntil = Util.getMillis() - 1L;
+        PlayerKnowledge knowledge = PlayerKnowledge.of(minecraft.player);
+        if (hovered != null && !knowledge.hasResearch(hoveredId) && hovered.isAvailableTo(knowledge)) {
+            updateResearch();
+            if (hovered.secondary() && !hovered.requirements().isEmpty()) {
+                if (ResearchPurchase.affords(minecraft.player, hovered)) {
+                    PacketDistributor.sendToServer(new me.moonscenty.alchemia.network.BuyResearch(hoveredId));
+                }
+            } else if (hasScribeStuff && !carriesNote(hoveredId)) {
+                PacketDistributor.sendToServer(new RequestNote(hoveredId));
+                popupUntil = Util.getMillis() + 3000L;
+                popup = Component.translatable("research.alchemia.popup", ResearchEntry.displayName(hoveredId));
+            }
+            return true;
+        }
+        if (hovered != null && knowledge.hasResearch(hoveredId)) {
+            minecraft.setScreen(new ResearchPageScreen(this, hoveredId, hovered));
+            return true;
+        }
+        int count = 0;
+        boolean swop = false;
+        for (ResourceKey<ResearchCategory> key : categories) {
+            if (count == TABS_A_SIDE) {
+                count = 0;
+                swop = true;
+            }
+            double x = mouseX - (paneLeft() - TAB + (swop ? 280 : 0));
+            double y = mouseY - (paneTop() + count * TAB);
+            if (x >= 0 && x < TAB && y >= 0 && y < TAB) {
+                openCategory = key;
+                updateResearch();
                 minecraft.getSoundManager().play(net.minecraft.client.resources.sounds.SimpleSoundInstance
                         .forUI(me.moonscenty.alchemia.registry.ModSounds.CAMERA_CLACK.get(), 1.0F, 0.4F));
                 return true;
             }
+            count++;
         }
-        if (hovered != null) {
-            PlayerKnowledge knowledge = PlayerKnowledge.of(minecraft.player);
-            if (knowledge.hasResearch(hoveredId)) {
-                minecraft.setScreen(new ResearchPageScreen(this, hoveredId, hovered));
-                return true;
-            }
-            if (me.moonscenty.alchemia.research.ResearchPurchase.canBuy(knowledge, hoveredId, hovered)) {
-                if (me.moonscenty.alchemia.research.ResearchPurchase.affords(minecraft.player, hovered)) {
-                    PacketDistributor.sendToServer(new me.moonscenty.alchemia.network.BuyResearch(hoveredId));
-                }
-                return true;
-            }
-            if (NoteRequests.isReady(knowledge, hoveredId, hovered)) {
-                PacketDistributor.sendToServer(new RequestNote(hoveredId));
-                return true;
-            }
-        }
-        dragging = true;
+        int dragLeft = paneLeft() + DRAG_X;
+        int dragTop = paneTop() + MAP_Y;
+        dragging = button == 0 && mouseX >= dragLeft && mouseX < dragLeft + MAP_W && mouseY >= dragTop
+                && mouseY < dragTop + MAP_H;
         return super.mouseClicked(mouseX, mouseY, button);
     }
 
@@ -534,39 +705,15 @@ public class ThaumonomiconScreen extends Screen {
     @Override
     public boolean mouseDragged(double mouseX, double mouseY, int button, double dragX, double dragY) {
         if (dragging) {
-            viewX -= dragX * zoom;
-            viewY -= dragY * zoom;
-            keepInBounds();
+            mapX -= dragX;
+            mapY -= dragY;
+            goalX = prevX = mapX;
+            goalY = prevY = mapY;
+            goalX = Mth.clamp(goalX, mapTop, mapBottom - 1);
+            goalY = Mth.clamp(goalY, mapLeft, mapRight - 1);
             return true;
         }
         return super.mouseDragged(mouseX, mouseY, button, dragX, dragY);
-    }
-
-    @Override
-    public boolean mouseScrolled(double mouseX, double mouseY, double scrollX, double scrollY) {
-        if (scrollY != 0) {
-            zoom = Mth.clamp(zoom + (scrollY < 0 ? ZOOM_STEP : -ZOOM_STEP), ZOOM_MIN, ZOOM_MAX);
-            keepInBounds();
-            return true;
-        }
-        return super.mouseScrolled(mouseX, mouseY, scrollX, scrollY);
-    }
-
-    private void keepInBounds() {
-        int left = 0;
-        int right = 0;
-        int top = 0;
-        int bottom = 0;
-        for (ResearchEntry research : entries()) {
-            if (research.category().equals(openCategory)) {
-                left = Math.min(left, research.column() * GRID);
-                right = Math.max(right, research.column() * GRID);
-                top = Math.min(top, research.row() * GRID);
-                bottom = Math.max(bottom, research.row() * GRID);
-            }
-        }
-        viewX = Mth.clamp(viewX, left, right);
-        viewY = Mth.clamp(viewY, top, bottom);
     }
 
     @Override

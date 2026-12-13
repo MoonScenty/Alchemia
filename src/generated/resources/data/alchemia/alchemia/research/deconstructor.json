@@ -1,0 +1,25 @@
+{
+  "category": "alchemia:basics",
+  "column": 6,
+  "icon": "alchemia:deconstruction_table",
+  "pages": [
+    {
+      "type": "text",
+      "key": "research.alchemia.deconstructor.page"
+    },
+    {
+      "type": "recipe",
+      "recipe": "alchemia:deconstruction_table"
+    }
+  ],
+  "parents": [
+    "alchemia:researcher1"
+  ],
+  "requirements": {
+    "alchemia:cognitio": 3,
+    "alchemia:fabrico": 3,
+    "alchemia:perditio": 3
+  },
+  "round": true,
+  "row": 2
+}

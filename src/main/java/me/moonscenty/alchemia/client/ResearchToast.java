@@ -29,6 +29,9 @@ public class ResearchToast implements Toast {
         }
         ResearchEntry entry = minecraft.level.registryAccess().registryOrThrow(ModResearch.ENTRY_KEY).get(research);
         minecraft.getToasts().addToast(new ResearchToast(research, entry == null ? ItemStack.EMPTY : entry.iconStack()));
+        if (entry != null) {
+            ThaumonomiconScreen.highlight(research, entry.category().location());
+        }
     }
 
     @Override

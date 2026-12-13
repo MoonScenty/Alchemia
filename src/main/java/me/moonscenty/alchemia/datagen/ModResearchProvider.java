@@ -73,6 +73,8 @@ public class ModResearchProvider {
                 ModAspects.EXCHANGE, 3).picture().special().round().parents("node_tapper1").in(c);
         r("researcher1", at, null, 4, 1, 1, ModAspects.MIND, 3, ModAspects.SENSES, 3, ModAspects.ORDER, 3)
                 .picture().round().parents("research").in(c);
+        r("deconstructor", at, ModBlocks.DECONSTRUCTION_TABLE.get(), 6, 2, 1, ModAspects.MIND, 3, ModAspects.CRAFT, 3,
+                ModAspects.ENTROPY, 3).round().parents("researcher1").recipes("deconstruction_table").in(c);
         r("researcher2", at, null, 3, 3, 2, ModAspects.MIND, 6, ModAspects.ORDER, 3, ModAspects.SENSES, 3,
                 ModAspects.MAGIC, 3).picture().round().special().parents("researcher1").warp(1).in(c);
         r("research_dupe", at, null, 4, 5, 3, ModAspects.MIND, 6, ModAspects.EXCHANGE, 3, ModAspects.SENSES, 3,

@@ -1459,9 +1459,9 @@ python tools/remap_tiny.py legacymappings/mappings tc4/decompiled/thaumcraft tc4
   - 찾기는 TC4 `createClue`대로다: 스캔할 때 아이템·블록·엔티티·상 조건이 맞는 숨은 연구 가운데 하나를 골라 "찾음"으로 표시한다. 뒤틀림(목욕 소금), Primal Charm(원시 포커스)도 같은 표시를 준다. TC5식 단서 묶음(Clues 상수)과 TC5 받침대의 추가 게이트는 지웠다.
   - 연구 그림은 TC4처럼 `r_*` 그림을 쓰는 항목이 있다(`research_icon/<id>`, TC4 jar에서 읽음).
   - 연금 복제·제조·엔트로피 처리 레시피를 TC4 Alt 레시피로 바꿨다(화약·슬라임·점토·발광석·먹물 / 거미줄·이끼 낀 조약돌·얼음 / 금 간 석재 벽돌·뼛가루). TC4에 없는 것은 지웠다.
-  - 빠진 항목(기능이 아직 없음): `focus_warding`, `cap_copper`, `cap_silver`, `wand_ped_foc`, `node_stabilizer_adv`, `grate`, `flux_scrub`, `warded_arcana`, `pure_tin/silver/lead`, `trans_copper/tin/silver/lead`, `node_jar`, `deconstructor`, ~~`research_dupe`~~(연구 방식과 함께 넣었다), `prim_node`, `adv_alchemy_furnace`, `essentia_reservoir`, 골렘학의 나머지. 가상 항목 `cap_iron`·`rod_wood`는 처음부터 쓰므로 두지 않는다.
+  - 빠진 항목(기능이 아직 없음): `focus_warding`, `cap_copper`, `cap_silver`, `wand_ped_foc`, `node_stabilizer_adv`, `grate`, `flux_scrub`, `warded_arcana`, `pure_tin/silver/lead`, `trans_copper/tin/silver/lead`, `node_jar`, ~~`deconstructor`~~·~~`research_dupe`~~(연구 방식과 함께 넣었다), `prim_node`, `adv_alchemy_furnace`, `essentia_reservoir`, 골렘학의 나머지. 가상 항목 `cap_iron`·`rod_wood`는 처음부터 쓰므로 두지 않는다.
   - 없는 부모를 뺀 곳: 없음(`focal_manipulation`의 `VISPOWER`는 비스 망과 함께 되돌렸다).
-  - ~~아직 TC5인 연구 방식~~ → 아래 "연구 방식을 TC4로". 남은 것: 분해기, 형제 선, 연구 목록의 TC4 판 그림(`gui_research` 230줄)과 TC4 목록 화면 전체(secondary 연구의 상 아이콘 비용 표시 포함, 지금은 툴팁 글줄).
+  - ~~아직 TC5인 연구 방식~~ → 아래 "연구 방식을 TC4로"와 "연구 쪽 마무리".
 - [x] **비스 망을 TC4로** (2026-12-13)
   - TC4 `VisNetHandler`·`TileVisNode`대로 짓는다(`aura/visnet`). 단위는 센티비스(1/100 비스)로, 완드가 쥐는 단위와 같다.
   - 활성화된 오라 노드(원천, 범위 8): 원래 노드의 상을 원초 상으로 풀되 겹치면 큰 쪽(merge)을 남기고, 수식어(BRIGHT ×1.2·PALE ×0.8·FADING ×0.5)를 곱한 뒤 제곱근을 내림한 값을 매 틱 내놓는다. UNSTABLE은 ±2가 붙고 1/500로 다시 뽑는다. 완드로 끌어쓸 수 없다.
@@ -1498,6 +1498,10 @@ python tools/remap_tiny.py legacymappings/mappings tc4/decompiled/thaumcraft tc4
   - `research_dupe`(TC4 RESEARCHDUPE): 다 푼 노트를 종이·먹물 주머니와 (요구 상+이미 베낀 수) 점수로 베낀다. 탁자 화면 왼쪽 위 버튼.
   - 탁자 화면 상 목록은 발견한 상 전부(TC4 정렬), 점수와 보너스 반짝이를 보이고 쓸 수 없는 상은 흐리다.
   - `/thaumcraft aspects points <양>`으로 아는 상 모두에 점수를 더한다(시험용).
+- [x] **연구 쪽 마무리** (2026-12-13)
+  - Deconstruction Table(TC4 `TileDeconstructionTable`, 연구 `deconstructor`): 상이 있는 것을 하나씩 40틱마다 부수고, 원초 상으로 푼 양의 합/80 확률로 그 원초 상 하나를 띄운다. 화면(`gui_decontable`)에서 상을 누르면 그 상의 연구 점수 1. 깔때기는 위를 뺀 면으로. 몸체는 TC4 `ModelArcaneWorkbench`에 `decontable.png`, 위에 타우모미터·돌아가는 물건·도는 상. 레시피는 TC4 arcane(엔트로피 20).
+  - 연구 목록을 TC4 `GuiResearchBrowser`로 다시 지었다: 256×230 틀(`gui_research`), 224×196 지도에 배경을 위치에 맞춰 두 배로, 확대·축소 없이 끌어 옮기면 부드럽게 따라옴(마지막 자리 기억). 노드 판은 230줄(둥근·숨은·secondary·특수), 선은 흔들리는 굵은 곡선(부모·형제, 끝냄 회색·배울 수 있음 초록·아직 파랑). 탭은 왼쪽 9개, 넘치면 오른쪽에 뒤집어. 툴팁은 TC4처럼 직접 그리고(잠긴 것은 은하 문자, secondary는 상 아이콘과 양, 모자라면 깜빡임), 뒤틀림 연구 뒤엔 보랏빛 소용돌이, 새로 배운 연구·탭엔 반짝이(Esc·인벤토리 키로 닫을 때 지움), 노트를 받으면 3초 알림.
+  - 원본과 다른 점: 상을 새로 발견했을 때 `aspects`·기초 탭을 반짝이는 것은 아직 없다(TC4 `PacketAspectDiscovery`). 받침 위 타우모미터는 바닥에 떨어진 아이템 모양으로 그린다.
 - [ ] **2단계: 빈 것 채우기**
   - TC5 JSON 블록 모양을 쓰던 블록(Research Table, Arcane Workbench, Crucible, 받침대, 양초, 램프, Arcane Ear, Focal Manipulator, Infernal Furnace, Mnemonic Matrix, 탁자 등): TC4 렌더러·블록 그림(`lamp_side/top`, `arcaneear*`, `crucible1~6`, `pipe_*`, `pedestal_*`, `metalbase` …)을 보고 우리 JSON을 새로 짓는다.
   - TC4가 코드로 그리던 것: 밸브 고리(밸브 그림을 두께 있게, 지금은 막대만 그린다), Research Table 몸체(TC4는 두 칸짜리라 지금은 잉크병·두루마리만), 완드·지팡이·관·결정 메시.

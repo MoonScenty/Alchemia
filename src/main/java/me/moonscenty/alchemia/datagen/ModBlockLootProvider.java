@@ -101,6 +101,7 @@ public class ModBlockLootProvider extends BlockLootSubProvider {
                                                         true)))
                                 .otherwise(LootItem.lootTableItem(Blocks.NETHER_BRICKS))))));
         dropSelf(ModBlocks.WOODEN_TABLE.get());
+        dropSelf(ModBlocks.DECONSTRUCTION_TABLE.get());
         dropSelf(ModBlocks.ETHEREAL_BLOOM.get());
         dropSelf(ModBlocks.ARCANE_BORE.get());
         dropSelf(ModBlocks.ARCANE_BORE_BASE.get());

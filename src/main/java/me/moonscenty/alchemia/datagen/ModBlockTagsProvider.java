@@ -134,7 +134,7 @@ public class ModBlockTagsProvider extends BlockTagsProvider {
         tag(BlockTags.MINEABLE_WITH_PICKAXE).add(ModBlocks.SPA.get(), ModBlocks.RECHARGE_PEDESTAL.get());
         tag(BlockTags.MINEABLE_WITH_PICKAXE).add(ModBlocks.ARCANE_LAMP.get(), ModBlocks.GROWTH_LAMP.get(),
                 ModBlocks.FERTILITY_LAMP.get());
-        tag(BlockTags.MINEABLE_WITH_AXE).add(ModBlocks.WOODEN_TABLE.get());
+        tag(BlockTags.MINEABLE_WITH_AXE).add(ModBlocks.WOODEN_TABLE.get(), ModBlocks.DECONSTRUCTION_TABLE.get());
         tag(BlockTags.MINEABLE_WITH_AXE).add(ModBlocks.RESEARCH_TABLE.get(), ModBlocks.ARCANE_WORKBENCH.get());
 
         tag(ModTags.Blocks.CINDERPEARL_PLACEABLE)
