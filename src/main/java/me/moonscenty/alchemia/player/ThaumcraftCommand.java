@@ -10,8 +10,6 @@ import me.moonscenty.alchemia.Alchemia;
 import me.moonscenty.alchemia.aspect.Aspect;
 import me.moonscenty.alchemia.aura.AuraChunk;
 import me.moonscenty.alchemia.aura.AuraHandler;
-import me.moonscenty.alchemia.aura.node.AuraNode;
-import me.moonscenty.alchemia.aura.node.NodeType;
 import me.moonscenty.alchemia.registry.ModAspects;
 import me.moonscenty.alchemia.research.ModResearch;
 import me.moonscenty.alchemia.research.ResearchEntry;
@@ -25,7 +23,6 @@ import net.minecraft.core.Holder;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerPlayer;
-import net.minecraft.world.phys.Vec3;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.event.RegisterCommandsEvent;
@@ -39,7 +36,6 @@ public class ThaumcraftCommand {
                 .then(aspects())
                 .then(research())
                 .then(aura())
-                .then(node())
                 .then(warp()));
         event.getDispatcher().register(Commands.literal("tc")
                 .requires(source -> source.hasPermission(2))
@@ -180,57 +176,6 @@ public class ThaumcraftCommand {
         }
         source.sendSuccess(() -> Component.literal("Topped the chunk back up to " + aura.base()), false);
         return aura.base();
-    }
-
-    private static LiteralArgumentBuilder<CommandSourceStack> node() {
-        LiteralArgumentBuilder<CommandSourceStack> spawn = Commands.literal("spawn")
-                .executes(context -> spawnNode(context.getSource(), null, null, 0));
-        for (NodeType type : NodeType.values()) {
-            spawn.then(Commands.literal(type.getSerializedName())
-                    .executes(context -> spawnNode(context.getSource(), type, null, 0))
-                    .then(Commands.argument("aspect", ResourceLocationArgument.id())
-                            .suggests((context, builder) -> SharedSuggestionProvider.suggestResource(
-                                    ModAspects.REGISTRY.keySet(), builder))
-                            .executes(context -> spawnNode(context.getSource(), type,
-                                    ResourceLocationArgument.getId(context, "aspect"), 0))
-                            .then(Commands.argument("size", IntegerArgumentType.integer(1, 10000))
-                                    .executes(context -> spawnNode(context.getSource(), type,
-                                            ResourceLocationArgument.getId(context, "aspect"),
-                                            IntegerArgumentType.getInteger(context, "size"))))));
-        }
-        return Commands.literal("node").then(spawn);
-    }
-
-    private static int spawnNode(CommandSourceStack source, NodeType type, ResourceLocation aspectId, int size)
-            throws CommandSyntaxException {
-        ServerPlayer player = source.getPlayerOrException();
-        Holder<Aspect> aspect = null;
-        if (aspectId != null) {
-            aspect = ModAspects.REGISTRY.getHolder(aspectId).map(holder -> (Holder<Aspect>) holder).orElse(null);
-            if (aspect == null) {
-                source.sendFailure(Component.literal("No such aspect: " + aspectId));
-                return 0;
-            }
-        }
-
-        Vec3 at = player.getEyePosition().add(player.getLookAngle().scale(2.0));
-        AuraNode node = new AuraNode(player.level());
-        node.moveTo(at.x, at.y, at.z, 0.0F, 0.0F);
-        node.drawUp(player.getRandom());
-        if (type != null) {
-            node.setType(type);
-        }
-        if (aspect != null) {
-            node.setAspect(aspect);
-        }
-        if (size > 0) {
-            node.setSize(size);
-        }
-        player.level().addFreshEntity(node);
-
-        source.sendSuccess(() -> Component.literal("Hung a " + node.type().getSerializedName() + " node of "
-                + node.aspect().value().tag() + " " + node.getSize()), false);
-        return node.getSize();
     }
 
     private static LiteralArgumentBuilder<CommandSourceStack> warp() {

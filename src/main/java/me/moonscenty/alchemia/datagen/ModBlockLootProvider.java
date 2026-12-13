@@ -122,6 +122,7 @@ public class ModBlockLootProvider extends BlockLootSubProvider {
         dropSelf(ModBlocks.SPA.get());
         dropSelf(ModBlocks.RECHARGE_PEDESTAL.get());
         dropSelf(ModBlocks.NODE_STABILIZER.get());
+        dropOther(ModBlocks.SILVERWOOD_KNOT.get(), ModBlocks.SILVERWOOD.log().get());
         dropSelf(ModBlocks.ARCANE_PEDESTAL.get());
         dropSelf(ModBlocks.INFUSION_MATRIX.get());
         dropOther(ModBlocks.ARCANE_PILLAR.get(), ModBlocks.ARCANE_STONE.get());

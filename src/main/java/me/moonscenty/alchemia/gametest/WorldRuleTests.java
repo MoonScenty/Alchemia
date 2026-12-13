@@ -7,8 +7,6 @@ import me.moonscenty.alchemia.Alchemia;
 import me.moonscenty.alchemia.aspect.Aspect;
 import me.moonscenty.alchemia.aura.AuraGeneration;
 import me.moonscenty.alchemia.aura.BiomeLeanings;
-import me.moonscenty.alchemia.aura.node.AuraNode;
-import me.moonscenty.alchemia.aura.node.NodeType;
 import me.moonscenty.alchemia.worldgen.MoundFeature;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Holder;
@@ -35,7 +33,7 @@ public class WorldRuleTests {
     @GameTest(template = TEMPLATE)
     public static void aBiomeOfManyKindsAveragesThem(GameTestHelper helper) {
         Holder<Biome> swamp = biome(helper, Biomes.SWAMP);
-        float sum = 0.0F;
+        int sum = 0;
         int count = 0;
         for (BiomeLeanings.Leaning leaning : BiomeLeanings.ALL) {
             if (swamp.is(leaning.where())) {
@@ -44,7 +42,7 @@ public class WorldRuleTests {
             }
         }
         helper.assertTrue(count > 1, "a swamp should be more than one kind of land, was " + count);
-        helper.assertTrue(Math.abs(AuraGeneration.strength(swamp) - sum / count) < 0.0001F, "and its strength their mean");
+        helper.assertValueEqual(BiomeLeanings.aura(swamp), sum / count, "and its aura their mean");
         helper.succeed();
     }
 
@@ -60,30 +58,6 @@ public class WorldRuleTests {
             }
         }
         helper.assertTrue(seen.size() > 1, "a swamp's chunks should not all lean the same way");
-        helper.succeed();
-    }
-
-    @GameTest(template = TEMPLATE)
-    public static void oneNodeInTenIsOdd(GameTestHelper helper) {
-        RandomSource random = RandomSource.create(2L);
-        int odd = 0;
-        int tainted = 0;
-        int drawn = 20000;
-        for (int i = 0; i < drawn; i++) {
-            AuraNode node = new AuraNode(helper.getLevel());
-            node.drawUp(random);
-            if (node.type() != NodeType.PLAIN) {
-                odd++;
-            }
-            if (node.type() == NodeType.TAINTED) {
-                tainted++;
-            }
-        }
-        helper.assertTrue(odd > drawn * 0.08 && odd < drawn * 0.12, "about one in ten, got " + odd);
-        int kinds = NodeType.values().length - 1;
-        double expected = drawn / 10.0 / kinds * 0.67;
-        helper.assertTrue(tainted > expected * 0.7 && tainted < expected * 1.3,
-                "a third of the tainted ones turn plain, got " + tainted + " of about " + (int) expected);
         helper.succeed();
     }
 

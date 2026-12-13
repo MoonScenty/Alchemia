@@ -52,15 +52,7 @@ public final class AuraGeneration {
         if (biome.getData(AuraTrait.MAP) instanceof AuraTrait set) {
             return set.level();
         }
-        float sum = 0.0F;
-        int count = 0;
-        for (BiomeLeanings.Leaning leaning : BiomeLeanings.ALL) {
-            if (biome.is(leaning.where())) {
-                sum += leaning.level();
-                count++;
-            }
-        }
-        return count == 0 ? AuraTrait.ORDINARY.level() : sum / count;
+        return BiomeLeanings.aura(biome) / (float) BiomeLeanings.ORDINARY;
     }
 
     // original's: each chunk leans towards one of its biome's types, picked afresh

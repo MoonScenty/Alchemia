@@ -3,6 +3,7 @@ package me.moonscenty.alchemia.block.eldritch;
 import me.moonscenty.alchemia.Alchemia;
 import me.moonscenty.alchemia.aspect.AspectList;
 import me.moonscenty.alchemia.player.PlayerKnowledge;
+import me.moonscenty.alchemia.registry.ModBlocks;
 import me.moonscenty.alchemia.registry.ModSounds;
 import me.moonscenty.alchemia.item.VisHolder;
 import net.minecraft.core.BlockPos;
@@ -21,8 +22,7 @@ public final class Oculus {
 
     public static boolean open(Level level, BlockPos pos, Player player, ItemStack wand) {
         if (!(level.getBlockEntity(pos) instanceof EldritchAltarBlockEntity altar)
-                || !(level.getBlockEntity(pos.above()) instanceof EldritchPortalBlockEntity portal)
-                || altar.eyes() < EldritchAltarBlockEntity.MOST_EYES || altar.isOpen() || portal.isOpen()
+                || altar.eyes() < EldritchAltarBlockEntity.MOST_EYES || altar.isOpen()
                 || !PlayerKnowledge.of(player).hasResearch(RESEARCH)) {
             return false;
         }
@@ -34,7 +34,11 @@ public final class Oculus {
         }
         if (!level.isClientSide) {
             altar.setOpen(true);
-            portal.open();
+            // original: whatever floats over the altar, the ring's node included, gives way to the portal
+            level.setBlockAndUpdate(pos.above(), ModBlocks.ELDRITCH_PORTAL.get().defaultBlockState());
+            if (level.getBlockEntity(pos.above()) instanceof EldritchPortalBlockEntity portal) {
+                portal.open();
+            }
             level.playSound(null, pos, ModSounds.WAND.get(), SoundSource.BLOCKS, 1.0F, 1.0F);
         }
         return true;

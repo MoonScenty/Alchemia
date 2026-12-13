@@ -157,7 +157,6 @@ public class ModItemModelProvider extends ItemModelProvider {
         basicItem(ModItems.ENCHANTED_FABRIC.get());
         basicItem(ModItems.ALUMENTUM.get());
         basicItem(ModItems.THAUMOMETER.get());
-        basicItem(ModItems.NODE_PLACER.get());
         basicItem(ModItems.SCRIBING_TOOLS.get());
         basicItem(ModItems.RESEARCH_NOTES.get());
         basicItem(ModItems.THAUMONOMICON.get());
@@ -255,6 +254,8 @@ public class ModItemModelProvider extends ItemModelProvider {
                 .UncheckedModelFile(modLoc("block/levitator_on")));
         getBuilder("arcane_ear").parent(new net.neoforged.neoforge.client.model.generators.ModelFile
                 .UncheckedModelFile(modLoc("block/arcane_ear_on")));
+        getBuilder("aura_node").parent(new net.neoforged.neoforge.client.model.generators.ModelFile
+                .UncheckedModelFile("minecraft:builtin/entity"));
         getBuilder("hungry_chest").parent(new net.neoforged.neoforge.client.model.generators.ModelFile
                 .UncheckedModelFile("minecraft:item/chest"));
         getBuilder("bellows").parent(new net.neoforged.neoforge.client.model.generators.ModelFile.UncheckedModelFile(

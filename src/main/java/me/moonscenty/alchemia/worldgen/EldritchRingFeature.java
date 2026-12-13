@@ -5,6 +5,7 @@ import com.mojang.serialization.Codec;
 import me.moonscenty.alchemia.block.BannerBlockEntity;
 import me.moonscenty.alchemia.block.eldritch.EldritchAltarBlockEntity;
 import me.moonscenty.alchemia.outer.OuterBlocks;
+import me.moonscenty.alchemia.aura.node.NodeGeneration;
 import me.moonscenty.alchemia.registry.ModBlocks;
 import net.minecraft.core.BlockPos;
 import net.minecraft.tags.BlockTags;
@@ -51,7 +52,6 @@ public class EldritchRingFeature extends Feature<NoneFeatureConfiguration> {
         }
         set(level, o, ModBlocks.ELDRITCH_STONE.get().defaultBlockState());
         set(level, o.above(), ModBlocks.ELDRITCH_ALTAR.get().defaultBlockState());
-        set(level, o.above(2), ModBlocks.ELDRITCH_PORTAL.get().defaultBlockState());
         OuterBlocks.obelisk(o.above(3), (at, state) -> set(level, at, state));
         int kind = random.nextInt(10);
         if (level.getBlockEntity(o.above()) instanceof EldritchAltarBlockEntity altar) {
@@ -68,6 +68,7 @@ public class EldritchRingFeature extends Feature<NoneFeatureConfiguration> {
         for (int[] cap : new int[][] {{3, 1}, {3, -1}, {-3, 1}, {-3, -1}, {1, 3}, {-1, 3}, {1, -3}, {-1, -3}}) {
             set(level, o.offset(cap[0], 1, cap[1]), ModBlocks.ELDRITCH_CAP.get().defaultBlockState());
         }
+        NodeGeneration.createRandomNodeAt(level, o.above(2), random, false, true, false);
         return true;
     }
 

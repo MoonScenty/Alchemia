@@ -14,6 +14,8 @@ import net.minecraft.world.level.Level;
 public class PrimalCharmItem extends Item {
     // original's odds per tick carried
     private static final int ONE_IN = 20000;
+    private static final int MOTES = 20;
+    private static final int HINTS = 42;
 
     public PrimalCharmItem(Properties properties) {
         super(properties);
@@ -21,7 +23,16 @@ public class PrimalCharmItem extends Item {
 
     @Override
     public void inventoryTick(ItemStack stack, Level level, Entity holder, int slot, boolean selected) {
-        if (level.isClientSide || !(holder instanceof Player player) || level.random.nextInt(ONE_IN) != 0) {
+        if (level.isClientSide) {
+            return;
+        }
+        int roll = level.random.nextInt(ONE_IN);
+        if (roll < MOTES) {
+            level.addFreshEntity(new me.moonscenty.alchemia.entity.AspectOrb(level, holder.getX(), holder.getY(),
+                    holder.getZ(), me.moonscenty.alchemia.registry.ModAspects.randomPrimal(level.random), 1));
+            return;
+        }
+        if (roll != HINTS || !(holder instanceof Player player)) {
             return;
         }
         PlayerKnowledge knowledge = PlayerKnowledge.of(player);

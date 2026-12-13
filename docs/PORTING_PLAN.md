@@ -1442,12 +1442,22 @@ python tools/remap_tiny.py legacymappings/mappings tc4/decompiled/thaumcraft tc4
   - 도끼·삽·Primal Crusher가 더 부순 블록의 드랍은 TC4 `EntityFollowingItem`처럼 부순 이에게 날아온다(`entity/FollowingItem`, 꼬리 거품·반짝이).
   - 천연 군집: 핵의 곡괭이·Primal Crusher로 캔 드랍은 0.2+행운×0.075 확률로 군집이 된다(TC4 `harvestEvent`). Arcane Bore는 곡괭이가 핵의 곡괭이이거나 포커스에 Dowsing이 있을 때 같은 확률을 쓴다(섬세한 손길이면 행운 0).
   - 원본과 다른 점: TC4 묘목은 뼛가루를 받지 않지만 우리 묘목은 받는다(괭이는 TC4처럼 묘목을 먼저 본다).
+- [x] **노드를 TC4로** (2026-12-13, 비스 체계 옮기기의 첫 몫)
+  - 노드는 이제 엔티티가 아니라 블록(`aura_node`)과 블록 엔티티다(TC4 `BlockAiry` 0번, `TileNode`). 상마다 지금 양과 바탕 양을 따로 들고, 0이 된 상도 남는다. 바탕 아래로 줄면 600틱마다 하나씩 다시 차고(Bright 400, Pale 900, Fading은 안 참), 1200틱마다 빈 상은 바탕을 잃다가 사라진다. 다 비면 노드도 없어진다. 종류 6(Normal·Unstable·Sinister·Tainted·Hungry·Pure)과 수식 3(Bright·Pale·Fading)은 TC4 그대로이고, 노드끼리 빨아먹기(번개)·굶주린 노드의 끌어당김과 블록 먹기·오염된 노드의 오염 바이옴과 섬유·불안정한 노드의 상 구슬·순수/불길한 노드의 바이옴 칠·불길한 노드의 좀비도 TC4 `updateEntity` 순서대로 옮겼다. 다시 불러올 때 밀린 재생은 TC4의 75 ms 대신 게임 시간으로 재생 간격×1.5틱마다 하나씩 셈한다.
+  - 노드 안정기는 TC4처럼 노드 **바로 아래**에 두고 레드스톤이 없으면 노드를 잠근다(재생 두 배로 느림, 이웃을 먹지 않음, 먹히지 않음). 끌어당겨 붙잡던 TC5 동작과 방울 위치는 지웠고, 팔은 클라이언트에서만 0~37로 움직인다.
+  - 완드를 노드에 대고 누르고 있으면 5틱마다 1(+고급 1, +숙달 1)씩 완드에 빈 자리가 있는 상을 뽑아 온다. Node Preserver(`node_preserve`, 예전 `aura_preserve`)는 웅크리지 않으면 상마다 하나를 남긴다. 나무 막대·쇠 마개 완드는 안 된다. 연구 상 값은 TC4대로다(분류·자리는 3단계에서). 완드가 청크 오라에서 저절로 빨아들이던 것은 지웠다(막대의 느린 충전은 남음).
+  - 생성: TC4 `createRandomNodeAt` 그대로(특수 1/18, 수식 1/9, TC4 `BiomeHandler` 표의 바이옴 오라, 오염 땅 ×1.5, 바이옴 상 2, 둘레 11³의 물·용암·돌·잎). `BiomeLeanings`를 TC4 표로 바꿨다. 들판 노드는 청크마다 1/36(TC4 `getFirstUncoveredY`라 굴 속에도 생긴다), 사막·정글 신전과 마녀 오두막 위 3칸, 고분 위, 섬뜩한 고리의 제단 위(불길한 노드)에 놓인다. 은빛나무는 줄기 칸마다 TC4 확률로 옹이(`silverwood_knot`, 은빛나무 원목을 떨굼)가 되어 순수 노드를 품는다.
+  - 섬뜩한 고리는 TC4처럼 제단 위에 차원문을 미리 두지 않는다. Oculus로 제단을 열 때 그 자리(노드 포함)를 차원문으로 바꾼다.
+  - 부수면 상마다 (양/10+1)개의 Ethereal Essence(양 5 이상일 때). 손으로 놓은 Aura Node는 무작위 노드가 된다(Node Placer 아이템은 지웠다).
+  - 상 구슬(`aspect_orb`, TC4 `EntityAspectOrb`): 8칸 안 핫바에 빈 자리가 있는 완드로 날아간다. 불안정한 노드, 플레이어가 잡은 몹(원시 상마다 반반), Primal Charm(2만 분의 20)이 낸다.
+  - 그림: TC4 `TileNodeRenderer`(상마다 한 겹, 종류 겹, 고글은 64칸·벽 너머, 타우모미터는 바라보는 동안 48칸, 아니면 희미한 겹 하나), 완드 줄기(`drawFloatyLine`), 번개(`FXLightningBolt`, `LightningBolt`), 굶주린 노드로 빨려 드는 블록 조각(`FXBoreParticles`), 부술 때 `FXBurst`, 칠 때 반짝이, 들고 있는 노드(`ItemNodeRenderer`). 타우모미터는 노드를 TC4 `ScanManager`대로 읽고 "종류, 수식"을 보여 준다.
+  - `/thaumcraft node`(TC4에 없음)는 지웠다. 위 5B-1~5B-4의 엔티티 노드 설명은 이제 맞지 않는다.
 - [ ] **2단계: 빈 것 채우기**
   - TC5 JSON 블록 모양을 쓰던 블록(Research Table, Arcane Workbench, Crucible, 받침대, 양초, 램프, Arcane Ear, Focal Manipulator, Infernal Furnace, Mnemonic Matrix, 탁자 등): TC4 렌더러·블록 그림(`lamp_side/top`, `arcaneear*`, `crucible1~6`, `pipe_*`, `pedestal_*`, `metalbase` …)을 보고 우리 JSON을 새로 짓는다.
   - TC4가 코드로 그리던 것: 밸브 고리(밸브 그림을 두께 있게, 지금은 막대만 그린다), Research Table 몸체(TC4는 두 칸짜리라 지금은 잉크병·두루마리만), 완드·지팡이·관·결정 메시.
   - TC4 그림이 없는 것: Levitator·Recharge Pedestal, 깃발 아이템, 오염 성장, Eldritch Lock, 번개 고리. 게임플레이를 TC4로 옮기며 맞춘다.
   - 배치가 TC5와 다른 시트: Research Table 화면(`guiresearchtable2`), 연구 목록(`gui_research`), `hud`, 주입 행렬. 화면에서 보고 좌표를 맞춘다.
-  - `nodes.png` 7줄(ASTRAL)은 TC4에 없다.
+  - ~~`nodes.png` 7줄(ASTRAL)은 TC4에 없다.~~ → 노드를 TC4로 옮기며 시트를 통째로 쓴다.
   - 동작 차이: Ancient Rock은 TC4가 위치로 2×2를 깐다(지금은 무작위). Greatwood 잎은 TC4가 바이옴 잎 색을 섞는다(지금은 기본 잎 색). Runed Stone은 `es_5~es_8` 넷 중 하나(지금은 셋). Eldritch Lock은 앞면 `deco_2`·나머지 `deco_3`. 결정은 파편과 같은 `BlockCustomOreItem.colors`를 쓴다.
 
 ## 미결 사항

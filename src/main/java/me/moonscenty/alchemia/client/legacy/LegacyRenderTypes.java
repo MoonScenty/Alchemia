@@ -54,6 +54,28 @@ public final class LegacyRenderTypes extends RenderType {
                     .setWriteMaskState(COLOR_WRITE)
                     .createCompositeState(false)));
 
+    // GL_SRC_ALPHA, GL_ONE_MINUS_SRC_ALPHA, both faces, no depth writes
+    private static final Function<ResourceLocation, RenderType> FLAT_BOTH_SIDES = Util.memoize(texture -> create(
+            "alchemia_legacy_flat_both_sides", DefaultVertexFormat.NEW_ENTITY, VertexFormat.Mode.QUADS, 1536, false,
+            true, CompositeState.builder()
+                    .setShaderState(RENDERTYPE_EYES_SHADER)
+                    .setTextureState(new TextureStateShard(texture, false, false))
+                    .setTransparencyState(TRANSLUCENT_TRANSPARENCY)
+                    .setCullState(NO_CULL)
+                    .setWriteMaskState(COLOR_WRITE)
+                    .createCompositeState(false)));
+
+    private static final Function<ResourceLocation, RenderType> FLAT_THROUGH = Util.memoize(texture -> create(
+            "alchemia_legacy_flat_through", DefaultVertexFormat.NEW_ENTITY, VertexFormat.Mode.QUADS, 1536, false,
+            true, CompositeState.builder()
+                    .setShaderState(RENDERTYPE_EYES_SHADER)
+                    .setTextureState(new TextureStateShard(texture, false, false))
+                    .setTransparencyState(TRANSLUCENT_TRANSPARENCY)
+                    .setCullState(NO_CULL)
+                    .setDepthTestState(NO_DEPTH_TEST)
+                    .setWriteMaskState(COLOR_WRITE)
+                    .createCompositeState(false)));
+
     private static final RenderType MIRROR_PORTAL = create("alchemia_mirror_portal", DefaultVertexFormat.POSITION,
             VertexFormat.Mode.QUADS, 256, false, false, CompositeState.builder()
                     .setShaderState(RENDERTYPE_END_PORTAL_SHADER)
@@ -82,5 +104,13 @@ public final class LegacyRenderTypes extends RenderType {
 
     public static RenderType glowThrough(ResourceLocation texture) {
         return GLOW_THROUGH.apply(texture);
+    }
+
+    public static RenderType flatBothSides(ResourceLocation texture) {
+        return FLAT_BOTH_SIDES.apply(texture);
+    }
+
+    public static RenderType flatThrough(ResourceLocation texture) {
+        return FLAT_THROUGH.apply(texture);
     }
 }

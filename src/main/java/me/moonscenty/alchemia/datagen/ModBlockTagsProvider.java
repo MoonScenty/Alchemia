@@ -59,6 +59,8 @@ public class ModBlockTagsProvider extends BlockTagsProvider {
                         ModBlocks.ARCANE_PILLAR.get());
 
         tag(BlockTags.MINEABLE_WITH_AXE).add(ModBlocks.LOOT_CRATE.get());
+        // the knot has no item, so it stays out of the copied silverwood tag
+        tag(BlockTags.LOGS).add(ModBlocks.SILVERWOOD_KNOT.get());
         tag(BlockTags.MINEABLE_WITH_PICKAXE).add(ModBlocks.BARRIER_STONE.get(), ModBlocks.TRAVEL_STONE.get());
         tag(BlockTags.MINEABLE_WITH_PICKAXE).add(ModBlocks.CRAB_SPAWNER.get());
         tag(BlockTags.MINEABLE_WITH_HOE).add(ModBlocks.FLESH_BLOCK.get());

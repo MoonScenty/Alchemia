@@ -173,6 +173,24 @@ public class WandItem extends Item implements VisHolder, Rechargeable {
         put(stack, aspect, points * FINE);
     }
 
+    // original addVis(stack, aspect, amount, doit): what would not fit, in whole points
+    public static int addVis(ItemStack stack, Holder<Aspect> aspect, int points, boolean doIt) {
+        if (!aspect.value().isPrimal()) {
+            return points;
+        }
+        int store = fine(stack).get(aspect) + points * FINE;
+        int leftover = Math.max(store - capacity(stack) * FINE, 0);
+        if (doIt) {
+            put(stack, aspect, points * FINE);
+        }
+        return leftover / FINE;
+    }
+
+    public static java.util.List<Holder<Aspect>> withRoom(ItemStack stack) {
+        return ModAspects.primals().stream()
+                .filter(aspect -> fine(stack).get(aspect) < capacity(stack) * FINE).toList();
+    }
+
     private static int put(ItemStack stack, Holder<Aspect> aspect, int amount) {
         if (!aspect.value().isPrimal()) {
             return amount;
@@ -190,23 +208,6 @@ public class WandItem extends Item implements VisHolder, Rechargeable {
             return;
         }
         trickle(stack, player);
-        int rate = drawRate(player, stack, selected, slot);
-        if (rate > 0 && level instanceof ServerLevel served) {
-            chargeFrom(stack, served, player.blockPosition(), rate, AuraHandler.spares(player));
-        }
-    }
-
-    // original's: the held wand draws, and with aura tapping research every wand on the hotbar, faster
-    private static int drawRate(Player player, ItemStack stack, boolean selected, int slot) {
-        var knowledge = me.moonscenty.alchemia.player.PlayerKnowledge.of(player);
-        boolean hotbar = slot < 9 && player.getInventory().items.get(slot) == stack;
-        if (hotbar && knowledge.hasResearch(me.moonscenty.alchemia.Alchemia.id("node_tapper2"))) {
-            return 3;
-        }
-        if (hotbar && knowledge.hasResearch(me.moonscenty.alchemia.Alchemia.id("node_tapper1"))) {
-            return 2;
-        }
-        return selected ? 1 : 0;
     }
 
     @Override
@@ -289,6 +290,10 @@ public class WandItem extends Item implements VisHolder, Rechargeable {
         if (!(using instanceof Player caster)) {
             return;
         }
+        if (me.moonscenty.alchemia.aura.node.NodeTapping.tapping(caster)) {
+            me.moonscenty.alchemia.aura.node.NodeTapping.tick(caster, wand, remaining);
+            return;
+        }
         ServerLevel served = Casting.served(level);
         if (served == null) {
             return;
@@ -303,8 +308,16 @@ public class WandItem extends Item implements VisHolder, Rechargeable {
 
     @Override
     public int getUseDuration(ItemStack stack, LivingEntity using) {
+        if (me.moonscenty.alchemia.aura.node.NodeTapping.tapping(using)) {
+            return HELD_FOREVER;
+        }
         Focus focus = Casting.fitted(stack);
         return focus != null && focus.perTick() ? HELD_FOREVER : 0;
+    }
+
+    @Override
+    public void onStopUsing(ItemStack stack, LivingEntity using, int remaining) {
+        me.moonscenty.alchemia.aura.node.NodeTapping.stop(using);
     }
 
     @Override
@@ -316,6 +329,11 @@ public class WandItem extends Item implements VisHolder, Rechargeable {
     public InteractionResult useOn(UseOnContext context) {
         Level level = context.getLevel();
         BlockPos pos = context.getClickedPos();
+
+        if (context.getPlayer() != null
+                && me.moonscenty.alchemia.aura.node.NodeTapping.start(context.getPlayer(), context.getHand(), pos)) {
+            return InteractionResult.CONSUME;
+        }
 
         if (level.getBlockState(pos).is(Blocks.BOOKSHELF) && focus(context.getItemInHand()).isEmpty()) {
             if (!level.isClientSide) {

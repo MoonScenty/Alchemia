@@ -1,58 +1,24 @@
 package me.moonscenty.alchemia.client;
 
-import me.moonscenty.alchemia.aura.node.AuraNode;
-import me.moonscenty.alchemia.registry.ModItems;
 import me.moonscenty.alchemia.item.FortressArmorItem;
 import me.moonscenty.alchemia.item.HelmFitting;
+import me.moonscenty.alchemia.registry.ModItems;
 import me.moonscenty.alchemia.registry.ModTags;
+import net.minecraft.client.Minecraft;
+import net.minecraft.core.BlockPos;
+import net.minecraft.util.Mth;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EquipmentSlot;
-import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.phys.Vec3;
 
 public final class NodeSight {
-    private static final double LENS_RANGE = 8000.0;
-    private static final double INSTRUMENT_RANGE = 300.0;
-
-    private static final double INSTRUMENT_AIM = 0.8;
-    private static final double INSTRUMENT_SWEEP = 16.0;
-
-    private static final double FADE_FROM = 0.9;
-
     private NodeSight() {
     }
 
-    public static float clarity(Entity viewer, AuraNode node) {
-        double range = rangeFor(viewer, node);
-        if (range <= 0.0) {
-            return 0.0F;
-        }
-        double away = node.distanceToSqr(viewer);
-        if (away > range) {
-            return 0.0F;
-        }
-        return (float) (1.0 - Math.min(1.0, away / (range * FADE_FROM)));
-    }
-
-    private static double rangeFor(Entity viewer, AuraNode node) {
-        if (!(viewer instanceof Player player)) {
-            return 0.0;
-        }
-        if (wearsLenses(player)) {
-            return LENS_RANGE;
-        }
-        return holdingThaumometer(player) && lookingAt(player, node) ? INSTRUMENT_RANGE : 0.0;
-    }
-
+    // original IRevealer: only the helm slot counts
     static boolean wearsLenses(Player player) {
-        for (EquipmentSlot slot : EquipmentSlot.values()) {
-            if (reveals(player.getItemBySlot(slot))) {
-                return true;
-            }
-        }
-        return false;
+        return reveals(player.getItemBySlot(EquipmentSlot.HEAD));
     }
 
     private static boolean reveals(ItemStack stack) {
@@ -69,12 +35,26 @@ public final class NodeSight {
                 || player.getOffhandItem().is(ModItems.THAUMOMETER.get());
     }
 
-    private static boolean lookingAt(LivingEntity viewer, AuraNode node) {
-        Vec3 towards = node.position().subtract(viewer.getEyePosition());
-        double away = towards.length();
-        if (away > INSTRUMENT_SWEEP) {
+    // original UtilsFX.isVisibleTo; its fov setting ran 0..1 over 70..110 degrees
+    static boolean visibleTo(float fov, Entity viewer, BlockPos pos) {
+        double dx = pos.getX() + 0.5 - viewer.getX();
+        double dy = pos.getY() + 0.5 - viewer.getEyeY();
+        double dz = pos.getZ() + 0.5 - viewer.getZ();
+        if (viewer.distanceToSqr(pos.getX(), pos.getY(), pos.getZ()) < 4.0) {
+            return true;
+        }
+        Minecraft client = Minecraft.getInstance();
+        double cone = fov + (client.options.fov().get() - 70) / 40.0F / 2.0F;
+        double length = Math.sqrt(dx * dx + dy * dy + dz * dz);
+        double reach = Math.sqrt(viewer.distanceToSqr(pos.getX(), pos.getY(), pos.getZ()));
+        if (reach >= 400.0) {
             return false;
         }
-        return away < 1.0E-4 || viewer.getLookAngle().dot(towards.scale(1.0 / away)) > INSTRUMENT_AIM;
+        if (!client.options.getCameraType().isFirstPerson()) {
+            return true;
+        }
+        var look = viewer.getLookAngle();
+        double dot = (dx * look.x + dy * look.y + dz * look.z) / length;
+        return Math.acos(Mth.clamp(dot, -1.0, 1.0)) < cone;
     }
 }

@@ -6,7 +6,7 @@ import java.util.Optional;
 import me.moonscenty.alchemia.Alchemia;
 import me.moonscenty.alchemia.aspect.Aspect;
 import me.moonscenty.alchemia.aspect.AspectList;
-import me.moonscenty.alchemia.aura.node.AuraNode;
+import me.moonscenty.alchemia.aura.node.AuraNodeBlockEntity;
 import me.moonscenty.alchemia.player.ModAttachments;
 import me.moonscenty.alchemia.player.PlayerKnowledge;
 import net.minecraft.ChatFormatting;
@@ -41,6 +41,10 @@ public final class Scanning {
         EntityHitResult hit = findEntity(player, eye, aim, blockDistance);
         if (hit != null) {
             return Optional.of(ScanTarget.of(hit.getEntity()));
+        }
+        if (block.getType() == HitResult.Type.BLOCK
+                && level.getBlockEntity(block.getBlockPos()) instanceof AuraNodeBlockEntity node) {
+            return Optional.of(new ScanTarget.OfNode(node));
         }
         if (block.getType() == HitResult.Type.BLOCK) {
             return Optional.of(new ScanTarget.OfBlock(level, block.getBlockPos(), level.getBlockState(block.getBlockPos())));
@@ -97,9 +101,8 @@ public final class Scanning {
         player.sendSystemMessage(message.copy().withStyle(colour));
     }
 
-    // nodes aren't pickable, so they are let through by type
     public static boolean readable(Entity entity) {
-        return !entity.isSpectator() && (entity.isPickable() || entity instanceof AuraNode);
+        return !entity.isSpectator() && entity.isPickable();
     }
 
     private static EntityHitResult findEntity(Player player, Vec3 eye, Vec3 aim, double maxDistanceSqr) {

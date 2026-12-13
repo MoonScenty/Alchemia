@@ -3,7 +3,8 @@ package me.moonscenty.alchemia.research;
 import me.moonscenty.alchemia.aspect.Aspect;
 import me.moonscenty.alchemia.aspect.AspectList;
 import me.moonscenty.alchemia.aspect.Aspects;
-import me.moonscenty.alchemia.aura.node.AuraNode;
+import me.moonscenty.alchemia.aura.node.AuraNodeBlockEntity;
+import me.moonscenty.alchemia.registry.ModAspects;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Holder;
 import net.minecraft.network.chat.Component;
@@ -55,17 +56,29 @@ public sealed interface ScanTarget {
         }
     }
 
-    // no data-map entry: read off the node itself, the amount scaling with its size
-    record OfNode(AuraNode node) implements ScanTarget {
+    // TC4 ScanManager: a tenth of each aspect (at least 4), plus a mark of the node's type
+    record OfNode(AuraNodeBlockEntity node) implements ScanTarget {
         @Override
         public AspectList aspects() {
-            Holder<Aspect> aspect = node.aspect();
-            return aspect == null ? AspectList.EMPTY : AspectList.EMPTY.add(aspect, node.getSize());
+            AspectList tags = AspectList.EMPTY;
+            for (Holder<Aspect> aspect : node.aspectKeys()) {
+                tags = tags.mergeMax(aspect, Math.max(4, node.amount(aspect) / 10));
+            }
+            return switch (node.type()) {
+                case UNSTABLE -> tags.mergeMax(ModAspects.ENTROPY, 4);
+                case HUNGRY -> tags.mergeMax(ModAspects.HUNGER, 4);
+                case TAINTED -> tags.mergeMax(ModAspects.TAINT, 4);
+                case PURE -> tags.mergeMax(ModAspects.HEAL, 2).add(ModAspects.ORDER, 2);
+                case DARK -> tags.mergeMax(ModAspects.DEATH, 2).add(ModAspects.DARKNESS, 2);
+                case NORMAL -> tags;
+            };
         }
 
         @Override
         public Component displayName() {
-            return node.type().displayName();
+            Component type = node.type().displayName();
+            return node.modifier() == null ? type
+                    : Component.empty().append(type).append(", ").append(node.modifier().displayName());
         }
     }
 
@@ -74,6 +87,6 @@ public sealed interface ScanTarget {
         if (entity instanceof ItemEntity item) {
             return new OfItem(item.getItem());
         }
-        return entity instanceof AuraNode node ? new OfNode(node) : new OfEntity(entity);
+        return new OfEntity(entity);
     }
 }

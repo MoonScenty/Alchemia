@@ -1,25 +1,31 @@
 package me.moonscenty.alchemia.gametest;
 
-import java.util.EnumMap;
-import java.util.Map;
-
 import me.moonscenty.alchemia.Alchemia;
-import me.moonscenty.alchemia.aspect.Aspect;
 import me.moonscenty.alchemia.aspect.AspectList;
-import me.moonscenty.alchemia.aura.AuraGeneration;
-import me.moonscenty.alchemia.aura.AuraHandler;
-import me.moonscenty.alchemia.aura.ModAuraAttachment;
-import me.moonscenty.alchemia.aura.node.AuraNode;
+import me.moonscenty.alchemia.aura.node.AuraNodeBlock;
+import me.moonscenty.alchemia.aura.node.AuraNodeBlockEntity;
+import me.moonscenty.alchemia.aura.node.NodeGeneration;
+import me.moonscenty.alchemia.aura.node.NodeModifier;
+import me.moonscenty.alchemia.aura.node.NodeTapping;
 import me.moonscenty.alchemia.aura.node.NodeType;
+import me.moonscenty.alchemia.item.WandItem;
 import me.moonscenty.alchemia.registry.ModAspects;
+import me.moonscenty.alchemia.registry.ModBlocks;
+import me.moonscenty.alchemia.registry.ModItems;
+import me.moonscenty.alchemia.registry.ModWandParts;
 import me.moonscenty.alchemia.research.ScanTarget;
-import me.moonscenty.alchemia.research.Scanning;
 import net.minecraft.core.BlockPos;
-import net.minecraft.core.Holder;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.util.RandomSource;
-import net.minecraft.world.level.chunk.LevelChunk;
+import net.minecraft.world.InteractionHand;
+import net.minecraft.world.entity.item.ItemEntity;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.GameType;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.phys.AABB;
 import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 
@@ -27,140 +33,141 @@ import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 @PrefixGameTestTemplate(false)
 public class NodeTests {
     private static final String TEMPLATE = "empty_32x40x32";
-    private static final int SEEDS = 400;
+    private static final BlockPos HERE = new BlockPos(4, 4, 4);
 
-    private static AuraNode node(GameTestHelper helper, RandomSource random) {
-        AuraNode node = new AuraNode(helper.getLevel());
-        BlockPos at = helper.absolutePos(new BlockPos(1, 2, 1));
-        node.moveTo(at.getX() + 0.5, at.getY() + 0.5, at.getZ() + 0.5, 0.0F, 0.0F);
-        node.drawUp(random);
-        return node;
+    private static AuraNodeBlockEntity node(GameTestHelper helper, NodeType type, NodeModifier modifier,
+            AspectList aspects) {
+        BlockPos at = helper.absolutePos(HERE);
+        NodeGeneration.createNodeAt(helper.getLevel(), at, type, modifier, aspects);
+        return (AuraNodeBlockEntity) helper.getLevel().getBlockEntity(at);
+    }
+
+    private static void run(GameTestHelper helper, AuraNodeBlockEntity node, int ticks) {
+        ServerLevel level = helper.getLevel();
+        for (int i = 0; i < ticks; i++) {
+            AuraNodeBlockEntity.tick(level, node.getBlockPos(), node.getBlockState(), node);
+        }
     }
 
     @GameTest(template = TEMPLATE)
-    public static void everyNodeIsDrawnUpWhole(GameTestHelper helper) {
-        RandomSource random = RandomSource.create(11L);
-        for (int seed = 0; seed < SEEDS; seed++) {
-            AuraNode node = node(helper, random);
-            helper.assertTrue(node.getSize() > 0, "a node was drawn up with no size");
-            helper.assertTrue(node.aspect() != null, "a node was drawn up made of nothing");
-            helper.assertTrue(node.type() != null, "a node was drawn up as no kind of thing");
-            node.discard();
+    public static void aNodeIsMadeFromTheLandAndStartsFull(GameTestHelper helper) {
+        BlockPos at = helper.absolutePos(HERE);
+        NodeGeneration.createRandomNodeAt(helper.getLevel(), at, RandomSource.create(1L), false, false, false);
+        helper.assertBlockPresent(ModBlocks.AURA_NODE.get(), HERE);
+        AuraNodeBlockEntity node = (AuraNodeBlockEntity) helper.getLevel().getBlockEntity(at);
+        helper.assertTrue(node != null && !node.aspectKeys().isEmpty(), "a node should hold some aspects");
+        for (var aspect : node.aspectKeys()) {
+            helper.assertValueEqual(node.amount(aspect), node.baseOf(aspect), "a new node is full of " + aspect);
         }
         helper.succeed();
     }
 
-    @GameTest(template = TEMPLATE)
-    public static void oddNodesAreTheMinority(GameTestHelper helper) {
-        RandomSource random = RandomSource.create(12L);
-        Map<NodeType, Integer> seen = new EnumMap<>(NodeType.class);
-        for (int seed = 0; seed < SEEDS * 5; seed++) {
-            AuraNode node = node(helper, random);
-            seen.merge(node.type(), 1, Integer::sum);
-            node.discard();
+    @GameTest(template = TEMPLATE, timeoutTicks = 400)
+    public static void oddNodesAreAboutOneInEighteen(GameTestHelper helper) {
+        BlockPos at = helper.absolutePos(HERE);
+        RandomSource random = RandomSource.create(2L);
+        int drawn = 2000;
+        int odd = 0;
+        for (int i = 0; i < drawn; i++) {
+            NodeGeneration.createRandomNodeAt(helper.getLevel(), at, random, false, false, false);
+            NodeType type = ((AuraNodeBlockEntity) helper.getLevel().getBlockEntity(at)).type();
+            helper.assertTrue(type != NodeType.TAINTED, "no tainted node away from the tainted land");
+            if (type != NodeType.NORMAL) {
+                odd++;
+            }
         }
-
-        int total = SEEDS * 5;
-        int plain = seen.getOrDefault(NodeType.PLAIN, 0);
-        helper.assertTrue(plain > total / 2, "plain nodes should be the common sort, saw " + plain + " of " + total);
-        for (NodeType type : NodeType.values()) {
-            helper.assertTrue(seen.getOrDefault(type, 0) > 0, type + " never turned up in " + total + " nodes");
-        }
+        helper.assertTrue(odd > 70 && odd < 160, "about one in eighteen of 2000, got " + odd);
         helper.succeed();
     }
 
     @GameTest(template = TEMPLATE)
-    public static void whatANodeFeedsIsAlwaysPrimal(GameTestHelper helper) {
-        RandomSource random = RandomSource.create(13L);
-        for (int seed = 0; seed < SEEDS; seed++) {
-            AuraNode node = node(helper, random);
-            Holder<Aspect> giving = node.feedsWith(random);
-            helper.assertTrue(giving != null, "a node should always have something to give");
-            helper.assertTrue(giving.value().isPrimal(),
-                    "a node fed the land " + giving.value().tag() + ", which is not one of the six");
-            node.discard();
-        }
+    public static void aSilverwoodNodeIsPure(GameTestHelper helper) {
+        BlockPos at = helper.absolutePos(HERE);
+        NodeGeneration.createRandomNodeAt(helper.getLevel(), at, RandomSource.create(3L), true, false, false);
+        AuraNodeBlockEntity node = (AuraNodeBlockEntity) helper.getLevel().getBlockEntity(at);
+        helper.assertValueEqual(node.type(), NodeType.PURE, "type");
+        helper.assertTrue(node.baseOf(ModAspects.LIFE) > 0 || node.baseOf(ModAspects.ORDER) > 0,
+                "a pure node holds victus or ordo");
         helper.succeed();
     }
 
     @GameTest(template = TEMPLATE)
-    public static void everyKindIsWorthSomething(GameTestHelper helper) {
-        RandomSource random = RandomSource.create(14L);
-        AuraNode node = node(helper, random);
-        for (NodeType type : NodeType.values()) {
-            node.setType(type);
-            int strength = type.strengthOf(node, helper.getLevel());
-            helper.assertTrue(strength >= 1, type + " worked out to " + strength + ", which is nothing at all");
-        }
-        node.discard();
+    public static void aDrainedNodeRegrowsOneEveryThirtySeconds(GameTestHelper helper) {
+        AuraNodeBlockEntity node = node(helper, NodeType.NORMAL, null, AspectList.of(ModAspects.AIR, 10));
+        node.takeFromContainer(ModAspects.AIR, 5);
+        run(helper, node, 599);
+        helper.assertValueEqual(node.amount(ModAspects.AIR), 5, "nothing yet");
+        run(helper, node, 1);
+        helper.assertValueEqual(node.amount(ModAspects.AIR), 6, "one back after 600 ticks");
         helper.succeed();
     }
 
     @GameTest(template = TEMPLATE)
-    public static void onlyTheHungryOneTakes(GameTestHelper helper) {
-        for (NodeType type : NodeType.values()) {
-            helper.assertTrue(type.feeds() == (type != NodeType.HUNGRY),
-                    type + " should " + (type == NodeType.HUNGRY ? "not " : "") + "feed the land");
-        }
+    public static void aStabilizerBelowSlowsRegrowth(GameTestHelper helper) {
+        helper.setBlock(HERE.below(), ModBlocks.NODE_STABILIZER.get());
+        AuraNodeBlockEntity node = node(helper, NodeType.NORMAL, null, AspectList.of(ModAspects.AIR, 10));
+        node.takeFromContainer(ModAspects.AIR, 5);
+        run(helper, node, 600);
+        helper.assertValueEqual(node.lock(), 1, "held by the stabilizer");
+        helper.assertValueEqual(node.amount(ModAspects.AIR), 5, "half as fast");
+        run(helper, node, 600);
+        helper.assertValueEqual(node.amount(ModAspects.AIR), 6, "one back after 1200 ticks");
         helper.succeed();
     }
 
     @GameTest(template = TEMPLATE)
-    public static void feedingTheLandReachesIt(GameTestHelper helper) {
-        BlockPos here = helper.absolutePos(BlockPos.ZERO);
-        LevelChunk chunk = helper.getLevel().getChunkAt(here);
-        AuraGeneration.ensure(helper.getLevel(), chunk, RandomSource.create(15L));
-
-        AuraHandler.drainAvailable(helper.getLevel(), here, ModAspects.AIR, 10_000);
-        helper.assertTrue(AuraHandler.get(helper.getLevel(), here, ModAspects.AIR) == 0, "the chunk should be empty");
-
-        RandomSource random = RandomSource.create(16L);
-        net.minecraft.world.level.ChunkPos chunkAt = chunk.getPos();
-        for (int round = 0; round < 50; round++) {
-            AuraHandler.recharge(helper.getLevel(), here, ModAspects.AIR, 1, random);
-        }
-        me.moonscenty.alchemia.aura.AuraTicker.settle(helper.getLevel(), chunkAt);
-        int after = AuraHandler.get(helper.getLevel(), here, ModAspects.AIR);
-        helper.assertTrue(after > 0, "feeding an empty chunk should have put something back");
-
-        int base = chunk.getData(ModAuraAttachment.AURA).base();
-        for (int round = 0; round < 2000; round++) {
-            AuraHandler.recharge(helper.getLevel(), here, ModAspects.AIR, 1, random);
-            me.moonscenty.alchemia.aura.AuraTicker.settle(helper.getLevel(), chunkAt);
-        }
-        int full = AuraHandler.get(helper.getLevel(), here, ModAspects.AIR);
-        helper.assertTrue(full > base, "a chunk should be able to run a little over what it holds");
-        helper.assertTrue(full < base * 2,
-                "a chunk fed forever reached " + full + " against a base of " + base + ", so nothing is holding it back");
+    public static void aPoweredStabilizerHoldsNothing(GameTestHelper helper) {
+        helper.setBlock(HERE.below(), ModBlocks.NODE_STABILIZER.get());
+        helper.setBlock(HERE.below().east(), Blocks.REDSTONE_BLOCK);
+        AuraNodeBlockEntity node = node(helper, NodeType.NORMAL, null, AspectList.of(ModAspects.AIR, 10));
+        run(helper, node, 1);
+        helper.assertValueEqual(node.lock(), 0, "a powered stabilizer lets go");
         helper.succeed();
     }
 
     @GameTest(template = TEMPLATE)
-    public static void feedingNowhereDoesNothing(GameTestHelper helper) {
-        BlockPos away = new BlockPos(30_000_000, 64, 30_000_000);
-        AuraHandler.recharge(helper.getLevel(), away, ModAspects.AIR, 10, RandomSource.create(17L));
-        helper.assertTrue(AuraHandler.get(helper.getLevel(), away, ModAspects.AIR) == 0,
-                "unloaded land should still read as empty");
+    public static void anEmptiedKnotIsJustWoodAgain(GameTestHelper helper) {
+        helper.setBlock(HERE, ModBlocks.SILVERWOOD_KNOT.get());
+        AuraNodeBlockEntity node = node(helper, NodeType.PURE, NodeModifier.FADING, AspectList.of(ModAspects.AIR, 1));
+        node.takeFromContainer(ModAspects.AIR, 1);
+        run(helper, node, 1200);
+        helper.assertBlockPresent(ModBlocks.SILVERWOOD.log().get(), HERE);
+        helper.succeed();
+    }
+
+    @GameTest(template = TEMPLATE)
+    public static void aWandHeldToANodeDrawsFromIt(GameTestHelper helper) {
+        AuraNodeBlockEntity node = node(helper, NodeType.NORMAL, null, AspectList.of(ModAspects.AIR, 10));
+        Player player = helper.makeMockPlayer(GameType.SURVIVAL);
+        ItemStack wand = WandItem.of(ModWandParts.GREATWOOD, ModWandParts.GOLD);
+        player.setItemInHand(InteractionHand.MAIN_HAND, wand);
+        helper.assertTrue(NodeTapping.start(player, InteractionHand.MAIN_HAND, node.getBlockPos()), "tapping starts");
+        NodeTapping.tick(player, player.getMainHandItem(), 0);
+        helper.assertValueEqual(node.amount(ModAspects.AIR), 9, "the node gave one");
+        helper.assertValueEqual(((WandItem) wand.getItem()).held(player.getMainHandItem(), ModAspects.AIR), 1,
+                "and the wand got one vis");
         helper.succeed();
     }
 
     @GameTest(template = TEMPLATE)
     public static void aNodeReadsAsWhatItIsMadeOf(GameTestHelper helper) {
-        AuraNode node = node(helper, RandomSource.create(7L));
-        ScanTarget target = ScanTarget.of(node);
-        helper.assertTrue(target instanceof ScanTarget.OfNode, "a node should be read as a node, not as any old entity");
-
-        AspectList read = target.aspects();
-        helper.assertTrue(read.get(node.aspect()) == node.getSize(),
-                "reading a node should give its aspect in the amount it has grown to");
+        AuraNodeBlockEntity node = node(helper, NodeType.HUNGRY, null, AspectList.of(ModAspects.AIR, 50));
+        AspectList read = new ScanTarget.OfNode(node).aspects();
+        helper.assertValueEqual(read.get(ModAspects.AIR), 5, "a tenth of its aer");
+        helper.assertValueEqual(read.get(ModAspects.HUNGER), 4, "and the mark of a hungry node");
         helper.succeed();
     }
 
     @GameTest(template = TEMPLATE)
-    public static void aNodeCanBeReadEvenThoughNothingCanTouchIt(GameTestHelper helper) {
-        AuraNode node = node(helper, RandomSource.create(8L));
-        helper.assertTrue(!node.isPickable(), "a node should still be untouchable");
-        helper.assertTrue(Scanning.readable(node), "an thaumometer should be able to read a node all the same");
+    public static void aBrokenNodeLeavesEssence(GameTestHelper helper) {
+        AuraNodeBlockEntity node = node(helper, NodeType.NORMAL, null,
+                AspectList.of(ModAspects.AIR, 20).add(ModAspects.FIRE, 4));
+        AuraNodeBlock.spill(helper.getLevel(), node.getBlockPos(), node);
+        int essence = helper.getLevel().getEntitiesOfClass(ItemEntity.class,
+                        new AABB(node.getBlockPos()).inflate(2.0))
+                .stream().filter(item -> item.getItem().is(ModItems.WISPY_ESSENCE.get())).mapToInt(
+                        item -> item.getItem().getCount()).sum();
+        helper.assertValueEqual(essence, 3, "three for twenty aer, none for four ignis");
         helper.succeed();
     }
 }

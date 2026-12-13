@@ -409,6 +409,13 @@ public class ModBlocks {
     public static final WoodSet GREATWOOD = registerWood("greatwood", Blocks.DARK_OAK_LOG, MapColor.COLOR_BROWN, 0, ModWorldgen.GREATWOOD_TREE);
     public static final WoodSet SILVERWOOD = registerWood("silverwood", Blocks.BIRCH_LOG, MapColor.SAND, 6, ModWorldgen.SILVERWOOD_TREE);
     public static final List<WoodSet> WOODS = List.of(GREATWOOD, SILVERWOOD);
+    public static final DeferredBlock<me.moonscenty.alchemia.aura.node.SilverwoodKnotBlock> SILVERWOOD_KNOT =
+            registerBlockOnly("silverwood_knot", () -> new me.moonscenty.alchemia.aura.node.SilverwoodKnotBlock(
+                    BlockBehaviour.Properties.ofFullCopy(SILVERWOOD.log().get())));
+    public static final DeferredBlock<me.moonscenty.alchemia.aura.node.AuraNodeBlock> AURA_NODE = register("aura_node",
+            () -> new me.moonscenty.alchemia.aura.node.AuraNodeBlock(BlockBehaviour.Properties.of()
+                    .noCollission().noOcclusion().strength(2.0F, 200.0F).lightLevel(state -> 8)
+                    .pushReaction(net.minecraft.world.level.material.PushReaction.BLOCK).noLootTable()));
 
     public static final DeferredBlock<Block> ARCANE_STONE = register("arcane_stone",
             () -> new Block(stone(MapColor.COLOR_BLACK)));

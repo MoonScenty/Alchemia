@@ -21,6 +21,7 @@ public class GenericParticle extends LegacyParticle {
     private float size1 = 1.0F;
     private float spin;
     private double slows = 0.98;
+    private float falls;
     private int waits;
 
     public GenericParticle(ClientLevel level, double x, double y, double z, double xd, double yd, double zd,
@@ -106,6 +107,12 @@ public class GenericParticle extends LegacyParticle {
         return this;
     }
 
+    // original particleGravity: 0.04 a tick for each whole unit
+    public GenericParticle falls(float weight) {
+        falls = weight;
+        return this;
+    }
+
     public GenericParticle collides() {
         hasPhysics = true;
         return this;
@@ -122,6 +129,7 @@ public class GenericParticle extends LegacyParticle {
             return;
         }
         roll += spin;
+        yd -= 0.04 * falls;
         move(xd, yd, zd);
         xd *= slows;
         yd *= slows;

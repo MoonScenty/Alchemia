@@ -353,6 +353,8 @@ public class ModBlockStateProvider extends BlockStateProvider {
 
     private void nodeStabilizer() {
         drawnElsewhere(ModBlocks.NODE_STABILIZER, "item/legacy/node_stabilizer");
+        simpleBlock(ModBlocks.AURA_NODE.get(), models().getBuilder("aura_node").texture("particle", mcLoc("block/glass")));
+        axisBlock(ModBlocks.SILVERWOOD_KNOT.get(), modLoc("block/silverwood_knot"), modLoc("block/silverwood_knot_top"));
     }
 
     private void researchTable() {

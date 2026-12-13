@@ -4,8 +4,7 @@ import java.util.List;
 
 import com.mojang.serialization.Codec;
 
-import me.moonscenty.alchemia.aura.node.AuraNode;
-import me.moonscenty.alchemia.aura.node.NodeType;
+import me.moonscenty.alchemia.aura.node.NodeGeneration;
 import me.moonscenty.alchemia.block.LootBlock;
 import me.moonscenty.alchemia.registry.ModBlocks;
 import net.minecraft.core.BlockPos;
@@ -99,12 +98,7 @@ public class MoundFeature extends Feature<NoneFeatureConfiguration> {
         }
 
         BlockPos above = corner.offset(NODE);
-        AuraNode node = new AuraNode(level.getLevel());
-        node.moveTo(above.getX() + 0.5, above.getY() + 0.5, above.getZ() + 0.5, 0.0F, 0.0F);
-        node.drawUp(random);
-        node.setType(NodeType.DARK);
-        node.setSize((int) (node.getSize() * 1.5F));
-        level.addFreshEntity(node);
+        NodeGeneration.createRandomNodeAt(level, above, random, false, true, false);
         return true;
     }
 

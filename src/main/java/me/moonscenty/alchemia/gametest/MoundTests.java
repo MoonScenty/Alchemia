@@ -3,7 +3,7 @@ package me.moonscenty.alchemia.gametest;
 import java.util.List;
 
 import me.moonscenty.alchemia.Alchemia;
-import me.moonscenty.alchemia.aura.node.AuraNode;
+import me.moonscenty.alchemia.aura.node.AuraNodeBlockEntity;
 import me.moonscenty.alchemia.aura.node.NodeType;
 import me.moonscenty.alchemia.block.LootBlock;
 import me.moonscenty.alchemia.registry.ModBlocks;
@@ -59,10 +59,8 @@ public class MoundTests {
             helper.assertTrue(helper.getLevel().getBlockEntity(at) instanceof SpawnerBlockEntity,
                     "a spawner at " + at);
         }
-        List<AuraNode> nodes = helper.getLevel().getEntitiesOfClass(AuraNode.class,
-                new AABB(corner.offset(9, 8, 9)).inflate(1.0));
-        helper.assertTrue(nodes.size() == 1 && nodes.get(0).type() == NodeType.DARK, "a sinister node above");
-        nodes.forEach(AuraNode::discard);
+        helper.assertTrue(helper.getLevel().getBlockEntity(corner.offset(9, 8, 9)) instanceof AuraNodeBlockEntity node
+                && node.type() == NodeType.DARK, "a sinister node above");
         helper.succeed();
     }
 

@@ -331,14 +331,14 @@ public class ModResearchProvider {
                 AspectList.of(ModAspects.VOID, 6).add(ModAspects.TOOL, 3),
                 List.of("wand"), false, NodeShape.PLAIN, 1, "focus_pouch");
         entry(context, "node_tapper1", ModResearch.THAUMATURGY, ModItems.WAND, 4, 0,
-                AspectList.of(ModAspects.AURA, 6).add(ModAspects.ENERGY, 3).add(ModAspects.MOTION, 3)
+                AspectList.of(ModAspects.AURA, 3).add(ModAspects.MAGIC, 3).add(ModAspects.MOTION, 3)
                         .add(ModAspects.EXCHANGE, 3), List.of("wand"), false, NodeShape.MAJOR, 2);
         entry(context, "node_tapper2", ModResearch.THAUMATURGY, ModItems.WAND_RODS.get("greatwood"), 6, -1,
-                AspectList.of(ModAspects.AURA, 6).add(ModAspects.ENERGY, 3).add(ModAspects.MOTION, 3)
+                AspectList.of(ModAspects.AURA, 6).add(ModAspects.MAGIC, 3).add(ModAspects.MOTION, 3)
                         .add(ModAspects.EXCHANGE, 3), List.of("node_tapper1"), false, NodeShape.MAJOR, 2);
-        entry(context, "aura_preserve", ModResearch.THAUMATURGY, ModItems.BALANCED_SHARD, 4, -2,
-                AspectList.of(ModAspects.AURA, 6).add(ModAspects.ENERGY, 3).add(ModAspects.ARMOR, 3)
-                        .add(ModAspects.EXCHANGE, 3), List.of("node_tapper1"), false, NodeShape.MAJOR, 2);
+        entry(context, "node_preserve", ModResearch.THAUMATURGY, ModItems.BALANCED_SHARD, 4, -2,
+                AspectList.of(ModAspects.AURA, 3).add(ModAspects.GREED, 3).add(ModAspects.SENSES, 3),
+                List.of("node_tapper1"), false, NodeShape.MAJOR, 2);
 
         entry(context, "recharge_pedestal", ModResearch.THAUMATURGY, ModBlocks.RECHARGE_PEDESTAL, 6, 1,
                 AspectList.of(ModAspects.AURA, 6).add(ModAspects.ENERGY, 3).add(ModAspects.EXCHANGE, 3),

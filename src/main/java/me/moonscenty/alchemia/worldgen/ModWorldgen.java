@@ -3,7 +3,6 @@ package me.moonscenty.alchemia.worldgen;
 import java.util.List;
 
 import me.moonscenty.alchemia.Alchemia;
-import me.moonscenty.alchemia.aura.node.NodeType;
 import me.moonscenty.alchemia.registry.ModBlocks;
 import me.moonscenty.alchemia.registry.ModFeatures;
 import me.moonscenty.alchemia.registry.ModTags;
@@ -196,7 +195,7 @@ public class ModWorldgen {
                 .decorators(List.of(
                         new UndergrowthDecorator(BlockStateProvider.simple(ModBlocks.SHIMMERLEAF.get()), BlockTags.DIRT, 18, 8),
                         new UndergrowthDecorator(BlockStateProvider.simple(ModBlocks.VISHROOM.get()), BlockTags.DIRT, 10, 6),
-                        new NodeInTreeDecorator(0.3F, NodeType.PURE, 0.33F)))
+                        NodeInTreeDecorator.INSTANCE))
                 .ignoreVines().build());
     }
 

@@ -5,20 +5,12 @@ import java.util.Set;
 
 import com.mojang.serialization.Codec;
 
-import me.moonscenty.alchemia.aura.node.AuraNode;
-import me.moonscenty.alchemia.aura.node.NodeType;
-import me.moonscenty.alchemia.registry.ModAspects;
-import me.moonscenty.alchemia.registry.ModBlocks;
-import me.moonscenty.alchemia.aura.AuraGeneration;
-import me.moonscenty.alchemia.aura.AuraHandler;
+import me.moonscenty.alchemia.aura.node.NodeGeneration;
 import net.minecraft.core.BlockPos;
-import net.minecraft.core.Direction;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.util.RandomSource;
-import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.WorldGenLevel;
-import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.levelgen.Heightmap;
 import net.minecraft.world.level.levelgen.feature.Feature;
@@ -28,18 +20,11 @@ import net.minecraft.world.level.levelgen.structure.BuiltinStructures;
 import net.minecraft.world.level.levelgen.structure.Structure;
 import net.minecraft.world.level.levelgen.structure.StructureStart;
 
-// One node a chunk: over a temple that starts in it, otherwise 1 in 33 climbing up from the depths.
+// TC4 generateSurface aura part: a node over each scattered feature, else 1 in 36 a wild one
 public class NodeFeature extends Feature<NoneFeatureConfiguration> {
-    // the original's scattered features
+    // the original's MapGenScatteredFeature
     private static final Set<ResourceKey<Structure>> TEMPLES = Set.of(BuiltinStructures.DESERT_PYRAMID,
-            BuiltinStructures.JUNGLE_TEMPLE, BuiltinStructures.SWAMP_HUT, BuiltinStructures.IGLOO);
-    private static final int RARITY = 33;
-    private static final int FLOOR = 8;
-    // a third of the original's 256-high world
-    private static final int LEAST_REACH = 85;
-    // a tainted node arrives having already spoiled its chunk
-    private static final int TAINT_ON_ARRIVAL = AuraGeneration.BASE;
-    private static final int FIBRES = 16;
+            BuiltinStructures.JUNGLE_TEMPLE, BuiltinStructures.SWAMP_HUT);
 
     public NodeFeature(Codec<NoneFeatureConfiguration> codec) {
         super(codec);
@@ -53,25 +38,51 @@ public class NodeFeature extends Feature<NoneFeatureConfiguration> {
 
         BlockPos temple = templeIn(level, origin);
         if (temple != null) {
-            spawn(level, temple.above(3), random, new ChunkPos(origin));
+            int y = level.getHeight(Heightmap.Types.WORLD_SURFACE_WG, temple.getX(), temple.getZ()) + 3;
+            NodeGeneration.createRandomNodeAt(level, new BlockPos(temple.getX(), y, temple.getZ()), random, false,
+                    false, false);
             return true;
         }
-        if (random.nextInt(RARITY) != 0) {
+        return wild(level, random, origin);
+    }
+
+    // original generateWildNodes
+    private static boolean wild(WorldGenLevel level, RandomSource random, BlockPos origin) {
+        if (random.nextInt(NodeGeneration.NODE_RARITY) != 0) {
             return false;
         }
-
         int x = origin.getX() + random.nextInt(16);
         int z = origin.getZ() + random.nextInt(16);
-        int reach = Math.max(LEAST_REACH, level.getHeight(Heightmap.Types.WORLD_SURFACE_WG, x, z));
-        BlockPos at = new BlockPos(x, FLOOR + random.nextInt(reach), z);
-        while (!level.isEmptyBlock(at)) {
-            at = at.above(2);
-            if (at.getY() >= level.getMaxBuildHeight() || level.getBlockState(at).is(Blocks.BEDROCK)) {
-                return false;
-            }
+        int bottom = level.getMinBuildHeight();
+        int q = firstUncovered(level, x, z);
+        if (q < bottom + 2) {
+            q = level.getSeaLevel() + random.nextInt(64) - 32 + firstUncovered(level, x, z);
         }
-        spawn(level, at, random, new ChunkPos(origin));
+        if (q < bottom + 2) {
+            q = bottom + 32 + random.nextInt(64);
+        }
+        if (level.isEmptyBlock(new BlockPos(x, q + 1, z))) {
+            q++;
+        }
+        int lift = random.nextInt(4);
+        BlockState above = level.getBlockState(new BlockPos(x, q + lift, z));
+        if (above.isAir() || above.canBeReplaced()) {
+            q += lift;
+        }
+        if (q >= level.getMaxBuildHeight()) {
+            return false;
+        }
+        NodeGeneration.createRandomNodeAt(level, new BlockPos(x, q, z), random, false, false, false);
         return true;
+    }
+
+    // original Utils.getFirstUncoveredY: climbs from near the floor to the first air
+    private static int firstUncovered(WorldGenLevel level, int x, int z) {
+        int y = level.getMinBuildHeight() + 5;
+        while (y < level.getMaxBuildHeight() - 1 && !level.isEmptyBlock(new BlockPos(x, y + 1, z))) {
+            y++;
+        }
+        return y;
     }
 
     private static BlockPos templeIn(WorldGenLevel level, BlockPos origin) {
@@ -83,39 +94,5 @@ public class NodeFeature extends Feature<NoneFeatureConfiguration> {
             }
         }
         return null;
-    }
-
-    private static void spawn(WorldGenLevel level, BlockPos at, RandomSource random, ChunkPos home) {
-        AuraNode node = new AuraNode(level.getLevel());
-        node.moveTo(at.getX() + 0.5, at.getY() + 0.5, at.getZ() + 0.5, 0.0F, 0.0F);
-        node.drawUp(random);
-        level.addFreshEntity(node);
-
-        if (node.type() != NodeType.TAINTED) {
-            return;
-        }
-        AuraHandler.add(level, at, ModAspects.TAINT, TAINT_ON_ARRIVAL);
-        BlockState fibre = ModBlocks.TAINT_FIBRE.get().defaultBlockState();
-        for (int i = 0; i < FIBRES; i++) {
-            BlockPos spot = at.offset(random.nextInt(16) - random.nextInt(16), random.nextInt(16) - random.nextInt(16),
-                    random.nextInt(16) - random.nextInt(16));
-            ChunkPos chunk = new ChunkPos(spot);
-            if (Math.abs(chunk.x - home.x) > 1 || Math.abs(chunk.z - home.z) > 1 || level.isOutsideBuildHeight(spot)) {
-                continue;
-            }
-            if (level.getBlockState(spot).canBeReplaced() && touchesSolid(level, spot)) {
-                level.setBlock(spot, fibre, 2);
-            }
-        }
-    }
-
-    private static boolean touchesSolid(WorldGenLevel level, BlockPos pos) {
-        for (Direction side : Direction.values()) {
-            BlockPos next = pos.relative(side);
-            if (level.getBlockState(next).isFaceSturdy(level, next, side.getOpposite())) {
-                return true;
-            }
-        }
-        return false;
     }
 }

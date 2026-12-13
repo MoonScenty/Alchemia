@@ -30,7 +30,6 @@ import me.moonscenty.alchemia.item.PhialItem;
 import me.moonscenty.alchemia.item.WandItem;
 import me.moonscenty.alchemia.block.CrystalType;
 import me.moonscenty.alchemia.item.ThaumonomiconItem;
-import me.moonscenty.alchemia.item.NodePlacerItem;
 import me.moonscenty.alchemia.item.ResearchNoteItem;
 import me.moonscenty.alchemia.item.ThaumometerItem;
 import net.minecraft.world.item.Item;
@@ -62,9 +61,6 @@ public class ModItems {
             () -> new Item(new Item.Properties().stacksTo(1).durability(100)));
     public static final DeferredItem<Item> RESEARCH_NOTES = ITEMS.register("research_notes",
             () -> new ResearchNoteItem(new Item.Properties()));
-
-    public static final DeferredItem<Item> NODE_PLACER = ITEMS.register("node_placer",
-            () -> new NodePlacerItem(new Item.Properties().stacksTo(1).rarity(Rarity.EPIC)));
 
     public static final DeferredItem<Item> THAUMONOMICON = ITEMS.register("thaumonomicon",
             () -> new ThaumonomiconItem(new Item.Properties().stacksTo(1).rarity(Rarity.UNCOMMON)));

@@ -7,8 +7,6 @@ import me.moonscenty.alchemia.aura.AuraGeneration;
 import me.moonscenty.alchemia.aura.AuraHandler;
 import me.moonscenty.alchemia.aura.AuraTicker;
 import me.moonscenty.alchemia.aura.ModAuraAttachment;
-import me.moonscenty.alchemia.aura.node.AuraNode;
-import me.moonscenty.alchemia.aura.node.NodeType;
 import me.moonscenty.alchemia.block.entity.RechargePedestalBlockEntity;
 import me.moonscenty.alchemia.item.WandItem;
 import me.moonscenty.alchemia.registry.ModAspects;
@@ -19,7 +17,6 @@ import net.minecraft.core.Direction;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.server.level.ServerLevel;
-import net.minecraft.util.RandomSource;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.ChunkPos;
 import net.neoforged.neoforge.gametest.GameTestHolder;
@@ -72,48 +69,6 @@ public class AuraFlowTests {
         }
         helper.assertTrue(sent > 0 && sent <= 100, "some went one to three chunks off, " + sent);
         helper.assertValueEqual(sent % 10, 0, "in portions of ten");
-        helper.succeed();
-    }
-
-    @GameTest(template = TEMPLATE)
-    public static void aTaintedNodeFeedsItsOwnAspectToo(GameTestHelper helper) {
-        ServerLevel level = helper.getLevel();
-        air(helper, BASE);
-        AuraNode node = new AuraNode(level);
-        BlockPos at = helper.absolutePos(HERE.above(3));
-        node.moveTo(at.getX() + 0.5, at.getY() + 0.5, at.getZ() + 0.5, 0.0F, 0.0F);
-        node.drawUp(RandomSource.create(4L));
-        node.setType(NodeType.TAINTED);
-        node.setAspect(ModAspects.AIR);
-        for (int i = 0; i < NodeType.PERIOD * 2 + 2; i++) {
-            node.tick();
-        }
-        helper.assertTrue(AuraTicker.owed(level, chunk(helper), ModAspects.AIR) > 0, "aer is owed to the land");
-        helper.succeed();
-    }
-
-    @GameTest(template = TEMPLATE)
-    public static void aHeldNodeIsNotSwallowed(GameTestHelper helper) {
-        ServerLevel level = helper.getLevel();
-        BlockPos at = helper.absolutePos(HERE.above(5));
-        AuraNode big = new AuraNode(level);
-        big.moveTo(at.getX() + 0.5, at.getY() + 0.5, at.getZ() + 0.5, 0.0F, 0.0F);
-        big.drawUp(RandomSource.create(5L));
-        big.setSize(40);
-        AuraNode held = new AuraNode(level);
-        held.moveTo(at.getX() + 0.5, at.getY() + 0.5, at.getZ() + 0.5, 0.0F, 0.0F);
-        held.drawUp(RandomSource.create(6L));
-        held.setSize(5);
-        held.setHeld(true);
-        level.addFreshEntity(big);
-        level.addFreshEntity(held);
-        for (int i = 0; i < 5; i++) {
-            big.tick();
-        }
-        helper.assertTrue(held.isAlive(), "the held node is still there");
-        helper.assertValueEqual(big.getSize(), 40, "and the big one has not grown on it");
-        big.discard();
-        held.discard();
         helper.succeed();
     }
 

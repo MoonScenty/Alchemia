@@ -1,7 +1,6 @@
 package me.moonscenty.alchemia.registry;
 
 import me.moonscenty.alchemia.Alchemia;
-import me.moonscenty.alchemia.aura.node.AuraNode;
 import me.moonscenty.alchemia.entity.AngryZombie;
 import me.moonscenty.alchemia.entity.FireBat;
 import me.moonscenty.alchemia.entity.FuriousZombie;
@@ -26,15 +25,15 @@ public class ModEntities {
     public static final DeferredRegister<EntityType<?>> ENTITIES =
             DeferredRegister.create(Registries.ENTITY_TYPE, Alchemia.MODID);
 
-    public static final DeferredHolder<EntityType<?>, EntityType<AuraNode>> AURA_NODE =
-            ENTITIES.register("aura_node", () -> EntityType.Builder
-                    .<AuraNode>of(AuraNode::new, MobCategory.MISC)
-                    .sized(0.5F, 0.5F)
-                    .clientTrackingRange(8)
+    public static final DeferredHolder<EntityType<?>, EntityType<me.moonscenty.alchemia.entity.AspectOrb>> ASPECT_ORB =
+            ENTITIES.register("aspect_orb", () -> EntityType.Builder
+                    .<me.moonscenty.alchemia.entity.AspectOrb>of(me.moonscenty.alchemia.entity.AspectOrb::new,
+                            MobCategory.MISC)
+                    .sized(0.125F, 0.125F)
+                    .clientTrackingRange(6)
                     .updateInterval(20)
-                    .fireImmune()
                     .noSummon()
-                    .build("aura_node"));
+                    .build("aspect_orb"));
 
 
 

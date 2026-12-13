@@ -161,6 +161,13 @@ public class ModBlockEntities {
                     .of(NitorBlockEntity::new, ModBlocks.NITOR.get())
                     .build(null));
 
+    public static final DeferredHolder<BlockEntityType<?>,
+            BlockEntityType<me.moonscenty.alchemia.aura.node.AuraNodeBlockEntity>> AURA_NODE =
+            BLOCK_ENTITIES.register("aura_node", () -> BlockEntityType.Builder
+                    .of(me.moonscenty.alchemia.aura.node.AuraNodeBlockEntity::new, ModBlocks.AURA_NODE.get(),
+                            ModBlocks.SILVERWOOD_KNOT.get())
+                    .build(null));
+
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<NodeStabilizerBlockEntity>> NODE_STABILIZER =
             BLOCK_ENTITIES.register("node_stabilizer", () -> BlockEntityType.Builder
                     .of(NodeStabilizerBlockEntity::new, ModBlocks.NODE_STABILIZER.get())

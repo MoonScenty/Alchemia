@@ -13,10 +13,10 @@
     "alchemia:wand"
   ],
   "requirements": {
-    "alchemia:auram": 6,
+    "alchemia:auram": 3,
     "alchemia:motus": 3,
     "alchemia:permutatio": 3,
-    "alchemia:potentia": 3
+    "alchemia:praecantatio": 3
   },
   "row": 0,
   "shape": "major"

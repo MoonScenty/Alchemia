@@ -49,7 +49,10 @@ public class EldritchRingTests {
                 above, NoneFeatureConfiguration.INSTANCE));
         helper.assertTrue(raised, "the ring was raised");
         helper.assertBlockPresent(ModBlocks.ELDRITCH_ALTAR.get(), new BlockPos(12, 6, 12));
-        helper.assertBlockPresent(ModBlocks.ELDRITCH_PORTAL.get(), new BlockPos(12, 7, 12));
+        // original: a sinister node over the altar until the altar is opened
+        helper.assertTrue(helper.getBlockEntity(new BlockPos(12, 7, 12))
+                instanceof me.moonscenty.alchemia.aura.node.AuraNodeBlockEntity node
+                && node.type() == me.moonscenty.alchemia.aura.node.NodeType.DARK, "a sinister node over the altar");
         helper.assertBlockPresent(ModBlocks.ELDRITCH_OBELISK.get(), new BlockPos(12, 8, 12));
         helper.assertBlockPresent(ModBlocks.ELDRITCH_CAP.get(), new BlockPos(15, 6, 13));
         helper.succeed();

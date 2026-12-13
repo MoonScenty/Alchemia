@@ -6,7 +6,6 @@ import com.mojang.math.Axis;
 import org.joml.Matrix4f;
 
 import me.moonscenty.alchemia.Alchemia;
-import me.moonscenty.alchemia.aura.node.AuraNode;
 import me.moonscenty.alchemia.block.entity.NodeStabilizerBlockEntity;
 import me.moonscenty.alchemia.client.legacy.LegacyAssets;
 import me.moonscenty.alchemia.client.legacy.LegacyCached;
@@ -18,7 +17,6 @@ import net.minecraft.client.renderer.RenderType;
 import net.minecraft.client.renderer.blockentity.BlockEntityRenderer;
 import net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider;
 import net.minecraft.client.renderer.texture.OverlayTexture;
-import net.minecraft.core.BlockPos;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.Mth;
 import net.minecraft.world.phys.AABB;
@@ -30,7 +28,7 @@ public class NodeStabilizerRenderer implements BlockEntityRenderer<NodeStabilize
     private static final int GLOW_DIM = 50;
     private static final int GLOW_RANGE = 170;
 
-    private static final float SHELL = 1.35F;
+    private static final float SHELL = 0.9F;
 
     private final Minecraft client = Minecraft.getInstance();
 
@@ -43,17 +41,23 @@ public class NodeStabilizerRenderer implements BlockEntityRenderer<NodeStabilize
         float age = stabilizer.getLevel() == null ? 0 : stabilizer.getLevel().getGameTime() + partialTick;
         LegacyMesh legacy = MESH.get();
         if (legacy != null) {
-            renderLegacy(legacy, stabilizer.reachOut(), age, pose, buffers, light, overlay);
+            renderLegacy(legacy, stabilizer.count(), age, pose, buffers, light, overlay);
         }
-        if (stabilizer.reachOut() > 0.0F) {
-            drawShellAroundHeldNode(stabilizer, pose, buffers, age);
+        if (stabilizer.count() > 0) {
+            // original: the bubble over the held node, brightening as the grip closes
+            float pulse = Mth.sin(age / 8.0F) * 0.1F + 0.5F;
+            pose.pushPose();
+            pose.translate(0.5F, 1.5F, 0.5F);
+            pose.mulPose(client.getEntityRenderDispatcher().cameraOrientation());
+            drawShell(pose, buffers, SHELL, (int) (stabilizer.count() / (float) NodeStabilizerBlockEntity.STROKE * pulse * 255));
+            pose.popPose();
         }
     }
 
     private static final LegacyCached<LegacyMesh> MESH = LegacyCached.flippedMesh(LegacyAssets.STABILIZER_MESH);
 
     // mesh is modelled lying down
-    private static void renderLegacy(LegacyMesh mesh, float reach, float age, PoseStack pose,
+    private static void renderLegacy(LegacyMesh mesh, float count, float age, PoseStack pose,
             MultiBufferSource buffers, int light, int overlay) {
         int body = mesh.group("lock");
         int arm = mesh.group("piston");
@@ -61,7 +65,6 @@ public class NodeStabilizerRenderer implements BlockEntityRenderer<NodeStabilize
             return;
         }
         // original's grip counts to 37, an arm moving 1/100 block per count
-        float count = reach * NodeStabilizerBlockEntity.STROKE;
         pose.pushPose();
         pose.translate(0.5F, 0.0F, 0.5F);
         pose.mulPose(Axis.XP.rotationDegrees(-90.0F));
@@ -84,30 +87,8 @@ public class NodeStabilizerRenderer implements BlockEntityRenderer<NodeStabilize
         pose.popPose();
     }
 
-    private void drawShellAroundHeldNode(NodeStabilizerBlockEntity stabilizer, PoseStack pose,
-            MultiBufferSource buffers, float age) {
-        if (stabilizer.getLevel() == null) {
-            return;
-        }
-        BlockPos at = stabilizer.getBlockPos();
-        var anchor = stabilizer.anchor();
-        AABB around = new AABB(anchor, anchor).inflate(3.0);
-
-        for (AuraNode node : stabilizer.getLevel().getEntitiesOfClass(AuraNode.class, around, AuraNode::isHeld)) {
-            float size = (0.15F + node.getSize() / 150.0F) * SHELL;
-            int alpha = (int) (stabilizer.reachOut() * 190);
-            pose.pushPose();
-            pose.translate(node.getX() - at.getX(), node.getY() - at.getY(), node.getZ() - at.getZ());
-            pose.mulPose(client.getEntityRenderDispatcher().cameraOrientation());
-            pose.mulPose(Axis.ZP.rotationDegrees(age * 0.4F));
-            drawShell(pose, buffers, size, alpha);
-            pose.popPose();
-            return;
-        }
-    }
-
     private static void drawShell(PoseStack pose, MultiBufferSource buffers, float size, int alpha) {
-        VertexConsumer buffer = buffers.getBuffer(RenderType.entityTranslucent(BUBBLE));
+        VertexConsumer buffer = buffers.getBuffer(me.moonscenty.alchemia.client.legacy.LegacyRenderTypes.glow(BUBBLE));
         Matrix4f matrix = pose.last().pose();
         corner(buffer, pose, matrix, -size, -size, 0.0F, 1.0F, alpha);
         corner(buffer, pose, matrix, size, -size, 1.0F, 1.0F, alpha);
@@ -130,10 +111,9 @@ public class NodeStabilizerRenderer implements BlockEntityRenderer<NodeStabilize
         return 96;
     }
 
-    // the shell sits at the node, away from the block
+    // the bubble sits a block up, over the node
     @Override
     public AABB getRenderBoundingBox(NodeStabilizerBlockEntity stabilizer) {
-        var anchor = stabilizer.anchor();
-        return new AABB(anchor, anchor).inflate(4.0);
+        return stabilizer.renderBox();
     }
 }

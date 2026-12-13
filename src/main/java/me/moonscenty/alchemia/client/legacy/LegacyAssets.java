@@ -4,7 +4,6 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
 
-import me.moonscenty.alchemia.aura.node.NodeType;
 import me.moonscenty.alchemia.registry.ModAspects;
 import me.moonscenty.alchemia.wand.FocusUpgrade;
 
@@ -227,8 +226,7 @@ public final class LegacyAssets {
                 .cropped(0, 0, 32 * NODE_CELL, NODE_CELL));
         all.add(LegacyAsset.of("textures/entity/wisp.png").four("textures/misc/wisp.png"));
         all.add(LegacyAsset.of("textures/misc/warded_glass.png").four("textures/blocks/wardedglass.png"));
-        all.add(LegacyAsset.of("textures/entity/node_types.png").four("textures/misc/nodes.png")
-                .cropped(0, NODE_CELL, 32 * NODE_CELL, NodeType.values().length * NODE_CELL));
+        all.add(LegacyAsset.of("textures/misc/nodes.png").four("textures/misc/nodes.png"));
         all.add(LegacyAsset.of("textures/entity/node_bubble.png").four("textures/misc/node_bubble.png"));
 
         for (String variant : List.of("", "_1", "_2")) {
@@ -361,6 +359,8 @@ public final class LegacyAssets {
         }
         all.add(LegacyAsset.of("textures/entity/eldritch_portal.png").four("textures/misc/eldritch_portal.png"));
         all.add(LegacyAsset.of("textures/misc/wispy.png").four("textures/misc/wispy.png"));
+        all.add(LegacyAsset.of("textures/misc/p_large.png").four("textures/misc/p_large.png"));
+        all.add(LegacyAsset.of("textures/misc/p_small.png").four("textures/misc/p_small.png"));
         all.add(LegacyAsset.of("textures/entity/banner_cultist.png").four("textures/models/banner_cultist.png")
                 .forModel(BANNER));
         all.add(LegacyAsset.of("textures/entity/banner_blank.png").four("textures/models/banner_blank.png")
@@ -671,6 +671,8 @@ public final class LegacyAssets {
         all.add(block("greatwood_leaves", "greatwoodleaves").tinted(FOLIAGE));
         all.add(block("silverwood_log", "silverwoodside"));
         all.add(block("silverwood_log_top", "silverwoodtop"));
+        all.add(block("silverwood_knot", "silverwoodknotside"));
+        all.add(block("silverwood_knot_top", "silverwoodknottop"));
         all.add(block("silverwood_planks", "planks_silverwood"));
         all.add(block("silverwood_sapling", "silverwoodsapling"));
         all.add(block("silverwood_leaves", "silverwoodleaves").tinted(SILVERWOOD));

@@ -274,7 +274,6 @@ public abstract class ModLanguageProvider extends LanguageProvider {
         add("item.alchemia.essentia_resonator.anything", pick("any essentia", "모든 에센시아"));
         add("item.alchemia.essentia_resonator.nothing", pick("nothing", "없음"));
         addItem(ModItems.SANITY_CHECKER, pick("Sanity Checker", "정신 검사기"));
-        addItem(ModItems.NODE_PLACER, pick("Node Placer", "노드 배치기"));
         add("item.alchemia.creative_only", pick("Creative only", "크리에이티브 전용"));
         addBlock(ModBlocks.RESEARCH_TABLE, pick("Research Table", "연구 탁자"));
         addBlock(ModBlocks.CRUCIBLE, pick("Crucible", "도가니"));
@@ -541,19 +540,23 @@ public abstract class ModLanguageProvider extends LanguageProvider {
         addBlock(ModBlocks.TAINT_SOIL, pick("Tainted Soil", "오염된 흙"));
         addBlock(ModBlocks.TAINT_CRUST, pick("Crusted Taint", "오염 껍질"));
         addBlock(ModBlocks.FLUX_GOO, pick("Flux Goo", "플럭스 구스"));
-        add("entity.alchemia.aura_node", pick("Aura Node", "오라 노드"));
+        addBlock(ModBlocks.AURA_NODE, pick("Aura Node", "오라 노드"));
+        addBlock(ModBlocks.SILVERWOOD_KNOT, pick("Silverwood Log", "은빛나무 원목"));
+        add("entity.alchemia.aspect_orb", pick("Aspect Orb", "상 구슬"));
         add("entity.alchemia.following_item", pick("Following Item", "따라오는 물건"));
         add("flux_event.alchemia.warp", pick("The nearby aura suddenly twists and warps, leaving your thoughts in a shambles.",
                 "주변의 오라가 갑자기 비틀리며 생각이 헝클어진다."));
         add("flux_event.alchemia.sickness", pick("The local aura momentarily becomes unstable, hampering your magical ability.",
                 "이곳의 오라가 잠시 불안정해져 마법이 둔해진다."));
-        add("node_type.alchemia.plain", pick("Normal Node", "평범한 노드"));
-        add("node_type.alchemia.dark", pick("Sinister Node", "불길한 노드"));
-        add("node_type.alchemia.hungry", pick("Hungry Node", "굶주린 노드"));
-        add("node_type.alchemia.pure", pick("Pure Node", "순수한 노드"));
-        add("node_type.alchemia.tainted", pick("Tainted Node", "오염된 노드"));
-        add("node_type.alchemia.unstable", pick("Unstable Node", "불안정한 노드"));
-        add("node_type.alchemia.astral", pick("Astral Node", "천상의 노드"));
+        add("node_type.alchemia.normal", pick("Normal", "평범함"));
+        add("node_type.alchemia.unstable", pick("Unstable", "불안정함"));
+        add("node_type.alchemia.dark", pick("Sinister", "불길함"));
+        add("node_type.alchemia.tainted", pick("Tainted", "오염됨"));
+        add("node_type.alchemia.hungry", pick("Hungry", "굶주림"));
+        add("node_type.alchemia.pure", pick("Pure", "순수함"));
+        add("node_modifier.alchemia.bright", pick("Bright", "밝음"));
+        add("node_modifier.alchemia.pale", pick("Pale", "흐림"));
+        add("node_modifier.alchemia.fading", pick("Fading", "사그라듦"));
         add("note.alchemia.no_such_mix", pick("These two make nothing", "이 둘로는 아무것도 만들어지지 않는다"));
         add("note.alchemia.spend_fragment", pick("Click to consume a fragment and add 1 of each primal",
                 "눌러서 조각 하나를 쓰고 원시 상을 하나씩 더한다"));
@@ -911,15 +914,15 @@ public abstract class ModLanguageProvider extends LanguageProvider {
                 {"vampire_bats", "Upgrade: Vampire Bats", "업그레이드: 흡혈 박쥐",
                  "Vicious little bloodsuckers. At the fifth rank a Nine Hells focus may be given bats that drain the life of what they bite and hand some of it back to whoever called them. The focal manipulator will not offer it until this is understood.",
                  "사나운 작은 흡혈귀들. 아홉 지옥 포커스의 5단계에서, 문 것의 생명을 빨아 일부를 부른 이에게 돌려주는 박쥐를 줄 수 있다. 이것을 알기 전에는 초점 조작기가 내놓지 않는다."},
-                {"node_tapper1", "Advanced Aura Tapping", "고급 오라 끌어오기",
-                 "Drawing vis out of the air into a wand has always been slow work, and you have found a better way. A wand now draws twice as fast, and it no longer has to be in your hand: anywhere on your hotbar will do.",
-                 "공기에서 완드로 비스를 끌어오는 일은 늘 더뎠는데, 더 나은 방법을 찾았다. 이제 완드가 두 배로 빨리 끌어오고, 손에 들지 않아도 된다. 핫바 어디에 있든 괜찮다."},
-                {"node_tapper2", "Master Aura Tapping", "오라 끌어오기 숙달",
-                 "More refinements to how you tap the aura. Wands on your hotbar now draw three times as fast as they once did.",
-                 "오라를 끌어오는 방법을 더 다듬었다. 이제 핫바의 완드가 예전보다 세 배 빨리 끌어온다."},
-                {"aura_preserve", "Aura Preserver", "오라 보존",
-                 "You have learned to keep the wands and devices you carry from drawing on the aura once it has run thin here, below a tenth of what the place should hold. Draining a place dry only breeds flux. Machines standing on their own are not held back by this.",
-                 "지니고 다니는 완드와 장치가, 이곳의 오라가 본래의 10분의 1 밑으로 엷어지면 더 끌어 쓰지 않도록 하는 법을 익혔다. 한 곳을 바닥까지 말리면 플럭스만 생길 뿐이다. 따로 놓인 장치에는 상관없다."},
+                {"node_tapper1", "Advanced Node Tapping", "고급 노드 끌어쓰기",
+                 "Holding a wand to a node and drawing its vis out used to be a slow business. You have found a better grip on it: each pull now takes twice as much.",
+                 "노드에 완드를 대고 비스를 뽑아내는 일은 예전에는 더뎠다. 더 나은 요령을 찾아서, 이제 한 번 끌어올 때마다 두 배를 가져온다."},
+                {"node_tapper2", "Master Node Tapping", "노드 끌어쓰기 숙달",
+                 "Further practice with nodes. Each pull from a node now takes three times what it once did.",
+                 "노드를 다루는 솜씨를 더 다듬었다. 이제 노드에서 한 번 끌어올 때 예전의 세 배를 가져온다."},
+                {"node_preserve", "Node Preserver", "노드 보존",
+                 "You can now hold back as you draw, so a node is always left with at least one vis of every aspect it holds and can grow back. Crouch to take everything anyway. A plain wooden rod or iron caps are too crude for this restraint.",
+                 "끌어올 때 손을 늦출 수 있게 되어, 노드에 든 모든 상마다 적어도 비스 하나씩은 남겨 다시 자라게 한다. 그래도 전부 가져가려면 웅크리면 된다. 평범한 나무 막대나 쇠 마개로는 이만큼 조절할 수 없다."},
                 {"primordial_pearl", "Primordial Pearl", "태고의 진주",
                  "For once you hold a puzzle you doubt you can solve. The pearl is pure primal essence, yet nothing like the primals you know. Perhaps it is matter left over from the first moments of the world; perhaps it is something older than magic as you understand it. Whichever is true, it holds a vast and nearly limitless power, and it is time to put it to use.",
                  "이번만은 풀 수 없을 것 같은 수수께끼를 손에 쥐었다. 이 진주는 순수한 원시 기운이지만, 알고 있는 원시와는 전혀 다르다. 세상이 처음 생겨날 때 남은 물질일 수도 있고, 지금 알고 있는 마법보다 오래된 무언가일 수도 있다. 어느 쪽이든 거의 끝없는 힘을 품고 있으니, 이제 쓸 때가 되었다."},
@@ -947,7 +950,7 @@ public abstract class ModLanguageProvider extends LanguageProvider {
                 {"arcane_stone", "Stone that holds magic", "마법을 품은 돌"},
                 {"arcane_workbench", "Crafting with vis", "비스로 만드는 법"},
                 {"aspects", "What things are made of", "모든 것을 이루는 것"},
-                {"aura_preserve", "Taking only what is spare", "남는 만큼만"},
+                {"node_preserve", "Some left for later", "나중을 위해 남겨 두기"},
                 {"banners", "Colours to fly", "내걸 깃발"},
                 {"barrier_stone", "No further", "여기까지"},
                 {"bath_salts", "A soak against the dark", "어둠을 씻는 목욕"},
@@ -997,8 +1000,8 @@ public abstract class ModLanguageProvider extends LanguageProvider {
                 {"mirror_hand", "A pocket full of elsewhere", "주머니 속의 다른 곳"},
                 {"nitor", "A flame that needs no fuel", "땔감 없는 불꽃"},
                 {"node_stabilizer", "Holding a node still", "노드를 붙잡아 두기"},
-                {"node_tapper1", "Taking it in", "들이마시기"},
-                {"node_tapper2", "Taking it all", "남김없이"},
+                {"node_tapper1", "A better grip", "더 단단히 쥐기"},
+                {"node_tapper2", "Drawing deep", "깊이 끌어오기"},
                 {"oculus", "The eye opens", "눈이 뜨인다"},
                 {"outer_revelations", "Not what it seems", "보이는 것과 다르다"},
                 {"primal_arrows", "Arrows of the elements", "원소의 화살"},

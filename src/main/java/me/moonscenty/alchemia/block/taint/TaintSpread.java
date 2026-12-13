@@ -17,6 +17,7 @@ import net.minecraft.tags.BlockTags;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.LevelReader;
 import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.FlowerBlock;
 import net.minecraft.world.level.block.BushBlock;
 import net.minecraft.world.level.block.CactusBlock;
 import net.minecraft.world.level.block.SugarCaneBlock;
@@ -70,6 +71,18 @@ public final class TaintSpread {
         } else if (state.is(ModTags.Blocks.TAINT_ROTS_TO_SOIL)) {
             settle(level, at, ModBlocks.TAINT_SOIL.get().defaultBlockState(), random, 2);
         }
+    }
+
+    // TC4 BlockTaintFibres.spreadFibres
+    public static boolean spreadFibres(ServerLevel level, BlockPos at) {
+        BlockState state = level.getBlockState(at);
+        boolean soft = state.isAir() || state.canBeReplaced() || state.getBlock() instanceof FlowerBlock
+                || state.is(BlockTags.LEAVES);
+        if (!besideSolid(level, at) || onlyBesideTaint(level, at) || !state.getFluidState().isEmpty() || !soft) {
+            return false;
+        }
+        level.setBlock(at, fibres(level, at), Block.UPDATE_ALL);
+        return true;
     }
 
     public static BlockState fibres(LevelReader level, BlockPos at) {

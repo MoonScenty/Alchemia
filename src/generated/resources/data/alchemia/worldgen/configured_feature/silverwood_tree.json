@@ -27,10 +27,7 @@
         "tries": 10
       },
       {
-        "type": "alchemia:node_in_tree",
-        "chance": 0.3,
-        "node_type": "pure",
-        "size": 0.33
+        "type": "alchemia:node_in_tree"
       }
     ],
     "dirt_provider": {

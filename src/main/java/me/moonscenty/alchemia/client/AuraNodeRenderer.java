@@ -1,201 +1,193 @@
 package me.moonscenty.alchemia.client;
 
+import org.joml.Matrix4f;
+
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
-import org.joml.Matrix4f;
 
 import me.moonscenty.alchemia.Alchemia;
 import me.moonscenty.alchemia.aspect.Aspect;
-import me.moonscenty.alchemia.aura.AuraGeneration;
-import me.moonscenty.alchemia.aura.node.AuraNode;
+import me.moonscenty.alchemia.aura.node.AuraNodeBlockEntity;
+import me.moonscenty.alchemia.aura.node.NodeModifier;
 import me.moonscenty.alchemia.aura.node.NodeType;
 import me.moonscenty.alchemia.client.legacy.LegacyRenderTypes;
-import me.moonscenty.alchemia.player.PlayerKnowledge;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.gui.Font;
+import net.minecraft.client.renderer.LightTexture;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.RenderType;
-import net.minecraft.client.renderer.culling.Frustum;
-import net.minecraft.client.renderer.entity.EntityRenderer;
-import net.minecraft.client.renderer.entity.EntityRendererProvider;
+import net.minecraft.client.renderer.blockentity.BlockEntityRenderer;
+import net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider;
 import net.minecraft.client.renderer.texture.OverlayTexture;
+import net.minecraft.core.BlockPos;
 import net.minecraft.core.Holder;
-import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.Mth;
+import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.phys.AABB;
+import net.minecraft.world.phys.Vec3;
 
-public class AuraNodeRenderer extends EntityRenderer<AuraNode> {
-    private static final ResourceLocation CORE = Alchemia.id("textures/entity/node_core.png");
-    private static final ResourceLocation TAG_BACK = Alchemia.id("textures/aspect/background.png");
-    private static final ResourceLocation UNKNOWN = Alchemia.id("textures/aspect/unknown.png");
-    private static final ResourceLocation TYPES = Alchemia.id("textures/entity/node_types.png");
-    private static final int CORE_FRAMES = 32;
-    private static final float CORE_ALPHA = 0.75F;
-    private static final float TYPE_SIZE = 1.0F / 3.0F;
-    private static final float HUNGRY_SIZE = 0.75F;
+// TC4 TileNodeRenderer
+public class AuraNodeRenderer implements BlockEntityRenderer<AuraNodeBlockEntity> {
+    public static final ResourceLocation NODES = Alchemia.id("textures/misc/nodes.png");
+    private static final ResourceLocation WISPY = Alchemia.id("textures/misc/wispy.png");
+    private static final int FRAMES = 32;
 
-    private static final float LEAST = 0.15F;
-    private static final float PER_SIZE = AuraGeneration.BASE * 1.5F;
-
-    private static final double LABEL_WITHIN = 30.0;
-    private static final double LABEL_FADE = 25.0;
-    private static final float LABEL_SCALE = 0.025F;
-    private static final int ICON = 16;
-    private static final float LINE = 10.0F;
-    private static final float GAP = 2.0F;
-
-    private final Minecraft client = Minecraft.getInstance();
-
-    public AuraNodeRenderer(EntityRendererProvider.Context context) {
-        super(context);
+    public AuraNodeRenderer(BlockEntityRendererProvider.Context context) {
     }
 
     @Override
-    public ResourceLocation getTextureLocation(AuraNode node) {
-        return CORE;
-    }
-
-    @Override
-    public boolean shouldRender(AuraNode node, Frustum frustum, double camX, double camY, double camZ) {
-        return NodeSight.clarity(client.getCameraEntity(), node) > 0.0F
-                && super.shouldRender(node, frustum, camX, camY, camZ);
-    }
-
-    @Override
-    public void render(AuraNode node, float yaw, float partialTick, PoseStack pose, MultiBufferSource buffers,
-            int light) {
-        float clarity = NodeSight.clarity(client.getCameraEntity(), node);
-        if (clarity <= 0.0F) {
+    public void render(AuraNodeBlockEntity node, float partialTick, PoseStack pose, MultiBufferSource buffers,
+            int light, int overlay) {
+        Minecraft client = Minecraft.getInstance();
+        Entity viewer = client.getCameraEntity();
+        if (viewer == null) {
             return;
         }
-
-        Holder<Aspect> aspect = node.aspect();
-        int colour = aspect == null ? 0x888888 : aspect.value().color();
-        float size = LEAST + node.getSize() / PER_SIZE;
-
+        BlockPos pos = node.getBlockPos();
+        double viewDistance = 64.0;
+        boolean visible = false;
+        boolean depthIgnore = false;
+        if (viewer instanceof Player player) {
+            if (NodeSight.wearsLenses(player)) {
+                visible = true;
+                depthIgnore = true;
+            } else if (player.getMainHandItem().is(me.moonscenty.alchemia.registry.ModItems.THAUMOMETER.get())
+                    && NodeSight.visibleTo(0.44F, viewer, pos)) {
+                visible = true;
+                depthIgnore = true;
+                viewDistance = 48.0;
+            }
+        }
         pose.pushPose();
-        pose.mulPose(entityRenderDispatcher.cameraOrientation());
-
-        int frame = node.tickCount % CORE_FRAMES;
-        drawFacing(pose, buffers, LegacyRenderTypes.glow(CORE), frame, CORE_FRAMES, 0, 1, size, colour,
-                CORE_ALPHA * clarity);
-        NodeType type = node.type();
-        RenderType kind = type == NodeType.DARK || type == NodeType.TAINTED ? RenderType.entityTranslucent(TYPES)
-                : LegacyRenderTypes.glow(TYPES);
-        float typeSize = size * TYPE_SIZE * (type == NodeType.HUNGRY ? HUNGRY_SIZE : 1.0F);
-        drawFacing(pose, buffers, kind, frame, CORE_FRAMES, type.ordinal(), NodeType.values().length,
-                typeSize, 0xFFFFFF, clarity);
-
+        pose.translate(0.5F, 0.5F, 0.5F);
+        renderNode(pose, buffers, viewer, viewDistance, visible, depthIgnore, 1.0F, pos, node.amounts(),
+                node.type(), node.modifier());
         pose.popPose();
-
-        drawLabel(node, aspect, size, pose, buffers, light);
-        super.render(node, yaw, partialTick, pose, buffers, light);
+        drawDrain(node, partialTick, pose, buffers);
     }
 
-    private void drawLabel(AuraNode node, Holder<Aspect> aspect, float size, PoseStack pose,
-            MultiBufferSource buffers, int light) {
-        if (client.getCameraEntity() == null) {
-            return;
-        }
-        double away = node.distanceToSqr(client.getCameraEntity());
-        if (away >= LABEL_WITHIN) {
-            return;
-        }
-        float fade = 1.0F - (float) Math.min(1.0, away / LABEL_FADE);
-        int alpha = (int) (fade * 255);
-        if (alpha < 8) {
-            return;
-        }
-
-        boolean known = aspect != null && client.player != null && PlayerKnowledge.of(client.player).knows(aspect);
-
+    public static void renderNode(PoseStack pose, MultiBufferSource buffers, Entity viewer, double viewDistance,
+            boolean visible, boolean depthIgnore, float size, BlockPos pos, java.util.Map<Holder<Aspect>, Integer> aspects, NodeType type,
+            NodeModifier modifier) {
+        long now = System.nanoTime();
+        int frame = (int) ((now / 40000000L + pos.getX()) % FRAMES);
         pose.pushPose();
-        pose.translate(0.0F, size + 0.2F, 0.0F);
-        pose.mulPose(entityRenderDispatcher.cameraOrientation());
-        pose.scale(LABEL_SCALE, -LABEL_SCALE, LABEL_SCALE);
-
-        float bottom = -LINE;
-        centred(pose, buffers, node.type().displayName(), bottom, alpha, light);
-        if (known) {
-            bottom -= LINE;
-            centred(pose, buffers, Component.literal(String.valueOf(node.getSize())), bottom, alpha, light);
-        }
-        drawTag(pose, buffers, aspect, known, bottom - GAP - ICON, alpha, light);
-
-        pose.popPose();
-    }
-
-    private void drawTag(PoseStack pose, MultiBufferSource buffers, Holder<Aspect> aspect, boolean known, float top,
-            int alpha, int light) {
-        icon(pose, buffers, TAG_BACK, -ICON / 2F - 1, top - 1, ICON + 2, 0x33, 0x33, 0x33, alpha * 2 / 3, light);
-        if (known) {
-            int colour = aspect.value().color();
-            icon(pose, buffers, aspect.value().icon(), -ICON / 2F, top, ICON,
-                    (colour >> 16) & 0xFF, (colour >> 8) & 0xFF, colour & 0xFF, alpha, light);
+        pose.mulPose(Minecraft.getInstance().getEntityRenderDispatcher().cameraOrientation());
+        if (aspects.size() > 0 && visible) {
+            double distance = Math.sqrt(viewer.distanceToSqr(pos.getCenter()));
+            if (distance > viewDistance) {
+                pose.popPose();
+                return;
+            }
+            float alpha = (float) ((viewDistance - distance) / viewDistance);
+            if (modifier != null) {
+                alpha *= switch (modifier) {
+                    case BRIGHT -> 1.5F;
+                    case PALE -> 0.66F;
+                    case FADING -> Mth.sin(viewer.tickCount / 3.0F) * 0.25F + 0.33F;
+                };
+            }
+            long time = now / 5000000L;
+            int count = 0;
+            float angle = 0.0F;
+            float average = 0.0F;
+            for (Holder<Aspect> aspect : aspects.keySet()) {
+                boolean flat = aspect.value().blending() == Aspect.Blending.FLAT;
+                float shade = flat ? alpha * 1.5F : alpha;
+                average += aspects.get(aspect);
+                float scale = Mth.sin(viewer.tickCount / (14.0F - count)) * 0.25F + 0.5F;
+                scale = (0.2F + scale * (aspects.get(aspect) / 50.0F)) * size;
+                angle = (float) (time % (5000 + 500 * count)) / (5000.0F + 500 * count) * Mth.TWO_PI;
+                strip(pose, buffers, kind(flat, depthIgnore), angle, scale,
+                        shade / Math.max(1.0F, aspects.size() / 2.0F), 0, frame, aspect.value().color());
+                count++;
+            }
+            average /= aspects.size();
+            float scale = (0.1F + average / 150.0F) * size;
+            if (type == NodeType.HUNGRY) {
+                scale *= 0.75F;
+            }
+            if (type == NodeType.UNSTABLE) {
+                angle = 0.0F;
+            }
+            boolean flat = type == NodeType.DARK || type == NodeType.TAINTED;
+            strip(pose, buffers, kind(flat, depthIgnore), angle, scale, alpha, type.strip(), frame, 0xFFFFFF);
         } else {
-            icon(pose, buffers, UNKNOWN, -ICON / 2F, top, ICON, 0x8C, 0x8C, 0x99, alpha, light);
+            strip(pose, buffers, LegacyRenderTypes.glowBothSides(NODES), 0.0F, 0.5F, 0.1F, 1, frame, 0xFFFFFF);
         }
+        pose.popPose();
     }
 
-    private static void centred(PoseStack pose, MultiBufferSource buffers, Component text, float y, int alpha,
-            int light) {
-        Font font = Minecraft.getInstance().font;
-        float left = -font.width(text) / 2F;
-        font.drawInBatch(text, left, y, (alpha << 24) | 0xFFFFFF, false, pose.last().pose(), buffers,
-                Font.DisplayMode.NORMAL, 0, light);
+    private static RenderType kind(boolean flat, boolean depthIgnore) {
+        if (flat) {
+            return depthIgnore ? LegacyRenderTypes.flatThrough(NODES) : LegacyRenderTypes.flatBothSides(NODES);
+        }
+        return depthIgnore ? LegacyRenderTypes.glowThrough(NODES) : LegacyRenderTypes.glowBothSides(NODES);
     }
 
-    private static void icon(PoseStack pose, MultiBufferSource buffers, ResourceLocation texture, float x, float y,
-            float size, int red, int green, int blue, int alpha, int light) {
-        VertexConsumer buffer = buffers.getBuffer(RenderType.entityTranslucent(texture));
-        Matrix4f matrix = pose.last().pose();
-        corner(buffer, pose, matrix, x, y, 0.0F, 0.0F, red, green, blue, alpha, light);
-        corner(buffer, pose, matrix, x, y + size, 0.0F, 1.0F, red, green, blue, alpha, light);
-        corner(buffer, pose, matrix, x + size, y + size, 1.0F, 1.0F, red, green, blue, alpha, light);
-        corner(buffer, pose, matrix, x + size, y, 1.0F, 0.0F, red, green, blue, alpha, light);
-    }
-
-    private static void corner(VertexConsumer buffer, PoseStack pose, Matrix4f matrix, float x, float y, float u,
-            float v, int red, int green, int blue, int alpha, int light) {
-        buffer.addVertex(matrix, x, y, 0.0F)
-                .setColor(red, green, blue, alpha)
-                .setUv(u, v)
-                .setOverlay(OverlayTexture.NO_OVERLAY)
-                .setLight(light)
-                .setNormal(pose.last(), 0.0F, 0.0F, -1.0F);
-    }
-
-    private static void drawFacing(PoseStack pose, MultiBufferSource buffers, RenderType type, int frame,
-            int frames, int row, int rows, float size, int colour, float alpha) {
-        float u0 = frame / (float) frames;
-        float u1 = (frame + 1) / (float) frames;
-        float v0 = row / (float) rows;
-        float v1 = (row + 1) / (float) rows;
+    // original UtilsFX.renderFacingStrip, turned about the line of sight
+    private static void strip(PoseStack pose, MultiBufferSource buffers, RenderType kind, float angle, float scale,
+            float alpha, int strip, int frame, int colour) {
+        pose.pushPose();
+        if (angle != 0.0F) {
+            pose.mulPose(com.mojang.math.Axis.ZP.rotation(angle));
+        }
+        float u0 = frame / (float) FRAMES;
+        float u1 = (frame + 1) / (float) FRAMES;
+        float v0 = strip / (float) FRAMES;
+        float v1 = (strip + 1) / (float) FRAMES;
         int red = (colour >> 16) & 0xFF;
         int green = (colour >> 8) & 0xFF;
         int blue = colour & 0xFF;
         int opacity = (int) (Mth.clamp(alpha, 0.0F, 1.0F) * 255);
-
-        VertexConsumer buffer = buffers.getBuffer(type);
+        VertexConsumer buffer = buffers.getBuffer(kind);
         Matrix4f matrix = pose.last().pose();
-        quad(buffer, matrix, -size, -size, u0, v1, red, green, blue, opacity);
-        quad(buffer, matrix, size, -size, u1, v1, red, green, blue, opacity);
-        quad(buffer, matrix, size, size, u1, v0, red, green, blue, opacity);
-        quad(buffer, matrix, -size, size, u0, v0, red, green, blue, opacity);
+        vertex(buffer, matrix, -scale, -scale, u1, v1, red, green, blue, opacity);
+        vertex(buffer, matrix, -scale, scale, u1, v0, red, green, blue, opacity);
+        vertex(buffer, matrix, scale, scale, u0, v0, red, green, blue, opacity);
+        vertex(buffer, matrix, scale, -scale, u0, v1, red, green, blue, opacity);
+        pose.popPose();
     }
 
-    private static void quad(VertexConsumer buffer, Matrix4f matrix, float x, float y, float u, float v,
-            int red, int green, int blue, int alpha) {
-        buffer.addVertex(matrix, x, y, 0.0F)
-                .setColor(red, green, blue, alpha)
-                .setUv(u, v)
-                .setOverlay(OverlayTexture.NO_OVERLAY)
-                .setLight(0xF000F0)
-                .setNormal(0.0F, 1.0F, 0.0F);
+    private static void vertex(VertexConsumer buffer, Matrix4f matrix, float x, float y, float u, float v, int red,
+            int green, int blue, int alpha) {
+        buffer.addVertex(matrix, x, y, 0.0F).setColor(red, green, blue, alpha).setUv(u, v)
+                .setOverlay(OverlayTexture.NO_OVERLAY).setLight(LightTexture.FULL_BRIGHT).setNormal(0.0F, 0.0F, -1.0F);
+    }
+
+    private static void drawDrain(AuraNodeBlockEntity node, float partialTick, PoseStack pose,
+            MultiBufferSource buffers) {
+        if (node.drainer() == null || node.getLevel() == null) {
+            return;
+        }
+        Player drainer = node.getLevel().getPlayerByUUID(node.drainer());
+        if (drainer == null || !drainer.isUsingItem()) {
+            node.stopDraining();
+            return;
+        }
+        int used = drainer.getTicksUsingItem();
+        float sway = Mth.sin(used / 10.0F) * 10.0F;
+        Vec3 offset = new Vec3(-0.1, -0.1, 0.5)
+                .xRot(-Mth.lerp(partialTick, drainer.xRotO, drainer.getXRot()) * Mth.DEG_TO_RAD)
+                .yRot(-Mth.lerp(partialTick, drainer.yRotO, drainer.getYRot()) * Mth.DEG_TO_RAD)
+                .yRot(-sway * 0.01F)
+                .xRot(-sway * 0.015F);
+        Vec3 from = drainer.getPosition(partialTick).add(offset).add(0.0, drainer.getEyeHeight(), 0.0);
+        Vec3 to = node.getBlockPos().getCenter();
+        pose.pushPose();
+        pose.translate(0.5F, 0.5F, 0.5F);
+        FloatyLine.draw(pose, buffers, from, to, node.colour(), WISPY, -0.02F, Math.min(used, 10) / 10.0F, 0.15F);
+        pose.popPose();
     }
 
     @Override
-    protected int getBlockLightLevel(AuraNode node, net.minecraft.core.BlockPos pos) {
-        return 15;
+    public boolean shouldRenderOffScreen(AuraNodeBlockEntity node) {
+        return true;
+    }
+
+    @Override
+    public AABB getRenderBoundingBox(AuraNodeBlockEntity node) {
+        return node.drainer() != null ? AABB.INFINITE : new AABB(node.getBlockPos()).inflate(1.0);
     }
 }
