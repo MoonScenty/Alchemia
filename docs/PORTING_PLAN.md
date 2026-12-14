@@ -1557,6 +1557,7 @@ python tools/remap_tiny.py legacymappings/mappings tc4/decompiled/thaumcraft tc4
   - **Copper Wand Cap**: 비용 1.1배, 질서·엔트로피만 1.0배, 만드는 값 2. 연구 `cap_copper`(마법학 2,0, 기초 마법학 다음, 금속·교환·도구 3), 아케인 작업대에서 Copper Nugget `NNN/N N`, 질서·불·공기 2. 완드 설명에 따로 값을 받는 상을 적는다.
   - **Copper Nugget**: 원본 `itemNugget` 1. 구리 주괴 하나 ↔ 조각 아홉. 구리 변환 `trans_copper`(연금술 2,5, 금속 변환 다음, 숨김·보조): 구리 조각 + 금속 2·교환 1 → 셋.
   - 함께 본 것: Eldritch Ring 바닥은 원본이 흑요석 1/4·Obsidian Tile 3/4이고 Obsidian Tile이 이 판에 없다. 지금은 TC5식으로 흑요석과 Eldritch Stone을 섞는다.
+- [x] **TC4 전체 대조** (2026-12-14). 블록·장치·아이템·엔티티·월드 생성·레시피와 연구·상과 체계를 TC4 코드와 항목마다 맞춰 본 결과를 `docs/TC4_GAPS.md`에 모았다. 남은 TC4 차이는 그 문서가 기준이고, 이 문서에서 TC5 값을 원본 값처럼 적은 곳도 거기 적었다.
 - [ ] **2단계: 빈 것 채우기**
   - TC5 JSON 블록 모양을 쓰던 블록(Research Table, Arcane Workbench, Crucible, 받침대, 양초, 램프, Arcane Ear, Focal Manipulator, Infernal Furnace, Mnemonic Matrix, 탁자 등): TC4 렌더러·블록 그림(`lamp_side/top`, `arcaneear*`, `crucible1~6`, `pipe_*`, `pedestal_*`, `metalbase` …)을 보고 우리 JSON을 새로 짓는다.
   - TC4가 코드로 그리던 것: 밸브 고리(밸브 그림을 두께 있게, 지금은 막대만 그린다), Research Table 몸체(TC4는 두 칸짜리라 지금은 잉크병·두루마리만), 완드·지팡이·관·결정 메시.
