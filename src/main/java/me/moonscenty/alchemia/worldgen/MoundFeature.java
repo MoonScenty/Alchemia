@@ -24,7 +24,7 @@ import net.minecraft.world.level.levelgen.feature.FeaturePlaceContext;
 import net.minecraft.world.level.levelgen.feature.configurations.NoneFeatureConfiguration;
 import net.minecraft.world.level.storage.loot.BuiltInLootTables;
 
-// Needs the Thaumcraft 5 jar for its shape. Placed by its middle, not the original's corner:
+// Needs the Thaumcraft 4 jar for its shape. Placed by its middle, not the original's corner:
 // at 18 wide, a corner origin would build past the feature's chunk reach.
 public class MoundFeature extends Feature<NoneFeatureConfiguration> {
     // corner to middle

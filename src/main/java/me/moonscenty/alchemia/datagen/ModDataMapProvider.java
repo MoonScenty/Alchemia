@@ -6,6 +6,7 @@ import java.util.concurrent.CompletableFuture;
 
 import me.moonscenty.alchemia.aspect.Aspect;
 import me.moonscenty.alchemia.aspect.AspectList;
+import me.moonscenty.alchemia.aspect.AspectRule;
 import me.moonscenty.alchemia.aspect.ModDataMaps;
 import me.moonscenty.alchemia.block.CrystalType;
 import me.moonscenty.alchemia.registry.ModBlocks;
@@ -122,9 +123,9 @@ public class ModDataMapProvider extends DataMapProvider {
         item(Items.MOSSY_STONE_BRICKS, a(EARTH, 1).add(PLANT, 1));
         item(Items.CRACKED_STONE_BRICKS, a(EARTH, 1).add(ENTROPY, 1));
         item(Items.CHISELED_STONE_BRICKS, a(EARTH, 1).add(ORDER, 1));
-        item(Items.SANDSTONE, AspectList.EMPTY);
-        item(Items.CHISELED_SANDSTONE, a(MAGIC, 1));
-        item(Items.CUT_SANDSTONE, a(ORDER, 1));
+        complex(Items.SANDSTONE, AspectList.EMPTY);
+        like(Items.CHISELED_SANDSTONE, Items.SANDSTONE, a(MAGIC, 1), a(EARTH, 1));
+        like(Items.CUT_SANDSTONE, Items.SANDSTONE, a(ORDER, 1), a(EARTH, 1));
         for (ItemLike grass : new ItemLike[] {Items.SHORT_GRASS, Items.FERN, Items.TALL_GRASS, Items.LARGE_FERN,
                 Items.SUNFLOWER, Items.LILAC, Items.ROSE_BUSH, Items.PEONY}) {
             item(grass, a(PLANT, 1).add(AIR, 1));
@@ -151,7 +152,7 @@ public class ModDataMapProvider extends DataMapProvider {
         item(Items.BAKED_POTATO, a(CROP, 1).add(HUNGER, 2));
         item(Items.POISONOUS_POTATO, a(CROP, 1).add(POISON, 2));
         item(Items.PUMPKIN, a(CROP, 2));
-        item(Items.MELON, a(CROP, 2));
+        complex(Items.MELON, a(CROP, 2));
         item(Items.NAME_TAG, a(MIND, 2).add(BEAST, 2));
         item(Items.IRON_HORSE_ARMOR, a(ARMOR, 2).add(BEAST, 2));
         item(Items.GOLDEN_HORSE_ARMOR, a(ARMOR, 4).add(BEAST, 2));
@@ -212,69 +213,68 @@ public class ModDataMapProvider extends DataMapProvider {
         item(Items.CHAINMAIL_CHESTPLATE, a(METAL, 12));
         item(Items.CHAINMAIL_LEGGINGS, a(METAL, 11));
         item(Items.CHAINMAIL_BOOTS, a(METAL, 7));
-        item(Items.PAPER, a(MIND, 1));
-        item(Items.BOOK, a(MIND, 3));
-        item(Items.ENCHANTED_BOOK, a(MIND, 3));
-        item(Items.BOOKSHELF, a(MIND, 8));
+        complex(Items.PAPER, a(MIND, 1));
+        complex(Items.BOOK, a(MIND, 3));
+        like(Items.ENCHANTED_BOOK, Items.BOOK, AspectList.EMPTY, AspectList.EMPTY);
+        complex(Items.BOOKSHELF, a(MIND, 8));
         item(Items.DRAGON_EGG, a(ELDRITCH, 8).add(BEAST, 8).add(MAGIC, 8));
         item(Items.END_PORTAL_FRAME, a(ELDRITCH, 4).add(MECHANISM, 4).add(TRAVEL, 4));
         item(Items.SPAWNER, a(BEAST, 4).add(TRAVEL, 4).add(UNDEAD, 4).add(MAGIC, 4));
-        item(Items.ENDER_EYE, a(SENSES, 4));
-        item(Items.ARROW, a(WEAPON, 1));
-        item(Items.GLASS_BOTTLE, a(VOID, 1));
-        item(Items.CHEST, a(VOID, 4));
-        item(Items.GOLDEN_APPLE, a(MAGIC, 2).add(HEAL, 4));
-        item(Items.ENCHANTED_GOLDEN_APPLE, a(MAGIC, 4).add(HEAL, 8));
-        item(Items.BOWL, a(VOID, 1));
-        item(Items.MUSHROOM_STEW, a(HUNGER, 4));
-        item(Items.MINECART, a(MECHANISM, 2).add(TRAVEL, 4));
-        item(Items.IRON_DOOR, a(MECHANISM, 2).add(MOTION, 1));
-        tag(ItemTags.WOODEN_DOORS, a(MECHANISM, 1).add(MOTION, 1));
-        tag(ItemTags.BOATS, a(WATER, 4).add(TRAVEL, 4));
-        item(Items.FLINT_AND_STEEL, a(FIRE, 4));
-        item(Items.FISHING_ROD, a(WATER, 1).add(TOOL, 1));
+        complex(Items.ENDER_EYE, a(SENSES, 4));
+        complex(Items.ARROW, a(WEAPON, 1));
+        complex(Items.GLASS_BOTTLE, a(VOID, 1));
+        complex(Items.CHEST, a(VOID, 4));
+        complex(Items.GOLDEN_APPLE, a(MAGIC, 2).add(HEAL, 4));
+        complex(Items.ENCHANTED_GOLDEN_APPLE, a(MAGIC, 4).add(HEAL, 8));
+        complex(Items.BOWL, a(VOID, 1));
+        complex(Items.MUSHROOM_STEW, a(HUNGER, 4));
+        complex(Items.MINECART, a(MECHANISM, 2).add(TRAVEL, 4));
+        complex(Items.IRON_DOOR, a(MECHANISM, 2).add(MOTION, 1));
+        complexTag(ItemTags.WOODEN_DOORS, a(MECHANISM, 1).add(MOTION, 1));
+        complexTag(ItemTags.BOATS, a(WATER, 4).add(TRAVEL, 4));
+        complex(Items.FLINT_AND_STEEL, a(FIRE, 4));
+        complex(Items.FISHING_ROD, a(WATER, 1).add(TOOL, 1));
         AspectList bucket = a(METAL, 8).add(VOID, 1);
         item(Items.BUCKET, bucket);
         item(Items.WATER_BUCKET, bucket.add(WATER, 4));
         item(Items.LAVA_BUCKET, bucket.add(FIRE, 4).add(EARTH, 1));
         item(Items.MILK_BUCKET, bucket.add(HUNGER, 2).add(HEAL, 2).add(WATER, 2));
         item(Items.CAKE, a(WATER, 4).add(HUNGER, 4).add(LIFE, 4));
-        item(Items.BREWING_STAND, a(CRAFT, 2).add(WATER, 2));
-        item(Items.STONE_BUTTON, a(MECHANISM, 1));
-        item(Items.RAIL, a(METAL, 1).add(TRAVEL, 1));
-        item(Items.DETECTOR_RAIL, a(MECHANISM, 1).add(SENSES, 1));
-        item(Items.POWERED_RAIL, a(MECHANISM, 1).add(ENERGY, 1));
-        item(Items.ACTIVATOR_RAIL, a(MECHANISM, 2));
-        tag(ItemTags.FENCE_GATES, a(MECHANISM, 1).add(TRAVEL, 1));
-        tag(ItemTags.WOODEN_PRESSURE_PLATES, a(MECHANISM, 1).add(SENSES, 1));
-        item(Items.STONE_PRESSURE_PLATE, a(MECHANISM, 1).add(SENSES, 1));
-        item(Items.LIGHT_WEIGHTED_PRESSURE_PLATE, a(MECHANISM, 1).add(SENSES, 1));
-        item(Items.HEAVY_WEIGHTED_PRESSURE_PLATE, a(MECHANISM, 1).add(SENSES, 1));
-        item(Items.LEVER, a(MECHANISM, 1));
-        item(Items.REDSTONE_TORCH, a(MECHANISM, 2));
-        item(Items.PISTON, a(MECHANISM, 2).add(MOTION, 4));
-        item(Items.STICKY_PISTON, a(MECHANISM, 2).add(MOTION, 4));
-        item(Items.JUKEBOX, a(SENSES, 4).add(MECHANISM, 2).add(AIR, 4));
-        item(Items.NOTE_BLOCK, a(SENSES, 4).add(MECHANISM, 1).add(AIR, 4));
-        tag(ItemTags.WOODEN_TRAPDOORS, a(MOTION, 1));
-        item(Items.FURNACE, a(FIRE, 2));
-        item(Items.ENCHANTING_TABLE, a(MAGIC, 8).add(CRAFT, 4));
+        complex(Items.BREWING_STAND, a(CRAFT, 2).add(WATER, 2));
+        complex(Items.STONE_BUTTON, a(MECHANISM, 1));
+        complex(Items.RAIL, a(METAL, 1).add(TRAVEL, 1));
+        complex(Items.DETECTOR_RAIL, a(MECHANISM, 1).add(SENSES, 1));
+        complex(Items.POWERED_RAIL, a(MECHANISM, 1).add(ENERGY, 1));
+        complex(Items.ACTIVATOR_RAIL, a(MECHANISM, 2));
+        complexTag(ItemTags.FENCE_GATES, a(MECHANISM, 1).add(TRAVEL, 1));
+        complexTag(ItemTags.WOODEN_PRESSURE_PLATES, a(MECHANISM, 1).add(SENSES, 1));
+        // original: already worked out from recipes (detector/activator rail) before their own line, which then did nothing
+        complex(Items.LIGHT_WEIGHTED_PRESSURE_PLATE, a(MECHANISM, 1).add(SENSES, 1));
+        complex(Items.HEAVY_WEIGHTED_PRESSURE_PLATE, a(MECHANISM, 1).add(SENSES, 1));
+        complex(Items.LEVER, a(MECHANISM, 1));
+        complex(Items.PISTON, a(MECHANISM, 2).add(MOTION, 4));
+        complex(Items.STICKY_PISTON, a(MECHANISM, 2).add(MOTION, 4));
+        complex(Items.JUKEBOX, a(SENSES, 4).add(MECHANISM, 2).add(AIR, 4));
+        complex(Items.NOTE_BLOCK, a(SENSES, 4).add(MECHANISM, 1).add(AIR, 4));
+        complexTag(ItemTags.WOODEN_TRAPDOORS, a(MOTION, 1));
+        complex(Items.FURNACE, a(FIRE, 2));
+        complex(Items.ENCHANTING_TABLE, a(MAGIC, 8).add(CRAFT, 4));
         item(Items.CRAFTING_TABLE, a(CRAFT, 4));
-        item(Items.CLOCK, a(MECHANISM, 2));
+        complex(Items.CLOCK, a(MECHANISM, 2));
         for (ItemLike anvil : new ItemLike[] {Items.ANVIL, Items.CHIPPED_ANVIL, Items.DAMAGED_ANVIL}) {
             item(anvil, a(METAL, 64).add(CRAFT, 2).add(TOOL, 2));
         }
-        item(Items.BEACON, a(AURA, 2).add(MAGIC, 2).add(EXCHANGE, 2));
-        tag(ItemTags.WOODEN_BUTTONS, a(MECHANISM, 1));
-        item(Items.CARROT_ON_A_STICK, a(TRAVEL, 4));
-        item(Items.FLOWER_POT, a(VOID, 1).add(PLANT, 1));
-        item(Items.GOLDEN_CARROT, a(SENSES, 2));
-        item(Items.ENDER_CHEST, a(EXCHANGE, 2).add(TRAVEL, 2).add(VOID, 4));
+        complex(Items.BEACON, a(AURA, 2).add(MAGIC, 2).add(EXCHANGE, 2));
+        complexTag(ItemTags.WOODEN_BUTTONS, a(MECHANISM, 1));
+        complex(Items.CARROT_ON_A_STICK, a(TRAVEL, 4));
+        complex(Items.FLOWER_POT, a(VOID, 1).add(PLANT, 1));
+        complex(Items.GOLDEN_CARROT, a(SENSES, 2));
+        complex(Items.ENDER_CHEST, a(EXCHANGE, 2).add(TRAVEL, 2).add(VOID, 4));
         for (ItemLike mover : new ItemLike[] {Items.HOPPER, Items.DROPPER, Items.DISPENSER}) {
-            item(mover, a(MECHANISM, 1).add(EXCHANGE, 1).add(VOID, 1));
+            complex(mover, a(MECHANISM, 1).add(EXCHANGE, 1).add(VOID, 1));
         }
         item(Items.TRIPWIRE_HOOK, a(SENSES, 1).add(MECHANISM, 1).add(TRAP, 1));
-        item(Items.DAYLIGHT_DETECTOR, a(SENSES, 2).add(LIGHT, 3).add(MECHANISM, 3));
+        complex(Items.DAYLIGHT_DETECTOR, a(SENSES, 2).add(LIGHT, 3).add(MECHANISM, 3));
     }
 
     private void disc(ItemLike disc, Holder<Aspect> theme) {
@@ -301,9 +301,9 @@ public class ModDataMapProvider extends DataMapProvider {
         item(ModItems.THAUMIUM_NUGGET, a(METAL, 1));
         item(ModItems.COPPER_NUGGET, a(METAL, 1));
 
-        item(ModBlocks.WOODEN_TABLE, a(TOOL, 1));
-        item(ModBlocks.ARCANE_WORKBENCH, a(TOOL, 1).add(CRAFT, 4));
-        item(ModBlocks.RESEARCH_TABLE, a(TOOL, 1).add(MIND, 4));
+        complex(ModBlocks.WOODEN_TABLE, a(TOOL, 1));
+        like(ModBlocks.ARCANE_WORKBENCH, ModBlocks.WOODEN_TABLE, a(CRAFT, 4), AspectList.EMPTY);
+        like(ModBlocks.RESEARCH_TABLE, ModBlocks.WOODEN_TABLE, a(MIND, 4), AspectList.EMPTY);
         item(ModBlocks.TAINT_CRUST, a(TREE, 1).add(TAINT, 3));
         item(ModBlocks.TAINT_SOIL, a(EARTH, 1).add(TAINT, 3));
         item(ModBlocks.TAINT_FIBRE, a(LIFE, 1).add(TAINT, 2));
@@ -325,20 +325,20 @@ public class ModDataMapProvider extends DataMapProvider {
         item(ModItems.LOOT_BAG_UNCOMMON, a(GREED, 16));
         item(ModItems.LOOT_BAG_RARE, a(GREED, 32));
         ModItems.MEAT_CHUNKS.values().forEach(chunk -> item(chunk.get(), a(HUNGER, 1)));
-        item(ModItems.TRIPLE_MEAT_TREAT, a(HEAL, 1));
+        complex(ModItems.TRIPLE_MEAT_TREAT, a(HEAL, 1));
         // the balanced shard is boiled first from an air shard, which salis mundus inherits without the crystal
         item(ModItems.SALIS_MUNDUS, a(MAGIC, 3).add(AIR, 2).add(FIRE, 1).add(WATER, 1).add(EARTH, 1).add(ORDER, 1)
                 .add(ENTROPY, 1));
         // the cauldron's worth from its seven iron ingots
         item(ModBlocks.CRUCIBLE, a(METAL, 21).add(CRAFT, 4).add(MAGIC, 4));
         ModBlocks.TALLOW_CANDLES.values().forEach(candle -> item(candle, a(LIGHT, 2).add(FLESH, 1).add(MAGIC, 1)));
-        item(ModItems.THAUMONOMICON, a(MIND, 8).add(MAGIC, 2));
+        like(ModItems.THAUMONOMICON, Items.BOOKSHELF, a(MAGIC, 2), AspectList.EMPTY);
         item(ModBlocks.ESSENTIA_SMELTER, a(MAGIC, 8).add(WATER, 8).add(CRAFT, 8));
         item(ModItems.PHIAL, a(VOID, 1));
         item(ModItems.WISPY_ESSENCE, a(AURA, 2));
-        item(ModItems.PRIMAL_ARROWS.get(CrystalType.AIR), a(WEAPON, 1));
-        item(ModItems.GOGGLES, a(SENSES, 4));
-        item(ModBlocks.ARCANE_EAR, a(SENSES, 4));
+        complex(ModItems.PRIMAL_ARROWS.get(CrystalType.AIR), a(WEAPON, 1));
+        complex(ModItems.GOGGLES, a(SENSES, 4));
+        complex(ModBlocks.ARCANE_EAR, a(SENSES, 4));
         ModItems.APPRENTICE_RINGS.values().forEach(ring -> item(ring, a(MAGIC, 5)));
         item(ModItems.FOCI.get("pech"), a(MAGIC, 5).add(POISON, 5).add(ENTROPY, 5).add(ELDRITCH, 5).add(WEAPON, 5));
         for (String piece : new String[] {"crimson_plate_helm", "crimson_plate_chest", "crimson_plate_legs"}) {
@@ -454,6 +454,21 @@ public class ModDataMapProvider extends DataMapProvider {
 
     private void tag(TagKey<Item> tag, AspectList aspects) {
         builder(ModDataMaps.ITEM_ASPECTS).add(tag, aspects, false);
+    }
+
+    // original registerComplexObjectTag: what the recipes give, plus this
+    private void complex(ItemLike item, AspectList aspects) {
+        builder(ModDataMaps.ITEM_ASPECT_RULES).add(item.asItem().builtInRegistryHolder(), AspectRule.derived(aspects), false);
+    }
+
+    private void complexTag(TagKey<Item> tag, AspectList aspects) {
+        builder(ModDataMaps.ITEM_ASPECT_RULES).add(tag, AspectRule.derived(aspects), false);
+    }
+
+    // original new AspectList(new ItemStack(base)) with amounts added and taken
+    private void like(ItemLike item, ItemLike base, AspectList add, AspectList take) {
+        builder(ModDataMaps.ITEM_ASPECT_RULES).add(item.asItem().builtInRegistryHolder(),
+                AspectRule.like(base.asItem(), add, take), false);
     }
 
     private void mob(EntityType<?> type, AspectList aspects) {

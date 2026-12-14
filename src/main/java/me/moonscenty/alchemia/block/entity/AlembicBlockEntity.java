@@ -17,6 +17,11 @@ import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
 
 public class AlembicBlockEntity extends SyncedBlockEntity implements EssentiaHolder, Spills {
+    @Override
+    public boolean longTube() {
+        return true;
+    }
+
     public static final int CAPACITY = 32;
 
     private Holder<Aspect> holding;

@@ -1,6 +1,9 @@
 package me.moonscenty.alchemia.wand.spell;
 
 import me.moonscenty.alchemia.registry.ModEntities;
+import net.minecraft.network.syncher.EntityDataAccessor;
+import net.minecraft.network.syncher.EntityDataSerializers;
+import net.minecraft.network.syncher.SynchedEntityData;
 import net.minecraft.core.Direction;
 import net.minecraft.core.particles.BlockParticleOption;
 import net.minecraft.core.particles.ParticleOptions;
@@ -36,7 +39,10 @@ public class FrostShard extends Bolt {
     private static final int BOUNCES_BOULDER = 6;
     private static final double LIFTS = -0.9;
 
-    private float hurts = HURTS;
+    // the renderer sizes the shard by it
+    private static final EntityDataAccessor<Float> HURT =
+            SynchedEntityData.defineId(FrostShard.class, EntityDataSerializers.FLOAT);
+
     private int chills;
     private boolean splinter;
     private int bounces = BOUNCES;
@@ -55,8 +61,17 @@ public class FrostShard extends Bolt {
         return splinter ? DRIFTS : FALLS;
     }
 
+    public float hurts() {
+        return entityData.get(HURT);
+    }
+
+    @Override
+    protected void defineSynchedData(SynchedEntityData.Builder builder) {
+        builder.define(HURT, HURTS);
+    }
+
     public FrostShard biting(float hurts, int chills) {
-        this.hurts = hurts;
+        entityData.set(HURT, hurts);
         this.chills = chills;
         return this;
     }
@@ -130,7 +145,7 @@ public class FrostShard extends Bolt {
         if (splinter && body.invulnerableTime > 0 && random.nextInt(10) < tickCount + 3) {
             body.invulnerableTime = 0;
         }
-        body.hurt(damageSources().thrown(this, getOwner()), hurts);
+        body.hurt(damageSources().thrown(this, getOwner()), hurts());
         if (chills > 0 && body instanceof LivingEntity chilled) {
             chilled.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, CHILLS_FOR, chills - 1));
         }

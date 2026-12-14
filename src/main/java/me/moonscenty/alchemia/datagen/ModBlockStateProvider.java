@@ -8,7 +8,6 @@ import me.moonscenty.alchemia.Alchemia;
 import me.moonscenty.alchemia.block.CrystalBlock;
 import me.moonscenty.alchemia.block.ResearchTableBlock;
 import me.moonscenty.alchemia.block.taint.FluxGooBlock;
-import me.moonscenty.alchemia.block.taint.TaintFibreBlock;
 import me.moonscenty.alchemia.block.EssentiaSmelterBlock;
 import me.moonscenty.alchemia.block.JarBlock;
 import me.moonscenty.alchemia.registry.ModBlocks;
@@ -148,18 +147,10 @@ public class ModBlockStateProvider extends BlockStateProvider {
     }
 
     private void taintFibre() {
-        ModelFile crust = models().getExistingFile(modLoc("block/taint_fibre"));
-        var builder = getMultipartBuilder(ModBlocks.TAINT_FIBRE.get());
-        builder.part().modelFile(crust).addModel().condition(TaintFibreBlock.DOWN, true).end();
-        builder.part().modelFile(crust).rotationX(180).addModel().condition(TaintFibreBlock.UP, true).end();
-        builder.part().modelFile(crust).rotationX(90).rotationY(180).addModel().condition(TaintFibreBlock.NORTH, true).end();
-        builder.part().modelFile(crust).rotationX(90).addModel().condition(TaintFibreBlock.SOUTH, true).end();
-        builder.part().modelFile(crust).rotationX(270).rotationY(90).addModel().condition(TaintFibreBlock.EAST, true).end();
-        builder.part().modelFile(crust).rotationX(90).rotationY(90).addModel().condition(TaintFibreBlock.WEST, true).end();
-        for (int growth = 1; growth <= TaintFibreBlock.HANGING; growth++) {
-            builder.part().modelFile(models().getExistingFile(modLoc("block/taint_growth_" + growth))).addModel()
-                    .condition(TaintFibreBlock.GROWTH, growth).end();
-        }
+        // drawn by TaintFibreModel from the state
+        getVariantBuilder(ModBlocks.TAINT_FIBRE.get()).partialState().setModels(new ConfiguredModel(
+                models().getBuilder("taint_fibre").texture("particle", modLoc("block/legacy/taint_fibres"))
+                        .renderType("cutout")));
     }
 
     private void crucible() {
@@ -170,7 +161,9 @@ public class ModBlockStateProvider extends BlockStateProvider {
         for (String fill : List.of("", "_1", "_2", "_3", "_4")) {
             for (String kind : List.of("jar", "jar_labelled")) {
                 models().withExistingParent("block/void_jar/" + kind + fill, modLoc("block/jar/" + kind + fill))
-                        .texture("particle", modLoc("block/legacy/jar_side_void"));
+                        .texture("particle", modLoc("block/legacy/jar_side_void"))
+                        .texture("side", modLoc("block/legacy/jar_side_void"))
+                        .texture("top", modLoc("block/legacy/jar_top_void"));
             }
         }
         jar(ModBlocks.JAR.get(), "jar");
@@ -191,7 +184,8 @@ public class ModBlockStateProvider extends BlockStateProvider {
     }
 
     private void tube() {
-        ModelFile bare = models().getBuilder("tube").texture("particle", modLoc("block/legacy/tube"));
+        ModelFile bare = models().getBuilder("tube").texture("particle", modLoc("block/legacy/pipe_1"))
+                .renderType("cutout");
         for (var tube : List.of(ModBlocks.TUBE, ModBlocks.TUBE_VALVE, ModBlocks.TUBE_ONEWAY, ModBlocks.TUBE_RESTRICT,
                 ModBlocks.TUBE_FILTER, ModBlocks.TUBE_BUFFER)) {
             simpleBlock(tube.get(), bare);

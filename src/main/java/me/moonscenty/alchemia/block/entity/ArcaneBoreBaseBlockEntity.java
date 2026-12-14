@@ -15,6 +15,11 @@ import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 
 public class ArcaneBoreBaseBlockEntity extends BlockEntity implements EssentiaHolder {
+    @Override
+    public boolean longTube() {
+        return true;
+    }
+
     public ArcaneBoreBaseBlockEntity(BlockPos pos, BlockState state) {
         super(ModBlockEntities.ARCANE_BORE_BASE.get(), pos, state);
     }

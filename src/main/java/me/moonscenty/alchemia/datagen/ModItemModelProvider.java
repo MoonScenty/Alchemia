@@ -40,11 +40,7 @@ public class ModItemModelProvider extends ItemModelProvider {
         }
         withExistingParent("hand_mirror", mcLoc("item/handheld")).texture("layer0", modLoc("item/legacy/hand_mirror"));
         matrix();
-        String[][] tubes = {{"tube", "tube_normal"}, {"tube_valve", "tube_valve"}, {"tube_oneway", "tube_oneway"},
-                {"tube_restrict", "tube_restrict"}, {"tube_filter", "tube_filter"}, {"tube_buffer", "tube_buffer"}};
-        for (String[] tube : tubes) {
-            withExistingParent(tube[0], mcLoc("item/generated")).texture("layer0", modLoc("item/legacy/" + tube[1]));
-        }
+        tubes();
         withExistingParent("essentia_smelter", modLoc("block/essentia_smelter"));
         withExistingParent("mnemonic_matrix", modLoc("block/mnemonic_matrix"));
         withExistingParent("brain_jar", modLoc("block/brain_jar_item"));
@@ -353,5 +349,40 @@ public class ModItemModelProvider extends ItemModelProvider {
                 .transform(ItemDisplayContext.FIRST_PERSON_LEFT_HAND)
                         .rotation(0, 225, 0).scale(0.4F).end()
                 .end();
+    }
+
+    // original BlockTubeRenderer.renderInventoryBlock
+    private void tubes() {
+        tube("tube", "pipe_1").box(7, 0, 7, 9, 16, 9, "arm").box(6.5F, 6.5F, 6.5F, 9.5F, 9.5F, 9.5F, "joint");
+        tube("tube_valve", "pipe_1").box(7, 0, 7, 9, 16, 9, "arm").box(6, 6, 6, 10, 10, 10, "box");
+        tube("tube_oneway", "pipe_1").box(7, 0, 7, 9, 16, 9, "arm")
+                .box(6.984F, 1.6F, 6.984F, 9.016F, 14.4F, 9.016F, "arrow")
+                .box(6.5F, 6.5F, 6.5F, 9.5F, 9.5F, 9.5F, "joint");
+        tube("tube_restrict", "pipe_restrict").box(7, 0, 7, 9, 16, 9, "arm")
+                .box(6.5F, 6.5F, 6.5F, 9.5F, 9.5F, 9.5F, "arm");
+        tube("tube_filter", "pipe_1").box(7, 0, 7, 9, 16, 9, "arm")
+                .box(5.5F, 5.5F, 5.5F, 10.5F, 10.5F, 10.5F, "filter")
+                .box(5.49F, 5.49F, 5.49F, 10.51F, 10.51F, 10.51F, "core");
+        tube("tube_buffer", "pipe_buffer").box(4, 4, 4, 12, 12, 12, "arm").box(7, 0, 7, 9, 16, 9, "arm");
+    }
+
+    private TubeItem tube(String name, String arm) {
+        var model = withExistingParent(name, mcLoc("block/block")).renderType("cutout")
+                .texture("particle", modLoc("block/legacy/" + arm))
+                .texture("arm", modLoc("block/legacy/" + arm))
+                .texture("joint", modLoc("block/legacy/pipe_3"))
+                .texture("box", modLoc("block/legacy/pipe_2"))
+                .texture("arrow", modLoc("block/legacy/pipe_oneway"))
+                .texture("filter", modLoc("block/legacy/pipe_filter"))
+                .texture("core", modLoc("block/legacy/pipe_filter_core"));
+        return new TubeItem(model);
+    }
+
+    private record TubeItem(net.neoforged.neoforge.client.model.generators.ItemModelBuilder model) {
+        TubeItem box(float x1, float y1, float z1, float x2, float y2, float z2, String texture) {
+            model.element().from(x1, y1, z1).to(x2, y2, z2)
+                    .allFaces((side, face) -> face.texture("#" + texture)).end();
+            return this;
+        }
     }
 }

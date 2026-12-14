@@ -19,6 +19,11 @@ import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
 
 public class JarBlockEntity extends SyncedBlockEntity implements EssentiaHolder {
+    @Override
+    public boolean longTube() {
+        return true;
+    }
+
     public static final int CAPACITY = 64;
     public static final int STEPS = 4;
 

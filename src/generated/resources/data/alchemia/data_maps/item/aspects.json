@@ -107,14 +107,6 @@
     "#c:stones": {
       "alchemia:terra": 2
     },
-    "#minecraft:boats": {
-      "alchemia:aqua": 4,
-      "alchemia:iter": 4
-    },
-    "#minecraft:fence_gates": {
-      "alchemia:iter": 1,
-      "alchemia:machina": 1
-    },
     "#minecraft:leaves": {
       "alchemia:herba": 1
     },
@@ -138,25 +130,11 @@
       "alchemia:sensus": 1,
       "alchemia:terra": 3
     },
-    "#minecraft:wooden_buttons": {
-      "alchemia:machina": 1
-    },
-    "#minecraft:wooden_doors": {
-      "alchemia:machina": 1,
-      "alchemia:motus": 1
-    },
-    "#minecraft:wooden_pressure_plates": {
-      "alchemia:machina": 1,
-      "alchemia:sensus": 1
-    },
     "#minecraft:wooden_slabs": {
       "alchemia:arbor": 1
     },
     "#minecraft:wooden_stairs": {
       "alchemia:arbor": 1
-    },
-    "#minecraft:wooden_trapdoors": {
-      "alchemia:motus": 1
     },
     "#minecraft:wool": {
       "alchemia:fabrico": 1,
@@ -207,9 +185,6 @@
     "alchemia:apprentice_ring_water": {
       "alchemia:praecantatio": 5
     },
-    "alchemia:arcane_ear": {
-      "alchemia:sensus": 4
-    },
     "alchemia:arcane_stone": {
       "alchemia:praecantatio": 1,
       "alchemia:terra": 1
@@ -217,10 +192,6 @@
     "alchemia:arcane_stone_bricks": {
       "alchemia:praecantatio": 1,
       "alchemia:terra": 1
-    },
-    "alchemia:arcane_workbench": {
-      "alchemia:fabrico": 4,
-      "alchemia:instrumentum": 1
     },
     "alchemia:banner": {
       "alchemia:alienis": 1,
@@ -402,9 +373,6 @@
       "alchemia:cognitio": 2,
       "alchemia:terra": 1
     },
-    "alchemia:goggles_of_revealing": {
-      "alchemia:sensus": 4
-    },
     "alchemia:gold_cluster": {
       "alchemia:lucrum": 2,
       "alchemia:metallum": 4,
@@ -493,9 +461,6 @@
     "alchemia:pork_chunk": {
       "alchemia:fames": 1
     },
-    "alchemia:primal_arrow_air": {
-      "alchemia:telum": 1
-    },
     "alchemia:primordial_pearl": {
       "alchemia:aer": 16,
       "alchemia:aqua": 16,
@@ -527,10 +492,6 @@
       "alchemia:corpus": 1,
       "alchemia:lux": 2,
       "alchemia:praecantatio": 1
-    },
-    "alchemia:research_table": {
-      "alchemia:cognitio": 4,
-      "alchemia:instrumentum": 1
     },
     "alchemia:runed_tablet": {
       "alchemia:cognitio": 4,
@@ -585,13 +546,6 @@
     "alchemia:thaumium_nugget": {
       "alchemia:metallum": 1
     },
-    "alchemia:thaumonomicon": {
-      "alchemia:cognitio": 8,
-      "alchemia:praecantatio": 2
-    },
-    "alchemia:triple_meat_treat": {
-      "alchemia:sano": 1
-    },
     "alchemia:vishroom": {
       "alchemia:herba": 2,
       "alchemia:praecantatio": 2,
@@ -615,9 +569,6 @@
     "alchemia:wispy_essence": {
       "alchemia:auram": 2
     },
-    "alchemia:wooden_table": {
-      "alchemia:instrumentum": 1
-    },
     "alchemia:yellow_tallow_candle": {
       "alchemia:corpus": 1,
       "alchemia:lux": 2,
@@ -628,9 +579,6 @@
       "alchemia:corpus": 2,
       "alchemia:exanimis": 2
     },
-    "minecraft:activator_rail": {
-      "alchemia:machina": 2
-    },
     "minecraft:anvil": {
       "alchemia:fabrico": 2,
       "alchemia:instrumentum": 2,
@@ -640,17 +588,9 @@
       "alchemia:fames": 1,
       "alchemia:messis": 2
     },
-    "minecraft:arrow": {
-      "alchemia:telum": 1
-    },
     "minecraft:baked_potato": {
       "alchemia:fames": 2,
       "alchemia:messis": 1
-    },
-    "minecraft:beacon": {
-      "alchemia:auram": 2,
-      "alchemia:permutatio": 2,
-      "alchemia:praecantatio": 2
     },
     "minecraft:bedrock": {
       "alchemia:perditio": 16,
@@ -670,19 +610,6 @@
     "minecraft:bone": {
       "alchemia:corpus": 1,
       "alchemia:mortuus": 2
-    },
-    "minecraft:book": {
-      "alchemia:cognitio": 3
-    },
-    "minecraft:bookshelf": {
-      "alchemia:cognitio": 8
-    },
-    "minecraft:bowl": {
-      "alchemia:vacuos": 1
-    },
-    "minecraft:brewing_stand": {
-      "alchemia:aqua": 2,
-      "alchemia:fabrico": 2
     },
     "minecraft:brick": {
       "alchemia:ignis": 1,
@@ -717,9 +644,6 @@
       "alchemia:messis": 1,
       "alchemia:sensus": 1
     },
-    "minecraft:carrot_on_a_stick": {
-      "alchemia:iter": 4
-    },
     "minecraft:chainmail_boots": {
       "alchemia:metallum": 7
     },
@@ -736,9 +660,6 @@
       "alchemia:ignis": 2,
       "alchemia:potentia": 2
     },
-    "minecraft:chest": {
-      "alchemia:vacuos": 4
-    },
     "minecraft:chicken": {
       "alchemia:bestia": 1,
       "alchemia:corpus": 3,
@@ -748,9 +669,6 @@
       "alchemia:fabrico": 2,
       "alchemia:instrumentum": 2,
       "alchemia:metallum": 64
-    },
-    "minecraft:chiseled_sandstone": {
-      "alchemia:praecantatio": 1
     },
     "minecraft:chiseled_stone_bricks": {
       "alchemia:ordo": 1,
@@ -763,9 +681,6 @@
     "minecraft:clay_ball": {
       "alchemia:aqua": 1,
       "alchemia:terra": 1
-    },
-    "minecraft:clock": {
-      "alchemia:machina": 2
     },
     "minecraft:coal": {
       "alchemia:ignis": 2,
@@ -824,26 +739,14 @@
       "alchemia:perditio": 2,
       "alchemia:spiritus": 4
     },
-    "minecraft:cut_sandstone": {
-      "alchemia:ordo": 1
-    },
     "minecraft:damaged_anvil": {
       "alchemia:fabrico": 2,
       "alchemia:instrumentum": 2,
       "alchemia:metallum": 64
     },
-    "minecraft:daylight_detector": {
-      "alchemia:lux": 3,
-      "alchemia:machina": 3,
-      "alchemia:sensus": 2
-    },
     "minecraft:dead_bush": {
       "alchemia:herba": 1,
       "alchemia:perditio": 1
-    },
-    "minecraft:detector_rail": {
-      "alchemia:machina": 1,
-      "alchemia:sensus": 1
     },
     "minecraft:diamond_horse_armor": {
       "alchemia:bestia": 2,
@@ -852,36 +755,15 @@
     "minecraft:dirt": {
       "alchemia:terra": 2
     },
-    "minecraft:dispenser": {
-      "alchemia:machina": 1,
-      "alchemia:permutatio": 1,
-      "alchemia:vacuos": 1
-    },
     "minecraft:dragon_egg": {
       "alchemia:alienis": 8,
       "alchemia:bestia": 8,
       "alchemia:praecantatio": 8
     },
-    "minecraft:dropper": {
-      "alchemia:machina": 1,
-      "alchemia:permutatio": 1,
-      "alchemia:vacuos": 1
-    },
     "minecraft:egg": {
       "alchemia:bestia": 1,
       "alchemia:limus": 1,
       "alchemia:victus": 1
-    },
-    "minecraft:enchanted_book": {
-      "alchemia:cognitio": 3
-    },
-    "minecraft:enchanted_golden_apple": {
-      "alchemia:praecantatio": 4,
-      "alchemia:sano": 8
-    },
-    "minecraft:enchanting_table": {
-      "alchemia:fabrico": 4,
-      "alchemia:praecantatio": 8
     },
     "minecraft:end_portal_frame": {
       "alchemia:alienis": 4,
@@ -891,14 +773,6 @@
     "minecraft:end_stone": {
       "alchemia:tenebrae": 1,
       "alchemia:terra": 1
-    },
-    "minecraft:ender_chest": {
-      "alchemia:iter": 2,
-      "alchemia:permutatio": 2,
-      "alchemia:vacuos": 4
-    },
-    "minecraft:ender_eye": {
-      "alchemia:sensus": 4
     },
     "minecraft:ender_pearl": {
       "alchemia:alienis": 4,
@@ -917,31 +791,14 @@
       "alchemia:aer": 1,
       "alchemia:herba": 1
     },
-    "minecraft:fishing_rod": {
-      "alchemia:aqua": 1,
-      "alchemia:instrumentum": 1
-    },
     "minecraft:flint": {
       "alchemia:instrumentum": 1,
       "alchemia:terra": 1
-    },
-    "minecraft:flint_and_steel": {
-      "alchemia:ignis": 4
-    },
-    "minecraft:flower_pot": {
-      "alchemia:herba": 1,
-      "alchemia:vacuos": 1
-    },
-    "minecraft:furnace": {
-      "alchemia:ignis": 2
     },
     "minecraft:ghast_tear": {
       "alchemia:aqua": 1,
       "alchemia:exanimis": 4,
       "alchemia:spiritus": 4
-    },
-    "minecraft:glass_bottle": {
-      "alchemia:vacuos": 1
     },
     "minecraft:glowstone": {
       "alchemia:lux": 10,
@@ -953,13 +810,6 @@
     },
     "minecraft:gold_nugget": {
       "alchemia:metallum": 1
-    },
-    "minecraft:golden_apple": {
-      "alchemia:praecantatio": 2,
-      "alchemia:sano": 4
-    },
-    "minecraft:golden_carrot": {
-      "alchemia:sensus": 2
     },
     "minecraft:golden_horse_armor": {
       "alchemia:bestia": 2,
@@ -975,15 +825,6 @@
     "minecraft:gunpowder": {
       "alchemia:ignis": 4,
       "alchemia:perditio": 4
-    },
-    "minecraft:heavy_weighted_pressure_plate": {
-      "alchemia:machina": 1,
-      "alchemia:sensus": 1
-    },
-    "minecraft:hopper": {
-      "alchemia:machina": 1,
-      "alchemia:permutatio": 1,
-      "alchemia:vacuos": 1
     },
     "minecraft:ice": {
       "alchemia:gelum": 4
@@ -1018,10 +859,6 @@
       "alchemia:terra": 2,
       "alchemia:vinculum": 1
     },
-    "minecraft:iron_door": {
-      "alchemia:machina": 2,
-      "alchemia:motus": 1
-    },
     "minecraft:iron_horse_armor": {
       "alchemia:bestia": 2,
       "alchemia:tutamen": 2
@@ -1031,11 +868,6 @@
     },
     "minecraft:iron_nugget": {
       "alchemia:metallum": 1
-    },
-    "minecraft:jukebox": {
-      "alchemia:aer": 4,
-      "alchemia:machina": 2,
-      "alchemia:sensus": 4
     },
     "minecraft:large_fern": {
       "alchemia:aer": 1,
@@ -1052,13 +884,6 @@
       "alchemia:pannus": 2,
       "alchemia:tutamen": 1
     },
-    "minecraft:lever": {
-      "alchemia:machina": 1
-    },
-    "minecraft:light_weighted_pressure_plate": {
-      "alchemia:machina": 1,
-      "alchemia:sensus": 1
-    },
     "minecraft:lilac": {
       "alchemia:aer": 1,
       "alchemia:herba": 1
@@ -1066,9 +891,6 @@
     "minecraft:lily_pad": {
       "alchemia:aqua": 1,
       "alchemia:herba": 2
-    },
-    "minecraft:melon": {
-      "alchemia:messis": 2
     },
     "minecraft:melon_seeds": {
       "alchemia:herba": 1
@@ -1083,10 +905,6 @@
       "alchemia:sano": 2,
       "alchemia:vacuos": 1
     },
-    "minecraft:minecart": {
-      "alchemia:iter": 4,
-      "alchemia:machina": 2
-    },
     "minecraft:mossy_cobblestone": {
       "alchemia:herba": 1,
       "alchemia:praecantatio": 1,
@@ -1095,9 +913,6 @@
     "minecraft:mossy_stone_bricks": {
       "alchemia:herba": 1,
       "alchemia:terra": 1
-    },
-    "minecraft:mushroom_stew": {
-      "alchemia:fames": 4
     },
     "minecraft:music_disc_11": {
       "alchemia:aer": 4,
@@ -1199,11 +1014,6 @@
       "alchemia:ignis": 1,
       "alchemia:terra": 2
     },
-    "minecraft:note_block": {
-      "alchemia:aer": 4,
-      "alchemia:machina": 1,
-      "alchemia:sensus": 4
-    },
     "minecraft:obsidian": {
       "alchemia:ignis": 2,
       "alchemia:tenebrae": 1,
@@ -1213,16 +1023,9 @@
       "alchemia:gelum": 3,
       "alchemia:terra": 1
     },
-    "minecraft:paper": {
-      "alchemia:cognitio": 1
-    },
     "minecraft:peony": {
       "alchemia:aer": 1,
       "alchemia:herba": 1
-    },
-    "minecraft:piston": {
-      "alchemia:machina": 2,
-      "alchemia:motus": 4
     },
     "minecraft:player_head": {
       "alchemia:humanus": 4,
@@ -1251,10 +1054,6 @@
       "alchemia:aqua": 1,
       "alchemia:vitreus": 1
     },
-    "minecraft:powered_rail": {
-      "alchemia:machina": 1,
-      "alchemia:potentia": 1
-    },
     "minecraft:pufferfish": {
       "alchemia:aqua": 1,
       "alchemia:corpus": 3,
@@ -1270,10 +1069,6 @@
       "alchemia:potentia": 1,
       "alchemia:vitreus": 1
     },
-    "minecraft:rail": {
-      "alchemia:iter": 1,
-      "alchemia:metallum": 1
-    },
     "minecraft:red_mushroom": {
       "alchemia:herba": 1,
       "alchemia:ignis": 1,
@@ -1283,9 +1078,6 @@
       "alchemia:herba": 2,
       "alchemia:ignis": 1,
       "alchemia:tenebrae": 1
-    },
-    "minecraft:redstone_torch": {
-      "alchemia:machina": 2
     },
     "minecraft:rose_bush": {
       "alchemia:aer": 1,
@@ -1305,7 +1097,6 @@
       "alchemia:corpus": 3,
       "alchemia:victus": 1
     },
-    "minecraft:sandstone": {},
     "minecraft:short_grass": {
       "alchemia:aer": 1,
       "alchemia:herba": 1
@@ -1344,19 +1135,8 @@
     "minecraft:stick": {
       "alchemia:arbor": 1
     },
-    "minecraft:sticky_piston": {
-      "alchemia:machina": 2,
-      "alchemia:motus": 4
-    },
     "minecraft:stone_bricks": {
       "alchemia:terra": 2
-    },
-    "minecraft:stone_button": {
-      "alchemia:machina": 1
-    },
-    "minecraft:stone_pressure_plate": {
-      "alchemia:machina": 1,
-      "alchemia:sensus": 1
     },
     "minecraft:string": {
       "alchemia:bestia": 1,

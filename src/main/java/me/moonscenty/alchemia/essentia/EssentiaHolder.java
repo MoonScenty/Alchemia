@@ -40,6 +40,11 @@ public interface EssentiaHolder {
         return true;
     }
 
+    // original renderExtendedTube: tubes reach a little way into this block
+    default boolean longTube() {
+        return false;
+    }
+
     // tubes are skipped: a pipe moves essentia on its own
     @Nullable
     static EssentiaHolder vesselBeside(Level level, BlockPos pos, Direction side) {

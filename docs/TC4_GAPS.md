@@ -45,7 +45,7 @@ TC4(1.7.10-4.2.3.5) 원본 코드와 우리 코드를 일곱 갈래로 나눠 �
 
 갈래를 가로질러 함께 고치는 것이 나은 것끼리 묶었다. 자세한 내용은 아래 갈래별 목록에 있다.
 
-1. **보이지 않거나 깨진 것** (먼저): Essentia Tube 모델(`tube.obj`가 TC4 jar에 없음), Jar 유리 몸체가 그려지지 않음, 포커스 발사체 다섯이 보이지 않음, Fibrous Taint 모델 없음, Mound가 생성되지 않음, 보스 알림 lang 키 없음, 데이터 맵에 값이 있으면 레시피 유도를 하지 않아 Sandstone 등에 상이 없음.
+1. ~~**보이지 않거나 깨진 것**~~ (2026-12-14 끝, 남은 부분은 각 항목에 적음): Essentia Tube 모델(`tube.obj`가 TC4 jar에 없음), Jar 유리 몸체가 그려지지 않음, 포커스 발사체 다섯이 보이지 않음, Fibrous Taint 모델 없음, Mound가 생성되지 않음, 보스 알림 lang 키 없음, 데이터 맵에 값이 있으면 레시피 유도를 하지 않아 Sandstone 등에 상이 없음.
 2. **비스 값 체계**: 막대 용량과 자연 충전, 포커스 비용(센티비스), 완드 조립값(마개 × 막대)과 셉터 ×1.5, 지팡이 할인 −0.1, Apprentice's Ring 1%, 구조물 깨우는 값(주입 제단 25, Thaumatorium, Oculus), Infernal Furnace 비스 소모, 뒤틀림 감소의 장비 규칙.
 3. **몹 값**: 보스·교단 체력과 드롭, Champion, Taint 계열 수치, Wisp·Pech 동작.
 4. **오염 체계**: Taint Spore·Spore Swarmer, Tainted Crawler·Thaumic Slime의 TC4 구현, Crusted Taint·Tainted Soil 값, Fibrous Taint의 TC4 형태(Tainted Grass·Plant·Spore Stalk), Tainted Land 자연 생성.
@@ -132,6 +132,7 @@ Air/Fire/Water/Earth/Order/Entropy Infused Stone, Crystal Cluster(6색), Mixed C
 - **Tainted Soil**(blockTaint 1) — 동작 다름 — TC4 경도 1.5, 섬세한 손길이 아니면 흙을 떨구고(`BlockTaint.java:202-203`), 바이옴 풀 색을 3×3 평균으로 곱한다(`:98-117`). 우리는 10/60, 섬세한 손길 아니면 드롭 없음(`TaintGroundBlock.java:99`), 색을 곱하지 않는다 — 크기 중간 — 문서 기록 없음.
 - **Block of Flesh**(blockTaint 2) — 동작 다름 — TC4 경도 0.2·저항 6, Rotten Flesh 9개(섬세한 손길이면 블록)(`BlockTaint.java:203,218-219`). 우리 `ModBlocks.java:612`는 0.25/1.2, 블록 자체를 떨군다(`ModBlockLootProvider.java:147`) — 크기 작음 — 문서 기록 없음.
 - **Fibrous Taint**(blockTaintFibres 0) — TC5 대체물 — TC4는 붙은 면 하나에 1/16 두께 판, 드롭 없음, `gore` 소리, 바이옴 풀 색, 플레이어 1/1000 80틱·몹 1/500 160틱(`BlockTaintFibres.java:245-256,93-110,301-345`). 우리 `block/taint/TaintFibreBlock.java`는 여섯 면 다면 블록 + TC5식 성장 단계(1·2·LUMP·HANGING, 빛 6/12), Taint Tendril·Tainted Goo를 떨구고(`ModBlockLootProvider.java` taintFibreDrops), 1/750 200틱. 모델 `block/taint_fibre`·`taint_growth_1~4`가 `withoutFour`라(`client/legacy/LegacyAssets.java:793`) 게임에서 빠진 모델로 보인다 — 크기 큼 — 문서 기록 있음(1563 "오염 성장" 그림 없음만).
+  - **그림은 고침(2026-12-14)**: `client/TaintFibreModel.java`가 TC4 `BlockTaintFibreRenderer`처럼 붙은 면에서 0.005 떨어진 면, 맨 섬유의 반짝이(`taint_over_1~3`, 95%는 빈칸), 풀 둘(흔들림 포함)과 포자 줄기를 교차 사각형으로 그리고 바이옴 풀 색을 입힌다. 성장 규칙(HANGING은 TC4에 없음)·빛·드롭·확률은 묶음 4에 남았다.
 - **Tainted Grass / Tainted Plant / Spore Stalk·Mature Spore Stalk**(blockTaintFibres 1~4) — 없음 — 섬유가 번질 때 바닥이면 1/10로 생기는 풀(`taintgrass1·2`), 빛 8인 식물, 1/10로 Taint Spore를 내보내는 줄기(성숙 빛 10)(`BlockTaintFibres.java:175-192,156-170`). 우리는 위 TC5 성장 단계로 대신하고 Taint Spore 엔티티도 없다 — 크기 중간 — 문서 기록 없음.
 - **Flux Goo**(blockFluxGoo) — 동작 다름 — 무작위 틱 동작은 같다. TC4는 깊이만큼 빛(최대 7), `gore` 소리, 깊이에 비례한 FXBubble(`BlockFluxGoo.java:75-85`), 흐름 틱 30(점도 6000/200). 우리 `ModBlocks.java:368`은 빛 0, 슬라임 소리, 파티클 없음, 5틱마다(`FluxGooBlock.java:24`) — 크기 작음 — 문서 기록 있음(1480, 틱 동작만).
 
@@ -219,7 +220,7 @@ Advanced Alchemical Furnace(+nozzle), Alchemical Centrifuge, Essentia Reservoir,
 - 크기 큼 — 문서 기록 있음(PORTING_PLAN 326, 338, 1173, 1216).
 
 **Essentia Tube 계열 외형**(blockTube 0~6) — 그림 다름
-- 관이 보이지 않는다. `LegacyTubeModel`이 쓰는 `models/legacy/tube.obj`는 TC4 jar에 없는 TC5 파일이다. 그림 `block/legacy/tube`와 아이템 아이콘 여섯도 `withoutFour`에 있다(LegacyAssets.java:783-787).
+- ~~관이 보이지 않는다. `LegacyTubeModel`이 쓰는 `models/legacy/tube.obj`는 TC4 jar에 없는 TC5 파일이다. 그림 `block/legacy/tube`와 아이템 아이콘 여섯도 `withoutFour`에 있다(LegacyAssets.java:783-787).~~ 고침(2026-12-14): TC4 `BlockTubeRenderer`대로 축마다 2/16 상자와 가운데 상자(`pipe_1~3`·`pipe_filter`·`_core`·`pipe_buffer`·`pipe_restrict`)로 그리고, Jar·Alembic·Arcane Bore 쪽은 6/16 더 뻗는다. 아이템도 `renderInventoryBlock` 모양이다. Oneway·Buffer 표시기 차이는 묶음 8에 남았다.
 - TC4는 BlockTubeRenderer가 jar에 있는 `pipe_*` 그림 아홉 장으로 상자를 그린다(BlockTube.java:67-75).
 - 크기 큼 — 문서 기록 있음(2단계 "관 메시").
 
@@ -236,7 +237,7 @@ Advanced Alchemical Furnace(+nozzle), Alchemical Centrifuge, Essentia Reservoir,
 - 크기 작음 — 문서 기록 있음(PORTING_PLAN 1173).
 
 **Warded Jar / Void Jar**(TileJarFillable·TileJarFillableVoid, blockJar 0/3) — 그림 다름
-- 유리 몸체가 그려지지 않는다. `models/block/jar/jar.json`은 `elements`가 비어 있어 액체와 라벨만 그린다. TC5 몸체 덧씌우기는 438c677에서 빠졌고 `withoutFour`에도 적혀 있지 않다. 아이템, Node in a Jar, Brain in a Jar도 같은 모델을 쓴다(ModBlockStateProvider.java:426-427). TC4는 BlockJarRenderer가 `jar_side/top/bottom`(void는 `_void`)로 몸체와 뚜껑을 그린다.
+- ~~유리 몸체가 그려지지 않는다.~~ 고침(2026-12-14): 몸체(3~13, 높이 12)와 뚜껑(5~11, 12~14)을 `jar_side/top/bottom`으로, Void Jar는 `_void`로 그린다. 옛 설명: `models/block/jar/jar.json`은 `elements`가 비어 있어 액체와 라벨만 그린다. TC5 몸체 덧씌우기는 438c677에서 빠졌고 `withoutFour`에도 적혀 있지 않다. 아이템, Node in a Jar, Brain in a Jar도 같은 모델을 쓴다(ModBlockStateProvider.java:426-427). TC4는 BlockJarRenderer가 `jar_side/top/bottom`(void는 `_void`)로 몸체와 뚜껑을 그린다.
 - 액체 높이는 우리가 4단계 블록 상태다. TC4는 양/64×0.625로 연속이다(TileJarRenderer.java:110). 라벨도 우리는 아이템 그림을 칠하고, TC4는 `models/label.png` 위에 상 아이콘을 그린다(:65-82).
 - 크기 큼 — 문서 기록 없음.
 
@@ -410,7 +411,7 @@ Advanced Alchemical Furnace(+nozzle), Alchemical Centrifuge, Essentia Reservoir,
 - 크기 작음 — 문서 기록 없음.
 
 **Ancient Locking Mechanism**(TileEldritchLock, blockEldritch 8) — 동작 다름
-- 보스 알림 문구가 나오지 않는다. 우리는 `boss.alchemia.golem/warden/crimson/taint` 키를 보낸다(BossRooms.java:80). 이 키는 lang(`en_us.json`)에 없어 키 문자열이 그대로 뜬다. TC4는 `tc.boss.*` 문구를 300 거리² 안의 플레이어에게 보낸다(TileEldritchLock.java:218-222).
+- ~~보스 알림 문구가 나오지 않는다.~~ 고침(2026-12-14): 네 키와, 같이 빠져 있던 `entity.alchemia.boss.enraged`에 우리 문구를 넣었다. 옛 설명: 우리는 `boss.alchemia.golem/warden/crimson/taint` 키를 보낸다(BossRooms.java:80). 이 키는 lang(`en_us.json`)에 없어 키 문자열이 그대로 뜬다. TC4는 `tc.boss.*` 문구를 300 거리² 안의 플레이어에게 보낸다(TileEldritchLock.java:218-222).
 - 문을 지울 때 TC4는 `PacketFXBlockSparkle`(0x400040)이다(:110-124). 우리는 바닐라 보라 Dust다(BossRooms.java:83-89). 서판 끼우기·5틱 pump·100틱 뒤 ice와 보스 고르기는 같다.
 - 크기 작음 — 문서 기록 없음.
 
@@ -664,7 +665,7 @@ Alumentum, Thaumium Ingot, Quicksilver, Magic Tallow, Amber, Enchanted Fabric, V
 
 #### D. 발사체·특수 아이템 엔티티
 
-참고(전체 공통): 우리 포커스 발사체(Ember·Explosive Fireball·Frost Shard·Shocking Orb·Orb of Primal Energy)는 모두 `NoopRenderer`로 그림이 없고(AlchemiaClientSetup.java:409-413) 바닐라 파티클 자취만 남긴다. TC4는 각자 렌더러가 있다(ClientProxy.java:419-431). 문서 541줄에 "넷 다 그릴 것이 없다"로 적혀 있으나 TC5 대조 때의 기록이다. 또 우리 `Bolt`는 던진 이를 끝까지 맞히지 않는데(Bolt.java:65), TC4 `EntityThrowable`은 처음 5틱만 던진 이를 비켜 간다.
+참고(전체 공통): **그림은 고침(2026-12-14)** — `client/FocusBoltRenderers.java`가 TC4 렌더러 다섯을 따른다(Ember 수명과 Frost Shard 피해는 클라이언트로 보낸다). 아래 각 항목의 "그림" 외 차이는 남았다. 옛 설명: 우리 포커스 발사체(Ember·Explosive Fireball·Frost Shard·Shocking Orb·Orb of Primal Energy)는 모두 `NoopRenderer`로 그림이 없고(AlchemiaClientSetup.java:409-413) 바닐라 파티클 자취만 남긴다. TC4는 각자 렌더러가 있다(ClientProxy.java:419-431). 문서 541줄에 "넷 다 그릴 것이 없다"로 적혀 있으나 TC5 대조 때의 기록이다. 또 우리 `Bolt`는 던진 이를 끝까지 맞히지 않는데(Bolt.java:65), TC4 `EntityThrowable`은 처음 5틱만 던진 이를 비켜 간다.
 
 **Alumentum**(EntityAlumentum) — 상태 [그림 다름] — 속도 0.75, 폭발 1.66, mobGriefing에 따른 블록 파괴, 디스펜서 모두 같다. TC4는 `wispFX2` 두 줄과 `sparkle`을 자취로 남기는데(EntityAlumentum.java:31-55), 우리는 바닐라 SMOKE·END_ROD를 쓴다(ThrownAlumentum.java:40-48). 렌더러는 양쪽 다 그리지 않는다. — 크기 [작음] — 문서 기록 [없음]
 
@@ -736,6 +737,7 @@ Cinnabar ore(청크당 18, Y 0~50, 한 블록씩, 맨 돌), Amber ore(청크당 
 **Tainted Land 자연 생성과 장식**(`TWG.initialize`, `BiomeGenTaint`) — 없음 — TC4는 Tainted Land를 무게 2로 WARM·COOL 양쪽에 넣어 지형으로 생성한다(`ThaumcraftWorldGenerator.java:68-69`). 장식은 나무 2(1/8은 Big Magic Tree), 풀 2, 꽃·갈대 없음, Crusted Taint 덩이 0~2, Fibrous Taint 10+8번이고, 둘레 칸을 Tainted Land로 칠한다(`biomes/BiomeGenTaint.java:24-84`). 우리 Tainted Land는 노드·오염이 칠할 때만 생기고, 생성 설정은 공통 지하 장식뿐이다(`worldgen/ModBiomes.java:25,120-127`). — 크기 큼 — 문서 기록 없음(ModBiomes 주석에 "칠해서만 생긴다"고만 있다).
 
 **Mound**(`WorldGenMound`) — 동작 다름 — 놓는 규칙·전리품·스포너·노드(+9,+8,+9의 Dark)는 TC4와 같다(`WorldGenMound.java:2508-2544` ↔ `worldgen/MoundFeature.java:56-95`). 그러나 배치를 TC5 jar의 `thaumcraft/common/lib/world/objects/WorldGenMound`에서 `setBlockState` 바이트코드로 읽는다(`worldgen/MoundLayout.java:38,42,127`). TC4 jar의 클래스는 `thaumcraft/common/lib/world/WorldGenMound`이고 호출 형태도 1.7.10의 `setBlock`이라, TC4 jar만 있으면 Mound가 생성되지 않는다. — 크기 큼 — 문서 기록 없음(문서 948행은 아직 "TC5 jar에서 읽는다").
+  - **고침(2026-12-14)**: TC4 jar의 `func_76484_a`·`generate2`에서 `setBlock` 두 꼴을 읽는다(블록 2441개).
 
 **Eldritch Ring 바닥**(`WorldGenEldritchRing.generate`) — 그림 다름 — TC4는 7×7 판(귀퉁이 넷 제외)을 j−4~j의 다섯 겹으로 채운다. 재료는 흑요석 1/4, Obsidian Tile 3/4이고, 그 위 네 겹을 비운다(`WorldGenEldritchRing.java:67-83`). 우리는 반지름 √15의 반구 그릇(dy −3~0)을 Eldritch Stone 1/3, 흑요석 2/3으로 채우고, 귀퉁이를 포함한 7×7을 비운다(`worldgen/EldritchRingFeature.java:38-52`). — 크기 작음 — 문서 기록 있음(재료만, 1559행. 모양 차이는 기록 없음).
 
@@ -997,7 +999,7 @@ Cinnabar ore(청크당 18, Y 0~50, 한 블록씩, 맨 돌), Amber ore(청크당 
 
 ### 차이 목록
 
-1. **ConfigAspects complex tag(CT)의 레시피 유도분** — 값 다름
+1. ~~**ConfigAspects complex tag(CT)의 레시피 유도분** — 값 다름~~ 고침(2026-12-14): 새 데이터 맵 `alchemia:aspect_rules`(`aspect/AspectRule.java`)가 "레시피 유도 + 더할 값"과 "다른 항목 값에서 더하고 빼기"(`new AspectList(new ItemStack(x))`)를 담는다. Redstone Torch와 Stone Pressure Plate는 순서 특이점대로 적은 값 없이 유도값만 쓴다. 아래 표의 유도값은 우리 레시피 유도 규칙을 따른다.
    - TC4: `registerComplexObjectTag`는 레시피에서 얻은 값에 적어 둔 값을 더한다.
    - 우리: 데이터 맵에 값이 있으면(빈 `{}`도) 유도를 아예 하지 않는다(`aspect/Aspects.java:82-85`). 그래서 TC4가 CT로 적은 모든 항목에 적어 둔 값만 남는다(`datagen/ModDataMapProvider.java:125-127, 216-218, 250, 254` 등).
    - TC4의 순서 의존 특이점도 빠졌다. CT 줄 이전에 재료로 쓰여 유도값이 먼저 등록된 항목은 유도값만 남는다(redstone torch, stone pressure plate).

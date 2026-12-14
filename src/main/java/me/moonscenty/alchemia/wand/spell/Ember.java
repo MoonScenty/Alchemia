@@ -31,12 +31,12 @@ public class Ember extends Bolt {
     private static final double SLOWS = 0.95;
     private static final double SLOWS_BEAM = 0.975;
     private static final double SCRAPES = 0.66;
-    private static final EntityDataAccessor<Boolean> BEAM =
-            SynchedEntityData.defineId(Ember.class, EntityDataSerializers.BOOLEAN);
+    // the renderer grows and reddens the flame over its life
+    private static final EntityDataAccessor<Integer> LIFE =
+            SynchedEntityData.defineId(Ember.class, EntityDataSerializers.INT);
 
     private float hurts = HURTS;
     private int burns = BURNS_FOR;
-    private int goesOut = GOES_OUT;
     private int alchemists;
 
     public Ember(EntityType<? extends Ember> type, Level level) {
@@ -58,8 +58,8 @@ public class Ember extends Bolt {
     }
 
     @Override
-    protected int lives() {
-        return goesOut;
+    public int lives() {
+        return entityData.get(LIFE);
     }
 
     public Ember burning(float hurts, int alchemists) {
@@ -70,19 +70,18 @@ public class Ember extends Bolt {
     }
 
     public Ember lasting(int ticks) {
-        this.goesOut = ticks;
-        entityData.set(BEAM, ticks > GOES_OUT);
+        entityData.set(LIFE, ticks);
         return this;
     }
 
     @Override
     protected void defineSynchedData(SynchedEntityData.Builder builder) {
-        builder.define(BEAM, false);
+        builder.define(LIFE, GOES_OUT);
     }
 
     @Override
     public void tick() {
-        Vec3 going = getDeltaMovement().scale(entityData.get(BEAM) ? SLOWS_BEAM : SLOWS);
+        Vec3 going = getDeltaMovement().scale(lives() > GOES_OUT ? SLOWS_BEAM : SLOWS);
         setDeltaMovement(onGround() ? going.scale(SCRAPES) : going);
         super.tick();
     }

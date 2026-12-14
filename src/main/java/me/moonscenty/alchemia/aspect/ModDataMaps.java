@@ -16,6 +16,11 @@ public class ModDataMaps {
             .synced(AspectList.CODEC, false)
             .build();
 
+    public static final DataMapType<Item, AspectRule> ITEM_ASPECT_RULES = DataMapType
+            .builder(Alchemia.id("aspect_rules"), Registries.ITEM, AspectRule.CODEC)
+            .synced(AspectRule.CODEC, false)
+            .build();
+
     public static final DataMapType<EntityType<?>, AspectList> ENTITY_ASPECTS = DataMapType
             .builder(Alchemia.id("aspects"), Registries.ENTITY_TYPE, AspectList.CODEC)
             .synced(AspectList.CODEC, false)
@@ -24,6 +29,7 @@ public class ModDataMaps {
     @SubscribeEvent
     public static void register(RegisterDataMapTypesEvent event) {
         event.register(ITEM_ASPECTS);
+        event.register(ITEM_ASPECT_RULES);
         event.register(ENTITY_ASPECTS);
     }
 }

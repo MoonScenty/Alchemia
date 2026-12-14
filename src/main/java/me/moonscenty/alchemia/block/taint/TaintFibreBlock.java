@@ -58,6 +58,10 @@ public class TaintFibreBlock extends Block implements Tainted {
                 .setValue(UP, false).setValue(DOWN, false).setValue(GROWTH, 0));
     }
 
+    public static BooleanProperty face(Direction side) {
+        return FACES.get(side);
+    }
+
     public static int lightOf(BlockState state) {
         int growth = state.getValue(GROWTH);
         return growth == LUMP ? 12 : growth == 2 || growth == HANGING ? 6 : 0;

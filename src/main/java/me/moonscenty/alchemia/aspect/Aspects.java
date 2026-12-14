@@ -84,6 +84,22 @@ public final class Aspects {
             return listed;
         }
 
+        AspectRule rule = item.builtInRegistryHolder().getData(ModDataMaps.ITEM_ASPECT_RULES);
+        AspectList base = rule == null || rule.derive() ? derive(item, visiting) : AspectList.EMPTY;
+        if (rule == null) {
+            return base;
+        }
+        if (rule.like().isPresent()) {
+            base = base.add(lookup(rule.like().get().value(), visiting));
+        }
+        base = base.add(rule.add());
+        for (var aspect : rule.take().sortedByName()) {
+            base = base.reduce(aspect, rule.take().get(aspect));
+        }
+        return base;
+    }
+
+    private static AspectList derive(Item item, Set<Item> visiting) {
         // recipe cycles, and trees too deep to bother with
         if (visiting.size() >= MAX_DEPTH || !visiting.add(item)) {
             return AspectList.EMPTY;

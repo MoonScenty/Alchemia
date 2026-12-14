@@ -35,19 +35,18 @@ import net.minecraft.world.level.block.LadderBlock;
 import net.minecraft.world.level.block.state.BlockState;
 import net.neoforged.fml.loading.FMLPaths;
 
-// The original mound's block placements, read from the Thaumcraft 5 jar's bytecode by a tiny stack machine
+// The original mound's block placements, read from the Thaumcraft 4 jar's bytecode by a tiny stack machine
 // rather than copied into this mod. Positions are offsets from the original's corner.
 public final class MoundLayout {
     private static final Logger LOGGER = LogUtils.getLogger();
-    private static final String CLASS = "thaumcraft/common/lib/world/objects/WorldGenMound";
+    private static final String CLASS = "thaumcraft/common/lib/world/WorldGenMound";
     // the original split the mound across these two methods
-    private static final List<String> METHODS = List.of("func_180709_b", "generate2");
+    private static final List<String> METHODS = List.of("func_76484_a", "generate2");
 
     private static final String BLOCKS = "net/minecraft/init/Blocks";
-    private static final String BLOCK_POS = "net/minecraft/util/BlockPos";
-    private static final String DEFAULT_STATE = "func_176223_P";
-    private static final String STATE_FROM_META = "func_176203_a";
-    private static final String SET_BLOCK_STATE = "func_175656_a";
+    // World.setBlock(x, y, z, block) and setBlock(x, y, z, block, meta, flags)
+    private static final String SET_BLOCK = "func_147449_b";
+    private static final String SET_BLOCK_META = "func_147465_d";
 
     private static final String SPAWNER = "field_150474_ac";
     private static final String CHEST = "field_150486_ae";
@@ -124,7 +123,7 @@ public final class MoundLayout {
             LOGGER.error("Could not read the mound from {}", folder, e);
             return Optional.empty();
         }
-        LOGGER.warn("No Thaumcraft 5 jar in {}; the mound will not generate", folder);
+        LOGGER.warn("No Thaumcraft 4 jar in {}; the mound will not generate", folder);
         return Optional.empty();
     }
 
@@ -179,10 +178,6 @@ public final class MoundLayout {
         void set(BlockPos pos, String block, int meta);
     }
 
-    // meta -1 means the default state
-    private record Legacy(String block, int meta) {
-    }
-
     private record Field(String block) {
     }
 
@@ -221,43 +216,29 @@ public final class MoundLayout {
     }
 
     private static boolean call(MethodInsnNode call, Deque<Object> stack, Sink sink) {
-        if (call.owner.equals(BLOCK_POS) && call.name.equals("<init>") && call.desc.equals("(III)V")) {
-            if (stack.size() < 5 || !(stack.pop() instanceof Integer z) || !(stack.pop() instanceof Integer y)
-                    || !(stack.pop() instanceof Integer x)) {
+        if (!call.owner.equals("net/minecraft/world/World")) {
+            return false;
+        }
+        int meta = -1;
+        if (call.name.equals(SET_BLOCK_META)) {
+            if (stack.size() < 7 || !(stack.pop() instanceof Integer) || !(stack.pop() instanceof Integer given)) {
                 return false;
             }
-            stack.pop();
-            stack.pop();
-            stack.push(new BlockPos(x, y, z));
-            return true;
+            meta = given;
+        } else if (!call.name.equals(SET_BLOCK) || stack.size() < 5) {
+            return false;
         }
-        if (call.name.equals(DEFAULT_STATE)) {
-            if (stack.isEmpty() || !(stack.pop() instanceof Field field)) {
-                return false;
-            }
-            stack.push(new Legacy(field.block(), -1));
-            return true;
+        if (!(stack.pop() instanceof Field field) || !(stack.pop() instanceof Integer z)
+                || !(stack.pop() instanceof Integer y) || !(stack.pop() instanceof Integer x)) {
+            return false;
         }
-        if (call.name.equals(STATE_FROM_META)) {
-            if (stack.size() < 2 || !(stack.pop() instanceof Integer meta) || !(stack.pop() instanceof Field field)) {
-                return false;
-            }
-            stack.push(new Legacy(field.block(), meta));
-            return true;
-        }
-        if (call.name.equals(SET_BLOCK_STATE)) {
-            if (stack.size() < 3 || !(stack.pop() instanceof Legacy state) || !(stack.pop() instanceof BlockPos pos)) {
-                return false;
-            }
-            stack.pop();
-            sink.set(pos, state.block(), state.meta());
-            stack.push(OPAQUE);
-            return true;
-        }
-        return false;
+        stack.pop();
+        sink.set(new BlockPos(x, y, z), field.block(), meta);
+        stack.push(OPAQUE);
+        return true;
     }
 
-    // 1.8.9 block and meta to a modern state; null for blocks the mound doesn't use
+    // 1.7.10 block and meta to a modern state; null for blocks the mound doesn't use
     static BlockState state(String block, int meta) {
         return switch (block) {
             case "field_150350_a" -> Blocks.AIR.defaultBlockState();

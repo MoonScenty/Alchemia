@@ -1,5 +1,6 @@
 {
+  "render_type": "minecraft:cutout",
   "textures": {
-    "particle": "alchemia:block/legacy/tube"
+    "particle": "alchemia:block/legacy/pipe_1"
   }
 }

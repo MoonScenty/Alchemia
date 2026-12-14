@@ -54,6 +54,7 @@ public final class LegacyAssets {
     public static final String WORKBENCH = "workbench";
 
     public static final String PILLAR_MESH = "models/legacy/pillar.obj";
+    public static final String ORB_MESH = "models/legacy/orb.obj";
 
     public static final String STRANGE_CRYSTALS_MESH = "models/legacy/strange_crystals.obj";
 
@@ -75,7 +76,6 @@ public final class LegacyAssets {
 
     public static final String ALEMBIC_MESH = "models/legacy/alembic.obj";
 
-    public static final String TUBE_MESH = "models/legacy/tube.obj";
 
     public static final String VALVE = "valve";
     public static final String FIREBAT = "firebat";
@@ -268,6 +268,10 @@ public final class LegacyAssets {
             all.add(block("taint_soil" + variant, "taint_soil"));
         }
         all.add(LegacyAsset.of("textures/block/legacy/taint_fibres.png").four("textures/blocks/taint_fibres.png"));
+        for (String grown : List.of("taintgrass1", "taintgrass2", "taint_spore_stalk_1", "taint_spore_stalk_2",
+                "taint_over_1", "taint_over_2", "taint_over_3")) {
+            all.add(block("legacy/" + grown, grown));
+        }
         all.add(block("flux_goo_still", "fluxgoo"));
         all.add(block("flux_goo_flow", "fluxgoo"));
     }
@@ -349,6 +353,8 @@ public final class LegacyAssets {
 
     private static void essentia(List<LegacyAsset> all) {
         all.add(LegacyAsset.of(ALEMBIC_MESH).four("textures/models/alembic.obj"));
+        all.add(LegacyAsset.of(ORB_MESH).four("textures/models/orb.obj"));
+        all.add(LegacyAsset.of("textures/entity/frost_shard.png").four("textures/blocks/frostshard.png"));
         all.add(LegacyAsset.of("textures/entity/alembic.png").four("textures/models/alembic.png"));
         all.add(LegacyAsset.of("textures/item/legacy/alembic.png").four("textures/models/alembic.png"));
 
@@ -356,6 +362,10 @@ public final class LegacyAssets {
         for (String face : List.of("jar_side", "jar_top", "jar_bottom", "jar_side_void", "jar_top_void",
                 "animatedglow")) {
             all.add(LegacyAsset.of("textures/block/legacy/" + face + ".png").four("textures/blocks/" + face + ".png"));
+        }
+        for (String pipe : List.of("pipe_1", "pipe_2", "pipe_3", "pipe_filter", "pipe_filter_core", "pipe_buffer",
+                "pipe_restrict", "pipe_oneway")) {
+            all.add(block("legacy/" + pipe, pipe));
         }
         all.add(block("smelter_front", "al_furnace_front_off"));
         all.add(block("smelter_front_on", "al_furnace_front_on"));
@@ -780,18 +790,15 @@ public final class LegacyAssets {
         String[] textures = {
             "block/brass_block", "block/legacy/lamp_fert_off", "block/legacy/lamp_fert_on",
             "block/legacy/lamp_grow_off", "block/legacy/lamp_grow_on", "block/legacy/lamp_off",
-            "block/legacy/lamp_on", "block/legacy/tube", "block/legacy/void_metal", "block/nitor_core",
+            "block/legacy/lamp_on", "block/legacy/void_metal", "block/nitor_core",
             "item/banner", "item/banner_cultist", "item/banner_stand", "item/banner_symbol",
-            "item/legacy/tube_buffer", "item/legacy/tube_filter",
-            "item/legacy/tube_normal", "item/legacy/tube_oneway", "item/legacy/tube_restrict",
-            "item/legacy/tube_valve", "item/thaumometer"};
+            "item/thaumometer"};
         String[] models = {
             "block/arcane_ear_off", "block/arcane_ear_on", "block/arcane_workbench", "block/brain_jar_item",
             "block/candle", "block/crucible", "block/focal_manipulator", "block/infernal_furnace",
             "block/legacy/lamp", "block/legacy/lamp_stand", "block/legacy/recharge_pedestal", "block/levitator_off",
             "block/levitator_on", "block/mnemonic_matrix", "block/pedestal", "block/research_table",
-            "block/table_wood", "block/taint_fibre", "block/taint_growth_1",
-            "block/taint_growth_2", "block/taint_growth_3", "block/taint_growth_4"};
+            "block/table_wood"};
         for (String texture : textures) {
             all.add(LegacyAsset.of("textures/" + texture + ".png"));
         }

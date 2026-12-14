@@ -1,6 +1,111 @@
 {
-  "parent": "minecraft:item/generated",
+  "parent": "minecraft:block/block",
+  "elements": [
+    {
+      "faces": {
+        "down": {
+          "texture": "#arm"
+        },
+        "east": {
+          "texture": "#arm"
+        },
+        "north": {
+          "texture": "#arm"
+        },
+        "south": {
+          "texture": "#arm"
+        },
+        "up": {
+          "texture": "#arm"
+        },
+        "west": {
+          "texture": "#arm"
+        }
+      },
+      "from": [
+        7,
+        0,
+        7
+      ],
+      "to": [
+        9,
+        16,
+        9
+      ]
+    },
+    {
+      "faces": {
+        "down": {
+          "texture": "#filter"
+        },
+        "east": {
+          "texture": "#filter"
+        },
+        "north": {
+          "texture": "#filter"
+        },
+        "south": {
+          "texture": "#filter"
+        },
+        "up": {
+          "texture": "#filter"
+        },
+        "west": {
+          "texture": "#filter"
+        }
+      },
+      "from": [
+        5.5,
+        5.5,
+        5.5
+      ],
+      "to": [
+        10.5,
+        10.5,
+        10.5
+      ]
+    },
+    {
+      "faces": {
+        "down": {
+          "texture": "#core"
+        },
+        "east": {
+          "texture": "#core"
+        },
+        "north": {
+          "texture": "#core"
+        },
+        "south": {
+          "texture": "#core"
+        },
+        "up": {
+          "texture": "#core"
+        },
+        "west": {
+          "texture": "#core"
+        }
+      },
+      "from": [
+        5.49,
+        5.49,
+        5.49
+      ],
+      "to": [
+        10.51,
+        10.51,
+        10.51
+      ]
+    }
+  ],
+  "render_type": "minecraft:cutout",
   "textures": {
-    "layer0": "alchemia:item/legacy/tube_filter"
+    "arm": "alchemia:block/legacy/pipe_1",
+    "arrow": "alchemia:block/legacy/pipe_oneway",
+    "box": "alchemia:block/legacy/pipe_2",
+    "core": "alchemia:block/legacy/pipe_filter_core",
+    "filter": "alchemia:block/legacy/pipe_filter",
+    "joint": "alchemia:block/legacy/pipe_3",
+    "particle": "alchemia:block/legacy/pipe_1"
   }
 }

@@ -68,6 +68,9 @@ public class AlchemiaClientSetup {
                 .getPossibleStates().forEach(state -> event.getModels().computeIfPresent(
                         BlockModelShaper.stateToModelLocation(state),
                         (location, ours) -> new LegacyTubeModel(ours, state))));
+        ModBlocks.TAINT_FIBRE.get().getStateDefinition().getPossibleStates().forEach(state -> event.getModels()
+                .computeIfPresent(BlockModelShaper.stateToModelLocation(state),
+                        (location, ours) -> new TaintFibreModel(ours, state)));
         event.getModels().computeIfPresent(ModelResourceLocation.inventory(ModItems.WAND.getId()),
                 (location, ours) -> new LegacyWandModel(ours));
         // all three meshes are modelled lying down and stood up from the block's middle
@@ -187,6 +190,9 @@ public class AlchemiaClientSetup {
         // original BlockMagicalLeaves.getRenderColor
         event.register((stack, tint) -> FastColor.ARGB32.opaque(net.minecraft.world.level.FoliageColor.getDefaultColor()),
                 ModBlocks.GREATWOOD.leaves().get());
+        // original BlockTaintFibres.getRenderColor
+        event.register((stack, tint) -> FastColor.ARGB32.opaque(net.minecraft.world.level.GrassColor.get(0.5, 1.0)),
+                ModBlocks.TAINT_FIBRE.get());
         ModItems.ROBES.values().forEach(robe -> event.register(
                 (stack, tint) -> tint == 0 ? FastColor.ARGB32.opaque(RobeItem.dyed(stack)) : PLAIN, robe.get()));
     }
@@ -247,6 +253,11 @@ public class AlchemiaClientSetup {
                 ? net.minecraft.world.level.FoliageColor.getDefaultColor()
                 : net.minecraft.client.renderer.BiomeColors.getAverageFoliageColor(level, pos),
                 ModBlocks.GREATWOOD.leaves().get());
+        // original BlockTaintFibres.colorMultiplier: the biome's grass
+        event.register((state, level, pos, tint) -> level == null || pos == null
+                ? net.minecraft.world.level.GrassColor.get(0.5, 1.0)
+                : net.minecraft.client.renderer.BiomeColors.getAverageGrassColor(level, pos),
+                ModBlocks.TAINT_FIBRE.get());
     }
 
     @SubscribeEvent
@@ -406,11 +417,11 @@ public class AlchemiaClientSetup {
         event.registerEntityRenderer(ModEntities.ANGRY_ZOMBIE.get(), AngryZombieRenderer::new);
         event.registerEntityRenderer(ModEntities.FURIOUS_ZOMBIE.get(), AngryZombieRenderer::new);
         event.registerEntityRenderer(ModEntities.PECH_BLAST.get(), NoopRenderer::new);
-        event.registerEntityRenderer(ModEntities.EMBER.get(), NoopRenderer::new);
-        event.registerEntityRenderer(ModEntities.FROST_SHARD.get(), NoopRenderer::new);
-        event.registerEntityRenderer(ModEntities.PRIMAL_ORB.get(), NoopRenderer::new);
-        event.registerEntityRenderer(ModEntities.FIRE_ORB.get(), NoopRenderer::new);
-        event.registerEntityRenderer(ModEntities.SHOCK_ORB.get(), NoopRenderer::new);
+        event.registerEntityRenderer(ModEntities.EMBER.get(), FocusBoltRenderers.EmberRenderer::new);
+        event.registerEntityRenderer(ModEntities.FROST_SHARD.get(), FocusBoltRenderers.ShardRenderer::new);
+        event.registerEntityRenderer(ModEntities.PRIMAL_ORB.get(), FocusBoltRenderers.PrimalRenderer::new);
+        event.registerEntityRenderer(ModEntities.FIRE_ORB.get(), FocusBoltRenderers.FireballRenderer::new);
+        event.registerEntityRenderer(ModEntities.SHOCK_ORB.get(), FocusBoltRenderers.ShockRenderer::new);
         event.registerBlockEntityRenderer(ModBlockEntities.NODE_STABILIZER.get(), NodeStabilizerRenderer::new);
         event.registerBlockEntityRenderer(ModBlockEntities.NODE_TRANSDUCER.get(), NodeTransducerRenderer::new);
         event.registerBlockEntityRenderer(ModBlockEntities.VIS_RELAY.get(), VisRelayRenderer::new);

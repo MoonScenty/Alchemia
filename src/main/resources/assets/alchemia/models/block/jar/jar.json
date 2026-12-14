@@ -4,7 +4,76 @@
     "liquid": "alchemia:block/legacy/animatedglow",
     "paper": "alchemia:item/jar_label",
     "writing": "alchemia:item/jar_label_overlay",
-    "particle": "alchemia:block/legacy/jar_side"
+    "particle": "alchemia:block/legacy/jar_side",
+    "side": "alchemia:block/legacy/jar_side",
+    "top": "alchemia:block/legacy/jar_top",
+    "bottom": "alchemia:block/legacy/jar_bottom"
   },
-  "elements": []
+  "elements": [
+    {
+      "from": [
+        3,
+        0,
+        3
+      ],
+      "to": [
+        13,
+        12,
+        13
+      ],
+      "faces": {
+        "down": {
+          "texture": "#bottom",
+          "cullface": "down"
+        },
+        "up": {
+          "texture": "#top"
+        },
+        "north": {
+          "texture": "#side"
+        },
+        "south": {
+          "texture": "#side"
+        },
+        "west": {
+          "texture": "#side"
+        },
+        "east": {
+          "texture": "#side"
+        }
+      }
+    },
+    {
+      "from": [
+        5,
+        12,
+        5
+      ],
+      "to": [
+        11,
+        14,
+        11
+      ],
+      "faces": {
+        "down": {
+          "texture": "#bottom"
+        },
+        "up": {
+          "texture": "#top"
+        },
+        "north": {
+          "texture": "#side"
+        },
+        "south": {
+          "texture": "#side"
+        },
+        "west": {
+          "texture": "#side"
+        },
+        "east": {
+          "texture": "#side"
+        }
+      }
+    }
+  ]
 }

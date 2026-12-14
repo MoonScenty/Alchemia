@@ -667,6 +667,16 @@ public abstract class ModLanguageProvider extends LanguageProvider {
         add("note.alchemia.would_not_hold", pick("Nothing here to hold on to", "이어 붙일 것이 없다"));
         add("note.alchemia.claim", pick("Worked out. Read it back to learn %s.", "풀어냈다. 손에 들고 우클릭하면 %s을(를) 익한다."));
         add("note.alchemia.learned", pick("You work out %s.", "%s을(를) 알아냈다."));
+        add("entity.alchemia.boss.enraged", pick("%s flies into a rage at the weight of your blows.",
+                "%s: 거센 일격에 격분한다."));
+        add("boss.alchemia.golem", pick("Something huge stands still in the room ahead. Then its old frame starts to hum.",
+                "앞 방에 거대한 것이 멈춰 서 있다. 그러다 낡은 몸체가 웅웅 울리기 시작한다."));
+        add("boss.alchemia.warden", pick("Darkness gathers over the far pedestal. Something is on its way.",
+                "먼 받침대 위로 어둠이 모여든다. 무언가가 오고 있다."));
+        add("boss.alchemia.crimson", pick("A red portal tears open close by. The Crimson Cult is coming through; shut it fast.",
+                "가까이에서 붉은 차원문이 찢어지듯 열린다. 진홍 교단이 넘어오고 있다. 서둘러 닫아라."));
+        add("boss.alchemia.taint", pick("Something wet stirs in the next room, something that keeps on growing.",
+                "옆 방에서 축축한 것이 꿈틀거린다. 멈추지 않고 자라나는 무언가다."));
         add("warp.alchemia.secrets", pick("Something murmurs to you, and part of it makes sense.",
                 "무언가가 속삭이고, 그중 일부는 이해가 된다."));
         add("warp.alchemia.gained.permanent", pick("You have gained permanent Warp!", "영구 뒤틀림을 얻었다!"));
