@@ -9,7 +9,6 @@ import me.moonscenty.alchemia.block.entity.ArcaneWorkbenchBlockEntity;
 import me.moonscenty.alchemia.crafting.ArcaneRecipe;
 import me.moonscenty.alchemia.crafting.ModRecipes;
 import me.moonscenty.alchemia.item.VisHolder;
-import me.moonscenty.alchemia.player.PlayerKnowledge;
 import me.moonscenty.alchemia.registry.ModBlocks;
 import me.moonscenty.alchemia.registry.ModMenus;
 import net.minecraft.network.protocol.game.ClientboundContainerSetSlotPacket;
@@ -22,6 +21,7 @@ import net.minecraft.world.inventory.ContainerLevelAccess;
 import net.minecraft.world.inventory.ResultContainer;
 import net.minecraft.world.inventory.Slot;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.crafting.CraftingInput;
 import net.minecraft.world.item.crafting.CraftingRecipe;
 import net.minecraft.world.item.crafting.RecipeType;
@@ -115,7 +115,15 @@ public class ArcaneWorkbenchMenu extends AlchemiaMenu {
     }
 
     public boolean known(RecipeHolder<ArcaneRecipe> recipe) {
-        return me.moonscenty.alchemia.research.RecipeGates.known(player, recipe.id(), recipe.value().research());
+        if (!me.moonscenty.alchemia.research.RecipeGates.known(player, recipe.id(), recipe.value().research())) {
+            return false;
+        }
+        for (ResourceLocation part : recipe.value().research(grid())) {
+            if (!me.moonscenty.alchemia.research.RecipeGates.known(player, recipe.id(), Optional.of(part))) {
+                return false;
+            }
+        }
+        return true;
     }
 
     public boolean affordable() {

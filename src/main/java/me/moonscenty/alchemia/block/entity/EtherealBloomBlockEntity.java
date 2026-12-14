@@ -1,34 +1,31 @@
 package me.moonscenty.alchemia.block.entity;
 
 import me.moonscenty.alchemia.aura.BiomePaint;
-import me.moonscenty.alchemia.block.taint.Tainted;
 import me.moonscenty.alchemia.registry.ModBlockEntities;
 import me.moonscenty.alchemia.registry.ModSounds;
+import me.moonscenty.alchemia.worldgen.ModBiomes;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Holder;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundSource;
-import net.minecraft.util.Mth;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.level.biome.Biome;
+import net.minecraft.world.level.biome.Biomes;
+import net.minecraft.world.level.levelgen.Heightmap;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
-import net.minecraft.world.phys.Vec3;
 
 public class EtherealBloomBlockEntity extends SyncedBlockEntity {
-    // RESTLESS in passes, SLEEPS in ticks
-    public static final int RESTLESS = 300;
-    public static final int SLEEPS = RESTLESS * 4;
-    public static final int REACH = 8;
     public static final int GROWS = 100;
+    // original TileEtherealBloom: one spot a second, up to seven out and nine away
+    private static final int MENDS_EVERY = 20;
+    private static final int OUT = 8;
+    private static final int REACH_SQUARED = 81;
 
     public int counter;
-    private int rad;
-    private int rad1;
     public int growthCounter = GROWS;
-    private int foundTaint = RESTLESS;
-    private int sleepCounter = SLEEPS;
-    private boolean sleep;
 
     public EtherealBloomBlockEntity(BlockPos pos, BlockState state) {
         super(ModBlockEntities.ETHEREAL_BLOOM.get(), pos, state);
@@ -39,28 +36,18 @@ public class EtherealBloomBlockEntity extends SyncedBlockEntity {
         changed(Block.UPDATE_ALL);
     }
 
-    private void wake() {
-        foundTaint = RESTLESS;
-        sleepCounter = SLEEPS;
-        sleep = false;
-    }
-
     public static void tick(Level level, BlockPos pos, BlockState state, EtherealBloomBlockEntity bloom) {
         if (bloom.counter == 0) {
             bloom.counter = level.random.nextInt(100);
-            bloom.rad = bloom.counter;
         }
         bloom.counter++;
-        if (bloom.foundTaint == 0) {
-            bloom.sleepCounter--;
-            bloom.sleep = bloom.sleepCounter != 0;
-            if (!bloom.sleep) {
-                bloom.counter = 0;
-                bloom.sleepCounter = SLEEPS;
+        if (level instanceof ServerLevel served && bloom.counter % MENDS_EVERY == 0) {
+            int x = served.random.nextInt(OUT) - served.random.nextInt(OUT);
+            int z = served.random.nextInt(OUT) - served.random.nextInt(OUT);
+            if (x * x + z * z <= REACH_SQUARED) {
+                BlockPos column = pos.offset(x, 0, z);
+                mend(served, served.getHeightmapPos(Heightmap.Types.MOTION_BLOCKING, column).below());
             }
-        }
-        if (level instanceof ServerLevel served && bloom.counter % 20 == 0 && !bloom.sleep) {
-            bloom.sweep(served, pos);
         }
         if (level.isClientSide && bloom.growthCounter == 0) {
             level.playLocalSound(pos.getX() + 0.5, pos.getY() + 0.5, pos.getZ() + 0.5, ModSounds.ROOTS.get(),
@@ -69,52 +56,20 @@ public class EtherealBloomBlockEntity extends SyncedBlockEntity {
         bloom.growthCounter++;
     }
 
-    private void sweep(ServerLevel level, BlockPos pos) {
-        rad = (int) (rad + 5.0 + Math.sqrt(1 + rad1) * 5.0 + level.random.nextInt(5));
-        if (rad > 360) {
-            rad -= 360;
-            rad1 = rad1 + 5 + level.random.nextInt(5);
-            if (rad1 > 87) {
-                rad1 -= 87;
-            }
+    // original: only tainted, eerie and magical land goes back to what it was made as; tainted land becomes plains
+    public static boolean mend(ServerLevel level, BlockPos at) {
+        if (!level.hasChunkAt(at)) {
+            return false;
         }
-        Vec3 source = Vec3.atCenterOf(pos);
-        boolean found = false;
-        for (int q = 1; q < REACH; q++) {
-            Vec3 out = new Vec3(q, 0.0, 0.0).zRot(rad1 * Mth.DEG_TO_RAD).yRot(rad * Mth.DEG_TO_RAD);
-            if (clear(level, ground(level, source.add(out))) | clear(level, ground(level, source.subtract(out)))) {
-                found = true;
-            }
-            if (found) {
-                wake();
-                break;
-            }
+        Holder<Biome> now = BiomePaint.at(level, at);
+        if (!now.is(ModBiomes.TAINTED_LAND) && !now.is(ModBiomes.EERIE) && !now.is(ModBiomes.MAGICAL_FOREST)) {
+            return false;
         }
-        if (foundTaint > 0 && !found) {
-            foundTaint--;
+        Holder<Biome> made = BiomePaint.generated(level, at);
+        if (made.is(ModBiomes.TAINTED_LAND)) {
+            made = BiomePaint.named(level, Biomes.PLAINS).orElse(made);
         }
-    }
-
-    private static BlockPos ground(Level level, Vec3 at) {
-        BlockPos pos = BlockPos.containing(at);
-        while (level.isEmptyBlock(pos) && pos.getY() > level.getMinBuildHeight()) {
-            pos = pos.below();
-        }
-        return pos;
-    }
-
-    public static boolean clear(ServerLevel level, BlockPos at) {
-        boolean cleared = false;
-        var made = BiomePaint.generated(level, at);
-        if (level.hasChunkAt(at) && !BiomePaint.isAlready(level, at, made)) {
-            cleared = BiomePaint.paint(level, at, made);
-        }
-        BlockState there = level.getBlockState(at);
-        if (there.getBlock() instanceof Tainted tainted) {
-            tainted.die(level, at, there);
-            cleared = true;
-        }
-        return cleared;
+        return BiomePaint.paint(level, at, made);
     }
 
     @Override

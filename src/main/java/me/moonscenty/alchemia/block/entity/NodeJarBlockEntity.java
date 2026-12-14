@@ -22,7 +22,6 @@ public class NodeJarBlockEntity extends SyncedBlockEntity {
     @Nullable
     private JarredNode node;
     // client only: when the jar finishes shrinking around the node
-    public long animate;
 
     public NodeJarBlockEntity(BlockPos pos, BlockState state) {
         super(ModBlockEntities.NODE_JAR.get(), pos, state);
@@ -46,7 +45,6 @@ public class NodeJarBlockEntity extends SyncedBlockEntity {
             for (BlockPos around : BlockPos.betweenClosed(worldPosition.offset(-1, -1, -1), worldPosition.offset(1, 2, 1))) {
                 BlockSparkles.at(level, around, BlockSparkles.ANY_COLOUR, 5);
             }
-            animate = System.currentTimeMillis() + 1000L;
         }
         return true;
     }

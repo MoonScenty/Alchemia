@@ -48,6 +48,17 @@ public class BrainJarBlock extends BaseEntityBlock {
         return RenderShape.MODEL;
     }
 
+    // original BlockJar.breakBlock: the stored experience spills out as orbs
+    @Override
+    protected void onRemove(BlockState state, Level level, BlockPos pos, BlockState replacement, boolean moving) {
+        if (!state.is(replacement.getBlock()) && level instanceof net.minecraft.server.level.ServerLevel served
+                && level.getBlockEntity(pos) instanceof BrainJarBlockEntity jar && jar.xp() > 0) {
+            net.minecraft.world.entity.ExperienceOrb.award(served, net.minecraft.world.phys.Vec3.atLowerCornerOf(pos),
+                    jar.xp());
+        }
+        super.onRemove(state, level, pos, replacement, moving);
+    }
+
     @Override
     public BlockEntity newBlockEntity(BlockPos pos, BlockState state) {
         return new BrainJarBlockEntity(pos, state);

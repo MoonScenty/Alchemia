@@ -154,8 +154,7 @@ public class ModBlocks {
                     .mapColor(MapColor.NONE)
                     .strength(0.3F, 12.0F)
                     .sound(jarSound())
-                    .noOcclusion()),
-            me.moonscenty.alchemia.item.BrainJarItem::new);
+                    .noOcclusion()));
 
     public static final DeferredBlock<JarBlock> JAR = register("jar",
             () -> new JarBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.GLASS)

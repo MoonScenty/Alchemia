@@ -4,8 +4,6 @@ import com.mojang.serialization.MapCodec;
 
 import me.moonscenty.alchemia.block.entity.ArcaneWorkbenchBlockEntity;
 import net.minecraft.core.BlockPos;
-import net.minecraft.sounds.SoundEvents;
-import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
@@ -45,7 +43,6 @@ public class ArcaneWorkbenchBlock extends BaseEntityBlock {
         }
         if (!level.isClientSide) {
             player.openMenu(bench);
-            level.playSound(null, pos, SoundEvents.WOOL_PLACE, SoundSource.BLOCKS, 0.7F, 1.0F);
         }
         return InteractionResult.sidedSuccess(level.isClientSide);
     }

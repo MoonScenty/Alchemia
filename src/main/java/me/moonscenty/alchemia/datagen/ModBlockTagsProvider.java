@@ -81,9 +81,8 @@ public class ModBlockTagsProvider extends BlockTagsProvider {
                 .addTag(net.minecraft.tags.BlockTags.MINEABLE_WITH_SHOVEL)
                 .addTag(ModTags.Blocks.TAINT);
         ModBlocks.TALLOW_CANDLES.values().forEach(candle -> tag(ModTags.Blocks.STABILISES_INFUSION).add(candle.get()));
-        // original IInfusionStabiliser: candles, skulls and crystals
+        // original IInfusionStabiliser: tallow candles, skulls and crystals
         tag(ModTags.Blocks.STABILISES_INFUSION)
-                .addTag(BlockTags.CANDLES)
                 .addTag(ModTags.Blocks.CRYSTALS)
                 .add(Blocks.SKELETON_SKULL, Blocks.SKELETON_WALL_SKULL,
                         Blocks.WITHER_SKELETON_SKULL, Blocks.WITHER_SKELETON_WALL_SKULL,

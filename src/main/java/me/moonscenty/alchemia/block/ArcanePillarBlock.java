@@ -46,6 +46,12 @@ public class ArcanePillarBlock extends Block {
     @Override
     protected void onRemove(BlockState state, Level level, BlockPos pos, BlockState replacement, boolean moving) {
         if (!state.is(replacement.getBlock())) {
+            // original onNeighborBlockChange: the other half comes down with it
+            BlockPos other = state.getValue(TOP) ? pos.below() : pos.above();
+            BlockState there = level.getBlockState(other);
+            if (there.is(this) && there.getValue(TOP) != state.getValue(TOP)) {
+                level.destroyBlock(other, true);
+            }
             for (Vec3i where : MATRICES) {
                 if (level.getBlockEntity(pos.offset(where)) instanceof InfusionMatrixBlockEntity matrix
                         && matrix.awake()) {

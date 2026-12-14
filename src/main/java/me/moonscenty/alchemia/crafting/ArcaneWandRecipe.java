@@ -74,6 +74,14 @@ public class ArcaneWandRecipe extends UnitArcaneRecipe {
                 me.moonscenty.alchemia.registry.ModWandParts.GREATWOOD.get());
     }
 
+    // original checkMatch: the cap's and the rod's research must be known
+    @Override
+    public java.util.List<ResourceLocation> research(CraftingInput input) {
+        ItemStack made = assembled(input);
+        return made == null ? java.util.List.of()
+                : WandParts.research(WandParts.rodOf(input.getItem(ROD)), WandParts.capOf(input.getItem(LOWER_CAP)));
+    }
+
     @Override
     public Optional<ResourceLocation> research() {
         return Optional.empty();

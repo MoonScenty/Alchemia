@@ -60,7 +60,7 @@ TC4(1.7.10-4.2.3.5) 원본 코드와 우리 코드를 일곱 갈래로 나눠 �
 1~9번에서 남은 것(2026-12-15에 다시 묶음):
 
 ~~12. **연금 장치**: Alchemical Furnace를 TC4대로(이름·id, 녹이기 100%, Alembic 간격·5칸, 네 옆면 그림·불꽃), Crucible(Nitor 열원, Bellows 가속, TC4에 없는 손 넣기·양동이·비 걷기, 상 없는 것 튕겨 내기), Arcane Alembic(안내 말·두드림, 막힌 면·지팡이 돌리기, 라벨 드롭), Essentia Mirror(내주기만, 불안정 없음, Reservoir·Mirror도 찾기), Warded Jar 액체 높이·라벨, Essentia Tube `pipe_*` 그림, Infernal Furnace Nozzle, Liquid Death 유한 유체.~~ (2026-12-15 끝)
-13. **주입·마법 장치**: Runic Matrix·Infusion Pillar(값 25, 모서리 돌, 남는 기둥과 짝 부수기, 주입 중 폭발, 뒤틀림 사고 1~5, candles 태그), Ethereal Bloom TC4 동작, Node in a Jar 애니메이션·몸체, Lamp of Growth 대상 처리·입자, Brain in a Jar 경험치 쏟기, Arcane Bore Base 여섯 면, Arcane Spa 아랫면, Research Table 리본 색, Arcane Worktable 소리, 완드 조립 때 마개·막대 연구 확인.
+~~13. **주입·마법 장치**: Runic Matrix·Infusion Pillar(값 25, 모서리 돌, 남는 기둥과 짝 부수기, 주입 중 폭발, 뒤틀림 사고 1~5, candles 태그), Ethereal Bloom TC4 동작, Node in a Jar 애니메이션·몸체, Lamp of Growth 대상 처리·입자, Brain in a Jar 경험치 쏟기, Arcane Bore Base 여섯 면, Arcane Spa 아랫면, Research Table 리본 색, Arcane Worktable 소리, 완드 조립 때 마개·막대 연구 확인.~~ (2026-12-15 끝)
 14. **아이템·엔티티 동작**: Wand 툴팁, Research Notes 툴팁, Phial·Ethereal Essence·Crystallized Essence 이름·툴팁, Eldritch Eye, Boots of the Traveller, Excavation Enlarge 비용, Primal 구슬 흔들림, Frost Shard, Orb of Primal Energy, Following Item 벽 뚫기, Magic Item·PermanentItem, Runic Shielding 충전·HUD, Runed Stone 아이템·상, Thaumonomicon Cheat Sheet, Eldritch Obelisk Placer, Thaumometer 끊기·`cameraticks`. 우리만 있는 `scan`·`poof` 소리와 ScanHintOverlay는 걷어낼지 먼저 묻는다.
 15. **월드 생성**: Mound, Eldritch Ring과 미로 연동, Key Room 수호자, Big Magic Tree 잎, Silverwood 묘목 나무·둘레 Vishroom, End 노드, Eldritch 바이옴 사전 갈래, Hilltop Stones·Totem·Wizard Tower·Banker Home 배치 제약, 월드 생성 설정. 우리만 있는 Passage Room은 걷어낼지 먼저 묻는다.
 16. **체계·설정**: 상 값(Charged Creeper, 플레이어 스캔, 재료 유도의 보너스), 제작 뒤틀림(Primal Staff 막대 태그, Thaumatorium), 명령어 구조, Config 옵션.
@@ -267,14 +267,14 @@ Advanced Alchemical Furnace(+nozzle), Alchemical Centrifuge, Essentia Reservoir,
 
 #### 비전·비스·주입·탁자
 
-**Arcane Worktable**(TileArcaneWorkbench, blockTable 15) — 동작 다름(그림은 고침)
+~~**Arcane Worktable**(TileArcaneWorkbench, blockTable 15)~~ — 고침(2026-12-15): 열 때 내던 양털 소리를 지웠다. 옛 설명: 동작 다름(그림은 고침)
 - ~~몸체가 보이지 않는다.~~ 고침(2026-12-14): `ModelArcaneWorkbench`에 `worktable.png`를 입혀 그리고, 아이템은 90° 돌린다. 옛 설명: TC4는 `ModelArcaneWorkbench`에 `worktable.png`를 입혀 그린다(TileArcaneWorkbenchRenderer:23). 우리 `block/arcane_workbench`는 `withoutFour`에 있다(LegacyAssets.java:789). `worktable.png`는 매핑조차 없고, 렌더러는 완드만 그린다.
 - ~~완드 위치가 다르다: TC4 (0.65, 1.0625, 0.25), 우리 (0.55, 1.0625, 0.2)(ArcaneWorkbenchRenderer.java:18-20).~~ 고침(2026-12-14): TC4 값으로 바꿨다.
 - 우리는 열 때 바닐라 양털 소리를 낸다(ArcaneWorkbenchBlock.java:48). TC4는 소리가 없다.
 - ~~TC4는 지팡이로도 Table을 작업대로 바꾼다(BlockTable.java:282-287). 우리는 지팡이면 바꾸지 않는다(WoodenTableBlock.java:29).~~ 고침(2026-12-14): 지팡이로도 바뀌고, 지팡이만 작업대에 들어가지 않는다.
 - 크기 중간 — 문서 기록 있음(몸체만, 2단계). 완드 위치·소리·지팡이는 기록 없음.
 
-~~**Research Table**(TileResearchTable, blockTable 2~13)~~ — 고침(2026-12-14): Table 둘을 붙여 놓고 Scribing Tools로 쳐야 두 칸 탁자가 된다. 연구 탁자 아이템은 없고 부수면 Table이 나오며, 짝이 사라지면 Table로 돌아간다. 어느 칸이든 늘 화면을 연다. 몸체는 `ModelResearchTable`, 깃펜·잉크병·양피지 여섯 장을 TC4 렌더러대로 그린다. 남은 것: 노트 색 리본은 늘 회색(0x999999)이고, 아이템이 없어져 데이터 맵의 Research Table 상(Mind 4)이 쓰이지 않는다. 옛 설명: 동작 다름(+그림 다름)
+~~**Research Table**(TileResearchTable, blockTable 2~13)~~ — 고침(2026-12-14): Table 둘을 붙여 놓고 Scribing Tools로 쳐야 두 칸 탁자가 된다. 연구 탁자 아이템은 없고 부수면 Table이 나오며, 짝이 사라지면 Table로 돌아간다. 어느 칸이든 늘 화면을 연다. 몸체는 `ModelResearchTable`, 깃펜·잉크병·양피지 여섯 장을 TC4 렌더러대로 그린다. 고침(2026-12-15): 리본은 노트 연구의 가장 많은 상 색이고, 노트가 없거나 연구를 못 찾을 때만 회색이다. 남은 것: 아이템이 없어져 데이터 맵의 Research Table 상(Mind 4)이 쓰이지 않는다. 옛 설명: 동작 다름(+그림 다름)
 - TC4는 Table 두 개를 붙여 놓고 Scribing Tools로 쳐야 두 칸짜리 탁자가 된다(ItemInkwell.java:44-59). 우리는 Table 하나로 한 칸짜리가 된다(WoodenTableBlock.java:35-39).
 - TC4는 부수면 Table이 나오고, 연구 탁자 아이템이 따로 없다(BlockTable.java:100-107). 우리에게는 `research_table` 아이템이 있고 부수면 그것이 나온다.
 - 우리는 우클릭으로 도구·노트를 바로 꽂고 `BOOK_PUT`·`BOOK_PAGE_TURN` 소리를 낸다(ResearchTableBlock.java:114, 129). TC4는 늘 화면을 연다. 몸체(`restable.png`, ModelResearchTable)도 그리지 않는다.
@@ -285,7 +285,7 @@ Advanced Alchemical Furnace(+nozzle), Alchemical Centrifuge, Essentia Reservoir,
 - 경도가 우리 2.0, TC4 2.5다.
 - 크기 중간 — 문서 기록 있음(모양만). 방향·경도는 기록 없음.
 
-**Runic Matrix + Infusion Pillar**(TileInfusionMatrix, TileInfusionPillar, blockStoneDevice 2, 3/4) — 동작 다름
+~~**Runic Matrix + Infusion Pillar**(TileInfusionMatrix, TileInfusionPillar, blockStoneDevice 2, 3/4)~~ — 고침(2026-12-15): 값은 원초 상마다 25, 모서리는 아래 Bricks·위 Arcane Stone만 받는다. 기둥은 제단이 잠들어도 남고, 기둥이 서 있으면 지팡이로 값 없이 다시 깨운다. 한 칸을 부수면 짝 칸도 부서져 Bricks/Block을 떨군다. 주입 중 행렬을 부수면 2.0 폭발이 난다. 일시 뒤틀림 사고는 1~5, 안정화 태그에서 `#minecraft:candles`를 뺐다. 옛 설명: 동작 다름
 - 제단을 세우는 값이 우리는 원초 상마다 75다(InfusionMatrixBlockEntity.java:256). TC4는 25다(WandManager.java:139-145).
 - TC4 모서리 돌은 위 칸이 Arcane Stone Block, 아래 칸이 Arcane Stone Bricks여야 한다(WandManager.java:162-168). 우리는 여덟 칸 모두 `arcane_stone`을 받는다.
 - TC4 기둥은 무너지지 않고 남으며, 하나를 부수면 짝 칸도 부서지고 Bricks/Block을 떨군다(BlockStoneDevice.java:229, 314-322). 우리는 제단이 잠들면 기둥이 돌로 돌아간다. TC4는 주입 중에 행렬을 부수면 2.0 폭발이 나는데(:291) 우리는 실패 처리만 한다(InfusionMatrixBlock.java:142).
@@ -310,11 +310,11 @@ Advanced Alchemical Furnace(+nozzle), Alchemical Centrifuge, Essentia Reservoir,
 - 다시 불러올 때 밀린 재생을 TC4의 75 ms 대신 게임 시간으로 센다. 나머지 동작·그림은 TC4대로다.
 - 크기 작음 — 문서 기록 있음.
 
-~~**Node in a Jar**(TileJarNode, blockJar 2)~~ — 고침(2026-12-14): 빛 11. 남은 것: 아래 애니메이션·몸체. 옛 설명: 동작 다름
+~~**Node in a Jar**(TileJarNode, blockJar 2)~~ — 고침(2026-12-14): 빛 11. 고침(2026-12-15): 몸체는 12번 묶음에서 Warded Jar와 같은 `jar` 모델로 맞췄다. 애니메이션은 TC4 렌더러가 크기만 바꾸고 그 안에서 아무것도 그리지 않아 보이지 않으므로, 쓰이지 않던 `animate` 필드를 지웠다. 옛 설명: 동작 다름
 - 빛이 우리 8(ModBlocks.java:148), TC4 11이다(BlockJar.java:324). 병이 줄어드는 애니메이션이 없고, 몸체도 Warded Jar처럼 그려지지 않는다.
 - 크기 작음 — 문서 기록 일부(애니메이션만 있음).
 
-**Brain in a Jar**(TileJarBrain, blockJar 1) — 동작 다름
+~~**Brain in a Jar**(TileJarBrain, blockJar 1)~~ — 고침(2026-12-15): 부수면 모은 경험치를 구슬로 다 쏟고 빈 Brain in a Jar를 떨군다. `STORED_XP` 컴포넌트와 툴팁을 걷어냈다. 옛 설명: 동작 다름
 - TC4는 부수면 모은 경험치를 구슬로 다 쏟고 빈 병을 떨군다(BlockJar.java:166-180). 우리는 경험치를 아이템 컴포넌트 `STORED_XP`에 담아 들고 나온다(BrainJarBlockEntity.java:121-130). 2000·6칸 흡입·비교기·마법 부여 +2는 같다.
 - 크기 작음 — 문서 기록 없음.
 
@@ -353,7 +353,7 @@ Advanced Alchemical Furnace(+nozzle), Alchemical Centrifuge, Essentia Reservoir,
 - 우리는 5틱마다, 블록 빛 11 미만일 때 놓고 시야 검사를 더한다(ArcaneLampBlockEntity.java:18, 20, 41). 레드스톤이 들어오면 꺼지고 놓은 빛을 거둔다(LampBlock.java:74, 96). 이것은 TC5 동작이다.
 - 크기 중간 — 문서 기록 없음(10B는 레드스톤 끄기를 원본 동작으로 적었다).
 
-~~**Lamp of Growth**(TileArcaneLampGrowth, blockMetalDevice 8)~~ — 고침(2026-12-14): 레드스톤 끄기를 걷어냈고 빛은 8/15다. 남은 것: 대상에 `randomTick`을 주고 HAPPY_VILLAGER를 낸다. 옛 설명: 동작 다름
+~~**Lamp of Growth**(TileArcaneLampGrowth, blockMetalDevice 8)~~ — 고침(2026-12-14): 레드스톤 끄기를 걷어냈고 빛은 8/15다. 고침(2026-12-15): 매번 내던 HAPPY_VILLAGER를 걷어내고, 마지막으로 돌본 식물이 바뀌면 초록 반짝이(0x40FF40)를 낸다. 1.7.10 `scheduleBlockUpdate`가 부르던 성장 틱은 지금의 `randomTick`이라 그대로 둔다. 옛 설명: 동작 다름
 - TC4에는 레드스톤 끄기가 없다. 빛은 charges가 있으면 15, 없으면 8이다(BlockMetalDevice.java:821-829). 대상에 `scheduleBlockUpdate`를 주고, 대상이 바뀔 때 초록 `blockSparkle`(0x40FF40)을 낸다(TileArcaneLampGrowth.java:90).
 - 우리는 신호가 있으면 꺼지고, 빛이 0/15다(GrowthLampBlockEntity.java:46). 대상에 `randomTick`을 주고, 매번 HAPPY_VILLAGER 입자를 낸다(:73).
 - 크기 작음 — 문서 기록 없음.
@@ -377,11 +377,11 @@ Advanced Alchemical Furnace(+nozzle), Alchemical Centrifuge, Essentia Reservoir,
 - ~~우리는 높이 15/16의 farmland 모양에 옆면이 `arcane_stone_bricks`이다.~~ 입자는 아직 바닐라 Dust다(`BarrierStoneBlock`). 밀어내기 5틱·0.2·3칸과 100틱마다 Warding Aura를 세우는 것은 같다.
 - 크기 작음 — 문서 기록 없음.
 
-**Arcane Spa**(TileSpa, blockStoneDevice 12) — 그림 다름
+~~**Arcane Spa**(TileSpa, blockStoneDevice 12)~~ — 고침(2026-12-15): 아랫면을 `pedestal_top`으로 바꿨다. 옛 설명: 그림 다름
 - 아랫면이 TC4는 `pedestal_top`이다(BlockStoneDevice.java:136-139). 우리는 `minecraft:block/furnace_top`이다(models/block/spa.json). 동작과 GUI(칸 65,31, 탱크 5000, 40틱, ±2)는 같다.
 - 크기 작음 — 문서 기록 틀림(PORTING_PLAN 23은 스파 면을 "맞음"으로 적었다).
 
-**Arcane Bore Base**(TileArcaneBoreBase, blockWoodenDevice 4) — 동작 다름
+~~**Arcane Bore Base**(TileArcaneBoreBase, blockWoodenDevice 4)~~ — 고침(2026-12-15): 확인해 보니 이미 같다. 여섯 면 모두 이어지고, 주둥이 면만 흡입 0, 나머지는 128이다. 옛 설명: 동작 다름
 - TC4 받침은 여섯 면 모두 관이 붙는다. 주둥이 면만 흡입 0이고, 나머지 면은 128이다(TileArcaneBoreBase.java:100). 우리는 수평 네 면 가운데 주둥이를 뺀 쪽만 닿는다(ArcaneBoreBaseBlockEntity.java:59-61).
 - 크기 작음 — 문서 기록 없음.
 
@@ -389,7 +389,7 @@ Advanced Alchemical Furnace(+nozzle), Alchemical Centrifuge, Essentia Reservoir,
 - TC4는 놓을 때 앞에 바닐라 화로가 있어야만 `onVanillaFurnace`가 켜진다(BlockWoodenDeviceItem.java:49-52). 우리는 앞에 있는 아무 `AbstractFurnaceBlockEntity`나 민다. 훈연기와 용광로도, 나중에 놓은 화로도 포함된다(BellowsBlockEntity.java:37).
 - 크기 작음 — 문서 기록 일부(놓는 방향 차이만 645에 있음).
 
-**Ethereal Bloom**(TileEtherealBloom, blockCustomPlant 4) — TC5 대체물
+~~**Ethereal Bloom**(TileEtherealBloom, blockCustomPlant 4)~~ — 고침(2026-12-15): 20틱마다 반지름 9 안의 무작위 한 기둥을 본다. 그 땅이 Tainted Land·Eerie·Magical Forest일 때만 생성 바이옴으로 되돌리고, 생성 바이옴이 오염 땅이면 Plains로 바꾼다. 오염 블록을 직접 죽이지 않고 잠들지도 않는다. 연구 글도 고쳤다. 옛 설명: TC5 대체물
 - TC4는 20틱마다 9칸 안의 무작위 한 점을 본다. 그 점이 Taint·Eerie·Magical Forest 바이옴일 때만 생성 바이옴으로 되돌리고, 오염 땅은 Plains로 바꾼다(TileEtherealBloom.java:17-45). 오염 블록은 직접 죽이지 않고, 잠들지도 않는다.
 - 우리는 TC5식으로 돌며 기우는 선 양쪽 7칸을 훑는다. 어떤 바이옴이든 되돌리고, 오염 블록을 죽이며, 300번 못 찾으면 잔다(EtherealBloomBlockEntity.java:20, 110, 114).
 - 크기 중간 — 문서 기록 없음(1124는 이것을 원본 동작으로 적었다).
@@ -458,7 +458,7 @@ Alumentum, Thaumium Ingot, Quicksilver, Magic Tallow, Amber, Enchanted Fabric, V
 ~~**Staff 비스 할인** (`ItemWandCasting.getConsumptionModifier`) — TC4에 없음(우리만 있음) — TC4는 셉터에만 −0.1이 있고 지팡이 할인은 없다(`ItemWandCasting.java:254-274`). 우리는 포커스를 쓸 때 지팡이에 −0.1을 더 빼 준다(`item/WandItem.java:154`). TC5에서 남은 것으로 보인다. — 크기 작음 — 문서 기록 없음.~~ 고침(2026-12-14).
 
 ~~**Arcane Workbench 완드 조립 값** (`ArcaneWandRecipe`) — 동작 다름 — TC4는 원시 상마다 마개 값×막대 값을 받는다(예: Gold+Greatwood 9, Thaumium+Silverwood 54, Void+Primal 288; `common/lib/crafting/ArcaneWandRecipe.java:55,98`). 첫 완드는 일반 작업대에서 만든다(`ConfigRecipes.java:3857` WandBasic). 우리 `ArcaneWandRecipe`는 `cost()`가 EMPTY이고 `cost(input)`을 덮어쓰지 않아 공짜다(`crafting/ArcaneWandRecipe.java:58-60`, 주석에 "free on purpose"). — 크기 큼 — 문서 기록 없음.~~ 고침(2026-12-14).
-- 남은 것: TC4는 완드·셉터를 조립할 때 그 마개와 막대의 연구도 마쳤는지 본다(`ArcaneWandRecipe.java:137,144`, `ArcaneSceptreRecipe.java:164,171`). 우리는 레시피 하나의 연구만 본다 — 크기 중간.
+- ~~남은 것: TC4는 완드·셉터를 조립할 때 그 마개와 막대의 연구도 마쳤는지 본다(`ArcaneWandRecipe.java:137,144`, `ArcaneSceptreRecipe.java:164,171`). 우리는 레시피 하나의 연구만 본다 — 크기 중간.~~ 고침(2026-12-15): `cap_*`·`rod_*` 연구를 본다. Iron 마개와 나무 막대는 TC4처럼 처음부터 안다.
 
 ~~**Sceptre 조립 값** (`ArcaneSceptreRecipe`) — 동작 다름 — TC4는 마개×막대×1.5이다(`common/lib/crafting/ArcaneSceptreRecipe.java:63`). 우리는 ×10이다(`crafting/ArcaneSceptreRecipe.java:33,53`). 용량 1.5배와 −10%는 같다. — 크기 중간 — 문서 기록 없음.~~ 고침(2026-12-14).
 

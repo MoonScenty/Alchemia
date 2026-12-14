@@ -42,12 +42,15 @@ public class VoidJarBloomAlumentumTests {
     }
 
     @GameTest(template = TEMPLATE)
-    public static void theBloomKillsTaintWhereItsLightFalls(GameTestHelper helper) {
-        BlockPos soil = new BlockPos(3, 1, 3);
-        helper.setBlock(soil, ModBlocks.TAINT_SOIL.get());
-        helper.assertTrue(EtherealBloomBlockEntity.clear(helper.getLevel(), helper.absolutePos(soil)),
-                "it cleared something");
-        helper.assertBlockNotPresent(ModBlocks.TAINT_SOIL.get(), soil);
+    public static void theBloomMendsTaintedLand(GameTestHelper helper) {
+        BlockPos soil = helper.absolutePos(new BlockPos(3, 1, 3));
+        var level = helper.getLevel();
+        helper.assertFalse(EtherealBloomBlockEntity.mend(level, soil), "ordinary land is left alone");
+        me.moonscenty.alchemia.aura.BiomePaint.named(level, me.moonscenty.alchemia.worldgen.ModBiomes.TAINTED_LAND)
+                .ifPresent(tainted -> me.moonscenty.alchemia.aura.BiomePaint.paint(level, soil, tainted, false));
+        helper.assertTrue(EtherealBloomBlockEntity.mend(level, soil), "tainted land is mended");
+        helper.assertFalse(me.moonscenty.alchemia.aura.BiomePaint.at(level, soil)
+                .is(me.moonscenty.alchemia.worldgen.ModBiomes.TAINTED_LAND), "and is tainted no more");
 
         BlockPos bloom = new BlockPos(6, 2, 6);
         helper.setBlock(bloom.below(), Blocks.STONE);

@@ -91,6 +91,13 @@ public class ArcaneSceptreRecipe extends UnitArcaneRecipe {
                 Ingredient.of(net.minecraft.world.item.Items.STICK), cap, cap, Ingredient.EMPTY, Ingredient.EMPTY);
     }
 
+    // original checkMatch: the cap's and the rod's research must be known
+    @Override
+    public java.util.List<ResourceLocation> research(CraftingInput input) {
+        Parts parts = parts(input);
+        return parts == null ? java.util.List.of() : WandParts.research(parts.rod(), parts.cap());
+    }
+
     @Override
     public Optional<ResourceLocation> research() {
         return Optional.of(Alchemia.id("sceptre"));

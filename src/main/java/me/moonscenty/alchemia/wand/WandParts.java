@@ -20,6 +20,17 @@ public final class WandParts {
     private WandParts() {
     }
 
+    // original WandCap/WandRod.getResearch; CAP_iron and ROD_wood unlock on their own
+    public static java.util.List<net.minecraft.resources.ResourceLocation> research(Holder<WandRod> rod,
+            Holder<WandCap> cap) {
+        java.util.List<net.minecraft.resources.ResourceLocation> out = new java.util.ArrayList<>();
+        cap.unwrapKey().map(key -> key.location().getPath()).filter(path -> !path.equals("iron"))
+                .ifPresent(path -> out.add(me.moonscenty.alchemia.Alchemia.id("cap_" + path)));
+        rod.unwrapKey().map(key -> key.location().getPath()).filter(path -> !path.equals("wood"))
+                .ifPresent(path -> out.add(me.moonscenty.alchemia.Alchemia.id("rod_" + path)));
+        return out;
+    }
+
     public static Holder<WandRod> rodOf(ItemStack stack) {
         return rodItems().get(stack.getItem());
     }

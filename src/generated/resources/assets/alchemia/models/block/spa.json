@@ -1,7 +1,7 @@
 {
   "parent": "minecraft:block/cube",
   "textures": {
-    "down": "minecraft:block/furnace_top",
+    "down": "alchemia:block/legacy/pedestal_top",
     "east": "alchemia:block/legacy/spa_side",
     "north": "alchemia:block/legacy/spa_side",
     "particle": "alchemia:block/legacy/spa_side",

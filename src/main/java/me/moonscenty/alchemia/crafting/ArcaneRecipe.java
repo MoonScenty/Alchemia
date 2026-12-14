@@ -18,6 +18,11 @@ public interface ArcaneRecipe extends Recipe<CraftingInput> {
 
     Optional<ResourceLocation> research();
 
+    // research the particular grid needs on top of research()
+    default java.util.List<ResourceLocation> research(CraftingInput input) {
+        return java.util.List.of();
+    }
+
     @Override
     default RecipeType<?> getType() {
         return ModRecipes.ARCANE.get();

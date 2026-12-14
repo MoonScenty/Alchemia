@@ -113,6 +113,7 @@ public class InfusionTests {
 
         helper.assertValueEqual(matrix.wake(player, wand()), InfusionMatrixBlockEntity.Woken.STARTED,
                 "and the touch after that starts the working");
+        quiet(helper);
         helper.succeed();
     }
 
@@ -124,8 +125,11 @@ public class InfusionTests {
 
         run(helper, matrix, 2);
         helper.assertTrue(!matrix.awake(), "the altar went back to sleep");
-        helper.assertBlockPresent(ModBlocks.ARCANE_STONE_BRICKS.block().get(), MATRIX.offset(-1, -2, -1));
-        helper.assertBlockPresent(ModBlocks.ARCANE_STONE.get(), MATRIX.offset(-1, -1, -1));
+        helper.assertBlockPresent(Blocks.AIR, MATRIX.offset(1, -1, 1));
+        helper.assertItemEntityPresent(ModBlocks.ARCANE_STONE.get().asItem(), MATRIX.offset(1, -1, 1), 2.0);
+        helper.assertBlockPresent(ModBlocks.ARCANE_PILLAR.get(), MATRIX.offset(-1, -2, -1));
+        helper.assertBlockPresent(ModBlocks.ARCANE_PILLAR.get(), MATRIX.offset(-1, -1, -1));
+        quiet(helper);
         helper.succeed();
     }
 
@@ -137,6 +141,7 @@ public class InfusionTests {
         helper.assertValueEqual(matrix.wake(scholar(helper), wand()), InfusionMatrixBlockEntity.Woken.UNBUILT,
                 "three corners is not an altar");
         helper.assertTrue(!matrix.awake(), "so it stayed asleep");
+        quiet(helper);
         helper.succeed();
     }
 
@@ -162,6 +167,7 @@ public class InfusionTests {
         helper.assertValueEqual(matrix.wake(scholar(helper), full), InfusionMatrixBlockEntity.Woken.WOKEN, "woken");
         helper.assertTrue(before - holder.held(full, ModAspects.FIRE) >= 20,
                 "and it cost the wand about 25 fire, less the cap's discount");
+        quiet(helper);
         helper.succeed();
     }
 
@@ -178,10 +184,13 @@ public class InfusionTests {
         helper.assertTrue(!matrix.awake(), "the stones went back to sleep");
         helper.assertTrue(matrix.busy(), "but the working only halted, as in the original");
 
-        helper.setBlock(MATRIX.offset(-1, -2, 1), ModBlocks.ARCANE_STONE_BRICKS.block().get());
+        helper.setBlock(MATRIX.offset(-1, -2, 1), ModBlocks.ARCANE_PILLAR.get().defaultBlockState());
+        helper.setBlock(MATRIX.offset(-1, -1, 1), ModBlocks.ARCANE_PILLAR.get().defaultBlockState()
+                .setValue(me.moonscenty.alchemia.block.ArcanePillarBlock.TOP, true));
         helper.assertValueEqual(matrix.wake(player, wand()), InfusionMatrixBlockEntity.Woken.WOKEN,
-                "forming the altar again");
+                "standing pillars again wake it");
         helper.assertTrue(matrix.busy(), "picks the working up where it stopped");
+        quiet(helper);
         helper.succeed();
     }
 
@@ -195,6 +204,7 @@ public class InfusionTests {
         helper.setBlock(MATRIX.offset(-4, -2, -1), Blocks.SKELETON_SKULL);
         helper.assertValueEqual(matrix.symmetry(helper.getLevel()), 2,
                 "three less two tenths is two, as the original truncates the sum");
+        quiet(helper);
         helper.succeed();
     }
 
@@ -208,6 +218,7 @@ public class InfusionTests {
 
         stand(helper, MATRIX.offset(0, -2, -3), new ItemStack(Items.IRON_INGOT));
         helper.assertValueEqual(matrix.symmetry(helper.getLevel()), 0, "and its opposite number settles it again");
+        quiet(helper);
         helper.succeed();
     }
 
@@ -225,6 +236,7 @@ public class InfusionTests {
         helper.setBlock(MATRIX.offset(0, -2, 5), Blocks.SKELETON_SKULL);
         helper.assertValueEqual(matrix.symmetry(helper.getLevel()), -1,
                 "and one on its own puts a little back on");
+        quiet(helper);
         helper.succeed();
     }
 
@@ -243,6 +255,7 @@ public class InfusionTests {
         matrix.start(player);
         helper.assertTrue(matrix.busy(), "an empty pedestal is not an ingredient");
         helper.assertTrue(matrix.instability() > 3, "but it is a lopsided ring, and the working knows it");
+        quiet(helper);
         helper.succeed();
     }
 
@@ -255,6 +268,7 @@ public class InfusionTests {
 
         var found = InfusionMatrixBlockEntity.around(helper.getLevel(), helper.absolutePos(MATRIX));
         helper.assertValueEqual(found.size(), 2, "two columns, however many pedestals are stacked in one");
+        quiet(helper);
         helper.succeed();
     }
 
@@ -277,6 +291,7 @@ public class InfusionTests {
         run(helper, matrix, 2);
         helper.assertValueEqual(matrix.owed().total(), before.total(),
                 "the jars put back are not sought until ten seconds have passed");
+        quiet(helper);
         helper.succeed();
     }
 
@@ -288,6 +303,7 @@ public class InfusionTests {
         helper.assertTrue(matrix.start(player), "the working was laid out right");
         helper.assertTrue(matrix.busy(), "so it started");
         helper.assertTrue(!matrix.owed().isEmpty(), "and it owes for it");
+        quiet(helper);
         helper.succeed();
     }
 
@@ -298,6 +314,7 @@ public class InfusionTests {
         helper.assertTrue(!matrix.start(helper.makeMockPlayer(GameType.SURVIVAL)),
                 "nobody makes a rod by accident");
         helper.assertTrue(!matrix.busy(), "and nothing started");
+        quiet(helper);
         helper.succeed();
     }
 
@@ -320,6 +337,7 @@ public class InfusionTests {
         ArcanePedestalBlockEntity ring = (ArcanePedestalBlockEntity) helper.getLevel()
                 .getBlockEntity(helper.absolutePos(MATRIX.offset(2, -2, 0)));
         helper.assertTrue(ring.held().isEmpty(), "the ring was eaten");
+        quiet(helper);
         helper.succeed();
     }
 
@@ -333,6 +351,7 @@ public class InfusionTests {
 
         run(helper, matrix, 1);
         helper.assertTrue(!matrix.busy(), "with nothing to work on there is no working");
+        quiet(helper);
         helper.succeed();
     }
 
@@ -367,6 +386,7 @@ public class InfusionTests {
                 (ArcanePedestalBlockEntity) helper.getLevel().getBlockEntity(helper.absolutePos(MATRIX.below(2)));
         helper.assertTrue(under.held().is(ModItems.WAND_CAPS.get("thaumium").get()),
                 "and what is left on the pedestal is the finished cap, not the casting: " + under.held());
+        quiet(helper);
         helper.succeed();
     }
 
@@ -387,6 +407,7 @@ public class InfusionTests {
                 (ArcanePedestalBlockEntity) helper.getLevel().getBlockEntity(helper.absolutePos(MATRIX.below(2)));
         helper.assertTrue(under.held().is(Items.OBSIDIAN), "nothing was made without the ring");
         helper.assertTrue(matrix.busy(), "and the work is still waiting on it");
+        quiet(helper);
         helper.succeed();
     }
 
@@ -399,6 +420,7 @@ public class InfusionTests {
         stand(helper, MATRIX.below(2), new ItemStack(Items.STONE));
         run(helper, matrix, 1);
         helper.assertTrue(!matrix.busy(), "a different thing is not the working's to finish");
+        quiet(helper);
         helper.succeed();
     }
 
@@ -422,6 +444,7 @@ public class InfusionTests {
                 "a third of the table's least cost");
         helper.assertValueEqual(recipe.experienceFor(lucky, helper.getLevel().registryAccess()), 10,
                 "again for each level held");
+        quiet(helper);
         helper.succeed();
     }
 
@@ -448,6 +471,18 @@ public class InfusionTests {
         ItemStack made = recipe.assemble(new InfusionInput(plain, ring), helper.getLevel().registryAccess());
         helper.assertValueEqual(made.getEnchantments().getLevel(enchantments
                 .getHolderOrThrow(net.minecraft.world.item.enchantment.Enchantments.FORTUNE)), 1, "one level on");
+        quiet(helper);
         helper.succeed();
+    }
+
+    // the space is cleared after a test; a matrix still working would blow up beside the next one
+    private static void quiet(GameTestHelper helper) {
+        if (helper.getLevel().getBlockEntity(helper.absolutePos(MATRIX)) instanceof InfusionMatrixBlockEntity matrix
+                && matrix.busy()) {
+            var registries = helper.getLevel().registryAccess();
+            net.minecraft.nbt.CompoundTag tag = matrix.saveCustomOnly(registries);
+            tag.remove("working");
+            matrix.loadCustomOnly(tag, registries);
+        }
     }
 }

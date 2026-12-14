@@ -1294,8 +1294,8 @@ public abstract class ModLanguageProvider extends LanguageProvider {
                  "Used against any surface, it sounds out the stone behind it. For a few moments the ores, water and lava nearby show themselves, to you alone. Each tap wears the pick a little, so it is best spent where you mean to dig.",
                  "어떤 면에 대고 쓰면 그 너머의 돌을 짚어 본다. 잠시 동안 가까운 광석과 물과 용암이 드러나며, 그것은 쓴 사람에게만 보인다. 두드릴 때마다 곡괭이가 조금씩 닳으니, 파 들어갈 곳에서 쓰는 것이 좋다."},
                 {"ethereal_bloom", "2",
-                 "The bloom purifies only the land its light falls on, out to about eight blocks around it. To win back a wide stretch of ground, plant several.",
-                 "꽃은 빛이 닿는 땅만, 둘레 약 8칸까지만 정화한다. 넓은 땅을 되찾으려면 여러 송이를 심어야 한다."},
+                 "Once a second the bloom mends one spot of tainted, eerie or magical land somewhere within about eight blocks of it, giving it back to whatever it was before; what was tainted from the start turns to plains. To win back a wide stretch of ground, plant several.",
+                 "꽃은 1초마다 둘레 약 8칸 안에서 오염되었거나 으스스하거나 마법에 물든 땅 한 곳을 골라 원래 모습으로 되돌린다. 처음부터 오염된 땅이었다면 평원이 된다. 넓은 땅을 되찾으려면 여러 송이를 심어야 한다."},
                 {"pech", "2",
                  "They like precious things best of all. Feed that greed, giving a pech something it truly values, and it may decide to be your friend; a friendly pech will trade from the curious things it carries. Such friendships rarely last. Sooner or later it tires of trading, and any harm done to its kind ends the friendship at once.",
                  "그중에서도 귀한 것을 가장 좋아한다. 그 탐욕을 채워 페치가 정말 아끼는 것을 건네면, 친구가 되어 주기도 한다. 친해진 페치는 지니고 다니던 진기한 물건으로 거래에 응한다. 그런 우정은 오래가지 않는다. 언젠가는 거래에 싫증을 내고, 제 동족에게 해를 끼치면 그 자리에서 끝난다."},
@@ -1867,7 +1867,6 @@ public abstract class ModLanguageProvider extends LanguageProvider {
         addBlock(ModBlocks.ADVANCED_ALCHEMICAL_FURNACE, pick("Advanced Alchemical Furnace", "고급 연금술 화로"));
         add("block.alchemia.thaumatorium", pick("Thaumatorium", "타우마토리움"));
         add("block.alchemia.brain_jar", pick("Brain in a Jar", "단지 속 두뇌"));
-        add("block.alchemia.brain_jar.xp", pick("%s xp", "경험치 %s"));
         add("block.alchemia.mnemonic_matrix", pick("Mnemonic Matrix", "기억 행렬"));
         add("block.alchemia.crystallizer", pick("Essentia Crystallizer", "에센시아 결정화기"));
         add("block.alchemia.levitator", pick("Arcane Levitator", "비전 부양기"));

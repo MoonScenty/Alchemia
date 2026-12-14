@@ -401,7 +401,7 @@ public class ModBlockStateProvider extends BlockStateProvider {
     }
 
     private void spa() {
-        simpleBlock(ModBlocks.SPA.get(), models().cube("spa", mcLoc("block/furnace_top"),
+        simpleBlock(ModBlocks.SPA.get(), models().cube("spa", modLoc("block/legacy/pedestal_top"),
                 modLoc("block/legacy/spa_top"), modLoc("block/legacy/spa_side"), modLoc("block/legacy/spa_side"),
                 modLoc("block/legacy/spa_side"), modLoc("block/legacy/spa_side"))
                 .texture("particle", modLoc("block/legacy/spa_side")));

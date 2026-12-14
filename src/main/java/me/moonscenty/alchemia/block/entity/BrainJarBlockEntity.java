@@ -4,11 +4,9 @@ import java.util.Comparator;
 import java.util.List;
 
 import me.moonscenty.alchemia.registry.ModBlockEntities;
-import me.moonscenty.alchemia.registry.ModDataComponents;
 import me.moonscenty.alchemia.registry.ModSounds;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.HolderLookup;
-import net.minecraft.core.component.DataComponentMap;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvents;
@@ -115,25 +113,6 @@ public class BrainJarBlockEntity extends SyncedBlockEntity {
 
     public float turned(float partial) {
         return turnedBefore + Mth.wrapDegrees((turned - turnedBefore) * Mth.RAD_TO_DEG) * Mth.DEG_TO_RAD * partial;
-    }
-
-    @Override
-    protected void applyImplicitComponents(DataComponentInput input) {
-        super.applyImplicitComponents(input);
-        xp = input.getOrDefault(ModDataComponents.STORED_XP.get(), 0);
-    }
-
-    @Override
-    protected void collectImplicitComponents(DataComponentMap.Builder components) {
-        super.collectImplicitComponents(components);
-        if (xp > 0) {
-            components.set(ModDataComponents.STORED_XP.get(), xp);
-        }
-    }
-
-    @Override
-    public void removeComponentsFromTag(CompoundTag tag) {
-        tag.remove("XP");
     }
 
     @Override

@@ -68,6 +68,15 @@ public class StaffTests {
                 iron, ItemStack.EMPTY, ItemStack.EMPTY));
         helper.assertFalse(ArcaneWandRecipe.INSTANCE.matches(plain, helper.getLevel()),
                 "the iron-capped stick is the crafting table's");
+
+        helper.assertValueEqual(ArcaneWandRecipe.INSTANCE.research(greatwood),
+                List.of(Alchemia.id("cap_gold"), Alchemia.id("rod_greatwood")),
+                "gold on greatwood wants both researched");
+        CraftingInput ironOnGreatwood = CraftingInput.of(3, 3, List.of(ItemStack.EMPTY, ItemStack.EMPTY, iron,
+                ItemStack.EMPTY, new ItemStack(ModItems.WAND_RODS.get("greatwood").get()), ItemStack.EMPTY,
+                iron, ItemStack.EMPTY, ItemStack.EMPTY));
+        helper.assertValueEqual(ArcaneWandRecipe.INSTANCE.research(ironOnGreatwood),
+                List.of(Alchemia.id("rod_greatwood")), "iron caps are known from the start");
         helper.succeed();
     }
 

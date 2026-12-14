@@ -154,6 +154,15 @@ public class EssentiaDeviceTests {
             jar.shake(helper.getLevel());
         }
         helper.assertTrue(jar.xp() < 100, "shaken, it gave some back");
+
+        int left = jar.xp();
+        helper.killAllEntitiesOfClass(net.minecraft.world.entity.ExperienceOrb.class);
+        helper.getLevel().destroyBlock(at, true);
+        int spilled = helper.getLevel().getEntitiesOfClass(net.minecraft.world.entity.ExperienceOrb.class,
+                new net.minecraft.world.phys.AABB(at).inflate(3)).stream()
+                .mapToInt(net.minecraft.world.entity.ExperienceOrb::getValue).sum();
+        helper.assertValueEqual(spilled, left, "broken, it spills all it held");
+        helper.assertItemEntityPresent(ModBlocks.BRAIN_JAR.get().asItem(), WHERE, 2.0);
         helper.succeed();
     }
 }

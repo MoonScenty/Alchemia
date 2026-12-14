@@ -100,9 +100,7 @@ public class ModBlockLootProvider extends BlockLootSubProvider {
         add(ModBlocks.NODE_JAR.get(), block -> createSingleItemTable(block).apply(
                 CopyComponentsFunction.copyComponents(CopyComponentsFunction.Source.BLOCK_ENTITY)
                         .include(ModDataComponents.JARRED_NODE.get())));
-        add(ModBlocks.BRAIN_JAR.get(), block -> createSingleItemTable(block).apply(
-                CopyComponentsFunction.copyComponents(CopyComponentsFunction.Source.BLOCK_ENTITY)
-                        .include(ModDataComponents.STORED_XP.get())));
+        dropSelf(ModBlocks.BRAIN_JAR.get());
         dropSelf(ModBlocks.ALCHEMICAL_FURNACE.get());
         dropSelf(ModBlocks.ALEMBIC.get());
         dropSelf(ModBlocks.ARCANE_WORKBENCH.get());

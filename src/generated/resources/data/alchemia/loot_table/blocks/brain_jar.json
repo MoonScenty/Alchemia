@@ -1,14 +1,5 @@
 {
   "type": "minecraft:block",
-  "functions": [
-    {
-      "function": "minecraft:copy_components",
-      "include": [
-        "alchemia:stored_xp"
-      ],
-      "source": "block_entity"
-    }
-  ],
   "pools": [
     {
       "bonus_rolls": 0.0,

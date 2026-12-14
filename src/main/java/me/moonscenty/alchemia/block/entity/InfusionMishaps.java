@@ -137,7 +137,7 @@ public final class InfusionMishaps {
         if (level.random.nextFloat() < 0.25F) {
             WarpHandler.add(player, WarpData.Kind.STICKY, 1);
         } else {
-            WarpHandler.add(player, WarpData.Kind.TEMPORARY, 2 + level.random.nextInt(4));
+            WarpHandler.add(player, WarpData.Kind.TEMPORARY, 1 + level.random.nextInt(5));
         }
     }
 

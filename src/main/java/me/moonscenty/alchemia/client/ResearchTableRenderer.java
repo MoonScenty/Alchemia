@@ -115,7 +115,7 @@ public class ResearchTableRenderer implements BlockEntityRenderer<ResearchTableB
             parts.scrollTube().render(pose, scroll, light, OverlayTexture.NO_OVERLAY);
             pose.pushPose();
             pose.scale(1.2F, 1.2F, 1.2F);
-            parts.scrollRibbon().render(pose, scroll, light, OverlayTexture.NO_OVERLAY, RIBBON);
+            parts.scrollRibbon().render(pose, scroll, light, OverlayTexture.NO_OVERLAY, ribbon(table));
             pose.popPose();
         }
         pose.popPose();
@@ -127,5 +127,28 @@ public class ResearchTableRenderer implements BlockEntityRenderer<ResearchTableB
     }
 
     private record Parts(ModelPart inkwell, ModelPart scrollTube, ModelPart scrollRibbon) {
+    }
+
+    // original: the note's colour is its research's largest aspect
+    private static int ribbon(ResearchTableBlockEntity table) {
+        var note = me.moonscenty.alchemia.item.ResearchNoteItem.noteOn(
+                table.getItem(ResearchTableBlockEntity.SLOT_NOTES));
+        if (note == null || table.getLevel() == null) {
+            return RIBBON;
+        }
+        var entry = table.getLevel().registryAccess()
+                .registryOrThrow(me.moonscenty.alchemia.research.ModResearch.ENTRY_KEY).get(note.research());
+        if (entry == null) {
+            return RIBBON;
+        }
+        int colour = RIBBON;
+        int highest = 0;
+        for (var aspect : entry.requirements().asMap().entrySet()) {
+            if (aspect.getValue() > highest) {
+                highest = aspect.getValue();
+                colour = 0xFF000000 | aspect.getKey().value().color();
+            }
+        }
+        return colour;
     }
 }

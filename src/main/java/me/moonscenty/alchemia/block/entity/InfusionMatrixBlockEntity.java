@@ -124,9 +124,14 @@ public class InfusionMatrixBlockEntity extends SyncedBlockEntity {
             new Vec3i(-1, -2, 1),
             new Vec3i(-1, -2, -1));
 
-    public boolean built(Level level) {
-        return standing(level, ModBlocks.ARCANE_STONE_BRICKS.block().get(), ModBlocks.ARCANE_STONE.get())
-                || standing(level, ModBlocks.ARCANE_PILLAR.get(), ModBlocks.ARCANE_PILLAR.get());
+    // original fitInfusionAltar: bricks below, arcane stone above, at all four corners
+    private boolean built(Level level) {
+        return standing(level, ModBlocks.ARCANE_STONE_BRICKS.block().get(), ModBlocks.ARCANE_STONE.get());
+    }
+
+    // original validLocation: the pedestal and four pillars
+    public boolean formed(Level level) {
+        return standing(level, ModBlocks.ARCANE_PILLAR.get(), ModBlocks.ARCANE_PILLAR.get());
     }
 
     // original: the cells between the corners are empty, bar the pedestal
@@ -228,28 +233,11 @@ public class InfusionMatrixBlockEntity extends SyncedBlockEntity {
     }
 
     private void raise(Level level) {
-        if (!built(level)) {
-            return;
-        }
         BlockState pillar = ModBlocks.ARCANE_PILLAR.get().defaultBlockState();
         for (Vec3i corner : CORNERS) {
             BlockPos foot = worldPosition.offset(corner);
             level.setBlock(foot, pillar.setValue(ArcanePillarBlock.TOP, false), Block.UPDATE_ALL);
             level.setBlock(foot.above(), pillar.setValue(ArcanePillarBlock.TOP, true), Block.UPDATE_ALL);
-        }
-    }
-
-    private void lower(Level level) {
-        for (Vec3i corner : CORNERS) {
-            BlockPos foot = worldPosition.offset(corner);
-            for (BlockPos at : List.of(foot, foot.above())) {
-                BlockState there = level.getBlockState(at);
-                if (there.is(ModBlocks.ARCANE_PILLAR.get())) {
-                    Block back = there.getValue(ArcanePillarBlock.TOP) ? ModBlocks.ARCANE_STONE.get()
-                            : ModBlocks.ARCANE_STONE_BRICKS.block().get();
-                    level.setBlock(at, back.defaultBlockState(), Block.UPDATE_ALL);
-                }
-            }
         }
     }
 
@@ -261,6 +249,14 @@ public class InfusionMatrixBlockEntity extends SyncedBlockEntity {
     public Woken wake(Player player, ItemStack wand) {
         if (level == null || level.isClientSide) {
             return Woken.NOTHING;
+        }
+        // original: a formed altar that fell asleep wakes again for nothing
+        if (!awake && formed(level)) {
+            awake = true;
+            woken = level.getGameTime();
+            watch = 0;
+            changed();
+            return Woken.WOKEN;
         }
         if (!awake) {
             if (!built(level) || !clear(level)) {
@@ -350,7 +346,7 @@ public class InfusionMatrixBlockEntity extends SyncedBlockEntity {
         if (!matrix.awake) {
             return;
         }
-        if (++matrix.watch % (matrix.busy() ? matrix.cycle : LOOKS_ROUND) == 0 && !matrix.built(level)) {
+        if (++matrix.watch % (matrix.busy() ? matrix.cycle : LOOKS_ROUND) == 0 && !matrix.formed(level)) {
             matrix.sleep(level);
             return;
         }
@@ -547,7 +543,6 @@ public class InfusionMatrixBlockEntity extends SyncedBlockEntity {
         awake = false;
         watch = 0;
         woken = 0;
-        lower(level);
         changed();
     }
 
@@ -563,8 +558,10 @@ public class InfusionMatrixBlockEntity extends SyncedBlockEntity {
     }
 
     public void collapse(Level level) {
-        if (busy() && level instanceof ServerLevel served) {
-            fail(served, worldPosition);
+        // original breakBlock: broken mid-working, it blows up
+        if (busy()) {
+            level.explode(null, worldPosition.getX() + 0.5, worldPosition.getY() + 0.5, worldPosition.getZ() + 0.5,
+                    2.0F, Level.ExplosionInteraction.BLOCK);
         }
         sleep(level);
     }

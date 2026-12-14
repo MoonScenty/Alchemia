@@ -71,11 +71,6 @@ public class ModDataComponents {
                     .networkSynchronized(me.moonscenty.alchemia.aura.node.JarredNode.STREAM_CODEC)
                     .build());
 
-    public static final DeferredHolder<DataComponentType<?>, DataComponentType<Integer>> STORED_XP =
-            COMPONENTS.register("stored_xp", () -> DataComponentType.<Integer>builder()
-                    .persistent(Codec.INT)
-                    .networkSynchronized(ByteBufCodecs.VAR_INT)
-                    .build());
 
     public static final DeferredHolder<DataComponentType<?>, DataComponentType<me.moonscenty.alchemia.wand.ArchitectArea>> FOCUS_AREA =
             COMPONENTS.register("focus_area", () -> DataComponentType.<me.moonscenty.alchemia.wand.ArchitectArea>builder()

@@ -18,7 +18,6 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.Holder;
 import net.minecraft.core.HolderLookup;
-import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.level.Level;
@@ -32,11 +31,14 @@ public class GrowthLampBlockEntity extends BlockEntity implements EssentiaHolder
     // original's values
     private static final int NUDGES = 100;
     private static final int REACHES = 6;
+    private static final int SPARKLE = 0x40FF40;
 
     private int charges;
     private boolean reserve;
     private int drawDelay;
     private final List<BlockPos> columns = new ArrayList<>();
+    private BlockPos last;
+    private BlockState lastState;
 
     public GrowthLampBlockEntity(BlockPos pos, BlockState state) {
         super(ModBlockEntities.GROWTH_LAMP.get(), pos, state);
@@ -67,6 +69,11 @@ public class GrowthLampBlockEntity extends BlockEntity implements EssentiaHolder
     }
 
     private void nudge(ServerLevel level) {
+        // original: a green sparkle once the last plant tended has changed
+        if (last != null && level.getBlockState(last) != lastState) {
+            me.moonscenty.alchemia.network.BlockSparkle.send(level, last, SPARKLE);
+            lastState = level.getBlockState(last);
+        }
         if (columns.isEmpty()) {
             for (int x = -REACHES; x <= REACHES; x++) {
                 for (int z = -REACHES; z <= REACHES; z++) {
@@ -82,9 +89,10 @@ public class GrowthLampBlockEntity extends BlockEntity implements EssentiaHolder
             if (at.distSqr(worldPosition) < REACHES * REACHES && growing(level, at, there)) {
                 charges--;
                 setChanged();
+                last = at.immutable();
+                lastState = there;
+                // original scheduleBlockUpdate ran the 1.7 growth tick, which is randomTick now
                 there.randomTick(level, at, level.random);
-                level.sendParticles(ParticleTypes.HAPPY_VILLAGER, at.getX() + 0.5, at.getY() + 0.5,
-                        at.getZ() + 0.5, 1, 0.3, 0.3, 0.3, 0.0);
                 return;
             }
         }
