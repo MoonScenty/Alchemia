@@ -69,8 +69,8 @@ public class Labyrinth extends SavedData {
 
     // true when a maze was already there, as the original's
     public boolean ensureMaze(BlockPos altar, RandomSource random) {
-        int width = 15 + random.nextInt(8) * 2;
-        int height = 15 + random.nextInt(8) * 2;
+        int width = 11 + random.nextInt(6) * 2;
+        int height = 11 + random.nextInt(6) * 2;
         int cx = altar.getX() >> 4;
         int cz = altar.getZ() >> 4;
         if (inRange(cx, cz, width, height)) {

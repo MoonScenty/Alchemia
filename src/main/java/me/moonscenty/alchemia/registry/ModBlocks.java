@@ -539,8 +539,9 @@ public class ModBlocks {
             () -> new Block(stone(MapColor.COLOR_BLACK)));
     public static final StoneSet ARCANE_STONE_BRICKS = registerStoneSet("arcane_stone_bricks", MapColor.COLOR_BLACK);
     public static final StoneSet ANCIENT_STONE = registerStoneSet("ancient_stone", MapColor.COLOR_GRAY);
-    public static final DeferredBlock<Block> ELDRITCH_STONE = register("eldritch_stone",
-            () -> new Block(stone(MapColor.COLOR_BLACK).strength(15.0F, 1000.0F)));
+    // original BlockCosmeticSolid 13: ancient stone nothing spawns on
+    public static final DeferredBlock<Block> ANCIENT_STONE_NO_SPAWN = register("ancient_stone_no_spawn",
+            () -> new Block(stone(MapColor.COLOR_GRAY).isValidSpawn(ModBlocks::never)));
     public static final List<StoneSet> STONE_SETS = List.of(ARCANE_STONE_BRICKS, ANCIENT_STONE);
     // original BlockCosmeticSolid 0, 1 and 8: hardness 30, resistance 999
     public static final DeferredBlock<Block> OBSIDIAN_TILE = register("obsidian_tile",
@@ -590,24 +591,25 @@ public class ModBlocks {
                     me.moonscenty.alchemia.block.eldritch.EldritchStoneworkBlock.Part.OBELISK_BODY));
     public static final DeferredBlock<me.moonscenty.alchemia.block.eldritch.EldritchPortalBlock> ELDRITCH_PORTAL = registerBlockOnly("eldritch_portal",
             () -> new me.moonscenty.alchemia.block.eldritch.EldritchPortalBlock(eldritch().strength(-1.0F, 3600000.0F).noCollission()));
-    public static final DeferredBlock<me.moonscenty.alchemia.block.eldritch.AncientBedrockBlock> ANCIENT_BEDROCK = register("ancient_bedrock",
-            () -> new me.moonscenty.alchemia.block.eldritch.AncientBedrockBlock(BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_BLACK)
-                    .strength(-1.0F, 3600000.0F).noLootTable().isValidSpawn(ModBlocks::never)
-                    .sound(SoundType.STONE)));
-    public static final DeferredBlock<me.moonscenty.alchemia.block.eldritch.VacuumBlock> VACUUM = registerBlockOnly("vacuum",
-            () -> new me.moonscenty.alchemia.block.eldritch.VacuumBlock(BlockBehaviour.Properties.of().mapColor(MapColor.NONE).noCollission()
-                    .strength(-1.0F, 999.0F).noLootTable().randomTicks().replaceable().air()
-                    .pushReaction(net.minecraft.world.level.material.PushReaction.BLOCK)));
+    // original BlockEldritchNothing: the Outer Lands' walls of nothing
+    public static final DeferredBlock<me.moonscenty.alchemia.block.eldritch.EldritchNothingBlock> ELDRITCH_NOTHING =
+            registerBlockOnly("eldritch_nothing", () -> new me.moonscenty.alchemia.block.eldritch.EldritchNothingBlock(
+                    BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_BLACK).strength(-1.0F, 3600000.0F)
+                            .noLootTable().isValidSpawn(ModBlocks::never).lightLevel(state -> 3)
+                            .sound(SoundType.WOOL).pushReaction(net.minecraft.world.level.material.PushReaction.BLOCK)));
+    // original BlockEldritch 10, a trap
+    public static final DeferredBlock<me.moonscenty.alchemia.block.eldritch.RunedStoneBlock> RUNED_STONE =
+            registerBlockOnly("runed_stone", () -> new me.moonscenty.alchemia.block.eldritch.RunedStoneBlock(
+                    stone(MapColor.COLOR_BLACK).strength(15.0F, 30.0F).noLootTable()
+                            .isValidSpawn(ModBlocks::never)));
     public static final DeferredBlock<me.moonscenty.alchemia.block.eldritch.EldritchLockBlock> ELDRITCH_LOCK = registerBlockOnly("eldritch_lock",
             () -> new me.moonscenty.alchemia.block.eldritch.EldritchLockBlock(eldritch().strength(-1.0F, 3600000.0F)));
-    public static final DeferredBlock<Block> ELDRITCH_DOOR = registerBlockOnly("eldritch_door",
-            () -> new Block(eldritch().strength(-1.0F, 3600000.0F)) {
-                @Override
-                protected net.minecraft.world.level.block.RenderShape getRenderShape(
-                        net.minecraft.world.level.block.state.BlockState state) {
-                    return net.minecraft.world.level.block.RenderShape.INVISIBLE;
-                }
-            });
+    // original BlockAiry 12: unseen, unbreakable, solid to walk into
+    public static final DeferredBlock<me.moonscenty.alchemia.block.eldritch.ImpassableBlock> IMPASSABLE =
+            registerBlockOnly("impassable", () -> new me.moonscenty.alchemia.block.eldritch.ImpassableBlock(
+                    BlockBehaviour.Properties.of().mapColor(MapColor.NONE).strength(-1.0F, 3600000.0F).noLootTable()
+                            .noOcclusion().isValidSpawn(ModBlocks::never)
+                            .pushReaction(net.minecraft.world.level.material.PushReaction.BLOCK)));
     public static final DeferredBlock<me.moonscenty.alchemia.block.eldritch.SappingBlock> SAPPING = registerBlockOnly("sapping",
             () -> new me.moonscenty.alchemia.block.eldritch.SappingBlock(BlockBehaviour.Properties.of()
                     .mapColor(MapColor.NONE).noCollission().replaceable().strength(-1.0F, 999.0F).noLootTable()

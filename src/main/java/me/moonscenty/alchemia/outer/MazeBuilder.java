@@ -5,16 +5,18 @@ import java.util.List;
 import java.util.Random;
 
 import me.moonscenty.alchemia.aura.BiomePaint;
-import me.moonscenty.alchemia.worldgen.ModBiomes;
 import me.moonscenty.alchemia.block.LootBlock;
-import me.moonscenty.alchemia.block.eldritch.AncientBedrockBlock;
+import me.moonscenty.alchemia.block.StrangeCrystalBlock;
 import me.moonscenty.alchemia.block.eldritch.CrabSpawnerBlockEntity;
 import me.moonscenty.alchemia.block.eldritch.EldritchLockBlockEntity;
+import me.moonscenty.alchemia.block.eldritch.EldritchNothingBlock;
+import me.moonscenty.alchemia.block.taint.TaintFibreBlock;
 import me.moonscenty.alchemia.entity.Champions;
 import me.moonscenty.alchemia.entity.EldritchGuardian;
 import me.moonscenty.alchemia.registry.ModBlocks;
 import me.moonscenty.alchemia.registry.ModEntities;
 import me.moonscenty.alchemia.registry.ModItems;
+import me.moonscenty.alchemia.worldgen.ModBiomes;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.world.Difficulty;
@@ -23,47 +25,51 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.WorldGenLevel;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.SlabBlock;
 import net.minecraft.world.level.block.StairBlock;
 import net.minecraft.world.level.block.entity.SpawnerBlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.SlabType;
+import net.minecraft.world.level.chunk.ChunkAccess;
+import net.minecraft.world.level.chunk.status.ChunkType;
 
 // Builds one maze cell per chunk with the original's shapes, odds and dice order.
 public final class MazeBuilder {
     public static final int Y = 50;
 
     // the original placeBlock's block codes
-    private static final int PUNCTURE = 1;
+    private static final int BEDROCK = 1;
     private static final int STONE = 2;
     private static final int CORNER_LOW_LEFT = 3;
     private static final int CORNER_LOW_RIGHT = 4;
     private static final int CORNER_HIGH_LEFT = 5;
     private static final int CORNER_HIGH_RIGHT = 6;
     private static final int GLOW = 7;
-    private static final int ROCK = 8;
+    private static final int VOID = 8;
     private static final int AIR = 9;
     private static final int STAIRS = 10;
     private static final int STAIRS_HIGH = 11;
     private static final int DOORWAY = 15;
     private static final int LOCK = 16;
-    private static final int DOOR = 17;
-    private static final int INNER_ROCK = 18;
-    private static final int TILE = 19;
+    private static final int IMPASSABLE = 17;
+    private static final int ROCK = 18;
+    private static final int STONE_NO_SPAWN = 19;
+    private static final int TRAPPED = 20;
     private static final int CRUST = 21;
 
     // rows top to bottom
     private static final int[][] CONNECT = {
-            {0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0},
-            {0, 0, 8, 8, 8, 8, 8, 8, 8, 0, 0},
-            {0, 8, 8, 2, 2, 2, 2, 2, 8, 8, 0},
-            {0, 8, 2, 5, 9, 9, 9, 6, 2, 8, 0},
-            {0, 8, 2, 9, 9, 9, 9, 9, 2, 8, 0},
-            {0, 8, 2, 9, 9, 9, 9, 9, 2, 8, 0},
-            {0, 8, 2, 9, 9, 9, 9, 9, 2, 8, 0},
-            {0, 8, 2, 3, 9, 9, 9, 4, 2, 8, 0},
-            {0, 8, 8, 2, 2, 2, 2, 2, 8, 8, 0},
-            {0, 0, 8, 8, 8, 8, 8, 8, 8, 0, 0},
-            {0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0}};
+            {0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0},
+            {1, 8, 8, 8, 8, 8, 8, 8, 8, 8, 1},
+            {1, 8, 8, 2, 2, 2, 2, 2, 8, 8, 1},
+            {1, 8, 2, 5, 9, 9, 9, 6, 2, 8, 1},
+            {1, 8, 2, 9, 9, 9, 9, 9, 2, 8, 1},
+            {1, 8, 2, 9, 9, 9, 9, 9, 2, 8, 1},
+            {1, 8, 2, 9, 9, 9, 9, 9, 2, 8, 1},
+            {1, 8, 2, 3, 9, 9, 9, 4, 2, 8, 1},
+            {1, 8, 8, 2, 2, 2, 2, 2, 8, 8, 1},
+            {1, 8, 8, 8, 8, 8, 8, 8, 8, 8, 1},
+            {0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0}};
 
     // across and up
     private static final int[][] DOORWAY_PATTERN = {
@@ -86,7 +92,6 @@ public final class MazeBuilder {
     private final List<BlockPos> decoCommon = new ArrayList<>();
     private final List<BlockPos> crabSpawner = new ArrayList<>();
     private final List<BlockPos> decoUrn = new ArrayList<>();
-    private final List<BlockPos> punctures = new ArrayList<>();
     private final List<BlockPos> stairs = new ArrayList<>();
 
     private MazeBuilder(WorldGenLevel level, Random random, Random world, Cell cell) {
@@ -114,7 +119,6 @@ public final class MazeBuilder {
             case Cell.KEY_ROOM -> keyRoom(cx, cz);
             case Cell.NEST -> nest(cx, cz);
             case Cell.LIBRARY -> library(cx, cz);
-            case Cell.PASSAGE_ROOM -> passageRoom(cx, cz);
             default -> {
                 random.nextInt(1);
                 passage(cx, cz);
@@ -127,40 +131,52 @@ public final class MazeBuilder {
                 level.setBlock(at, Block.updateFromNeighbourShapes(there, level, at), Block.UPDATE_CLIENTS);
             }
         }
+        openNothing(cx, cz);
     }
 
     private static BlockState ancientStone() {
         return ModBlocks.ANCIENT_STONE.block().get().defaultBlockState();
     }
 
-    private static BlockState rock() {
-        return ModBlocks.ANCIENT_ROCK.get().defaultBlockState();
-    }
-
-    private static BlockState tile() {
+    private static BlockState pedestal() {
         return ModBlocks.ANCIENT_TILE.get().defaultBlockState();
-    }
-
-    private static BlockState strangeCrystals(Direction facing) {
-        return ModBlocks.STRANGE_CRYSTALS.get().defaultBlockState()
-                .setValue(me.moonscenty.alchemia.block.StrangeCrystalBlock.FACING, facing);
     }
 
     private static BlockState glyphed() {
         return ModBlocks.GLYPHED_STONE.get().defaultBlockState();
     }
 
-    private static BlockState slab(boolean top) {
-        return ModBlocks.ANCIENT_STONE.slab().get().defaultBlockState()
-                .setValue(net.minecraft.world.level.block.SlabBlock.TYPE, top ? SlabType.TOP : SlabType.BOTTOM);
+    private static BlockState glowing() {
+        return ModBlocks.GLOWING_CRUSTED_STONE.get().defaultBlockState();
     }
 
-    private static boolean isStone(BlockState state) {
+    private static BlockState strangeCrystals(Direction facing) {
+        return ModBlocks.STRANGE_CRYSTALS.get().defaultBlockState().setValue(StrangeCrystalBlock.FACING, facing);
+    }
+
+    private static BlockState slab(boolean top) {
+        return ModBlocks.ANCIENT_STONE.slab().get().defaultBlockState()
+                .setValue(SlabBlock.TYPE, top ? SlabType.TOP : SlabType.BOTTOM);
+    }
+
+    private boolean isNothing(BlockPos pos) {
+        return level.getBlockState(pos).is(ModBlocks.ELDRITCH_NOTHING.get());
+    }
+
+    // the original's blockEldritch
+    private static boolean isEldritch(BlockState state) {
+        return state.is(ModBlocks.ELDRITCH_ALTAR.get()) || state.is(ModBlocks.ELDRITCH_OBELISK.get())
+                || state.is(ModBlocks.ELDRITCH_OBELISK_BODY.get()) || state.is(ModBlocks.ELDRITCH_CAP.get())
+                || state.is(ModBlocks.GLOWING_CRUSTED_STONE.get()) || state.is(ModBlocks.GLYPHED_STONE.get())
+                || state.is(ModBlocks.ANCIENT_DOORWAY.get()) || state.is(ModBlocks.ELDRITCH_LOCK.get())
+                || state.is(ModBlocks.CRAB_SPAWNER.get()) || state.is(ModBlocks.RUNED_STONE.get());
+    }
+
+    // the maze's kinds of the original's blockCosmeticSolid
+    private static boolean isCosmeticSolid(BlockState state) {
         return state.is(ModBlocks.ANCIENT_STONE.block().get()) || state.is(ModBlocks.ANCIENT_ROCK.get())
-                || state.is(ModBlocks.ANCIENT_TILE.get()) || state.is(ModBlocks.ANCIENT_DOORWAY.get())
-                || state.is(ModBlocks.GLYPHED_STONE.get()) || state.is(ModBlocks.CRUSTED_STONE.get())
-                || state.is(ModBlocks.GLOWING_CRUSTED_STONE.get()) || state.is(ModBlocks.ELDRITCH_STONE.get())
-                || state.is(ModBlocks.ANCIENT_BEDROCK.get());
+                || state.is(ModBlocks.ANCIENT_STONE_NO_SPAWN.get()) || state.is(ModBlocks.CRUSTED_STONE.get())
+                || state.is(ModBlocks.ANCIENT_TILE.get());
     }
 
     private void place(int x, int y, int z, int type) {
@@ -171,6 +187,11 @@ public final class MazeBuilder {
         BlockPos pos = new BlockPos(x, y, z);
         BlockState state = null;
         switch (type) {
+            case BEDROCK -> {
+                if (level.isEmptyBlock(pos)) {
+                    state = Blocks.BEDROCK.defaultBlockState();
+                }
+            }
             case DOORWAY -> {
                 state = ModBlocks.ANCIENT_DOORWAY.get().defaultBlockState();
                 forget(pos);
@@ -179,21 +200,16 @@ public final class MazeBuilder {
                 state = ModBlocks.ELDRITCH_LOCK.get().defaultBlockState();
                 forget(pos);
             }
-            case ROCK, INNER_ROCK -> state = rock();
-            case DOOR -> state = ModBlocks.ELDRITCH_DOOR.get().defaultBlockState();
+            case VOID -> state = ModBlocks.ELDRITCH_NOTHING.get().defaultBlockState();
+            case IMPASSABLE -> state = ModBlocks.IMPASSABLE.get().defaultBlockState();
             case AIR -> {
                 state = Blocks.AIR.defaultBlockState();
                 forget(pos);
             }
-            case PUNCTURE -> {
-                state = Blocks.AIR.defaultBlockState();
-                forget(pos);
-                punctures.add(pos);
-            }
             case STONE -> {
                 if (cell.feature == Cell.NEST && world.nextInt(3) == 0) {
                     state = crust(pos);
-                } else {
+                } else if (!isNothing(pos)) {
                     if (world.nextInt(25) == 0) {
                         boolean crab = cell.feature == Cell.NEST || world.nextInt(50) == 0;
                         if (crab && (cell.feature == Cell.PASSAGE || cell.feature == Cell.NEST)) {
@@ -206,9 +222,19 @@ public final class MazeBuilder {
                 }
             }
             case CRUST -> state = crust(pos);
-            case TILE -> {
-                if (!level.getBlockState(pos).is(ModBlocks.ANCIENT_ROCK.get())) {
-                    state = tile();
+            case ROCK -> {
+                if (!isNothing(pos)) {
+                    state = ModBlocks.ANCIENT_ROCK.get().defaultBlockState();
+                }
+            }
+            case STONE_NO_SPAWN -> {
+                if (!isNothing(pos)) {
+                    state = ModBlocks.ANCIENT_STONE_NO_SPAWN.get().defaultBlockState();
+                }
+            }
+            case TRAPPED -> {
+                if (!isNothing(pos)) {
+                    state = ModBlocks.RUNED_STONE.get().defaultBlockState();
                 }
             }
             case STAIRS -> state = OuterBlocks.ancientStairs(switch (dir) {
@@ -237,7 +263,7 @@ public final class MazeBuilder {
             }
             case CORNER_HIGH_LEFT -> state = OuterBlocks.ancientStairs(dir.getAxis() == Direction.Axis.Z ? 5 : 7);
             case CORNER_HIGH_RIGHT -> state = OuterBlocks.ancientStairs(dir.getAxis() == Direction.Axis.Z ? 4 : 6);
-            case GLOW -> state = ModBlocks.GLOWING_CRUSTED_STONE.get().defaultBlockState();
+            case GLOW -> state = glowing();
             default -> {
             }
         }
@@ -247,8 +273,11 @@ public final class MazeBuilder {
     }
 
     private BlockState crust(BlockPos pos) {
+        if (isNothing(pos)) {
+            return null;
+        }
         if (world.nextInt(25) == 0) {
-            return ModBlocks.GLOWING_CRUSTED_STONE.get().defaultBlockState();
+            return glowing();
         }
         if (world.nextInt(25) == 0) {
             boolean crab = cell.feature == Cell.NEST || (cell.feature == Cell.CRUSTED && world.nextBoolean())
@@ -261,6 +290,14 @@ public final class MazeBuilder {
     }
 
     private void set(BlockPos pos, BlockState state) {
+        ChunkAccess chunk = level.getChunk(pos);
+        if (state.getBlock() instanceof EldritchNothingBlock && !state.getValue(EldritchNothingBlock.EXPOSED)
+                && chunk.getPersistedStatus().getChunkType() == ChunkType.PROTOCHUNK) {
+            // a hidden one holds no block entity, so it skips the region's placeholder for one
+            chunk.setBlockState(pos, state, false);
+            chunk.removeBlockEntity(pos);
+            return;
+        }
         level.setBlock(pos, state, Block.UPDATE_CLIENTS);
         if (state.getBlock() instanceof StairBlock) {
             stairs.add(pos);
@@ -280,7 +317,7 @@ public final class MazeBuilder {
     private void decorate() {
         for (BlockPos at : decoUrn) {
             if (level.isEmptyBlock(at.above())) {
-                set(at, tile());
+                set(at, pedestal());
                 float roll = world.nextFloat();
                 int rarity = roll < 0.025F ? 2 : roll < 0.1F ? 1 : 0;
                 set(at.above(), ModBlocks.LOOT_URN.get().defaultBlockState().setValue(LootBlock.RARITY, rarity));
@@ -288,29 +325,25 @@ public final class MazeBuilder {
         }
         for (BlockPos at : decoCommon) {
             int exposed = exposed(at);
-            if (exposed > 0 && (exposed == 1 || !voidInSight(at)) && touchesStone(at)) {
-                // original: glowing crust, glyphs, or a runed trap stone (not ported, so the wall stays)
+            if (exposed > 0 && (exposed == 1 || !bedrockShowing(at)) && !nearEldritch(at)) {
                 int kind = world.nextInt(3) != 0 ? 0 : world.nextInt(8) != 0 ? 1 : 2;
                 switch (kind) {
-                    case 0 -> {
-                        set(at, ModBlocks.GLOWING_CRUSTED_STONE.get().defaultBlockState());
-                        if (world.nextInt(12) == 0) {
-                            for (Direction side : SIDES) {
-                                if (level.isEmptyBlock(at.relative(side))) {
-                                    level.setBlock(at.relative(side), strangeCrystals(side), Block.UPDATE_CLIENTS);
-                                    break;
-                                }
-                            }
-                        }
-                    }
+                    case 0 -> set(at, glowing());
                     case 1 -> set(at, glyphed());
-                    default -> {
+                    default -> set(at, ModBlocks.RUNED_STONE.get().defaultBlockState());
+                }
+                if (kind == 0 && world.nextInt(12) == 0) {
+                    for (Direction side : SIDES) {
+                        if (level.isEmptyBlock(at.relative(side))) {
+                            level.setBlock(at.relative(side), strangeCrystals(side), Block.UPDATE_CLIENTS);
+                            break;
+                        }
                     }
                 }
             }
         }
         for (BlockPos at : crabSpawner) {
-            if (exposed(at) == 1 && touchesStone(at)) {
+            if (exposed(at) == 1 && !nearEldritch(at)) {
                 set(at, ModBlocks.CRAB_SPAWNER.get().defaultBlockState());
                 if (level.getBlockEntity(at) instanceof CrabSpawnerBlockEntity vent) {
                     for (Direction side : SIDES) {
@@ -319,17 +352,6 @@ public final class MazeBuilder {
                             break;
                         }
                     }
-                }
-            }
-        }
-        for (BlockPos at : punctures) {
-            for (Direction side : SIDES) {
-                if (level.getBlockState(at.relative(side)).is(ModBlocks.ANCIENT_ROCK.get())
-                        && level.getBlockState(at.relative(side, 2)).is(ModBlocks.ANCIENT_BEDROCK.get())) {
-                    level.setBlock(at.relative(side), Blocks.AIR.defaultBlockState(), Block.UPDATE_CLIENTS);
-                    // the original notified the bedrock behind it that it was exposed
-                    AncientBedrockBlock.open(level, at.relative(side, 2));
-                    break;
                 }
             }
         }
@@ -345,24 +367,44 @@ public final class MazeBuilder {
         return open;
     }
 
-    private boolean touchesStone(BlockPos pos) {
-        for (Direction side : SIDES) {
-            if (isStone(level.getBlockState(pos.relative(side)))) {
+    private boolean nearEldritch(BlockPos pos) {
+        for (BlockPos at : BlockPos.betweenClosed(pos.offset(-1, -1, -1), pos.offset(1, 1, 1))) {
+            if (!at.equals(pos) && isEldritch(level.getBlockState(at))) {
                 return true;
             }
         }
         return false;
     }
 
-    private boolean voidInSight(BlockPos pos) {
+    private boolean bedrockShowing(BlockPos pos) {
         for (Direction side : SIDES) {
-            BlockPos next = pos.relative(side);
-            if (!level.getBlockState(next).isSolidRender(level, next)
-                    && level.getBlockState(pos.relative(side.getOpposite())).is(ModBlocks.VACUUM.get())) {
+            BlockState behind = level.getBlockState(pos.relative(side.getOpposite()));
+            if (!EldritchNothingBlock.opaque(level, pos.relative(side))
+                    && (behind.is(Blocks.BEDROCK) || behind.is(ModBlocks.ELDRITCH_NOTHING.get()))) {
                 return true;
             }
         }
         return false;
+    }
+
+    // the original showed nothing's void once a neighbour changed; here every face left open shows it at once
+    private void openNothing(int cx, int cz) {
+        int x0 = cx * 16;
+        int z0 = cz * 16;
+        for (BlockPos at : BlockPos.betweenClosed(x0, Y - 2, z0, x0 + 15, Y + 14, z0 + 15)) {
+            BlockState state = level.getBlockState(at);
+            if (!state.is(ModBlocks.ELDRITCH_NOTHING.get()) || state.getValue(EldritchNothingBlock.EXPOSED)) {
+                continue;
+            }
+            for (Direction side : Direction.values()) {
+                BlockPos next = at.relative(side);
+                if ((next.getX() >> 4) == cx && (next.getZ() >> 4) == cz && !EldritchNothingBlock.opaque(level, next)) {
+                    level.setBlock(at.immutable(), state.setValue(EldritchNothingBlock.EXPOSED, true),
+                            Block.UPDATE_CLIENTS);
+                    break;
+                }
+            }
+        }
     }
 
     // inclusive, as the original's helper
@@ -400,7 +442,7 @@ public final class MazeBuilder {
             int high = d == depth && tip ? 9 : d == depth - 1 && tip ? 10 : 11;
             for (int w = low; w < high; w++) {
                 for (int h = low; h < high; h++) {
-                    if (d == depth && tip && CONNECT[h][w] == ROCK) {
+                    if (d == depth && tip && CONNECT[h][w] == VOID) {
                         continue;
                     }
                     layer.put(w, h, d);
@@ -409,150 +451,35 @@ public final class MazeBuilder {
         }
     }
 
-    private boolean outerWall(int a, int b, int c, int edge, int far, int gapLow, int gapHigh, int gapTop) {
-        return (a == edge || a == far || b == edge || b == far)
-                && (a != edge || b <= gapLow || b >= gapHigh || !cell.west || c >= gapTop)
-                && (a != far || b <= gapLow || b >= gapHigh || !cell.east || c >= gapTop)
-                && (b != edge || a <= gapLow || a >= gapHigh || !cell.north || c >= gapTop)
-                && (b != far || a <= gapLow || a >= gapHigh || !cell.south || c >= gapTop);
-    }
-
-    private void shell(int x, int y, int z, int height) {
-        for (int a = 2; a <= 14; a++) {
-            for (int b = 2; b <= 14; b++) {
-                for (int c = 1; c <= height; c++) {
-                    place(x + a, y + c, z + b, AIR);
-                }
-            }
-        }
-        for (int a = 2; a <= 14; a++) {
-            for (int b = 2; b <= 14; b++) {
-                for (int c = 1; c <= height; c++) {
-                    if (outerWall(a, b, c, 2, 14, 3, 12, 10)) {
-                        place(x + a, y + c, z + b, ROCK);
-                    }
-                }
-            }
-        }
-    }
-
-    private void floorStairs(int x, int y, int z, int height, int type) {
-        for (int g = 0; g <= 4; g++) {
-            place(x + 6 + g, y + height, z + 4, type, Direction.NORTH);
-            place(x + 6 + g, y + height, z + 12, type, Direction.SOUTH);
-            place(x + 12, y + height, z + 6 + g, type, Direction.EAST);
-            place(x + 4, y + height, z + 6 + g, type, Direction.WEST);
-        }
-    }
-
-    private void chamberA(int cx, int cz, int y) {
-        int x = cx * 16;
-        int z = cz * 16;
-        shell(x, y, z, 11);
-        for (int a = 3; a <= 13; a++) {
-            for (int b = 3; b <= 13; b++) {
-                for (int c = 2; c <= 10; c++) {
-                    if (a == 3 || a == 13 || b == 3 || b == 13) {
-                        if (c > 3 && c < 9 && (a == 8 || b == 8)
-                                || c > 4 && c < 8 && (a == 7 || b == 7 || a == 9 || b == 9)) {
-                            if (a != 8 && b != 8 || c != 6) {
-                                place(x + a, y + c, z + b, TILE);
-                            }
-                        } else {
-                            place(x + a, y + c, z + b, INNER_ROCK);
-                        }
-                    }
-                }
-            }
-        }
-        steppedFloor(x, y, z, STONE, 12);
-        floorStairs(x, y, z, 2, STAIRS);
-    }
-
-    private void steppedFloor(int x, int y, int z, int floor, int top) {
-        for (int a = 2; a <= 14; a++) {
-            for (int b = 2; b <= 14; b++) {
-                place(x + a, y, z + b, ROCK);
-                place(x + a, y + 1, z + b, floor == TILE ? TILE : STONE);
-                place(x + a, y + top, z + b, ROCK);
-                place(x + a, y + top - 1, z + b, STONE);
-                int step = Math.min(Math.abs(8 - a), Math.abs(8 - b));
-                for (int g = 0; g < step - 1; g++) {
-                    place(x + a, y + 1 + g, z + b, floor);
-                }
-                if (a > 3 && a < 13 && b > 3 && b < 13) {
-                    for (int g = 0; g < step; g++) {
-                        place(x + a, y + 11 - g, z + b, floor);
-                    }
-                }
-            }
-        }
-    }
-
-    private void chamberB(int cx, int cz, int y) {
-        int x = cx * 16;
-        int z = cz * 16;
-        shell(x, y, z, 11);
-        for (int a = 3; a <= 13; a++) {
-            for (int b = 3; b <= 13; b++) {
-                for (int c = 2; c <= 10; c++) {
-                    if (a == 3 || a == 13 || b == 3 || b == 13) {
-                        place(x + a, y + c, z + b, STONE);
-                    }
-                }
-            }
-        }
-        for (int a = 2; a <= 14; a++) {
-            for (int b = 2; b <= 14; b++) {
-                place(x + a, y, z + b, ROCK);
-                place(x + a, y + 1, z + b, STONE);
-                place(x + a, y + 11, z + b, ROCK);
-                place(x + a, y + 10, z + b, STONE);
-                if (a > 3 && a < 13 && b > 3 && b < 13) {
-                    if (a <= 5 && b <= 5 || a <= 5 && b >= 11 || a >= 11 && b <= 5 || a >= 11 && b >= 11) {
-                        place(x + a, y + 2, z + b, STONE);
-                        place(x + a, y + 9, z + b, STONE);
-                    }
-                    if (a == 5 && b == 5 || a == 5 && b == 11 || a == 11 && b == 5 || a == 11 && b == 11) {
-                        set(new BlockPos(x + a, y + 3, z + b), tile());
-                        set(new BlockPos(x + a, y + 8, z + b), tile());
-                    }
-                }
-            }
-        }
-        floorStairs(x, y, z, 2, STAIRS);
-        floorStairs(x, y, z, 9, STAIRS_HIGH);
+    // GenPassage: an 11 runs runed traps through a third of its faces
+    private int faceStone() {
+        return cell.feature == Cell.TRAPPED && random.nextInt(3) == 0 ? TRAPPED : STONE;
     }
 
     private void passage(int cx, int cz) {
         int x = cx * 16;
         int z = cz * 16;
         int y = Y;
-        for (int w = 2; w <= 6; w++) {
-            for (int h = 2; h <= 6; h++) {
-                for (int d = 1; d <= 6; d++) {
-                    place(x + 4 + w, y + 2 + d, z + 4 + h, AIR);
-                }
-            }
-        }
         connections(cx, cz, y, 4, false);
         int mod = cell.north && cell.south && cell.west && cell.east && random.nextBoolean() ? 1 : 0;
-        for (int w = 1; w <= 7; w++) {
-            for (int h = 1; h <= 7; h++) {
+        for (int w = 1; w < 8; w++) {
+            for (int h = 1; h < 8; h++) {
                 if (w == 4 && h == 4 && mod == 1) {
-                    place(x + 8, y + 2, z + 8, GLOW);
-                    place(x + 8, y + 8, z + 8, GLOW);
+                    place(x + 4 + w, y + 2, z + 4 + h, GLOW);
+                    place(x + 4 + w, y + 8, z + 4 + h, GLOW);
                 } else {
-                    place(x + 4 + w, y + 2, z + 4 + h, punctured());
-                    place(x + 4 + w, y + 8, z + 4 + h, punctured());
+                    place(x + 4 + w, y + 2, z + 4 + h, faceStone());
+                    place(x + 4 + w, y + 8, z + 4 + h, faceStone());
                 }
-                place(x + 4 + w, y + 1, z + 4 + h, ROCK);
-                place(x + 4 + w, y + 9, z + 4 + h, ROCK);
+                place(x + 4 + w, y, z + 4 + h, BEDROCK);
+                place(x + 4 + w, y + 10, z + 4 + h, BEDROCK);
+                place(x + 4 + w, y + 1, z + 4 + h, VOID);
+                place(x + 4 + w, y + 9, z + 4 + h, VOID);
             }
         }
         if (cell.north) {
-            for (int w = 2 + mod; w <= 8 - mod; w++) {
-                for (int h = 2 + mod; h <= 8 - mod; h++) {
+            for (int w = 2 + mod; w < 9 - mod; w++) {
+                for (int h = 2 + mod; h < 9 - mod; h++) {
                     place(x + 3 + w, y + 10 - h, z + 5, CONNECT[h][w], Direction.NORTH);
                 }
             }
@@ -567,21 +494,29 @@ public final class MazeBuilder {
                 }
             }
         } else {
-            for (int w = 1; w <= 7; w++) {
-                for (int h = 1; h <= 7; h++) {
-                    place(x + 4 + w, y + 9 - h, z + 5, punctured());
-                    place(x + 4 + w, y + 9 - h, z + 4, ROCK);
-                    place(x + 4 + w, y + 9 - h, z + 3, PUNCTURE);
+            for (int w = 1; w < 8; w++) {
+                for (int h = 1; h < 8; h++) {
+                    place(x + 4 + w, y + 9 - h, z + 5, faceStone());
+                    place(x + 4 + w, y + 9 - h, z + 4, VOID);
+                    place(x + 4 + w, y + 9 - h, z + 3, BEDROCK);
+                    if (h == 7) {
+                        place(x + 4 + w, y + 1, z + 4, BEDROCK);
+                        place(x + 4 + w, y + 9, z + 4, BEDROCK);
+                    }
+                    if (w == 7) {
+                        place(x + 4, y + 9 - h, z + 4, BEDROCK);
+                        place(x + 12, y + 9 - h, z + 4, BEDROCK);
+                    }
                 }
             }
-            for (int w = 2; w <= 6; w++) {
+            for (int w = 2; w < 7; w++) {
                 place(x + 4 + w, y + 3, z + 6, CORNER_LOW_LEFT, Direction.EAST);
                 place(x + 4 + w, y + 7, z + 6, CORNER_HIGH_LEFT, Direction.EAST);
             }
         }
         if (cell.south) {
-            for (int w = 2 + mod; w <= 8 - mod; w++) {
-                for (int h = 2 + mod; h <= 8 - mod; h++) {
+            for (int w = 2 + mod; w < 9 - mod; w++) {
+                for (int h = 2 + mod; h < 9 - mod; h++) {
                     place(x + 3 + w, y + 10 - h, z + 11, CONNECT[h][w], Direction.SOUTH);
                 }
             }
@@ -596,20 +531,29 @@ public final class MazeBuilder {
                 }
             }
         } else {
-            for (int w = 1; w <= 7; w++) {
-                for (int h = 1; h <= 7; h++) {
-                    place(x + 4 + w, y + 9 - h, z + 11, punctured());
-                    place(x + 4 + w, y + 9 - h, z + 12, ROCK);
+            for (int w = 1; w < 8; w++) {
+                for (int h = 1; h < 8; h++) {
+                    place(x + 4 + w, y + 9 - h, z + 11, faceStone());
+                    place(x + 4 + w, y + 9 - h, z + 12, VOID);
+                    place(x + 4 + w, y + 9 - h, z + 13, BEDROCK);
+                    if (h == 7) {
+                        place(x + 4 + w, y + 1, z + 12, BEDROCK);
+                        place(x + 4 + w, y + 9, z + 12, BEDROCK);
+                    }
+                    if (w == 7) {
+                        place(x + 4, y + 9 - h, z + 12, BEDROCK);
+                        place(x + 12, y + 9 - h, z + 12, BEDROCK);
+                    }
                 }
             }
-            for (int w = 2; w <= 6; w++) {
+            for (int w = 2; w < 7; w++) {
                 place(x + 4 + w, y + 3, z + 10, CORNER_LOW_RIGHT, Direction.EAST);
                 place(x + 4 + w, y + 7, z + 10, CORNER_HIGH_RIGHT, Direction.EAST);
             }
         }
         if (cell.east) {
-            for (int w = 2 + mod; w <= 8 - mod; w++) {
-                for (int h = 2 + mod; h <= 8 - mod; h++) {
+            for (int w = 2 + mod; w < 9 - mod; w++) {
+                for (int h = 2 + mod; h < 9 - mod; h++) {
                     place(x + 11, y + 10 - h, z + 3 + w, CONNECT[h][w], Direction.EAST);
                 }
             }
@@ -624,20 +568,29 @@ public final class MazeBuilder {
                 }
             }
         } else {
-            for (int w = 1; w <= 7; w++) {
-                for (int h = 1; h <= 7; h++) {
-                    place(x + 11, y + 9 - h, z + 4 + w, punctured());
-                    place(x + 12, y + 9 - h, z + 4 + w, ROCK);
+            for (int w = 1; w < 8; w++) {
+                for (int h = 1; h < 8; h++) {
+                    place(x + 11, y + 9 - h, z + 4 + w, faceStone());
+                    place(x + 12, y + 9 - h, z + 4 + w, VOID);
+                    place(x + 13, y + 9 - h, z + 4 + w, BEDROCK);
+                    if (h == 7) {
+                        place(x + 12, y + 1, z + 4 + w, BEDROCK);
+                        place(x + 12, y + 9, z + 4 + w, BEDROCK);
+                    }
+                    if (w == 7) {
+                        place(x + 12, y + 9 - h, z + 4, BEDROCK);
+                        place(x + 12, y + 9 - h, z + 12, BEDROCK);
+                    }
                 }
             }
-            for (int w = 2; w <= 6; w++) {
+            for (int w = 2; w < 7; w++) {
                 place(x + 10, y + 3, z + 4 + w, CORNER_LOW_RIGHT, Direction.NORTH);
                 place(x + 10, y + 7, z + 4 + w, CORNER_HIGH_RIGHT, Direction.NORTH);
             }
         }
         if (cell.west) {
-            for (int w = 2 + mod; w <= 8 - mod; w++) {
-                for (int h = 2 + mod; h <= 8 - mod; h++) {
+            for (int w = 2 + mod; w < 9 - mod; w++) {
+                for (int h = 2 + mod; h < 9 - mod; h++) {
                     place(x + 5, y + 10 - h, z + 3 + w, CONNECT[h][w], Direction.WEST);
                 }
             }
@@ -652,13 +605,22 @@ public final class MazeBuilder {
                 }
             }
         } else {
-            for (int w = 1; w <= 7; w++) {
-                for (int h = 1; h <= 7; h++) {
-                    place(x + 5, y + 9 - h, z + 4 + w, punctured());
-                    place(x + 4, y + 9 - h, z + 4 + w, ROCK);
+            for (int w = 1; w < 8; w++) {
+                for (int h = 1; h < 8; h++) {
+                    place(x + 5, y + 9 - h, z + 4 + w, faceStone());
+                    place(x + 4, y + 9 - h, z + 4 + w, VOID);
+                    place(x + 3, y + 9 - h, z + 4 + w, BEDROCK);
+                    if (h == 7) {
+                        place(x + 4, y + 1, z + 4 + w, BEDROCK);
+                        place(x + 4, y + 9, z + 4 + w, BEDROCK);
+                    }
+                    if (w == 7) {
+                        place(x + 4, y + 9 - h, z + 4, BEDROCK);
+                        place(x + 4, y + 9 - h, z + 12, BEDROCK);
+                    }
                 }
             }
-            for (int w = 2; w <= 6; w++) {
+            for (int w = 2; w < 7; w++) {
                 place(x + 6, y + 3, z + 4 + w, CORNER_LOW_LEFT, Direction.NORTH);
                 place(x + 6, y + 7, z + 4 + w, CORNER_HIGH_LEFT, Direction.NORTH);
             }
@@ -681,13 +643,13 @@ public final class MazeBuilder {
             place(x + 10, y + 3, z + 11, CORNER_LOW_RIGHT, Direction.EAST);
             place(x + 10, y + 7, z + 11, CORNER_HIGH_RIGHT, Direction.EAST);
         }
-        if (cell.feature == Cell.OVERGROWN) {
+        if (cell.feature == Cell.CRUSTED) {
             for (int w = -4; w <= 4; w++) {
-                for (int h = -4; h <= 4; h++) {
+                for (int h = -4; h < 5; h++) {
                     for (int j = -4; j <= 4; j++) {
                         BlockPos at = new BlockPos(x + 8 + w, y + 4 + h, z + 8 + j);
                         BlockState there = level.getBlockState(at);
-                        if ((level.isEmptyBlock(at) || isStone(there)
+                        if ((there.isAir() || isCosmeticSolid(there)
                                 || there.is(ModBlocks.ANCIENT_STONE.stairs().get())) && random.nextBoolean()) {
                             place(at.getX(), at.getY(), at.getZ(), CRUST);
                         }
@@ -696,26 +658,30 @@ public final class MazeBuilder {
             }
         }
         if (cell.feature == Cell.TAINTED) {
+            var tainted = BiomePaint.named(level.getLevel(), ModBiomes.TAINTED_LAND);
             for (int w = -4; w <= 4; w++) {
                 for (int h = -3; h <= 3; h++) {
                     for (int j = -4; j <= 4; j++) {
-                        OuterBlocks.fibre(level, new BlockPos(x + 8 + w, y + 4 + h, z + 8 + j), random::nextInt,
-                                Block.UPDATE_CLIENTS);
-                    }
-                }
-            }
-            // original: the room goes over to tainted land
-            BiomePaint.named(level.getLevel(), ModBiomes.TAINTED_LAND).ifPresent(tainted -> {
-                for (int w = -4; w <= 4; w++) {
-                    for (int h = -3; h <= 3; h++) {
-                        for (int j = -4; j <= 4; j++) {
-                            BiomePaint.paintGenerating(level, new BlockPos(x + 8 + w, y + 4 + h, z + 8 + j), tainted);
+                        BlockPos at = new BlockPos(x + 8 + w, y + 4 + h, z + 8 + j);
+                        if (level.isEmptyBlock(at) && OuterBlocks.nextToSolid(level, at)) {
+                            if (random.nextInt(3) != 0) {
+                                BlockState fibre = TaintFibreBlock.fitted(level, at,
+                                        ModBlocks.TAINT_FIBRE.get().defaultBlockState()).setValue(
+                                                TaintFibreBlock.GROWTH, random.nextInt(4) == 0 ? TaintFibreBlock.GRASS : 0);
+                                level.setBlock(at, fibre, Block.UPDATE_CLIENTS);
+                            }
+                            tainted.ifPresent(biome -> BiomePaint.paintGenerating(level, at, biome));
                         }
                     }
                 }
-            });
+            }
         }
         if (cell.feature == Cell.WEBBED) {
+            BlockPos nest = new BlockPos(x + 8, y + 4, z + 8);
+            level.setBlock(nest, Blocks.SPAWNER.defaultBlockState(), Block.UPDATE_CLIENTS);
+            if (level.getBlockEntity(nest) instanceof SpawnerBlockEntity spawner) {
+                spawner.setEntityId(ModEntities.MIND_SPIDER.get(), level.getRandom());
+            }
             for (int w = -3; w <= 3; w++) {
                 for (int h = -3; h <= 3; h++) {
                     for (int j = -3; j <= 3; j++) {
@@ -726,47 +692,63 @@ public final class MazeBuilder {
                     }
                 }
             }
-            BlockPos nest = new BlockPos(x + 8, y + 4, z + 8);
-            level.setBlock(nest, Blocks.SPAWNER.defaultBlockState(), Block.UPDATE_CLIENTS);
-            if (level.getBlockEntity(nest) instanceof SpawnerBlockEntity spawner) {
-                spawner.setEntityId(ModEntities.MIND_SPIDER.get(), level.getRandom());
-            }
         }
     }
 
-    private int punctured() {
-        return cell.feature == Cell.PUNCTURED && random.nextInt(3) == 0 ? PUNCTURE : STONE;
-    }
-
-    private void passageRoom(int cx, int cz) {
-        int x = cx * 16;
-        int z = cz * 16;
-        int y = Y;
-        if (random.nextBoolean()) {
-            chamberA(cx, cz, y);
-        } else {
-            chamberB(cx, cz, y);
-        }
-        connections(cx, cz, y, 3, true);
-        switch (random.nextInt(8)) {
-            case 1 -> guardians(x, y, z);
-            case 2 -> obelisk(new BlockPos(x + 8, y + 4, z + 8));
-            case 3, 4, 5 -> {
-                int kind = random.nextInt(4);
-                for (int i = -1; i <= 1; i++) {
-                    for (int j = -1; j <= 1; j++) {
-                        BlockPos at = new BlockPos(x + 8 + i, y + 1, z + 8 + j);
-                        forget(at);
-                        level.setBlock(at, switch (kind) {
-                            case 0 -> Blocks.LAVA.defaultBlockState();
-                            case 1 -> ModBlocks.LIQUID_DEATH.get().defaultBlockState();
-                            case 2 -> ModBlocks.PURIFYING_FLUID.get().defaultBlockState();
-                            default -> Blocks.WATER.defaultBlockState();
-                        }, Block.UPDATE_CLIENTS);
+    // the shell the single rooms share: bedrock, then nothing with gaps for the ways in
+    private void roomShell(int x, int y, int z, int height) {
+        for (int a = 1; a <= 15; a++) {
+            for (int b = 1; b <= 15; b++) {
+                for (int c = 0; c < height + 2; c++) {
+                    if (a == 1 || a == 15 || b == 1 || b == 15) {
+                        place(x + a, y + c, z + b, BEDROCK);
                     }
                 }
             }
-            default -> {
+        }
+        for (int a = 2; a <= 14; a++) {
+            for (int b = 2; b <= 14; b++) {
+                for (int c = 1; c < height + 1; c++) {
+                    if ((a == 2 || a == 14 || b == 2 || b == 14)
+                            && (a != 2 || b <= 3 || b >= 12 || !cell.west || c >= 10)
+                            && (a != 14 || b <= 3 || b >= 12 || !cell.east || c >= 10)
+                            && (b != 2 || a <= 3 || a >= 12 || !cell.north || c >= 10)
+                            && (b != 14 || a <= 3 || a >= 12 || !cell.south || c >= 10)) {
+                        place(x + a, y + c, z + b, VOID);
+                    }
+                }
+            }
+        }
+    }
+
+    private void floorStairs(int x, int y, int z, int height, int type) {
+        for (int g = 0; g < 5; g++) {
+            place(x + 6 + g, y + height, z + 4, type, Direction.NORTH);
+            place(x + 6 + g, y + height, z + 12, type, Direction.SOUTH);
+            place(x + 12, y + height, z + 6 + g, type, Direction.EAST);
+            place(x + 4, y + height, z + 6 + g, type, Direction.WEST);
+        }
+    }
+
+    // GenKeyRoom and GenPortal: floors stepped down to the middle
+    private void steppedFloor(int x, int y, int z, int floor, int ceiling) {
+        for (int a = 2; a <= 14; a++) {
+            for (int b = 2; b <= 14; b++) {
+                place(x + a, y - 1, z + b, BEDROCK);
+                place(x + a, y, z + b, VOID);
+                place(x + a, y + 1, z + b, floor);
+                place(x + a, y + 13, z + b, BEDROCK);
+                place(x + a, y + 12, z + b, VOID);
+                place(x + a, y + 11, z + b, ceiling);
+                int step = Math.min(Math.abs(8 - a), Math.abs(8 - b));
+                for (int g = 0; g < step - 1; g++) {
+                    place(x + a, y + 1 + g, z + b, floor);
+                }
+                if (a > 3 && a < 13 && b > 3 && b < 13) {
+                    for (int g = 0; g < step; g++) {
+                        place(x + a, y + 11 - g, z + b, floor);
+                    }
+                }
             }
         }
     }
@@ -776,15 +758,39 @@ public final class MazeBuilder {
         return difficulty == Difficulty.HARD ? 2 : difficulty == Difficulty.NORMAL ? 1 : 0;
     }
 
-    private void guardians(int x, int y, int z) {
-        int count = 1 + byDifficulty();
-        if (random.nextFloat() < count / 10.0F) {
-            obelisk(new BlockPos(x + 8, y + 4, z + 8));
+    private void keyRoom(int cx, int cz) {
+        int x = cx * 16;
+        int z = cz * 16;
+        int y = Y;
+        roomShell(x, y, z, 11);
+        for (int a = 3; a <= 13; a++) {
+            for (int b = 3; b <= 13; b++) {
+                for (int c = 2; c < 11; c++) {
+                    if (a == 3 || a == 13 || b == 3 || b == 13) {
+                        if (c > 3 && c < 9 && (a == 8 || b == 8)
+                                || c > 4 && c < 8 && (a == 7 || b == 7 || a == 9 || b == 9)) {
+                            if (a != 8 && b != 8 || c != 6) {
+                                place(x + a, y + c, z + b, STONE_NO_SPAWN);
+                            }
+                        } else {
+                            place(x + a, y + c, z + b, ROCK);
+                        }
+                    }
+                }
+            }
         }
-        set(new BlockPos(x + 8, y + 2, z + 8), ModBlocks.LOOT_URN.get().defaultBlockState()
-                .setValue(LootBlock.RARITY, 2));
+        steppedFloor(x, y, z, STONE, STONE);
+        floorStairs(x, y, z, 2, STAIRS);
+        connections(cx, cz, y, 3, true);
+        set(new BlockPos(x + 8, y + 2, z + 8), ModBlocks.ELDRITCH_CAP.get().defaultBlockState());
+        // the tablet floats over the cap and never despawns
+        net.minecraft.world.entity.item.ItemEntity tablet = new net.minecraft.world.entity.item.ItemEntity(
+                level.getLevel(), x + 8.5, y + 3.5, z + 8.5, new ItemStack(ModItems.RUNED_TABLET.get()), 0.0, 0.0, 0.0);
+        tablet.setUnlimitedLifetime();
+        level.addFreshEntity(tablet);
+        int count = 2 + byDifficulty();
         for (int i = 0; i < count; i++) {
-            guardian(x, y, z, i == 0);
+            guardian(x, y, z, i == 0 && count >= 4);
         }
     }
 
@@ -795,7 +801,7 @@ public final class MazeBuilder {
         }
         double gx = x + 8.5 + between(1, 3) * between(-1, 1);
         double gz = z + 8.5 + between(1, 3) * between(-1, 1);
-        guardian.moveTo(gx, y + 3, gz, 0.0F, 0.0F);
+        guardian.moveTo(gx, y + 2, gz, 0.0F, 0.0F);
         guardian.finalizeSpawn(level, level.getCurrentDifficultyAt(guardian.blockPosition()),
                 MobSpawnType.STRUCTURE, null);
         guardian.restrictTo(new BlockPos(x + 8, y + 2, z + 8), 16);
@@ -806,30 +812,50 @@ public final class MazeBuilder {
         level.addFreshEntity(guardian);
     }
 
-    private void keyRoom(int cx, int cz) {
-        int x = cx * 16;
-        int z = cz * 16;
-        int y = Y;
-        chamberA(cx, cz, y);
-        connections(cx, cz, y, 3, true);
-        BlockPos stand = new BlockPos(x + 8, y + 2, z + 8);
-        // GenKeyRoom: tablet floats over an eldritch cap and never despawns
-        set(stand, ModBlocks.ELDRITCH_CAP.get().defaultBlockState());
-        net.minecraft.world.entity.item.ItemEntity tablet = new net.minecraft.world.entity.item.ItemEntity(
-                level.getLevel(), x + 8.5, y + 3.5, z + 8.5, new ItemStack(ModItems.RUNED_TABLET.get()), 0.0, 0.0, 0.0);
-        tablet.setUnlimitedLifetime();
-        level.addFreshEntity(tablet);
-        int count = 2 + byDifficulty();
-        for (int i = 0; i < count; i++) {
-            guardian(x, y, z, i == 0 || i == 3);
-        }
-    }
-
     private void library(int cx, int cz) {
         int x = cx * 16;
         int z = cz * 16;
         int y = Y;
-        chamberB(cx, cz, y);
+        roomShell(x, y, z, 11);
+        for (int a = 3; a <= 13; a++) {
+            for (int b = 3; b <= 13; b++) {
+                for (int c = 2; c < 11; c++) {
+                    if (a == 3 || a == 13 || b == 3 || b == 13) {
+                        place(x + a, y + c, z + b, STONE);
+                    }
+                }
+            }
+        }
+        for (int a = 2; a <= 14; a++) {
+            for (int b = 2; b <= 14; b++) {
+                place(x + a, y - 1, z + b, BEDROCK);
+                place(x + a, y, z + b, VOID);
+                place(x + a, y + 1, z + b, STONE);
+                place(x + a, y + 12, z + b, BEDROCK);
+                place(x + a, y + 11, z + b, VOID);
+                place(x + a, y + 10, z + b, STONE);
+                if (a > 3 && a < 13 && b > 3 && b < 13) {
+                    if (a <= 5 && b <= 5 || a <= 5 && b >= 11 || a >= 11 && b <= 5 || a >= 11 && b >= 11) {
+                        place(x + a, y + 2, z + b, STONE);
+                        place(x + a, y + 9, z + b, STONE);
+                    }
+                    if (a == 5 && b == 5 || a == 5 && b == 11 || a == 11 && b == 5 || a == 11 && b == 11) {
+                        set(new BlockPos(x + a, y + 3, z + b), pedestal());
+                        set(new BlockPos(x + a, y + 8, z + b), pedestal());
+                    }
+                }
+            }
+        }
+        for (int g = 0; g < 5; g++) {
+            place(x + 6 + g, y + 2, z + 4, STAIRS, Direction.NORTH);
+            place(x + 6 + g, y + 2, z + 12, STAIRS, Direction.SOUTH);
+            place(x + 12, y + 2, z + 6 + g, STAIRS, Direction.EAST);
+            place(x + 4, y + 2, z + 6 + g, STAIRS, Direction.WEST);
+            place(x + 6 + g, y + 9, z + 4, STAIRS_HIGH, Direction.NORTH);
+            place(x + 6 + g, y + 9, z + 12, STAIRS_HIGH, Direction.SOUTH);
+            place(x + 12, y + 9, z + 6 + g, STAIRS_HIGH, Direction.EAST);
+            place(x + 4, y + 9, z + 6 + g, STAIRS_HIGH, Direction.WEST);
+        }
         int[][] corners = {{5, 5}, {5, 11}, {11, 5}, {11, 11}};
         for (int[] at : corners) {
             set(new BlockPos(x + at[0], y + 4, z + at[1]), glyphed());
@@ -839,10 +865,10 @@ public final class MazeBuilder {
             set(new BlockPos(x + at[0], y + 7, z + at[1]), glyphed());
             set(new BlockPos(x + at[0], y + 6, z + at[1]), slab(true));
         }
-        set(new BlockPos(x + 8, y + 2, z + 8), tile());
+        set(new BlockPos(x + 8, y + 2, z + 8), pedestal());
         set(new BlockPos(x + 8, y + 3, z + 8), glyphed());
         set(new BlockPos(x + 8, y + 4, z + 8), slab(false));
-        set(new BlockPos(x + 8, y + 9, z + 8), tile());
+        set(new BlockPos(x + 8, y + 9, z + 8), pedestal());
         set(new BlockPos(x + 8, y + 8, z + 8), glyphed());
         set(new BlockPos(x + 8, y + 7, z + 8), slab(true));
         connections(cx, cz, y, 3, true);
@@ -852,10 +878,10 @@ public final class MazeBuilder {
         int x = cx * 16;
         int z = cz * 16;
         int y = Y;
-        shell(x, y, z, 9);
+        roomShell(x, y, z, 9);
         for (int a = 3; a <= 13; a++) {
             for (int b = 3; b <= 13; b++) {
-                for (int c = 2; c <= 8; c++) {
+                for (int c = 2; c < 9; c++) {
                     if (a == 3 || a == 13 || b == 3 || b == 13) {
                         place(x + a, y + c, z + b, CRUST);
                     }
@@ -868,11 +894,12 @@ public final class MazeBuilder {
         }
         for (int a = 2; a <= 14; a++) {
             for (int b = 2; b <= 14; b++) {
-                place(x + a, y, z + b, ROCK);
+                place(x + a, y - 1, z + b, BEDROCK);
+                place(x + a, y, z + b, VOID);
                 place(x + a, y + 1, z + b, CRUST);
-                place(x + a, y + 10, z + b, ROCK);
+                place(x + a, y + 11, z + b, BEDROCK);
+                place(x + a, y + 10, z + b, VOID);
                 place(x + a, y + 9, z + b, CRUST);
-                // original: crust, or now and then strange crystals hanging from the ceiling
                 BlockPos hanging = new BlockPos(x + a, y + 8, z + b);
                 if (random.nextBoolean()) {
                     place(x + a, y + 8, z + b, CRUST);
@@ -940,10 +967,10 @@ public final class MazeBuilder {
         int x = cx * 16;
         int z = cz * 16;
         int y = Y;
-        shell(x, y, z, 11);
+        roomShell(x, y, z, 11);
         for (int a = 3; a <= 13; a++) {
             for (int b = 3; b <= 13; b++) {
-                for (int c = 2; c <= 10; c++) {
+                for (int c = 2; c < 11; c++) {
                     if ((a == 3 || a == 13 || b == 3 || b == 13) && (a > 4 || b > 4) && (a > 4 || b < 12)
                             && (a < 12 || b > 4) && (a < 12 || b < 12)) {
                         place(x + a, y + c, z + b, STONE);
@@ -951,14 +978,14 @@ public final class MazeBuilder {
                 }
             }
         }
-        steppedFloor(x, y, z, TILE, 12);
+        steppedFloor(x, y, z, STONE_NO_SPAWN, STONE);
         floorStairs(x, y, z, 2, STAIRS);
         connections(cx, cz, y, 3, true);
         for (int a = 3; a <= 13; a++) {
             for (int b = 3; b <= 13; b++) {
-                for (int c = 1; c <= 11; c++) {
+                for (int c = 1; c < 12; c++) {
                     if (a <= 4 && b <= 4 || a <= 4 && b >= 12 || a >= 12 && b <= 4 || a >= 12 && b >= 12) {
-                        place(x + a, y + c, z + b, DOORWAY);
+                        place(x + a, y + c, z + b, AIR);
                     }
                 }
             }
@@ -981,12 +1008,17 @@ public final class MazeBuilder {
         obelisk(new BlockPos(x + 8, y + 4, z + 8));
     }
 
-    // the original also built a stray door frame on a quarter with no way in; skipped here
+    // the original also built a stray door frame for a quarter with no way in; skipped here
     private void bossRoom(int cx, int cz) {
         int x = cx * 16;
         int z = cz * 16;
         int y = Y;
-        hallQuarter(cx, cz, y);
+        switch (cell.feature) {
+            case Cell.BOSS_UPPER_LEFT -> upperLeft(cx, cz, y);
+            case Cell.BOSS_UPPER_RIGHT -> upperRight(cx, cz, y);
+            case Cell.BOSS_LOWER_LEFT -> lowerLeft(cx, cz, y);
+            default -> lowerRight(cx, cz, y);
+        }
         Direction dir = null;
         if (cell.north) {
             dir = Direction.NORTH;
@@ -1003,8 +1035,8 @@ public final class MazeBuilder {
         if (dir == null) {
             return;
         }
-        for (int a = 0; a <= 6; a++) {
-            for (int b = 0; b <= 6; b++) {
+        for (int a = 0; a < 7; a++) {
+            for (int b = 0; b < 7; b++) {
                 int xx = switch (dir) {
                     case EAST -> x + 13;
                     case WEST -> x + 3;
@@ -1023,7 +1055,7 @@ public final class MazeBuilder {
                         }
                     }
                     case 2 -> place(xx, y + 2 + b, zz, DOORWAY);
-                    case 9 -> place(xx, y + 2 + b, zz, DOOR);
+                    case 9 -> place(xx, y + 2 + b, zz, IMPASSABLE);
                     default -> {
                     }
                 }
@@ -1031,76 +1063,189 @@ public final class MazeBuilder {
         }
     }
 
-    private void hallQuarter(int cx, int cz, int y) {
-        int x = cx * 16;
-        int z = cz * 16;
-        boolean left = cell.feature == Cell.BOSS_UPPER_LEFT || cell.feature == Cell.BOSS_LOWER_LEFT;
-        boolean upper = cell.feature == Cell.BOSS_UPPER_LEFT || cell.feature == Cell.BOSS_UPPER_RIGHT;
-        int aLow = left ? 2 : 0;
-        int aHigh = left ? 15 : 14;
-        int bLow = upper ? 2 : 0;
-        int bHigh = upper ? 15 : 14;
-        int wallA = left ? 2 : 14;
-        int wallB = upper ? 2 : 14;
-        int ringA = left ? 3 : 13;
-        int ringB = upper ? 3 : 13;
+    // Gen2x2: each quarter of the hall
+    private void hallFloor(int x, int y, int z, int aLow, int aHigh, int bLow, int bHigh) {
         for (int a = aLow; a <= aHigh; a++) {
             for (int b = bLow; b <= bHigh; b++) {
-                for (int c = 1; c <= 11; c++) {
-                    place(x + a, y + c, z + b, AIR);
+                place(x + a, y - 1, z + b, BEDROCK);
+                place(x + a, y, z + b, VOID);
+                place(x + a, y + 1, z + b, STONE_NO_SPAWN);
+                place(x + a, y + 13, z + b, BEDROCK);
+                place(x + a, y + 12, z + b, VOID);
+                place(x + a, y + 11, z + b, STONE);
+            }
+        }
+    }
+
+    private void upperLeft(int cx, int cz, int y) {
+        int x = cx * 16;
+        int z = cz * 16;
+        for (int a = 1; a <= 15; a++) {
+            for (int b = 1; b <= 15; b++) {
+                for (int c = 0; c < 13; c++) {
+                    if (a == 1 || b == 1) {
+                        place(x + a, y + c, z + b, BEDROCK);
+                    }
                 }
             }
         }
-        for (int a = aLow; a <= aHigh; a++) {
-            for (int b = bLow; b <= bHigh; b++) {
-                for (int c = 1; c <= 11; c++) {
-                    boolean wall = a == wallA || b == wallB;
-                    boolean holeA = a == wallA && b > 4 && b < 12 && (left ? cell.west : cell.east) && c < 10;
-                    boolean holeB = b == wallB && a > 4 && a < 12 && (upper ? cell.north : cell.south) && c < 10;
-                    if (wall && !holeA && !holeB) {
+        for (int a = 2; a <= 15; a++) {
+            for (int b = 2; b <= 15; b++) {
+                for (int c = 1; c < 12; c++) {
+                    if ((a == 2 || b == 2) && (a != 2 || b <= 4 || b >= 12 || !cell.west || c >= 10)
+                            && (b != 2 || a <= 4 || a >= 12 || !cell.north || c >= 10)) {
+                        place(x + a, y + c, z + b, VOID);
+                    }
+                }
+            }
+        }
+        for (int a = 3; a <= 15; a++) {
+            for (int b = 3; b <= 15; b++) {
+                for (int c = 2; c < 11; c++) {
+                    if (a == 3 || b == 3) {
                         place(x + a, y + c, z + b, ROCK);
                     }
                 }
             }
         }
-        int rLowA = left ? 3 : 0;
-        int rHighA = left ? 15 : 13;
-        int rLowB = upper ? 3 : 0;
-        int rHighB = upper ? 15 : 13;
-        for (int a = rLowA; a <= rHighA; a++) {
-            for (int b = rLowB; b <= rHighB; b++) {
-                for (int c = 2; c <= 10; c++) {
-                    if (a == ringA || b == ringB) {
-                        place(x + a, y + c, z + b, INNER_ROCK);
-                    }
-                }
-            }
+        hallFloor(x, y, z, 2, 15, 2, 15);
+        for (int g = 4; g <= 15; g++) {
+            place(x + g, y + 2, z + 4, STAIRS, Direction.NORTH);
+            place(x + g, y + 10, z + 4, STAIRS_HIGH, Direction.NORTH);
         }
-        for (int a = aLow; a <= aHigh; a++) {
-            for (int b = bLow; b <= bHigh; b++) {
-                place(x + a, y, z + b, ROCK);
-                place(x + a, y + 1, z + b, TILE);
-                place(x + a, y + 12, z + b, ROCK);
-                place(x + a, y + 11, z + b, STONE);
-            }
-        }
-        int frontZ = upper ? 4 : 12;
-        Direction frontDir = upper ? Direction.NORTH : Direction.SOUTH;
-        int sideX = left ? 4 : 12;
-        Direction sideDir = left ? Direction.WEST : Direction.EAST;
-        int frontLow = left ? 4 : 0;
-        int frontHigh = left ? 15 : 11;
-        for (int g = frontLow; g <= frontHigh; g++) {
-            place(x + g, y + 2, z + frontZ, STAIRS, frontDir);
-            place(x + g, y + 10, z + frontZ, STAIRS_HIGH, frontDir);
-        }
-        int sideLow = upper ? 4 : 0;
-        int sideHigh = upper ? 15 : left ? 11 : 12;
-        for (int g = sideLow; g <= sideHigh; g++) {
-            place(x + sideX, y + 2, z + g, STAIRS, sideDir);
-            place(x + sideX, y + 10, z + g, STAIRS_HIGH, sideDir);
+        for (int g = 4; g <= 15; g++) {
+            place(x + 4, y + 2, z + g, STAIRS, Direction.WEST);
+            place(x + 4, y + 10, z + g, STAIRS_HIGH, Direction.WEST);
         }
         connections(cx, cz, y, 3, true);
     }
 
+    private void upperRight(int cx, int cz, int y) {
+        int x = cx * 16;
+        int z = cz * 16;
+        for (int a = 0; a <= 15; a++) {
+            for (int b = 1; b <= 15; b++) {
+                for (int c = 0; c < 13; c++) {
+                    if (a == 15 || b == 1) {
+                        place(x + a, y + c, z + b, BEDROCK);
+                    }
+                }
+            }
+        }
+        for (int a = 0; a <= 14; a++) {
+            for (int b = 2; b <= 15; b++) {
+                for (int c = 1; c < 12; c++) {
+                    if ((a == 14 || b == 2) && (a != 14 || b <= 4 || b >= 12 || !cell.east || c >= 10)
+                            && (b != 2 || a <= 4 || a >= 12 || !cell.north || c >= 10)) {
+                        place(x + a, y + c, z + b, VOID);
+                    }
+                }
+            }
+        }
+        for (int a = 0; a <= 13; a++) {
+            for (int b = 3; b <= 15; b++) {
+                for (int c = 2; c < 11; c++) {
+                    if (a == 13 || b == 3) {
+                        place(x + a, y + c, z + b, ROCK);
+                    }
+                }
+            }
+        }
+        hallFloor(x, y, z, 0, 14, 2, 15);
+        for (int g = 0; g <= 11; g++) {
+            place(x + g, y + 2, z + 4, STAIRS, Direction.NORTH);
+            place(x + g, y + 10, z + 4, STAIRS_HIGH, Direction.NORTH);
+        }
+        for (int g = 4; g <= 15; g++) {
+            place(x + 12, y + 2, z + g, STAIRS, Direction.EAST);
+            place(x + 12, y + 10, z + g, STAIRS_HIGH, Direction.EAST);
+        }
+        connections(cx, cz, y, 3, true);
+    }
+
+    private void lowerLeft(int cx, int cz, int y) {
+        int x = cx * 16;
+        int z = cz * 16;
+        for (int a = 1; a <= 15; a++) {
+            for (int b = 0; b <= 15; b++) {
+                for (int c = 0; c < 13; c++) {
+                    if (a == 1 || b == 15) {
+                        place(x + a, y + c, z + b, BEDROCK);
+                    }
+                }
+            }
+        }
+        for (int a = 2; a <= 15; a++) {
+            for (int b = 0; b <= 14; b++) {
+                for (int c = 1; c < 12; c++) {
+                    if ((a == 2 || b == 14) && (a != 2 || b <= 4 || b >= 12 || !cell.west || c >= 10)
+                            && (b != 14 || a <= 4 || a >= 12 || !cell.south || c >= 10)) {
+                        place(x + a, y + c, z + b, VOID);
+                    }
+                }
+            }
+        }
+        for (int a = 3; a <= 15; a++) {
+            for (int b = 0; b <= 13; b++) {
+                for (int c = 2; c < 11; c++) {
+                    if (a == 3 || b == 13) {
+                        place(x + a, y + c, z + b, ROCK);
+                    }
+                }
+            }
+        }
+        hallFloor(x, y, z, 2, 15, 0, 14);
+        for (int g = 4; g <= 15; g++) {
+            place(x + g, y + 2, z + 12, STAIRS, Direction.SOUTH);
+            place(x + g, y + 10, z + 12, STAIRS_HIGH, Direction.SOUTH);
+        }
+        for (int g = 0; g <= 11; g++) {
+            place(x + 4, y + 2, z + g, STAIRS, Direction.WEST);
+            place(x + 4, y + 10, z + g, STAIRS_HIGH, Direction.WEST);
+        }
+        connections(cx, cz, y, 3, true);
+    }
+
+    private void lowerRight(int cx, int cz, int y) {
+        int x = cx * 16;
+        int z = cz * 16;
+        for (int a = 0; a <= 15; a++) {
+            for (int b = 0; b <= 15; b++) {
+                for (int c = 0; c < 13; c++) {
+                    if (a == 15 || b == 15) {
+                        place(x + a, y + c, z + b, BEDROCK);
+                    }
+                }
+            }
+        }
+        for (int a = 0; a <= 14; a++) {
+            for (int b = 0; b <= 14; b++) {
+                for (int c = 1; c < 12; c++) {
+                    if ((a == 14 || b == 14) && (a != 14 || b <= 4 || b >= 12 || !cell.east || c >= 10)
+                            && (b != 14 || a <= 4 || a >= 12 || !cell.south || c >= 10)) {
+                        place(x + a, y + c, z + b, VOID);
+                    }
+                }
+            }
+        }
+        for (int a = 0; a <= 13; a++) {
+            for (int b = 0; b <= 13; b++) {
+                for (int c = 2; c < 11; c++) {
+                    if (a == 13 || b == 13) {
+                        place(x + a, y + c, z + b, ROCK);
+                    }
+                }
+            }
+        }
+        hallFloor(x, y, z, 0, 14, 0, 14);
+        for (int g = 0; g <= 11; g++) {
+            place(x + g, y + 2, z + 12, STAIRS, Direction.SOUTH);
+            place(x + g, y + 10, z + 12, STAIRS_HIGH, Direction.SOUTH);
+        }
+        for (int g = 0; g <= 12; g++) {
+            place(x + 12, y + 2, z + g, STAIRS, Direction.EAST);
+            place(x + 12, y + 10, z + g, STAIRS_HIGH, Direction.EAST);
+        }
+        connections(cx, cz, y, 3, true);
+    }
 }

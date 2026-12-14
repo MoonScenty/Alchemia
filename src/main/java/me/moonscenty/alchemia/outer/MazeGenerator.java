@@ -212,7 +212,7 @@ public final class MazeGenerator {
             }
         }
 
-        // the dead ends: one key room, and rooms in most of the rest
+        // the dead ends: one key room, and half the rest a nest, a library or a plain passage
         List<int[]> deadEnds = new ArrayList<>();
         for (int y = 0; y < height; y++) {
             for (int x = 0; x < width; x++) {
@@ -229,34 +229,30 @@ public final class MazeGenerator {
         setFeature(deadEnds.remove(key), Cell.KEY_ROOM);
         if (!deadEnds.isEmpty()) {
             int placed = 0;
-            while (placed < deadEnds.size() * 0.75) {
+            while (placed < deadEnds.size() / 2) {
                 int r = random.nextInt(deadEnds.size());
                 int[] at = deadEnds.get(r);
                 if (new Cell(grid[at[0]][at[1]]).feature == Cell.PASSAGE) {
-                    setFeature(at, switch (random.nextInt(5)) {
-                        case 0 -> Cell.NEST;
-                        case 1 -> Cell.LIBRARY;
-                        default -> Cell.PASSAGE_ROOM;
-                    });
+                    setFeature(at, Cell.NEST + random.nextInt(3));
                     deadEnds.remove(r);
                     placed++;
                 }
             }
         }
 
-        // and something in half the other passages
+        // and something in one passage in 25
         for (int y = 0; y < height; y++) {
             for (int x = 0; x < width; x++) {
                 Cell cell = new Cell(grid[y][x]);
                 if (cell.feature == Cell.PASSAGE && (cell.north || cell.south || cell.west || cell.east)
-                        && random.nextBoolean()) {
-                    cell.feature = switch (random.nextInt(10)) {
+                        && random.nextInt(25) == 0) {
+                    cell.feature = switch (random.nextInt(8)) {
                         case 0 -> Cell.LIBRARY;
-                        case 3 -> Cell.PUNCTURED;
-                        case 4 -> Cell.OVERGROWN;
-                        case 5 -> Cell.TAINTED;
-                        case 6 -> Cell.WEBBED;
-                        default -> Cell.PASSAGE_ROOM;
+                        case 1 -> 10;
+                        case 2, 3 -> Cell.TRAPPED;
+                        case 4, 5 -> Cell.CRUSTED;
+                        case 6 -> Cell.TAINTED;
+                        default -> Cell.WEBBED;
                     };
                     grid[y][x] = cell.pack();
                 }

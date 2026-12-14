@@ -338,6 +338,12 @@ public class ModBlockEntities {
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<me.moonscenty.alchemia.block.eldritch.CrabSpawnerBlockEntity>>
             CRAB_SPAWNER = BLOCK_ENTITIES.register("crab_spawner", () -> BlockEntityType.Builder
                     .of(me.moonscenty.alchemia.block.eldritch.CrabSpawnerBlockEntity::new, ModBlocks.CRAB_SPAWNER.get()).build(null));
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<me.moonscenty.alchemia.block.eldritch.EldritchNothingBlockEntity>>
+            ELDRITCH_NOTHING = BLOCK_ENTITIES.register("eldritch_nothing", () -> BlockEntityType.Builder
+                    .of(me.moonscenty.alchemia.block.eldritch.EldritchNothingBlockEntity::new, ModBlocks.ELDRITCH_NOTHING.get()).build(null));
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<me.moonscenty.alchemia.block.eldritch.RunedStoneBlockEntity>>
+            RUNED_STONE = BLOCK_ENTITIES.register("runed_stone", () -> BlockEntityType.Builder
+                    .of(me.moonscenty.alchemia.block.eldritch.RunedStoneBlockEntity::new, ModBlocks.RUNED_STONE.get()).build(null));
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<me.moonscenty.alchemia.block.BannerBlockEntity>>
             BANNER = BLOCK_ENTITIES.register("banner", () -> BlockEntityType.Builder
                     .of(me.moonscenty.alchemia.block.BannerBlockEntity::new, ModBlocks.BANNER.get()).build(null));

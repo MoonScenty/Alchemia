@@ -65,7 +65,9 @@ public class ModBlockStateProvider extends BlockStateProvider {
         ModBlocks.STONE_SETS.forEach(this::stoneSet);
         runedStone(ModBlocks.ARCANE_STONE.get(), "arcane_stone");
         // faces are picked per block in PickedFaceModel
-        simpleBlockWithItem(ModBlocks.ELDRITCH_STONE.get(), models().cubeAll("eldritch_stone", modLoc("block/eldritch_stone")));
+        simpleBlock(ModBlocks.RUNED_STONE.get(), models().cubeAll("runed_stone", modLoc("block/runed_stone")));
+        simpleBlockWithItem(ModBlocks.ANCIENT_STONE_NO_SPAWN.get(), models().cubeAll("ancient_stone_no_spawn",
+                modLoc("block/ancient_stone")));
         obsidianTotems();
         manaPod();
         simpleBlockWithItem(ModBlocks.AMBER_BLOCK.get(), models().cubeBottomTop("amber_block",
@@ -564,15 +566,13 @@ public class ModBlockStateProvider extends BlockStateProvider {
         for (var drawn : java.util.List.of(ModBlocks.ELDRITCH_ALTAR, ModBlocks.ELDRITCH_CAP, ModBlocks.ELDRITCH_OBELISK,
                 ModBlocks.ELDRITCH_OBELISK_BODY, ModBlocks.ELDRITCH_PORTAL)) {
             simpleBlock(drawn.get(), models().getBuilder(drawn.getId().getPath())
-                    .texture("particle", modLoc("block/eldritch_stone")));
+                    .texture("particle", modLoc("block/runed_stone")));
         }
         simpleBlock(ModBlocks.BANNER.get(), models().getBuilder("banner")
                 .texture("particle", mcLoc("block/oak_planks")));
-        simpleBlockWithItem(ModBlocks.ANCIENT_BEDROCK.get(), models().cubeAll("ancient_bedrock",
-                modLoc("block/legacy/ancient_bedrock")));
-        for (var unseen : java.util.List.of(ModBlocks.VACUUM, ModBlocks.ELDRITCH_DOOR, ModBlocks.ELDRITCH_LOCK)) {
+        for (var unseen : java.util.List.of(ModBlocks.ELDRITCH_NOTHING, ModBlocks.IMPASSABLE, ModBlocks.ELDRITCH_LOCK)) {
             getVariantBuilder(unseen.get()).partialState().setModels(new ConfiguredModel(models()
-                    .getBuilder(unseen.getId().getPath()).texture("particle", modLoc("block/eldritch_stone"))));
+                    .getBuilder(unseen.getId().getPath()).texture("particle", modLoc("block/runed_stone"))));
         }
         simpleBlock(ModBlocks.CRAB_SPAWNER.get(), models().cubeAll("crab_spawner", modLoc("block/crusted_stone")));
         // faces are picked per block in PickedFaceModel

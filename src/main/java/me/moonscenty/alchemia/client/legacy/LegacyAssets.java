@@ -438,10 +438,10 @@ public final class LegacyAssets {
         for (int i = 1; i <= 4; i++) {
             all.add(block("ancient_rock_" + i, "er_" + i));
         }
-        all.add(block("eldritch_stone", "es_5"));
-        all.add(block("eldritch_stone_2", "es_6"));
-        all.add(block("eldritch_stone_3", "es_7"));
-        all.add(block("eldritch_stone_4", "es_8"));
+        all.add(block("runed_stone", "es_5"));
+        all.add(block("runed_stone_2", "es_6"));
+        all.add(block("runed_stone_3", "es_7"));
+        all.add(block("runed_stone_4", "es_8"));
         all.add(block("eldritch_lock", "deco_2"));
         all.add(block("glyphed_stone", "es_i_2"));
         all.add(block("ancient_doorway", "deco_3"));
@@ -454,7 +454,6 @@ public final class LegacyAssets {
             }
         }
         all.add(LegacyAsset.of("sounds/legacy/urnbreak.ogg").four("sounds/urnbreak.ogg"));
-        all.add(LegacyAsset.of("textures/block/legacy/ancient_bedrock.png").four("textures/misc/particlefield32.png"));
         all.add(LegacyAsset.of("textures/entity/eldritch_cube.png").four("textures/models/eldritch_cube.png"));
         all.add(LegacyAsset.of("textures/entity/crabvent.png").four("textures/models/crabvent.png"));
         all.add(LegacyAsset.of(CRAB_VENT_MESH).four("textures/models/crabvent.obj"));

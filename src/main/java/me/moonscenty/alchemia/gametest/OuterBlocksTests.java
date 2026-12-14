@@ -1,14 +1,18 @@
 package me.moonscenty.alchemia.gametest;
 
 import me.moonscenty.alchemia.Alchemia;
-import me.moonscenty.alchemia.block.eldritch.VacuumBlock;
+import me.moonscenty.alchemia.block.eldritch.EldritchNothingBlock;
+import me.moonscenty.alchemia.block.eldritch.EldritchNothingBlockEntity;
+import me.moonscenty.alchemia.block.eldritch.RunedStoneBlockEntity;
 import me.moonscenty.alchemia.entity.Champions;
 import me.moonscenty.alchemia.registry.ModBlocks;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.monster.Zombie;
+import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
@@ -19,30 +23,63 @@ public class OuterBlocksTests {
     private static final String TEMPLATE = "empty_32x40x32";
 
     @GameTest(template = TEMPLATE)
-    public static void theVoidSpreads(GameTestHelper helper) {
-        BlockPos source = new BlockPos(16, 10, 16);
-        helper.setBlock(source, ModBlocks.VACUUM.get());
-        helper.getLevel().scheduleTick(helper.absolutePos(source), ModBlocks.VACUUM.get(), 1);
-        helper.succeedWhen(() -> {
-            int found = 0;
-            for (BlockPos at : BlockPos.betweenClosed(helper.absolutePos(source.offset(-1, -1, -1)),
-                    helper.absolutePos(source.offset(1, 1, 1)))) {
-                var state = helper.getLevel().getBlockState(at);
-                if (state.is(ModBlocks.VACUUM.get()) && state.getValue(VacuumBlock.SPREAD) == 1) {
-                    found++;
-                }
-            }
-            helper.assertTrue(found > 0, "a step of void beside the source");
-        });
+    public static void nothingShowsOnlyWhereItIsOpen(GameTestHelper helper) {
+        BlockPos at = new BlockPos(16, 10, 16);
+        for (Direction side : Direction.values()) {
+            helper.setBlock(at.relative(side), Blocks.STONE);
+        }
+        helper.setBlock(at, ModBlocks.ELDRITCH_NOTHING.get());
+        helper.assertFalse(helper.getBlockState(at).getValue(EldritchNothingBlock.EXPOSED), "hidden");
+        helper.assertTrue(helper.getLevel().getBlockEntity(helper.absolutePos(at)) == null, "and nothing to draw");
+        helper.setBlock(at.above(), Blocks.AIR);
+        helper.assertTrue(helper.getBlockState(at).getValue(EldritchNothingBlock.EXPOSED), "open once a side is");
+        helper.assertTrue(helper.getLevel().getBlockEntity(helper.absolutePos(at)) instanceof EldritchNothingBlockEntity,
+                "with its face drawn");
+        helper.setBlock(at.above(), ModBlocks.ELDRITCH_NOTHING.get());
+        helper.assertFalse(helper.getBlockState(at).getValue(EldritchNothingBlock.EXPOSED), "and shut again");
+        helper.assertTrue(helper.getLevel().getBlockEntity(helper.absolutePos(at)) == null, "drawing nothing");
+        helper.assertValueEqual(helper.getBlockState(at).getDestroySpeed(helper.getLevel(), helper.absolutePos(at)),
+                -1.0F, "unbreakable");
+        helper.succeed();
+    }
+
+    @GameTest(template = TEMPLATE, timeoutTicks = 100)
+    public static void nothingHurtsWhatSinksIntoIt(GameTestHelper helper) {
+        BlockPos at = new BlockPos(16, 2, 16);
+        helper.setBlock(at, ModBlocks.ELDRITCH_NOTHING.get());
+        Zombie zombie = helper.spawn(EntityType.ZOMBIE, at.above());
+        zombie.setData(me.moonscenty.alchemia.player.ModAttachments.CHAMPION, Champions.ORDINARY);
+        float before = zombie.getHealth();
+        helper.succeedWhen(() -> helper.assertTrue(zombie.getHealth() < before || !zombie.isAlive(),
+                "it is torn at"));
     }
 
     @GameTest(template = TEMPLATE)
-    public static void bareBedrockOpensIntoTheVoid(GameTestHelper helper) {
-        BlockPos rock = new BlockPos(16, 10, 16);
-        helper.setBlock(rock.above(), Blocks.STONE);
-        helper.setBlock(rock, ModBlocks.ANCIENT_BEDROCK.get());
-        helper.setBlock(rock.above(), Blocks.AIR);
-        helper.succeedWhen(() -> helper.assertBlockPresent(ModBlocks.VACUUM.get(), rock));
+    public static void theImpassableIsUnseenButSolid(GameTestHelper helper) {
+        BlockPos at = new BlockPos(16, 2, 16);
+        helper.setBlock(at, ModBlocks.IMPASSABLE.get());
+        var state = helper.getBlockState(at);
+        var pos = helper.absolutePos(at);
+        helper.assertTrue(state.getCollisionShape(helper.getLevel(), pos).bounds().getSize() >= 1.0,
+                "a full block to walk into");
+        helper.assertTrue(state.getShape(helper.getLevel(), pos).isEmpty(), "and nothing to point at");
+        helper.assertValueEqual(state.getRenderShape(), net.minecraft.world.level.block.RenderShape.INVISIBLE,
+                "unseen");
+        helper.succeed();
+    }
+
+    @GameTest(template = TEMPLATE)
+    public static void runedStoneIsATrapThatDropsNothing(GameTestHelper helper) {
+        BlockPos at = new BlockPos(16, 2, 16);
+        helper.setBlock(at, ModBlocks.RUNED_STONE.get());
+        var pos = helper.absolutePos(at);
+        var state = helper.getBlockState(at);
+        helper.assertTrue(helper.getLevel().getBlockEntity(pos) instanceof RunedStoneBlockEntity, "the trap");
+        helper.assertTrue(Block.getDrops(state, helper.getLevel(), pos, helper.getLevel().getBlockEntity(pos))
+                .isEmpty(), "drops nothing");
+        helper.assertValueEqual(state.getDestroySpeed(helper.getLevel(), pos), 15.0F, "hardness 15");
+        helper.assertValueEqual(ModBlocks.RUNED_STONE.get().getExplosionResistance(), 30.0F, "resistance 30");
+        helper.succeed();
     }
 
     @GameTest(template = TEMPLATE)

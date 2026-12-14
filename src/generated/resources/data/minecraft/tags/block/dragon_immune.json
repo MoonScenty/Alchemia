@@ -1,8 +1,7 @@
 {
   "values": [
-    "alchemia:ancient_bedrock",
-    "alchemia:vacuum",
+    "alchemia:eldritch_nothing",
     "alchemia:eldritch_lock",
-    "alchemia:eldritch_door"
+    "alchemia:impassable"
   ]
 }

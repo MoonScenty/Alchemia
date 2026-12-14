@@ -23,7 +23,7 @@
   "triggers": {
     "blocks": [
       "alchemia:glyphed_stone",
-      "alchemia:eldritch_stone"
+      "alchemia:runed_stone"
     ]
   }
 }

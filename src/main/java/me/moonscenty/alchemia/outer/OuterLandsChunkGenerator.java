@@ -6,7 +6,6 @@ import java.util.concurrent.CompletableFuture;
 import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 
-import me.moonscenty.alchemia.registry.ModBlocks;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.WorldGenRegion;
 import net.minecraft.world.level.LevelHeightAccessor;
@@ -18,7 +17,6 @@ import net.minecraft.world.level.biome.BiomeSource;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.chunk.ChunkAccess;
 import net.minecraft.world.level.chunk.ChunkGenerator;
-import net.minecraft.world.level.chunk.LevelChunkSection;
 import net.minecraft.world.level.levelgen.GenerationStep;
 import net.minecraft.world.level.levelgen.Heightmap;
 import net.minecraft.world.level.levelgen.RandomState;
@@ -39,33 +37,10 @@ public class OuterLandsChunkGenerator extends ChunkGenerator {
         return CODEC;
     }
 
-    private static BlockState bedrock() {
-        return ModBlocks.ANCIENT_BEDROCK.get().defaultBlockState();
-    }
-
+    // original ChunkProviderOuter: nothing but air until the maze is carved
     @Override
     public CompletableFuture<ChunkAccess> fillFromNoise(Blender blender, RandomState random,
             StructureManager structures, ChunkAccess chunk) {
-        BlockState bedrock = bedrock();
-        Heightmap ocean = chunk.getOrCreateHeightmapUnprimed(Heightmap.Types.OCEAN_FLOOR_WG);
-        Heightmap surface = chunk.getOrCreateHeightmapUnprimed(Heightmap.Types.WORLD_SURFACE_WG);
-        for (int index = 0; index < chunk.getSectionsCount(); index++) {
-            LevelChunkSection section = chunk.getSection(index);
-            for (int y = 0; y < 16; y++) {
-                for (int x = 0; x < 16; x++) {
-                    for (int z = 0; z < 16; z++) {
-                        section.setBlockState(x, y, z, bedrock, false);
-                    }
-                }
-            }
-        }
-        int top = chunk.getMaxBuildHeight() - 1;
-        for (int x = 0; x < 16; x++) {
-            for (int z = 0; z < 16; z++) {
-                ocean.update(x, top, z, bedrock);
-                surface.update(x, top, z, bedrock);
-            }
-        }
         return CompletableFuture.completedFuture(chunk);
     }
 
@@ -108,14 +83,12 @@ public class OuterLandsChunkGenerator extends ChunkGenerator {
 
     @Override
     public int getBaseHeight(int x, int z, Heightmap.Types type, LevelHeightAccessor level, RandomState random) {
-        return level.getMaxBuildHeight();
+        return level.getMinBuildHeight();
     }
 
     @Override
     public NoiseColumn getBaseColumn(int x, int z, LevelHeightAccessor level, RandomState random) {
-        BlockState[] column = new BlockState[level.getHeight()];
-        java.util.Arrays.fill(column, bedrock());
-        return new NoiseColumn(level.getMinBuildHeight(), column);
+        return new NoiseColumn(level.getMinBuildHeight(), new BlockState[0]);
     }
 
     @Override

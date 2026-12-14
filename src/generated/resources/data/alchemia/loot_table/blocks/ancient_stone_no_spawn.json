@@ -11,11 +11,11 @@
       "entries": [
         {
           "type": "minecraft:item",
-          "name": "alchemia:eldritch_stone"
+          "name": "alchemia:ancient_stone_no_spawn"
         }
       ],
       "rolls": 1.0
     }
   ],
-  "random_sequence": "alchemia:blocks/eldritch_stone"
+  "random_sequence": "alchemia:blocks/ancient_stone_no_spawn"
 }

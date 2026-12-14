@@ -70,10 +70,10 @@ public class ModBlockTagsProvider extends BlockTagsProvider {
         tag(BlockTags.MINEABLE_WITH_PICKAXE).add(ModBlocks.ESSENTIA_RESERVOIR.get(),
                 ModBlocks.ADVANCED_ALCHEMICAL_FURNACE.get());
         tag(BlockTags.MINEABLE_WITH_PICKAXE).add(ModBlocks.CRAB_SPAWNER.get());
-        tag(BlockTags.WITHER_IMMUNE).add(ModBlocks.ANCIENT_BEDROCK.get(), ModBlocks.VACUUM.get(),
-                ModBlocks.ELDRITCH_LOCK.get(), ModBlocks.ELDRITCH_DOOR.get());
-        tag(BlockTags.DRAGON_IMMUNE).add(ModBlocks.ANCIENT_BEDROCK.get(), ModBlocks.VACUUM.get(),
-                ModBlocks.ELDRITCH_LOCK.get(), ModBlocks.ELDRITCH_DOOR.get());
+        tag(BlockTags.WITHER_IMMUNE).add(ModBlocks.ELDRITCH_NOTHING.get(), ModBlocks.ELDRITCH_LOCK.get(),
+                ModBlocks.IMPASSABLE.get());
+        tag(BlockTags.DRAGON_IMMUNE).add(ModBlocks.ELDRITCH_NOTHING.get(), ModBlocks.ELDRITCH_LOCK.get(),
+                ModBlocks.IMPASSABLE.get());
 
         tag(ModTags.Blocks.MINEABLE_PRIMAL_CRUSHER)
                 .addTag(net.minecraft.tags.BlockTags.MINEABLE_WITH_PICKAXE)
@@ -115,21 +115,22 @@ public class ModBlockTagsProvider extends BlockTagsProvider {
         tag(Tags.Blocks.STORAGE_BLOCKS).addTag(ModTags.Blocks.STORAGE_BLOCKS_AMBER);
         tag(BlockTags.BEACON_BASE_BLOCKS).add(ModBlocks.AMBER_BLOCK.get(), ModBlocks.AMBER_BRICKS.get());
         tag(BlockTags.BEACON_BASE_BLOCKS).add(ModBlocks.ARCANE_STONE.get(), ModBlocks.ARCANE_STONE_BRICKS.block().get(),
-                ModBlocks.ANCIENT_STONE.block().get(), ModBlocks.ELDRITCH_STONE.get(), ModBlocks.ANCIENT_ROCK.get(),
+                ModBlocks.ANCIENT_STONE.block().get(), ModBlocks.ANCIENT_STONE_NO_SPAWN.get(), ModBlocks.ANCIENT_ROCK.get(),
                 ModBlocks.ANCIENT_TILE.get(), ModBlocks.ANCIENT_DOORWAY.get(), ModBlocks.GLYPHED_STONE.get(),
-                ModBlocks.CRUSTED_STONE.get(), ModBlocks.GLOWING_CRUSTED_STONE.get(), ModBlocks.ANCIENT_BEDROCK.get());
+                ModBlocks.CRUSTED_STONE.get(), ModBlocks.GLOWING_CRUSTED_STONE.get());
         tag(BlockTags.MINEABLE_WITH_PICKAXE).add(ModBlocks.AMBER_BLOCK.get(), ModBlocks.AMBER_BRICKS.get());
 
         tag(ModTags.Blocks.ELDRITCH_STONEWORK).add(ModBlocks.ELDRITCH_ALTAR.get(), ModBlocks.ELDRITCH_CAP.get(),
                 ModBlocks.ELDRITCH_OBELISK.get(), ModBlocks.ELDRITCH_OBELISK_BODY.get(), ModBlocks.ELDRITCH_PORTAL.get());
         tag(BlockTags.MINEABLE_WITH_AXE).add(ModBlocks.BANNER.get());
 
-        tag(BlockTags.MINEABLE_WITH_PICKAXE).add(ModBlocks.ARCANE_STONE.get(), ModBlocks.ELDRITCH_STONE.get());
+        tag(BlockTags.MINEABLE_WITH_PICKAXE).add(ModBlocks.ARCANE_STONE.get(), ModBlocks.RUNED_STONE.get(),
+                ModBlocks.ANCIENT_STONE_NO_SPAWN.get());
         tag(BlockTags.MINEABLE_WITH_PICKAXE).add(ModBlocks.OBSIDIAN_TILE.get(), ModBlocks.OBSIDIAN_TOTEM.get(),
                 ModBlocks.CHARGED_OBSIDIAN_TOTEM.get());
         tag(BlockTags.BEACON_BASE_BLOCKS).add(ModBlocks.OBSIDIAN_TILE.get(), ModBlocks.OBSIDIAN_TOTEM.get(),
                 ModBlocks.CHARGED_OBSIDIAN_TOTEM.get());
-        tag(BlockTags.NEEDS_STONE_TOOL).add(ModBlocks.ARCANE_STONE.get(), ModBlocks.ELDRITCH_STONE.get());
+        tag(BlockTags.NEEDS_STONE_TOOL).add(ModBlocks.ARCANE_STONE.get(), ModBlocks.ANCIENT_STONE_NO_SPAWN.get());
         for (StoneSet set : ModBlocks.STONE_SETS) {
             tag(BlockTags.MINEABLE_WITH_PICKAXE).add(set.block().get(), set.stairs().get(), set.slab().get());
             tag(BlockTags.NEEDS_STONE_TOOL).add(set.block().get(), set.stairs().get(), set.slab().get());

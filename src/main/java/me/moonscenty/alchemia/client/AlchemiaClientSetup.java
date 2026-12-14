@@ -61,8 +61,9 @@ public class AlchemiaClientSetup {
         picked(event, ModBlocks.ANCIENT_STONE.stairs().get(), PickedFaceModel.scattered(100), ancient);
         picked(event, ModBlocks.ANCIENT_ROCK.get(), PickedFaceModel.tiled(), "block/ancient_rock_1",
                 "block/ancient_rock_2", "block/ancient_rock_3", "block/ancient_rock_4");
-        picked(event, ModBlocks.ELDRITCH_STONE.get(), PickedFaceModel.scattered(0), "block/eldritch_stone",
-                "block/eldritch_stone_2", "block/eldritch_stone_3", "block/eldritch_stone_4");
+        picked(event, ModBlocks.ANCIENT_STONE_NO_SPAWN.get(), PickedFaceModel.scattered(0), ancient);
+        picked(event, ModBlocks.RUNED_STONE.get(), PickedFaceModel.scattered(0), "block/runed_stone",
+                "block/runed_stone_2", "block/runed_stone_3", "block/runed_stone_4");
         Stream.of(ModBlocks.TUBE, ModBlocks.TUBE_VALVE, ModBlocks.TUBE_ONEWAY, ModBlocks.TUBE_RESTRICT,
                 ModBlocks.TUBE_FILTER, ModBlocks.TUBE_BUFFER).forEach(tube -> tube.get().getStateDefinition()
                 .getPossibleStates().forEach(state -> event.getModels().computeIfPresent(
@@ -390,6 +391,7 @@ public class AlchemiaClientSetup {
                 AdvancedAlchemicalFurnaceRenderer::new);
         event.registerBlockEntityRenderer(ModBlockEntities.ELDRITCH_LOCK.get(), EldritchLockRenderer::new);
         event.registerBlockEntityRenderer(ModBlockEntities.CRAB_SPAWNER.get(), CrabSpawnerRenderer::new);
+        event.registerBlockEntityRenderer(ModBlockEntities.ELDRITCH_NOTHING.get(), EldritchNothingRenderer::new);
         event.registerEntityRenderer(ModEntities.ASPECT_ORB.get(), AspectOrbRenderer::new);
         event.registerEntityRenderer(ModEntities.FOLLOWING_ITEM.get(), net.minecraft.client.renderer.entity.ItemEntityRenderer::new);
         event.registerEntityRenderer(ModEntities.PRIMAL_ARROW.get(), PrimalArrowRenderer::new);

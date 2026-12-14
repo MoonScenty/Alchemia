@@ -68,15 +68,15 @@ public final class NodeEffects {
     }
 
     // original PacketFXBlockZap
-    public static void zap(BlockPos from, BlockPos to) {
+    public static void zap(org.joml.Vector3f from, org.joml.Vector3f to) {
         ClientLevel level = Minecraft.getInstance().level;
         if (level == null) {
             return;
         }
-        me.moonscenty.alchemia.client.particle.LightningBolt.nodeBolt(level, from.getX() + 0.5, from.getY() + 0.5,
-                from.getZ() + 0.5, to.getX() + 0.5, to.getY() + 0.5, to.getZ() + 0.5);
-        level.playLocalSound(from.getX() + 0.5, from.getY() + 0.5, from.getZ() + 0.5, ModSounds.ZAP.get(),
-                SoundSource.BLOCKS, 0.1F, 1.0F + level.random.nextFloat() * 0.2F, false);
+        me.moonscenty.alchemia.client.particle.LightningBolt.nodeBolt(level, from.x(), from.y(), from.z(), to.x(),
+                to.y(), to.z());
+        level.playLocalSound(from.x(), from.y(), from.z(), ModSounds.ZAP.get(), SoundSource.BLOCKS, 0.1F,
+                1.0F + level.random.nextFloat() * 0.2F, false);
     }
 
     public static void burst(net.minecraft.world.entity.Entity at, float size) {

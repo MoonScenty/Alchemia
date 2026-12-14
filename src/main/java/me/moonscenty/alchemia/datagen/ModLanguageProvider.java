@@ -435,7 +435,8 @@ public abstract class ModLanguageProvider extends LanguageProvider {
         addBlock(ModBlocks.ANCIENT_STONE.block(), pick("Ancient Stone", "고대 돌"));
         addBlock(ModBlocks.ANCIENT_STONE.stairs(), pick("Ancient Stone Stairs", "고대 돌 계단"));
         addBlock(ModBlocks.ANCIENT_STONE.slab(), pick("Ancient Stone Slab", "고대 돌 반 블록"));
-        addBlock(ModBlocks.ELDRITCH_STONE, pick("Eldritch Stone", "엘드리치 돌"));
+        addBlock(ModBlocks.ANCIENT_STONE_NO_SPAWN, pick("Ancient Stone", "고대 돌"));
+        addBlock(ModBlocks.RUNED_STONE, pick("Runed Stone", "룬 새긴 돌"));
         addBlock(ModBlocks.OBSIDIAN_TILE, pick("Obsidian Tile", "흑요석 타일"));
         addBlock(ModBlocks.OBSIDIAN_TOTEM, pick("Obsidian Totem", "흑요석 토템"));
         addBlock(ModBlocks.CHARGED_OBSIDIAN_TOTEM, pick("Charged Obsidian Totem", "충전된 흑요석 토템"));
@@ -447,10 +448,9 @@ public abstract class ModLanguageProvider extends LanguageProvider {
         addBlock(ModBlocks.GLOWING_CRUSTED_STONE, pick("Glowing Crusted Stone", "빛나는 딱지 앉은 돌"));
         addBlock(ModBlocks.LOOT_URN, pick("Ancient Urn", "오래된 항아리"));
         addBlock(ModBlocks.LOOT_CRATE, pick("Old Crate", "오래된 상자"));
-        addBlock(ModBlocks.ANCIENT_BEDROCK, pick("Ancient Bedrock", "고대 기반암"));
-        addBlock(ModBlocks.VACUUM, pick("Deadly Void", "죽음의 공허"));
+        addBlock(ModBlocks.ELDRITCH_NOTHING, pick("Eldritch Nothing", "엘드리치 허무"));
         addBlock(ModBlocks.ELDRITCH_LOCK, pick("Eldritch Lock", "엘드리치 자물쇠"));
-        addBlock(ModBlocks.ELDRITCH_DOOR, pick("Void Door", "공허의 문"));
+        addBlock(ModBlocks.IMPASSABLE, pick("Impassable", "통행 불가"));
         addBlock(ModBlocks.CRAB_SPAWNER, pick("Crab Vent", "게 구멍"));
         addBlock(ModBlocks.LIQUID_DEATH, pick("Liquid Death", "액체 죽음"));
         addItem(ModItems.RUNED_TABLET, pick("Runed Tablet", "룬 석판"));

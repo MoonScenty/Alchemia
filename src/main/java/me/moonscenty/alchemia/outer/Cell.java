@@ -16,12 +16,11 @@ public final class Cell {
     public static final int KEY_ROOM = 6;
     public static final int NEST = 7;
     public static final int LIBRARY = 8;
-    public static final int PASSAGE_ROOM = 11;
+    // 9 and 10 are plain passages
+    public static final int TRAPPED = 11;
     public static final int CRUSTED = 12;
-    public static final int PUNCTURED = 21;
-    public static final int OVERGROWN = 22;
-    public static final int TAINTED = 23;
-    public static final int WEBBED = 24;
+    public static final int TAINTED = 13;
+    public static final int WEBBED = 14;
     // only while a maze is being carved
     static final int CARVING = 99;
 

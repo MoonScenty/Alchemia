@@ -74,7 +74,6 @@ public class ModBlockLootProvider extends BlockLootSubProvider {
         add(ModBlocks.SILVERWOOD.leaves().get(), block -> createSilverwoodLeavesDrops(block, ModBlocks.SILVERWOOD.sapling().get()));
 
         dropSelf(ModBlocks.ARCANE_STONE.get());
-        dropSelf(ModBlocks.ELDRITCH_STONE.get());
         dropSelf(ModBlocks.OBSIDIAN_TILE.get());
         // ManaPodBlock.getDrops gives the beans with the pod's aspect
         add(ModBlocks.MANA_POD.get(), noDrop());
@@ -165,6 +164,7 @@ public class ModBlockLootProvider extends BlockLootSubProvider {
         dropSelf(ModBlocks.INFUSION_MATRIX.get());
         dropOther(ModBlocks.ARCANE_PILLAR.get(), ModBlocks.ARCANE_STONE.get());
         for (var stone : java.util.List.of(ModBlocks.ANCIENT_ROCK, ModBlocks.ANCIENT_TILE, ModBlocks.GLYPHED_STONE,
+                ModBlocks.ANCIENT_STONE_NO_SPAWN,
                 ModBlocks.CRUSTED_STONE, ModBlocks.GLOWING_CRUSTED_STONE)) {
             dropSelf(stone.get());
         }

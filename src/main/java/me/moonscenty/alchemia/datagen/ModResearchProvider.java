@@ -400,7 +400,7 @@ public class ModResearchProvider {
                 .parents("crimson", "eldritch_major").warp(6).recipes("eldritch_eye").in(c);
         r("enter_outer", at, null, -3, 4, 1).picture().hidden().round().parents("oculus").in(c);
         r("outer_rev", at, null, -5, 3, 1, ModAspects.ELDRITCH, 4, ModAspects.MIND, 4).picture().lost().secondary()
-                .special().blocks(ModBlocks.GLYPHED_STONE.get(), ModBlocks.ELDRITCH_STONE.get())
+                .special().blocks(ModBlocks.GLYPHED_STONE.get(), ModBlocks.RUNED_STONE.get())
                 .parents("enter_outer").in(c);
         r("prim_pearl", at, ModItems.PRIMORDIAL_PEARL.get(), 0, 4, 1, ModAspects.AIR, 8, ModAspects.EARTH, 8,
                 ModAspects.FIRE, 8, ModAspects.WATER, 8, ModAspects.ORDER, 8, ModAspects.ENTROPY, 8).lost()

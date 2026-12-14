@@ -13,6 +13,7 @@ import me.moonscenty.alchemia.outer.OuterLands;
 import me.moonscenty.alchemia.outer.OuterLandsChunkGenerator;
 import me.moonscenty.alchemia.registry.ModBlocks;
 import net.minecraft.core.BlockPos;
+import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
@@ -51,6 +52,21 @@ public class OuterLandsTests {
                 }
             }
         }
+        int minX = Integer.MAX_VALUE;
+        int maxX = Integer.MIN_VALUE;
+        int minZ = Integer.MAX_VALUE;
+        int maxZ = Integer.MIN_VALUE;
+        for (long c : cells) {
+            var chunk = new net.minecraft.world.level.ChunkPos(c);
+            minX = Math.min(minX, chunk.x);
+            maxX = Math.max(maxX, chunk.x);
+            minZ = Math.min(minZ, chunk.z);
+            maxZ = Math.max(maxZ, chunk.z);
+            int feature = labyrinth.get(chunk.x, chunk.z).feature;
+            helper.assertTrue(feature >= 0 && feature <= Cell.WEBBED, "only the original's rooms: " + feature);
+        }
+        helper.assertTrue(maxX - minX + 1 <= 21 && maxZ - minZ + 1 <= 21, "no wider than 21: "
+                + (maxX - minX + 1) + " by " + (maxZ - minZ + 1));
         helper.assertTrue(portals == 1 && labyrinth.get(20000, 20000).feature == Cell.PORTAL,
                 "one portal, in the altar's chunk");
         helper.assertTrue(keys == 1, "one key room: " + keys);
@@ -101,8 +117,18 @@ public class OuterLandsTests {
                 "the way out over it");
         helper.assertTrue(level.getBlockState(new BlockPos(x, y + 4, z)).is(ModBlocks.ELDRITCH_OBELISK.get()),
                 "and the obelisk over that");
-        helper.assertTrue(level.getBlockState(new BlockPos(x, y + 1, z)).is(ModBlocks.ANCIENT_TILE.get()),
-                "on a tiled floor");
+        helper.assertTrue(level.getBlockState(new BlockPos(x, y + 1, z)).is(ModBlocks.ANCIENT_STONE_NO_SPAWN.get()),
+                "on a floor nothing spawns on: " + level.getBlockState(new BlockPos(x, y + 1, z)));
+        int x0 = cx * 16;
+        int z0 = cz * 16;
+        helper.assertTrue(level.getBlockState(new BlockPos(x0 + 1, y + 5, z0 + 1)).is(net.minecraft.world.level.block.Blocks.BEDROCK),
+                "bedrock outside");
+        BlockState wall = level.getBlockState(new BlockPos(x0 + 2, y + 5, z0 + 3));
+        helper.assertTrue(wall.is(ModBlocks.ELDRITCH_NOTHING.get())
+                && wall.getValue(me.moonscenty.alchemia.block.eldritch.EldritchNothingBlock.EXPOSED),
+                "nothing within, open beside the empty corner: " + wall);
+        helper.assertTrue(level.getBlockState(new BlockPos(x0 + 2, y + 5, z0 + 2)).is(ModBlocks.ELDRITCH_NOTHING.get()),
+                "and nothing in the corner of the shell");
         helper.succeed();
     }
 

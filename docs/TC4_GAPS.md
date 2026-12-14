@@ -35,7 +35,7 @@ TC4(1.7.10-4.2.3.5) 원본 코드와 우리 코드를 일곱 갈래로 나눠 �
 대조하다 `PORTING_PLAN.md`가 TC5 값을 원본 값처럼 적은 곳이 나왔다. 해당 작업을 할 때 함께 고친다.
 
 - 보스·교단 체력과 드롭(엔티티 갈래 참고).
-- Magical Forest 가중치 3(TC4 5), 미로 크기 15~29와 방 확률(TC4 11~21), Eerie 잎 색 0x404840(TC4 0x405340), End에도 광석·노드를 놓는다고 한 것(TC4는 놓지 않음).
+- Magical Forest 가중치 3(TC4 5), ~~미로 크기 15~29와 방 확률(TC4 11~21)~~(2026-12-14 고침), Eerie 잎 색 0x404840(TC4 0x405340), End에도 광석·노드를 놓는다고 한 것(TC4는 놓지 않음).
 - 셉터 조립값 ×10을 "원본대로"라고 한 것(TC4 ×1.5).
 - Levitator를 "TC4 그림 없음"이라 한 것(jar에 `liftertop`·`lifterside`가 있다).
 - Flux Flu를 "TC5 이름"이라 한 것(TC4 4.2.3.5도 Flux Flu·Flux Phage·Deadly Gaze를 쓴다).
@@ -50,7 +50,7 @@ TC4(1.7.10-4.2.3.5) 원본 코드와 우리 코드를 일곱 갈래로 나눠 �
 ~~3. **몹 값**: 보스·교단 체력과 드롭, Champion, Taint 계열 수치, Wisp·Pech 동작.~~ (2026-12-14 끝, 남은 부분은 각 항목에 적음)
 ~~4. **오염 체계**: Taint Spore·Spore Swarmer, Tainted Crawler·Thaumic Slime의 TC4 구현, Crusted Taint·Tainted Soil 값, Fibrous Taint의 TC4 형태(Tainted Grass·Plant·Spore Stalk), Tainted Land 자연 생성.~~ (2026-12-14 끝, 남은 부분은 각 항목에 적음)
 ~~5. **월드 구조물과 블록**: Obsidian Tile·Totem·Charged Totem, Eldritch Ring 바닥, Hilltop Stones, Totem 생성, Mana Pod·Mana Bean, 마을 Wizard Tower·Banker Home과 두 주민.~~ (2026-12-14 끝, 남은 부분은 각 항목에 적음)
-6. **Outer Lands**: Eldritch Nothing·Impassable 등 블록, 빈 공기 지형과 미로 크기, TC4 방 배치, Runed Stone 함정, Eldritch Stone 정리.
+6. ~~**Outer Lands**: Eldritch Nothing·Impassable 등 블록, 빈 공기 지형과 미로 크기, TC4 방 배치, Runed Stone 함정, Eldritch Stone 정리.~~ (2026-12-14 끝, 남은 부분은 각 항목에 적음)
 7. **레시피와 연구 페이지**: TC5 레시피(Infusion Matrix, Arcane Pedestal, Alchemical Construct, Primal Charm), 연구 페이지 구성과 순서.
 8. **장치 동작과 모양**: Essentia Tube 흡입 체계, Research Table 두 칸 구조, Levitator, 2단계 블록 모양.
 9. **블록·아이템 값**: 경도·빛·드롭·이름 차이, Thaumium 도구 값, 수리 재료, Sinister Lodestone, Traveling Trunk.
@@ -86,7 +86,7 @@ Air/Fire/Water/Earth/Order/Entropy Infused Stone, Crystal Cluster(6색), Mixed C
 - **Arcane Stone Bricks**(blockCosmeticSolid 7) — 동작 다름 — 위와 같이 4/20 대신 2/6(`ModBlocks.java:530`). 그림 `arcane_stone` 같음 — 크기 작음 — 문서 기록 없음.
 - **Golem Fetter / Active Golem Fetter**(blockCosmeticSolid 9·10) — 없음 — 레드스톤에 따라 9↔10, 윗면 `golem_stone_top(_active)`, 옆 `golem_stone_side`, 아래 `arcane_stone`(`BlockCosmeticSolid.java:94-97,353-363`) — 크기 중간 — 문서 기록 없음(골렘 2단계만 1422).
 - **Ancient Rock**(blockCosmeticSolid 12) — 동작 다름 — TC4 경도 2·저항 6, 스폰 허용. 우리 `ModBlocks.java:536`은 6/20, 스폰 불가. 그림(2×2 `er_1~4`)은 같다 — 크기 작음 — 문서 기록 없음.
-- **Ancient Stone (스폰 불가판)**(blockCosmeticSolid 13) — 없음 — TC4 미로가 이 메타를 쓴다(`dim/GenCommon.java` 바이트코드 30e `bipush 13`), 스폰 불가(`BlockCosmeticSolid.java:154`). 우리 미로는 스폰 가능한 Ancient Stone 하나로 깐다(`outer/MazeBuilder.java:133`) — 크기 작음 — 문서 기록 없음.
+- ~~**Ancient Stone (스폰 불가판)**(blockCosmeticSolid 13)~~ — 고침(2026-12-14): 블록 추가(`ancient_stone_no_spawn`, 이름 "Ancient Stone", 그림은 Ancient Stone과 같음, 스폰 불가, 자기 드롭). 미로의 형 19가 이것을 놓는다. 남은 것: TC4는 크리에이티브 목록에 없지만 우리는 다른 아이템처럼 탭에 있다. 옛 설명: 없음 — TC4 미로가 이 메타를 쓴다(`dim/GenCommon.java` 바이트코드 30e `bipush 13`), 스폰 불가(`BlockCosmeticSolid.java:154`). 우리 미로는 스폰 가능한 Ancient Stone 하나로 깐다(`outer/MazeBuilder.java:133`) — 크기 작음 — 문서 기록 없음.
 - **Crusted Stone**(blockCosmeticSolid 14) — 동작 다름 — TC4 경도 2·저항 6, 빛 4(`BlockCosmeticSolid.java:196`). 우리 `ModBlocks.java:545`는 1/5, 빛 0 — 크기 작음 — 문서 기록 없음.
 - **Ancient Stone Pedestal**(blockCosmeticSolid 15) — 동작 다름 — TC4는 스폰 허용, 우리 `ModBlocks.java:538`은 스폰 불가. 그림·경도 같음 — 크기 작음 — 문서 기록 없음.
 - **신호기 기반 태그**(blockCosmeticSolid 전체; 여러 블록에 걸친 공통 사항이라 개수에 넣지 않음) — 동작 다름 — TC4는 blockCosmeticSolid 모든 메타만 신호기 기반(`BlockCosmeticSolid.java:349`). 우리는 Amber Block/Bricks, Alchemical Construct 둘, Eldritch Stone, Glyphed/Glowing Crusted Stone, Ancient Doorway, Ancient Bedrock까지 넣고 두 Paving Stone은 뺐다(`datagen/ModBlockTagsProvider.java:35,117-118`) — 크기 작음 — 문서 기록 없음(87은 TC5 기준 "호박 신호기 기반").
@@ -146,7 +146,7 @@ Air/Fire/Water/Earth/Order/Entropy Infused Stone, Crystal Cluster(6색), Mixed C
 - **Glimmer of Light**(blockAiry 2·3) — 동작 다름 — 이름만 다르다("Lamp Light", `ModBlocks.java:228`). 빛 15·공기 취급은 같다 — 크기 작음 — 문서 기록 없음.
 - **Static Field**(blockAiry 10) — 동작 다름 — 이름 "Shock". TC4는 닿으면 수평 속도 ×0.8, 청록 FXSpark(`BlockAiry.java:281-300,377-383`), 빛 8. 우리는 구속 효과 20틱, 바닐라 `electric_spark`, 빛 7(`ShockBlock.java:50-70`) — 크기 작음 — 문서 기록 없음.
 - **Sapping Field**(blockAiry 11) — 동작 다름 — TC4는 엘드리치 몹이 아니면 1/100 위더 피해 1, 수평 ×0.66, 허기 0.05, Weakness II 100틱, 보라 FXSpark와 `jacobs` 소리, 빛 8(`BlockAiry.java:384-399`). 우리 `eldritch/SappingBlock.java:51`은 Wither·Slowness II·Hunger II 40틱, 파티클·소리 없음, 빛 7, 이름 "Sapping" — 크기 중간 — 문서 기록 없음.
-- **Impassable**(blockAiry 12) — 없음 — 보이지 않는 부서지지 않는 꽉 찬 충돌 블록으로 TC4 미로가 쓴다(`dim/GenCommon.java` 바이트코드 14c-151 `blockAiry`, `bipush 12`; `BlockAiry.java:89-107,148-162`) — 크기 작음 — 문서 기록 없음.
+- ~~**Impassable**(blockAiry 12)~~ — 고침(2026-12-14): 블록 추가(`impassable`): 보이지 않고 겨눌 수 없으며 꽉 찬 충돌 상자, 부서지지 않음, 아이템 없음. 보스 방 문(형 17)에 쓰고 자물쇠가 둘레 ±2를 걷어낸다. 옛 설명: 없음 — 보이지 않는 부서지지 않는 꽉 찬 충돌 블록으로 TC4 미로가 쓴다(`dim/GenCommon.java` 바이트코드 14c-151 `blockAiry`, `bipush 12`; `BlockAiry.java:89-107,148-162`) — 크기 작음 — 문서 기록 없음.
 
 #### blockCandle
 
@@ -161,16 +161,16 @@ Air/Fire/Water/Earth/Order/Entropy Infused Stone, Crystal Cluster(6색), Mixed C
 #### 그 밖
 
 - **Empty Space**(blockHole) — 동작 다름 — TC4 빛 0.7×15=10(`BlockHole.java:32`). 우리 `ModBlocks.java:398`은 빛 없음, 이름 "Hole" — 크기 작음 — 문서 기록 없음.
-- **blockEldritchNothing**(Outer Lands 경계) — TC5 대체물 — TC4는 부서지지 않는 블록, 빛 3, 안쪽 1/8 들인 충돌 상자, 20틱 넘게 산 엔티티(크리에이티브 제외)에 outOfWorld 8(`BlockEldritchNothing.java:26-32,82-98`). 우리는 퍼져 나가는 공기 블록 Vacuum("Deadly Void")이 대신하고 피해 10/1(`eldritch/VacuumBlock.java:138`, `ModBlocks.java:578`) — 크기 중간 — 문서 기록 있음(1430, "Outer Lands 미로는 TC5식"으로만).
+- ~~**blockEldritchNothing**(Outer Lands 경계)~~ — 고침(2026-12-14): 블록 추가(`eldritch_nothing`), 자세한 것은 아래 Eldritch Nothing 항목. 옛 설명: TC5 대체물 — TC4는 부서지지 않는 블록, 빛 3, 안쪽 1/8 들인 충돌 상자, 20틱 넘게 산 엔티티(크리에이티브 제외)에 outOfWorld 8(`BlockEldritchNothing.java:26-32,82-98`). 우리는 퍼져 나가는 공기 블록 Vacuum("Deadly Void")이 대신하고 피해 10/1(`eldritch/VacuumBlock.java:138`, `ModBlocks.java:578`) — 크기 중간 — 문서 기록 있음(1430, "Outer Lands 미로는 TC5식"으로만).
 - **Old Urn**(blockLootUrn) — 동작 다름 — 이름 "Ancient Urn". TC4는 섬세한 손길로도 전리품만 떨군다(renderAsNormalBlock false라 silk 불가). 우리 `LootBlock.java` getDrops는 섬세한 손길이면 항아리 자체. TC4 소리는 밟기·부수기 모두 `urnbreak` 음높이 0.7, 우리는 부수기만 1.0(`ModBlocks.java:549-556`) — 크기 작음 — 문서 기록 없음.
 - **Abandoned Crate**(blockLootCrate) — 동작 다름 — 이름 "Old Crate", 섬세한 손길 차이는 위와 같다(`ModBlocks.java:557`) — 크기 작음 — 문서 기록 없음.
 - **blockEldritch 6**(`deco_1`, 이름 없음, 경도 4·저항 100·빛 5) — 확인 못 함 — TC4 세계 생성에서 이 메타를 놓는 곳을 찾지 못했다. 우리에게는 대응 블록이 없다.
 
 #### 우리만 있는 것
 
-- **Eldritch Stone**(`eldritch_stone`) — TC5 대체물 — TC4 Runed Stone(blockEldritch 10, `es_5~8`)은 TileEldritchTrap이 든 함정이고 드롭 없음·경도 15·저항 30·크리에이티브에 없다. 우리는 그 그림을 쓰는 평범한 장식 블록 15/1000, 자기 드롭, 아이템 있음(`ModBlocks.java:532`, `ModBlockLootProvider.java:78`), Eldritch Ring 바닥에 쓴다 — 크기 작음 — 문서 기록 있음(1547 함정 없음, 1559 고리 바닥).
-- **Ancient Bedrock**(`ancient_bedrock`) — TC4에 없음 — TC4 미로는 바닐라 Bedrock을 쓴다(`dim/GenCommon.java` 바이트코드 13c `Blocks.bedrock`). 우리는 부수면 Vacuum으로 바뀌는 블록(`eldritch/AncientBedrockBlock.java:35`, `ModBlocks.java:574`), 아이템 있음 — 크기 작음 — 문서 기록 있음(1430, 간접).
-- **Void Door**(`eldritch_door`) — TC4에 없음 — 보이지 않는 부서지지 않는 문 블록(`ModBlocks.java:584`, `outer/MazeBuilder.java:183`, `outer/BossRooms.java:84`). TC4 미로 문은 Ancient Doorway(7)·Ancient Locking Mechanism(8)이다 — 크기 작음 — 문서 기록 있음(1430, 간접).
+- ~~**Eldritch Stone**(`eldritch_stone`)~~ — 고침(2026-12-14): `eldritch_stone`을 걷어내고 TC4 Runed Stone(`runed_stone`)으로 바꿨다. 자세한 것은 아래 Runed Stone 항목. 옛 설명: TC5 대체물 — TC4 Runed Stone(blockEldritch 10, `es_5~8`)은 TileEldritchTrap이 든 함정이고 드롭 없음·경도 15·저항 30·크리에이티브에 없다. 우리는 그 그림을 쓰는 평범한 장식 블록 15/1000, 자기 드롭, 아이템 있음(`ModBlocks.java:532`, `ModBlockLootProvider.java:78`), Eldritch Ring 바닥에 쓴다 — 크기 작음 — 문서 기록 있음(1547 함정 없음, 1559 고리 바닥).
+- ~~**Ancient Bedrock**(`ancient_bedrock`)~~ — 고침(2026-12-14): 걷어냄. 미로는 TC4처럼 바닐라 Bedrock을 쓴다. 옛 설명: TC4에 없음 — TC4 미로는 바닐라 Bedrock을 쓴다(`dim/GenCommon.java` 바이트코드 13c `Blocks.bedrock`). 우리는 부수면 Vacuum으로 바뀌는 블록(`eldritch/AncientBedrockBlock.java:35`, `ModBlocks.java:574`), 아이템 있음 — 크기 작음 — 문서 기록 있음(1430, 간접).
+- ~~**Void Door**(`eldritch_door`)~~ — 고침(2026-12-14): 걷어냄. 보스 방 문은 TC4처럼 Impassable이다. 옛 설명: TC4에 없음 — 보이지 않는 부서지지 않는 문 블록(`ModBlocks.java:584`, `outer/MazeBuilder.java:183`, `outer/BossRooms.java:84`). TC4 미로 문은 Ancient Doorway(7)·Ancient Locking Mechanism(8)이다 — 크기 작음 — 문서 기록 있음(1430, 간접).
 - **Deepslate Amber Ore / Deepslate Cinnabar Ore** — 1.21 적응 — 심층암 판(`ModBlocks.java:71,77`). Raw Cinnabar 드롭도 같은 적응 — 크기 작음 — 문서 기록 있음(1432).
 
 ## 2. 장치 블록(TileEntity가 있는 TC4 블록) 대조
@@ -415,12 +415,12 @@ Advanced Alchemical Furnace(+nozzle), Alchemical Centrifuge, Essentia Reservoir,
 - 문을 지울 때 TC4는 `PacketFXBlockSparkle`(0x400040)이다(:110-124). 우리는 바닐라 보라 Dust다(BossRooms.java:83-89). 서판 끼우기·5틱 pump·100틱 뒤 ice와 보스 고르기는 같다.
 - 크기 작음 — 문서 기록 없음.
 
-**Runed Stone**(TileEldritchTrap, blockEldritch 10) — 없음
+~~**Runed Stone**(TileEldritchTrap, blockEldritch 10)~~ — 고침(2026-12-14): 블록 추가(`runed_stone`, 아이템 없음): 경도 15·저항 30, 빛 0, 스폰 불가, 드롭 없음, 경험치 1~4. 블록 엔티티가 20틱 뒤부터 10~34틱마다 3칸 안 가장 가까운 플레이어(관전자 제외)에게 마법 피해 2, 반반으로 일시 뒤틀림 1~2, 블록에서 눈까지 번개(Node Zap 패킷을 두 점 사이로 넓힘). 둘레 빈칸에 TC4 `particles.png` 6행 룬 입자를 면에 붙여 띄운다. 그림 `es_5~8`을 면마다 고른다. 미로 장식의 1/24과 함정 통로(11)의 벽 1/3에 놓인다. 남은 것: TC4는 메타 10의 ItemBlock이 있어 스캔·상이 있었는데(공허 8·엘드리치 8·감각 4) 우리는 아이템이 없어 상도 없다. 섬세한 손길로 캐면 1.21 규칙대로 경험치가 없다. 옛 설명(아래 줄까지): 없음
 - TC4는 20틱 뒤부터 10~34틱마다 3칸 안 가장 가까운 플레이어에게 마법 피해 2를 준다. 반반 확률로 일시 뒤틀림 1~2를 더하고, `PacketFXBlockZap`을 낸다(TileEldritchTrap.java:15-49). 블록 둘레에 `blockRunes` 입자를 낸다(BlockEldritch.java:301-318).
 - 우리에게는 블록이 없고, 미로 장식 칸은 벽으로 둔다.
 - 크기 중간 — 문서 기록 있음(1547).
 
-**Eldritch Nothing**(TileEldritchNothing, blockEldritchNothing) — TC5 대체물
+~~**Eldritch Nothing**(TileEldritchNothing, blockEldritchNothing)~~ — 고침(2026-12-14): 블록 추가(`eldritch_nothing`, 아이템 없음): 부서지지 않음(저항 3600000), 빛 3, 양털 소리, 겨눌 수 없음, 1/8 들인 충돌 상자, 20틱 넘게 산 엔티티(크리에이티브 제외)에 outOfWorld 8, 스폰 불가, 드롭·픽블록 없음. 옆면이 하나라도 불투명하지 않으면 `exposed`가 되어 그때만 블록 엔티티를 두고, 렌더러가 열린 면에 `tunnel`·`particlefield`를 끝 차원문 셰이더로 그린다. Ancient Bedrock·Deadly Void는 걷어냈다. 남은 것: TC4 렌더러는 16겹을 직접 쌓고 512 거리² 밖에서는 한 겹만 그리는데, 우리는 바닐라 끝 차원문 셰이더 한 가지다. TC4는 생성 때 드러난 면을 차원문 방 귀퉁이에만 알렸는데(나머지는 이웃이 바뀔 때까지 보이지 않음), 우리는 생성이 끝날 때 그 청크 안의 드러난 것을 모두 연다. 옛 설명(아래 줄까지): TC5 대체물
 - TC4 미로 경계는 blockEldritchNothing이다(GenCommon). 부서지지 않고 빛 0.2다. 충돌 상자는 1/8 들여 있고, 20틱 넘게 산 엔티티(크리에이티브 제외)에 outOfWorld 피해 8을 준다. 드롭·픽블록이 없다. 드러나면 메타 1이 되어 TileEldritchNothingRenderer가 `tunnel`·`particlefield` 우주 면을 그린다(BlockEldritchNothing.java 전체).
 - 우리는 TC5 `BlockStoneTC`·`BlockVacuum`을 옮긴 Ancient Bedrock + Deadly Void(`vacuum`)를 쓴다. 드러나면 보이지 않는 공기 같은 공허가 12칸까지 번지고, 엔티티를 빨아들이며, 피해 10/1을 준다(AncientBedrockBlock.java:20-38, VacuumBlock.java:24-183). 둘 다 TC4 lang에 없는 이름이다.
 - 크기 중간 — 문서 기록 없음(953은 `BlockVacuum`·`BlockStoneTC`를 원본 출처로 적었다).
@@ -746,15 +746,15 @@ Cinnabar ore(청크당 18, Y 0~50, 한 블록씩, 맨 돌), Amber ore(청크당 
 
 **Eldritch Ring과 미로의 연동**(`TWG.generateSurface`, `MazeThread`) — 동작 다름 — TC4는 고리를 놓는 순간 그 청크를 가운데로 미로를 따로 스레드에서 짓는다. 반경 안에 미로가 이미 있으면 고리 자체를 놓지 않는다(`ThaumcraftWorldGenerator.java:465-475`, `WorldGenEldritchRing.java:66`). 우리는 고리를 놓을 때 미로를 검사하지 않고, Eye를 끼울 때나 Oculus로 열 때 미로를 만든다(`outer/Labyrinth.java:71`, `block/eldritch/EldritchStoneworkBlock.java:87`, `block/eldritch/Oculus.java:33`). — 크기 중간 — 문서 기록 있음(13B·13D). 다만 "원본처럼 짓지 않는다", "Y를 X로 착각"은 TC5 기준이다. TC4는 고리와 함께 짓고 청크 좌표도 맞다.
 
-**미로 크기** — 동작 다름 — TC4는 가로·세로 각각 11+rand(6)×2, 즉 11~21칸이다(`ThaumcraftWorldGenerator.java:465-466`). 우리는 15+rand(8)×2, 즉 15~29칸이다(`outer/Labyrinth.java:72-73`). — 크기 중간 — 문서 기록 없음(13D는 15~29를 원본 값으로 적었다).
+~~**미로 크기**~~ — 고침(2026-12-14): 11+rand(6)×2(11~21칸)로 맞춤. 옛 설명: 동작 다름 — TC4는 가로·세로 각각 11+rand(6)×2, 즉 11~21칸이다(`ThaumcraftWorldGenerator.java:465-466`). 우리는 15+rand(8)×2, 즉 15~29칸이다(`outer/Labyrinth.java:72-73`). — 크기 중간 — 문서 기록 없음(13D는 15~29를 원본 값으로 적었다).
 
-**미로 방 배정**(`MazeGenerator.generate` 끝부분) — TC5 대체물 — TC4에서는 막다른 곳 하나가 Key Room이 되고, 나머지 막다른 곳의 1/2이 Nest·Library·빈 통로(7+rand 3)가 된다. 그 밖의 통로는 1/25만 바뀌는데, 비율은 Library 1/8, 빈 통로 1/8, Runed Stone 함정 통로 2/8, 딱지 2/8, 오염 1/8, 거미줄 1/8이다(`dim/MazeGenerator.java:327-361`). 우리는 막다른 곳의 3/4을 Nest 1/5, Library 1/5, Passage Room 3/5로 채우고, 통로는 절반을 Library·Punctured·Overgrown·Tainted·Webbed·Passage Room으로 바꾼다(`outer/MazeGenerator.java:232-262`). — 크기 큼 — 문서 기록 없음(13D는 이것을 원본 주사위 순서라고 적었다).
+~~**미로 방 배정**(`MazeGenerator.generate` 끝부분)~~ — 고침(2026-12-14): TC4대로: 막다른 곳 하나가 Key Room, 남은 막다른 곳의 절반이 7+rand(3)(Nest·Library·빈 통로), 다른 통로는 1/25만 Library 1/8·빈 통로 1/8·Runed Stone 함정 2/8·딱지 2/8·오염 1/8·거미줄 1/8. Passage Room은 걷어냈다. 옛 설명: TC5 대체물 — TC4에서는 막다른 곳 하나가 Key Room이 되고, 나머지 막다른 곳의 1/2이 Nest·Library·빈 통로(7+rand 3)가 된다. 그 밖의 통로는 1/25만 바뀌는데, 비율은 Library 1/8, 빈 통로 1/8, Runed Stone 함정 통로 2/8, 딱지 2/8, 오염 1/8, 거미줄 1/8이다(`dim/MazeGenerator.java:327-361`). 우리는 막다른 곳의 3/4을 Nest 1/5, Library 1/5, Passage Room 3/5로 채우고, 통로는 절반을 Library·Punctured·Overgrown·Tainted·Webbed·Passage Room으로 바꾼다(`outer/MazeGenerator.java:232-262`). — 크기 큼 — 문서 기록 없음(13D는 이것을 원본 주사위 순서라고 적었다).
 
 **Passage Room**(TC5 `GenPassageRoom`) — TC4에 없음(우리만 있음) — 방 A·B, 수호자와 귀한 항아리, Obelisk, 3×3 웅덩이(용암·Liquid Death·Purifying Fluid·물)로 된 방이다(`outer/MazeBuilder.java:741-772`). TC4 `dim/`에는 이 클래스가 없고, `MazeHandler.generateEldritch`는 기능 9~14를 모두 보통 통로로 짓는다(`dim/MazeHandler.java:156-170`). — 크기 중간 — 문서 기록 없음(13D에 원본으로 적혀 있다).
 
-**Punctured 통로 / Runed Stone 함정 통로** — TC5 대체물 — TC4의 기능 11은 통로 바닥·천장 칸의 1/3을 Runed Stone 함정(`blockEldritch` 10, placeBlock 20)으로 놓는다(`dim/GenPassage.java:29-30,61`, `dim/GenCommon.java:20-33`). 우리 `PUNCTURED`는 그 자리를 구멍(공기)으로 뚫어 뒤의 기반암과 Vacuum을 드러낸다(`outer/MazeBuilder.java:188-192,738`). — 크기 작음 — 문서 기록 없음.
+~~**Punctured 통로 / Runed Stone 함정 통로**~~ — 고침(2026-12-14): Punctured를 걷어내고 기능 11이 통로 바닥·천장·막힌 벽 칸의 1/3을 Runed Stone(형 20)으로 놓는다. 옛 설명: TC5 대체물 — TC4의 기능 11은 통로 바닥·천장 칸의 1/3을 Runed Stone 함정(`blockEldritch` 10, placeBlock 20)으로 놓는다(`dim/GenPassage.java:29-30,61`, `dim/GenCommon.java:20-33`). 우리 `PUNCTURED`는 그 자리를 구멍(공기)으로 뚫어 뒤의 기반암과 Vacuum을 드러낸다(`outer/MazeBuilder.java:188-192,738`). — 크기 작음 — 문서 기록 없음.
 
-**Outer Lands 땅 채우기**(`ChunkProviderOuter`, `GenCommon` 형 8·99) — TC5 대체물 — TC4는 모든 청크를 공기로 만들고(`dim/ChunkProviderOuter.java:36-48`), 미로 칸에만 방을 짓는다. 방 둘레는 Eldritch Nothing(`blockEldritchNothing`, 부서지지 않고 닿으면 outOfWorld 8)과 바닐라 기반암이다(`dim/GenCommon.java:146-150`, `blocks/BlockEldritchNothing.java:82-84`). 우리는 모든 칸을 Ancient Bedrock으로 채운다(`outer/OuterLandsChunkGenerator.java:117`). 형 8을 바위로 쓰고, 공기에 닿은 기반암에서 Vacuum이 번진다. Eldritch Nothing 블록은 없다. — 크기 중간 — 문서 기록 없음(13D가 TC5 모습을 원본으로 적었다).
+~~**Outer Lands 땅 채우기**(`ChunkProviderOuter`, `GenCommon` 형 8·99)~~ — 고침(2026-12-14): 모든 청크를 빈 공기로 두고, 방은 TC4 `GenCommon` 블록 코드대로 짓는다(형 1은 빈칸일 때만 바닐라 Bedrock, 형 8은 Eldritch Nothing, 형 17은 Impassable, 형 18·19·20·21은 Nothing 자리를 덮지 않음). 장식은 둘레 3×3×3에 엘드리치 블록이 없을 때만 놓는다(우리는 거꾸로 돌에 붙어야 놓았다). 방 모양을 `GenPassage`·`GenKeyRoom`·`GenLibraryRoom`·`GenNestRoom`·`GenPortal`·`Gen2x2`·`GenBossRoom` 그대로 옮겼고, 차원문 방 바닥은 스폰 불가 Ancient Stone, 열쇠 방 수호자는 넷일 때만 챔피언, 오염 통로는 섬유를 놓을 수 있는 자리만 Tainted Land로 칠한다. 남은 것: 미로를 고리와 함께 짓지 않는 것은 위 연동 항목에 있다. 청크마다 따로 씨앗을 쓰므로 TC4의 공용 난수 순서와는 다르다. 옛 설명: TC5 대체물 — TC4는 모든 청크를 공기로 만들고(`dim/ChunkProviderOuter.java:36-48`), 미로 칸에만 방을 짓는다. 방 둘레는 Eldritch Nothing(`blockEldritchNothing`, 부서지지 않고 닿으면 outOfWorld 8)과 바닐라 기반암이다(`dim/GenCommon.java:146-150`, `blocks/BlockEldritchNothing.java:82-84`). 우리는 모든 칸을 Ancient Bedrock으로 채운다(`outer/OuterLandsChunkGenerator.java:117`). 형 8을 바위로 쓰고, 공기에 닿은 기반암에서 Vacuum이 번진다. Eldritch Nothing 블록은 없다. — 크기 중간 — 문서 기록 없음(13D가 TC5 모습을 원본으로 적었다).
 
 **Key Room 수호자**(`GenKeyRoom`) — 동작 다름 — TC4는 2+난이도(2~4)마리를 y+2에 놓고, 4마리일 때만 첫째를 챔피언으로 만든다(`dim/GenKeyRoom.java:103-114`). 우리는 y+3에 놓고 첫째와 넷째를 늘 챔피언으로 만든다(`outer/MazeBuilder.java:793-824`). — 크기 작음 — 문서 기록 있음(13D "0·3번째는 챔피언", TC4와 다르다는 표시는 없음).
 

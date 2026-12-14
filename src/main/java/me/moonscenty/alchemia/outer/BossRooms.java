@@ -81,7 +81,7 @@ public final class BossRooms {
             }
         }
         for (BlockPos at : BlockPos.betweenClosed(lock.offset(-2, -2, -2), lock.offset(2, 2, 2))) {
-            if (level.getBlockState(at).is(ModBlocks.ELDRITCH_DOOR.get())) {
+            if (level.getBlockState(at).is(ModBlocks.IMPASSABLE.get())) {
                 level.sendParticles(new net.minecraft.core.particles.DustParticleOptions(
                         new org.joml.Vector3f(0.25F, 0.0F, 0.25F), 1.5F), at.getX() + 0.5, at.getY() + 0.5,
                         at.getZ() + 0.5, 12, 0.3, 0.3, 0.3, 0.0);

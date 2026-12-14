@@ -1,6 +1,6 @@
 {
   "parent": "minecraft:block/cube_all",
   "textures": {
-    "all": "alchemia:block/eldritch_stone"
+    "all": "alchemia:block/ancient_stone"
   }
 }
