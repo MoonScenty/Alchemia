@@ -82,6 +82,8 @@ public final class LegacyAssets {
     public static final String PECH = "pech";
     public static final String TAINTACLE = "taintacle";
     public static final String TAINTACLE_TINY = "taintacle_tiny";
+    public static final String TAINT_SPORE = "taint_spore";
+    public static final String TAINT_SPORE_SWARMER = "taint_spore_swarmer";
 
     public static final String SCANNER_MESH = "models/legacy/scanner.obj";
 
@@ -111,6 +113,8 @@ public final class LegacyAssets {
             model(KNIGHT_ARMOUR, "gear/ModelKnightArmor", "(F)V", 1.0F),
             model(KNIGHT_ARMOUR_LOWER, "gear/ModelKnightArmor", "(F)V", 0.5F),
             model(TAINTACLE_TINY, "entities/ModelTaintacle", "(I)V", 6),
+            model(TAINT_SPORE, "entities/ModelTaintSpore", "()V"),
+            model(TAINT_SPORE_SWARMER, "entities/ModelTaintSporeSwarmer", "()V"),
             model(CENTRIFUGE, "ModelCentrifuge", "()V"),
             model(BORE, "ModelBore", "()V"),
             model(BORE_EMITTER, "ModelBoreEmit", "()V"),
@@ -263,10 +267,8 @@ public final class LegacyAssets {
         all.add(LegacyAsset.of("textures/misc/nodes.png").four("textures/misc/nodes.png"));
         all.add(LegacyAsset.of("textures/entity/node_bubble.png").four("textures/misc/node_bubble.png"));
 
-        for (String variant : List.of("", "_1", "_2")) {
-            all.add(block("taint_crust" + variant, "taint_crust"));
-            all.add(block("taint_soil" + variant, "taint_soil"));
-        }
+        all.add(block("taint_crust", "taint_crust"));
+        all.add(block("taint_soil", "taint_soil"));
         all.add(LegacyAsset.of("textures/block/legacy/taint_fibres.png").four("textures/blocks/taint_fibres.png"));
         for (String grown : List.of("taintgrass1", "taintgrass2", "taint_spore_stalk_1", "taint_spore_stalk_2",
                 "taint_over_1", "taint_over_2", "taint_over_3")) {
@@ -527,6 +529,8 @@ public final class LegacyAssets {
                 .four("textures/models/taint_spider_eyes.png"));
         all.add(LegacyAsset.of("textures/entity/taintacle.png").four("textures/models/taintacle.png")
                 .forModel(TAINTACLE));
+        all.add(LegacyAsset.of("textures/entity/taint_spore.png").four("textures/models/taint_spore.png")
+                .forModel(TAINT_SPORE));
         all.add(LegacyAsset.of("textures/item/legacy/tainted_goo.png").four("textures/items/taint_slime.png"));
         for (String[] animal : new String[][] {{"tainted_cow", "cow"}, {"tainted_pig", "pig"},
                 {"tainted_chicken", "chicken"}, {"tainted_sheep", "sheep"}, {"tainted_sheep_fur", "sheep_fur"},

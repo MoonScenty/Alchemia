@@ -69,6 +69,9 @@ public class ModFeatures {
     public static final DeferredHolder<Feature<?>, NodeFeature> AURA_NODE = FEATURES.register("aura_node",
             () -> new NodeFeature(NoneFeatureConfiguration.CODEC));
 
+    public static final DeferredHolder<Feature<?>, me.moonscenty.alchemia.worldgen.TaintedLandFloorFeature>
+            TAINTED_LAND_FIBRES = FEATURES.register("tainted_land_fibres",
+                    () -> new me.moonscenty.alchemia.worldgen.TaintedLandFloorFeature(NoneFeatureConfiguration.CODEC));
     public static final DeferredHolder<Feature<?>, me.moonscenty.alchemia.worldgen.MagicalForestFloorFeature>
             VISHROOMS_BY_TREES = FEATURES.register("vishrooms_by_trees",
                     () -> new me.moonscenty.alchemia.worldgen.MagicalForestFloorFeature(NoneFeatureConfiguration.CODEC));

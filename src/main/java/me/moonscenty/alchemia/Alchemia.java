@@ -79,6 +79,10 @@ public class Alchemia {
             if (forest > 0) {
                 terrablender.api.Regions.register(new me.moonscenty.alchemia.worldgen.MagicalForestRegion(forest));
             }
+            int taint = AlchemiaConfig.TAINTED_LAND_WEIGHT.get();
+            if (taint > 0) {
+                terrablender.api.Regions.register(new me.moonscenty.alchemia.worldgen.TaintedLandRegion(taint));
+            }
             FireBlock fire = (FireBlock) Blocks.FIRE;
             for (WoodSet wood : ModBlocks.WOODS) {
                 fire.setFlammable(wood.log().get(), 5, 5);

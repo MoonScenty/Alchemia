@@ -3,7 +3,6 @@ package me.moonscenty.alchemia.gametest;
 import me.moonscenty.alchemia.Alchemia;
 import me.moonscenty.alchemia.block.taint.FluxGooBlock;
 import me.moonscenty.alchemia.entity.ThaumicSlime;
-import me.moonscenty.alchemia.entity.TaintCrawler;
 import me.moonscenty.alchemia.entity.TaintedCow;
 import me.moonscenty.alchemia.entity.TaintedCreeper;
 import me.moonscenty.alchemia.entity.TaintedSheep;
@@ -51,24 +50,27 @@ public class TaintedAnimalTests {
     }
 
     @GameTest(template = TEMPLATE)
-    public static void aPoisonedWolfBurstsIntoCrawlers(GameTestHelper helper) {
-        var wolf = poisoned(helper, EntityType.WOLF);
-        int expected = (int) Math.max(1.0, Math.sqrt(wolf.getMaxHealth() + 2.0F));
-        wolf.kill();
-        helper.assertValueEqual(around(helper, TaintCrawler.class).size(), expected, "crawlers for a wolf");
+    public static void aPoisonedGolemLeavesASlimeAndItsLoot(GameTestHelper helper) {
+        var golem = poisoned(helper, EntityType.IRON_GOLEM);
+        golem.kill();
+        helper.assertTrue(golem.isRemoved(), "the golem is gone at once");
+        var slimes = helper.getLevel().getEntitiesOfClass(ThaumicSlime.class, golem.getBoundingBox().inflate(1.0));
+        helper.assertTrue(slimes.stream().anyMatch(s -> s.slimeSize() == 7 && s.position().equals(golem.position())), "a slime of seven");
+        helper.assertTrue(!helper.getLevel().getEntitiesOfClass(net.minecraft.world.entity.item.ItemEntity.class,
+                golem.getBoundingBox().inflate(2.0)).isEmpty(), "with what it dropped");
         helper.succeed();
     }
 
     @GameTest(template = TEMPLATE)
     public static void aPoisonedZombieLeavesASlime(GameTestHelper helper) {
         var zombie = poisoned(helper, EntityType.ZOMBIE);
-        // adult only: a baby leaves a smaller slime, and neighbouring tests may leave slimes too
+        // adult only: a baby leaves a smaller slime; slimes from other plots may wander near
         if (zombie instanceof net.minecraft.world.entity.monster.Zombie grown) {
             grown.setBaby(false);
         }
         zombie.kill();
         var slimes = helper.getLevel().getEntitiesOfClass(ThaumicSlime.class, zombie.getBoundingBox().inflate(1.0));
-        helper.assertTrue(slimes.size() == 1 && slimes.getFirst().getSize() == 3, "a slime of three");
+        helper.assertTrue(slimes.stream().anyMatch(s -> s.slimeSize() == 3 && s.position().equals(zombie.position())), "a slime of three");
         helper.succeed();
     }
 
@@ -114,12 +116,12 @@ public class TaintedAnimalTests {
         helper.setBlock(AT.below(), Blocks.STONE);
         helper.setBlock(AT, ModBlocks.FLUX_GOO.get());
         ThaumicSlime slime = helper.spawnWithNoFreeWill(ModEntities.THAUMIC_SLIME.get(), AT);
-        slime.setSize(1, true);
+        slime.setSlimeSize(1);
         BlockPos where = helper.absolutePos(AT);
-        for (int wade = 0; wade < 50 && slime.getSize() == 1; wade++) {
+        for (int wade = 0; wade < 50 && slime.slimeSize() == 1; wade++) {
             helper.getLevel().getBlockState(where).entityInside(helper.getLevel(), where, slime);
         }
-        helper.assertValueEqual(slime.getSize(), 2, "it grew");
+        helper.assertValueEqual(slime.slimeSize(), 2, "it grew");
         helper.assertTrue(helper.getLevel().getBlockState(where).getValue(FluxGooBlock.LEVEL) == FluxGooBlock.FULL - 1,
                 "out of a depth of the goo");
         helper.succeed();
@@ -129,11 +131,11 @@ public class TaintedAnimalTests {
     public static void aSlimeBursts(GameTestHelper helper) {
         helper.setBlock(AT.below(), Blocks.STONE);
         ThaumicSlime slime = helper.spawnWithNoFreeWill(ModEntities.THAUMIC_SLIME.get(), AT);
-        slime.setSize(3, true);
+        slime.setSlimeSize(9);
         slime.kill();
         helper.runAfterDelay(30, () -> {
-            var little = around(helper, ThaumicSlime.class).stream().filter(s -> s.getSize() == 1).count();
-            helper.assertValueEqual((int) little, 3, "three little slimes");
+            var little = around(helper, ThaumicSlime.class).stream().filter(s -> s.slimeSize() == 1).count();
+            helper.assertValueEqual((int) little, 3, "a little slime for each root of its nine");
             helper.succeed();
         });
     }

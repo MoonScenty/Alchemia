@@ -70,7 +70,6 @@ public class ModBlockTagsProvider extends BlockTagsProvider {
         tag(BlockTags.MINEABLE_WITH_PICKAXE).add(ModBlocks.ESSENTIA_RESERVOIR.get(),
                 ModBlocks.ADVANCED_ALCHEMICAL_FURNACE.get());
         tag(BlockTags.MINEABLE_WITH_PICKAXE).add(ModBlocks.CRAB_SPAWNER.get());
-        tag(BlockTags.MINEABLE_WITH_HOE).add(ModBlocks.FLESH_BLOCK.get());
         tag(BlockTags.WITHER_IMMUNE).add(ModBlocks.ANCIENT_BEDROCK.get(), ModBlocks.VACUUM.get(),
                 ModBlocks.ELDRITCH_LOCK.get(), ModBlocks.ELDRITCH_DOOR.get());
         tag(BlockTags.DRAGON_IMMUNE).add(ModBlocks.ANCIENT_BEDROCK.get(), ModBlocks.VACUUM.get(),
@@ -154,22 +153,17 @@ public class ModBlockTagsProvider extends BlockTagsProvider {
         tag(ModTags.Blocks.CRYSTALS).add(ModBlocks.MIXED_CRYSTAL.get(), ModBlocks.STRANGE_CRYSTALS.get());
         ModBlocks.INFUSED_STONES.values().forEach(stone -> tag(BlockTags.MINEABLE_WITH_PICKAXE).add(stone.get()));
 
-        tag(ModTags.Blocks.TAINT).add(ModBlocks.TAINT_FIBRE.get(), ModBlocks.TAINT_SOIL.get(),
-                ModBlocks.TAINT_CRUST.get());
+        tag(ModTags.Blocks.TAINT_GROUND).add(ModBlocks.TAINT_SOIL.get(), ModBlocks.TAINT_CRUST.get(),
+                ModBlocks.FLESH_BLOCK.get());
+        tag(ModTags.Blocks.TAINT).addTag(ModTags.Blocks.TAINT_GROUND).add(ModBlocks.TAINT_FIBRE.get());
+        // original: sand, ground, grass and clay materials
         tag(ModTags.Blocks.TAINT_ROTS_TO_SOIL)
                 .addTag(BlockTags.DIRT).addTag(BlockTags.SAND)
                 .add(Blocks.CLAY, Blocks.GRAVEL, Blocks.SOUL_SAND, Blocks.SOUL_SOIL, Blocks.FARMLAND, Blocks.DIRT_PATH,
                         Blocks.HAY_BLOCK);
+        // original: logs, gourds and cactus
         tag(ModTags.Blocks.TAINT_ROTS_TO_CRUST)
-                .addTag(BlockTags.PLANKS).addTag(BlockTags.WOODEN_FENCES).addTag(BlockTags.WOODEN_SLABS)
-                .addTag(BlockTags.WOODEN_STAIRS).addTag(BlockTags.FENCE_GATES).addTag(BlockTags.WOODEN_DOORS)
-                .addTag(BlockTags.WOODEN_TRAPDOORS)
-                .add(Blocks.RED_MUSHROOM_BLOCK, Blocks.BROWN_MUSHROOM_BLOCK, Blocks.MUSHROOM_STEM,
-                        Blocks.PUMPKIN, Blocks.CARVED_PUMPKIN, Blocks.JACK_O_LANTERN, Blocks.MELON, Blocks.CACTUS,
-                        Blocks.SPONGE, Blocks.WET_SPONGE, Blocks.BOOKSHELF, Blocks.CHEST, Blocks.TRAPPED_CHEST,
-                        Blocks.CRAFTING_TABLE, Blocks.JUKEBOX, Blocks.NOTE_BLOCK);
-
-        tag(BlockTags.MINEABLE_WITH_PICKAXE).add(ModBlocks.TAINT_SOIL.get(), ModBlocks.TAINT_CRUST.get());
-        tag(BlockTags.MINEABLE_WITH_HOE).add(ModBlocks.TAINT_FIBRE.get());
+                .addTag(BlockTags.LOGS)
+                .add(Blocks.PUMPKIN, Blocks.CARVED_PUMPKIN, Blocks.JACK_O_LANTERN, Blocks.MELON, Blocks.CACTUS);
     }
 }

@@ -152,6 +152,13 @@ public class ModItems {
     public static final DeferredItem<net.neoforged.neoforge.common.DeferredSpawnEggItem> TAINT_SWARM_SPAWN_EGG =
             ITEMS.register("taint_swarm_spawn_egg", () -> new net.neoforged.neoforge.common.DeferredSpawnEggItem(
                     ModEntities.TAINT_SWARM, 0xA206A2, 0xFF8080, new Item.Properties()));
+    // original ItemSpawnerEgg.addMapping colours
+    public static final DeferredItem<net.neoforged.neoforge.common.DeferredSpawnEggItem> TAINT_SPORE_SPAWN_EGG =
+            ITEMS.register("taint_spore_spawn_egg", () -> new net.neoforged.neoforge.common.DeferredSpawnEggItem(
+                    ModEntities.TAINT_SPORE, 0xFFC0FF, 0x800070, new Item.Properties()));
+    public static final DeferredItem<net.neoforged.neoforge.common.DeferredSpawnEggItem> TAINT_SPORE_SWARMER_SPAWN_EGG =
+            ITEMS.register("taint_spore_swarmer_spawn_egg", () -> new net.neoforged.neoforge.common.DeferredSpawnEggItem(
+                    ModEntities.TAINT_SPORE_SWARMER, 0xFFC0FF, 0x800060, new Item.Properties()));
     public static final DeferredItem<net.neoforged.neoforge.common.DeferredSpawnEggItem> TAINTACLE_SPAWN_EGG =
             ITEMS.register("taintacle_spawn_egg", () -> new net.neoforged.neoforge.common.DeferredSpawnEggItem(
                     ModEntities.TAINTACLE, 0xA206A2, 0x443344, new Item.Properties()));

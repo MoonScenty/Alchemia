@@ -55,6 +55,14 @@
       "alchemia:terra": 1,
       "alchemia:vitium": 1
     },
+    "alchemia:taint_spore": {
+      "alchemia:aer": 2,
+      "alchemia:vitium": 2
+    },
+    "alchemia:taint_spore_swarmer": {
+      "alchemia:aer": 2,
+      "alchemia:vitium": 2
+    },
     "alchemia:taint_swarm": {
       "alchemia:aer": 3,
       "alchemia:vitium": 3

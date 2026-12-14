@@ -351,9 +351,10 @@ public class ModBlocks {
 
     public static final DeferredBlock<TaintFibreBlock> TAINT_FIBRE = register("taint_fibre",
             () -> new TaintFibreBlock(BlockBehaviour.Properties.of()
-                    .mapColor(MapColor.COLOR_PURPLE)
-                    .strength(1.0F)
-                    .sound(SoundType.SLIME_BLOCK)
+                    .mapColor(MapColor.GRASS)
+                    .strength(1.0F, 3.0F)
+                    .requiresCorrectToolForDrops()
+                    .sound(gore())
                     .lightLevel(TaintFibreBlock::lightOf)
                     .noCollission()
                     .noOcclusion()
@@ -362,8 +363,10 @@ public class ModBlocks {
                     .pushReaction(PushReaction.DESTROY)));
 
 
-    public static final DeferredBlock<TaintGroundBlock> TAINT_SOIL = registerTaintGround("taint_soil", TaintGroundBlock.Kind.SOIL);
-    public static final DeferredBlock<TaintGroundBlock> TAINT_CRUST = registerTaintGround("taint_crust", TaintGroundBlock.Kind.CRUST);
+    public static final DeferredBlock<TaintGroundBlock> TAINT_SOIL = registerTaintGround("taint_soil",
+            TaintGroundBlock.Kind.SOIL, 1.5F);
+    public static final DeferredBlock<TaintGroundBlock> TAINT_CRUST = registerTaintGround("taint_crust",
+            TaintGroundBlock.Kind.CRUST, 1.75F);
 
     public static final DeferredBlock<FluxGooBlock> FLUX_GOO = register("flux_goo",
             () -> new FluxGooBlock(BlockBehaviour.Properties.of()
@@ -610,9 +613,8 @@ public class ModBlocks {
 
 
     public static final DeferredBlock<Block> FLESH_BLOCK = register("flesh_block",
-            () -> new Block(BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_RED).strength(0.25F, 1.2F)
-                    .sound(new net.neoforged.neoforge.common.util.DeferredSoundType(0.5F, 0.8F, ModSounds.GORE,
-                            ModSounds.GORE, ModSounds.GORE, ModSounds.GORE, ModSounds.GORE))));
+            () -> new Block(BlockBehaviour.Properties.of().mapColor(MapColor.GRASS).strength(0.2F, 6.0F)
+                    .requiresCorrectToolForDrops().sound(gore())));
 
     public static final Map<net.minecraft.world.item.DyeColor, DeferredBlock<me.moonscenty.alchemia.block.TallowCandleBlock>>
             TALLOW_CANDLES = registerCandles();
@@ -750,12 +752,21 @@ public class ModBlocks {
         return Collections.unmodifiableMap(stones);
     }
 
-    private static DeferredBlock<TaintGroundBlock> registerTaintGround(String name, TaintGroundBlock.Kind kind) {
+    // original MaterialTaint wants a tool no tool has, so in practice nothing drops
+    private static DeferredBlock<TaintGroundBlock> registerTaintGround(String name, TaintGroundBlock.Kind kind,
+            float hardness) {
         return register(name, () -> new TaintGroundBlock(kind, BlockBehaviour.Properties.of()
-                .mapColor(MapColor.COLOR_PURPLE)
-                .strength(10.0F, 60.0F)
-                .sound(SoundType.SLIME_BLOCK)
+                .mapColor(MapColor.GRASS)
+                .strength(hardness, 6.0F)
+                .requiresCorrectToolForDrops()
+                .sound(gore())
                 .randomTicks()));
+    }
+
+    // original CustomSoundType("gore", 0.5, 0.8)
+    private static SoundType gore() {
+        return new net.neoforged.neoforge.common.util.DeferredSoundType(0.5F, 0.8F, ModSounds.GORE, ModSounds.GORE,
+                ModSounds.GORE, ModSounds.GORE, ModSounds.GORE);
     }
 
     private static <T extends Block> DeferredBlock<T> registerBlockOnly(String name, Supplier<T> block) {

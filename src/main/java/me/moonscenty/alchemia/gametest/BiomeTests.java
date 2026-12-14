@@ -158,6 +158,8 @@ public class BiomeTests {
         helper.assertTrue(any(helper, net.minecraft.world.level.biome.Biomes.TAIGA).is(ModTags.Biomes.HAS_LITTLE_GREATWOOD),
                 "a little greatwood in the taiga");
         helper.assertFalse(any(helper, ModBiomes.TAINTED_LAND).is(ModTags.Biomes.HAS_PECHS), "no pechs in tainted land");
+        helper.assertFalse(any(helper, ModBiomes.TAINTED_LAND).is(ModTags.Biomes.HAS_SILVERWOOD),
+                "no silverwood in tainted land");
         helper.assertTrue(any(helper, ModBiomes.EERIE).is(ModTags.Biomes.HAS_PECHS), "but in the eerie land");
         Holder<Biome> nether = any(helper, net.minecraft.world.level.biome.Biomes.NETHER_WASTES);
         helper.assertTrue(nether.is(ModTags.Biomes.HAS_NODES), "nodes form in the nether");

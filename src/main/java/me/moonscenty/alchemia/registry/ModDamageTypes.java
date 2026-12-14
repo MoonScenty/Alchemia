@@ -16,6 +16,7 @@ public final class ModDamageTypes {
     public static final ResourceKey<DamageType> ORDER_ARROW = key("order_arrow");
     public static final ResourceKey<DamageType> DISSOLVE = key("dissolve");
     public static final ResourceKey<DamageType> TENTACLE = key("tentacle");
+    public static final ResourceKey<DamageType> TAINT = key("taint");
 
     private ModDamageTypes() {
     }
@@ -30,11 +31,17 @@ public final class ModDamageTypes {
         context.register(ORDER_ARROW, new DamageType("alchemia.order_arrow", 0.1F));
         context.register(DISSOLVE, new DamageType("alchemia.dissolve", 0.1F));
         context.register(TENTACLE, new DamageType("alchemia.tentacle", 0.1F));
+        context.register(TAINT, new DamageType("alchemia.taint", 0.1F));
     }
 
     public static DamageSource dissolve(Level level) {
         return new DamageSource(level.registryAccess().registryOrThrow(Registries.DAMAGE_TYPE)
                 .getHolderOrThrow(DISSOLVE));
+    }
+
+    public static DamageSource taint(Level level) {
+        return new DamageSource(level.registryAccess().registryOrThrow(Registries.DAMAGE_TYPE)
+                .getHolderOrThrow(TAINT));
     }
 
     public static DamageSource tentacle(Entity tentacle) {

@@ -21,36 +21,52 @@ import net.minecraft.world.item.Items;
 
 public final class TaintEffects {
     private static final int FLIES = 25;
-    private static final Map<TaintSwarm, List<SwarmParticle>> SWARMS = new WeakHashMap<>();
+    private static final Map<Entity, List<SwarmParticle>> SWARMS = new WeakHashMap<>();
 
     private TaintEffects() {
     }
 
     public static void swarm(TaintSwarm swarm) {
-        if (!(swarm.level() instanceof ClientLevel level)) {
+        buzz(swarm, FLIES, 0.22F, 15.0F, 0.08F);
+    }
+
+    // original swarmParticleFX: one more fly while there are fewer than wanted
+    public static void buzz(Entity around, int wanted, float speed, float turns, float lifts) {
+        if (!(around.level() instanceof ClientLevel level)) {
             return;
         }
-        List<SwarmParticle> flies = SWARMS.computeIfAbsent(swarm, key -> new ArrayList<>());
+        List<SwarmParticle> flies = SWARMS.computeIfAbsent(around, key -> new ArrayList<>());
         flies.removeIf(fly -> !fly.isAlive());
-        if (flies.size() < FLIES) {
-            RandomSource random = swarm.getRandom();
+        if (flies.size() < wanted) {
+            RandomSource random = around.getRandom();
             SwarmParticle fly = new SwarmParticle(level,
-                    swarm.getX() + (random.nextFloat() - random.nextFloat()) * 2.0F,
-                    swarm.getY() + (random.nextFloat() - random.nextFloat()) * 2.0F,
-                    swarm.getZ() + (random.nextFloat() - random.nextFloat()) * 2.0F, swarm,
+                    around.getX() + (random.nextFloat() - random.nextFloat()) * 2.0F,
+                    around.getY() + (random.nextFloat() - random.nextFloat()) * 2.0F,
+                    around.getZ() + (random.nextFloat() - random.nextFloat()) * 2.0F, around,
                     0.8F + random.nextFloat() * 0.2F, random.nextFloat() * 0.4F, 1.0F - random.nextFloat() * 0.2F,
-                    0.22F, 15.0F, 0.08F);
+                    speed, turns, lifts);
             Minecraft.getInstance().particleEngine.add(fly);
             flies.add(fly);
         }
     }
 
+    public static void scatter(Entity around) {
+        List<SwarmParticle> flies = SWARMS.remove(around);
+        if (flies != null) {
+            flies.forEach(SwarmParticle::remove);
+        }
+    }
+
     public static void sploosh(Entity creature) {
+        sploosh(creature, 10);
+    }
+
+    public static void sploosh(Entity creature, int gobbets) {
         if (!(creature.level() instanceof ClientLevel level)) {
             return;
         }
         RandomSource random = creature.getRandom();
-        for (int gobbet = 0; gobbet < 10; gobbet++) {
+        for (int gobbet = 0; gobbet < gobbets; gobbet++) {
             float angle = random.nextFloat() * Mth.TWO_PI;
             float out = random.nextFloat() * 0.5F + 0.5F;
             boolean dark = random.nextBoolean();

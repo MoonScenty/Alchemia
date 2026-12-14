@@ -190,6 +190,8 @@ public abstract class ModLanguageProvider extends LanguageProvider {
         add("entity.alchemia.pech.stalker", pick("Pech Stalker", "페크 추적자"));
         add("entity.alchemia.taint_crawler", pick("Tainted Crawler", "오염 크롤러"));
         add("entity.alchemia.taint_swarm", pick("Taint Swarm", "오염 떼"));
+        add("entity.alchemia.taint_spore", pick("Taint Spore", "오염 포자"));
+        add("entity.alchemia.taint_spore_swarmer", pick("Taint Spore Swarmer", "떼를 내는 오염 포자"));
         add("entity.alchemia.taintacle", pick("Taintacle", "오염 촉수"));
         add("entity.alchemia.taintacle_giant", pick("Giant Taintacle", "거대 오염 촉수"));
         add("entity.alchemia.taintacle_tiny", pick("Taint Tendril", "오염 덩굴손"));
@@ -230,6 +232,9 @@ public abstract class ModLanguageProvider extends LanguageProvider {
         add("item.alchemia.pech_spawn_egg", pick("Pech Spawn Egg", "페크 생성 알"));
         add("item.alchemia.taint_crawler_spawn_egg", pick("Tainted Crawler Spawn Egg", "오염 크롤러 생성 알"));
         add("item.alchemia.taint_swarm_spawn_egg", pick("Taint Swarm Spawn Egg", "오염 떼 생성 알"));
+        add("item.alchemia.taint_spore_spawn_egg", pick("Taint Spore Spawn Egg", "오염 포자 생성 알"));
+        add("item.alchemia.taint_spore_swarmer_spawn_egg", pick("Taint Spore Swarmer Spawn Egg",
+                "떼를 내는 오염 포자 생성 알"));
         add("item.alchemia.taint_tendril", pick("Taint Tendril", "오염 덩굴손"));
         add("item.alchemia.taintacle_spawn_egg", pick("Taintacle Spawn Egg", "오염 촉수 생성 알"));
         add("item.alchemia.tainted_chicken_spawn_egg", pick("Tainted Chicken Spawn Egg", "오염된 닭 생성 알"));
@@ -692,6 +697,9 @@ public abstract class ModLanguageProvider extends LanguageProvider {
         add("message.alchemia.taint_item_poison", pick("The %s melts away and leaves its taint in you.",
                 "%s이(가) 녹아내리며 오염을 옮겼다."));
         add("death.attack.alchemia.dissolve", pick("%1$s melted away", "%1$s이(가) 녹아 없어졌다"));
+        add("death.attack.alchemia.taint", pick("%1$s was eaten through by Taint", "%1$s이(가) 오염에 잠식되었다"));
+        add("death.attack.alchemia.taint.player", pick("%1$s was eaten through by Taint while fighting %2$s",
+                "%1$s이(가) %2$s와(과) 싸우다 오염에 잠식되었다"));
         add("death.attack.alchemia.tentacle", pick("%1$s was wrung out by %2$s", "%1$s이(가) %2$s에게 졸려 죽었다"));
         add("death.attack.alchemia.dissolve.player", pick("%1$s melted away while fighting %2$s",
                 "%1$s이(가) %2$s와(과) 싸우다 녹아 없어졌다"));

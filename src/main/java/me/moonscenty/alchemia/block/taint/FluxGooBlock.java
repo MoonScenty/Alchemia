@@ -78,7 +78,7 @@ public class FluxGooBlock extends SettlingLayerBlock {
     private static void slime(ServerLevel level, BlockPos pos, int size) {
         level.removeBlock(pos, false);
         var slime = new me.moonscenty.alchemia.entity.ThaumicSlime(level);
-        slime.setSize(size, true);
+        slime.setSlimeSize(size);
         slime.moveTo(pos.getX() + 0.5, pos.getY(), pos.getZ() + 0.5, 0.0F, 0.0F);
         level.addFreshEntity(slime);
         level.playSound(null, pos, me.moonscenty.alchemia.registry.ModSounds.GORE.get(),
@@ -89,8 +89,8 @@ public class FluxGooBlock extends SettlingLayerBlock {
     protected void entityInside(BlockState state, Level level, BlockPos pos, Entity entity) {
         if (entity instanceof me.moonscenty.alchemia.entity.ThaumicSlime slime) {
             int depth = state.getValue(LEVEL);
-            if (!level.isClientSide && slime.getSize() < depth && level.random.nextBoolean()) {
-                slime.setSize(slime.getSize() + 1, true);
+            if (!level.isClientSide && slime.slimeSize() < depth && level.random.nextBoolean()) {
+                slime.setSlimeSize(slime.slimeSize() + 1);
                 if (depth > 1) {
                     level.setBlock(pos, of(this, depth - 1), Block.UPDATE_ALL);
                 } else {

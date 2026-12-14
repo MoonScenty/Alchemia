@@ -29,12 +29,14 @@ public class BlockPropertyTests {
         check(helper, ModBlocks.INFUSION_MATRIX.get(), 2.0F, 12.0F);
         check(helper, ModBlocks.BELLOWS.get(), 1.0F, 12.0F);
         check(helper, ModBlocks.ARCANE_STONE.get(), 2.0F, 6.0F);
-        check(helper, ModBlocks.TAINT_SOIL.get(), 10.0F, 60.0F);
+        check(helper, ModBlocks.TAINT_SOIL.get(), 1.5F, 6.0F);
+        check(helper, ModBlocks.TAINT_CRUST.get(), 1.75F, 6.0F);
+        check(helper, ModBlocks.TAINT_FIBRE.get(), 1.0F, 3.0F);
         check(helper, ModBlocks.JAR.get(), 0.3F, 12.0F);
         check(helper, ModBlocks.AMBER_ORE.get(), 1.25F, 3.0F);
         check(helper, ModBlocks.CINNABAR_ORE.get(), 2.0F, 3.0F);
         check(helper, ModBlocks.NITOR.get(), 0.1F, 0.1F);
-        check(helper, ModBlocks.FLESH_BLOCK.get(), 0.25F, 1.2F);
+        check(helper, ModBlocks.FLESH_BLOCK.get(), 0.2F, 6.0F);
 
         helper.assertValueEqual(ModBlocks.INFUSION_MATRIX.get().defaultBlockState().getLightEmission(), 0,
                 "the matrix gives no light");

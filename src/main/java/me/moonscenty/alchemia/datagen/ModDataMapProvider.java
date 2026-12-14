@@ -427,6 +427,8 @@ public class ModDataMapProvider extends DataMapProvider {
         mob(ModEntities.TAINTACLE_TINY.get(), a(TAINT, 1).add(WATER, 1));
         mob(ModEntities.TAINT_CRAWLER.get(), a(TAINT, 1).add(EARTH, 1));
         mob(ModEntities.TAINT_SWARM.get(), a(TAINT, 3).add(AIR, 3));
+        mob(ModEntities.TAINT_SPORE.get(), a(TAINT, 2).add(AIR, 2));
+        mob(ModEntities.TAINT_SPORE_SWARMER.get(), a(TAINT, 2).add(AIR, 2));
         mob(ModEntities.TAINTED_PIG.get(), a(TAINT, 2).add(EARTH, 2));
         mob(ModEntities.TAINTED_SHEEP.get(), a(TAINT, 2).add(EARTH, 2));
         mob(ModEntities.TAINTED_COW.get(), a(TAINT, 3).add(EARTH, 3));

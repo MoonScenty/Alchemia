@@ -10,6 +10,8 @@ import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.BooleanProperty;
 import net.neoforged.neoforge.gametest.GameTestHolder;
@@ -21,11 +23,8 @@ public class TaintTests {
     private static final String TEMPLATE = "empty_32x40x32";
     private static final BlockPos HERE = new BlockPos(8, 4, 8);
 
-    private static void spreadHard(GameTestHelper helper, BlockPos from, long seed) {
-        RandomSource random = RandomSource.create(seed);
-        for (int i = 0; i < 400; i++) {
-            TaintSpread.spread(helper.getLevel(), helper.absolutePos(from), random);
-        }
+    private static void spreadInto(GameTestHelper helper, BlockPos at, long seed) {
+        TaintSpread.spread(helper.getLevel(), helper.absolutePos(at), RandomSource.create(seed));
     }
 
     @GameTest(template = TEMPLATE)
@@ -37,7 +36,7 @@ public class TaintTests {
         }
         helper.setBlock(HERE.below(), ModBlocks.TAINT_SOIL.get());
 
-        spreadHard(helper, HERE.north(), 1L);
+        spreadInto(helper, HERE, 1L);
         helper.assertBlockPresent(ModBlocks.TAINT_SOIL.get(), HERE);
         helper.succeed();
     }
@@ -50,7 +49,7 @@ public class TaintTests {
             helper.setBlock(HERE.relative(side), ModBlocks.TAINT_SOIL.get());
         }
 
-        spreadHard(helper, HERE.north(), 2L);
+        spreadInto(helper, HERE, 2L);
         helper.assertBlockPresent(Blocks.OBSIDIAN, HERE);
         helper.succeed();
     }
@@ -61,25 +60,26 @@ public class TaintTests {
         helper.setBlock(HERE, ModBlocks.TAINT_SOIL.get());
         helper.setBlock(HERE.east(), Blocks.STONE);
         BlockPos onto = HERE.east().above();
-
-        RandomSource random = RandomSource.create(3L);
+        spreadInto(helper, onto, 3L);
         BlockState grown = helper.getBlockState(onto);
-        for (int i = 0; i < 400 && !grown.is(ModBlocks.TAINT_FIBRE.get()); i++) {
-            TaintSpread.spread(helper.getLevel(), helper.absolutePos(HERE), random);
-            grown = helper.getBlockState(onto);
-        }
         helper.assertTrue(grown.is(ModBlocks.TAINT_FIBRE.get()), "fibres should have crept onto the stone, found " + grown);
         helper.assertTrue(grown.getValue(TaintFibreBlock.DOWN), "and they should be clinging to the floor under them");
         helper.succeed();
     }
 
     @GameTest(template = TEMPLATE)
-    public static void nothingSpreadsOutsideTaintedLand(GameTestHelper helper) {
-        helper.setBlock(HERE, ModBlocks.TAINT_SOIL.get());
-        helper.setBlock(HERE.east(), Blocks.STONE);
-
-        spreadHard(helper, HERE, 4L);
-        helper.assertBlockPresent(Blocks.AIR, HERE.east().above());
+    public static void fibresDieOutsideTaintedLand(GameTestHelper helper) {
+        helper.setBlock(HERE.below(), Blocks.STONE);
+        BlockPos at = helper.absolutePos(HERE);
+        helper.getLevel().setBlock(at, TaintSpread.fibres(helper.getLevel(), at), Block.UPDATE_CLIENTS);
+        helper.assertBlockPresent(ModBlocks.TAINT_FIBRE.get(), HERE);
+        helper.getBlockState(HERE).randomTick(helper.getLevel(), at, RandomSource.create(4L));
+        helper.assertBlockPresent(Blocks.AIR, HERE);
+        helper.assertFalse(ModBlocks.TAINT_FIBRE.get().getStateForPlacement(new net.minecraft.world.item.context
+                .BlockPlaceContext(helper.getLevel(), null, net.minecraft.world.InteractionHand.MAIN_HAND,
+                        new ItemStack(ModBlocks.TAINT_FIBRE.get()), new net.minecraft.world.phys.BlockHitResult(
+                                net.minecraft.world.phys.Vec3.atCenterOf(at), net.minecraft.core.Direction.UP,
+                                at.below(), false))) != null, "and cannot be set down there");
         helper.succeed();
     }
 

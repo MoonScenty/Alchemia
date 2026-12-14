@@ -33,7 +33,7 @@ public class ModBiomeTagsProvider extends BiomeTagsProvider {
         tag(ModTags.Biomes.HAS_SILVERWOOD)
                 .addTag(Tags.Biomes.IS_MAGICAL)
                 .add(Biomes.FOREST, Biomes.BIRCH_FOREST)
-                .remove(ModBiomes.MAGICAL_FOREST);
+                .remove(ModBiomes.MAGICAL_FOREST, ModBiomes.TAINTED_LAND);
 
         tag(ModTags.Biomes.HAS_ORES)
                 .addTag(BiomeTags.IS_OVERWORLD)

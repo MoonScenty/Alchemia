@@ -3,12 +3,8 @@ package me.moonscenty.alchemia.entity;
 import me.moonscenty.alchemia.Alchemia;
 import me.moonscenty.alchemia.player.effect.ModEffects;
 import net.minecraft.server.level.ServerLevel;
-import net.minecraft.tags.EntityTypeTags;
-import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.Mob;
-import net.minecraft.world.entity.animal.AbstractGolem;
-import net.minecraft.world.entity.animal.Animal;
 import net.minecraft.world.entity.animal.Chicken;
 import net.minecraft.world.entity.animal.Cow;
 import net.minecraft.world.entity.animal.Pig;
@@ -19,44 +15,52 @@ import net.minecraft.world.entity.player.Player;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.event.entity.living.LivingDeathEvent;
+import net.neoforged.neoforge.event.entity.living.LivingDropsEvent;
+import net.neoforged.neoforge.event.entity.living.LivingExperienceDropEvent;
 
 @EventBusSubscriber(modid = Alchemia.MODID)
 public final class TaintConversion {
+    private static final String RISEN = Alchemia.MODID + ".risen_tainted";
+
     private TaintConversion() {
     }
 
+    // original EventHandlerEntity: whatever dies poisoned rises tainted; the body vanishes at once, its loot still falls
     @SubscribeEvent
     public static void onDeath(LivingDeathEvent event) {
         LivingEntity dead = event.getEntity();
-        if (!(dead.level() instanceof ServerLevel level) || dead instanceof TaintedMob || dead instanceof AbstractGolem
+        if (!(dead.level() instanceof ServerLevel level) || dead instanceof TaintedMob
                 || !dead.hasEffect(ModEffects.TAINT_POISON)) {
             return;
         }
         Mob made = madeOver(level, dead);
         if (made == null) {
-            if (dead.getType().is(EntityTypeTags.ARTHROPOD) || dead instanceof Animal) {
-                int crawlers = (int) Math.max(1.0, Math.sqrt(dead.getMaxHealth() + 2.0F));
-                for (int crawler = 0; crawler < crawlers; crawler++) {
-                    TaintCrawler.spawnAt(level,
-                            dead.getX() + (level.random.nextFloat() - level.random.nextFloat()) * dead.getBbWidth(),
-                            dead.getY() + level.random.nextFloat() * dead.getBbHeight(),
-                            dead.getZ() + (level.random.nextFloat() - level.random.nextFloat()) * dead.getBbWidth());
-                }
-                takeOver(dead, event);
-                return;
-            }
             ThaumicSlime slime = new ThaumicSlime(level);
-            slime.setSize((int) (1.0F + Math.min(dead.getMaxHealth() / 10.0F, 6.0F)), true);
+            slime.setSlimeSize((int) (1.0F + Math.min(dead.getMaxHealth() / 10.0F, 6.0F)));
             made = slime;
         }
         made.moveTo(dead.getX(), dead.getY(), dead.getZ(), dead.getYRot(), 0.0F);
         level.addFreshEntity(made);
         if (!(dead instanceof Player)) {
-            takeOver(dead, event);
+            dead.addTag(RISEN);
         }
     }
 
-    // unlike the original, rabbits are checked before the generic animal case, so a rabbit can become a tainted rabbit
+    // gone once its loot is out, before it can give experience
+    @SubscribeEvent
+    public static void onDrops(LivingDropsEvent event) {
+        if (event.getEntity().getTags().contains(RISEN)) {
+            event.getEntity().discard();
+        }
+    }
+
+    @SubscribeEvent
+    public static void onExperience(LivingExperienceDropEvent event) {
+        if (event.getEntity().getTags().contains(RISEN)) {
+            event.setCanceled(true);
+        }
+    }
+
     private static Mob madeOver(ServerLevel level, LivingEntity dead) {
         if (dead instanceof Creeper) {
             return new TaintedCreeper(level);
@@ -77,10 +81,5 @@ public final class TaintConversion {
             return new TaintedVillager(level);
         }
         return null;
-    }
-
-    private static void takeOver(Entity dead, LivingDeathEvent event) {
-        dead.discard();
-        event.setCanceled(true);
     }
 }

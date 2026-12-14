@@ -28,7 +28,8 @@
       "minecraft:lake_lava_surface"
     ],
     [
-      "minecraft:amethyst_geode"
+      "minecraft:amethyst_geode",
+      "alchemia:taint_blob"
     ],
     [
       "minecraft:monster_room",
@@ -73,7 +74,10 @@
       "minecraft:spring_lava"
     ],
     [
-      "minecraft:glow_lichen"
+      "minecraft:glow_lichen",
+      "alchemia:tainted_land_trees",
+      "minecraft:patch_grass_forest",
+      "alchemia:tainted_land_fibres"
     ],
     [
       "minecraft:freeze_top_layer"

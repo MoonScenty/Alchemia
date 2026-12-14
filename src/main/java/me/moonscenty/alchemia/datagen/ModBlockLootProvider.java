@@ -15,7 +15,7 @@ import net.minecraft.core.HolderLookup;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.data.loot.BlockLootSubProvider;
 import net.minecraft.world.flag.FeatureFlags;
-import net.minecraft.world.item.Item;
+import net.minecraft.world.item.Items;
 import net.minecraft.world.item.enchantment.Enchantment;
 import net.minecraft.world.item.enchantment.Enchantments;
 import net.minecraft.world.level.block.Block;
@@ -23,7 +23,6 @@ import net.minecraft.world.level.storage.loot.LootPool;
 import net.minecraft.world.level.storage.loot.functions.CopyComponentsFunction;
 import net.minecraft.world.level.storage.loot.LootTable;
 import net.minecraft.world.level.storage.loot.entries.LootItem;
-import net.minecraft.world.level.storage.loot.entries.LootPoolSingletonContainer;
 import net.minecraft.world.level.storage.loot.functions.ApplyBonusCount;
 import net.minecraft.world.level.storage.loot.functions.SetItemCountFunction;
 import net.minecraft.world.level.storage.loot.predicates.BonusLevelTableCondition;
@@ -144,7 +143,9 @@ public class ModBlockLootProvider extends BlockLootSubProvider {
         dropSelf(ModBlocks.ARCANE_EAR.get());
         dropSelf(ModBlocks.BARRIER_STONE.get());
         dropSelf(ModBlocks.TRAVEL_STONE.get());
-        dropSelf(ModBlocks.FLESH_BLOCK.get());
+        // original BlockTaint drops, though its material lets no tool harvest it
+        add(ModBlocks.FLESH_BLOCK.get(), block -> createSingleItemTableWithSilkTouch(block, Items.ROTTEN_FLESH,
+                ConstantValue.exactly(9)));
         ModBlocks.TALLOW_CANDLES.values().forEach(candle -> dropSelf(candle.get()));
         dropSelf(ModBlocks.SPA.get());
         dropSelf(ModBlocks.RECHARGE_PEDESTAL.get());
@@ -165,9 +166,9 @@ public class ModBlockLootProvider extends BlockLootSubProvider {
         add(ModBlocks.LOOT_CRATE.get(), noDrop());
         add(ModBlocks.BANNER.get(), noDrop());
 
-        add(ModBlocks.TAINT_FIBRE.get(), taintFibreDrops(ModBlocks.TAINT_FIBRE.get()));
-        add(ModBlocks.TAINT_SOIL.get(), noDrop());
-        add(ModBlocks.TAINT_CRUST.get(), noDrop());
+        add(ModBlocks.TAINT_FIBRE.get(), noDrop());
+        add(ModBlocks.TAINT_SOIL.get(), block -> createSingleItemTableWithSilkTouch(block, Items.DIRT));
+        dropWhenSilkTouch(ModBlocks.TAINT_CRUST.get());
         add(ModBlocks.FLUX_GOO.get(), noDrop());
         add(ModBlocks.FLUX_GAS.get(), noDrop());
         dropSelf(ModBlocks.AMBER_BLOCK.get());
@@ -195,26 +196,6 @@ public class ModBlockLootProvider extends BlockLootSubProvider {
                 applyExplosionDecay(stone.get(), LootItem.lootTableItem(ModItems.SHARDS.get(type).get())
                         .apply(SetItemCountFunction.setCount(UniformGenerator.between(1.0F, 2.0F)))
                         .apply(ApplyBonusCount.addUniformBonusCount(fortuneOre))))));
-    }
-
-    // the original's: sprouts give a tendril and the lump goo, each one time in five (more with fortune)
-    private LootTable.Builder taintFibreDrops(Block block) {
-        Holder<Enchantment> fortune = registries.lookupOrThrow(Registries.ENCHANTMENT).getOrThrow(Enchantments.FORTUNE);
-        LootPool.Builder pool = LootPool.lootPool().setRolls(ConstantValue.exactly(1));
-        for (int growth : new int[] {1, 2, me.moonscenty.alchemia.block.taint.TaintFibreBlock.HANGING}) {
-            pool.add(LootItem.lootTableItem(ModItems.TAINT_TENDRIL.get())
-                    .when(LootItemBlockStatePropertyCondition.hasBlockStateProperties(block)
-                            .setProperties(StatePropertiesPredicate.Builder.properties()
-                                    .hasProperty(me.moonscenty.alchemia.block.taint.TaintFibreBlock.GROWTH, growth)))
-                    .when(BonusLevelTableCondition.bonusLevelFlatChance(fortune, 0.2F, 0.4F, 0.6F, 0.8F, 1.0F)));
-        }
-        pool.add(LootItem.lootTableItem(ModItems.TAINTED_GOO.get())
-                .when(LootItemBlockStatePropertyCondition.hasBlockStateProperties(block)
-                        .setProperties(StatePropertiesPredicate.Builder.properties()
-                                .hasProperty(me.moonscenty.alchemia.block.taint.TaintFibreBlock.GROWTH,
-                                        me.moonscenty.alchemia.block.taint.TaintFibreBlock.LUMP)))
-                .when(BonusLevelTableCondition.bonusLevelFlatChance(fortune, 0.2F, 0.4F, 0.6F, 0.8F, 1.0F)));
-        return LootTable.lootTable().withPool(applyExplosionCondition(block, pool));
     }
 
     private LootTable.Builder createAmberOreDrops(Block block) {

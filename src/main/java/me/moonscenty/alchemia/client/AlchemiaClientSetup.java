@@ -193,6 +193,8 @@ public class AlchemiaClientSetup {
         // original BlockTaintFibres.getRenderColor
         event.register((stack, tint) -> FastColor.ARGB32.opaque(net.minecraft.world.level.GrassColor.get(0.5, 1.0)),
                 ModBlocks.TAINT_FIBRE.get());
+        // original BlockTaint.getRenderColor: the tainted land's own colour
+        event.register((stack, tint) -> FastColor.ARGB32.opaque(0x6D4189), ModBlocks.TAINT_SOIL.get());
         ModItems.ROBES.values().forEach(robe -> event.register(
                 (stack, tint) -> tint == 0 ? FastColor.ARGB32.opaque(RobeItem.dyed(stack)) : PLAIN, robe.get()));
     }
@@ -257,7 +259,7 @@ public class AlchemiaClientSetup {
         event.register((state, level, pos, tint) -> level == null || pos == null
                 ? net.minecraft.world.level.GrassColor.get(0.5, 1.0)
                 : net.minecraft.client.renderer.BiomeColors.getAverageGrassColor(level, pos),
-                ModBlocks.TAINT_FIBRE.get());
+                ModBlocks.TAINT_FIBRE.get(), ModBlocks.TAINT_SOIL.get());
     }
 
     @SubscribeEvent
@@ -410,6 +412,8 @@ public class AlchemiaClientSetup {
         event.registerEntityRenderer(ModEntities.TAINTED_VILLAGER.get(), TaintedAnimalRenderers.Villager::new);
         event.registerEntityRenderer(ModEntities.THAUMIC_SLIME.get(), TaintedAnimalRenderers.ThaumicSlime::new);
         event.registerEntityRenderer(ModEntities.TAINT_SWARM.get(), TaintSwarmRenderer::new);
+        event.registerEntityRenderer(ModEntities.TAINT_SPORE.get(), TaintSporeRenderer::new);
+        event.registerEntityRenderer(ModEntities.TAINT_SPORE_SWARMER.get(), TaintSporeSwarmerRenderer::new);
         event.registerEntityRenderer(ModEntities.TAINTACLE.get(), context -> new TaintacleRenderer<>(context,
                 me.moonscenty.alchemia.client.legacy.LegacyAssets.TAINTACLE, 10, 0.6F));
         event.registerEntityRenderer(ModEntities.TAINTACLE_TINY.get(), context -> new TaintacleRenderer<>(context,

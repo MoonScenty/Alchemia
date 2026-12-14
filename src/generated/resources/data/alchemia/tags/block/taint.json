@@ -1,7 +1,6 @@
 {
   "values": [
-    "alchemia:taint_fibre",
-    "alchemia:taint_soil",
-    "alchemia:taint_crust"
+    "#alchemia:taint_ground",
+    "alchemia:taint_fibre"
   ]
 }

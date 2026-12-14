@@ -1,6 +1,7 @@
 {
   "remove": [
-    "alchemia:magical_forest"
+    "alchemia:magical_forest",
+    "alchemia:tainted_land"
   ],
   "values": [
     "#c:is_magical",

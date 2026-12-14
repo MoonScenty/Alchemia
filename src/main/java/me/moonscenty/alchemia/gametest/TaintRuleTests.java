@@ -65,10 +65,10 @@ public class TaintRuleTests {
     }
 
     @GameTest(template = TEMPLATE)
-    public static void crustClingsToWhatIsNotTaint(GameTestHelper helper) {
+    public static void crustHangsOnBesideWood(GameTestHelper helper) {
         TaintLand.paint(helper, HERE);
         helper.setBlock(HERE, ModBlocks.TAINT_CRUST.get());
-        helper.setBlock(HERE.east(), Blocks.STONE);
+        helper.setBlock(HERE.east(), Blocks.OAK_LOG);
         tick(helper, HERE, 2L);
         helper.assertBlockPresent(ModBlocks.TAINT_CRUST.get(), HERE);
         helper.succeed();
@@ -78,21 +78,36 @@ public class TaintRuleTests {
     public static void taintBurnsAndGlowsAsTheOriginal(GameTestHelper helper) {
         BlockPos where = helper.absolutePos(HERE);
         BlockState fibre = ModBlocks.TAINT_FIBRE.get().defaultBlockState();
-        helper.assertValueEqual(fibre.getFlammability(helper.getLevel(), where, Direction.UP), 3, "fibre flammability");
-        helper.assertValueEqual(fibre.getFireSpreadSpeed(helper.getLevel(), where, Direction.UP), 3, "fibre spread");
-        helper.assertValueEqual(TaintFibreBlock.lightOf(fibre.setValue(TaintFibreBlock.GROWTH, TaintFibreBlock.LUMP)), 12,
-                "lump light");
+        helper.assertValueEqual(fibre.getFlammability(helper.getLevel(), where, Direction.UP), 0, "fibres do not burn");
+        helper.assertValueEqual(TaintFibreBlock.lightOf(fibre.setValue(TaintFibreBlock.GROWTH, TaintFibreBlock.PLANT)), 8,
+                "the plant glows");
+        helper.assertValueEqual(TaintFibreBlock.lightOf(fibre.setValue(TaintFibreBlock.GROWTH, TaintFibreBlock.MATURE)),
+                10, "and a stalk bearing a spore");
         helper.succeed();
     }
 
+    // no tool is right for the original's taint, so it gives nothing; the tables keep what its code meant
     @GameTest(template = TEMPLATE)
-    public static void onlySilkTouchKeepsTaintedGround(GameTestHelper helper) {
+    public static void taintedGroundKeepsTheOriginalsDrops(GameTestHelper helper) {
+        for (Block block : List.of(ModBlocks.TAINT_SOIL.get(), ModBlocks.TAINT_CRUST.get(), ModBlocks.FLESH_BLOCK.get(),
+                ModBlocks.TAINT_FIBRE.get())) {
+            BlockState state = block.defaultBlockState();
+            helper.assertTrue(state.requiresCorrectToolForDrops()
+                    && !new ItemStack(Items.DIAMOND_PICKAXE).isCorrectToolForDrops(state)
+                    && !new ItemStack(Items.DIAMOND_SHOVEL).isCorrectToolForDrops(state)
+                    && !new ItemStack(Items.DIAMOND_HOE).isCorrectToolForDrops(state), block + " suits no tool");
+        }
         ItemStack silk = enchanted(helper, Enchantments.SILK_TOUCH);
         for (Block block : List.of(ModBlocks.TAINT_SOIL.get(), ModBlocks.TAINT_CRUST.get())) {
             List<ItemStack> kept = drops(helper, block, silk);
             helper.assertTrue(kept.size() == 1 && kept.get(0).is(block.asItem()), block + " should come away whole");
         }
-        helper.assertTrue(drops(helper, ModBlocks.TAINT_SOIL.get(), ItemStack.EMPTY).isEmpty(), "plain soil gives nothing");
+        List<ItemStack> soil = drops(helper, ModBlocks.TAINT_SOIL.get(), ItemStack.EMPTY);
+        helper.assertTrue(soil.size() == 1 && soil.get(0).is(Items.DIRT), "plain soil is dirt");
+        helper.assertTrue(drops(helper, ModBlocks.TAINT_CRUST.get(), ItemStack.EMPTY).isEmpty(), "plain crust nothing");
+        List<ItemStack> flesh = drops(helper, ModBlocks.FLESH_BLOCK.get(), ItemStack.EMPTY);
+        helper.assertTrue(flesh.size() == 1 && flesh.get(0).is(Items.ROTTEN_FLESH) && flesh.get(0).getCount() == 9,
+                "flesh is nine rotten flesh");
         helper.succeed();
     }
 
@@ -103,10 +118,7 @@ public class TaintRuleTests {
             helper.setBlock(HERE.relative(side), ModBlocks.TAINT_SOIL.get());
         }
         helper.setBlock(HERE.below(), ModBlocks.TAINT_SOIL.get());
-        RandomSource random = RandomSource.create(9L);
-        for (int i = 0; i < 400; i++) {
-            TaintSpread.spread(helper.getLevel(), helper.absolutePos(HERE.north()), random);
-        }
+        TaintSpread.spread(helper.getLevel(), helper.absolutePos(HERE), RandomSource.create(9L));
     }
 
     @GameTest(template = TEMPLATE)
@@ -124,20 +136,17 @@ public class TaintRuleTests {
     }
 
     @GameTest(template = TEMPLATE)
-    public static void sugarCaneTurnsToFibres(GameTestHelper helper) {
+    public static void shortGrassTurnsToFibresButSugarCaneStands(GameTestHelper helper) {
         TaintLand.paint(helper, HERE);
-        BlockPos cane = HERE.above();
-        helper.setBlock(HERE, Blocks.STONE);
-        helper.setBlock(HERE.east(), Blocks.WATER);
-        helper.setBlock(HERE.north(), Blocks.SAND);
-        helper.setBlock(cane.north(), ModBlocks.TAINT_SOIL.get());
-        helper.setBlock(HERE, Blocks.SAND);
-        helper.setBlock(cane, Blocks.SUGAR_CANE);
-        RandomSource random = RandomSource.create(11L);
-        for (int i = 0; i < 400 && helper.getBlockState(cane).is(Blocks.SUGAR_CANE); i++) {
-            TaintSpread.spread(helper.getLevel(), helper.absolutePos(cane.north()), random);
-        }
-        helper.assertBlockPresent(ModBlocks.TAINT_FIBRE.get(), cane);
+        helper.setBlock(HERE, Blocks.DIRT);
+        helper.setBlock(HERE.east(), Blocks.SAND);
+        helper.setBlock(HERE.east(2), Blocks.WATER);
+        helper.setBlock(HERE.above(), Blocks.SHORT_GRASS);
+        helper.setBlock(HERE.east().above(), Blocks.SUGAR_CANE);
+        TaintSpread.spread(helper.getLevel(), helper.absolutePos(HERE.above()), RandomSource.create(11L));
+        TaintSpread.spread(helper.getLevel(), helper.absolutePos(HERE.east().above()), RandomSource.create(11L));
+        helper.assertBlockPresent(ModBlocks.TAINT_FIBRE.get(), HERE.above());
+        helper.assertBlockPresent(Blocks.SUGAR_CANE, HERE.east().above());
         helper.succeed();
     }
 }

@@ -22,7 +22,7 @@ import net.minecraft.world.level.levelgen.GenerationStep;
 import net.minecraft.world.level.levelgen.carver.ConfiguredWorldCarver;
 import net.minecraft.world.level.levelgen.placement.PlacedFeature;
 
-// Only the magical forest generates; the eerie and tainted lands are painted on by dark nodes and taint.
+// The magical forest and tainted land generate; the eerie land is painted on by dark nodes.
 public final class ModBiomes {
     public static final ResourceKey<Biome> MAGICAL_FOREST = key("magical_forest");
     public static final ResourceKey<Biome> EERIE = key("eerie");
@@ -121,6 +121,13 @@ public final class ModBiomes {
             HolderGetter<ConfiguredWorldCarver<?>> carvers) {
         BiomeGenerationSettings.Builder generation = new BiomeGenerationSettings.Builder(placed, carvers);
         everywhere(generation);
+        generation.addFeature(GenerationStep.Decoration.LOCAL_MODIFICATIONS,
+                placed.getOrThrow(ModWorldgen.TAINT_BLOB_PLACED));
+        generation.addFeature(GenerationStep.Decoration.VEGETAL_DECORATION,
+                placed.getOrThrow(ModWorldgen.TAINTED_LAND_TREES_PLACED));
+        BiomeDefaultFeatures.addForestGrass(generation);
+        generation.addFeature(GenerationStep.Decoration.VEGETAL_DECORATION,
+                placed.getOrThrow(ModWorldgen.TAINTED_LAND_FIBRES_PLACED));
         MobSpawnSettings.Builder spawns = new MobSpawnSettings.Builder();
         spawns.addSpawn(MobCategory.MONSTER, new MobSpawnSettings.SpawnerData(ModEntities.TAINTACLE.get(), 1, 1, 1));
         spawns.addSpawn(MobCategory.AMBIENT, new MobSpawnSettings.SpawnerData(EntityType.BAT, 10, 8, 8));

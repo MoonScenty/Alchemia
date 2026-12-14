@@ -9,6 +9,10 @@ public class AlchemiaConfig {
             .comment("Whether taint creeps across tainted land and the land itself spreads.")
             .define("taintSpreads", true);
 
+    public static final ModConfigSpec.BooleanValue SPAWN_TAINT_SPORES = COMMON_BUILDER
+            .comment("Whether spore stalks bear taint spores and crusted taint grows into spore swarmers.")
+            .define("spawnTaintSpores", true);
+
     public static final ModConfigSpec.BooleanValue CHAMPION_MOBS = COMMON_BUILDER
             .comment("Whether monsters are sometimes champions: stronger, named, and with a gift of their own.",
                     "Even when off there is a slight chance of them in the Nether, the End and spooky places.")
@@ -18,6 +22,10 @@ public class AlchemiaConfig {
             .comment("How large a share of the overworld has magical forest where forest would be, against the",
                     "game's own share of ten. Nought leaves it out. Takes effect for land not yet made.")
             .defineInRange("magicalForestWeight", 2, 0, 50);
+    public static final ModConfigSpec.IntValue TAINTED_LAND_WEIGHT = COMMON_BUILDER
+            .comment("How large a share of the overworld has tainted land where plains would be, against the",
+                    "game's own share of ten. Nought leaves it out. Takes effect for land not yet made.")
+            .defineInRange("taintedLandWeight", 1, 0, 50);
 
     static final ModConfigSpec COMMON_SPEC = COMMON_BUILDER.build();
 

@@ -28,7 +28,7 @@ public class TaintPoisonEffect extends MobEffect {
         if (entity instanceof TaintedMob) {
             entity.heal(DOSE);
         } else if (!entity.isInvertedHealAndHarm()) {
-            entity.hurt(entity.damageSources().magic(), DOSE);
+            entity.hurt(me.moonscenty.alchemia.registry.ModDamageTypes.taint(entity.level()), DOSE);
         }
         return true;
     }

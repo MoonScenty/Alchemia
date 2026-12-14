@@ -90,6 +90,12 @@ public class ModWorldgen {
             configured("magical_forest_mushrooms");
     public static final ResourceKey<PlacedFeature> MAGICAL_FOREST_MUSHROOMS_PLACED = placed("magical_forest_mushrooms");
     public static final ResourceKey<ConfiguredFeature<?, ?>> VISHROOMS_BY_TREES = configured("vishrooms_by_trees");
+    public static final ResourceKey<ConfiguredFeature<?, ?>> TAINTED_LAND_TREES = configured("tainted_land_trees");
+    public static final ResourceKey<PlacedFeature> TAINTED_LAND_TREES_PLACED = placed("tainted_land_trees");
+    public static final ResourceKey<ConfiguredFeature<?, ?>> TAINT_BLOB = configured("taint_blob");
+    public static final ResourceKey<PlacedFeature> TAINT_BLOB_PLACED = placed("taint_blob");
+    public static final ResourceKey<ConfiguredFeature<?, ?>> TAINTED_LAND_FIBRES = configured("tainted_land_fibres");
+    public static final ResourceKey<PlacedFeature> TAINTED_LAND_FIBRES_PLACED = placed("tainted_land_fibres");
     public static final ResourceKey<PlacedFeature> VISHROOMS_BY_TREES_PLACED = placed("vishrooms_by_trees");
 
     public static final ResourceKey<BiomeModifier> ADD_ORES = biomeModifier("add_ores");
@@ -165,6 +171,26 @@ public class ModWorldgen {
                         PlacementUtils.inlinePlaced(features.getOrThrow(
                                 TreeFeatures.HUGE_RED_MUSHROOM)))));
         context.register(VISHROOMS_BY_TREES, new ConfiguredFeature<>(ModFeatures.VISHROOMS_BY_TREES.get(),
+                NoneFeatureConfiguration.INSTANCE));
+
+        // original BiomeGenTaint: a big magic tree 1 in 8, otherwise the plain oak or 1 in 10 the big oak
+        context.register(TAINTED_LAND_TREES, new ConfiguredFeature<>(Feature.RANDOM_SELECTOR,
+                new RandomFeatureConfiguration(List.of(
+                        new WeightedPlacedFeature(PlacementUtils.inlinePlaced(
+                                features.getOrThrow(BIG_MAGIC_TREE),
+                                PlacementUtils.filteredByBlockSurvival(Blocks.OAK_SAPLING)),
+                                1.0F / 8.0F),
+                        new WeightedPlacedFeature(PlacementUtils.inlinePlaced(
+                                features.getOrThrow(TreeFeatures.FANCY_OAK),
+                                PlacementUtils.filteredByBlockSurvival(Blocks.OAK_SAPLING)),
+                                0.1F)),
+                        PlacementUtils.inlinePlaced(
+                                features.getOrThrow(TreeFeatures.OAK),
+                                PlacementUtils.filteredByBlockSurvival(Blocks.OAK_SAPLING)))));
+        context.register(TAINT_BLOB, new ConfiguredFeature<>(Feature.FOREST_ROCK,
+                new net.minecraft.world.level.levelgen.feature.configurations.BlockStateConfiguration(
+                        ModBlocks.TAINT_CRUST.get().defaultBlockState())));
+        context.register(TAINTED_LAND_FIBRES, new ConfiguredFeature<>(ModFeatures.TAINTED_LAND_FIBRES.get(),
                 NoneFeatureConfiguration.INSTANCE));
 
         context.register(ORE_INFUSED_STONE, new ConfiguredFeature<>(ModFeatures.INFUSED_STONE.get(),
@@ -249,6 +275,14 @@ public class ModWorldgen {
                 MAGICAL_FOREST_MUSHROOMS), List.of(CountPlacement.of(16), RarityFilter.onAverageOnceEvery(40),
                         InSquarePlacement.spread(), PlacementUtils.HEIGHTMAP, BiomeFilter.biome())));
         context.register(VISHROOMS_BY_TREES_PLACED, new PlacedFeature(configured.getOrThrow(VISHROOMS_BY_TREES),
+                List.of(BiomeFilter.biome())));
+
+        context.register(TAINTED_LAND_TREES_PLACED, new PlacedFeature(configured.getOrThrow(TAINTED_LAND_TREES),
+                VegetationPlacements.treePlacement(PlacementUtils.countExtra(2, 0.1F, 1))));
+        context.register(TAINT_BLOB_PLACED, new PlacedFeature(configured.getOrThrow(TAINT_BLOB),
+                List.of(CountPlacement.of(UniformInt.of(0, 2)),
+                        InSquarePlacement.spread(), PlacementUtils.HEIGHTMAP, BiomeFilter.biome())));
+        context.register(TAINTED_LAND_FIBRES_PLACED, new PlacedFeature(configured.getOrThrow(TAINTED_LAND_FIBRES),
                 List.of(BiomeFilter.biome())));
 
         context.register(ORE_INFUSED_STONE_PLACED, new PlacedFeature(configured.getOrThrow(ORE_INFUSED_STONE), List.of()));

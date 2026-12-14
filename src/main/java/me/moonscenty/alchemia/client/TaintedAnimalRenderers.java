@@ -21,11 +21,9 @@ import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
 import net.minecraft.client.renderer.entity.MobRenderer;
 import net.minecraft.client.renderer.entity.RenderLayerParent;
-import net.minecraft.client.renderer.entity.SlimeRenderer;
 import net.minecraft.client.renderer.entity.layers.RenderLayer;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.Mth;
-import net.minecraft.world.entity.monster.Slime;
 
 public final class TaintedAnimalRenderers {
     private TaintedAnimalRenderers() {
@@ -189,15 +187,27 @@ public final class TaintedAnimalRenderers {
         }
     }
 
-    public static class ThaumicSlime extends SlimeRenderer {
+    // original RenderThaumicSlime: the slime drawn to the root of its size, a little larger, squashing as it lands
+    public static class ThaumicSlime
+            extends MobRenderer<me.moonscenty.alchemia.entity.ThaumicSlime,
+                    net.minecraft.client.model.SlimeModel<me.moonscenty.alchemia.entity.ThaumicSlime>> {
         private static final ResourceLocation SKIN = Alchemia.id("textures/entity/thaumic_slime.png");
 
         public ThaumicSlime(EntityRendererProvider.Context context) {
-            super(context);
+            super(context, new net.minecraft.client.model.SlimeModel<>(context.bakeLayer(ModelLayers.SLIME)), 0.25F);
+            addLayer(new net.minecraft.client.renderer.entity.layers.SlimeOuterLayer<>(this, context.getModelSet()));
         }
 
         @Override
-        public ResourceLocation getTextureLocation(Slime slime) {
+        protected void scale(me.moonscenty.alchemia.entity.ThaumicSlime slime, PoseStack pose, float partial) {
+            float root = (float) Math.sqrt(slime.slimeSize());
+            float squash = Mth.lerp(partial, slime.oSquish, slime.squish) / (root * 0.25F + 1.0F);
+            float wide = 1.0F / (squash + 1.0F);
+            pose.scale(wide * root + 0.1F, 1.0F / wide * root + 0.1F, wide * root + 0.1F);
+        }
+
+        @Override
+        public ResourceLocation getTextureLocation(me.moonscenty.alchemia.entity.ThaumicSlime slime) {
             return SKIN;
         }
     }

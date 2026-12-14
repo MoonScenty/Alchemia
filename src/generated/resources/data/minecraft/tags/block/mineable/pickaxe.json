@@ -68,8 +68,6 @@
     "alchemia:water_infused_stone",
     "alchemia:earth_infused_stone",
     "alchemia:order_infused_stone",
-    "alchemia:entropy_infused_stone",
-    "alchemia:taint_soil",
-    "alchemia:taint_crust"
+    "alchemia:entropy_infused_stone"
   ]
 }

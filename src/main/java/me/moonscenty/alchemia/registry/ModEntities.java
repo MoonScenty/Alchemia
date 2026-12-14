@@ -204,6 +204,22 @@ public class ModEntities {
                     .clientTrackingRange(8)
                     .updateInterval(3)
                     .build("taint_swarm"));
+    public static final DeferredHolder<EntityType<?>, EntityType<me.moonscenty.alchemia.entity.TaintSpore>>
+            TAINT_SPORE = ENTITIES.register("taint_spore", () -> EntityType.Builder
+                    .<me.moonscenty.alchemia.entity.TaintSpore>of(me.moonscenty.alchemia.entity.TaintSpore::new,
+                            MobCategory.MONSTER)
+                    .sized(0.5F, 0.5F)
+                    .clientTrackingRange(4)
+                    .updateInterval(20)
+                    .build("taint_spore"));
+    public static final DeferredHolder<EntityType<?>, EntityType<me.moonscenty.alchemia.entity.TaintSporeSwarmer>>
+            TAINT_SPORE_SWARMER = ENTITIES.register("taint_spore_swarmer", () -> EntityType.Builder
+                    .<me.moonscenty.alchemia.entity.TaintSporeSwarmer>of(
+                            me.moonscenty.alchemia.entity.TaintSporeSwarmer::new, MobCategory.MONSTER)
+                    .sized(1.0F, 1.0F)
+                    .clientTrackingRange(4)
+                    .updateInterval(20)
+                    .build("taint_spore_swarmer"));
     public static final DeferredHolder<EntityType<?>, EntityType<me.moonscenty.alchemia.entity.Taintacle>>
             TAINTACLE = ENTITIES.register("taintacle", () -> EntityType.Builder
                     .<me.moonscenty.alchemia.entity.Taintacle>of(me.moonscenty.alchemia.entity.Taintacle::new,
@@ -379,6 +395,8 @@ public class ModEntities {
         event.put(PECH.get(), me.moonscenty.alchemia.entity.Pech.attributes().build());
         event.put(TAINT_CRAWLER.get(), me.moonscenty.alchemia.entity.TaintCrawler.attributes().build());
         event.put(TAINT_SWARM.get(), me.moonscenty.alchemia.entity.TaintSwarm.attributes().build());
+        event.put(TAINT_SPORE.get(), me.moonscenty.alchemia.entity.TaintSpore.attributes().build());
+        event.put(TAINT_SPORE_SWARMER.get(), me.moonscenty.alchemia.entity.TaintSporeSwarmer.attributes().build());
         event.put(TAINTACLE.get(), me.moonscenty.alchemia.entity.Taintacle.attributes().build());
         event.put(TAINTACLE_TINY.get(), me.moonscenty.alchemia.entity.TaintacleTiny.attributes().build());
         event.put(TAINTED_COW.get(), me.moonscenty.alchemia.entity.TaintedCow.attributes().build());
@@ -387,7 +405,7 @@ public class ModEntities {
         event.put(TAINTED_SHEEP.get(), me.moonscenty.alchemia.entity.TaintedSheep.attributes().build());
         event.put(TAINTED_CREEPER.get(), me.moonscenty.alchemia.entity.TaintedCreeper.attributes().build());
         event.put(TAINTED_VILLAGER.get(), me.moonscenty.alchemia.entity.TaintedVillager.attributes().build());
-        event.put(THAUMIC_SLIME.get(), net.minecraft.world.entity.monster.Monster.createMonsterAttributes().build());
+        event.put(THAUMIC_SLIME.get(), me.moonscenty.alchemia.entity.ThaumicSlime.attributes().build());
         event.put(ANGRY_ZOMBIE.get(), AngryZombie.attributes().build());
         event.put(FURIOUS_ZOMBIE.get(), FuriousZombie.attributes().build());
     }

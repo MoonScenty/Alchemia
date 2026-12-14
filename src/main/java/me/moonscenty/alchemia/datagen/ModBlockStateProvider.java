@@ -1,11 +1,9 @@
 package me.moonscenty.alchemia.datagen;
 
-import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
 
 import me.moonscenty.alchemia.Alchemia;
-import me.moonscenty.alchemia.block.CrystalBlock;
 import me.moonscenty.alchemia.block.ResearchTableBlock;
 import me.moonscenty.alchemia.block.taint.FluxGooBlock;
 import me.moonscenty.alchemia.block.EssentiaSmelterBlock;
@@ -79,8 +77,10 @@ public class ModBlockStateProvider extends BlockStateProvider {
     }
 
     private void taint() {
-        spotted(ModBlocks.TAINT_CRUST, 8);
-        spotted(ModBlocks.TAINT_SOIL, 16);
+        simpleBlockWithItem(ModBlocks.TAINT_CRUST.get(), models().cubeAll("taint_crust", modLoc("block/taint_crust")));
+        // original colours the soil with the biome's grass; the leaves model is a cube with a tint on every face
+        simpleBlockWithItem(ModBlocks.TAINT_SOIL.get(), models().withExistingParent("taint_soil", mcLoc("block/leaves"))
+                .texture("all", modLoc("block/taint_soil")));
         taintFibre();
         fluxGoo();
     }
@@ -95,21 +95,6 @@ public class ModBlockStateProvider extends BlockStateProvider {
     }
 
     private static final int[][] TURNS = {{0, 0}, {90, 0}, {0, 90}, {90, 90}};
-
-    private void spotted(DeferredBlock<? extends Block> block, int plain) {
-        String name = block.getId().getPath();
-        List<ConfiguredModel> looks = new ArrayList<>();
-        String[] suffixes = plain == 0 ? new String[] {""} : new String[] {"", "_1", "_2"};
-        for (String suffix : suffixes) {
-            ModelFile model = models().cubeAll(name + suffix, modLoc("block/" + name + suffix));
-            for (int[] turn : TURNS) {
-                looks.add(ConfiguredModel.builder().modelFile(model).rotationX(turn[0]).rotationY(turn[1])
-                        .weight(suffix.isEmpty() && plain != 0 ? plain : 1).buildLast());
-            }
-        }
-        getVariantBuilder(block.get()).partialState().setModels(looks.toArray(ConfiguredModel[]::new));
-        simpleBlockItem(block.get(), models().getExistingFile(modLoc("block/" + name)));
-    }
 
     private void fluxGoo() {
         ResourceLocation still = modLoc("block/flux_goo_still");

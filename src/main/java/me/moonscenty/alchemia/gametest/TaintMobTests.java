@@ -2,15 +2,16 @@ package me.moonscenty.alchemia.gametest;
 
 import me.moonscenty.alchemia.Alchemia;
 import me.moonscenty.alchemia.entity.TaintCrawler;
+import me.moonscenty.alchemia.entity.TaintSpore;
 import me.moonscenty.alchemia.entity.TaintSwarm;
 import me.moonscenty.alchemia.entity.Taintacle;
 import me.moonscenty.alchemia.entity.TaintacleTiny;
+import me.moonscenty.alchemia.entity.ThaumicSlime;
 import me.moonscenty.alchemia.registry.ModBlocks;
 import me.moonscenty.alchemia.registry.ModEntities;
 import net.minecraft.core.BlockPos;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
-import net.minecraft.util.RandomSource;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.level.block.Blocks;
@@ -30,14 +31,87 @@ public class TaintMobTests {
     }
 
     @GameTest(template = TEMPLATE)
-    public static void aCrawlerLeavesFibres(GameTestHelper helper) {
+    public static void aCrawlerIsASmallSpider(GameTestHelper helper) {
         BlockPos at = new BlockPos(4, 2, 4);
         floor(helper, Blocks.STONE, at);
-        helper.spawnWithNoFreeWill(ModEntities.TAINT_CRAWLER.get(), at);
-        helper.runAfterDelay(10, () -> {
-            helper.assertBlockPresent(ModBlocks.TAINT_FIBRE.get(), at);
+        TaintCrawler crawler = helper.spawnWithNoFreeWill(ModEntities.TAINT_CRAWLER.get(), at);
+        helper.assertTrue(crawler instanceof net.minecraft.world.entity.monster.Spider, "it climbs as a spider");
+        helper.assertValueEqual(crawler.getMaxHealth(), 5.0F, "five health");
+        helper.assertValueEqual(crawler.getVoicePitch(), 0.7F, "a lower voice");
+        helper.succeed();
+    }
+
+    @GameTest(template = TEMPLATE)
+    public static void aSporeOffItsStalkBursts(GameTestHelper helper) {
+        BlockPos at = new BlockPos(4, 2, 4);
+        floor(helper, Blocks.STONE, at);
+        TaintSpore spore = helper.spawnWithNoFreeWill(ModEntities.TAINT_SPORE.get(), at);
+        spore.setSporeSize(9);
+        helper.runAfterDelay(5, () -> {
+            helper.assertTrue(spore.isRemoved(), "it burst");
+            int crawlers = helper.getLevel().getEntitiesOfClass(TaintCrawler.class, helper.getBounds().inflate(2))
+                    .size();
+            helper.assertTrue(crawlers >= 3 && crawlers <= 7, "into a third of its size and a few more crawlers");
             helper.succeed();
         });
+    }
+
+    @GameTest(template = TEMPLATE)
+    public static void aSporeWaitsOnItsStalk(GameTestHelper helper) {
+        BlockPos at = new BlockPos(8, 3, 8);
+        TaintLand.paint(helper, at);
+        helper.setBlock(at.below(2), Blocks.STONE);
+        helper.setBlock(at.below(), ModBlocks.TAINT_FIBRE.get().defaultBlockState()
+                .setValue(me.moonscenty.alchemia.block.taint.TaintFibreBlock.GROWTH,
+                        me.moonscenty.alchemia.block.taint.TaintFibreBlock.MATURE));
+        TaintSpore spore = helper.spawnWithNoFreeWill(ModEntities.TAINT_SPORE.get(), at);
+        helper.runAfterDelay(30, () -> {
+            helper.assertFalse(spore.isRemoved(), "it waits");
+            helper.assertValueEqual(spore.sporeSize(), 2, "small yet");
+            helper.succeed();
+        });
+    }
+
+    @GameTest(template = TEMPLATE)
+    public static void aDyingSwarmerLetsOutASwarm(GameTestHelper helper) {
+        BlockPos at = new BlockPos(4, 2, 4);
+        floor(helper, Blocks.STONE, at);
+        var swarmer = helper.spawnWithNoFreeWill(ModEntities.TAINT_SPORE_SWARMER.get(), at);
+        helper.assertValueEqual(swarmer.getMaxHealth(), 75.0F, "seventy-five health");
+        swarmer.kill();
+        helper.runAfterDelay(5, () -> {
+            helper.assertFalse(helper.getLevel().getEntitiesOfClass(TaintSwarm.class, helper.getBounds().inflate(2))
+                    .isEmpty(), "a swarm got out");
+            helper.succeed();
+        });
+    }
+
+    @GameTest(template = TEMPLATE)
+    public static void slimesMerge(GameTestHelper helper) {
+        BlockPos at = new BlockPos(4, 2, 4);
+        floor(helper, Blocks.STONE, at);
+        ThaumicSlime one = helper.spawn(ModEntities.THAUMIC_SLIME.get(), at);
+        ThaumicSlime other = helper.spawn(ModEntities.THAUMIC_SLIME.get(), at);
+        one.setSlimeSize(2);
+        other.setSlimeSize(3);
+        one.tickCount = 200;
+        other.tickCount = 200;
+        helper.succeedWhen(() -> {
+            var left = helper.getLevel().getEntitiesOfClass(ThaumicSlime.class, helper.getBounds().inflate(2));
+            helper.assertTrue(left.size() == 1 && left.getFirst().slimeSize() == 5, "one slime of five");
+        });
+    }
+
+    @GameTest(template = TEMPLATE, timeoutTicks = 100)
+    public static void taintPoisonHasItsOwnDeath(GameTestHelper helper) {
+        BlockPos at = new BlockPos(4, 2, 4);
+        floor(helper, Blocks.STONE, at);
+        var pig = helper.spawnWithNoFreeWill(EntityType.PIG, at);
+        pig.addEffect(new net.minecraft.world.effect.MobEffectInstance(
+                me.moonscenty.alchemia.player.effect.ModEffects.TAINT_POISON, 200, 0));
+        helper.succeedWhen(() -> helper.assertTrue(pig.getLastDamageSource() != null
+                && pig.getLastDamageSource().is(me.moonscenty.alchemia.registry.ModDamageTypes.TAINT),
+                "it was the taint"));
     }
 
     @GameTest(template = TEMPLATE)
@@ -108,15 +182,6 @@ public class TaintMobTests {
         helper.assertTrue(pig.hasEffect(MobEffects.WEAKNESS), "the pig is weakened");
         helper.assertTrue(pig.getHealth() < pig.getMaxHealth(), "and bitten");
         helper.assertTrue(pig.getDeltaMovement().horizontalDistanceSqr() < 1.0E-6, "but not knocked back");
-        helper.succeed();
-    }
-
-    @GameTest(template = TEMPLATE)
-    public static void fluxLetsOutACrawler(GameTestHelper helper) {
-        BlockPos ground = helper.absolutePos(new BlockPos(4, 1, 4));
-        helper.assertTrue(TaintCrawler.fromFlux(helper.getLevel(), ground, RandomSource.create(1L)), "one came");
-        var found = helper.getLevel().getEntitiesOfClass(TaintCrawler.class, helper.getBounds().inflate(2));
-        helper.assertTrue(found.size() == 1, "and it is there");
         helper.succeed();
     }
 }
