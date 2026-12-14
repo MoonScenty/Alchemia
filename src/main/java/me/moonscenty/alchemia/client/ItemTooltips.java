@@ -63,9 +63,9 @@ public final class ItemTooltips {
         }
         if (stack.is(ModItems.PRIMAL_CHARM.get()) && player != null) {
             // original: the line changes every few seconds
-            int pick = net.minecraft.util.RandomSource.create(player.getId() + player.tickCount / 120).nextInt(100);
-            if (pick < 25) {
-                lines.add(Component.translatable("item.alchemia.primal_charm." + pick % CHARM_LINES)
+            var roll = net.minecraft.util.RandomSource.create(player.getId() + player.tickCount / 120);
+            if (roll.nextInt(200) < 25) {
+                lines.add(Component.translatable("item.alchemia.primal_charm." + roll.nextInt(CHARM_LINES))
                         .withStyle(ChatFormatting.GOLD));
             }
         }

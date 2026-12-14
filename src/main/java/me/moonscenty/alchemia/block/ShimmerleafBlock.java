@@ -15,7 +15,7 @@ import net.minecraft.world.phys.shapes.VoxelShape;
 
 public class ShimmerleafBlock extends BushBlock {
     public static final MapCodec<ShimmerleafBlock> CODEC = simpleCodec(ShimmerleafBlock::new);
-    private static final VoxelShape SHAPE = Block.box(3, 0, 3, 13, 13, 13);
+    private static final VoxelShape SHAPE = Block.box(1.6, 0, 1.6, 14.4, 12.8, 14.4);
 
     public ShimmerleafBlock(Properties properties) {
         super(properties);

@@ -24,11 +24,10 @@ public abstract class ModLanguageProvider extends LanguageProvider {
         add("item.alchemia.focus.cost_per_tick", pick("Vis Cost (per tick):", "비스 값 (틱당):"));
         add("item.alchemia.focus.cost_line", "  %s x %s");
         add("item.alchemia.focus.copying", pick("Copying: %s", "복사 중: %s"));
-        addBlock(ModBlocks.HOLE, pick("Hole", "구멍"));
+        addBlock(ModBlocks.HOLE, pick("Empty Space", "빈 공간"));
         addItem(ModItems.FOCUS_POUCH, pick("Focus Pouch", "포커스 주머니"));
         addItem(ModItems.ENCHANTED_FABRIC, pick("Enchanted Fabric", "마법 천"));
         robes();
-        add("item.alchemia.focus_pouch.holding", pick("Holding %s of %s", "%s / %s 들었음"));
         add("item.alchemia.focus.upgrade_level", "%s %s");
         add("item.alchemia.focus.area", pick("Area %s × %s", "범위 %s × %s"));
         add("item.alchemia.focus.volume", pick("Area %s × %s × %s", "범위 %s × %s × %s"));
@@ -135,15 +134,15 @@ public abstract class ModLanguageProvider extends LanguageProvider {
 
     private void robes() {
         String[][] pieces = {
-                {"cloth_chest", "Robe", "로브"},
-                {"cloth_legs", "Robe Leggings", "로브 바지"},
-                {"cloth_boots", "Robe Boots", "로브 신"},
-                {"void_robe_helm", "Void Robe Hood", "공허 로브 두건"},
-                {"void_robe_chest", "Void Robe", "공허 로브"},
-                {"void_robe_legs", "Void Robe Leggings", "공허 로브 바지"},
-                {"fortress_helm", "Fortress Helm", "요새 투구"},
-                {"fortress_chest", "Fortress Cuirass", "요새 흉갑"},
-                {"fortress_legs", "Fortress Greaves", "요새 각반"},
+                {"cloth_chest", "Thaumaturge's Robe", "마법사의 로브"},
+                {"cloth_legs", "Thaumaturge's Leggings", "마법사의 바지"},
+                {"cloth_boots", "Thaumaturge's Boots", "마법사의 신"},
+                {"void_robe_helm", "Void Thaumaturge Hood", "공허 마법사 두건"},
+                {"void_robe_chest", "Void Thaumaturge Robe", "공허 마법사 로브"},
+                {"void_robe_legs", "Void Thaumaturge Leggings", "공허 마법사 바지"},
+                {"fortress_helm", "Thaumium Fortress Helm", "타우미움 요새 투구"},
+                {"fortress_chest", "Thaumium Fortress Cuirass", "타우미움 요새 흉갑"},
+                {"fortress_legs", "Thaumium Fortress Thigh Guards", "타우미움 요새 허벅지 보호대"},
         };
         for (String[] piece : pieces) {
             add("item.alchemia." + piece[0], pick(piece[1], piece[2]));
@@ -164,8 +163,8 @@ public abstract class ModLanguageProvider extends LanguageProvider {
 
     // the TC4 mobs, Crimson Cult gear and drops that stayed when the TC5 things were taken out
     private void kept() {
-        add("block.alchemia.sapping", pick("Sapping", "흡취"));
-        add("block.alchemia.shock", pick("Shock", "전격"));
+        add("block.alchemia.sapping", pick("Sapping Field", "흡취장"));
+        add("block.alchemia.shock", pick("Static Field", "정전기장"));
         add("entity.alchemia.angry_zombie", pick("Angry Zombie", "성난 좀비"));
         add("entity.alchemia.aura_node", pick("Aura Node", "오라 노드"));
         add("entity.alchemia.cultist_cleric", pick("Crimson Cleric", "진홍 사제"));
@@ -215,8 +214,10 @@ public abstract class ModLanguageProvider extends LanguageProvider {
         add("item.alchemia.crimson_praetor_helm", pick("Crimson Praetor Helm", "진홍 집정관 투구"));
         add("item.alchemia.crimson_praetor_legs", pick("Crimson Praetor Greaves", "진홍 집정관 각반"));
         add("item.alchemia.crimson_rites", pick("Crimson Rites", "진홍 의식서"));
-        add("item.alchemia.crimson_rites.text.0", pick("The book is filled with strange symbols.", "낯선 기호로 가득한 책이다."));
-        add("item.alchemia.crimson_rites.text.1", pick("Use it to study it.", "써서 읽어 본다."));
+        add("item.alchemia.crimson_rites.text.0", pick("Its pages crawl with unfamiliar signs.", "낯선 기호가 쪽마다 빼곡하다."));
+        add("item.alchemia.crimson_rites.text.1", pick("Use it to read it.", "써서 읽어 본다."));
+        add("item.alchemia.primordial_pearl.text.0", pick("Each time it throbs, the weave", "맥박이 뛸 때마다"));
+        add("item.alchemia.primordial_pearl.text.1", pick("of magic around it seems to bend.", "둘레의 마법이 휘는 듯하다."));
         add("item.alchemia.crimson_robe_chest", pick("Crimson Cult Robe", "진홍 교단 로브"));
         add("item.alchemia.crimson_robe_helm", pick("Crimson Cult Hood", "진홍 교단 두건"));
         add("item.alchemia.crimson_robe_legs", pick("Crimson Cult Leggings", "진홍 교단 바지"));
@@ -269,8 +270,8 @@ public abstract class ModLanguageProvider extends LanguageProvider {
         add("pack.alchemia.legacy.description",
                 pick("Read from the original jars in mods/", "mods/ 안의 원본 jar에서 읽어 옴"));
 
-        addBlock(ModBlocks.AMBER_ORE, pick("Amber Ore", "호박 광석"));
-        addBlock(ModBlocks.DEEPSLATE_AMBER_ORE, pick("Deepslate Amber Ore", "심층암 호박 광석"));
+        addBlock(ModBlocks.AMBER_ORE, pick("Amber Bearing Stone", "호박이 박힌 돌"));
+        addBlock(ModBlocks.DEEPSLATE_AMBER_ORE, pick("Deepslate Amber Bearing Stone", "호박이 박힌 심층암"));
         addBlock(ModBlocks.CINNABAR_ORE, pick("Cinnabar Ore", "진사 광석"));
         addBlock(ModBlocks.DEEPSLATE_CINNABAR_ORE, pick("Deepslate Cinnabar Ore", "심층암 진사 광석"));
 
@@ -290,7 +291,7 @@ public abstract class ModLanguageProvider extends LanguageProvider {
         addBlock(ModBlocks.MIXED_CRYSTAL, pick("Mixed Crystal Cluster", "혼합 결정 덩이"));
         addBlock(ModBlocks.STRANGE_CRYSTALS, pick("Strange Crystals", "기묘한 결정"));
 
-        addBlock(ModBlocks.THAUMIUM_BLOCK, pick("Block of Thaumium", "타우미움 블록"));
+        addBlock(ModBlocks.THAUMIUM_BLOCK, pick("Thaumium Block", "타우미움 블록"));
         addItem(ModItems.THAUMIUM_INGOT, pick("Thaumium Ingot", "타우미움 주괴"));
         addItem(ModItems.THAUMIUM_NUGGET, pick("Thaumium Nugget", "타우미움 조각"));
         addItem(ModItems.COPPER_NUGGET, pick("Copper Nugget", "구리 조각"));
@@ -300,15 +301,15 @@ public abstract class ModLanguageProvider extends LanguageProvider {
         // not "Aer Crystal": that name belongs to the crystal growing on a node
         addItem(ModItems.CRYSTALLIZED_ESSENCE, pick("Crystallized Essence", "결정화된 에센시아"));
         addMetalGear();
-        addItem(ModItems.TRAVELLER_BOOTS, pick("Traveller's Boots", "여행자의 장화"));
+        addItem(ModItems.TRAVELLER_BOOTS, pick("Boots of the Traveler", "여행자의 장화"));
         addItem(ModItems.GOGGLES, pick("Goggles of Revealing", "계시의 고글"));
         add("item.alchemia.crystallized_essence.of", pick("Crystallized %s", "결정화된 %s"));
         add("item.alchemia.crystallized_essence.holding", pick("One point of %s", "%s 한 점"));
         elementalTools();
         addBlock(ModBlocks.NITOR, pick("Nitor", "니토르"));
         addItem(ModItems.VOID_SEED, pick("Void Seed", "공허 씨앗"));
-        addItem(ModItems.VOID_INGOT, pick("Void Ingot", "공허 주괴"));
-        addItem(ModItems.VOID_NUGGET, pick("Void Nugget", "공허 조각"));
+        addItem(ModItems.VOID_INGOT, pick("Void metal Ingot", "공허 금속 주괴"));
+        addItem(ModItems.VOID_NUGGET, pick("Void metal Nugget", "공허 금속 조각"));
         addItem(ModItems.TALLOW, pick("Magic Tallow", "마법 수지"));
         addBlock(ModBlocks.FLESH_BLOCK, pick("Block of Flesh", "살덩이 블록"));
         addItem(ModItems.SANITY_SOAP, pick("Sanitizing Soap", "정신 정화 비누"));
@@ -322,7 +323,7 @@ public abstract class ModLanguageProvider extends LanguageProvider {
         ModItems.PRIMAL_ARROWS.forEach((type, arrow) -> addItem(arrow, pick(arrows.get(type)[0], arrows.get(type)[1])));
         add("entity.alchemia.primal_arrow", pick("Primal Arrow", "원시 화살"));
         addItem(ModItems.BONE_BOW, pick("Bow of Bone", "뼈 활"));
-        addItem(ModItems.BOTTLE_TAINT, pick("Bottle of Taint", "오염 병"));
+        addItem(ModItems.BOTTLE_TAINT, pick("Bottled Taint", "병에 담긴 오염"));
         addItem(ModItems.THAUMOSTATIC_HARNESS, pick("Thaumostatic Harness", "타우모스태틱 하네스"));
         add("enchantment.alchemia.haste", pick("Haste", "서두름"));
         add("enchantment.alchemia.repair", pick("Repair", "수리"));
@@ -367,7 +368,7 @@ public abstract class ModLanguageProvider extends LanguageProvider {
                 java.util.Map.entry(net.minecraft.world.item.DyeColor.BLACK, new String[] {"Black", "검은색"}));
         ModBlocks.TALLOW_CANDLES.forEach((dye, candle) -> addBlock(candle,
                 pick(dyes.get(dye)[0] + " Tallow Candle", dyes.get(dye)[1] + " 수지 양초")));
-        addBlock(ModBlocks.WOODEN_TABLE, pick("Wooden Table", "나무 탁자"));
+        addBlock(ModBlocks.WOODEN_TABLE, pick("Table", "탁자"));
         addBlock(ModBlocks.DECONSTRUCTION_TABLE, pick("Deconstruction Table", "분해 탁자"));
         add("container.alchemia.deconstruction_table", pick("Deconstruction Table", "분해 탁자"));
 
@@ -385,7 +386,7 @@ public abstract class ModLanguageProvider extends LanguageProvider {
         add("item.alchemia.creative_only", pick("Creative only", "크리에이티브 전용"));
         addBlock(ModBlocks.RESEARCH_TABLE, pick("Research Table", "연구 탁자"));
         addBlock(ModBlocks.CRUCIBLE, pick("Crucible", "도가니"));
-        addBlock(ModBlocks.ESSENTIA_SMELTER, pick("Essentia Smelter", "에센시아 제련로"));
+        addBlock(ModBlocks.ESSENTIA_SMELTER, pick("Alchemical Furnace", "연금 화로"));
         addBlock(ModBlocks.ALEMBIC, pick("Arcane Alembic", "비전 증류기"));
         addBlock(ModBlocks.TUBE, pick("Essentia Tube", "에센시아 관"));
         addBlock(ModBlocks.TUBE_VALVE, pick("Essentia Valve", "에센시아 밸브"));
@@ -412,12 +413,12 @@ public abstract class ModLanguageProvider extends LanguageProvider {
         addBlock(ModBlocks.ELDRITCH_OBELISK, pick("Eldritch Obelisk", "엘드리치 오벨리스크"));
         addBlock(ModBlocks.ELDRITCH_OBELISK_BODY, pick("Eldritch Obelisk", "엘드리치 오벨리스크"));
         addBlock(ModBlocks.ELDRITCH_PORTAL, pick("Eldritch Portal", "엘드리치 차원문"));
-        addBlock(ModBlocks.BANNER, pick("Banner", "깃발"));
+        addBlock(ModBlocks.BANNER, pick("Crimson Cult Banner", "진홍 교단 깃발"));
         addItem(ModItems.CRIMSON_BANNER, pick("Crimson Cult Banner", "진홍 교단 깃발"));
         addItem(ModItems.PRIMORDIAL_PEARL, pick("Primordial Pearl", "원시 진주"));
-        addItem(ModItems.LOOT_BAG_COMMON, pick("Bag of Loot", "전리품 주머니"));
-        addItem(ModItems.LOOT_BAG_UNCOMMON, pick("Bag of Uncommon Loot", "드문 전리품 주머니"));
-        addItem(ModItems.LOOT_BAG_RARE, pick("Bag of Rare Loot", "귀한 전리품 주머니"));
+        addItem(ModItems.LOOT_BAG_COMMON, pick("Common Treasure", "평범한 보물"));
+        addItem(ModItems.LOOT_BAG_UNCOMMON, pick("Uncommon Treasure", "드문 보물"));
+        addItem(ModItems.LOOT_BAG_RARE, pick("Rare Treasure", "귀한 보물"));
         String[][] banners = {{"white", "White Banner", "흰 깃발"}, {"orange", "Orange Banner", "주황 깃발"},
                 {"magenta", "Magenta Banner", "자홍 깃발"}, {"light_blue", "Light Blue Banner", "하늘색 깃발"},
                 {"yellow", "Yellow Banner", "노란 깃발"}, {"lime", "Lime Banner", "연두 깃발"},
@@ -443,12 +444,12 @@ public abstract class ModLanguageProvider extends LanguageProvider {
         addBlock(ModBlocks.ANCIENT_DOORWAY, pick("Ancient Doorway", "고대 문간"));
         addBlock(ModBlocks.CRUSTED_STONE, pick("Crusted Stone", "딱지 앉은 돌"));
         addBlock(ModBlocks.GLOWING_CRUSTED_STONE, pick("Glowing Crusted Stone", "빛나는 딱지 앉은 돌"));
-        addBlock(ModBlocks.LOOT_URN, pick("Ancient Urn", "오래된 항아리"));
-        addBlock(ModBlocks.LOOT_CRATE, pick("Old Crate", "오래된 상자"));
+        addBlock(ModBlocks.LOOT_URN, pick("Old Urn", "오래된 항아리"));
+        addBlock(ModBlocks.LOOT_CRATE, pick("Abandoned Crate", "버려진 상자"));
         addBlock(ModBlocks.ELDRITCH_NOTHING, pick("Eldritch Nothing", "엘드리치 허무"));
-        addBlock(ModBlocks.ELDRITCH_LOCK, pick("Eldritch Lock", "엘드리치 자물쇠"));
+        addBlock(ModBlocks.ELDRITCH_LOCK, pick("Ancient Locking Mechanism", "고대 잠금 장치"));
         addBlock(ModBlocks.IMPASSABLE, pick("Impassable", "통행 불가"));
-        addBlock(ModBlocks.CRAB_SPAWNER, pick("Crab Vent", "게 구멍"));
+        addBlock(ModBlocks.CRAB_SPAWNER, pick("Crusted Opening", "딱지 앉은 구멍"));
         addBlock(ModBlocks.LIQUID_DEATH, pick("Liquid Death", "액체 죽음"));
         addItem(ModItems.RUNED_TABLET, pick("Runed Tablet", "룬 석판"));
         addItem(ModItems.MUNDANE_AMULET, pick("Mundane Amulet", "평범한 부적"));
@@ -511,7 +512,7 @@ public abstract class ModLanguageProvider extends LanguageProvider {
         add("subtitles.alchemia.heartbeat", pick("Heart pounds", "심장이 쿵쾅거린다"));
         add("subtitles.alchemia.whispers", pick("Something whispers", "무언가가 속삭인다"));
         addBlock(ModBlocks.INFUSION_MATRIX, pick("Runic Matrix", "룬 결계"));
-        addBlock(ModBlocks.ARCANE_PILLAR, pick("Arcane Pillar", "비전 기둥"));
+        addBlock(ModBlocks.ARCANE_PILLAR, pick("Infusion Pillar", "주입 기둥"));
         add("block.alchemia.infusion_matrix.asleep", pick("The stones hang still", "돌이 가만히 떠 있다"));
         add("block.alchemia.infusion_matrix.steady", pick("Awake, and evenly laid out", "깨어 있고, 고르게 놓였다"));
         add("block.alchemia.infusion_matrix.lopsided", pick("Awake, but the ring pulls one way (%s)", "깨어 있지만 고리가 한쪽으로 쏠렸다 (%s)"));
@@ -522,8 +523,8 @@ public abstract class ModLanguageProvider extends LanguageProvider {
         add("block.alchemia.infusion_matrix.nothing", pick("What is laid out here makes nothing", "여기 놓인 것으로는 아무것도 되지 않는다"));
         add("block.alchemia.infusion_matrix.gathering", pick("Drawing in what it needs", "필요한 것을 끌어당기고 있다"));
         add("block.alchemia.infusion_matrix.owed", pick("Still thirsty for %s", "아직 %s을(를) 원한다"));
-        addItem(ModItems.FILTER, pick("Filter", "여과망"));
-        addItem(ModItems.PHIAL, pick("Phial", "유리병"));
+        addItem(ModItems.FILTER, pick("Vis Filter", "비스 여과망"));
+        addItem(ModItems.PHIAL, pick("Glass Phial", "유리 약병"));
         add("item.alchemia.phial.filled", pick("Phial of %s", "%s 유리병"));
         add("item.alchemia.phial.holding", pick("%s — %s points", "%s — %s점"));
         addItem(ModItems.JAR_LABEL, pick("Jar Label", "단지 라벨"));
@@ -536,7 +537,7 @@ public abstract class ModLanguageProvider extends LanguageProvider {
         add("gui.alchemia.essentia_held", pick("Essentia  %s / %s", "에센시아  %s / %s"));
         add("gui.alchemia.essentia_empty", pick("Nothing in it yet", "아직 아무것도 없다"));
         add("block.alchemia.alembic.holding", pick("%s — %s of %s", "%s — %s / %s"));
-        addBlock(ModBlocks.ARCANE_WORKBENCH, pick("Arcane Workbench", "비전 작업대"));
+        addBlock(ModBlocks.ARCANE_WORKBENCH, pick("Arcane Worktable", "비전 작업대"));
 
         // --- wand ---
         add("item.alchemia.wand", pick("Wand", "완드"));
@@ -567,8 +568,8 @@ public abstract class ModLanguageProvider extends LanguageProvider {
                 {"blaze", "Blaze", "블레이즈"}, {"ice", "Ice", "얼음"}, {"quartz", "Quartz", "석영"},
                 {"bone", "Bone", "뼈"}, {"primal", "Primal", "원시"}}) {
             add("wand_rod.alchemia." + staff[0] + "_staff", pick(staff[1], staff[2]));
-            add("item.alchemia.wand_rod_" + staff[0] + "_staff",
-                    pick(staff[1] + " Staff Core", staff[2] + " 지팡이 심"));
+            add("item.alchemia.wand_rod_" + staff[0] + "_staff", pick(staff[0].equals("primal")
+                    ? "Staff Core of the Primal" : rodItem(staff[1]) + " Staff Core", staff[2] + " 지팡이 심"));
         }
         addWandCap("iron", "Iron", "철");
         addWandCap("copper", "Copper", "구리");
@@ -713,7 +714,7 @@ public abstract class ModLanguageProvider extends LanguageProvider {
         add("research.alchemia.take_note", pick("Click to draw up notes", "클릭해 연구 노트 그리기"));
         add("research.alchemia.popup", pick("Research notes for %s are now in your pack", "%s의 연구 노트를 가방에 넣었다"));
         add("research.alchemia.crafting", pick("On the bench", "작업대에서"));
-        add("research.alchemia.arcane_crafting", pick("At the arcane workbench", "비전 작업대에서"));
+        add("research.alchemia.arcane_crafting", pick("At the arcane worktable", "비전 작업대에서"));
         add("research.alchemia.in_crucible", pick("In the crucible", "도가니에서"));
         add("research.alchemia.in_matrix", pick("At the matrix", "룬 결계에서"));
         add("research.alchemia.smelting", pick("In the fire", "불에서"));
@@ -749,11 +750,11 @@ public abstract class ModLanguageProvider extends LanguageProvider {
                  "You have mastered the basics of alchemy and are ready to make more complex substances from scratch: clay, cobweb, mossy cobblestone, ice, lava and grass, all hard to come by otherwise.",
                  "연금술의 기초를 익혀 더 복잡한 물질을 처음부터 만들 수 있다. 점토, 거미줄, 이끼 낀 조약돌, 얼음, 용암, 잔디처럼 달리 얻기 어려운 것들이다."},
                 {"alumentum", "Alumentum", "알루멘툼",
-                 "Coal that has been round again. What comes out of the water holds four times the fire it went in with, and in an essentia smelter it does one thing more: the work goes a fifth quicker while it lasts. A slow furnace is the price of a smelter, and this is the one thing that can be spent against it. Thrown, it goes off where it lands; a dispenser will throw it too.",
-                 "한 번 더 돌린 석탄이다. 물에서 나온 것은 들어갈 때의 네 배를 품고 있고, 에센시아 제련로에서는 한 가지를 더 한다 — 타는 동안 일이 5분의 1만큼 빨라진다. 느린 것이 제련로의 값인데, 그 값에 맞설 수 있는 것이 이것 하나다. 던지면 떨어진 곳에서 터진다. 디스펜서로도 던질 수 있다."},
-                {"arc_table", "Arcane Workbench", "비전 작업대",
-                 "A bench with a cloth laid over it and a place to set a wand down. Lay a wand on a wooden table and it becomes one. What is shaped here costs vis as well as materials, and the vis comes out of the wand — so the bench is only ever as good as what is lying on it.",
-                 "천을 덮고 완드를 놓을 자리를 낸 작업대. 나무 탁자에 완드를 올려 두면 이것이 된다. 여기서 만드는 것은 재료 말고도 비스를 먹으며, 그 비스는 완드에서 나온다. 그러니 작업대는 그 위에 놓인 것만큼만 쓸모가 있다."},
+                 "Coal that has been round again. What comes out of the water holds four times the fire it went in with, and in an alchemical furnace it does one thing more: the work goes a fifth quicker while it lasts. A slow furnace is the price of a smelter, and this is the one thing that can be spent against it. Thrown, it goes off where it lands; a dispenser will throw it too.",
+                 "한 번 더 돌린 석탄이다. 물에서 나온 것은 들어갈 때의 네 배를 품고 있고, 연금 화로에서는 한 가지를 더 한다 — 타는 동안 일이 5분의 1만큼 빨라진다. 느린 것이 화로의 값인데, 그 값에 맞설 수 있는 것이 이것 하나다. 던지면 떨어진 곳에서 터진다. 디스펜서로도 던질 수 있다."},
+                {"arc_table", "Arcane Worktable", "비전 작업대",
+                 "A bench with a cloth laid over it and a place to set a wand down. Lay a wand on a table and it becomes one. What is shaped here costs vis as well as materials, and the vis comes out of the wand — so the bench is only ever as good as what is lying on it.",
+                 "천을 덮고 완드를 놓을 자리를 낸 작업대. 탁자에 완드를 올려 두면 이것이 된다. 여기서 만드는 것은 재료 말고도 비스를 먹으며, 그 비스는 완드에서 나온다. 그러니 작업대는 그 위에 놓인 것만큼만 쓸모가 있다."},
                 {"arcane_bore", "Arcane Bore", "비전 굴착기",
                  "The arcane bore carries an excavation focus further than any wand can, and needs nobody standing over it. Set it directly above or below its base, point it with a wand and give it a redstone signal, and it eats a tunnel out the way it faces, sixty-four blocks deep, sweeping round in a spiral as it goes. Its left slot takes the excavation focus, and whatever has been worked into that focus goes into the digging as well.",
                  "비전 굴착기는 완드로는 닿지 않는 데까지, 지켜보는 사람 없이도 발굴 포커스를 부린다. 받침 바로 위나 아래에 놓고 완드로 방향을 잡은 뒤 레드스톤 신호를 주면, 바라보는 쪽으로 나선을 그리며 예순네 칸 깊이의 굴을 파 나간다. 왼쪽 칸에는 발굴 포커스를 넣는다. 그 포커스에 깃든 것은 굴착기가 파는 데에도 그대로 실린다."},
@@ -761,8 +762,8 @@ public abstract class ModLanguageProvider extends LanguageProvider {
                  "An ear that hears note blocks. Tune it as you would a note block, a click a semitone up; it listens in the voice of whatever it is fixed to, the way a note block plays in the voice of what it stands on. When a note block within sixty-four blocks plays its note, it gives a short, full redstone pulse, through what it is fixed to as well. It can be fixed to any face.",
                  "소리 블록을 듣는 귀다. 소리 블록처럼 누를 때마다 반음씩 올려 맞춘다. 소리 블록이 딛고 선 것의 음색으로 울리듯, 귀는 붙어 있는 것의 음색으로 듣는다. 64칸 안의 소리 블록이 그 음을 울리면 짧고 꽉 찬 레드스톤 신호를 낸다. 붙은 블록을 통해서도 낸다. 어느 면에나 붙일 수 있다."},
                 {"arcane_lamp", "Arcane Lamp", "비전 램프",
-                 "A lamp of brass and amber that lights more than itself. It hangs from a wall, a floor or a ceiling, and every quarter of a second it sets a point of light down somewhere dark within fifteen blocks, wherever it can see, so that over a few minutes the cave or cellar round it fills with light from nowhere in particular. A redstone signal puts it out, and every light it set down goes out with it, as they do when the lamp is taken away.",
-                 "놋쇠와 호박으로 만든 램프인데 저 자신보다 넓게 밝힌다. 벽이든 바닥이든 천장이든 매달 수 있고, 0.25초마다 열다섯 칸 안의 어두운 곳 중 보이는 곳에 빛 한 점을 놓는다. 몇 분이면 둘레의 동굴이나 지하실이 어디서 오는지 모를 빛으로 찬다. 레드스톤 신호가 들어오면 꺼지고, 놓아 둔 빛도 모두 함께 꺼진다. 램프를 치워도 마찬가지다."},
+                 "A lamp of brass and amber that lights more than itself. It hangs from a wall, a floor or a ceiling, and many times a second it tries to set a point of light down somewhere dim within fifteen blocks, so that within a minute or two the cave or cellar round it fills with light from nowhere in particular. It never goes out, but when the lamp is taken away every light it set down goes out with it.",
+                 "놋쇠와 호박으로 만든 램프인데 저 자신보다 넓게 밝힌다. 벽이든 바닥이든 천장이든 매달 수 있고, 1초에도 여러 번 열다섯 칸 안의 어둑한 곳에 빛 한 점을 놓으려 한다. 한두 분이면 둘레의 동굴이나 지하실이 어디서 오는지 모를 빛으로 찬다. 꺼지는 일은 없지만, 램프를 치우면 놓아 둔 빛도 모두 함께 꺼진다."},
                 {"arcane_spa", "Arcane Spa", "비전 스파",
                  "Throwing salts into water is a chore. The spa takes water, by bucket or by pipe from any side, and bath salts, through its panel or from a hopper on any side but the top. Every two seconds it mixes a bucket of the one with a dose of the other and pumps it into the pool above, which spreads a block at a time to five by five wherever there is floor. Switched over on its panel, it pumps whatever its tank holds, unmixed. A redstone signal stops it.",
                  "소금을 물에 던지는 일은 번거롭고, 쉽게 덜 수 있다. 스파는 물을 양동이로든 관으로든 어느 면으로나 받고, 목욕 소금을 화면으로든 위를 뺀 어느 면의 깔때기로든 받는다. 그리고 2초마다 물 한 양동이에 소금 한 줌을 섞어 위쪽 웅덩이로 퍼 올린다. 웅덩이는 바닥이 있는 곳으로 한 칸씩 퍼져 5×5까지 된다. 화면에서 바꾸면 섞지 않고 통에 담긴 것을 그대로 퍼 올리는데, 액체라면 거의 무엇이든 된다. 레드스톤 신호가 들어오면 멈춘다."},
@@ -785,18 +786,18 @@ public abstract class ModLanguageProvider extends LanguageProvider {
                  "Where artifice starts: a shard of every primal and the balanced shard that holds them, worked round a ring of gold. Nothing much is done with a charm on its own; a great deal is built round one. Quicksilver laid on the back of a pane of glass makes a mirror, which is the other thing nearly every device needs.",
                  "인공물이 시작되는 자리다. 원시마다 조각 하나와 그것들을 붙드는 균형 조각을 금 고리에 둘러 엮었다. 부적 하나로 하는 일은 별로 없지만, 이것을 둘러싸고 짓는 것은 많다. 판유리 뒤에 수은을 바르면 거울이 되는데, 장치 거의 모두가 필요로 하는 또 하나다."},
                 {"basic_thaumaturgy", "Wands", "완드",
-                 "The wand is the plainest of a thaumaturge's tools and the most important. It shapes things at the workbench, wakes devices such as the crucible, and does a great deal else besides. It holds vis, not much of it in a plain wand, and spends it as it works. It does not fill itself: hold use on an aura node to draw vis out of it, set the wand on a recharge pedestal near one, or wear an amulet of vis. While it is in hand, a dial at the top left shows what it holds.",
-                 "완드는 가장 수수하면서 가장 중요한 도구다. 작업대에서 물건을 빚고, 도가니 같은 장치를 깨우며, 그 밖에도 많은 일을 한다. 비스를 담아 두었다가 일할 때 쓰는데, 수수한 완드에 드는 양은 얼마 되지 않는다. 스스로 차지는 않는다. 오라 노드에 대고 사용 키를 누르고 있으면 노드에서 비스를 길어 오고, 노드 가까이의 재충전 받침대에 올려 두거나 비스 부적을 걸어도 된다. 손에 든 동안에는 화면 왼쪽 위의 눈금판이 담긴 양을 보여 준다."},
+                 "The wand is the plainest of a thaumaturge's tools and the most important. It shapes things at the workbench, wakes devices such as the crucible, and does a great deal else besides. It holds vis, not much of it in a plain wand, and spends it as it works. It does not fill itself: hold use on an aura node to draw vis out of it, set the wand on a wand recharge pedestal near one, or wear an amulet of vis. While it is in hand, a dial at the top left shows what it holds.",
+                 "완드는 가장 수수하면서 가장 중요한 도구다. 작업대에서 물건을 빚고, 도가니 같은 장치를 깨우며, 그 밖에도 많은 일을 한다. 비스를 담아 두었다가 일할 때 쓰는데, 수수한 완드에 드는 양은 얼마 되지 않는다. 스스로 차지는 않는다. 오라 노드에 대고 사용 키를 누르고 있으면 노드에서 비스를 길어 오고, 노드 가까이의 완드 재충전 받침대에 올려 두거나 비스 부적을 걸어도 된다. 손에 든 동안에는 화면 왼쪽 위의 눈금판이 담긴 양을 보여 준다."},
                 {"bath_salts", "Purifying Bath Salts", "정화의 목욕 소금",
                  "Warp is a danger to even the careful thaumaturge, and to those who have dabbled too far it is more than a nuisance. These salts help. Toss them into still water and as they dissolve it turns to a silvery purifying fluid. Step in and it soothes away the day and wards you against warp for a while, used up in doing so. The deeper warp has set in, the shorter the ward. Dropped anywhere, the fragile salts dissolve within ten seconds.",
                  "뒤틀림은 아무리 조심하는 마법사에게도 위험이고, 지나치게 손댄 이에게는 성가신 정도로 끝나지 않는다. 이 소금이 도움이 된다. 고인 물에 던지면 녹으면서 물이 은빛 정화의 액체로 바뀐다. 그 안에 들어가면 하루의 피로가 풀리며 한동안 뒤틀림에서 지켜 주고, 그러고 나면 액체는 다 쓰인다. 뒤틀림이 깊이 박혔을수록 지켜 주는 시간은 짧다. 소금은 약해서, 떨어뜨리면 어디에 있든 10초 안에 녹아 버린다."},
-                {"bellows", "Bellows", "풀무",
+                {"bellows", "Arcane Bellows", "비전 풀무",
                  "Arcane bellows do what ordinary bellows do, except that nobody has to work them. They pump away on their own, one steady breath that never runs out. Set against an infernal furnace, facing in, they make it smelt faster, and the cleaner flame gives a better chance of the bonus nuggets it now and then throws out. Up to three can blow on it at once, one to a side.",
                  "비전 풀무는 보통 풀무가 하는 일을 하되, 누가 눌러 줄 필요가 없다. 혼자서 쉬지 않고 한결같이 바람을 보낸다. 지옥의 화로를 향하게 붙여 두면 굽는 속도가 빨라지고, 더 맑게 타는 불길 덕에 이따금 나오는 덤 조각이 나올 확률도 오른다. 한 번에 셋까지, 면마다 하나씩 불어 넣을 수 있다."},
                 {"bone_bow", "Bone Bow", "뼈 활",
                  "Sticks and stones... A bow can be made of bone and string with entropy worked into its heart. It is drawn fully in half the time a bow takes, and looses by itself if held too long; the arrows it sends fly faster and hit harder, though never as a critical shot.",
                  "막대기와 돌멩이로... 뼈와 실로 활을 짜고 그 한가운데에 엔트로피를 불어넣을 수 있다. 활의 절반 시간이면 끝까지 당겨지고, 너무 오래 쥐고 있으면 저절로 쏜다. 쏘아 보낸 화살은 더 빠르게 날아 더 세게 맞힌다. 다만 치명타는 나지 않는다."},
-                {"boots_traveller", "Traveller's Boots", "여행자의 장화",
+                {"boots_traveller", "Boots of the Traveler", "여행자의 장화",
                  "They stop almost nothing. What they are worth is the walking: a step up a whole block without jumping, a push along the ground, a hold on the air that is not quite flying, and a fall that is forgotten as fast as it happens. Somebody who spends the day between a works and a mine will not take them off for a suit that stops arrows.",
                  "막아 주는 것은 거의 없다. 값어치는 걷는 데 있다. 뛰지 않고 한 칸을 오르고, 땅을 밀어 나아가고, 허공에서도 발이 듣고, 떨어지는 동안 떨어진 것이 잊힌다. 하루를 공방과 광산 사이에서 보내는 사람은 화살을 막아 주는 갑옷을 위해 이것을 벗지 않는다."},
                 {"bottle_taint", "Bottled Taint", "병에 든 오염",
@@ -811,7 +812,7 @@ public abstract class ModLanguageProvider extends LanguageProvider {
                 {"cap_thaumium", "Thaumium Caps", "타우미움 캡",
                  "Metal that has been taught what it is for. A tenth of every working comes back, which is the first time a cap has given anything rather than taken it.",
                  "무엇에 쓰이는지를 배운 금속. 일할 때마다 열에 하나가 되돌아온다. 캡이 가져가는 대신 내어준 것은 이번이 처음이다."},
-                {"cap_void", "Void Metal Wand Caps", "공허 금속 완드 캡",
+                {"cap_void", "Void metal Wand Caps", "공허 금속 완드 캡",
                  "Caps drawn from void metal, charged on the altar. They give back a third of every working, and are the last caps a wand will ever want.",
                  "공허 금속으로 뽑아 제단에서 깨운 캡이다. 일할 때마다 셋에 하나를 돌려주며, 완드가 바랄 마지막 캡이다."},
                 {"centrifuge", "Alchemical Centrifuge", "연금술 원심분리기",
@@ -824,8 +825,8 @@ public abstract class ModLanguageProvider extends LanguageProvider {
                  "Strike an ordinary cauldron with a wand and it becomes a crucible, a tool no thaumaturge goes long without. It takes things apart into the essentia they are made of, and lets that essentia be put together again another way. Set it over steady heat, a fire, lava, a magma block or a lit campfire, and fill it with water. Once the water boils, whatever is thrown in comes apart and floats there as essentia.",
                  "평범한 가마솥을 완드로 치면 도가니가 된다. 이 기예에서 이만큼 자주 손이 가는 도구도 없다. 사물을 그것을 이루는 에센시아로 풀어 놓고, 그 에센시아를 다른 모양으로 다시 엮게 해 준다. 불, 용암, 마그마 블록, 불 붙은 모닥불처럼 꺼지지 않는 열 위에 올리고 물을 채운다. 물이 끓기 시작하면 던져 넣은 것은 무엇이든 풀어져 에센시아로 떠 있게 된다."},
                 {"distil_essentia", "Distillation", "증류",
-                 "Sooner or later you will need many kinds of essentia close at hand, not only the primals a wand draws in. Burning a thing is a crude way to ask what it is made of, but an honest one, and the essentia smelter asks it. It burns fuel like any furnace, but instead of smelting what is put in, it boils it down into a murky slurry of raw essentia, every aspect still mixed together.",
-                 "언젠가는 완드가 길어 오는 원초 상만이 아니라 여러 가지 에센시아를 가까이 두어야 한다. 무엇으로 이루어졌는지 묻는 데에 태우는 것은 거칠지만 정직한 방법이고, 에센시아 제련로가 바로 그렇게 묻는다. 여느 화로처럼 연료를 때지만, 넣은 것을 굽는 대신 끓여서 상이 모두 뒤섞인 탁한 날것의 에센시아 슬러리로 만든다."},
+                 "Sooner or later you will need many kinds of essentia close at hand, not only the primals a wand draws in. Burning a thing is a crude way to ask what it is made of, but an honest one, and the alchemical furnace asks it. It burns fuel like any furnace, but instead of smelting what is put in, it boils it down into a murky slurry of raw essentia, every aspect still mixed together.",
+                 "언젠가는 완드가 길어 오는 원초 상만이 아니라 여러 가지 에센시아를 가까이 두어야 한다. 무엇으로 이루어졌는지 묻는 데에 태우는 것은 거칠지만 정직한 방법이고, 연금 화로가 바로 그렇게 묻는다. 여느 화로처럼 연료를 때지만, 넣은 것을 굽는 대신 끓여서 상이 모두 뒤섞인 탁한 날것의 에센시아 슬러리로 만든다."},
                 {"eldritch_major", "Eldritch Revelation", "엘드리치의 계시",
                  "Something behind your eyes has come loose, and what lay under it is plain now. You understand what the stone rings are. Each is a door to the Outer Lands, held shut by the altar at its heart; the obelisk standing over it is the weight on the lock. The Crimson Cult wants them open. What they would let through, you would rather not see.",
                  "눈 뒤의 무언가가 풀려나갔고, 그 밑에 있던 것이 이제 또렷하다. 돌 고리가 무엇인지 안다. 저마다 바깥 땅으로 가는 문이고, 한가운데 제단이 그것을 닫아 두며, 그 위에 선 오벨리스크는 자물쇠를 누르는 무게다. 진홍 교단은 그것을 열고 싶어 한다. 그리로 무엇이 건너올지는 보고 싶지 않다."},
@@ -869,7 +870,7 @@ public abstract class ModLanguageProvider extends LanguageProvider {
                  "Without nodes there would be no thaumaturgy at all, yet a node is a poor thing to build on. It holds little, it empties quickly, and once empty it takes a long while to gather vis again from wherever its vis comes from. Think of a node as a pinhole in a wall with something vast pressing on the far side. Only a trickle gets through, and what a wand draws is just what has pooled around the hole. Widen the hole and the trickle becomes a flood.",
                  "노드가 없었다면 마법학은 시작도 못 했을 것이다. 그러나 노드는 기대어 일하기에는 변변찮다. 담는 양이 적고, 금세 바닥나며, 한번 바닥나면 제 비스가 오는 곳에서 다시 모으기까지 한참 걸린다. 노드를 벽에 난 바늘구멍으로 생각해 보라. 벽 너머에서 거대한 무언가가 밀고 있는데 새어 드는 것은 한 줄기뿐이고, 완드가 끌어 쓰는 비스는 그 구멍 둘레에 고인 것에 지나지 않는다. 구멍을 넓히면 한 줄기가 홍수가 된다."},
                 {"vis_charge_relay", "Vis Charging Relay", "비스 충전 중계기",
-                 "A relay made to sit on an arcane workbench. It draws from the vis net like any other relay and pours what it gets into the wand lying in the workbench, a little of each primal at a time. Slower than a pedestal or your own hand, but it never needs minding.",
+                 "A relay made to sit on an arcane worktable. It draws from the vis net like any other relay and pours what it gets into the wand lying in the workbench, a little of each primal at a time. Slower than a pedestal or your own hand, but it never needs minding.",
                  "아케인 작업대 위에 얹도록 만든 중계기. 다른 중계기처럼 비스 그물에서 끌어와, 작업대에 놓인 완드에 원초 상마다 조금씩 채워 넣는다. 받침대나 손으로 채우는 것보다 느리지만 지켜볼 필요가 없다."},
                 {"focal_manipulation", "Focal Manipulator", "포커스 조작기",
                  "A focus can do remarkable things, but only one thing each, and always in the same way. The focal manipulator changes that. Set a focus on it and choose an improvement to work into it. The price is paid first in experience levels, eight a rank, then in vis drawn from vis relays a little every few ticks, so it takes a while. Take the focus off part-way and the work is lost. A focus will take five improvements, one to a rank,",
@@ -944,8 +945,8 @@ public abstract class ModLanguageProvider extends LanguageProvider {
                  "An arcane lamp worked on with gold, wheat and carrots. It burns victus, piped in through the face it hangs from, and every fifteen seconds it sets two grown animals of the same kind within seven blocks to courting, at two points a pair. It leaves a pen of more than seven of a kind alone.",
                  "비전 램프에 금과 밀과 당근을 먹인 것이다. 매달린 면으로 관을 대어 생명 에센시아를 태우고, 15초마다 일곱 칸 안의 다 자란 같은 종 동물 둘을 짝짓게 한다. 한 쌍에 두 점이다. 같은 종이 일곱보다 많은 우리는 건드리지 않는다."},
                 {"lamp_growth", "Lamp of Growth", "성장의 램프",
-                 "An arcane lamp worked on with gold and bone meal. It burns herba, piped in through the face it hangs from, and every point is a hundred nudges to whatever is still growing within six blocks -- each nudge one more turn of growing, taken or not as the plant would take it anyway. It goes dark when it runs out.",
-                 "비전 램프에 금과 뼛가루를 먹인 것이다. 매달린 면으로 관을 대어 식물 에센시아를 태우고, 한 점마다 여섯 칸 안에서 아직 자라는 것에 백 번 손을 댄다. 한 번 손댈 때마다 한 번 더 자랄 기회가 생기고, 자라고 말고는 원래 그 식물이 하던 대로다. 다 떨어지면 꺼진다."},
+                 "An arcane lamp worked on with gold and bone meal. It burns herba, piped in through the face it hangs from, and every point is a hundred nudges to whatever is still growing within six blocks -- each nudge one more turn of growing, taken or not as the plant would take it anyway. It dims when it runs out.",
+                 "비전 램프에 금과 뼛가루를 먹인 것이다. 매달린 면으로 관을 대어 식물 에센시아를 태우고, 한 점마다 여섯 칸 안에서 아직 자라는 것에 백 번 손을 댄다. 한 번 손댈 때마다 한 번 더 자랄 기회가 생기고, 자라고 말고는 원래 그 식물이 하던 대로다. 다 떨어지면 어두워진다."},
                 {"levitator", "Arcane Levitator", "비전 부양기",
                  "Not flight, but the next best thing. A levitator lifts whatever is over it, things dropped, animals or you, up to ten blocks, or as far as the first solid block. Stack more levitators beneath it and each adds another ten blocks to the one on top. Crouch over one to be let down slowly instead. A redstone signal at the levitator, or at the block over it, stops it, and a stopped levitator adds nothing to the stack. It takes a few seconds to notice that the space over it has changed.",
                  "나는 것은 아니지만 그 다음쯤은 된다. 부양기는 위에 있는 것 — 떨어진 물건, 동물, 당신 — 을 열 칸까지, 아니면 처음 막히는 블록까지 들어 올린다. 아래에 부양기를 더 쌓으면 하나마다 맨 위 부양기의 범위가 열 칸씩 늘어난다. 그 위에서 웅크리면 대신 천천히 내려온다. 부양기나 그 바로 위 칸에 레드스톤 신호가 들어오면 멈추고, 멈춘 부양기는 쌓아도 범위를 보태지 않는다. 위쪽 공간이 바뀐 것을 알아채는 데는 몇 초가 걸린다."},
@@ -1006,9 +1007,9 @@ public abstract class ModLanguageProvider extends LanguageProvider {
                 {"pave_travel", "Paving Stone of Travel", "여행의 포석",
                  "Arcane brick whose magical structure you have altered to put a new bounce in the step of anything walking across it. Whatever crosses it is quicker and more agile for a couple of seconds after.",
                  "비전 벽돌의 마법 구조를 바꿔, 그 위를 걷는 것의 발걸음에 새로운 탄력을 불어넣은 포석이다. 그 위를 지나간 것은 몇 초 동안 더 빠르고 날렵해진다."},
-                {"pave_ward", "Barrier Stone", "장벽석",
-                 "Arcane brick can be worked into a ward most creatures will not cross. A barrier stone raises an unseen wall over itself, two blocks high, and anything jumping or flying over is pushed back. It is not perfectly sure, and other players pass through as if it were not there, but it keeps most common threats at bay. The stones must lie in an unbroken line between what you would keep safe and the world outside. A redstone signal switches a stone off.",
-                 "비전 벽돌을 결계로 만들면 대부분의 생물이 넘지 못한다. 장벽석은 자기 위로 두 칸 높이의 보이지 않는 벽을 세우고, 뛰어넘거나 날아 넘으려는 것은 밀려난다. 완벽하지는 않고, 다른 플레이어는 아무것도 없는 듯 지나가지만, 흔한 위협은 대부분 막는다. 쓸모가 있으려면 지키려는 곳과 바깥 사이에 끊김 없이 한 줄로 깔아야 한다. 레드스톤 신호를 받으면 꺼진다."},
+                {"pave_ward", "Paving Stone of Warding", "수호의 포석",
+                 "Arcane brick can be worked into a ward most creatures will not cross. A paving stone of warding raises an unseen wall over itself, two blocks high, and anything jumping or flying over is pushed back. It is not perfectly sure, and other players pass through as if it were not there, but it keeps most common threats at bay. The stones must lie in an unbroken line between what you would keep safe and the world outside. A redstone signal switches a stone off.",
+                 "비전 벽돌을 결계로 만들면 대부분의 생물이 넘지 못한다. 수호의 포석은 자기 위로 두 칸 높이의 보이지 않는 벽을 세우고, 뛰어넘거나 날아 넘으려는 것은 밀려난다. 완벽하지는 않고, 다른 플레이어는 아무것도 없는 듯 지나가지만, 흔한 위협은 대부분 막는다. 쓸모가 있으려면 지키려는 곳과 바깥 사이에 끊김 없이 한 줄로 깔아야 한다. 레드스톤 신호를 받으면 꺼진다."},
                 {"pech", "The Pech", "페치",
                  "Small hooded folk found where magic lies thickest, in the magical forests. Their size is deceiving: they hit hard. A pech left in peace keeps well away from people, but strike one and every pech nearby joins in, hunting the attacker down until their temper cools. Pechs are greedy beyond measure, and pick up whatever catches their eye and keep it.",
                  "마법이 가장 짙게 깔린 곳, 마법의 숲에 사는 작은 두건 쓴 무리다. 몸집이 작다고 얕보면 안 된다. 때리는 힘이 세다. 가만히 두면 사람을 멀리 피하지만, 하나를 치면 근처의 페치가 모두 달려들어 화가 가라앉을 때까지 공격한 자를 쫓는다. 페치는 끝도 없이 탐욕스러워서, 눈에 띄는 것은 무엇이든 주워 간직한다."},
@@ -1019,8 +1020,8 @@ public abstract class ModLanguageProvider extends LanguageProvider {
                  "Greatwood grows broader and older than any other tree, and stands scattered here and there across the open country. Where lesser wood would split, its trunk only thickens, and a single tree will keep a workshop in timber for a season. What matters more is that the wood soaks up magic and keeps it, which is why so many devices of the craft begin as greatwood planks.",
                  "거대나무는 다른 어떤 나무보다 굵고 오래 자라며, 들판 여기저기에 드문드문 서 있다. 약한 나무라면 갈라졌을 곳에서 오히려 줄기가 두꺼워지고, 한 그루면 작업장의 한 철 목재를 댈 수 있다. 더 중요한 것은 이 나무가 마법을 빨아들여 머금는다는 점이다. 이 기예의 장치 가운데 거대나무 판자에서 시작하는 것이 그토록 많은 까닭이다."},
                 {"adv_alchemy_furnace", "Advanced Alchemical Furnace", "고급 연금술 화로",
-                 "The essentia smelter is slow and eats fuel, and neither would matter much if only it could take in more; but its slurry is unstable, and too much of it in one place turns dangerous. The primordial pearl points a way round that. Alchemical constructs braced with void metal and steeped in a pearl's strange energy can hold far more slurry and work it far faster, and from these advanced constructs a far better furnace can be built.",
-                 "에센시아 제련로는 느리고 연료를 먹는다. 더 많이 받을 수만 있다면 둘 다 별일 아니겠지만, 슬러리가 불안정해서 한곳에 너무 많이 모이면 위험해진다. 태고의 진주가 그것을 비켜 갈 길을 보여 준다. 공허 금속으로 보강하고 진주의 기묘한 기운에 담근 연금술 구조체는 훨씬 많은 슬러리를 훨씬 빨리 다루고, 이 고급 구조체로 훨씬 나은 화로를 지을 수 있다."},
+                 "The alchemical furnace is slow and eats fuel, and neither would matter much if only it could take in more; but its slurry is unstable, and too much of it in one place turns dangerous. The primordial pearl points a way round that. Alchemical constructs braced with void metal and steeped in a pearl's strange energy can hold far more slurry and work it far faster, and from these advanced constructs a far better furnace can be built.",
+                 "연금 화로는 느리고 연료를 먹는다. 더 많이 받을 수만 있다면 둘 다 별일 아니겠지만, 슬러리가 불안정해서 한곳에 너무 많이 모이면 위험해진다. 태고의 진주가 그것을 비켜 갈 길을 보여 준다. 공허 금속으로 보강하고 진주의 기묘한 기운에 담근 연금술 구조체는 훨씬 많은 슬러리를 훨씬 빨리 다루고, 이 고급 구조체로 훨씬 나은 화로를 지을 수 있다."},
                 {"essentia_reservoir", "Advanced Essentia Storage", "고급 에센시아 저장",
                  "Most essentia is restless stuff that must be stored with care, which is why jars are warded. Jars are fine until there are too many of them. Void metal offers something better. The essentia reservoir holds up to 256 points of essentia, and unlike a jar it does not care how many aspects are mixed inside: chambers of the metal shift and reshape themselves within it, keeping every kind apart from the rest.",
                  "에센시아는 대개 들뜬 것이라 조심해서 담아 두어야 하고, 단지에 봉인을 거는 것도 그래서다. 단지는 좋지만 너무 많아지면 곤란하다. 공허 금속이 더 나은 길을 준다. 에센시아 저장고는 에센시아를 256점까지 담으며, 단지와 달리 안에 몇 가지 상이 섞이든 상관하지 않는다. 안에서 그 금속으로 된 칸들이 스스로 모양을 바꿔 가며 저마다를 따로 떼어 두기 때문이다."},
@@ -1046,8 +1047,8 @@ public abstract class ModLanguageProvider extends LanguageProvider {
                  "Native clusters are rare concentrations of metal in its purest form. You have found a way to purify and concentrate ordinary ore into one; smelted, a cluster gives twice the ingots.",
                  "자연 덩어리는 가장 순수한 금속이 드물게 모인 것이다. 평범한 광석을 정제하고 모아 덩어리로 만드는 법을 찾았다. 녹이면 주괴가 두 배로 나온다."},
                 {"res_table", "Research Table", "연구 탁자",
-                 "Push two wooden tables side by side and set scribing tools on one of them, and the pair becomes a research table: one long desk, opened from either end. Research notes are worked out there with ink and paper. Take either table away and the desk is two plain tables again, dropping whatever was left on it.",
-                 "나무 탁자 둘을 나란히 붙이고 한쪽에 필기구를 내려놓으면, 둘이 연구 탁자가 된다. 어느 끝에서든 열 수 있는 기다란 책상 하나다. 그 위에서 잉크와 종이로 연구 노트를 풀어낸다. 어느 탁자든 치우면 책상은 다시 평범한 탁자 둘이 되고, 위에 남은 것은 떨어진다."},
+                 "Push two tables side by side and set scribing tools on one of them, and the pair becomes a research table: one long desk, opened from either end. Research notes are worked out there with ink and paper. Take either table away and the desk is two plain tables again, dropping whatever was left on it.",
+                 "탁자 둘을 나란히 붙이고 한쪽에 필기구를 내려놓으면, 둘이 연구 탁자가 된다. 어느 끝에서든 열 수 있는 기다란 책상 하나다. 그 위에서 잉크와 종이로 연구 노트를 풀어낸다. 어느 탁자든 치우면 책상은 다시 평범한 탁자 둘이 되고, 위에 남은 것은 떨어진다."},
                 {"research", "Research", "연구",
                  "Most of what this book describes cannot be made until you have worked out how, and that takes three steps. First, examine blocks, items and creatures with a thaumometer to gather research points. Second, spend the points at a research table, combining known aspects into the compounds they make. Third, use what you know at that table to work out the entries of this book. The pages that follow take each in turn.",
                  "이 책에 적힌 것은 대부분 만드는 법을 먼저 알아내야 만들 수 있고, 알아내는 일은 세 단계로 이루어진다. 첫째, 세상에 나가 블록과 물건과 생물을 타우모미터로 살피며 연구 점수를 모은다. 둘째, 그 점수를 연구 탁자로 가져가 알고 있는 상들을 섞어 그것들이 이루는 상을 얻고, 상에 대한 앎을 넓힌다. 셋째, 같은 탁자에서 그 앎을 부려 이 책의 항목을 하나씩 풀어 가며 장치와 제조법과 기예를 익힌다. 이어지는 쪽에서 단계마다 차례로 다룬다."},
@@ -1079,7 +1080,7 @@ public abstract class ModLanguageProvider extends LanguageProvider {
                  "Cut from a tree that grew slowly and held on to it. A greatwood rod carries two and a half times what a stick will, which is the difference between working and stopping to wait.",
                  "느리게 자라며 그것을 품어온 나무에서 잘라낸다. 거대나무 막대는 막대기의 두 배 반을 담는다. 일을 계속하느냐 기다리느냐의 차이다."},
                 {"rod_greatwood_staff", "Staves", "지팡이",
-                 "Wands are the everyday tool of the craft, but there are times when more is wanted. A staff is, in the end, a bigger wand, and it holds a good deal more vis. Being longer and stouter, it also makes a fair club in a pinch. The same bulk makes it too clumsy for the fine work of an arcane workbench: it will not lie on one, so a wand is still wanted for that.",
+                 "Wands are the everyday tool of the craft, but there are times when more is wanted. A staff is, in the end, a bigger wand, and it holds a good deal more vis. Being longer and stouter, it also makes a fair club in a pinch. The same bulk makes it too clumsy for the fine work of an arcane worktable: it will not lie on one, so a wand is still wanted for that.",
                  "완드는 이 기예의 일상 도구이지만 때로는 그 이상이 필요하다. 지팡이는 결국 더 큰 완드이고, 비스를 훨씬 많이 담는다. 더 길고 단단하니 급할 때는 몽둥이로도 쓸 만하다. 같은 덩치 탓에 비전 작업대의 섬세한 일에는 맞지 않는다. 작업대에 눕힐 수 없으니 그 일에는 여전히 완드가 필요하다."},
                 {"rod_ice", "Ice Rods", "얼음 막대",
                  "A wand rod of ice, worked on the altar. It holds half as much again as greatwood, and slowly makes water of its own.",
@@ -1142,11 +1143,11 @@ public abstract class ModLanguageProvider extends LanguageProvider {
                  "A wand with a crossbar of the same metal as its caps, and a primal charm where the bar crosses the shaft. It holds half as much again as the wand it was built on and makes everything it pays for a tenth cheaper, at the bench as much as through a focus. It is not cheap to make: the bench asks ten times the cost of the cap times the cost of the rod, of every primal. A staff core will not take a crossbar.",
                  "캡과 같은 금속으로 가로대를 대고, 가로대가 자루와 만나는 자리에 원시 부적을 박은 완드다. 바탕이 된 완드보다 절반을 더 담고, 무엇을 치르든 열에 하나만큼 싸게 치른다. 포커스로 일할 때나 작업대에서나 마찬가지다. 만들기는 싸지 않다. 작업대가 캡 값에 막대 값을 곱한 것의 열 배를 원시 상마다 받는다. 지팡이 심에는 가로대를 댈 수 없다."},
                 {"sin_stone", "Sinister Lodestone", "불길한 자석",
-                 "Studying the rite of the opening eye, you found that the place where the eye opens gives off a distinct energy even while it is shut. Flint infused with the right things lights up whenever it is pointed towards such a place, through stone and all. Its reach is limited, but the ritual stones are hard enough to find that it is worth carrying.",
-                 "눈이 열리는 의식을 연구하다가, 눈이 열리는 자리는 닫혀 있을 때도 뚜렷한 기운을 낸다는 것을 알아냈다. 알맞은 것을 주입한 부싯돌은 그런 자리를 향하면 돌벽 너머라도 빛난다. 닿는 거리에는 한계가 있지만, 의식의 돌을 찾기가 워낙 어려워 들고 다닐 만하다."},
+                 "Studying the rite of the opening eye, you found that the sinister nodes hanging over the cult's altars give off a distinct pulse every few moments. Flint infused with the right things lights up whenever it is pointed towards a sinister node that has pulsed lately, through stone and all. Its reach is limited, but the ritual stones are hard enough to find that it is worth carrying.",
+                 "눈이 열리는 의식을 연구하다가, 교단의 제단 위에 떠 있는 불길한 노드가 잠깐마다 뚜렷한 맥박을 낸다는 것을 알아냈다. 알맞은 것을 주입한 부싯돌은 얼마 전 맥박을 낸 불길한 노드를 향하면 돌벽 너머라도 빛난다. 닿는 거리에는 한계가 있지만, 의식의 돌을 찾기가 워낙 어려워 들고 다닐 만하다."},
                 {"table", "Table", "탁자",
-                 "A plain wooden table. Set scribing tools on one that stands beside another and the two become a research table; touch one with a wand and it becomes an arcane workbench.",
-                 "평범한 나무 탁자다. 다른 탁자 옆에 놓인 탁자에 필기구를 올려 두면 둘이 연구 탁자가 되고, 완드로 건드리면 비전 작업대가 된다."},
+                 "A plain table. Set scribing tools on one that stands beside another and the two become a research table; touch one with a wand and it becomes an arcane worktable.",
+                 "평범한 탁자다. 다른 탁자 옆에 놓인 탁자에 필기구를 올려 두면 둘이 연구 탁자가 되고, 완드로 건드리면 비전 작업대가 된다."},
                 {"tallow", "Magic Tallow", "마법 수지",
                  "Rotten flesh stewed in a crucible with a little fire renders down to a clean, waxy tallow, which holds an arcane charge well. It is what control seals are made with, and a wick of string set in two of it makes three candles, which a dye colours and bone meal bleaches again.",
                  "썩은 살점을 불을 조금 넣은 도가니에서 고면 깨끗한 밀랍 같은 수지가 된다. 비전의 기운을 잘 붙든다. 제어 봉인을 만드는 데 쓰고, 실 심지를 수지 둘에 박으면 양초 셋이 된다. 염료로 물들이고 뼛가루로 다시 하얗게 한다."},
@@ -1186,15 +1187,15 @@ public abstract class ModLanguageProvider extends LanguageProvider {
                 {"void_metal", "Void Metal", "공허 금속",
                  "Thaumium was a worthy discovery, but its time has passed; leave it to the dabblers. A strange dream, half forgotten on waking, has turned your mind elsewhere. What if metal were steeped not only in magic, but in what magic itself is drawn from: the darkness, and the void between the stars? A seed steeped in darkness and the void stops being a seed, and what it becomes, steeped again in metal in the crucible, sets as an ingot.",
                  "타우미움은 값진 발견이었지만 이제 그 때는 지났다. 어설픈 이들에게나 맡겨 두라. 깨고 나면 반쯤 잊히는 기이한 꿈이 생각을 다른 데로 돌려놓았다. 금속을 마법만이 아니라 마법이 길어 올려지는 근원, 곧 어둠과 별 사이의 공허에 담근다면 어떨까? 어둠과 공허에 담근 씨앗은 씨앗이기를 그만두고, 그렇게 된 것을 도가니에서 다시 금속에 담그면 주괴로 굳는다."},
-                {"wand_ped", "Recharge Pedestal", "재충전 받침대",
+                {"wand_ped", "Wand Recharge Pedestal", "완드 재충전 받침대",
                  "Travelling the countryside to fill a wand is all very well, but a pedestal that does it for you is better. Set a wand or an amulet of vis on it and it draws a point at a time, four times a second, from the aura nodes within eight blocks. It leaves each node its last point, unless the wand is the humblest kind, with iron caps or a wooden rod. A hopper can set a wand on it and take one off.",
                  "지팡이를 채우러 들판을 돌아다니는 것도 좋지만, 대신 해 주는 받침대가 더 낫다. 지팡이나 비스 부적을 올려 두면 여덟 칸 안의 오라 노드에서 1초에 네 번, 한 점씩 끌어 채운다. 노드마다 마지막 한 점은 남겨 두는데, 철 캡이나 나무 막대를 쓴 가장 수수한 지팡이라면 그것까지 가져간다. 깔때기로 지팡이를 올리고 내릴 수도 있다."},
                 {"flux_scrub", "Flux Scrubber", "플럭스 정화기",
                  "Flux is the mess every thaumaturge leaves sooner or later, and clearing it by hand is tedious work this device does instead. Fixed to a block and fed aer vis through a vis network, it wears down flux goo and flux gas within sixteen blocks of itself, one layer at a time. Some of the magic it scrubs away is not lost: now and then it condenses a point of praecantatio, up to four held at once, which a tube can draw out through the face it is fixed to.",
                  "플럭스는 어느 타우마투르기 술사든 언젠가 남기는 찌꺼기이고, 손으로 치우는 건 지루한 일이다. 그 일을 이 장치가 대신한다. 블록에 붙여 두고 비스 망으로 아에르 비스를 대 주면, 열여섯 칸 안의 플럭스 점액과 플럭스 가스를 한 겹씩 깎아 없앤다. 지워진 마법이 다 사라지지는 않는다. 가끔 프라이칸타티오 한 점으로 맺혀 네 점까지 모이고, 붙어 있는 면으로 관을 대면 뽑아 갈 수 있다."},
                 {"wand_ped_foc", "Compound Recharge Focus", "복합 재충전 집속기",
-                 "Plenty of nodes hold compound aspects, and until now there was no way to get at that vis. Set this focus on top of a recharge pedestal and whatever wand or amulet sits there can draw compound vis out of the nodes nearby as well. Every point of it is broken down into a single point of one of the primals it is made from, and the rest of its strength is lost -- wasteful, but a beginning.",
-                 "복합 상을 품은 노드는 흔한데, 지금껏 그 비스를 쓸 길이 없었다. 이 집속기를 재충전 받침대 위에 얹으면, 받침대에 놓인 지팡이나 부적이 둘레 노드의 복합 비스도 빨아들인다. 한 점마다 그것을 이루는 원초 상 하나의 한 점으로 쪼개지고 나머지 힘은 버려진다. 낭비지만 시작이다."},
+                 "Plenty of nodes hold compound aspects, and until now there was no way to get at that vis. Set this focus on top of a wand recharge pedestal and whatever wand or amulet sits there can draw compound vis out of the nodes nearby as well. Every point of it is broken down into a single point of one of the primals it is made from, and the rest of its strength is lost -- wasteful, but a beginning.",
+                 "복합 상을 품은 노드는 흔한데, 지금껏 그 비스를 쓸 길이 없었다. 이 집속기를 완드 재충전 받침대 위에 얹으면, 받침대에 놓인 지팡이나 부적이 둘레 노드의 복합 비스도 빨아들인다. 한 점마다 그것을 이루는 원초 상 하나의 한 점으로 쪼개지고 나머지 힘은 버려진다. 낭비지만 시작이다."},
                 {"grate", "Item Grate", "아이템 격자",
                  "A grate set into the floor, with a hatch to shut it. Open, it lets anything dropped on it fall straight through while people and beasts walk across; shut, it holds everything. Your hand opens and shuts it, and so does redstone -- a signal shuts it. While it is open, a hopper or anything else feeding it from above drops what it is given out underneath.",
                  "바닥에 끼우는 격자로, 덮개로 닫을 수 있다. 열려 있으면 떨어뜨린 것은 그대로 빠져나가고 사람과 짐승은 위를 걸어 다닌다. 닫혀 있으면 무엇이든 받친다. 손으로 여닫을 수 있고 레드스톤으로도 된다. 신호가 들어오면 닫힌다. 열려 있는 동안에는 깔때기 같은 것으로 위에서 넣어 준 것을 아래로 떨어뜨린다."},
@@ -1221,8 +1222,8 @@ public abstract class ModLanguageProvider extends LanguageProvider {
                  "The first time an aspect turns up in something you examine, you gain two points of it more than the thing alone would give. Each kind of block, item or creature can be examined only once; looking a second time teaches nothing. Once you hold a hundred points of an aspect, further readings bring in far fewer of it. Now and then an examination turns up a clue to research you never knew existed, which then appears in this book for you to pursue. The next step needs scribing tools, whose making follows.",
                  "어떤 상이 살피던 것에서 처음 나오면, 그것만으로 얻을 점수보다 두 점을 더 얻는다. 블록이든 물건이든 생물이든 한 종류는 한 번만 살필 수 있고, 다시 들여다봐도 배울 것이 없다. 한 상의 점수가 백 점에 이르면, 그 뒤로 읽어 들이는 점수는 훨씬 적어진다. 이따금 살피다가 그 이상의 것이 나오기도 한다. 있는 줄도 몰랐던 연구의 실마리로, 그러면 그 연구가 이 책에 나타나 파고들 수 있게 된다. 다음 단계에는 필기구가 필요하며, 만드는 법이 뒤따른다."},
                 {"research", "5",
-                 "(2) Combining Aspects\nWith some points in hand you can begin combining aspects at a research table. To make one, set two wooden tables side by side and use a set of scribing tools on one of them; the tools stay in that table from then on, and its ink is theirs. The wooden table is made as described elsewhere in this book. Open the research table and you will find the aspects you know set out in a list, each with the number of points you hold in it.",
-                 "(2) 상 섞기\n점수가 어느 정도 모이면 연구 탁자에서 상을 섞기 시작할 수 있다. 연구 탁자는 나무 탁자 둘을 나란히 놓고 한쪽에 필기구를 대고 사용하면 만들어진다. 필기구는 그때부터 탁자 안에 남고, 탁자의 잉크는 곧 필기구의 잉크다. 나무 탁자를 만드는 법은 이 책의 다른 곳에 있다. 연구 탁자를 열면 알고 있는 상들이 목록으로 늘어서 있고, 상마다 가진 점수가 적혀 있다."},
+                 "(2) Combining Aspects\nWith some points in hand you can begin combining aspects at a research table. To make one, set two tables side by side and use a set of scribing tools on one of them; the tools stay in that table from then on, and its ink is theirs. The table is made as described elsewhere in this book. Open the research table and you will find the aspects you know set out in a list, each with the number of points you hold in it.",
+                 "(2) 상 섞기\n점수가 어느 정도 모이면 연구 탁자에서 상을 섞기 시작할 수 있다. 연구 탁자는 탁자 둘을 나란히 놓고 한쪽에 필기구를 대고 사용하면 만들어진다. 필기구는 그때부터 탁자 안에 남고, 탁자의 잉크는 곧 필기구의 잉크다. 탁자를 만드는 법은 이 책의 다른 곳에 있다. 연구 탁자를 열면 알고 있는 상들이 목록으로 늘어서 있고, 상마다 가진 점수가 적혀 있다."},
                 {"research", "6",
                  "Every thaumaturge starts out knowing the six primals, but without a single point in any of them; points come only from examining things. If you have explored already, the list may be long, with compounds among the primals.\nThe table also draws on the room it stands in. Now and then its surroundings lend it a free point: water or fire close by, crystals, a high place, a dark room at night, shelves of books. It holds at most one lent point of each aspect, spent only when you have none of your own.",
                  "마법사라면 누구나 여섯 원초 상을 알고 시작하지만, 어느 것에도 점수는 한 점도 없다. 점수는 무언가를 살펴야만 생긴다. 이미 얼마간 돌아다녔다면 목록이 길 것이고, 원초 상 사이에 합성 상도 섞여 있을 것이다.\n탁자는 놓인 자리에서도 무언가를 얻는다. 둘레의 것들이 이따금 어떤 상의 점수를 한 점 공짜로 빌려준다. 가까운 물이나 불, 결정, 높은 곳, 밤의 어두운 방, 책장 같은 것들이다. 빌린 점수는 상마다 하나까지만 쌓이고, 내 점수가 하나도 없을 때에만 쓰인다."},
@@ -1305,8 +1306,8 @@ public abstract class ModLanguageProvider extends LanguageProvider {
                  "The metal is unsettlingly slick and warm to the touch. Made into tools it cuts faster and hits harder than thaumium, and reaches what netherite reaches; made into plate it stops nearly what diamond stops. It wears quickly, but slowly mends itself while you carry it. It takes enchantment less readily than thaumium. Handle it with care: whatever it strikes is left weakened for a while. It is not the better metal; it is the metal for the one job that has to be done now.",
                  "이 금속은 섬뜩할 만큼 미끈하고 만지면 따뜻하다. 연장으로 만들면 타우미움보다 빠르게 깎고 세게 치며 네더라이트가 닿는 데까지 닿고, 갑옷으로 만들면 다이아몬드에 가깝게 막는다. 빨리 닳지만, 지니고 있으면 천천히 저절로 아문다. 마법부여는 타우미움보다 덜 받는다. 다룰 때는 조심하라. 이것에 맞은 것은 한동안 기운이 빠진다. 더 나은 금속이 아니라, 지금 당장 해야 하는 한 가지 일을 위한 금속이다."},
                 {"plants", "2",
-                 "Silverwood is rarer, and stranger. Its pale wood draws the aura to itself and glows faintly for it, and it is prized for a purifying nature: little that is unnatural will settle near one, which makes a grove of them a quiet place to work. About one tree in three hides a small aura node in its trunk, and for that alone a silverwood sapling is worth more than most treasure.",
-                 "은빛나무는 더 드물고 더 기이하다. 창백한 나무가 오라를 끌어당기는 탓에 희미하게 빛나고, 정화하는 성질 때문에 귀하게 여겨진다. 부자연스러운 것들은 그 곁에 좀처럼 자리 잡지 못하니, 은빛나무 숲은 일하기에 조용한 곳이다. 세 그루에 한 그루꼴로 줄기 속에 작은 오라 노드를 품고 있어서, 그것만으로도 은빛나무 묘목 하나는 웬만한 보물보다 값지다."},
+                 "Silverwood is rarer, and stranger. Its pale wood draws the aura to itself and its leaves glow faintly for it, and it is prized for a purifying nature: little that is unnatural will settle near one, which makes a grove of them a quiet place to work. About one tree in three hides a small aura node in its trunk, and for that alone a silverwood sapling is worth more than most treasure.",
+                 "은빛나무는 더 드물고 더 기이하다. 창백한 나무가 오라를 끌어당기는 탓에 잎이 희미하게 빛나고, 정화하는 성질 때문에 귀하게 여겨진다. 부자연스러운 것들은 그 곁에 좀처럼 자리 잡지 못하니, 은빛나무 숲은 일하기에 조용한 곳이다. 세 그루에 한 그루꼴로 줄기 속에 작은 오라 노드를 품고 있어서, 그것만으로도 은빛나무 묘목 하나는 웬만한 보물보다 값지다."},
                 {"plants", "3",
                  "A pale flower that grows nowhere but in the shade of silverwood, scattered over the ground about its roots. Gather it and work a single bloom at a crafting table, and it gives up quicksilver, which a great deal of alchemy cannot do without. It has a purifying nature of its own as well, lying dormant, which a crucible can wake.",
                  "은빛나무 그늘에서만, 그 뿌리 둘레의 땅에 흩어져 자라는 창백한 꽃이다. 꺾어다가 작업대에서 한 송이를 짓이기면 수은이 나온다. 연금술의 많은 일이 수은 없이는 되지 않는다. 제 안에 잠든 정화의 성질도 지니고 있어서, 도가니에서 그것을 깨울 수 있다."},
@@ -1356,10 +1357,10 @@ public abstract class ModLanguageProvider extends LanguageProvider {
                  "The primal aspects are the simplest, and there are only six of them: aer, air; terra, earth; ignis, fire; aqua, water; ordo, order; and perditio, entropy. Everything else is built from these. A compound aspect is made of two others. The simplest join two primals, but compounds can be built on compounds, layer upon layer, until one aspect hides a long chain beneath it. Victus, life, is the plainest example: terra and aqua together.",
                  "원초 상은 가장 단순한 상이고, 여섯뿐이다. 아에르(공기), 테라(흙), 이그니스(불), 아쿠아(물), 오르도(질서), 페르디티오(엔트로피). 나머지는 모두 이것들로 지어진다. 복합 상은 다른 두 상으로 이루어진다. 가장 단순한 것은 원초 상 둘이 합쳐진 것이지만, 복합 상 위에 다시 복합 상이 겹겹이 쌓여 상 하나 아래에 긴 사슬이 숨어 있기도 하다. 가장 쉬운 예가 빅투스(생명)로, 테라와 아쿠아가 만난 것이다."},
                 {"aspects", "3",
-                 "Hover over an item and hold sneak to see its aspects and how much of each it holds. Until you have scanned the thing, they stay unknown. An aspect drawn out of its object and purified is called vis, and it is valuable both for making things and for research. Vis is mostly carried in wands; kept as a liquid instead, it is essentia. To work out what you have found, set scribing tools down on a wooden table, and it becomes a research table.",
-                 "아이템 위에 커서를 올리고 웅크리기 키를 누르고 있으면 그것이 지닌 상과 각각의 양이 보인다. 먼저 살펴보기 전까지는 알 수 없는 상으로 남는다. 사물에서 떼어 내 정제한 상을 비스라 하는데, 물건을 만드는 데에도 연구에도 귀하게 쓰인다. 비스는 대개 완드에 담아 다니고, 액체로 담아 두면 에센시아라 부른다. 알아낸 것을 연구하려면 나무 탁자에 필기구를 올려 두어라. 연구 탁자가 된다."},
+                 "Hover over an item and hold sneak to see its aspects and how much of each it holds. Until you have scanned the thing, they stay unknown. An aspect drawn out of its object and purified is called vis, and it is valuable both for making things and for research. Vis is mostly carried in wands; kept as a liquid instead, it is essentia. To work out what you have found, set scribing tools down on a table, and it becomes a research table.",
+                 "아이템 위에 커서를 올리고 웅크리기 키를 누르고 있으면 그것이 지닌 상과 각각의 양이 보인다. 먼저 살펴보기 전까지는 알 수 없는 상으로 남는다. 사물에서 떼어 내 정제한 상을 비스라 하는데, 물건을 만드는 데에도 연구에도 귀하게 쓰인다. 비스는 대개 완드에 담아 다니고, 액체로 담아 두면 에센시아라 부른다. 알아낸 것을 연구하려면 탁자에 필기구를 올려 두어라. 연구 탁자가 된다."},
                 {"basic_thaumaturgy", "2",
-                 "Sneak, and the dial shows exact figures; hold shift over the wand, and it lists how much of each primal it spends. Every wand is a rod with a cap at each end. The caps let vis in and out; the rod decides how much of it will sit still. Better rods and caps lie further on in your studies. Only the plainest wand can be put together at a crafting table. Every other must be made at the arcane workbench, at a cost in vis. The plain wand is ordinary wood and iron, and both are poor stuff for working magic.",
+                 "Sneak, and the dial shows exact figures; hold shift over the wand, and it lists how much of each primal it spends. Every wand is a rod with a cap at each end. The caps let vis in and out; the rod decides how much of it will sit still. Better rods and caps lie further on in your studies. Only the plainest wand can be put together at a crafting table. Every other must be made at the arcane worktable, at a cost in vis. The plain wand is ordinary wood and iron, and both are poor stuff for working magic.",
                  "웅크리면 눈금판에 정확한 수가 뜨고, 완드 위에서 Shift를 누르고 있으면 원초 상마다 얼마를 치르는지 보인다. 완드는 모두 양 끝에 캡을 씌운 막대다. 캡은 비스가 드나드는 문이고, 막대는 얼마나 머무를지를 정한다. 더 나은 막대와 캡은 연구를 더 하다 보면 나온다. 작업대에서 짤 수 있는 것은 가장 수수한 완드뿐이고, 나머지는 모두 비전 작업대에서 비스를 치르고 만든다. 수수한 완드는 평범한 나무와 쇠로 되어 있는데, 둘 다 마법을 다루기에는 변변찮은 재료다."},
                 {"rod_greatwood_staff", "2",
                  "A greatwood staff core holds a hundred and twenty-five of each primal, two and a half times what a greatwood wand can. A focus fitted to a staff works just as it would on a wand, and costs the same. A core is not yet a staff, however: like a wand rod, it wants a cap at either end before it is any use.",
@@ -1368,8 +1369,8 @@ public abstract class ModLanguageProvider extends LanguageProvider {
                  "and each rank costs twice the vis of the one before. Which improvements are offered depends on the focus and on how deep the rank is. Some can be taken again and again, at any rank; others appear only at a certain depth, or once something else has been taken lower down. The shallow ranks give a focus more of what it already does, and the deep ones can turn it into something else. Nothing taken can ever be taken out again, so choose with care.",
                  "등급이 하나 오를 때마다 비스 값은 두 배가 된다. 어떤 개량이 올라오는지는 포커스와 등급의 깊이에 달렸다. 어떤 것은 어느 등급에서든 몇 번이고 거듭 고를 수 있고, 어떤 것은 정해진 깊이에서만, 혹은 낮은 등급에서 다른 것을 먼저 골랐을 때만 나타난다. 얕은 등급은 본래 하던 일을 더 하게 해 주고, 깊은 등급은 아예 다른 것으로 바꾸기도 한다. 한번 새긴 것은 다시 뺄 수 없으니 신중히 골라야 한다."},
                 {"bellows", "2",
-                 "Set against an ordinary furnace, they hurry what is in it by half again. Set against an essentia smelter from the side or the back, each cuts the time it takes to boil anything down by an eighth, three at most. They pump for as long as nothing stops them, and a redstone signal does. They blow the way you were looking when you put them down; crouch as you place them to turn them round.",
-                 "보통 화로에 대면 굽는 것을 절반만큼 더 빨리 굽는다. 에센시아 제련로 옆이나 뒤에 대면 하나마다 끓여 내는 시간을 팔분의 일씩 줄인다. 셋까지다. 무엇이 막기 전까지 계속 불고, 레드스톤 신호가 막는다. 놓을 때 바라보던 쪽으로 분다. 웅크리고 놓으면 반대로 놓인다."},
+                 "Set against an ordinary furnace, they hurry what is in it by half again. Set against an alchemical furnace from the side or the back, each cuts the time it takes to boil anything down by an eighth, three at most. They pump for as long as nothing stops them, and a redstone signal does. They blow the way you were looking when you put them down; crouch as you place them to turn them round.",
+                 "보통 화로에 대면 굽는 것을 절반만큼 더 빨리 굽는다. 연금 화로 옆이나 뒤에 대면 하나마다 끓여 내는 시간을 팔분의 일씩 줄인다. 셋까지다. 무엇이 막기 전까지 계속 불고, 레드스톤 신호가 막는다. 놓을 때 바라보던 쪽으로 분다. 웅크리고 놓으면 반대로 놓인다."},
                 {"runic_augmentation", "2",
                  "It grows dear quickly. A diamond goes round the altar with salis mundus, one more salis mundus for every point the piece already holds, and the essentia doubles with every point. Pieces that carry a shield of their own, such as a ring of runic shielding, are priced on the shield they already hold, so adding to them is costly from the very first point.",
                  "값은 금세 비싸진다. 제단 둘레에 다이아몬드와 살리스 문두스를 놓되 이미 든 보호막마다 살리스 문두스를 하나씩 더 놓고, 에센시아는 1마다 두 배가 된다. 룬 보호막 반지처럼 처음부터 보호막을 지닌 물건은 이미 든 보호막을 기준으로 값이 매겨지니, 첫 1부터 값이 비싸다."},
@@ -1381,7 +1382,7 @@ public abstract class ModLanguageProvider extends LanguageProvider {
                  "손에 들고 있으면 블록이 놓일 자리가 윤곽으로 보인다. 도구 설정 바꾸기 키로 네모가 서는 방향을 바꾼다. 친 면에 납작하게 붙이거나, 면에서 튀어나오게 세로로 혹은 가로로 세운다. 블록 하나를 깔 때마다 삽이 한 점씩 닳는다. 웅크리고 쓰면 이 모든 것이 멈추고 그냥 삽이 된다."},
                 {"distil_essentia", "2",
                  "To sort the slurry out, set an arcane alembic on top of the smelter. The slurry rises into it slowly, and the alembic catches it one aspect at a time. Alembics can be stacked one above another over a single smelter, each holding an aspect of its own. Alumentum burned in the smelter sends the slurry up a fifth faster. Draw the essentia off with a phial, with a jar held against the alembic, or by tube.",
-                 "슬러리를 가르려면 제련로 위에 비전 증류기를 올린다. 슬러리가 천천히 그리로 올라오고, 증류기가 그것을 상 하나씩 받아 낸다. 제련로 하나 위에 증류기를 여럿 쌓을 수 있고, 저마다 제 상을 하나씩 담는다. 제련로에서 알루멘툼을 때면 슬러리가 5분의 1만큼 빨리 올라간다. 에센시아는 유리병으로, 증류기에 단지를 대서, 혹은 관으로 뽑아낸다."},
+                 "슬러리를 가르려면 연금 화로 위에 비전 증류기를 올린다. 슬러리가 천천히 그리로 올라오고, 증류기가 그것을 상 하나씩 받아 낸다. 화로 하나 위에 증류기를 여럿 쌓을 수 있고, 저마다 제 상을 하나씩 담는다. 화로에서 알루멘툼을 때면 슬러리가 5분의 1만큼 빨리 올라간다. 에센시아는 유리병으로, 증류기에 단지를 대서, 혹은 관으로 뽑아낸다."},
                 {"enchant", "2",
                  "Every two seconds, while the item is worn or sits in the hotbar, repair mends a point of wear at its first level and two at its second. It goes only on the tools, weapons and armour of thaumaturgy, and it will not go together with unbreaking.",
                  "물건을 입고 있거나 핫바에 두면 수리는 2초마다 1단계에서 한 점, 2단계에서 두 점씩 고친다. 마법학의 도구·무기·갑옷에만 붙고, 내구성과는 함께 붙지 않는다."},
@@ -1389,8 +1390,8 @@ public abstract class ModLanguageProvider extends LanguageProvider {
                  "The lines below are not in your hand. The letters lean the wrong way, the ink has soaked through three pages, and you do not remember holding the pen.\nYou have read them twice now. You will not read them a third time.",
                  "아래 줄은 당신의 글씨가 아니다. 글자는 엉뚱한 쪽으로 기울었고, 잉크는 세 장을 뚫고 배어 나왔으며, 펜을 쥔 기억은 없다.\n벌써 두 번 읽었다. 세 번째는 읽지 않을 것이다."},
                 {"adv_alchemy_furnace", "2",
-                 "It burns no fuel. Fire vis from a vis relay heats it, entropy vis tears apart whatever falls in almost at once, and water vis keeps the slurry from settling. It draws fire vis even when idle, but entropy and water go only on what it melts. Ring an essentia smelter with eight advanced constructs, top it with alchemical constructs on the edges and alembics on the corners, and strike it with a wand. Toss items in from above; tubes draw essentia from the middle construct of each lower side.",
-                 "연료는 때지 않는다. 비스 중계기에서 오는 불 비스로 달궈지고, 엔트로피 비스는 떨어진 것을 거의 곧바로 부수며, 물 비스는 슬러리가 가라앉지 않게 휘젓는다. 놀 때도 불 비스는 끌어가지만, 엔트로피와 물은 녹일 때만 쓴다. 에센시아 제련로를 고급 구조체 여덟 개로 둘러싸고, 위층 모서리 가운데에는 연금술 구조체를, 꼭짓점에는 비전 증류기를 올린 뒤 완드로 친다. 위에서 물건을 던져 넣고, 에센시아는 아래층 네 옆면 가운데의 구조체에서 관으로 뽑는다."},
+                 "It burns no fuel. Fire vis from a vis relay heats it, entropy vis tears apart whatever falls in almost at once, and water vis keeps the slurry from settling. It draws fire vis even when idle, but entropy and water go only on what it melts. Ring an alchemical furnace with eight advanced constructs, top it with alchemical constructs on the edges and alembics on the corners, and strike it with a wand. Toss items in from above; tubes draw essentia from the middle construct of each lower side.",
+                 "연료는 때지 않는다. 비스 중계기에서 오는 불 비스로 달궈지고, 엔트로피 비스는 떨어진 것을 거의 곧바로 부수며, 물 비스는 슬러리가 가라앉지 않게 휘젓는다. 놀 때도 불 비스는 끌어가지만, 엔트로피와 물은 녹일 때만 쓴다. 연금 화로를 고급 구조체 여덟 개로 둘러싸고, 위층 모서리 가운데에는 연금술 구조체를, 꼭짓점에는 비전 증류기를 올린 뒤 완드로 친다. 위에서 물건을 던져 넣고, 에센시아는 아래층 네 옆면 가운데의 구조체에서 관으로 뽑는다."},
                 {"essentia_reservoir", "2",
                  "Like a jar it opens on one face only, and a tube must meet it there. It is placed facing the block it was set against; striking it with a wand turns the opening to the far side of the face struck, or to the struck face if you sneak. It cannot be filled or emptied by hand, only by tube, and jars on the same line draw from it before it draws from them. A comparator beside it reads how full it is. Breaking a full one is a poor idea: everything inside escapes at once as flux.",
                  "단지처럼 열린 면은 하나뿐이고, 관은 그 면으로만 닿는다. 놓을 때는 맞댄 블록 쪽을 향하며, 완드로 치면 친 면의 반대쪽으로, 웅크리고 치면 친 면 쪽으로 입구가 돌아간다. 손으로 채우거나 비울 수는 없고 관으로만 닿으며, 같은 줄의 단지는 저장고가 단지에서 끌어오기 전에 먼저 저장고에서 끌어간다. 비교기를 옆에 두면 얼마나 찼는지 읽을 수 있다. 가득 찬 것을 부수는 것은 나쁜 생각이다. 안에 든 것이 한꺼번에 플럭스가 되어 터져 나온다."},
@@ -1452,11 +1453,11 @@ public abstract class ModLanguageProvider extends LanguageProvider {
                  "If warp is magic gone wrong in the mind, flux is the same thing loose in the world. It takes three forms: a goo, a gas and a sickness. The first two are mostly the leavings of careless work. Goo left alone thins and gives off gas, and gas rises and spends itself on whoever breathes it; deep pools may stir into slimes. Touch either and you risk the third form, flux flu. It does no harm itself, but while it lasts vis will not gather to your will, and wands spend a tenth more for each degree of it.",
                  "뒤틀림이 정신 속에서 어긋난 마법이라면, 플럭스는 세상에 풀려난 같은 것이다. 플럭스는 세 가지로 나타난다. 구스와 기체, 그리고 병이다. 앞의 둘은 대개 함부로 한 작업의 찌꺼기다. 구스는 내버려 두면 묽어지며 기체를 내고, 기체는 피어올라 들이마신 이에게 스며들며 사라진다. 다만 깊이 고인 구스는 슬라임이 되어 꿈틀대기도 한다. 어느 쪽이든 닿으면 세 번째인 플럭스 감기에 걸리기 쉽다. 그 자체로 해롭지는 않지만, 앓는 동안에는 비스가 뜻대로 모이지 않아 완드가 한 단계마다 십분의 일씩 더 쓴다."},
                 {"vis_amulet", "2",
-                 "It serves better as a store for the things that draw on vis by themselves: what runic shielding and repair ask for is taken from the amulet before any wand. It does not fill from a node. Set it in a recharge pedestal, or simply wear it near a vis relay, and it tops itself up from the net. The vis stone sometimes found holds a tenth as much.",
-                 "오히려 스스로 비스를 쓰는 것들의 저장고로 더 쓸모 있다. 룬 보호막과 수리가 요구하는 비스는 어느 완드보다 먼저 이 부적에서 나간다. 노드에서는 차지 않는다. 재충전 받침대에 올려 두거나, 그저 비스 중계기 곁에서 걸고 있으면 망에서 저절로 찬다. 가끔 발견되는 비스 돌은 그 10분의 1을 담는다."},
+                 "It serves better as a store for the things that draw on vis by themselves: what runic shielding and repair ask for is taken from the amulet before any wand. It does not fill from a node. Set it in a wand recharge pedestal, or simply wear it near a vis relay, and it tops itself up from the net. The vis stone sometimes found holds a tenth as much.",
+                 "오히려 스스로 비스를 쓰는 것들의 저장고로 더 쓸모 있다. 룬 보호막과 수리가 요구하는 비스는 어느 완드보다 먼저 이 부적에서 나간다. 노드에서는 차지 않는다. 완드 재충전 받침대에 올려 두거나, 그저 비스 중계기 곁에서 걸고 있으면 망에서 저절로 찬다. 가끔 발견되는 비스 돌은 그 10분의 1을 담는다."},
                 {"pave_ward", "2",
-                 "The runes over a barrier stone tell you how it stands. Purple means it is at work, holding something back at that very moment. Blue means a redstone signal has switched it off. Red means something stands where its ward should be: there is a gap in the wall, and the line can be crossed there until whatever it is has been cleared away.",
-                 "장벽석 위의 룬이 상태를 알려 준다. 보라색은 지금 이 순간 무언가를 막아서고 있다는 뜻이다. 파란색은 레드스톤 신호로 꺼져 있다는 뜻이다. 빨간색은 결계가 설 자리에 무언가 들어서 있다는 뜻이다. 벽에 틈이 생겼으니, 그것을 치울 때까지는 그 자리로 줄을 넘을 수 있다."},
+                 "The runes over a paving stone of warding tell you how it stands. Purple means it is at work, holding something back at that very moment. Blue means a redstone signal has switched it off. Red means something stands where its ward should be: there is a gap in the wall, and the line can be crossed there until whatever it is has been cleared away.",
+                 "수호의 포석 위의 룬이 상태를 알려 준다. 보라색은 지금 이 순간 무언가를 막아서고 있다는 뜻이다. 파란색은 레드스톤 신호로 꺼져 있다는 뜻이다. 빨간색은 결계가 설 자리에 무언가 들어서 있다는 뜻이다. 벽에 틈이 생겼으니, 그것을 치울 때까지는 그 자리로 줄을 넘을 수 있다."},
                 {"ench_fabric", "2",
                  "Cloth that remembers a working sits between a wand and the air it draws from, and every price the wand is asked comes down a little: two parts in a hundred at the chest and at the legs, one at the feet. There is no hood. A head wants something else on it, and the robe was never cut for one. Like leather, the cloth takes dye.",
                  "걸린 것을 기억하는 천은 완드와 완드가 길어 올리는 공기 사이에 놓이고, 완드가 치르는 모든 값이 조금씩 내려간다. 가슴과 다리에서 백분의 이, 발에서 백분의 일. 두건은 없다. 머리에는 쓸 것이 따로 있고, 이 로브는 애초에 머리 몫을 재고 자른 것이 아니다. 천은 가죽처럼 물감을 받는다."},
@@ -1679,12 +1680,12 @@ public abstract class ModLanguageProvider extends LanguageProvider {
             add("warp." + Alchemia.MODID + ".text." + line, pick(whispers[line][0], whispers[line][1]));
         }
 
-        addBlock(ModBlocks.ARCANE_STONE, pick("Arcane Stone", "신비한 돌"));
+        addBlock(ModBlocks.ARCANE_STONE, pick("Arcane Stone Block", "신비한 돌 블록"));
         StoneSet bricks = ModBlocks.ARCANE_STONE_BRICKS;
         addBlock(bricks.block(), pick("Arcane Stone Bricks", "신비한 돌 벽돌"));
-        addBlock(bricks.stairs(), pick("Arcane Stone Bricks Stairs", "신비한 돌 벽돌 계단"));
-        addBlock(bricks.slab(), pick("Arcane Stone Bricks Slab", "신비한 돌 벽돌 반 블록"));
-        addBlock(ModBlocks.AMBER_BLOCK, pick("Block of Amber", "호박 블록"));
+        addBlock(bricks.stairs(), pick("Arcane Stone Stairs", "신비한 돌 계단"));
+        addBlock(bricks.slab(), pick("Arcane Stone Slab", "신비한 돌 반 블록"));
+        addBlock(ModBlocks.AMBER_BLOCK, pick("Amber Block", "호박 블록"));
         addBlock(ModBlocks.TALLOW_BLOCK, pick("Tallow Block", "수지 블록"));
         addBlock(ModBlocks.AMBER_BRICKS, pick("Amber Bricks", "호박 벽돌"));
 
@@ -1763,14 +1764,12 @@ public abstract class ModLanguageProvider extends LanguageProvider {
 
         addItem(ModItems.AMBER, pick("Amber", "호박"));
         addItem(ModItems.KNOWLEDGE_FRAGMENT, pick("Knowledge Fragment", "지식의 조각"));
-        add("item.alchemia.knowledge_fragment.help", pick("Right-click for a point or two of every primal",
-                "우클릭하면 원시 상마다 연구 점수를 한두 점 얻는다"));
         addItem(ModItems.QUICKSILVER, pick("Quicksilver", "수은"));
         addItem(ModItems.RAW_CINNABAR, pick("Raw Cinnabar", "진사 원석"));
-        addItem(ModItems.IRON_CLUSTER, pick("Iron Cluster", "철 군집"));
-        addItem(ModItems.GOLD_CLUSTER, pick("Gold Cluster", "금 군집"));
-        addItem(ModItems.COPPER_CLUSTER, pick("Copper Cluster", "구리 군집"));
-        addItem(ModItems.CINNABAR_CLUSTER, pick("Cinnabar Cluster", "진사 군집"));
+        addItem(ModItems.IRON_CLUSTER, pick("Native Iron Cluster", "천연 철 군집"));
+        addItem(ModItems.GOLD_CLUSTER, pick("Native Gold Cluster", "천연 금 군집"));
+        addItem(ModItems.COPPER_CLUSTER, pick("Native Copper Cluster", "천연 구리 군집"));
+        addItem(ModItems.CINNABAR_CLUSTER, pick("Native Cinnabar Cluster", "천연 진사 군집"));
     }
 
     public static class English extends ModLanguageProvider {
@@ -1795,10 +1794,19 @@ public abstract class ModLanguageProvider extends LanguageProvider {
         }
     }
 
+    // original WandRod item names: Icy, Blazing
+    private static String rodItem(String english) {
+        return switch (english) {
+            case "Ice" -> "Icy";
+            case "Blaze" -> "Blazing";
+            default -> english;
+        };
+    }
+
     private void addWandRod(String rod, String english, String korean) {
         add("wand_rod.alchemia." + rod, pick(english, korean));
         if (!rod.equals("wood")) {
-            add("item.alchemia.wand_rod_" + rod, pick(english + " Wand Rod", korean + " 완드 막대"));
+            add("item.alchemia.wand_rod_" + rod, pick(rodItem(english) + " Rod", korean + " 완드 막대"));
         }
     }
 
@@ -1812,8 +1820,9 @@ public abstract class ModLanguageProvider extends LanguageProvider {
         };
         for (String[] metal : metals) {
             for (String[] shape : shapes) {
-                add("item.alchemia." + metal[0] + "_" + shape[0],
-                        pick(metal[1] + " " + shape[1], metal[2] + " " + shape[2]));
+                // original names the helmets Helm
+                add("item.alchemia." + metal[0] + "_" + shape[0], pick(metal[1] + " "
+                        + (shape[0].equals("helmet") ? "Helm" : shape[1]), metal[2] + " " + shape[2]));
             }
         }
     }
@@ -1827,8 +1836,8 @@ public abstract class ModLanguageProvider extends LanguageProvider {
         add("item.alchemia.primal_crusher", pick("Primal Crusher", "원시 분쇄기"));
         add("item.alchemia.primal_charm", pick("Primal Charm", "원시 부적"));
         add("item.alchemia.mirrored_glass", pick("Mirrored Glass", "거울 유리"));
-        add("block.alchemia.bellows", pick("Bellows", "풀무"));
-        add("block.alchemia.centrifuge", pick("Essentia Centrifuge", "에센시아 원심분리기"));
+        add("block.alchemia.bellows", pick("Arcane Bellows", "비전 풀무"));
+        add("block.alchemia.centrifuge", pick("Alchemical Centrifuge", "연금 원심분리기"));
         add("block.alchemia.arcane_bore", pick("Arcane Bore", "비전 굴착기"));
         add("block.alchemia.mirror", pick("Magic Mirror", "마법 거울"));
         add("block.alchemia.mirror_essentia", pick("Essentia Mirror", "에센시아 거울"));
@@ -1893,11 +1902,11 @@ public abstract class ModLanguageProvider extends LanguageProvider {
         add("message.alchemia.plate_setting.2", pick("It now triggers on you alone.", "이제 당신에게만 눌린다."));
         add("message.alchemia.warded_pearl", pick("A warded thing nearby tears the ender pearl apart.",
                 "가까이 있는 결계가 엔더 진주를 찢어 버린다."));
-        add("block.alchemia.barrier_stone", pick("Barrier Stone", "장벽석"));
+        add("block.alchemia.barrier_stone", pick("Paving Stone of Warding", "수호의 포석"));
         add("block.alchemia.travel_stone", pick("Paving Stone of Travel", "여행의 포석"));
         add("block.alchemia.warding_aura", pick("Warding Aura", "보호 오라"));
         add("block.alchemia.spa", pick("Arcane Spa", "비전 스파"));
-        add("block.alchemia.recharge_pedestal", pick("Recharge Pedestal", "재충전 받침대"));
+        add("block.alchemia.recharge_pedestal", pick("Wand Recharge Pedestal", "완드 재충전 받침대"));
         add("block.alchemia.purifying_fluid", pick("Purifying Fluid", "정화의 액체"));
         add("item.alchemia.bath_salts", pick("Purifying Bath Salts", "정화의 목욕 소금"));
         add("item.alchemia.purifying_fluid_bucket", pick("Bucket of Purifying Fluid", "정화의 액체 양동이"));
@@ -1907,7 +1916,7 @@ public abstract class ModLanguageProvider extends LanguageProvider {
         add("block.alchemia.arcane_lamp", pick("Arcane Lamp", "비전 램프"));
         add("block.alchemia.growth_lamp", pick("Lamp of Growth", "성장의 램프"));
         add("block.alchemia.fertility_lamp", pick("Lamp of Fertility", "풍요의 램프"));
-        add("block.alchemia.lamp_light", pick("Lamp Light", "램프 빛"));
+        add("block.alchemia.lamp_light", pick("Glimmer of Light", "희미한 빛"));
         add("block.alchemia.hungry_chest", pick("Hungry Chest", "굶주린 상자"));
         add("item.alchemia.elemental_shovel.laying.0", pick("Laying flat against the face", "면에 납작하게 깐다"));
         add("item.alchemia.elemental_shovel.laying.1", pick("Laying upright out of the face", "면에서 세로로 세운다"));
@@ -1916,10 +1925,13 @@ public abstract class ModLanguageProvider extends LanguageProvider {
 
     private void addWandCap(String cap, String english, String korean) {
         add("wand_cap.alchemia." + cap, pick(english, korean));
-        add("item.alchemia.wand_cap_" + cap, pick(english + " Wand Cap", korean + " 완드 캡"));
-        if (ModItems.INERT_CAPS.containsKey(cap)) {
+        // original WandCap names: charged and inert caps, Void metal
+        String metal = cap.equals("void") ? "Void metal" : english;
+        boolean charged = ModItems.INERT_CAPS.containsKey(cap);
+        add("item.alchemia.wand_cap_" + cap, pick((charged ? "Charged " : "") + metal + " Cap", korean + " 완드 캡"));
+        if (charged) {
             add("item.alchemia.wand_cap_" + cap + "_inert",
-                    pick("Inert " + english + " Wand Cap", "불활성 " + korean + " 완드 캡"));
+                    pick("Inert " + metal + " Cap", "불활성 " + korean + " 완드 캡"));
         }
     }
 }

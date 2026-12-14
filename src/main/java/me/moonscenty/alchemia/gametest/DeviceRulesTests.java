@@ -267,15 +267,16 @@ public class DeviceRulesTests {
     }
 
     @GameTest(template = TEMPLATE)
-    public static void silkTouchLiftsACrateWhole(GameTestHelper helper) {
+    public static void silkTouchStillBreaksACrateOpen(GameTestHelper helper) {
         ItemStack pick = new ItemStack(Items.DIAMOND_PICKAXE);
         pick.enchant(helper.getLevel().registryAccess().lookupOrThrow(Registries.ENCHANTMENT).getOrThrow(Enchantments.SILK_TOUCH), 1);
         BlockState crate = ModBlocks.LOOT_CRATE.get().defaultBlockState().setValue(LootBlock.RARITY, 2);
         var drops = crate.getDrops(new LootParams.Builder(helper.getLevel())
                 .withParameter(LootContextParams.ORIGIN, helper.absolutePos(WHERE).getCenter())
                 .withParameter(LootContextParams.TOOL, pick));
-        helper.assertValueEqual(drops.size(), 1, "one crate");
-        helper.assertTrue(drops.get(0).is(ModBlocks.LOOT_CRATE.get().asItem()), "and that is what it is");
+        helper.assertTrue(drops.size() >= 3, "a rare crate spills at least three things");
+        helper.assertTrue(drops.stream().noneMatch(drop -> drop.is(ModBlocks.LOOT_CRATE.get().asItem())),
+                "and never comes away whole");
         helper.succeed();
     }
 

@@ -63,6 +63,11 @@ public final class NodeBehaviour {
             }
         } else {
             me.moonscenty.alchemia.client.NodeEffects.tick(level, pos, node);
+            // original: a sinister node makes itself known every 50 ticks
+            if (node.type == NodeType.DARK && node.count % 50 == 0) {
+                me.moonscenty.alchemia.item.SinisterStoneItem.heard(
+                        net.minecraft.core.GlobalPos.of(level.dimension(), pos));
+            }
         }
     }
 

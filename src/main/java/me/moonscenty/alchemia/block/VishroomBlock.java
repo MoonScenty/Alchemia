@@ -4,7 +4,6 @@ import com.mojang.serialization.MapCodec;
 
 import me.moonscenty.alchemia.client.AuraEffects;
 import net.minecraft.core.BlockPos;
-import net.minecraft.core.Direction;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
@@ -38,13 +37,14 @@ public class VishroomBlock extends BushBlock {
     }
 
     @Override
+    // original Plains plant: grass, dirt or farmland
     protected boolean mayPlaceOn(BlockState state, BlockGetter level, BlockPos pos) {
-        return state.isFaceSturdy(level, pos, Direction.UP);
+        return state.is(net.minecraft.tags.BlockTags.DIRT) || state.is(net.minecraft.world.level.block.Blocks.FARMLAND);
     }
 
     @Override
     protected void entityInside(BlockState state, Level level, BlockPos pos, Entity entity) {
-        if (!level.isClientSide && entity instanceof LivingEntity living && level.getRandom().nextInt(5) == 0) {
+        if (!level.isClientSide && entity instanceof LivingEntity living) {
             living.addEffect(new MobEffectInstance(MobEffects.CONFUSION, CONFUSION_TICKS));
         }
     }

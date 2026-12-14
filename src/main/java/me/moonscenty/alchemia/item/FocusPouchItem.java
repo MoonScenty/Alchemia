@@ -4,8 +4,6 @@ import java.util.List;
 
 import me.moonscenty.alchemia.menu.FocusPouchMenu;
 import me.moonscenty.alchemia.registry.ModDataComponents;
-import net.minecraft.ChatFormatting;
-import net.minecraft.network.chat.Component;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResultHolder;
 import net.minecraft.world.MenuProvider;
@@ -14,7 +12,6 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Rarity;
-import net.minecraft.world.item.TooltipFlag;
 import net.minecraft.world.item.component.ItemContainerContents;
 import net.minecraft.world.level.Level;
 
@@ -24,7 +21,7 @@ public class FocusPouchItem extends Item implements top.theillusivec4.curios.api
     public static final int SIZE = ACROSS * DOWN;
 
     public FocusPouchItem(Properties properties) {
-        super(properties.stacksTo(1).rarity(Rarity.UNCOMMON));
+        super(properties.stacksTo(1).rarity(Rarity.RARE));
     }
 
     public static ItemContainerContents contents(ItemStack pouch) {
@@ -56,12 +53,5 @@ public class FocusPouchItem extends Item implements top.theillusivec4.curios.api
             player.openMenu(opening, buffer -> buffer.writeEnum(hand));
         }
         return InteractionResultHolder.sidedSuccess(pouch, level.isClientSide);
-    }
-
-    @Override
-    public void appendHoverText(ItemStack stack, TooltipContext context, List<Component> lines, TooltipFlag flag) {
-        long inside = contents(stack).nonEmptyStream().count();
-        lines.add(Component.translatable("item.alchemia.focus_pouch.holding", inside, SIZE)
-                .withStyle(ChatFormatting.GRAY));
     }
 }

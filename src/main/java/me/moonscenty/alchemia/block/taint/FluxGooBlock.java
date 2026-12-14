@@ -21,7 +21,8 @@ public class FluxGooBlock extends SettlingLayerBlock {
     public static final IntegerProperty LEVEL = IntegerProperty.create("level", 0, 7);
     public static final int FULL = 7;
 
-    private static final int FLOW_EVERY = 5;
+    // original viscosity 6000: a flow tick every 30
+    private static final int FLOW_EVERY = 30;
 
     private static final VoxelShape[] SHAPES = new VoxelShape[FULL + 1];
 
@@ -47,6 +48,15 @@ public class FluxGooBlock extends SettlingLayerBlock {
 
     public static BlockState of(Block goo, int level) {
         return goo.defaultBlockState().setValue(LEVEL, Math.clamp(level, 0, FULL));
+    }
+
+    @Override
+    public void animateTick(BlockState state, Level level, BlockPos pos, RandomSource random) {
+        int depth = state.getValue(LEVEL);
+        if (random.nextInt(50 - me.moonscenty.alchemia.client.particle.ParticleBudget.scale(10)) <= depth) {
+            me.moonscenty.alchemia.client.BlockBubbles.faint(level, pos.getX() + random.nextFloat(),
+                    pos.getY() + 0.125F * depth, pos.getZ() + random.nextFloat(), 0xFF0080);
+        }
     }
 
     // TC4 BlockFluxGoo.updateTick

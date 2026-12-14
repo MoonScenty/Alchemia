@@ -71,8 +71,8 @@ public class LampBlock extends BaseEntityBlock {
 
     @Override
     public BlockState getStateForPlacement(BlockPlaceContext context) {
-        boolean lit = kind == Kind.ARCANE && !context.getLevel().hasNeighborSignal(context.getClickedPos());
-        return defaultBlockState().setValue(FACING, context.getClickedFace().getOpposite()).setValue(ENABLED, lit);
+        return defaultBlockState().setValue(FACING, context.getClickedFace().getOpposite())
+                .setValue(ENABLED, kind == Kind.ARCANE);
     }
 
     @Override
@@ -87,21 +87,6 @@ public class LampBlock extends BaseEntityBlock {
         return side == state.getValue(FACING) && !canSurvive(state, level, pos)
                 ? net.minecraft.world.level.block.Blocks.AIR.defaultBlockState()
                 : super.updateShape(state, side, other, level, pos, otherPos);
-    }
-
-    @Override
-    protected void neighborChanged(BlockState state, Level level, BlockPos pos, Block from, BlockPos fromPos,
-            boolean moving) {
-        if (kind == Kind.ARCANE && !level.isClientSide) {
-            boolean lit = !level.hasNeighborSignal(pos);
-            if (lit != state.getValue(ENABLED)) {
-                level.setBlock(pos, state.setValue(ENABLED, lit), Block.UPDATE_ALL);
-                if (!lit && level.getBlockEntity(pos) instanceof ArcaneLampBlockEntity lamp) {
-                    lamp.takeBackLights();
-                }
-            }
-        }
-        super.neighborChanged(state, level, pos, from, fromPos, moving);
     }
 
     @Override

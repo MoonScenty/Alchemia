@@ -32,8 +32,9 @@ public class ModBlockTagsProvider extends BlockTagsProvider {
 
         tag(ModTags.Blocks.STORAGE_BLOCKS_THAUMIUM).add(ModBlocks.THAUMIUM_BLOCK.get());
         tag(Tags.Blocks.STORAGE_BLOCKS).addTag(ModTags.Blocks.STORAGE_BLOCKS_THAUMIUM);
-        tag(BlockTags.BEACON_BASE_BLOCKS).add(ModBlocks.THAUMIUM_BLOCK.get(),
-                ModBlocks.ALCHEMICAL_CONSTRUCT.get(), ModBlocks.ADVANCED_ALCHEMICAL_CONSTRUCT.get());
+        // original isBeaconBase: every BlockCosmeticSolid and nothing else
+        tag(BlockTags.BEACON_BASE_BLOCKS).add(ModBlocks.THAUMIUM_BLOCK.get(), ModBlocks.TRAVEL_STONE.get(),
+                ModBlocks.BARRIER_STONE.get());
         tag(BlockTags.MINEABLE_WITH_PICKAXE).add(ModBlocks.VIS_RELAY.get(), ModBlocks.WORKBENCH_CHARGER.get(),
                 ModBlocks.NODE_TRANSDUCER.get(), ModBlocks.NODE_STABILIZER.get(),
                 ModBlocks.ADVANCED_NODE_STABILIZER.get());
@@ -95,10 +96,8 @@ public class ModBlockTagsProvider extends BlockTagsProvider {
         tag(ModTags.Blocks.HEATS_CRUCIBLE).add(
                 Blocks.FIRE, Blocks.SOUL_FIRE, Blocks.LAVA, Blocks.MAGMA_BLOCK,
                 Blocks.CAMPFIRE, Blocks.SOUL_CAMPFIRE);
-        tag(BlockTags.NEEDS_STONE_TOOL)
-                .addTag(ModTags.Blocks.ORES_AMBER)
-                .addTag(ModTags.Blocks.STORAGE_BLOCKS_THAUMIUM);
-        tag(BlockTags.NEEDS_IRON_TOOL).addTag(ModTags.Blocks.ORES_CINNABAR);
+        // original ConfigBlocks: only cinnabar ore and amber bearing stone want an iron pick
+        tag(BlockTags.NEEDS_IRON_TOOL).addTag(ModTags.Blocks.ORES_CINNABAR).addTag(ModTags.Blocks.ORES_AMBER);
 
         for (WoodSet wood : ModBlocks.WOODS) {
             tag(wood.logsBlockTag()).add(wood.log().get());
@@ -113,11 +112,9 @@ public class ModBlockTagsProvider extends BlockTagsProvider {
 
         tag(ModTags.Blocks.STORAGE_BLOCKS_AMBER).add(ModBlocks.AMBER_BLOCK.get());
         tag(Tags.Blocks.STORAGE_BLOCKS).addTag(ModTags.Blocks.STORAGE_BLOCKS_AMBER);
-        tag(BlockTags.BEACON_BASE_BLOCKS).add(ModBlocks.AMBER_BLOCK.get(), ModBlocks.AMBER_BRICKS.get());
         tag(BlockTags.BEACON_BASE_BLOCKS).add(ModBlocks.ARCANE_STONE.get(), ModBlocks.ARCANE_STONE_BRICKS.block().get(),
                 ModBlocks.ANCIENT_STONE.block().get(), ModBlocks.ANCIENT_STONE_NO_SPAWN.get(), ModBlocks.ANCIENT_ROCK.get(),
-                ModBlocks.ANCIENT_TILE.get(), ModBlocks.ANCIENT_DOORWAY.get(), ModBlocks.GLYPHED_STONE.get(),
-                ModBlocks.CRUSTED_STONE.get(), ModBlocks.GLOWING_CRUSTED_STONE.get(), ModBlocks.TALLOW_BLOCK.get());
+                ModBlocks.ANCIENT_TILE.get(), ModBlocks.CRUSTED_STONE.get(), ModBlocks.TALLOW_BLOCK.get());
         tag(BlockTags.MINEABLE_WITH_PICKAXE).add(ModBlocks.AMBER_BLOCK.get(), ModBlocks.AMBER_BRICKS.get(),
                 ModBlocks.TALLOW_BLOCK.get());
 
@@ -131,10 +128,8 @@ public class ModBlockTagsProvider extends BlockTagsProvider {
                 ModBlocks.CHARGED_OBSIDIAN_TOTEM.get());
         tag(BlockTags.BEACON_BASE_BLOCKS).add(ModBlocks.OBSIDIAN_TILE.get(), ModBlocks.OBSIDIAN_TOTEM.get(),
                 ModBlocks.CHARGED_OBSIDIAN_TOTEM.get());
-        tag(BlockTags.NEEDS_STONE_TOOL).add(ModBlocks.ARCANE_STONE.get(), ModBlocks.ANCIENT_STONE_NO_SPAWN.get());
         for (StoneSet set : ModBlocks.STONE_SETS) {
             tag(BlockTags.MINEABLE_WITH_PICKAXE).add(set.block().get(), set.stairs().get(), set.slab().get());
-            tag(BlockTags.NEEDS_STONE_TOOL).add(set.block().get(), set.stairs().get(), set.slab().get());
             tag(BlockTags.STAIRS).add(set.stairs().get());
             tag(BlockTags.SLABS).add(set.slab().get());
         }

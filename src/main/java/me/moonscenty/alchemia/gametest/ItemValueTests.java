@@ -1,6 +1,7 @@
 package me.moonscenty.alchemia.gametest;
 
 import me.moonscenty.alchemia.Alchemia;
+import me.moonscenty.alchemia.item.ModTiers;
 import me.moonscenty.alchemia.registry.ModArmorMaterials;
 import me.moonscenty.alchemia.registry.ModItems;
 import net.minecraft.core.component.DataComponents;
@@ -36,17 +37,21 @@ public class ItemValueTests {
 
         Item praetor = ModItems.CRIMSON.get("crimson_praetor_chest").get();
         helper.assertValueEqual(new ItemStack(praetor).getMaxDamage(),
-                net.minecraft.world.item.ArmorItem.Type.CHESTPLATE.getDurability(45), "praetor plate lasts 45");
+                net.minecraft.world.item.ArmorItem.Type.CHESTPLATE.getDurability(40), "praetor plate lasts 40");
         helper.assertValueEqual(new ItemStack(praetor).getRarity(), Rarity.RARE, "and is rare");
         helper.assertValueEqual(new ItemStack(ModItems.WAND.get()).getRarity(), Rarity.UNCOMMON, "a wand is uncommon");
         helper.assertValueEqual(new ItemStack(ModItems.METAL_ARMOUR.get("void_chestplate").get()).getRarity(),
                 Rarity.UNCOMMON, "so is void armour");
 
-        helper.assertValueEqual(bite(ModItems.METAL_TOOLS.get("thaumium_sword").get()), 6.5,
-                "an thaumium sword bites for 4 + 2.5");
+        helper.assertValueEqual(bite(ModItems.METAL_TOOLS.get("thaumium_sword").get()), 6.0,
+                "an thaumium sword bites for 4 + 2");
         helper.assertValueEqual(bite(ModItems.CRIMSON_BLADE.get()), 7.5, "a crimson blade for 4 + 3.5");
-        helper.assertValueEqual(bite(ModItems.METAL_TOOLS.get("thaumium_axe").get()), 8.5,
-                "an axe keeps the 1.21 heft, 6 + 2.5");
+        helper.assertValueEqual(bite(ModItems.METAL_TOOLS.get("thaumium_axe").get()), 8.0,
+                "an axe keeps the 1.21 heft, 6 + 2");
+        helper.assertValueEqual(new ItemStack(ModItems.METAL_TOOLS.get("thaumium_hoe").get()).getEnchantmentValue(), 5,
+                "a hoe takes 5");
+        helper.assertTrue(ModTiers.VOID.getRepairIngredient().test(new ItemStack(ModItems.PRIMAL_CHARM.get())),
+                "void tools mend with a primal charm");
         for (String hoe : java.util.List.of("thaumium_hoe", "void_hoe")) {
             helper.assertValueEqual(bite(ModItems.METAL_TOOLS.get(hoe).get()), 0.0, hoe + " hits like a fist");
         }

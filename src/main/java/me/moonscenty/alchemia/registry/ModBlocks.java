@@ -47,9 +47,7 @@ import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.DropExperienceBlock;
 import net.minecraft.world.level.block.HalfTransparentBlock;
-import net.minecraft.world.level.block.LeavesBlock;
 import net.minecraft.world.level.block.RotatedPillarBlock;
-import net.minecraft.world.level.block.SaplingBlock;
 import net.minecraft.world.level.block.SlabBlock;
 import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.StairBlock;
@@ -67,16 +65,16 @@ public class ModBlocks {
 
     public static final DeferredBlock<Block> AMBER_ORE = register("amber_ore",
             () -> new DropExperienceBlock(UniformInt.of(1, 4), BlockBehaviour.Properties.ofFullCopy(Blocks.IRON_ORE)
-                    .strength(1.25F, 3.0F)));
+                    .strength(1.5F, 3.0F)));
     public static final DeferredBlock<Block> DEEPSLATE_AMBER_ORE = register("deepslate_amber_ore",
             () -> new DropExperienceBlock(UniformInt.of(1, 4), BlockBehaviour.Properties.ofFullCopy(Blocks.DEEPSLATE_IRON_ORE)
-                    .strength(2.75F, 3.0F)));
+                    .strength(3.0F, 3.0F)));
     public static final DeferredBlock<Block> CINNABAR_ORE = register("cinnabar_ore",
             () -> new DropExperienceBlock(ConstantInt.of(0), BlockBehaviour.Properties.ofFullCopy(Blocks.IRON_ORE)
-                    .strength(2.0F, 3.0F)));
+                    .strength(1.5F, 3.0F)));
     public static final DeferredBlock<Block> DEEPSLATE_CINNABAR_ORE = register("deepslate_cinnabar_ore",
             () -> new DropExperienceBlock(ConstantInt.of(0), BlockBehaviour.Properties.ofFullCopy(Blocks.DEEPSLATE_IRON_ORE)
-                    .strength(3.5F, 3.0F)));
+                    .strength(3.0F, 3.0F)));
 
     // original BlockTable: hardness 2.5, made only by joining two tables
     public static final DeferredBlock<ResearchTableBlock> RESEARCH_TABLE = registerBlockOnly("research_table",
@@ -148,7 +146,7 @@ public class ModBlocks {
                     .mapColor(MapColor.NONE)
                     .strength(0.3F, 12.0F)
                     .sound(jarSound())
-                    .lightLevel(state -> 8)
+                    .lightLevel(state -> 11)
                     .noOcclusion()),
             (block, properties) -> new BlockItem(block, properties.stacksTo(1)));
     public static final DeferredBlock<me.moonscenty.alchemia.block.BrainJarBlock> BRAIN_JAR = register("brain_jar",
@@ -250,15 +248,11 @@ public class ModBlocks {
 
 
     public static final DeferredBlock<me.moonscenty.alchemia.block.BarrierStoneBlock> BARRIER_STONE = register("barrier_stone",
-            () -> new me.moonscenty.alchemia.block.BarrierStoneBlock(BlockBehaviour.Properties.of()
-                    .mapColor(MapColor.COLOR_BLACK)
-                    .sound(net.minecraft.world.level.block.SoundType.STONE)
-                    .strength(2.5F)));
+            () -> new me.moonscenty.alchemia.block.BarrierStoneBlock(stone(MapColor.COLOR_BLACK)
+                    .isValidSpawn(ModBlocks::never)));
     public static final DeferredBlock<me.moonscenty.alchemia.block.TravelStoneBlock> TRAVEL_STONE = register("travel_stone",
-            () -> new me.moonscenty.alchemia.block.TravelStoneBlock(BlockBehaviour.Properties.of()
-                    .mapColor(MapColor.COLOR_BLACK)
-                    .sound(net.minecraft.world.level.block.SoundType.STONE)
-                    .strength(2.5F)));
+            () -> new me.moonscenty.alchemia.block.TravelStoneBlock(stone(MapColor.COLOR_BLACK)
+                    .lightLevel(state -> 9).isValidSpawn(ModBlocks::never)));
     public static final DeferredBlock<me.moonscenty.alchemia.block.WardingAuraBlock> WARDING_AURA = registerBlockOnly("warding_aura",
             () -> new me.moonscenty.alchemia.block.WardingAuraBlock(BlockBehaviour.Properties.of().mapColor(MapColor.NONE)
                     .noOcclusion().dynamicShape().noLootTable().replaceable().strength(0.0F)
@@ -281,7 +275,7 @@ public class ModBlocks {
             registerBlockOnly("purifying_fluid", () -> new me.moonscenty.alchemia.block.PurifyingFluidBlock(
                     ModFluids.PURIFYING.get(), BlockBehaviour.Properties.ofFullCopy(Blocks.WATER)
                             .mapColor(MapColor.COLOR_LIGHT_BLUE)
-                            .lightLevel(state -> 5)
+                            .lightLevel(state -> 10)
                             .noLootTable()));
 
     // --- aura devices ---
@@ -327,7 +321,8 @@ public class ModBlocks {
                 .sound(net.minecraft.world.level.block.SoundType.METAL)
                 .strength(1.0F, 12.0F)
                 .noOcclusion()
-                .lightLevel(state -> state.getValue(me.moonscenty.alchemia.block.LampBlock.ENABLED) ? 15 : 0));
+                // original: 15 while charged, 8 otherwise
+                .lightLevel(state -> state.getValue(me.moonscenty.alchemia.block.LampBlock.ENABLED) ? 15 : 8));
     }
 
     public static final DeferredBlock<me.moonscenty.alchemia.block.BellowsBlock> BELLOWS = register("bellows",
@@ -374,7 +369,10 @@ public class ModBlocks {
             () -> new FluxGooBlock(BlockBehaviour.Properties.of()
                     .mapColor(MapColor.COLOR_PURPLE)
                     .strength(0.5F)
-                    .sound(SoundType.SLIME_BLOCK)
+                    .sound(new net.neoforged.neoforge.common.util.DeferredSoundType(1.0F, 1.0F,
+                            ModSounds.GORE, ModSounds.GORE, ModSounds.GORE, ModSounds.GORE, ModSounds.GORE))
+                    // original fluid luminosity 7, scaled by how full it is
+                    .lightLevel(state -> (state.getValue(FluxGooBlock.LEVEL) + 1) * 7 / 8)
                     .noOcclusion()
                     .noCollission()
                     .replaceable()
@@ -403,6 +401,7 @@ public class ModBlocks {
     public static final DeferredBlock<HoleBlock> HOLE = registerBlockOnly("hole",
             () -> new HoleBlock(BlockBehaviour.Properties.of()
                     .mapColor(MapColor.NONE)
+                    .lightLevel(state -> 10)
                     .strength(-1.0F, 3600000.0F)
                     .noCollission()
                     .noOcclusion()
@@ -410,19 +409,17 @@ public class ModBlocks {
                     .air()
                     .pushReaction(net.minecraft.world.level.material.PushReaction.DESTROY)));
 
-    private static final float METAL_HARDNESS = 4.0F;
-    private static final float METAL_RESISTANCE = 6.0F;
-
+    // original BlockCosmeticSolid 4, 6 and 7: hardness 4, explosion resistance 20
     public static final DeferredBlock<Block> THAUMIUM_BLOCK = register("thaumium_block",
-            () -> new Block(BlockBehaviour.Properties.ofFullCopy(Blocks.IRON_BLOCK).mapColor(MapColor.COLOR_PURPLE)
-                    .strength(METAL_HARDNESS, METAL_RESISTANCE)));
+            () -> new Block(stone(MapColor.COLOR_PURPLE).strength(4.0F, 20.0F)));
     public static final DeferredBlock<Block> ALCHEMICAL_CONSTRUCT = register("alchemical_construct",
             () -> new Block(construct()));
     public static final DeferredBlock<Block> ADVANCED_ALCHEMICAL_CONSTRUCT =
             register("advanced_alchemical_construct", () -> new Block(construct()));
 
+    // original BlockMetalDevice: hardness 3, resistance 17
     private static BlockBehaviour.Properties construct() {
-        return BlockBehaviour.Properties.of().mapColor(MapColor.METAL).strength(METAL_HARDNESS, METAL_RESISTANCE).sound(SoundType.METAL)
+        return BlockBehaviour.Properties.of().mapColor(MapColor.METAL).strength(3.0F, 10.2F).sound(SoundType.METAL)
                 .requiresCorrectToolForDrops();
     }
 
@@ -486,11 +483,11 @@ public class ModBlocks {
                     .strength(2.5F).noOcclusion().ignitedByLava()));
 
     public static final WoodSet GREATWOOD = registerWood("greatwood", Blocks.DARK_OAK_LOG, MapColor.COLOR_BROWN, 0, ModWorldgen.GREATWOOD_TREE);
-    public static final WoodSet SILVERWOOD = registerWood("silverwood", Blocks.BIRCH_LOG, MapColor.SAND, 6, ModWorldgen.SILVERWOOD_TREE);
+    public static final WoodSet SILVERWOOD = registerWood("silverwood", Blocks.BIRCH_LOG, MapColor.SAND, 0, ModWorldgen.SILVERWOOD_TREE);
     public static final List<WoodSet> WOODS = List.of(GREATWOOD, SILVERWOOD);
     public static final DeferredBlock<me.moonscenty.alchemia.aura.node.SilverwoodKnotBlock> SILVERWOOD_KNOT =
             registerBlockOnly("silverwood_knot", () -> new me.moonscenty.alchemia.aura.node.SilverwoodKnotBlock(
-                    BlockBehaviour.Properties.ofFullCopy(SILVERWOOD.log().get())));
+                    BlockBehaviour.Properties.ofFullCopy(SILVERWOOD.log().get()).lightLevel(state -> 7)));
     // original BlockManaPod: plants material, hardness 0.5, light by stage
     public static final DeferredBlock<me.moonscenty.alchemia.block.manapod.ManaPodBlock> MANA_POD =
             registerBlockOnly("mana_pod", () -> new me.moonscenty.alchemia.block.manapod.ManaPodBlock(
@@ -538,8 +535,10 @@ public class ModBlocks {
                     .pushReaction(net.minecraft.world.level.material.PushReaction.BLOCK).noLootTable()));
 
     public static final DeferredBlock<Block> ARCANE_STONE = register("arcane_stone",
-            () -> new Block(stone(MapColor.COLOR_BLACK)));
-    public static final StoneSet ARCANE_STONE_BRICKS = registerStoneSet("arcane_stone_bricks", MapColor.COLOR_BLACK);
+            () -> new Block(stone(MapColor.COLOR_BLACK).strength(4.0F, 20.0F)));
+    // original stairs and slabs keep the plain cosmetic values
+    public static final StoneSet ARCANE_STONE_BRICKS = registerStoneSet("arcane_stone_bricks",
+            () -> stone(MapColor.COLOR_BLACK).strength(4.0F, 20.0F), () -> stone(MapColor.COLOR_BLACK));
     public static final StoneSet ANCIENT_STONE = registerStoneSet("ancient_stone", MapColor.COLOR_GRAY);
     // original BlockCosmeticSolid 13: ancient stone nothing spawns on
     public static final DeferredBlock<Block> ANCIENT_STONE_NO_SPAWN = register("ancient_stone_no_spawn",
@@ -556,23 +555,27 @@ public class ModBlocks {
                     () -> new me.moonscenty.alchemia.block.totem.ChargedObsidianTotemBlock(obsidianWork()));
 
     public static final DeferredBlock<Block> ANCIENT_ROCK = register("ancient_rock",
-            () -> new Block(stone(MapColor.COLOR_GRAY).strength(6.0F, 20.0F).isValidSpawn(ModBlocks::never)));
+            () -> new Block(stone(MapColor.COLOR_GRAY)));
     public static final DeferredBlock<Block> ANCIENT_TILE = register("ancient_tile",
-            () -> new Block(stone(MapColor.COLOR_GRAY).isValidSpawn(ModBlocks::never)));
+            () -> new Block(stone(MapColor.COLOR_GRAY)));
+    // original BlockEldritch 5: hardness 2, resistance 30, light 12
     public static final DeferredBlock<Block> GLYPHED_STONE = register("glyphed_stone",
-            () -> new Block(stone(MapColor.COLOR_GRAY).isValidSpawn(ModBlocks::never)));
+            () -> new DropExperienceBlock(UniformInt.of(1, 4), stone(MapColor.COLOR_GRAY).strength(2.0F, 30.0F)
+                    .lightLevel(state -> 12).isValidSpawn(ModBlocks::never)));
+    // original BlockEldritch 7: unbreakable, unmoved by any blast, light 12
     public static final DeferredBlock<Block> ANCIENT_DOORWAY = register("ancient_doorway",
-            () -> new Block(stone(MapColor.COLOR_GRAY).strength(-1.0F, 6.0F).noLootTable()
-                    .isValidSpawn(ModBlocks::never)));
+            () -> new Block(stone(MapColor.COLOR_GRAY).strength(-1.0F, 3600000.0F).noLootTable()
+                    .lightLevel(state -> 12).isValidSpawn(ModBlocks::never)));
+    // original BlockCosmeticSolid 14: light 4
     public static final DeferredBlock<Block> CRUSTED_STONE = register("crusted_stone",
-            () -> new Block(stone(MapColor.COLOR_PURPLE).strength(1.0F, 5.0F)));
+            () -> new Block(stone(MapColor.COLOR_PURPLE).lightLevel(state -> 4)));
     public static final DeferredBlock<Block> GLOWING_CRUSTED_STONE = register("glowing_crusted_stone",
-            () -> new Block(stone(MapColor.COLOR_PURPLE).strength(1.0F, 5.0F).lightLevel(state -> 9)));
+            () -> new Block(stone(MapColor.COLOR_PURPLE).strength(2.0F, 30.0F).lightLevel(state -> 12)));
     public static final DeferredBlock<me.moonscenty.alchemia.block.LootBlock> LOOT_URN = register("loot_urn",
             () -> new me.moonscenty.alchemia.block.LootBlock(BlockBehaviour.Properties.of().mapColor(MapColor.TERRACOTTA_ORANGE)
                     .strength(0.15F, 0.0F).noOcclusion().sound(new net.neoforged.neoforge.common.util.DeferredSoundType(
-                            1.0F, 1.0F, me.moonscenty.alchemia.registry.ModSounds.URN_BREAK,
-                            () -> net.minecraft.sounds.SoundEvents.STONE_STEP,
+                            1.0F, 0.7F, me.moonscenty.alchemia.registry.ModSounds.URN_BREAK,
+                            me.moonscenty.alchemia.registry.ModSounds.URN_BREAK,
                             () -> net.minecraft.sounds.SoundEvents.STONE_PLACE,
                             () -> net.minecraft.sounds.SoundEvents.STONE_HIT,
                             () -> net.minecraft.sounds.SoundEvents.STONE_FALL)), true));
@@ -615,16 +618,17 @@ public class ModBlocks {
     public static final DeferredBlock<me.moonscenty.alchemia.block.eldritch.SappingBlock> SAPPING = registerBlockOnly("sapping",
             () -> new me.moonscenty.alchemia.block.eldritch.SappingBlock(BlockBehaviour.Properties.of()
                     .mapColor(MapColor.NONE).noCollission().replaceable().strength(-1.0F, 999.0F).noLootTable()
-                    .lightLevel(state -> 7).randomTicks().air()));
+                    .lightLevel(state -> 8).randomTicks().air()));
     public static final DeferredBlock<me.moonscenty.alchemia.block.ShockBlock> SHOCK = registerBlockOnly("shock",
             () -> new me.moonscenty.alchemia.block.ShockBlock(BlockBehaviour.Properties.of()
                     .mapColor(MapColor.NONE).noCollission().replaceable().strength(-1.0F, 999.0F).noLootTable()
-                    .lightLevel(state -> 7).randomTicks().air()));
+                    .lightLevel(state -> 8).randomTicks().air()));
     public static final DeferredBlock<me.moonscenty.alchemia.block.eldritch.CrabSpawnerBlock> CRAB_SPAWNER = registerBlockOnly("crab_spawner",
             () -> new me.moonscenty.alchemia.block.eldritch.CrabSpawnerBlock(eldritch().strength(25.0F, 1200.0F)));
     public static final DeferredBlock<me.moonscenty.alchemia.block.eldritch.LiquidDeathBlock> LIQUID_DEATH = registerBlockOnly("liquid_death",
             () -> new me.moonscenty.alchemia.block.eldritch.LiquidDeathBlock(ModFluids.DEATH.get(), BlockBehaviour.Properties.ofFullCopy(Blocks.LAVA)
-                    .mapColor(MapColor.COLOR_PURPLE).lightLevel(state -> 4)));
+                    .mapColor(MapColor.COLOR_PURPLE).lightLevel(state ->
+                            8 * (4 - Math.min(state.getValue(net.minecraft.world.level.block.LiquidBlock.LEVEL), 3)) / 4)));
     public static final DeferredBlock<me.moonscenty.alchemia.block.BannerBlock> BANNER = registerBlockOnly("banner",
             () -> new me.moonscenty.alchemia.block.BannerBlock(BlockBehaviour.Properties.of()
                     .mapColor(MapColor.WOOD).strength(1.0F).sound(SoundType.WOOD).noCollission().noOcclusion()
@@ -669,8 +673,27 @@ public class ModBlocks {
     // original BlockCosmeticSolid 5
     public static final DeferredBlock<Block> TALLOW_BLOCK = register("tallow_block",
             () -> new Block(stone(MapColor.TERRACOTTA_WHITE)));
-    public static final DeferredBlock<HalfTransparentBlock> AMBER_BLOCK = register("amber_block", () -> new HalfTransparentBlock(amber()));
-    public static final DeferredBlock<HalfTransparentBlock> AMBER_BRICKS = register("amber_bricks", () -> new HalfTransparentBlock(amber()));
+    public static final DeferredBlock<HalfTransparentBlock> AMBER_BLOCK = register("amber_block", () -> new AmberBlock(amber()));
+    public static final DeferredBlock<HalfTransparentBlock> AMBER_BRICKS = register("amber_bricks", () -> new AmberBlock(amber()));
+
+    // original BlockCosmeticOpaque: lets light through less three per block
+    private static final class AmberBlock extends HalfTransparentBlock {
+        AmberBlock(BlockBehaviour.Properties properties) {
+            super(properties);
+        }
+
+        @Override
+        protected int getLightBlock(net.minecraft.world.level.block.state.BlockState state,
+                net.minecraft.world.level.BlockGetter level, net.minecraft.core.BlockPos pos) {
+            return 3;
+        }
+
+        @Override
+        protected boolean propagatesSkylightDown(net.minecraft.world.level.block.state.BlockState state,
+                net.minecraft.world.level.BlockGetter level, net.minecraft.core.BlockPos pos) {
+            return false;
+        }
+    }
 
     private static StoneSet registerStoneSet(String name, MapColor color) {
         return registerStoneSet(name, () -> stone(color));
@@ -678,10 +701,15 @@ public class ModBlocks {
 
     private static StoneSet registerStoneSet(String name,
             java.util.function.Supplier<BlockBehaviour.Properties> properties) {
-        DeferredBlock<Block> base = register(name, () -> new Block(properties.get()));
+        return registerStoneSet(name, properties, properties);
+    }
+
+    private static StoneSet registerStoneSet(String name, java.util.function.Supplier<BlockBehaviour.Properties> block,
+            java.util.function.Supplier<BlockBehaviour.Properties> shapes) {
+        DeferredBlock<Block> base = register(name, () -> new Block(block.get()));
         return new StoneSet(base,
-                register(name + "_stairs", () -> new StairBlock(base.get().defaultBlockState(), properties.get())),
-                register(name + "_slab", () -> new SlabBlock(properties.get())));
+                register(name + "_stairs", () -> new StairBlock(base.get().defaultBlockState(), shapes.get())),
+                register(name + "_slab", () -> new SlabBlock(shapes.get())));
     }
 
     private static BlockBehaviour.Properties obsidianWork() {
@@ -700,7 +728,8 @@ public class ModBlocks {
     private static BlockBehaviour.Properties amber() {
         return BlockBehaviour.Properties.of()
                 .mapColor(MapColor.COLOR_ORANGE)
-                .strength(0.5F, 1.2F)
+                .requiresCorrectToolForDrops()
+                .strength(1.5F, 3.0F)
                 .sound(SoundType.STONE)
                 .noOcclusion()
                 .isValidSpawn(Blocks::never)
@@ -709,12 +738,12 @@ public class ModBlocks {
                 .isViewBlocking((state, level, pos) -> false);
     }
 
-    public static final DeferredBlock<ShimmerleafBlock> SHIMMERLEAF = register("shimmerleaf", () -> new ShimmerleafBlock(plant(6)));
-    public static final DeferredBlock<CinderpearlBlock> CINDERPEARL = register("cinderpearl", () -> new CinderpearlBlock(plant(7)));
-    public static final DeferredBlock<VishroomBlock> VISHROOM = register("vishroom", () -> new VishroomBlock(plant(6)));
+    public static final DeferredBlock<ShimmerleafBlock> SHIMMERLEAF = register("shimmerleaf", () -> new ShimmerleafBlock(plant(8)));
+    public static final DeferredBlock<CinderpearlBlock> CINDERPEARL = register("cinderpearl", () -> new CinderpearlBlock(plant(8)));
+    public static final DeferredBlock<VishroomBlock> VISHROOM = register("vishroom", () -> new VishroomBlock(plant(8)));
     public static final List<DeferredBlock<? extends Block>> PLANTS = List.of(SHIMMERLEAF, CINDERPEARL, VISHROOM);
     public static final DeferredBlock<me.moonscenty.alchemia.block.EtherealBloomBlock> ETHEREAL_BLOOM = register("ethereal_bloom",
-            () -> new me.moonscenty.alchemia.block.EtherealBloomBlock(plant(12)));
+            () -> new me.moonscenty.alchemia.block.EtherealBloomBlock(plant(15)));
 
     private static BlockBehaviour.Properties plant(int light) {
         return BlockBehaviour.Properties.ofFullCopy(Blocks.POPPY).lightLevel(state -> light);
@@ -722,22 +751,22 @@ public class ModBlocks {
 
     private static WoodSet registerWood(String name, Block logTemplate, MapColor plankColor, int logLight, ResourceKey<ConfiguredFeature<?, ?>> tree) {
         TreeGrower grower = new TreeGrower(Alchemia.MODID + ":" + name, Optional.empty(), Optional.of(tree), Optional.empty());
+        boolean silver = name.equals("silverwood");
         DeferredBlock<Block> planks = register(name + "_planks",
-                () -> new Block(BlockBehaviour.Properties.ofFullCopy(Blocks.OAK_PLANKS).mapColor(plankColor)));
+                () -> new Block(BlockBehaviour.Properties.ofFullCopy(Blocks.OAK_PLANKS).mapColor(plankColor)
+                        .strength(2.5F, 6.0F)));
         return new WoodSet(name,
-                register(name + "_log", () -> new RotatedPillarBlock(BlockBehaviour.Properties.ofFullCopy(logTemplate).strength(2.0F, 3.0F).lightLevel(state -> logLight))),
+                register(name + "_log", () -> new RotatedPillarBlock(BlockBehaviour.Properties.ofFullCopy(logTemplate).strength(2.5F, 2.5F).lightLevel(state -> logLight))),
                 planks,
-                register(name + "_leaves", () -> new LeavesBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.DARK_OAK_LEAVES))),
-                register(name + "_sapling", () -> new SaplingBlock(grower, BlockBehaviour.Properties.ofFullCopy(Blocks.DARK_OAK_SAPLING)) {
-                    // original's value
-                    @Override
-                    public boolean isBonemealSuccess(net.minecraft.world.level.Level level,
-                            net.minecraft.util.RandomSource random, net.minecraft.core.BlockPos pos, net.minecraft.world.level.block.state.BlockState state) {
-                        return level.random.nextFloat() < 0.25F;
-                    }
-                }),
+                register(name + "_leaves", () -> new me.moonscenty.alchemia.block.MagicalLeavesBlock(
+                        BlockBehaviour.Properties.ofFullCopy(Blocks.DARK_OAK_LEAVES).lightLevel(state -> silver ? 7 : 0),
+                        silver)),
+                register(name + "_sapling", () -> new me.moonscenty.alchemia.block.MagicalSaplingBlock(grower,
+                        BlockBehaviour.Properties.ofFullCopy(Blocks.DARK_OAK_SAPLING).lightLevel(state -> silver ? 8 : 0),
+                        silver ? 50 : 25)),
                 register(name + "_stairs", () -> new StairBlock(planks.get().defaultBlockState(), BlockBehaviour.Properties.ofFullCopy(planks.get()))),
-                register(name + "_slab", () -> new SlabBlock(BlockBehaviour.Properties.ofFullCopy(planks.get()))));
+                register(name + "_slab", () -> new SlabBlock(BlockBehaviour.Properties.ofFullCopy(planks.get())
+                        .strength(2.0F, 3.0F))));
     }
 
     private static BlockBehaviour.Properties tubing() {

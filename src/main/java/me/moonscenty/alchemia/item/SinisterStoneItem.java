@@ -1,16 +1,18 @@
 package me.moonscenty.alchemia.item;
 
-import java.util.Set;
+import java.util.Map;
 import java.util.concurrent.ConcurrentHashMap;
 
+import net.minecraft.Util;
 import net.minecraft.core.GlobalPos;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.phys.Vec3;
 
-// only portals the client has loaded count, as in the original
+// original ItemCompassStone: wakes while aimed at a sinister node the client heard from in the last ten seconds
 public class SinisterStoneItem extends Item {
-    public static final Set<GlobalPos> PORTALS = ConcurrentHashMap.newKeySet();
+    public static final Map<GlobalPos, Long> SINISTER_NODES = new ConcurrentHashMap<>();
+    public static final long FORGETS_AFTER = 10000L;
     // reach along the line of sight, and cone half-angle in radians
     public static final double REACH = 256.0;
     public static final double CONE = 0.33;
@@ -19,17 +21,20 @@ public class SinisterStoneItem extends Item {
         super(properties);
     }
 
+    public static void heard(GlobalPos node) {
+        SINISTER_NODES.put(node, Util.getMillis());
+    }
+
     public static boolean feels(Entity looker) {
         if (looker == null) {
             return false;
         }
+        long stale = Util.getMillis() - FORGETS_AFTER;
+        SINISTER_NODES.values().removeIf(heard -> heard < stale);
         Vec3 eye = looker.getEyePosition();
         Vec3 look = looker.getLookAngle();
-        for (GlobalPos portal : PORTALS) {
-            if (portal.dimension() != looker.level().dimension()) {
-                continue;
-            }
-            if (aimedAt(eye, look, Vec3.atCenterOf(portal.pos()))) {
+        for (GlobalPos node : SINISTER_NODES.keySet()) {
+            if (node.dimension() == looker.level().dimension() && aimedAt(eye, look, Vec3.atCenterOf(node.pos()))) {
                 return true;
             }
         }

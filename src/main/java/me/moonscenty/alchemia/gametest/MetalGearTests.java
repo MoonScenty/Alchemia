@@ -46,8 +46,8 @@ public class MetalGearTests {
         helper.assertTrue(sharp.getItem().getDestroySpeed(sharp, Blocks.STONE.defaultBlockState())
                         > steady.getItem().getDestroySpeed(steady, Blocks.STONE.defaultBlockState()),
                 "void cuts faster");
-        helper.assertTrue(steady.getMaxDamage() > sharp.getMaxDamage() * 3,
-                "and thaumium outlasts it more than threefold: "
+        helper.assertTrue(steady.getMaxDamage() > sharp.getMaxDamage() * 2,
+                "and thaumium outlasts it more than twofold: "
                         + steady.getMaxDamage() + " against " + sharp.getMaxDamage());
         helper.assertTrue(steady.getEnchantmentValue() > sharp.getEnchantmentValue(),
                 "and takes an enchantment better");

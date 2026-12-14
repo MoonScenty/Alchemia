@@ -97,21 +97,25 @@ public class DeviceTests {
         helper.succeed();
     }
 
-    @GameTest(template = TEMPLATE, timeoutTicks = 400)
+    @GameTest(template = TEMPLATE)
     public static void anArcaneLampLightsTheDark(GameTestHelper helper) {
         BlockPos ceiling = new BlockPos(8, 6, 8);
         helper.setBlock(ceiling, Blocks.STONE);
         BlockPos lampAt = ceiling.below();
         helper.setBlock(lampAt, ModBlocks.ARCANE_LAMP.get().defaultBlockState()
-                .setValue(me.moonscenty.alchemia.block.LampBlock.FACING, Direction.UP)
-                .setValue(me.moonscenty.alchemia.block.LampBlock.ENABLED, true));
-        helper.runAfterDelay(300, () -> {
-            helper.assertTrue(lights(helper, lampAt) > 0, "lights have been set down");
-            helper.setBlock(lampAt.east(), Blocks.REDSTONE_BLOCK);
-            helper.runAfterDelay(2, () -> {
-                helper.assertValueEqual(lights(helper, lampAt), 0, "and a signal takes them all back");
-                helper.succeed();
-            });
+                .setValue(me.moonscenty.alchemia.block.LampBlock.FACING, Direction.UP));
+        BlockPos pocket = new BlockPos(3, 3, 3);
+        for (BlockPos at : BlockPos.betweenClosed(pocket.offset(-1, -1, -1), pocket.offset(1, 1, 1))) {
+            helper.setBlock(at, Blocks.STONE);
+        }
+        helper.setBlock(pocket, Blocks.AIR);
+        helper.runAfterDelay(10, () -> {
+            me.moonscenty.alchemia.block.entity.ArcaneLampBlockEntity.light(helper.getLevel(),
+                    helper.absolutePos(pocket));
+            helper.assertBlockPresent(ModBlocks.LAMP_LIGHT.get(), pocket);
+            helper.setBlock(lampAt, Blocks.AIR);
+            helper.assertValueEqual(lights(helper, lampAt), 0, "and breaking the lamp takes them all back");
+            helper.succeed();
         });
     }
 

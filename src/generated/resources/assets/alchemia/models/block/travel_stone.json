@@ -1,8 +1,6 @@
 {
-  "parent": "minecraft:block/farmland",
+  "parent": "minecraft:block/cube_all",
   "textures": {
-    "dirt": "alchemia:block/arcane_stone_bricks",
-    "particle": "alchemia:block/travel_stone",
-    "top": "alchemia:block/travel_stone"
+    "all": "alchemia:block/travel_stone"
   }
 }

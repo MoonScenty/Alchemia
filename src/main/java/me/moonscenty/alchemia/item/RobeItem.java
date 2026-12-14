@@ -20,7 +20,8 @@ public class RobeItem extends ArmorItem implements VisDiscount {
     private final boolean drab;
 
     public RobeItem(Holder<ArmorMaterial> material, Type type, int discount, boolean drab, Properties properties) {
-        super(material, type, properties.rarity(Rarity.UNCOMMON));
+        // original: the void robe is epic
+        super(material, type, properties.rarity(drab ? Rarity.EPIC : Rarity.UNCOMMON));
         this.discount = discount;
         this.drab = drab;
     }

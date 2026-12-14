@@ -15,7 +15,8 @@ import net.minecraft.world.item.UseAnim;
 import net.minecraft.world.level.Level;
 
 public class ThaumometerItem extends Item {
-    public static final int SCAN_TICKS = 30;
+    // original: a 25-tick use that scans with 5 left
+    public static final int SCAN_TICKS = 20;
 
     public ThaumometerItem(Properties properties) {
         super(properties);

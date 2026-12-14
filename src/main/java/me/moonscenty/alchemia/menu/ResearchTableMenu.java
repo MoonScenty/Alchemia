@@ -11,7 +11,6 @@ import me.moonscenty.alchemia.registry.ModAspects;
 import me.moonscenty.alchemia.registry.ModBlocks;
 import me.moonscenty.alchemia.player.PlayerKnowledge;
 import me.moonscenty.alchemia.registry.ModDataComponents;
-import me.moonscenty.alchemia.registry.ModItems;
 import me.moonscenty.alchemia.registry.ModMenus;
 import me.moonscenty.alchemia.registry.ModSounds;
 import me.moonscenty.alchemia.research.HexGrid;
@@ -250,6 +249,11 @@ public class ResearchTableMenu extends AlchemiaMenu {
 
     private void write(ResearchNote note) {
         noteStack().set(ModDataComponents.RESEARCH_NOTE.get(), note);
+        // original: a finished note is an epic discovery
+        if (note.complete()) {
+            noteStack().set(net.minecraft.core.component.DataComponents.RARITY,
+                    net.minecraft.world.item.Rarity.EPIC);
+        }
         if (table instanceof ResearchTableBlockEntity desk) {
             desk.useInk();
         }

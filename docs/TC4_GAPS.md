@@ -53,7 +53,7 @@ TC4(1.7.10-4.2.3.5) 원본 코드와 우리 코드를 일곱 갈래로 나눠 �
 6. ~~**Outer Lands**: Eldritch Nothing·Impassable 등 블록, 빈 공기 지형과 미로 크기, TC4 방 배치, Runed Stone 함정, Eldritch Stone 정리.~~ (2026-12-14 끝, 남은 부분은 각 항목에 적음)
 7. ~~**레시피와 연구 페이지**: TC5 레시피(Infusion Matrix, Arcane Pedestal, Alchemical Construct, Primal Charm), 연구 페이지 구성과 순서.~~ (2026-12-14 끝, 남은 부분은 각 항목에 적음)
 ~~8. **장치 동작과 모양**: Essentia Tube 흡입 체계, Research Table 두 칸 구조, Levitator, 2단계 블록 모양.~~ (2026-12-14 끝, 남은 부분은 각 항목에 적음)
-9. **블록·아이템 값**: 경도·빛·드롭·이름 차이, Thaumium 도구 값, 수리 재료, Sinister Lodestone, Traveling Trunk.
+9. ~~**블록·아이템 값**: 경도·빛·드롭·이름 차이, Thaumium 도구 값, 수리 재료, Sinister Lodestone, Traveling Trunk.~~ (2026-12-14 끝, 남은 부분은 각 항목에 적음. Traveling Trunk는 Golemancy로 미룸)
 10. **Golemancy**: 따로 큰 작업.
 11. **뒤틀림 문구와 알림**: TC4 사건 대응, PlayerNotifications, 연구 알림 팝업.
 
@@ -78,49 +78,49 @@ Air/Fire/Water/Earth/Order/Entropy Infused Stone, Crystal Cluster(6색), Mixed C
 
 - ~~**Obsidian Totem / Charged Obsidian Totem**(blockCosmeticSolid 0·8)~~ — 고침(2026-12-14): 두 블록 추가. 경도 30·저항 999(1.21 값 599.4), 곡괭이, 신호기 받침. 옆면은 블록 상태 `form`으로 위가 토템이면 `obsidiantotembaseshaded`, 아래가 토템이면 좌표로 고른 `obsidiantotem1~4`, 아니면 `obsidiantotembase`. Charged는 노드를 품고, 부수면 `burst`·`craftfail`과 Ethereal Essence, 드롭은 Obsidian Tile. 남은 것: TC4는 창작 탭에 8번 아이템도 두는데 우리는 Silverwood Knot처럼 블록만 있다. 옛 설명: 없음 — TC4는 경도 30·저항 999, 쌓이면 옆면이 `obsidiantotem1~4`/`totembase`/`totembaseshaded`로 바뀌고(`BlockCosmeticSolid.java:110-121`), 8번은 TileNode를 품는다(부수면 Ethereal Essence, 드롭은 1번). 우리는 블록이 없고, 이를 쓰는 TC4 세계 생성(`ThaumcraftWorldGenerator.generateTotem` 112-180, `WorldGenHilltopStones`)도 우리 `worldgen/`에 없다 — 크기 큼 — 문서 기록 없음.
 - ~~**Obsidian Tile**(blockCosmeticSolid 1)~~ — 고침(2026-12-14): 블록 추가(경도 30·저항 999, `obsidiantile`), 흑요석 2×2 → 4. Eldritch Ring 바닥과 Hilltop Stones에 쓴다. 옛 설명: 없음 — 경도 30·저항 999, 그림 `obsidiantile`. TC4 Eldritch Ring 바닥과 Hilltop Stones에 쓰인다. 우리 `worldgen/EldritchRingFeature.java:44,53`은 Obsidian과 Eldritch Stone을 섞어 대신한다 — 크기 중간 — 문서 기록 있음(1559).
-- **Paving Stone of Travel**(blockCosmeticSolid 2) — 동작 다름 — TC4 빛 9, 경도 2·저항 6, 꽉 찬 상자, 몹 스폰 불가, 곡괭이 필요, 신호기 기반(`BlockCosmeticSolid.java:154,188-196,349`). 우리 `ModBlocks.java:255`는 2.5/2.5, 빛 0, 높이 15/16(`TravelStoneBlock.java:18`), 스폰 가능, 맨손 드롭, 신호기 태그 없음. 효과(신속 II·점프 I 40틱)는 같다 — 크기 작음 — 문서 기록 없음.
-- **Paving Stone of Warding**(blockCosmeticSolid 3) — 동작 다름 — 이름이 "Barrier Stone"(TC4 lang 136). 경도 2.5(TC4 2/6), 높이 15/16(`BarrierStoneBlock.java:35`), 스폰 가능, 맨손 드롭, 신호기 기반 아님. 밀어내기·Warding Aura 세우기는 `TileWardingStone`과 같다 — 크기 작음 — 문서 기록 없음.
-- **Thaumium Block**(blockCosmeticSolid 4) — 동작 다름 — TC4 경도 4·저항 20, 돌 소리(`BlockCosmeticSolid.java:183,209`, 생성자 41). 우리 `ModBlocks.java:411`은 4/6, 철 블록 복사라 금속 소리. 이름 "Block of Thaumium" — 크기 작음 — 문서 기록 없음.
+- ~~**Paving Stone of Travel**(blockCosmeticSolid 2)~~ — 고침(2026-12-14): 경도 2·저항 6, 빛 9, 꽉 찬 블록(옆면도 `paving_stone_travel`), 몹 스폰 불가, 곡괭이 필요, 신호기 기반. 옛 설명: 동작 다름 — TC4 빛 9, 경도 2·저항 6, 꽉 찬 상자, 몹 스폰 불가, 곡괭이 필요, 신호기 기반(`BlockCosmeticSolid.java:154,188-196,349`). 우리 `ModBlocks.java:255`는 2.5/2.5, 빛 0, 높이 15/16(`TravelStoneBlock.java:18`), 스폰 가능, 맨손 드롭, 신호기 태그 없음. 효과(신속 II·점프 I 40틱)는 같다 — 크기 작음 — 문서 기록 없음.
+- ~~**Paving Stone of Warding**(blockCosmeticSolid 3)~~ — 고침(2026-12-14): 이름 Paving Stone of Warding, 경도 2·저항 6, 꽉 찬 블록(옆면도 `paving_stone_warding`), 몹 스폰 불가, 곡괭이 필요, 신호기 기반. 옛 설명: 동작 다름 — 이름이 "Barrier Stone"(TC4 lang 136). 경도 2.5(TC4 2/6), 높이 15/16(`BarrierStoneBlock.java:35`), 스폰 가능, 맨손 드롭, 신호기 기반 아님. 밀어내기·Warding Aura 세우기는 `TileWardingStone`과 같다 — 크기 작음 — 문서 기록 없음.
+- ~~**Thaumium Block**(blockCosmeticSolid 4)~~ — 고침(2026-12-14): 경도 4·저항 20, 돌 소리, 이름 Thaumium Block. 옛 설명: 동작 다름 — TC4 경도 4·저항 20, 돌 소리(`BlockCosmeticSolid.java:183,209`, 생성자 41). 우리 `ModBlocks.java:411`은 4/6, 철 블록 복사라 금속 소리. 이름 "Block of Thaumium" — 크기 작음 — 문서 기록 없음.
 - ~~**Tallow Block**(blockCosmeticSolid 5)~~ — 고침(2026-12-14): 블록 추가(`tallow_block`): 경도 2·저항 6(TC4 setResistance 10), 돌 소리, 곡괭이, 신호기 기반, 그림 `tallowblock`·`tallowblock_top`. 옛 설명: 없음 — 옆 `tallowblock`, 위아래 `tallowblock_top`, Tallow 9 ↔ 블록(`ConfigRecipes.java:3904,3907`). Tallow 아이템은 있다(`ModItems.java:348`) — 크기 작음 — 문서 기록 없음.
-- **Arcane Stone Block**(blockCosmeticSolid 6) — 동작 다름 — TC4 경도 4·저항 20(`BlockCosmeticSolid.java:183,209`). 우리 `ModBlocks.java:528`은 `stone()` 2/6, 돌 곡괭이 이상 필요(TC4는 아무 곡괭이). 이름 "Arcane Stone". 그림 `pedestal_top`은 같다 — 크기 작음 — 문서 기록 없음(1194는 TC5 값 "저항 6").
+- ~~**Arcane Stone Block**(blockCosmeticSolid 6)~~ — 고침(2026-12-14): 경도 4·저항 20(Arcane Stone Bricks 블록도 같고 계단·반 블록은 2/6), 아무 곡괭이, 이름 Arcane Stone Block. 옛 설명: 동작 다름 — TC4 경도 4·저항 20(`BlockCosmeticSolid.java:183,209`). 우리 `ModBlocks.java:528`은 `stone()` 2/6, 돌 곡괭이 이상 필요(TC4는 아무 곡괭이). 이름 "Arcane Stone". 그림 `pedestal_top`은 같다 — 크기 작음 — 문서 기록 없음(1194는 TC5 값 "저항 6").
 - **Arcane Stone Bricks**(blockCosmeticSolid 7) — 동작 다름 — 위와 같이 4/20 대신 2/6(`ModBlocks.java:530`). 그림 `arcane_stone` 같음 — 크기 작음 — 문서 기록 없음.
 - **Golem Fetter / Active Golem Fetter**(blockCosmeticSolid 9·10) — 없음 — 레드스톤에 따라 9↔10, 윗면 `golem_stone_top(_active)`, 옆 `golem_stone_side`, 아래 `arcane_stone`(`BlockCosmeticSolid.java:94-97,353-363`) — 크기 중간 — 문서 기록 없음(골렘 2단계만 1422).
-- **Ancient Rock**(blockCosmeticSolid 12) — 동작 다름 — TC4 경도 2·저항 6, 스폰 허용. 우리 `ModBlocks.java:536`은 6/20, 스폰 불가. 그림(2×2 `er_1~4`)은 같다 — 크기 작음 — 문서 기록 없음.
-- ~~**Ancient Stone (스폰 불가판)**(blockCosmeticSolid 13)~~ — 고침(2026-12-14): 블록 추가(`ancient_stone_no_spawn`, 이름 "Ancient Stone", 그림은 Ancient Stone과 같음, 스폰 불가, 자기 드롭). 미로의 형 19가 이것을 놓는다. 남은 것: TC4는 크리에이티브 목록에 없지만 우리는 다른 아이템처럼 탭에 있다. 옛 설명: 없음 — TC4 미로가 이 메타를 쓴다(`dim/GenCommon.java` 바이트코드 30e `bipush 13`), 스폰 불가(`BlockCosmeticSolid.java:154`). 우리 미로는 스폰 가능한 Ancient Stone 하나로 깐다(`outer/MazeBuilder.java:133`) — 크기 작음 — 문서 기록 없음.
-- **Crusted Stone**(blockCosmeticSolid 14) — 동작 다름 — TC4 경도 2·저항 6, 빛 4(`BlockCosmeticSolid.java:196`). 우리 `ModBlocks.java:545`는 1/5, 빛 0 — 크기 작음 — 문서 기록 없음.
-- **Ancient Stone Pedestal**(blockCosmeticSolid 15) — 동작 다름 — TC4는 스폰 허용, 우리 `ModBlocks.java:538`은 스폰 불가. 그림·경도 같음 — 크기 작음 — 문서 기록 없음.
+- ~~**Ancient Rock**(blockCosmeticSolid 12)~~ — 고침(2026-12-14): 경도 2·저항 6, 스폰 허용. 옛 설명: 동작 다름 — TC4 경도 2·저항 6, 스폰 허용. 우리 `ModBlocks.java:536`은 6/20, 스폰 불가. 그림(2×2 `er_1~4`)은 같다 — 크기 작음 — 문서 기록 없음.
+- ~~**Ancient Stone (스폰 불가판)**(blockCosmeticSolid 13)~~ — 고침(2026-12-14): 블록 추가(`ancient_stone_no_spawn`, 이름 "Ancient Stone", 그림은 Ancient Stone과 같음, 스폰 불가, 자기 드롭). 미로의 형 19가 이것을 놓는다. 크리에이티브 목록에서도 뺐다(2026-12-14). 옛 설명: 없음 — TC4 미로가 이 메타를 쓴다(`dim/GenCommon.java` 바이트코드 30e `bipush 13`), 스폰 불가(`BlockCosmeticSolid.java:154`). 우리 미로는 스폰 가능한 Ancient Stone 하나로 깐다(`outer/MazeBuilder.java:133`) — 크기 작음 — 문서 기록 없음.
+- ~~**Crusted Stone**(blockCosmeticSolid 14)~~ — 고침(2026-12-14): 경도 2·저항 6, 빛 4. 옛 설명: 동작 다름 — TC4 경도 2·저항 6, 빛 4(`BlockCosmeticSolid.java:196`). 우리 `ModBlocks.java:545`는 1/5, 빛 0 — 크기 작음 — 문서 기록 없음.
+- ~~**Ancient Stone Pedestal**(blockCosmeticSolid 15)~~ — 고침(2026-12-14): 스폰 허용. 옛 설명: 동작 다름 — TC4는 스폰 허용, 우리 `ModBlocks.java:538`은 스폰 불가. 그림·경도 같음 — 크기 작음 — 문서 기록 없음.
 - **신호기 기반 태그**(blockCosmeticSolid 전체; 여러 블록에 걸친 공통 사항이라 개수에 넣지 않음) — 동작 다름 — TC4는 blockCosmeticSolid 모든 메타만 신호기 기반(`BlockCosmeticSolid.java:349`). 우리는 Amber Block/Bricks, Alchemical Construct 둘, Eldritch Stone, Glyphed/Glowing Crusted Stone, Ancient Doorway, Ancient Bedrock까지 넣고 두 Paving Stone은 뺐다(`datagen/ModBlockTagsProvider.java:35,117-118`) — 크기 작음 — 문서 기록 없음(87은 TC5 기준 "호박 신호기 기반").
 
 #### blockCosmeticOpaque
 
-- **Amber Block**(blockCosmeticOpaque 0) — 동작 다름 — TC4 경도 1.5·저항 3, 재질 rock이라 곡괭이로만 드롭, 빛 투과 3(`BlockCosmeticOpaque.java:39-40,152-154`). 우리 `ModBlocks.java:647,671`은 0.5/1.2, 맨손 드롭, 신호기 기반. 이름 "Block of Amber" — 크기 작음 — 문서 기록 없음(87·1194는 TC5 값).
-- **Amber Bricks**(blockCosmeticOpaque 1) — 동작 다름 — Amber Block과 같은 수치 차이(`ModBlocks.java:648`) — 크기 작음 — 문서 기록 없음.
+- ~~**Amber Block**(blockCosmeticOpaque 0)~~ — 고침(2026-12-14): 경도 1.5·저항 3, 곡괭이로만 드롭, 빛 투과 3(`ModBlocks` AmberBlock), 신호기 기반에서 뺌, 이름 Amber Block. 옛 설명: 동작 다름 — TC4 경도 1.5·저항 3, 재질 rock이라 곡괭이로만 드롭, 빛 투과 3(`BlockCosmeticOpaque.java:39-40,152-154`). 우리 `ModBlocks.java:647,671`은 0.5/1.2, 맨손 드롭, 신호기 기반. 이름 "Block of Amber" — 크기 작음 — 문서 기록 없음(87·1194는 TC5 값).
+- ~~**Amber Bricks**(blockCosmeticOpaque 1)~~ — 고침(2026-12-14): Amber Block과 같은 값. 옛 설명: 동작 다름 — Amber Block과 같은 수치 차이(`ModBlocks.java:648`) — 크기 작음 — 문서 기록 없음.
 
 #### blockCustomOre
 
-- **Cinnabar Ore**(blockCustomOre 0) — 동작 다름 — TC4 경도 1.5·저항 3, 광석 블록 자체를 떨군다(`BlockCustomOre.java:35-36,108-109`). 우리 `ModBlocks.java:74`는 2.0/3.0이고 Raw Cinnabar를 떨군다(1.21 적응, 문서 1432). 철 곡괭이 필요는 같다 — 크기 작음 — 문서 기록 있음(Raw Cinnabar만).
-- **Amber Bearing Stone**(blockCustomOre 7) — 동작 다름 — 이름 "Amber Ore"(TC4 lang 129). TC4 경도 1.5, 철 곡괭이(`ConfigBlocks.java:228`), Amber 1+rand(행운+1)개(`BlockCustomOre.java:110-111`). 우리 `ModBlocks.java:68`은 1.25, 돌 곡괭이, 1~2개에 광석 행운 배수(`datagen/ModBlockLootProvider.java:220-224`). 경험치 1~4는 같다 — 크기 작음 — 문서 기록 없음.
+- ~~**Cinnabar Ore**(blockCustomOre 0)~~ — 고침(2026-12-14): 경도 1.5·저항 3. Raw Cinnabar 드롭은 1.21 적응으로 둔다. 옛 설명: 동작 다름 — TC4 경도 1.5·저항 3, 광석 블록 자체를 떨군다(`BlockCustomOre.java:35-36,108-109`). 우리 `ModBlocks.java:74`는 2.0/3.0이고 Raw Cinnabar를 떨군다(1.21 적응, 문서 1432). 철 곡괭이 필요는 같다 — 크기 작음 — 문서 기록 있음(Raw Cinnabar만).
+- ~~**Amber Bearing Stone**(blockCustomOre 7)~~ — 고침(2026-12-14): 이름 Amber Bearing Stone, 경도 1.5, 철 곡괭이, Amber 1+rand(행운+1)개. 옛 설명: 동작 다름 — 이름 "Amber Ore"(TC4 lang 129). TC4 경도 1.5, 철 곡괭이(`ConfigBlocks.java:228`), Amber 1+rand(행운+1)개(`BlockCustomOre.java:110-111`). 우리 `ModBlocks.java:68`은 1.25, 돌 곡괭이, 1~2개에 광석 행운 배수(`datagen/ModBlockLootProvider.java:220-224`). 경험치 1~4는 같다 — 크기 작음 — 문서 기록 없음.
 
 #### blockMagicalLog / blockMagicalLeaves / 판자·계단·반 블록
 
-- **Greatwood Log**(blockMagicalLog 0) — 동작 다름 — TC4 경도 2.5·저항 2.5(`BlockMagicalLog.java:39`). 우리 `ModBlocks.java:699`는 2.0/3.0 — 크기 작음 — 문서 기록 없음.
-- **Silverwood Log**(blockMagicalLog 1) — 동작 다름 — TC4 빛은 `(meta&2)==2`인 옹이만 7이라 원목은 0(`BlockMagicalLog.java:131-135`). 우리는 빛 6(`ModBlocks.java:484`), 경도 2/3 — 크기 작음 — 문서 기록 있음(76, TC5 값 "밝기 6"으로).
-- **Silverwood Knot**(blockMagicalLog 2) — 동작 다름 — TC4 빛 7, 우리는 원목을 복사해 6(`ModBlocks.java:486-488`) — 크기 작음 — 문서 기록 없음.
-- **Greatwood Leaves**(blockMagicalLeaves 0) — 동작 다름 — TC4는 썩는 표시가 있을 때만 1/200로 묘목, 손으로 부수면 아무것도 없다(`BlockMagicalLeaves.java:225-249`). 우리는 부술 때마다 1/44(행운 1/28)(`datagen/ModBlockLootProvider.java:73-74,237-241`) — 크기 작음 — 문서 기록 있음(77, TC5 값으로).
-- **Silverwood Leaves**(blockMagicalLeaves 1) — 동작 다름 — TC4 빛 7(`:100-101`), 1/500 반짝이(`:207-218`), 썩을 때만 1/250 묘목. 우리는 빛 0(`ModBlocks.java:701` 어두운 참나무 잎 복사), 반짝이 없음, 1/200 묘목 + Quicksilver 1/300(TC5)(`ModBlockLootProvider.java:227-234`) — 크기 중간 — 문서 기록 있음(77, TC5 값으로).
-- **Greatwood Planks / Silverwood Planks**(blockWoodenDevice 6·7) — 동작 다름 — TC4 경도 2.5·저항 6(`BlockWoodenDevice.java:53-54`). 우리 `ModBlocks.java:696`은 참나무 판자 복사 2/3. 불 5/20은 같다 — 크기 작음 — 문서 기록 없음.
+- ~~**Greatwood Log**(blockMagicalLog 0)~~ — 고침(2026-12-14): 경도 2.5·저항 2.5. 옛 설명: 동작 다름 — TC4 경도 2.5·저항 2.5(`BlockMagicalLog.java:39`). 우리 `ModBlocks.java:699`는 2.0/3.0 — 크기 작음 — 문서 기록 없음.
+- ~~**Silverwood Log**(blockMagicalLog 1)~~ — 고침(2026-12-14): 빛 0, 경도 2.5·저항 2.5. 옛 설명: 동작 다름 — TC4 빛은 `(meta&2)==2`인 옹이만 7이라 원목은 0(`BlockMagicalLog.java:131-135`). 우리는 빛 6(`ModBlocks.java:484`), 경도 2/3 — 크기 작음 — 문서 기록 있음(76, TC5 값 "밝기 6"으로).
+- ~~**Silverwood Knot**(blockMagicalLog 2)~~ — 고침(2026-12-14): 빛 7. 옛 설명: 동작 다름 — TC4 빛 7, 우리는 원목을 복사해 6(`ModBlocks.java:486-488`) — 크기 작음 — 문서 기록 없음.
+- ~~**Greatwood Leaves**(blockMagicalLeaves 0)~~ — 고침(2026-12-14): 손으로 부수면 아무것도 없고, 가위는 잎을 준다. 썩어 사라질 때(거리 7, 손으로 놓지 않은 잎)만 1/200로 묘목. 옛 설명: 동작 다름 — TC4는 썩는 표시가 있을 때만 1/200로 묘목, 손으로 부수면 아무것도 없다(`BlockMagicalLeaves.java:225-249`). 우리는 부술 때마다 1/44(행운 1/28)(`datagen/ModBlockLootProvider.java:73-74,237-241`) — 크기 작음 — 문서 기록 있음(77, TC5 값으로).
+- ~~**Silverwood Leaves**(blockMagicalLeaves 1)~~ — 고침(2026-12-14): 빛 7, 1/500 반짝이(`block/MagicalLeavesBlock.java`), 썩어 사라질 때만 1/250 묘목, Quicksilver 드롭을 걷어냈다. 옛 설명: 동작 다름 — TC4 빛 7(`:100-101`), 1/500 반짝이(`:207-218`), 썩을 때만 1/250 묘목. 우리는 빛 0(`ModBlocks.java:701` 어두운 참나무 잎 복사), 반짝이 없음, 1/200 묘목 + Quicksilver 1/300(TC5)(`ModBlockLootProvider.java:227-234`) — 크기 중간 — 문서 기록 있음(77, TC5 값으로).
+- ~~**Greatwood Planks / Silverwood Planks**(blockWoodenDevice 6·7)~~ — 고침(2026-12-14): 판자 경도 2.5·저항 6, 계단은 판자를 따르고 반 블록은 2/3. 계단·반 블록은 불에 타지 않는다. 옛 설명: 동작 다름 — TC4 경도 2.5·저항 6(`BlockWoodenDevice.java:53-54`). 우리 `ModBlocks.java:696`은 참나무 판자 복사 2/3. 불 5/20은 같다 — 크기 작음 — 문서 기록 없음.
 - **Greatwood Stairs / Silverwood Stairs** — 동작 다름 — TC4 계단은 원 블록 값을 받아 2.5/6이고 불에 타지 않는다(TC4에 `setFireInfo` 없음). 우리는 2/3, 불 5/20(`Alchemia.java:86`) — 크기 작음 — 문서 기록 없음.
 - **Greatwood Slab / Silverwood Slab** — 동작 다름 — 수치(2/3)·그림은 같고, 우리만 불에 탄다(`Alchemia.java:87`) — 크기 작음 — 문서 기록 없음.
-- **Arcane Stone Stairs / Arcane Stone Slab** — 동작 다름 — TC4 이름 "Arcane Stone Stairs/Slab"(lang 295,301), 우리 "Arcane Stone Bricks Stairs/Slab". 수치·그림은 같다. 돌 곡괭이 이상 필요(TC4는 아무 곡괭이) — 크기 작음 — 문서 기록 없음.
+- ~~**Arcane Stone Stairs / Arcane Stone Slab**~~ — 고침(2026-12-14): 이름 Arcane Stone Stairs/Slab, 아무 곡괭이. 옛 설명: 동작 다름 — TC4 이름 "Arcane Stone Stairs/Slab"(lang 295,301), 우리 "Arcane Stone Bricks Stairs/Slab". 수치·그림은 같다. 돌 곡괭이 이상 필요(TC4는 아무 곡괭이) — 크기 작음 — 문서 기록 없음.
 
 #### blockCustomPlant
 
-- **Greatwood Sapling**(blockCustomPlant 0) — 동작 다름 — TC4는 빛 9 이상에서 무작위 틱마다 1/25로 바로 자란다(`BlockCustomPlant.java:101-110`), 불 100/60(`:186-192`). 우리는 바닐라 묘목 2단계(1/7씩), 불에 안 탐, 뼛가루 받음(`ModBlocks.java:702-708`) — 크기 작음 — 문서 기록 있음(1445, 뼛가루만).
-- **Silverwood Sapling**(blockCustomPlant 1) — 동작 다름 — 위와 같고 TC4는 1/50, 빛 8(`:137-142`). 우리 빛 0 — 크기 작음 — 문서 기록 있음(1445, 뼛가루만).
-- **Shimmerleaf**(blockCustomPlant 2) — 동작 다름 — TC4 빛 8, 불 100/60, 상자 0.1~0.9×높이 0.8. 우리 빛 6(`ModBlocks.java:683`), 불에 안 탐, 상자 3~13×13(`ShimmerleafBlock.java:18`). 파티클은 같다 — 크기 작음 — 문서 기록 없음.
-- **Cinderpearl**(blockCustomPlant 3) — 동작 다름 — TC4 빛 8, 우리 7(`ModBlocks.java:684`), 불 100/60 없음. 놓는 땅·파티클은 같다 — 크기 작음 — 문서 기록 없음.
-- **Ethereal Bloom**(blockCustomPlant 4) — 동작 다름 — TC4 빛 15, 우리 12(`ModBlocks.java:687-688`), 불 100/60 없음 — 크기 작음 — 문서 기록 없음.
-- **Vishroom**(blockCustomPlant 5) — 동작 다름 — TC4 빛 8, 닿는 틱마다 멀미 200틱(`:146-152`). 우리 빛 6, 1/5 확률(`VishroomBlock.java:47`). TC4는 블록 유지 조건이 `getPlantType` 5=Plains라 풀·흙·농지 위에만 남는데(`:88-95`, BlockBush.canBlockStay), 우리는 어느 단단한 윗면에나 남는다 — 크기 작음 — 문서 기록 없음.
+- ~~**Greatwood Sapling**(blockCustomPlant 0)~~ — 고침(2026-12-14): 빛 9 이상에서 무작위 틱마다 1/25로 바로 자란다(`block/MagicalSaplingBlock.java`), 뼛가루를 받지 않는다, 불 100/60. Hoe of Growth는 전처럼 바로 키운다. 옛 설명: 동작 다름 — TC4는 빛 9 이상에서 무작위 틱마다 1/25로 바로 자란다(`BlockCustomPlant.java:101-110`), 불 100/60(`:186-192`). 우리는 바닐라 묘목 2단계(1/7씩), 불에 안 탐, 뼛가루 받음(`ModBlocks.java:702-708`) — 크기 작음 — 문서 기록 있음(1445, 뼛가루만).
+- ~~**Silverwood Sapling**(blockCustomPlant 1)~~ — 고침(2026-12-14): 1/50, 빛 8, 나머지는 위와 같다. 옛 설명: 동작 다름 — 위와 같고 TC4는 1/50, 빛 8(`:137-142`). 우리 빛 0 — 크기 작음 — 문서 기록 있음(1445, 뼛가루만).
+- ~~**Shimmerleaf**(blockCustomPlant 2)~~ — 고침(2026-12-14): 빛 8, 불 100/60, 상자 0.1~0.9×높이 0.8. 옛 설명: 동작 다름 — TC4 빛 8, 불 100/60, 상자 0.1~0.9×높이 0.8. 우리 빛 6(`ModBlocks.java:683`), 불에 안 탐, 상자 3~13×13(`ShimmerleafBlock.java:18`). 파티클은 같다 — 크기 작음 — 문서 기록 없음.
+- ~~**Cinderpearl**(blockCustomPlant 3)~~ — 고침(2026-12-14): 빛 8, 불 100/60. 옛 설명: 동작 다름 — TC4 빛 8, 우리 7(`ModBlocks.java:684`), 불 100/60 없음. 놓는 땅·파티클은 같다 — 크기 작음 — 문서 기록 없음.
+- ~~**Ethereal Bloom**(blockCustomPlant 4)~~ — 고침(2026-12-14): 빛 15, 불 100/60. 옛 설명: 동작 다름 — TC4 빛 15, 우리 12(`ModBlocks.java:687-688`), 불 100/60 없음 — 크기 작음 — 문서 기록 없음.
+- ~~**Vishroom**(blockCustomPlant 5)~~ — 고침(2026-12-14): 빛 8, 닿는 틱마다 멀미 200틱, 풀·흙·농지 위에만 남는다. 옛 설명: 동작 다름 — TC4 빛 8, 닿는 틱마다 멀미 200틱(`:146-152`). 우리 빛 6, 1/5 확률(`VishroomBlock.java:47`). TC4는 블록 유지 조건이 `getPlantType` 5=Plains라 풀·흙·농지 위에만 남는데(`:88-95`, BlockBush.canBlockStay), 우리는 어느 단단한 윗면에나 남는다 — 크기 작음 — 문서 기록 없음.
 
 #### blockManaPod
 
@@ -134,18 +134,18 @@ Air/Fire/Water/Earth/Order/Entropy Infused Stone, Crystal Cluster(6색), Mixed C
 - ~~**Fibrous Taint**(blockTaintFibres 0)~~ — 고침(2026-12-14): TC4 성장 단계(섬유·풀 둘·식물·포자 줄기·성숙 줄기)로 바꾸고 LUMP·HANGING을 없앰. 빛 8/10, 경도 1·저항 3, `gore` 소리, 드롭 없음, 불에 타지 않음, 닿으면 플레이어 1/1000 80틱·몹 1/500 160틱, 오염 땅 밖에서는 놓을 수 없고 사라진다. 옛 설명: TC5 대체물 — TC4는 붙은 면 하나에 1/16 두께 판, 드롭 없음, `gore` 소리, 바이옴 풀 색, 플레이어 1/1000 80틱·몹 1/500 160틱(`BlockTaintFibres.java:245-256,93-110,301-345`). 우리 `block/taint/TaintFibreBlock.java`는 여섯 면 다면 블록 + TC5식 성장 단계(1·2·LUMP·HANGING, 빛 6/12), Taint Tendril·Tainted Goo를 떨구고(`ModBlockLootProvider.java` taintFibreDrops), 1/750 200틱. 모델 `block/taint_fibre`·`taint_growth_1~4`가 `withoutFour`라(`client/legacy/LegacyAssets.java:793`) 게임에서 빠진 모델로 보인다 — 크기 큼 — 문서 기록 있음(1563 "오염 성장" 그림 없음만).
   - **그림은 고침(2026-12-14)**: `client/TaintFibreModel.java`가 TC4 `BlockTaintFibreRenderer`처럼 붙은 면에서 0.005 떨어진 면, 맨 섬유의 반짝이(`taint_over_1~3`, 95%는 빈칸), 풀 둘(흔들림 포함)과 포자 줄기를 교차 사각형으로 그리고 바이옴 풀 색을 입힌다. 성장 규칙(HANGING은 TC4에 없음)·빛·드롭·확률은 묶음 4에 남았다.
 - ~~**Tainted Grass / Tainted Plant / Spore Stalk·Mature Spore Stalk**(blockTaintFibres 1~4)~~ — 고침(2026-12-14): `spreadFibres`의 1/10 성장(9/10 풀1, 그 밖 10/12 풀2, 나머지 줄기), 줄기는 1/10로 성숙하며 위에 Taint Spore를 내고 포자가 없으면 되돌아간다. 옛 설명: 없음 — 섬유가 번질 때 바닥이면 1/10로 생기는 풀(`taintgrass1·2`), 빛 8인 식물, 1/10로 Taint Spore를 내보내는 줄기(성숙 빛 10)(`BlockTaintFibres.java:175-192,156-170`). 우리는 위 TC5 성장 단계로 대신하고 Taint Spore 엔티티도 없다 — 크기 중간 — 문서 기록 없음.
-- **Flux Goo**(blockFluxGoo) — 동작 다름 — 무작위 틱 동작은 같다. TC4는 깊이만큼 빛(최대 7), `gore` 소리, 깊이에 비례한 FXBubble(`BlockFluxGoo.java:75-85`), 흐름 틱 30(점도 6000/200). 우리 `ModBlocks.java:368`은 빛 0, 슬라임 소리, 파티클 없음, 5틱마다(`FluxGooBlock.java:24`) — 크기 작음 — 문서 기록 있음(1480, 틱 동작만).
+- ~~**Flux Goo**(blockFluxGoo)~~ — 고침(2026-12-14): 빛 (깊이+1)×7/8(Forge 빛 식은 원본을 볼 수 없어 깊이에 비례로 두었다), `gore` 소리, 깊이에 비례한 옅은 거품, 흐름 틱 30. 옛 설명: 동작 다름 — 무작위 틱 동작은 같다. TC4는 깊이만큼 빛(최대 7), `gore` 소리, 깊이에 비례한 FXBubble(`BlockFluxGoo.java:75-85`), 흐름 틱 30(점도 6000/200). 우리 `ModBlocks.java:368`은 빛 0, 슬라임 소리, 파티클 없음, 5틱마다(`FluxGooBlock.java:24`) — 크기 작음 — 문서 기록 있음(1480, 틱 동작만).
 
 #### 유체
 
-- **Purifying Fluid**(blockFluidPure) — 그림 다름 — TC4는 `fluidpure.png`(jar에 있음), 빛 10, 매 표시 틱 흰 FXBubble, 1/25 용암 소리(`BlockFluidPure.java:60-75`). 우리는 바닐라 물 그림에 색을 곱하고(`client/PurifyingFluidLook.java:10-11`, TC5 값 주석), 빛 5(`ModBlocks.java:282`), 1/10 `bubble_pop`, 1/50 소리 — 크기 작음 — 문서 기록 없음.
-- **Liquid Death**(blockFluidDeath) — 동작 다름 — TC4는 유한 유체(quanta 4)로 퍼지면 얇아지고, 피해는 메타+1(최대 4), 빛 최대 8, 매 표시 틱 보라 FXSlimyBubble(`BlockFluidDeath.java:23-50`). 우리는 근원이 남는 흐르는 유체(`registry/ModFluids.java` death()), 근원에서 피해 5(`LiquidDeathBlock.java:35`), 빛 4(`ModBlocks.java:604`), 1/20 파티클 — 크기 중간 — 문서 기록 없음.
+- ~~**Purifying Fluid**(blockFluidPure)~~ — 고침(2026-12-14): `fluidpure.png` 그림(색 곱 없음), 빛 10, 매 표시 틱 흰 거품(알파 0.25), 1/25 용암 소리. 옛 설명: 그림 다름 — TC4는 `fluidpure.png`(jar에 있음), 빛 10, 매 표시 틱 흰 FXBubble, 1/25 용암 소리(`BlockFluidPure.java:60-75`). 우리는 바닐라 물 그림에 색을 곱하고(`client/PurifyingFluidLook.java:10-11`, TC5 값 주석), 빛 5(`ModBlocks.java:282`), 1/10 `bubble_pop`, 1/50 소리 — 크기 작음 — 문서 기록 없음.
+- ~~**Liquid Death**(blockFluidDeath)~~ — 고침(2026-12-14): 피해 4−흐름(근원 4), 빛 8×(4−흐름)/4, 매 표시 틱 보라 FXSlimyBubble. 남은 것: 유한 유체(quanta 4)로 퍼지며 얇아지는 것은 아직 아니다(우리는 근원이 남는 흐르는 유체). 옛 설명: 동작 다름 — TC4는 유한 유체(quanta 4)로 퍼지면 얇아지고, 피해는 메타+1(최대 4), 빛 최대 8, 매 표시 틱 보라 FXSlimyBubble(`BlockFluidDeath.java:23-50`). 우리는 근원이 남는 흐르는 유체(`registry/ModFluids.java` death()), 근원에서 피해 5(`LiquidDeathBlock.java:35`), 빛 4(`ModBlocks.java:604`), 1/20 파티클 — 크기 중간 — 문서 기록 없음.
 
 #### blockAiry (노드 아닌 것)
 
-- **Glimmer of Light**(blockAiry 2·3) — 동작 다름 — 이름만 다르다("Lamp Light", `ModBlocks.java:228`). 빛 15·공기 취급은 같다 — 크기 작음 — 문서 기록 없음.
-- **Static Field**(blockAiry 10) — 동작 다름 — 이름 "Shock". TC4는 닿으면 수평 속도 ×0.8, 청록 FXSpark(`BlockAiry.java:281-300,377-383`), 빛 8. 우리는 구속 효과 20틱, 바닐라 `electric_spark`, 빛 7(`ShockBlock.java:50-70`) — 크기 작음 — 문서 기록 없음.
-- **Sapping Field**(blockAiry 11) — 동작 다름 — TC4는 엘드리치 몹이 아니면 1/100 위더 피해 1, 수평 ×0.66, 허기 0.05, Weakness II 100틱, 보라 FXSpark와 `jacobs` 소리, 빛 8(`BlockAiry.java:384-399`). 우리 `eldritch/SappingBlock.java:51`은 Wither·Slowness II·Hunger II 40틱, 파티클·소리 없음, 빛 7, 이름 "Sapping" — 크기 중간 — 문서 기록 없음.
+- ~~**Glimmer of Light**(blockAiry 2·3)~~ — 고침(2026-12-14): 이름 Glimmer of Light. 옛 설명: 동작 다름 — 이름만 다르다("Lamp Light", `ModBlocks.java:228`). 빛 15·공기 취급은 같다 — 크기 작음 — 문서 기록 없음.
+- ~~**Static Field**(blockAiry 10)~~ — 고침(2026-12-14): 이름 Static Field, 닿으면 수평 속도 ×0.8, 청록 FXSpark(`CrystalSparks.spark`), 빛 8. 옛 설명: 동작 다름 — 이름 "Shock". TC4는 닿으면 수평 속도 ×0.8, 청록 FXSpark(`BlockAiry.java:281-300,377-383`), 빛 8. 우리는 구속 효과 20틱, 바닐라 `electric_spark`, 빛 7(`ShockBlock.java:50-70`) — 크기 작음 — 문서 기록 없음.
+- ~~**Sapping Field**(blockAiry 11)~~ — 고침(2026-12-14): 이름 Sapping Field, 엘드리치 몹 제외, 1/100 위더 피해 1, 수평 ×0.66, 허기 0.05, Weakness II 100틱, 보라 FXSpark, 1/50 `jacobs` 소리, 빛 8. 옛 설명: 동작 다름 — TC4는 엘드리치 몹이 아니면 1/100 위더 피해 1, 수평 ×0.66, 허기 0.05, Weakness II 100틱, 보라 FXSpark와 `jacobs` 소리, 빛 8(`BlockAiry.java:384-399`). 우리 `eldritch/SappingBlock.java:51`은 Wither·Slowness II·Hunger II 40틱, 파티클·소리 없음, 빛 7, 이름 "Sapping" — 크기 중간 — 문서 기록 없음.
 - ~~**Impassable**(blockAiry 12)~~ — 고침(2026-12-14): 블록 추가(`impassable`): 보이지 않고 겨눌 수 없으며 꽉 찬 충돌 상자, 부서지지 않음, 아이템 없음. 보스 방 문(형 17)에 쓰고 자물쇠가 둘레 ±2를 걷어낸다. 옛 설명: 없음 — 보이지 않는 부서지지 않는 꽉 찬 충돌 블록으로 TC4 미로가 쓴다(`dim/GenCommon.java` 바이트코드 14c-151 `blockAiry`, `bipush 12`; `BlockAiry.java:89-107,148-162`) — 크기 작음 — 문서 기록 없음.
 
 #### blockCandle
@@ -154,16 +154,16 @@ Air/Fire/Water/Earth/Order/Entropy Infused Stone, Crystal Cluster(6색), Mixed C
 
 #### blockEldritch (타일 아닌 것)
 
-- **Glowing Crusted Stone**(blockEldritch 4) — 동작 다름 — TC4 경도 2·저항 30, 빛 12(`BlockEldritch.java:111-122,214-235`). 우리 `ModBlocks.java:547`은 1/5, 빛 9 — 크기 작음 — 문서 기록 없음.
-- **Glyphed Stone**(blockEldritch 5) — 동작 다름 — TC4는 Knowledge Fragment(itemResource 9)와 경험치 1~4를 떨구고(`BlockEldritch.java:170-192`), 경도 2·저항 30, 빛 12, 크리에이티브 목록에 없다. 우리 `ModBlocks.java:540`은 자기 자신을 떨구고(`ModBlockLootProvider.java:160`), 2/6, 빛 0, 아이템이 있다 — 크기 작음 — 문서 기록 없음.
-- **Ancient Doorway**(blockEldritch 7) — 동작 다름 — TC4는 경도 −1에 저항 Float.MAX, 빛 12. 우리 `ModBlocks.java:542`는 저항 6이라 폭발에 부서지고 빛 0, 아이템이 있다 — 크기 작음 — 문서 기록 없음.
+- ~~**Glowing Crusted Stone**(blockEldritch 4)~~ — 고침(2026-12-14): 경도 2·저항 30, 빛 12. 옛 설명: 동작 다름 — TC4 경도 2·저항 30, 빛 12(`BlockEldritch.java:111-122,214-235`). 우리 `ModBlocks.java:547`은 1/5, 빛 9 — 크기 작음 — 문서 기록 없음.
+- ~~**Glyphed Stone**(blockEldritch 5)~~ — 고침(2026-12-14): Knowledge Fragment와 경험치 1~4, 경도 2·저항 30, 빛 12, 크리에이티브 목록에서 뺐다. 옛 설명: 동작 다름 — TC4는 Knowledge Fragment(itemResource 9)와 경험치 1~4를 떨구고(`BlockEldritch.java:170-192`), 경도 2·저항 30, 빛 12, 크리에이티브 목록에 없다. 우리 `ModBlocks.java:540`은 자기 자신을 떨구고(`ModBlockLootProvider.java:160`), 2/6, 빛 0, 아이템이 있다 — 크기 작음 — 문서 기록 없음.
+- ~~**Ancient Doorway**(blockEldritch 7)~~ — 고침(2026-12-14): 경도 −1·저항 3600000, 빛 12, 크리에이티브 목록에서 뺐다. 옛 설명: 동작 다름 — TC4는 경도 −1에 저항 Float.MAX, 빛 12. 우리 `ModBlocks.java:542`는 저항 6이라 폭발에 부서지고 빛 0, 아이템이 있다 — 크기 작음 — 문서 기록 없음.
 
 #### 그 밖
 
-- **Empty Space**(blockHole) — 동작 다름 — TC4 빛 0.7×15=10(`BlockHole.java:32`). 우리 `ModBlocks.java:398`은 빛 없음, 이름 "Hole" — 크기 작음 — 문서 기록 없음.
+- ~~**Empty Space**(blockHole)~~ — 고침(2026-12-14): 빛 10, 이름 Empty Space. 옛 설명: 동작 다름 — TC4 빛 0.7×15=10(`BlockHole.java:32`). 우리 `ModBlocks.java:398`은 빛 없음, 이름 "Hole" — 크기 작음 — 문서 기록 없음.
 - ~~**blockEldritchNothing**(Outer Lands 경계)~~ — 고침(2026-12-14): 블록 추가(`eldritch_nothing`), 자세한 것은 아래 Eldritch Nothing 항목. 옛 설명: TC5 대체물 — TC4는 부서지지 않는 블록, 빛 3, 안쪽 1/8 들인 충돌 상자, 20틱 넘게 산 엔티티(크리에이티브 제외)에 outOfWorld 8(`BlockEldritchNothing.java:26-32,82-98`). 우리는 퍼져 나가는 공기 블록 Vacuum("Deadly Void")이 대신하고 피해 10/1(`eldritch/VacuumBlock.java:138`, `ModBlocks.java:578`) — 크기 중간 — 문서 기록 있음(1430, "Outer Lands 미로는 TC5식"으로만).
-- **Old Urn**(blockLootUrn) — 동작 다름 — 이름 "Ancient Urn". TC4는 섬세한 손길로도 전리품만 떨군다(renderAsNormalBlock false라 silk 불가). 우리 `LootBlock.java` getDrops는 섬세한 손길이면 항아리 자체. TC4 소리는 밟기·부수기 모두 `urnbreak` 음높이 0.7, 우리는 부수기만 1.0(`ModBlocks.java:549-556`) — 크기 작음 — 문서 기록 없음.
-- **Abandoned Crate**(blockLootCrate) — 동작 다름 — 이름 "Old Crate", 섬세한 손길 차이는 위와 같다(`ModBlocks.java:557`) — 크기 작음 — 문서 기록 없음.
+- ~~**Old Urn**(blockLootUrn)~~ — 고침(2026-12-14): 이름 Old Urn, 섬세한 손길로도 전리품만, 밟기·부수기 모두 `urnbreak` 음높이 0.7. 옛 설명: 동작 다름 — 이름 "Ancient Urn". TC4는 섬세한 손길로도 전리품만 떨군다(renderAsNormalBlock false라 silk 불가). 우리 `LootBlock.java` getDrops는 섬세한 손길이면 항아리 자체. TC4 소리는 밟기·부수기 모두 `urnbreak` 음높이 0.7, 우리는 부수기만 1.0(`ModBlocks.java:549-556`) — 크기 작음 — 문서 기록 없음.
+- ~~**Abandoned Crate**(blockLootCrate)~~ — 고침(2026-12-14): 이름 Abandoned Crate, 섬세한 손길로도 전리품만. 옛 설명: 동작 다름 — 이름 "Old Crate", 섬세한 손길 차이는 위와 같다(`ModBlocks.java:557`) — 크기 작음 — 문서 기록 없음.
 - **blockEldritch 6**(`deco_1`, 이름 없음, 경도 4·저항 100·빛 5) — 확인 못 함 — TC4 세계 생성에서 이 메타를 놓는 곳을 찾지 못했다. 우리에게는 대응 블록이 없다.
 
 #### 우리만 있는 것
@@ -301,7 +301,7 @@ Advanced Alchemical Furnace(+nozzle), Alchemical Centrifuge, Essentia Reservoir,
 - 다시 불러올 때 밀린 재생을 TC4의 75 ms 대신 게임 시간으로 센다. 나머지 동작·그림은 TC4대로다.
 - 크기 작음 — 문서 기록 있음.
 
-**Node in a Jar**(TileJarNode, blockJar 2) — 동작 다름
+~~**Node in a Jar**(TileJarNode, blockJar 2)~~ — 고침(2026-12-14): 빛 11. 남은 것: 아래 애니메이션·몸체. 옛 설명: 동작 다름
 - 빛이 우리 8(ModBlocks.java:148), TC4 11이다(BlockJar.java:324). 병이 줄어드는 애니메이션이 없고, 몸체도 Warded Jar처럼 그려지지 않는다.
 - 크기 작음 — 문서 기록 일부(애니메이션만 있음).
 
@@ -339,17 +339,17 @@ Advanced Alchemical Furnace(+nozzle), Alchemical Centrifuge, Essentia Reservoir,
 - 우리는 TC5 `legacy/lamp`·`lamp_stand` JSON과 TC5 그림을 쓴다. 모두 `withoutFour`에 있다. TC4 렌더러가 받침에 붙을 때 `Bore.png`로 무엇을 그리는지는 바이트코드만 남아 있어 확인 못 함.
 - 크기 중간 — 문서 기록 있음(1561).
 
-**Arcane Lamp**(TileArcaneLamp, blockMetalDevice 7) — 동작 다름
+~~**Arcane Lamp**(TileArcaneLamp, blockMetalDevice 7)~~ — 고침(2026-12-14): 매 틱, 하늘빛까지 친 빛이 9 미만인 곳에 놓고, 시야 검사와 레드스톤 끄기를 걷어냈다. 옛 설명: 동작 다름
 - TC4는 매 틱 ±15 안의 공기 칸에 빛(Airy 3)을 놓는다. 조건은 전체 빛 9 미만이고, 레드스톤과 상관없이 늘 켜져 있다(TileArcaneLamp.java:15-35, BlockMetalDevice.java:813-818).
 - 우리는 5틱마다, 블록 빛 11 미만일 때 놓고 시야 검사를 더한다(ArcaneLampBlockEntity.java:18, 20, 41). 레드스톤이 들어오면 꺼지고 놓은 빛을 거둔다(LampBlock.java:74, 96). 이것은 TC5 동작이다.
 - 크기 중간 — 문서 기록 없음(10B는 레드스톤 끄기를 원본 동작으로 적었다).
 
-**Lamp of Growth**(TileArcaneLampGrowth, blockMetalDevice 8) — 동작 다름
+~~**Lamp of Growth**(TileArcaneLampGrowth, blockMetalDevice 8)~~ — 고침(2026-12-14): 레드스톤 끄기를 걷어냈고 빛은 8/15다. 남은 것: 대상에 `randomTick`을 주고 HAPPY_VILLAGER를 낸다. 옛 설명: 동작 다름
 - TC4에는 레드스톤 끄기가 없다. 빛은 charges가 있으면 15, 없으면 8이다(BlockMetalDevice.java:821-829). 대상에 `scheduleBlockUpdate`를 주고, 대상이 바뀔 때 초록 `blockSparkle`(0x40FF40)을 낸다(TileArcaneLampGrowth.java:90).
 - 우리는 신호가 있으면 꺼지고, 빛이 0/15다(GrowthLampBlockEntity.java:46). 대상에 `randomTick`을 주고, 매번 HAPPY_VILLAGER 입자를 낸다(:73).
 - 크기 작음 — 문서 기록 없음.
 
-**Lamp of Fertility**(TileArcaneLampFertility, blockMetalDevice 13) — 동작 다름
+~~**Lamp of Fertility**(TileArcaneLampFertility, blockMetalDevice 13)~~ — 고침(2026-12-14): 레드스톤 끄기를 걷어냈고 빛은 8/15다. 옛 설명: 동작 다름
 - TC4에는 레드스톤 끄기가 없고 빛이 8/15다. 우리는 신호가 있으면 멈추고 빛이 0/15다(FertilityLampBlockEntity.java:39). Victus 4칸·300틱·7칸·7마리 상한·2 소모는 같다.
 - 크기 작음 — 문서 기록 없음.
 
@@ -467,39 +467,39 @@ Alumentum, Thaumium Ingot, Quicksilver, Magic Tallow, Amber, Enchanted Fabric, V
 
 **Wand Focus: Primal 구슬 궤적** (`EntityPrimalOrb`) — 동작 다름 — TC4 보통 구슬은 20틱 뒤부터 무작위로 흔들리며 난다(`common/entities/projectile/EntityPrimalOrb.java:90-94`). 우리는 곧게 날고, Seeker만 꺾인다(`wand/spell/PrimalOrb.java:63` 주석). — 크기 작음 — 문서 기록 없음.
 
-**Focus Pouch** (`ItemFocusPouchBauble`) — 동작 다름 — TC4 희귀도는 RARE이고 툴팁이 없다(`ItemFocusPouch.java:40-41`). 우리는 UNCOMMON이고 "holding n/18" 툴팁을 붙인다(`item/FocusPouchItem.java:27`). 18칸과 허리띠 칸은 같다. — 크기 작음 — 문서 기록 없음.
+~~**Focus Pouch** (`ItemFocusPouchBauble`)~~ — 고침(2026-12-14): RARE, 툴팁 없음. 옛 설명: 동작 다름 — TC4 희귀도는 RARE이고 툴팁이 없다(`ItemFocusPouch.java:40-41`). 우리는 UNCOMMON이고 "holding n/18" 툴팁을 붙인다(`item/FocusPouchItem.java:27`). 18칸과 허리띠 칸은 같다. — 크기 작음 — 문서 기록 없음.
 
 #### 연구·유물
 
-**Thaumometer** (`ItemThaumometer`) — 동작 다름 — TC4는 사용 시간 25틱이고 남은 틱이 5 이하가 되면 스캔한다. 곧 20틱이 걸린다(`relics/ItemThaumometer.java:56,178`). 희귀도는 UNCOMMON이다. 우리는 30틱이 걸리고(`item/ThaumometerItem.java:18`) 희귀도가 없다(`registry/ModItems.java` THAUMOMETER). 모양은 TC4처럼 `scanner.obj`이다. — 크기 작음 — 문서 기록 없음.
+~~**Thaumometer** (`ItemThaumometer`)~~ — 고침(2026-12-14): 25틱 중 남은 5틱, 곧 20틱에 스캔하고 UNCOMMON. 옛 설명: 동작 다름 — TC4는 사용 시간 25틱이고 남은 틱이 5 이하가 되면 스캔한다. 곧 20틱이 걸린다(`relics/ItemThaumometer.java:56,178`). 희귀도는 UNCOMMON이다. 우리는 30틱이 걸리고(`item/ThaumometerItem.java:18`) 희귀도가 없다(`registry/ModItems.java` THAUMOMETER). 모양은 TC4처럼 `scanner.obj`이다. — 크기 작음 — 문서 기록 없음.
 
-**Research Notes** (`ItemResearchNotes`) — 동작 다름 — TC4는 1개씩 쌓이고, 희귀도는 노트 RARE, 발견(메타 64 이상) EPIC이다. 툴팁에는 연구 이름(금색), 연구 글(기울임), 뒤틀림 경고 "tc.forbidden"을 보인다(`ItemResearchNotes.java:40,104-125`). 우리는 64개까지 쌓이고(`registry/ModItems.java:62`) 희귀도가 없다. 툴팁도 "풀었음/안 풀었음"만 보인다(`item/ResearchNoteItem.java` `appendHoverText`). — 크기 작음 — 문서 기록 없음.
+~~**Research Notes** (`ItemResearchNotes`)~~ — 고침(2026-12-14): 노트 RARE, 다 푼 노트 EPIC. 남은 것: 1개씩 쌓이기는 1.21 아이템 코덱이 최대보다 큰 묶음을 거부해 TC4식 복사(묶음 +1)가 깨지므로 64로 둔다. 툴팁(연구 이름·글·`tc.forbidden`)도 아직 "풀었음/안 풀었음"이다. 옛 설명: 동작 다름 — TC4는 1개씩 쌓이고, 희귀도는 노트 RARE, 발견(메타 64 이상) EPIC이다. 툴팁에는 연구 이름(금색), 연구 글(기울임), 뒤틀림 경고 "tc.forbidden"을 보인다(`ItemResearchNotes.java:40,104-125`). 우리는 64개까지 쌓이고(`registry/ModItems.java:62`) 희귀도가 없다. 툴팁도 "풀었음/안 풀었음"만 보인다(`item/ResearchNoteItem.java` `appendHoverText`). — 크기 작음 — 문서 기록 없음.
 
 **Thaumonomicon Cheat Sheet** (`ItemThaumonomicon` 메타 42, EPIC, 모든 연구 열기) — 없음 — 우리는 그 그림을 연구 탭 아이콘으로만 쓴다(`client/legacy/LegacyAssets.java:216`). — 크기 작음(크리에이티브 전용) — 문서 기록 없음.
 
 #### 엘드리치 물건 (`ItemEldritchObject`)
 
-**Primordial Pearl** (메타 3) — 동작 다름 — TC4는 1개씩 쌓이고 EPIC이다. 툴팁 두 줄("The very fabric of magic…")이 있고 불에 타지 않는 성질은 없다(`ItemEldritchObject.java:32,49-53,73-76`). 우리는 64개, 희귀도 없음, 툴팁 없음, `fireResistant`이다(`registry/ModItems.java:215`). 노드에 쓰는 동작은 같다. — 크기 작음 — 문서 기록 없음.
+~~**Primordial Pearl** (메타 3)~~ — 고침(2026-12-14): 1개씩, EPIC, 우리 말로 쓴 툴팁 두 줄, 불에 타지 않는 성질을 뺐다. 옛 설명: 동작 다름 — TC4는 1개씩 쌓이고 EPIC이다. 툴팁 두 줄("The very fabric of magic…")이 있고 불에 타지 않는 성질은 없다(`ItemEldritchObject.java:32,49-53,73-76`). 우리는 64개, 희귀도 없음, 툴팁 없음, `fireResistant`이다(`registry/ModItems.java:215`). 노드에 쓰는 동작은 같다. — 크기 작음 — 문서 기록 없음.
 
 **Eldritch Eye** (메타 0) — 동작 다름 — TC4는 1개씩 쌓이고 UNCOMMON이며 툴팁 "It seems to be watching you."가 있다. 우리는 64개까지 쌓이고 툴팁이 없다(`registry/ModItems.java:292`, 일반 `Item`). — 크기 작음 — 문서 기록 없음.
 
-**Crimson Rites** (메타 1) — 동작 다름 — TC4 희귀도는 기본 UNCOMMON이다(`ItemEldritchObject.java:51`). 우리는 RARE이다(`registry/ModItems.java:195-197`). 우클릭으로 CRIMSON을 여는 것과 툴팁 두 줄은 같다. — 크기 작음 — 문서 기록 없음.
+~~**Crimson Rites** (메타 1)~~ — 고침(2026-12-14): UNCOMMON. 옛 설명: 동작 다름 — TC4 희귀도는 기본 UNCOMMON이다(`ItemEldritchObject.java:51`). 우리는 RARE이다(`registry/ModItems.java:195-197`). 우클릭으로 CRIMSON을 여는 것과 툴팁 두 줄은 같다. — 크기 작음 — 문서 기록 없음.
 
 **Eldritch Obelisk Placer** (메타 4, 크리에이티브 전용, 오벨리스크 6칸 세움) — 없음 — 우리 ModItems에 없다. — 크기 작음 — 문서 기록 없음.
 
 #### 자원 그 밖
 
-**Primal Charm** (`ItemResource` 메타 15) — 동작 다름 — TC4 희귀도는 일반이고, 툴팁에 25/200 확률로 금색 수수께끼 문구 `tc.primalcharm.0~4`가 뜬다(`ItemResource.java:239-245`). 우리는 UNCOMMON이고 문구가 없다(`registry/ModItems.java:122`, `item/PrimalCharmItem.java`). 상 구슬과 FOCUSPRIMAL 단서는 같다. — 크기 작음 — 문서 기록 없음.
+~~**Primal Charm** (`ItemResource` 메타 15)~~ — 고침(2026-12-14): 일반 희귀도, 200 중 25로 문구 다섯 중 하나. 옛 설명: 동작 다름 — TC4 희귀도는 일반이고, 툴팁에 25/200 확률로 금색 수수께끼 문구 `tc.primalcharm.0~4`가 뜬다(`ItemResource.java:239-245`). 우리는 UNCOMMON이고 문구가 없다(`registry/ModItems.java:122`, `item/PrimalCharmItem.java`). 상 구슬과 FOCUSPRIMAL 단서는 같다. — 크기 작음 — 문서 기록 없음.
 
-**Knowledge Fragment** (`ItemResource` 메타 9) — 동작 다름 — TC4는 툴팁이 없다. 우리는 금색 도움말 줄을 붙인다(`item/KnowledgeFragmentItem.java` `appendHoverText`). 원시마다 1~2점을 주는 것은 같다. — 크기 작음 — 문서 기록 없음.
+~~**Knowledge Fragment** (`ItemResource` 메타 9)~~ — 고침(2026-12-14): 도움말 줄을 걷어냈다. 옛 설명: 동작 다름 — TC4는 툴팁이 없다. 우리는 금색 도움말 줄을 붙인다(`item/KnowledgeFragmentItem.java` `appendHoverText`). 원시마다 1~2점을 주는 것은 같다. — 크기 작음 — 문서 기록 없음.
 
-**Common/Uncommon/Rare Treasure** (`ItemLootBag`) — 동작 다름 — TC4 툴팁 `tc.lootbag`이 우리에게 없다. 내용 표, 8~12개, 2.5%×희귀도 장비, 소리는 같다(`common/config/Config.java:526-581` 대 `item/LootBagItem.java`). — 크기 작음 — 문서 기록 없음.
+~~**Common/Uncommon/Rare Treasure** (`ItemLootBag`)~~ — 고침(2026-12-14): 우리 말로 쓴 툴팁 줄은 전부터 있었다(`item.alchemia.loot_bag.use`). 옛 설명: 동작 다름 — TC4 툴팁 `tc.lootbag`이 우리에게 없다. 내용 표, 8~12개, 2.5%×희귀도 장비, 소리는 같다(`common/config/Config.java:526-581` 대 `item/LootBagItem.java`). — 크기 작음 — 문서 기록 없음.
 
-**Bucket of Liquid Death / Bucket of Purifying Fluid** — 동작 다름 — TC4 희귀도는 일반이다. 우리는 둘 다 RARE이다(`registry/ModItems.java:229,322`). — 크기 작음 — 문서 기록 없음.
+~~**Bucket of Liquid Death / Bucket of Purifying Fluid**~~ — 고침(2026-12-14): 둘 다 일반. 옛 설명: 동작 다름 — TC4 희귀도는 일반이다. 우리는 둘 다 RARE이다(`registry/ModItems.java:229,322`). — 크기 작음 — 문서 기록 없음.
 
 **Glass Phial / Ethereal Essence / Crystallized Essence** — 동작 다름 — TC4는 이름이 그대로이고, 툴팁에 "상 x 8 / x2 / x1"을 보인다. 상이 없으면 색이 0.5초마다 돈다. 결정 정수는 상이 없으면 무작위 상을 받는다(`ItemEssence`·`ItemWispEssence`·`ItemCrystalEssence`). 우리는 이름에 상을 넣고("… of X") 툴팁을 "holding" 문장으로 바꿨다(`item/PhialItem.java`, `item/WispyEssenceItem.java`, `item/CrystallizedEssenceItem.java`). Phial은 TC4에서 Alembic과 보통·공허 단지에만 쓰이고, 우리는 모든 `EssentiaHolder`에 쓰인다. — 크기 작음 — 문서 기록 없음.
 
-**Sinister Lodestone** (`ItemCompassStone`) — 동작 다름 — TC4는 클라이언트가 최근 10초 안에 본 **Sinister(DARK) 노드**를 가리키고, 그 노드는 50틱마다 제 위치를 알린다(`common/tiles/TileNode.java:126`, `ItemCompassStone.java:21-44`, 시야 0.66·256칸). 우리는 **엘드리치 차원문**을 가리킨다(`item/SinisterStoneItem.java`, `block/eldritch/EldritchPortalBlockEntity.java:26`). — 크기 중간 — 문서 기록 없음.
+~~**Sinister Lodestone** (`ItemCompassStone`)~~ — 고침(2026-12-14): 클라이언트가 최근 10초 안에 들은 Sinister 노드를 가리킨다. 노드는 50틱마다 제 위치를 알린다(`aura/node/NodeBehaviour.java`), 시야 0.66·256칸. 차원문 쪽 연결은 걷어냈고 연구 글도 고쳤다. 옛 설명: 동작 다름 — TC4는 클라이언트가 최근 10초 안에 본 **Sinister(DARK) 노드**를 가리키고, 그 노드는 50틱마다 제 위치를 알린다(`common/tiles/TileNode.java:126`, `ItemCompassStone.java:21-44`, 시야 0.66·256칸). 우리는 **엘드리치 차원문**을 가리킨다(`item/SinisterStoneItem.java`, `block/eldritch/EldritchPortalBlockEntity.java:26`). — 크기 중간 — 문서 기록 없음.
 
 ~~**Mana Bean** (`ItemManaBean`)~~ — 고침(2026-12-14): 아이템 추가. 음식 1·포만 0.5, 늘 먹을 수 있음, 10틱. 먹으면 무작위 효과(즉시 효과는 세기 2, 아니면 160~239틱)와 1/4로 그 상 1점. 상 하나를 품고(색도 그 상, 없으면 0.5초마다 돈다), 상이 없으면 가방에서 무작위 상을 받는다. 마법 바이옴 원목 아랫면에 쓰면 Mana Pod를 단다. Pech 드롭·값 1·세 거래 목록에도 들어감. 옛 설명: 없음 — Mana Pod 블록과 함께 없다. — 크기 중간 — 문서 기록 있음(1551줄, Pech 거래).
 
@@ -511,21 +511,21 @@ Alumentum, Thaumium Ingot, Quicksilver, Magic Tallow, Amber, Enchanted Fabric, V
 
 #### 도구
 
-**Thaumium 도구 다섯** (`toolMatThaumium`) — 동작 다름 — TC4는 내구 400, 피해 보너스 2.0, 희귀도 UNCOMMON이고, 괭이 마법부여도는 5이다(`api/ThaumcraftApi.java:34`, `ItemThaumiumHoe.java:33`). 우리는 내구 500, 피해 2.5이고(`item/ModTiers.java:11-13`), 희귀도가 없으며 괭이도 22를 쓴다. 주석은 "original's numbers"라고 적혀 있다. — 크기 중간 — 문서 기록 없음.
+~~**Thaumium 도구 다섯** (`toolMatThaumium`)~~ — 고침(2026-12-14): 내구 400, 피해 2.0, UNCOMMON, 괭이 마법부여도 5. 옛 설명: 동작 다름 — TC4는 내구 400, 피해 보너스 2.0, 희귀도 UNCOMMON이고, 괭이 마법부여도는 5이다(`api/ThaumcraftApi.java:34`, `ItemThaumiumHoe.java:33`). 우리는 내구 500, 피해 2.5이고(`item/ModTiers.java:11-13`), 희귀도가 없으며 괭이도 22를 쓴다. 주석은 "original's numbers"라고 적혀 있다. — 크기 중간 — 문서 기록 없음.
 
-**Elemental 도구 다섯** (`toolMatElemental`) — 동작 다름 — TC4 채굴 속도는 10.0이고 괭이 마법부여도는 5이다(`ThaumcraftApi.java:36`, `ItemElementalHoe.java:39`). 우리는 속도 9.0이고 괭이도 18이다(`item/ModTiers.java:19-21`). 고유 동작은 문서대로 옮겨져 있다. — 크기 작음 — 문서 기록 없음.
+~~**Elemental 도구 다섯** (`toolMatElemental`)~~ — 고침(2026-12-14): 채굴 속도 10.0(괭이 5는 전부터 같았다). 옛 설명: 동작 다름 — TC4 채굴 속도는 10.0이고 괭이 마법부여도는 5이다(`ThaumcraftApi.java:36`, `ItemElementalHoe.java:39`). 우리는 속도 9.0이고 괭이도 18이다(`item/ModTiers.java:19-21`). 고유 동작은 문서대로 옮겨져 있다. — 크기 작음 — 문서 기록 없음.
 
-**Void 도구 다섯** (`ItemVoid*`) — 동작 다름 — TC4 수리 재료는 `itemResource` 15, 곧 **Primal Charm**이다(Void 갑옷은 16이 Void Ingot; `ItemVoidSword.java:49`). TC4 희귀도는 UNCOMMON이고, 검 툴팁 `enchantment.special.sapless`가 있으며 괭이 마법부여도는 5이다. 우리는 Void Ingot으로 고치고(`item/ModTiers.java` VOID), 희귀도·툴팁이 없으며 바닐라 클래스이다. 자가 수리·약화·뒤틀림 1은 같다. — 크기 작음 — 문서 기록 없음.
+~~**Void 도구 다섯** (`ItemVoid*`)~~ — 고침(2026-12-14): Primal Charm으로 고치고 UNCOMMON, 괭이 마법부여도 5. 검 툴팁은 전부터 있었다. 옛 설명: 동작 다름 — TC4 수리 재료는 `itemResource` 15, 곧 **Primal Charm**이다(Void 갑옷은 16이 Void Ingot; `ItemVoidSword.java:49`). TC4 희귀도는 UNCOMMON이고, 검 툴팁 `enchantment.special.sapless`가 있으며 괭이 마법부여도는 5이다. 우리는 Void Ingot으로 고치고(`item/ModTiers.java` VOID), 희귀도·툴팁이 없으며 바닐라 클래스이다. 자가 수리·약화·뒤틀림 1은 같다. — 크기 작음 — 문서 기록 없음.
 
-**Crimson Blade** (`ItemCrimsonSword`) — 동작 다름 — TC4 희귀도는 RARE이고 수리 재료는 Primal Charm이다(`ItemCrimsonSword.java:46-51`). 우리는 EPIC이고(`registry/ModItems.java:191-194`) Void Ingot으로 고친다(`item/ModTiers.java` CRIMSON). — 크기 작음 — 문서 기록 없음.
+~~**Crimson Blade** (`ItemCrimsonSword`)~~ — 고침(2026-12-14): RARE, Primal Charm으로 고친다. 옛 설명: 동작 다름 — TC4 희귀도는 RARE이고 수리 재료는 Primal Charm이다(`ItemCrimsonSword.java:46-51`). 우리는 EPIC이고(`registry/ModItems.java:191-194`) Void Ingot으로 고친다(`item/ModTiers.java` CRIMSON). — 크기 작음 — 문서 기록 없음.
 
-**Primal Crusher** (`ItemPrimalCrusher`) — 동작 다름 — TC4 수리 재료는 Primal Charm이다(`ItemPrimalCrusher.java:115`). 우리는 Void Ingot이다(`item/ModTiers.java` PRIMAL). EPIC, 뒤틀림 2, 자가 수리, 3×3은 같다. — 크기 작음 — 문서 기록 없음.
+~~**Primal Crusher** (`ItemPrimalCrusher`)~~ — 고침(2026-12-14): Primal Charm으로 고친다. 옛 설명: 동작 다름 — TC4 수리 재료는 Primal Charm이다(`ItemPrimalCrusher.java:115`). 우리는 Void Ingot이다(`item/ModTiers.java` PRIMAL). EPIC, 뒤틀림 2, 자가 수리, 3×3은 같다. — 크기 작음 — 문서 기록 없음.
 
 #### 갑옷·장신구
 
-**Cultist Leader 갑옷 셋**(우리 이름 crimson_praetor, `ItemCultistLeaderArmor`) — 동작 다름 — TC4 재질은 `armorMatThaumiumFortress`로, 내구 계수 40, 3/7/6/3, 마법부여도 25이다(`ConfigItems.java` ItemHelmetCultistLeaderPlate, `ThaumcraftApi.java:39`). 우리는 3/8/6/3, 마법부여도 20, 내구 계수 45이다(`registry/ModArmorMaterials.java:71-73`, PRAETOR_LASTS). — 크기 중간 — 문서 기록 없음.
+~~**Cultist Leader 갑옷 셋**(우리 이름 crimson_praetor, `ItemCultistLeaderArmor`)~~ — 고침(2026-12-14): 3/7/6/3, 마법부여도 25, 내구 계수 40. 옛 설명: 동작 다름 — TC4 재질은 `armorMatThaumiumFortress`로, 내구 계수 40, 3/7/6/3, 마법부여도 25이다(`ConfigItems.java` ItemHelmetCultistLeaderPlate, `ThaumcraftApi.java:39`). 우리는 3/8/6/3, 마법부여도 20, 내구 계수 45이다(`registry/ModArmorMaterials.java:71-73`, PRAETOR_LASTS). — 크기 중간 — 문서 기록 없음.
 
-**Void Robe 셋** (`ItemVoidRobeArmor`) — 동작 다름 — TC4 희귀도는 EPIC이다(`ItemVoidRobeArmor.java:66-67`). 우리 `RobeItem`은 모든 로브를 UNCOMMON으로 묶는다(`item/RobeItem.java:23`). 할인 5%, 뒤틀림 2, 자가 수리, 마법 피해 /35, 투구의 꿰뚫어 보기는 같다. — 크기 작음 — 문서 기록 없음.
+~~**Void Robe 셋** (`ItemVoidRobeArmor`)~~ — 고침(2026-12-14): EPIC. 옛 설명: 동작 다름 — TC4 희귀도는 EPIC이다(`ItemVoidRobeArmor.java:66-67`). 우리 `RobeItem`은 모든 로브를 UNCOMMON으로 묶는다(`item/RobeItem.java:23`). 할인 5%, 뒤틀림 2, 자가 수리, 마법 피해 /35, 투구의 꿰뚫어 보기는 같다. — 크기 작음 — 문서 기록 없음.
 
 ~~**Apprentice's Ring 여섯** (`ItemBaubleBlanks` 3~8) — TC5 대체물 — TC4는 그 원시에 1% 할인이고 희귀도는 일반이다(`ItemBaubleBlanks.java` `getVisDiscount` = 1, 툴팁 "…: 1%"). 우리는 5%이고 UNCOMMON이다(`item/bauble/ApprenticeRingItem.java:13`, `registry/ModItems.java` `registerApprenticeRings`). — 크기 중간 — 문서 기록 있음(986줄에 "5% 할인"이 TC5 값으로 적혀 있음).~~ 고침(2026-12-14).
 
@@ -537,7 +537,7 @@ Alumentum, Thaumium Ingot, Quicksilver, Magic Tallow, Amber, Enchanted Fabric, V
 
 **Golem 아이템 전부** — 없음 — Golem Placer, Golem Core, Golem Upgrade, Golemancer's Bell, Golem Decoration이 없다(`itemGolemPlacer`·`itemGolemCore`·`itemGolemUpgrade`·`itemGolemBell`·`itemGolemDecoration`, `ConfigItems.java`). 우리에게는 하나도 없다(TC5 골렘은 지웠음). — 크기 큼 — 문서 기록 있음(1422줄 "2단계에서 새로 짓는다").
 
-**Traveling Trunk** (`ItemTrunkSpawner`, `ItemTrunkSpawnerRenderer`) — 없음 — 아이템과 엔티티가 모두 없다. — 크기 중간 — 문서 기록 없음(골렘학 "나머지"에 묶였을 수 있으나 이름은 없음).
+**Traveling Trunk** (`ItemTrunkSpawner`, `ItemTrunkSpawnerRenderer`) — 없음 — 아이템과 엔티티가 모두 없다. 업그레이드(ItemGolemUpgrade)와 Golemancy 연구에 기대므로 Golemancy 묶음으로 미뤘다(2026-12-14). — 크기 중간 — 문서 기록 없음(골렘학 "나머지"에 묶였을 수 있으나 이름은 없음).
 
 #### 우리만 있는 것
 

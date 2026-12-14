@@ -24,15 +24,11 @@ import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.block.state.properties.BooleanProperty;
 import net.minecraft.world.phys.AABB;
-import net.minecraft.world.phys.shapes.CollisionContext;
-import net.minecraft.world.phys.shapes.Shapes;
-import net.minecraft.world.phys.shapes.VoxelShape;
 import org.joml.Vector3f;
 
 public class BarrierStoneBlock extends BaseEntityBlock {
     public static final MapCodec<BarrierStoneBlock> CODEC = simpleCodec(BarrierStoneBlock::new);
     public static final BooleanProperty POWERED = BlockStateProperties.POWERED;
-    private static final VoxelShape SHAPE = Block.box(0.0, 0.0, 0.0, 16.0, 15.0, 16.0);
 
     private static final Vector3f BLUE = new Vector3f(0.4F, 0.15F, 0.9F);
     private static final Vector3f RED = new Vector3f(0.95F, 0.15F, 0.15F);
@@ -77,21 +73,8 @@ public class BarrierStoneBlock extends BaseEntityBlock {
         return false;
     }
 
-    @Override
-    protected VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {
-        return SHAPE;
-    }
 
-    @Override
-    protected VoxelShape getCollisionShape(BlockState state, BlockGetter level, BlockPos pos,
-            CollisionContext context) {
-        return Shapes.block();
-    }
 
-    @Override
-    protected boolean useShapeForLightOcclusion(BlockState state) {
-        return true;
-    }
 
     @Override
     protected RenderShape getRenderShape(BlockState state) {

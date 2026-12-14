@@ -29,4 +29,10 @@ public final class BlockBubbles {
         Minecraft.getInstance().particleEngine.add(new BubbleParticle((ClientLevel) level, x, y, z, colour, 1, 0.002,
                 BubbleParticle.Kind.BUBBLE));
     }
+
+    // original fluids: a faint FXBubble of age 0
+    public static void faint(net.minecraft.world.level.Level level, double x, double y, double z, int colour) {
+        Minecraft.getInstance().particleEngine.add(new BubbleParticle((ClientLevel) level, x, y, z, colour, 0, 0.002,
+                BubbleParticle.Kind.BUBBLE).faint(0.25F));
+    }
 }

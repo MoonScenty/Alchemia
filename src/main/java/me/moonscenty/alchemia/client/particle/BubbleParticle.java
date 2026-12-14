@@ -43,6 +43,11 @@ public class BubbleParticle extends LegacyParticle {
         cell(FIRST % CELLS, FIRST / CELLS);
     }
 
+    public BubbleParticle faint(float alpha) {
+        setAlpha(alpha);
+        return this;
+    }
+
     @Override
     public void tick() {
         xo = x;

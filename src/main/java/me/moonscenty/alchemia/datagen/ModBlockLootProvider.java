@@ -24,7 +24,6 @@ import net.minecraft.world.level.storage.loot.LootTable;
 import net.minecraft.world.level.storage.loot.entries.LootItem;
 import net.minecraft.world.level.storage.loot.functions.ApplyBonusCount;
 import net.minecraft.world.level.storage.loot.functions.SetItemCountFunction;
-import net.minecraft.world.level.storage.loot.predicates.BonusLevelTableCondition;
 import net.minecraft.world.level.storage.loot.predicates.LootItemBlockStatePropertyCondition;
 import net.minecraft.world.level.storage.loot.providers.number.ConstantValue;
 import net.minecraft.world.level.storage.loot.providers.number.UniformGenerator;
@@ -68,9 +67,8 @@ public class ModBlockLootProvider extends BlockLootSubProvider {
             dropSelf(wood.sapling().get());
             add(wood.slab().get(), this::createSlabItemTable);
         }
-        add(ModBlocks.GREATWOOD.leaves().get(), block -> leaves(block, ModBlocks.GREATWOOD.sapling().get(),
-                1 / 44F, 1 / 40F, 1 / 36F, 1 / 28F));
-        add(ModBlocks.SILVERWOOD.leaves().get(), block -> createSilverwoodLeavesDrops(block, ModBlocks.SILVERWOOD.sapling().get()));
+        add(ModBlocks.GREATWOOD.leaves().get(), block -> leaves(block, ModBlocks.GREATWOOD.sapling().get(), 200));
+        add(ModBlocks.SILVERWOOD.leaves().get(), block -> leaves(block, ModBlocks.SILVERWOOD.sapling().get(), 250));
 
         dropSelf(ModBlocks.ARCANE_STONE.get());
         dropSelf(ModBlocks.OBSIDIAN_TILE.get());
@@ -176,7 +174,9 @@ public class ModBlockLootProvider extends BlockLootSubProvider {
                                 .when(LootItemBlockStatePropertyCondition.hasBlockStateProperties(block)
                                         .setProperties(StatePropertiesPredicate.Builder.properties()
                                                 .hasProperty(me.moonscenty.alchemia.block.ArcanePillarBlock.TOP, false)))))));
-        for (var stone : java.util.List.of(ModBlocks.ANCIENT_ROCK, ModBlocks.ANCIENT_TILE, ModBlocks.GLYPHED_STONE,
+        // original BlockEldritch 5 drops a knowledge fragment
+        dropOther(ModBlocks.GLYPHED_STONE.get(), ModItems.KNOWLEDGE_FRAGMENT.get());
+        for (var stone : java.util.List.of(ModBlocks.ANCIENT_ROCK, ModBlocks.ANCIENT_TILE,
                 ModBlocks.ANCIENT_STONE_NO_SPAWN,
                 ModBlocks.CRUSTED_STONE, ModBlocks.GLOWING_CRUSTED_STONE)) {
             dropSelf(stone.get());
@@ -220,25 +220,20 @@ public class ModBlockLootProvider extends BlockLootSubProvider {
 
     private LootTable.Builder createAmberOreDrops(Block block) {
         Holder<Enchantment> fortune = registries.lookupOrThrow(Registries.ENCHANTMENT).getOrThrow(Enchantments.FORTUNE);
+        // original: 1 + nextInt(fortune + 1)
         return createSilkTouchDispatchTable(block, applyExplosionDecay(block, LootItem.lootTableItem(ModItems.AMBER.get())
-                .apply(SetItemCountFunction.setCount(UniformGenerator.between(1, 2)))
-                .apply(ApplyBonusCount.addOreBonusCount(fortune))));
+                .apply(ApplyBonusCount.addUniformBonusCount(fortune))));
     }
 
-    private LootTable.Builder createSilverwoodLeavesDrops(Block leaves, Block sapling) {
-        Holder<Enchantment> fortune = registries.lookupOrThrow(Registries.ENCHANTMENT).getOrThrow(Enchantments.FORTUNE);
-        return leaves(leaves, sapling, 1 / 200F, 1 / 196F, 1 / 192F, 1 / 184F)
-                .withPool(LootPool.lootPool()
-                        .when(HAS_SHEARS.or(hasSilkTouch()).invert())
-                        .add(applyExplosionCondition(leaves, LootItem.lootTableItem(ModItems.QUICKSILVER_DROP.get()))
-                                .when(BonusLevelTableCondition.bonusLevelFlatChance(fortune, 1 / 300F, 1 / 270F, 1 / 240F, 1 / 180F))));
-    }
-
-    // original's leaves give no sticks
-    private LootTable.Builder leaves(Block leaves, Block sapling, float... chances) {
-        Holder<Enchantment> fortune = registries.lookupOrThrow(Registries.ENCHANTMENT).getOrThrow(Enchantments.FORTUNE);
-        return createSilkTouchOrShearsDispatchTable(leaves, applyExplosionCondition(leaves, LootItem.lootTableItem(sapling))
-                .when(BonusLevelTableCondition.bonusLevelFlatChance(fortune, chances)));
+    // original BlockMagicalLeaves: shears take the leaves; only leaves left to rot drop a sapling
+    private LootTable.Builder leaves(Block leaves, Block sapling, int oneIn) {
+        return createShearsDispatchTable(leaves, LootItem.lootTableItem(sapling)
+                .when(LootItemBlockStatePropertyCondition.hasBlockStateProperties(leaves)
+                        .setProperties(StatePropertiesPredicate.Builder.properties()
+                                .hasProperty(net.minecraft.world.level.block.LeavesBlock.DISTANCE, 7)
+                                .hasProperty(net.minecraft.world.level.block.LeavesBlock.PERSISTENT, false)))
+                .when(net.minecraft.world.level.storage.loot.predicates.LootItemRandomChanceCondition
+                        .randomChance(1.0F / oneIn)));
     }
 
     @Override

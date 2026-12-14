@@ -499,6 +499,7 @@ public final class LegacyAssets {
         }
         all.add(LegacyAsset.of("sounds/legacy/runicshieldeffect.ogg").four("sounds/runicShieldEffect.ogg"));
         all.add(LegacyAsset.of("textures/block/legacy/liquid_death.png").four("textures/blocks/fluiddeath.png"));
+        all.add(LegacyAsset.of("textures/block/legacy/purifying_fluid.png").four("textures/blocks/fluidpure.png"));
         all.add(LegacyAsset.of("textures/item/legacy/liquid_death_bucket.png").four("textures/items/bucket_death.png"));
         for (String sound : List.of("wind1", "wind2", "pump1", "pump2", "pump3", "evilportal")) {
             all.add(LegacyAsset.of("sounds/legacy/" + sound + ".ogg").four("sounds/" + sound + ".ogg"));

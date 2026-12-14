@@ -288,18 +288,11 @@ public class ModBlockStateProvider extends BlockStateProvider {
         simpleBlock(ModBlocks.WARDING_AURA.get(), models().getExistingFile(mcLoc("block/air")));
         simpleBlock(ModBlocks.SHOCK.get(), models().getExistingFile(mcLoc("block/air")));
         simpleBlock(ModBlocks.SAPPING.get(), models().getExistingFile(mcLoc("block/air")));
-        var barrier = models().withExistingParent("barrier_stone", mcLoc("block/farmland"))
-                .texture("dirt", modLoc("block/arcane_stone_bricks"))
-                .texture("top", modLoc("block/barrier_stone"))
-                .texture("particle", modLoc("block/barrier_stone"));
-        simpleBlock(ModBlocks.BARRIER_STONE.get(), barrier);
-        simpleBlockItem(ModBlocks.BARRIER_STONE.get(), barrier);
-        var travel = models().withExistingParent("travel_stone", mcLoc("block/farmland"))
-                .texture("dirt", modLoc("block/arcane_stone_bricks"))
-                .texture("top", modLoc("block/travel_stone"))
-                .texture("particle", modLoc("block/travel_stone"));
-        simpleBlock(ModBlocks.TRAVEL_STONE.get(), travel);
-        simpleBlockItem(ModBlocks.TRAVEL_STONE.get(), travel);
+        // original BlockCosmeticSolid 2 and 3: full blocks with the paving icon on every side
+        simpleBlockWithItem(ModBlocks.BARRIER_STONE.get(), models().cubeAll("barrier_stone",
+                modLoc("block/barrier_stone")));
+        simpleBlockWithItem(ModBlocks.TRAVEL_STONE.get(), models().cubeAll("travel_stone",
+                modLoc("block/travel_stone")));
     }
 
     private void essentiaSmelter() {
@@ -417,7 +410,7 @@ public class ModBlockStateProvider extends BlockStateProvider {
                 modLoc("block/legacy/spa_side"), modLoc("block/legacy/spa_side"))
                 .texture("particle", modLoc("block/legacy/spa_side")));
         simpleBlock(ModBlocks.PURIFYING_FLUID.get(), models().getBuilder("purifying_fluid")
-                .texture("particle", mcLoc("block/water_still")));
+                .texture("particle", modLoc("block/legacy/purifying_fluid")));
         simpleBlock(ModBlocks.LIQUID_DEATH.get(), models().getBuilder("liquid_death")
                 .texture("particle", modLoc("block/legacy/liquid_death")));
     }

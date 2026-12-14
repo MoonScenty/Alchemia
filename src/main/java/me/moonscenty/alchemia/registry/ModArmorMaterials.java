@@ -69,14 +69,15 @@ public final class ModArmorMaterials {
             MATERIALS.register("crimson_plate", () -> material("crimson_plate", stops(2, 6, 5, 2), 9,
                     () -> Ingredient.of(net.minecraft.world.item.Items.IRON_INGOT)));
     public static final DeferredHolder<ArmorMaterial, ArmorMaterial> CRIMSON_PRAETOR =
-            MATERIALS.register("crimson_praetor", () -> material("crimson_praetor", stops(3, 8, 6, 3), 20,
+            MATERIALS.register("crimson_praetor", () -> material("crimson_praetor", stops(3, 7, 6, 3), 25,
                     () -> Ingredient.of(net.minecraft.world.item.Items.IRON_INGOT)));
     public static final DeferredHolder<ArmorMaterial, ArmorMaterial> CRIMSON_BOOTS =
             MATERIALS.register("crimson_boots", () -> material("crimson_boots", stops(2, 6, 5, 2), 9,
                     () -> Ingredient.of(net.minecraft.world.item.Items.IRON_INGOT)));
 
     public static final int CRIMSON_LASTS = 15;
-    public static final int PRAETOR_LASTS = 45;
+    // original wears the fortress material
+    public static final int PRAETOR_LASTS = 40;
 
     public static final int CLOTH_LASTS = 25;
     public static final int VOID_ROBE_LASTS = 10;

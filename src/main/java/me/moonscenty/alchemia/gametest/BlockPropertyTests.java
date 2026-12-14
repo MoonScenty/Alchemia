@@ -28,13 +28,21 @@ public class BlockPropertyTests {
         check(helper, ModBlocks.RESEARCH_TABLE.get(), 2.5F, 2.5F);
         check(helper, ModBlocks.INFUSION_MATRIX.get(), 2.0F, 12.0F);
         check(helper, ModBlocks.BELLOWS.get(), 1.0F, 12.0F);
-        check(helper, ModBlocks.ARCANE_STONE.get(), 2.0F, 6.0F);
+        check(helper, ModBlocks.ARCANE_STONE.get(), 4.0F, 20.0F);
+        check(helper, ModBlocks.ARCANE_STONE_BRICKS.slab().get(), 2.0F, 6.0F);
+        check(helper, ModBlocks.THAUMIUM_BLOCK.get(), 4.0F, 20.0F);
+        check(helper, ModBlocks.TRAVEL_STONE.get(), 2.0F, 6.0F);
+        check(helper, ModBlocks.GLYPHED_STONE.get(), 2.0F, 30.0F);
+        check(helper, ModBlocks.ANCIENT_DOORWAY.get(), -1.0F, 3600000.0F);
+        check(helper, ModBlocks.GREATWOOD.log().get(), 2.5F, 2.5F);
+        check(helper, ModBlocks.GREATWOOD.planks().get(), 2.5F, 6.0F);
+        check(helper, ModBlocks.GREATWOOD.slab().get(), 2.0F, 3.0F);
         check(helper, ModBlocks.TAINT_SOIL.get(), 1.5F, 6.0F);
         check(helper, ModBlocks.TAINT_CRUST.get(), 1.75F, 6.0F);
         check(helper, ModBlocks.TAINT_FIBRE.get(), 1.0F, 3.0F);
         check(helper, ModBlocks.JAR.get(), 0.3F, 12.0F);
-        check(helper, ModBlocks.AMBER_ORE.get(), 1.25F, 3.0F);
-        check(helper, ModBlocks.CINNABAR_ORE.get(), 2.0F, 3.0F);
+        check(helper, ModBlocks.AMBER_ORE.get(), 1.5F, 3.0F);
+        check(helper, ModBlocks.CINNABAR_ORE.get(), 1.5F, 3.0F);
         check(helper, ModBlocks.NITOR.get(), 0.1F, 0.1F);
         check(helper, ModBlocks.FLESH_BLOCK.get(), 0.2F, 6.0F);
 

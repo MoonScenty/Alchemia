@@ -85,12 +85,16 @@ public class Alchemia {
                 terrablender.api.Regions.register(new me.moonscenty.alchemia.worldgen.TaintedLandRegion(taint));
             }
             FireBlock fire = (FireBlock) Blocks.FIRE;
+            // original: stairs and slabs never burn; every BlockCustomPlant spreads 60, burns 100
             for (WoodSet wood : ModBlocks.WOODS) {
                 fire.setFlammable(wood.log().get(), 5, 5);
                 fire.setFlammable(wood.planks().get(), 5, 20);
-                fire.setFlammable(wood.stairs().get(), 5, 20);
-                fire.setFlammable(wood.slab().get(), 5, 20);
                 fire.setFlammable(wood.leaves().get(), 30, 60);
+                fire.setFlammable(wood.sapling().get(), 60, 100);
+            }
+            for (var plant : java.util.List.of(ModBlocks.SHIMMERLEAF, ModBlocks.CINDERPEARL, ModBlocks.VISHROOM,
+                    ModBlocks.ETHEREAL_BLOOM)) {
+                fire.setFlammable(plant.get(), 60, 100);
             }
         });
     }

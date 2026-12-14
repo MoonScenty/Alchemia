@@ -19,24 +19,6 @@ public class EldritchPortalBlockEntity extends SyncedBlockEntity {
         super(ModBlockEntities.ELDRITCH_PORTAL.get(), pos, state);
     }
 
-    @Override
-    public void onLoad() {
-        super.onLoad();
-        if (level != null && level.isClientSide) {
-            me.moonscenty.alchemia.item.SinisterStoneItem.PORTALS.add(
-                    net.minecraft.core.GlobalPos.of(level.dimension(), worldPosition));
-        }
-    }
-
-    @Override
-    public void setRemoved() {
-        super.setRemoved();
-        if (level != null && level.isClientSide) {
-            me.moonscenty.alchemia.item.SinisterStoneItem.PORTALS.remove(
-                    net.minecraft.core.GlobalPos.of(level.dimension(), worldPosition));
-        }
-    }
-
     public boolean isOpen() {
         return open;
     }

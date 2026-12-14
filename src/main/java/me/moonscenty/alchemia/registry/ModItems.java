@@ -55,12 +55,12 @@ public class ModItems {
     public static final DeferredItem<Item> RAW_CINNABAR = ITEMS.registerSimpleItem("raw_cinnabar");
 
     public static final DeferredItem<Item> THAUMOMETER = ITEMS.register("thaumometer",
-            () -> new ThaumometerItem(new Item.Properties().stacksTo(1)));
+            () -> new ThaumometerItem(new Item.Properties().stacksTo(1).rarity(Rarity.UNCOMMON)));
 
     public static final DeferredItem<Item> SCRIBING_TOOLS = ITEMS.register("scribing_tools",
             () -> new Item(new Item.Properties().stacksTo(1).durability(100)));
     public static final DeferredItem<Item> RESEARCH_NOTES = ITEMS.register("research_notes",
-            () -> new ResearchNoteItem(new Item.Properties()));
+            () -> new ResearchNoteItem(new Item.Properties().rarity(Rarity.RARE)));
 
     public static final DeferredItem<Item> THAUMONOMICON = ITEMS.register("thaumonomicon",
             () -> new ThaumonomiconItem(new Item.Properties().stacksTo(1).rarity(Rarity.UNCOMMON)));
@@ -120,7 +120,7 @@ public class ModItems {
     public static final DeferredItem<Item> CINNABAR_CLUSTER = ITEMS.registerSimpleItem("cinnabar_cluster");
 
     public static final DeferredItem<Item> PRIMAL_CHARM = ITEMS.register("primal_charm",
-            () -> new me.moonscenty.alchemia.item.PrimalCharmItem(new Item.Properties().stacksTo(1).rarity(net.minecraft.world.item.Rarity.UNCOMMON)));
+            () -> new me.moonscenty.alchemia.item.PrimalCharmItem(new Item.Properties().stacksTo(1)));
     public static final DeferredItem<me.moonscenty.alchemia.item.ArcaneKeyItem> IRON_ARCANE_KEY = ITEMS.register(
             "iron_arcane_key", () -> new me.moonscenty.alchemia.item.ArcaneKeyItem(false,
                     new Item.Properties().rarity(net.minecraft.world.item.Rarity.UNCOMMON)));
@@ -202,11 +202,11 @@ public class ModItems {
             registerCrimson();
     public static final DeferredItem<me.moonscenty.alchemia.item.CrimsonBladeItem> CRIMSON_BLADE =
             ITEMS.register("crimson_blade", () -> new me.moonscenty.alchemia.item.CrimsonBladeItem(ModTiers.CRIMSON,
-                    new Item.Properties().rarity(net.minecraft.world.item.Rarity.EPIC).attributes(
+                    new Item.Properties().rarity(net.minecraft.world.item.Rarity.RARE).attributes(
                             SwordItem.createAttributes(ModTiers.CRIMSON, 4, -2.4F))));
     public static final DeferredItem<me.moonscenty.alchemia.item.CrimsonRitesItem> CRIMSON_RITES =
             ITEMS.register("crimson_rites", () -> new me.moonscenty.alchemia.item.CrimsonRitesItem(
-                    new Item.Properties().stacksTo(1).rarity(net.minecraft.world.item.Rarity.RARE)));
+                    new Item.Properties().stacksTo(1).rarity(net.minecraft.world.item.Rarity.UNCOMMON)));
     public static final DeferredItem<net.neoforged.neoforge.common.DeferredSpawnEggItem> CULTIST_KNIGHT_SPAWN_EGG =
             ITEMS.register("cultist_knight_spawn_egg", () -> new net.neoforged.neoforge.common.DeferredSpawnEggItem(
                     ModEntities.CULTIST_KNIGHT, 0x900608, 0x000080, new Item.Properties()));
@@ -226,7 +226,7 @@ public class ModItems {
                     true));
     public static final DeferredItem<me.moonscenty.alchemia.item.PrimordialPearlItem> PRIMORDIAL_PEARL =
             ITEMS.register("primordial_pearl", () -> new me.moonscenty.alchemia.item.PrimordialPearlItem(
-                    new Item.Properties().fireResistant()));
+                    new Item.Properties().stacksTo(1).rarity(Rarity.EPIC)));
     public static final DeferredItem<me.moonscenty.alchemia.item.LootBagItem> LOOT_BAG_COMMON = ITEMS.register(
             "loot_bag_common", () -> new me.moonscenty.alchemia.item.LootBagItem(new Item.Properties().stacksTo(16), 0));
     public static final DeferredItem<me.moonscenty.alchemia.item.LootBagItem> LOOT_BAG_UNCOMMON = ITEMS.register(
@@ -240,8 +240,7 @@ public class ModItems {
                     .rarity(net.minecraft.world.item.Rarity.RARE)));
     public static final DeferredItem<net.minecraft.world.item.BucketItem> LIQUID_DEATH_BUCKET = ITEMS.register(
             "liquid_death_bucket", () -> new net.minecraft.world.item.BucketItem(ModFluids.DEATH.get(),
-                    new Item.Properties().craftRemainder(net.minecraft.world.item.Items.BUCKET).stacksTo(1)
-                            .rarity(net.minecraft.world.item.Rarity.RARE)));
+                    new Item.Properties().craftRemainder(net.minecraft.world.item.Items.BUCKET).stacksTo(1)));
 
     public static final DeferredItem<me.moonscenty.alchemia.item.bauble.BaubleItem> MUNDANE_AMULET = bauble("mundane_amulet");
     public static final DeferredItem<me.moonscenty.alchemia.item.bauble.BaubleItem> MUNDANE_RING = bauble("mundane_ring");
@@ -333,8 +332,7 @@ public class ModItems {
             "bath_salts", () -> new me.moonscenty.alchemia.item.BathSaltsItem(new Item.Properties()));
     public static final DeferredItem<net.minecraft.world.item.BucketItem> PURIFYING_FLUID_BUCKET = ITEMS.register(
             "purifying_fluid_bucket", () -> new net.minecraft.world.item.BucketItem(ModFluids.PURIFYING.get(),
-                    new Item.Properties().craftRemainder(net.minecraft.world.item.Items.BUCKET).stacksTo(1)
-                            .rarity(net.minecraft.world.item.Rarity.RARE)));
+                    new Item.Properties().craftRemainder(net.minecraft.world.item.Items.BUCKET).stacksTo(1)));
 
     public static final DeferredItem<Item> ENCHANTED_FABRIC = ITEMS.registerSimpleItem("enchanted_fabric");
     public static final DeferredItem<AlumentumItem> ALUMENTUM =
@@ -498,20 +496,26 @@ public class ModItems {
             String metal = forging.getKey();
             Tier tier = forging.getValue();
             made.put(metal + "_pickaxe", ITEMS.register(metal + "_pickaxe",
-                    () -> new PickaxeItem(tier, new Item.Properties().attributes(
+                    () -> new PickaxeItem(tier, new Item.Properties().rarity(Rarity.UNCOMMON).attributes(
                             PickaxeItem.createAttributes(tier, 1.0F, -2.8F)))));
             made.put(metal + "_axe", ITEMS.register(metal + "_axe",
-                    () -> new AxeItem(tier, new Item.Properties().attributes(
+                    () -> new AxeItem(tier, new Item.Properties().rarity(Rarity.UNCOMMON).attributes(
                             AxeItem.createAttributes(tier, 6.0F, -3.1F)))));
             made.put(metal + "_shovel", ITEMS.register(metal + "_shovel",
-                    () -> new ShovelItem(tier, new Item.Properties().attributes(
+                    () -> new ShovelItem(tier, new Item.Properties().rarity(Rarity.UNCOMMON).attributes(
                             ShovelItem.createAttributes(tier, 1.5F, -3.0F)))));
             made.put(metal + "_sword", ITEMS.register(metal + "_sword",
-                    () -> new SwordItem(tier, new Item.Properties().attributes(
+                    () -> new SwordItem(tier, new Item.Properties().rarity(Rarity.UNCOMMON).attributes(
                             SwordItem.createAttributes(tier, 4, -2.4F)))));
             made.put(metal + "_hoe", ITEMS.register(metal + "_hoe",
-                    () -> new HoeItem(tier, new Item.Properties().attributes(
-                            HoeItem.createAttributes(tier, -tier.getAttackDamageBonus(), -1.0F)))));
+                    () -> new HoeItem(tier, new Item.Properties().rarity(Rarity.UNCOMMON).attributes(
+                            HoeItem.createAttributes(tier, -tier.getAttackDamageBonus(), -1.0F))) {
+                        // original hoes take enchantments poorly
+                        @Override
+                        public int getEnchantmentValue() {
+                            return 5;
+                        }
+                    }));
         }
         return Collections.unmodifiableMap(made);
     }

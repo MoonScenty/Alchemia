@@ -57,8 +57,7 @@ public class GrowthLampBlockEntity extends BlockEntity implements EssentiaHolder
             lamp.reserve = true;
             lamp.setChanged();
         }
-        boolean powered = level.hasNeighborSignal(pos);
-        boolean lit = lamp.charges > 0 && !powered;
+        boolean lit = lamp.charges > 0;
         if (lit != state.getValue(LampBlock.ENABLED)) {
             level.setBlock(pos, state.setValue(LampBlock.ENABLED, lit), Block.UPDATE_ALL);
         }

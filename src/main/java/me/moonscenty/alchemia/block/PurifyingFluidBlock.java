@@ -3,7 +3,6 @@ package me.moonscenty.alchemia.block;
 import me.moonscenty.alchemia.player.WarpData;
 import me.moonscenty.alchemia.player.effect.ModEffects;
 import net.minecraft.core.BlockPos;
-import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.util.RandomSource;
@@ -45,11 +44,10 @@ public class PurifyingFluidBlock extends LiquidBlock {
 
     @Override
     public void animateTick(BlockState state, Level level, BlockPos pos, RandomSource random) {
-        if (random.nextInt(10) == 0) {
-            level.addParticle(ParticleTypes.BUBBLE_POP, pos.getX() + random.nextDouble(),
-                    pos.getY() + 0.125 * (8 - state.getValue(LEVEL) % 8), pos.getZ() + random.nextDouble(), 0, 0, 0);
-        }
-        if (random.nextInt(50) == 0) {
+        // original: a white bubble every display tick, a lava pop one in 25
+        me.moonscenty.alchemia.client.BlockBubbles.faint(level, pos.getX() + random.nextDouble(),
+                pos.getY() + 0.125 * (8 - state.getValue(LEVEL) % 8), pos.getZ() + random.nextDouble(), 0xFFFFFF);
+        if (random.nextInt(25) == 0) {
             level.playLocalSound(pos.getX() + random.nextDouble(), pos.getY() + 1.0, pos.getZ() + random.nextDouble(),
                     SoundEvents.LAVA_POP, SoundSource.BLOCKS, 0.1F + random.nextFloat() * 0.1F,
                     0.9F + random.nextFloat() * 0.15F, false);

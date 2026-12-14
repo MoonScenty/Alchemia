@@ -31,8 +31,9 @@ public class LiquidDeathBlock extends LiquidBlock {
     @Override
     protected void entityInside(BlockState state, Level level, BlockPos pos, Entity entity) {
         if (!level.isClientSide && entity instanceof LivingEntity) {
+            // original: quanta 4, hurts by meta + 1
             int flowed = Math.min(state.getValue(LEVEL), 3);
-            entity.hurt(ModDamageTypes.dissolve(level), 4 - flowed + 1);
+            entity.hurt(ModDamageTypes.dissolve(level), 4 - flowed);
         }
     }
 
@@ -57,9 +58,7 @@ public class LiquidDeathBlock extends LiquidBlock {
 
     @Override
     public void animateTick(BlockState state, Level level, BlockPos pos, RandomSource random) {
-        if (random.nextInt(20) == 0) {
-            EldritchEffects.deathBubble(level, pos, state.getValue(LEVEL), random);
-        }
+        EldritchEffects.deathBubble(level, pos, state.getValue(LEVEL), random);
         if (random.nextInt(50) == 0) {
             level.playLocalSound(pos.getX() + random.nextFloat(), pos.getY() + 0.5, pos.getZ() + random.nextFloat(),
                     SoundEvents.LAVA_POP, SoundSource.BLOCKS, 0.1F + random.nextFloat() * 0.1F,

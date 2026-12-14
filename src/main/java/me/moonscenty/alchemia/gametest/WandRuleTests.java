@@ -21,7 +21,6 @@ import net.minecraft.core.Direction;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.world.InteractionHand;
-import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
@@ -150,9 +149,10 @@ public class WandRuleTests {
         helper.setBlock(at, ModBlocks.SHOCK.get());
         var pig = helper.spawnWithNoFreeWill(EntityType.PIG, at);
         float was = pig.getHealth();
+        pig.setDeltaMovement(1.0, 0.0, 1.0);
         helper.getBlockState(at).entityInside(helper.getLevel(), helper.absolutePos(at), pig);
         helper.assertTrue(pig.getHealth() < was, "it hurt");
-        helper.assertTrue(pig.hasEffect(MobEffects.MOVEMENT_SLOWDOWN), "and slowed");
+        helper.assertTrue(Math.abs(pig.getDeltaMovement().x - 0.8) < 1.0E-6, "and slowed by a fifth");
         helper.succeed();
     }
 }

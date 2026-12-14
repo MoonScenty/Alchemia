@@ -19,7 +19,12 @@ public class ModCreativeTabs {
             .withTabsBefore(CreativeModeTabs.SPAWN_EGGS)
             .icon(() -> ModItems.BALANCED_SHARD.get().getDefaultInstance())
             .displayItems((parameters, output) -> {
-                ModItems.ITEMS.getEntries().forEach(item -> output.accept(item.get()));
+                // original keeps these out of the creative list
+                java.util.Set<net.minecraft.world.item.Item> hidden = java.util.Set.of(
+                        ModBlocks.GLYPHED_STONE.get().asItem(), ModBlocks.ANCIENT_DOORWAY.get().asItem(),
+                        ModBlocks.ANCIENT_STONE_NO_SPAWN.get().asItem());
+                ModItems.ITEMS.getEntries().stream().map(item -> item.get()).filter(item -> !hidden.contains(item))
+                        .forEach(output::accept);
                 output.accept(WandItem.brimming(WandItem.of(ModWandParts.SILVERWOOD, ModWandParts.VOID)));
                 ModAspects.REGISTRY.holders().forEach(aspect -> {
                     output.accept(PhialItem.filled(ModItems.PHIAL.get().getDefaultInstance(), aspect));

@@ -49,11 +49,32 @@ public class SappingBlock extends Block {
 
     @Override
     protected void entityInside(BlockState state, Level level, BlockPos pos, Entity entity) {
-        if (!level.isClientSide && entity instanceof LivingEntity living && !(entity instanceof EldritchMob)
-                && !living.hasEffect(MobEffects.WITHER)) {
-            living.addEffect(new MobEffectInstance(MobEffects.WITHER, 40, 0, true, true));
-            living.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 40, 1, true, true));
-            living.addEffect(new MobEffectInstance(MobEffects.HUNGER, 40, 1, true, true));
+        // original: now and then a point of wither, a third off the sideways speed, hunger, weakness II
+        if (entity instanceof EldritchMob) {
+            return;
+        }
+        if (level.random.nextInt(100) == 0) {
+            entity.hurt(level.damageSources().wither(), 1.0F);
+        }
+        entity.setDeltaMovement(entity.getDeltaMovement().multiply(0.66, 1.0, 0.66));
+        if (entity instanceof net.minecraft.world.entity.player.Player player) {
+            player.causeFoodExhaustion(0.05F);
+        }
+        if (!level.isClientSide && entity instanceof LivingEntity living) {
+            living.addEffect(new MobEffectInstance(MobEffects.WEAKNESS, 100, 1, true, true));
+        }
+    }
+
+    @Override
+    public void animateTick(BlockState state, Level level, BlockPos pos, RandomSource random) {
+        float rise = random.nextFloat() * 0.33F;
+        me.moonscenty.alchemia.client.CrystalSparks.spark(level, pos.getX() + random.nextFloat(),
+                pos.getY() + 0.1515F + rise / 2.0F, pos.getZ() + random.nextFloat(), 0.33F + rise,
+                0.3F - random.nextFloat() * 0.1F, 0.0F, 0.5F + random.nextFloat() * 0.2F, 1.0F);
+        if (random.nextInt(50) == 0) {
+            level.playLocalSound(pos.getX(), pos.getY(), pos.getZ(), me.moonscenty.alchemia.registry.ModSounds.JACOBS
+                    .get(), net.minecraft.sounds.SoundSource.BLOCKS, 0.5F,
+                    1.0F + (random.nextFloat() - random.nextFloat()) * 0.2F, false);
         }
     }
 }

@@ -85,4 +85,13 @@ public class PrimordialPearlItem extends Item {
             }
         }
     }
+
+    @Override
+    public void appendHoverText(ItemStack stack, TooltipContext context, List<net.minecraft.network.chat.Component> lines,
+            net.minecraft.world.item.TooltipFlag flag) {
+        lines.add(net.minecraft.network.chat.Component.translatable("item.alchemia.primordial_pearl.text.0")
+                .withStyle(net.minecraft.ChatFormatting.DARK_PURPLE));
+        lines.add(net.minecraft.network.chat.Component.translatable("item.alchemia.primordial_pearl.text.1")
+                .withStyle(net.minecraft.ChatFormatting.DARK_PURPLE));
+    }
 }

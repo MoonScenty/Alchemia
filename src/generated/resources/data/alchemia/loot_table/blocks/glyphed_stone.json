@@ -11,7 +11,7 @@
       "entries": [
         {
           "type": "minecraft:item",
-          "name": "alchemia:glyphed_stone"
+          "name": "alchemia:knowledge_fragment"
         }
       ],
       "rolls": 1.0

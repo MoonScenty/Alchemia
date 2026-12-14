@@ -30,6 +30,23 @@ public final class CrystalSparks {
                 .size(scale, scale));
     }
 
+    // original FXSpark at a point, of a given size and colour
+    public static void spark(Level level, double x, double y, double z, float size, float r, float g, float b,
+            float alpha) {
+        if (!(level instanceof ClientLevel client)) {
+            return;
+        }
+        RandomSource random = level.random;
+        float scale = size * 10.0F;
+        Minecraft.getInstance().particleEngine.add(new GenericParticle(client, x, y, z, 0.0, 0.0, 0.0,
+                LegacySheet.SPARKS, 8)
+                .lasts(5 + random.nextInt(5))
+                .colour(r, g, b)
+                .opacity(alpha, alpha)
+                .cells(random.nextInt(3) * 8, 8, 1)
+                .size(scale, scale));
+    }
+
     // original UtilsFX.infusedStoneSparkle: FXSparkle in one of its colour types
     public static void sparkle(ClientLevel level, BlockPos pos, int type) {
         RandomSource random = level.random;
