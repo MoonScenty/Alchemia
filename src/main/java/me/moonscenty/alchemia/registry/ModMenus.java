@@ -2,7 +2,7 @@ package me.moonscenty.alchemia.registry;
 
 import me.moonscenty.alchemia.Alchemia;
 import me.moonscenty.alchemia.menu.ArcaneWorkbenchMenu;
-import me.moonscenty.alchemia.menu.EssentiaSmelterMenu;
+import me.moonscenty.alchemia.menu.AlchemicalFurnaceMenu;
 import me.moonscenty.alchemia.menu.FocusPouchMenu;
 import me.moonscenty.alchemia.menu.ResearchTableMenu;
 import net.minecraft.core.registries.Registries;
@@ -52,9 +52,9 @@ public class ModMenus {
             HARNESS = MENUS.register("hover_harness",
                     () -> IMenuTypeExtension.create(me.moonscenty.alchemia.menu.HarnessMenu::new));
 
-    public static final DeferredHolder<MenuType<?>, MenuType<EssentiaSmelterMenu>> ESSENTIA_SMELTER =
-            MENUS.register("essentia_smelter",
-                    () -> IMenuTypeExtension.create(EssentiaSmelterMenu::new));
+    public static final DeferredHolder<MenuType<?>, MenuType<AlchemicalFurnaceMenu>> ALCHEMICAL_FURNACE =
+            MENUS.register("alchemical_furnace",
+                    () -> IMenuTypeExtension.create(AlchemicalFurnaceMenu::new));
 
     public static final DeferredHolder<MenuType<?>, MenuType<FocusPouchMenu>> FOCUS_POUCH =
             MENUS.register("focus_pouch",

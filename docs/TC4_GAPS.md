@@ -59,7 +59,7 @@ TC4(1.7.10-4.2.3.5) 원본 코드와 우리 코드를 일곱 갈래로 나눠 �
 
 1~9번에서 남은 것(2026-12-15에 다시 묶음):
 
-12. **연금 장치**: Alchemical Furnace를 TC4대로(이름·id, 녹이기 100%, Alembic 간격·5칸, 네 옆면 그림·불꽃), Crucible(Nitor 열원, Bellows 가속, TC4에 없는 손 넣기·양동이·비 걷기, 상 없는 것 튕겨 내기), Arcane Alembic(안내 말·두드림, 막힌 면·지팡이 돌리기, 라벨 드롭), Essentia Mirror(내주기만, 불안정 없음, Reservoir·Mirror도 찾기), Warded Jar 액체 높이·라벨, Essentia Tube `pipe_*` 그림, Infernal Furnace Nozzle, Liquid Death 유한 유체.
+~~12. **연금 장치**: Alchemical Furnace를 TC4대로(이름·id, 녹이기 100%, Alembic 간격·5칸, 네 옆면 그림·불꽃), Crucible(Nitor 열원, Bellows 가속, TC4에 없는 손 넣기·양동이·비 걷기, 상 없는 것 튕겨 내기), Arcane Alembic(안내 말·두드림, 막힌 면·지팡이 돌리기, 라벨 드롭), Essentia Mirror(내주기만, 불안정 없음, Reservoir·Mirror도 찾기), Warded Jar 액체 높이·라벨, Essentia Tube `pipe_*` 그림, Infernal Furnace Nozzle, Liquid Death 유한 유체.~~ (2026-12-15 끝)
 13. **주입·마법 장치**: Runic Matrix·Infusion Pillar(값 25, 모서리 돌, 남는 기둥과 짝 부수기, 주입 중 폭발, 뒤틀림 사고 1~5, candles 태그), Ethereal Bloom TC4 동작, Node in a Jar 애니메이션·몸체, Lamp of Growth 대상 처리·입자, Brain in a Jar 경험치 쏟기, Arcane Bore Base 여섯 면, Arcane Spa 아랫면, Research Table 리본 색, Arcane Worktable 소리, 완드 조립 때 마개·막대 연구 확인.
 14. **아이템·엔티티 동작**: Wand 툴팁, Research Notes 툴팁, Phial·Ethereal Essence·Crystallized Essence 이름·툴팁, Eldritch Eye, Boots of the Traveller, Excavation Enlarge 비용, Primal 구슬 흔들림, Frost Shard, Orb of Primal Energy, Following Item 벽 뚫기, Magic Item·PermanentItem, Runic Shielding 충전·HUD, Runed Stone 아이템·상, Thaumonomicon Cheat Sheet, Eldritch Obelisk Placer, Thaumometer 끊기·`cameraticks`. 우리만 있는 `scan`·`poof` 소리와 ScanHintOverlay는 걷어낼지 먼저 묻는다.
 15. **월드 생성**: Mound, Eldritch Ring과 미로 연동, Key Room 수호자, Big Magic Tree 잎, Silverwood 묘목 나무·둘레 Vishroom, End 노드, Eldritch 바이옴 사전 갈래, Hilltop Stones·Totem·Wizard Tower·Banker Home 배치 제약, 월드 생성 설정. 우리만 있는 Passage Room은 걷어낼지 먼저 묻는다.
@@ -148,7 +148,7 @@ Air/Fire/Water/Earth/Order/Entropy Infused Stone, Crystal Cluster(6색), Mixed C
 #### 유체
 
 - ~~**Purifying Fluid**(blockFluidPure)~~ — 고침(2026-12-14): `fluidpure.png` 그림(색 곱 없음), 빛 10, 매 표시 틱 흰 거품(알파 0.25), 1/25 용암 소리. 옛 설명: 그림 다름 — TC4는 `fluidpure.png`(jar에 있음), 빛 10, 매 표시 틱 흰 FXBubble, 1/25 용암 소리(`BlockFluidPure.java:60-75`). 우리는 바닐라 물 그림에 색을 곱하고(`client/PurifyingFluidLook.java:10-11`, TC5 값 주석), 빛 5(`ModBlocks.java:282`), 1/10 `bubble_pop`, 1/50 소리 — 크기 작음 — 문서 기록 없음.
-- ~~**Liquid Death**(blockFluidDeath)~~ — 고침(2026-12-14): 피해 4−흐름(근원 4), 빛 8×(4−흐름)/4, 매 표시 틱 보라 FXSlimyBubble. 남은 것: 유한 유체(quanta 4)로 퍼지며 얇아지는 것은 아직 아니다(우리는 근원이 남는 흐르는 유체). 옛 설명: 동작 다름 — TC4는 유한 유체(quanta 4)로 퍼지면 얇아지고, 피해는 메타+1(최대 4), 빛 최대 8, 매 표시 틱 보라 FXSlimyBubble(`BlockFluidDeath.java:23-50`). 우리는 근원이 남는 흐르는 유체(`registry/ModFluids.java` death()), 근원에서 피해 5(`LiquidDeathBlock.java:35`), 빛 4(`ModBlocks.java:604`), 1/20 파티클 — 크기 중간 — 문서 기록 없음.
+- ~~**Liquid Death**(blockFluidDeath)~~ — 고침(2026-12-14): 피해 4−흐름(근원 4), 빛 8×(4−흐름)/4, 매 표시 틱 보라 FXSlimyBubble. 유한 유체도 고침(2026-12-15): `LiquidDeathFluid`가 넷 퀀타를 아래로 먼저, 옆으로 고르게 나누며 퍼지고 스스로 늘지 않는다. 피해는 퀀타, 빛은 2×퀀타. 옛 설명: 동작 다름 — TC4는 유한 유체(quanta 4)로 퍼지면 얇아지고, 피해는 메타+1(최대 4), 빛 최대 8, 매 표시 틱 보라 FXSlimyBubble(`BlockFluidDeath.java:23-50`). 우리는 근원이 남는 흐르는 유체(`registry/ModFluids.java` death()), 근원에서 피해 5(`LiquidDeathBlock.java:35`), 빛 4(`ModBlocks.java:604`), 1/20 파티클 — 크기 중간 — 문서 기록 없음.
 
 #### blockAiry (노드 아닌 것)
 
@@ -196,7 +196,7 @@ Advanced Alchemical Furnace(+nozzle), Alchemical Centrifuge, Essentia Reservoir,
 
 #### 에센시아·연금
 
-**Crucible**(TileCrucible, blockMetalDevice 0) — 동작 다름
+~~**Crucible**(TileCrucible, blockMetalDevice 0)~~ — 고침(2026-12-15): Nitor를 열원으로 보고, 옆의 Bellows 하나마다 가열이 2씩 빨라진다(방향 무관). 손 넣기·빈 양동이 비우기·비로 채우기를 뺐고, 상이 없는 물건은 `random.pop`과 함께 튕겨 낸다. 옛 설명: 동작 다름
 - 열원 태그에 Nitor가 없다. TC4는 용암·불·`blockAiry` 1을 열원으로 본다(TileCrucible.java:84). 우리 태그는 fire·soul_fire·lava·magma·campfire뿐이다(ModBlockTagsProvider.java:96).
 - Bellows가 가열을 빠르게 하지 않는다. TC4는 `heat += 1 + bellows*2`(:86)이고 우리는 늘 +1이다(CrucibleBlockEntity.java:139-149).
 - TC4에 없는 동작이 남아 있다: 손으로 넣기, 빈 양동이로 비우기, 비로 채우기(CrucibleBlock.java:135-153, 170-176). 상이 없는 물건을 `random.pop`과 함께 튕겨 내는 TC4 동작은 없다.
@@ -206,19 +206,19 @@ Advanced Alchemical Furnace(+nozzle), Alchemical Centrifuge, Essentia Reservoir,
 - 모델 `block/crucible`이 `withoutFour`에 있어(LegacyAssets.java:790) 몸체가 빠진 모델로 보인다. TC4는 BlockMetalDeviceRenderer가 `crucible1~6`으로 그린다. 물 높이는 TC4대로 그린다.
 - 크기 큼 — 문서 기록 있음(2단계 TC5 JSON 목록).
 
-**Arcane Alembic**(TileAlembic, blockMetalDevice 1) — 동작 다름
+~~**Arcane Alembic**(TileAlembic, blockMetalDevice 1)~~ — 고침(2026-12-15): 맨손으로 누르면 다섯 단계 말을 채팅에 내고 `alembicknock` 0.2를 낸다. 놓을 때 향한 면이 늘 막히고 라벨도 그 면에 붙으며, 지팡이로 친 옆면으로 돌린다. 부수면 라벨이 나온다. 비우는 소리도 `alembicknock`. 옛 설명: 동작 다름
 - 맨손으로 누르면 우리는 상 이름과 정확한 양을 액션바에 보인다(AlembicBlock.java:179). TC4는 다섯 단계의 막연한 말을 채팅에 내고 `alembicknock` 소리를 낸다(BlockMetalDevice.java:561-565).
 - TC4는 막힌 면이 기본 북쪽이고(TileAlembic.java:26) 지팡이로 돌린다. 우리는 라벨이 없으면 네 옆면이 다 열리고, 지팡이로 돌릴 수 없다.
 - 부술 때 라벨 아이템이 나오지 않는다(TC4 `breakBlock`은 떨군다). 비우는 소리도 다르다(우리 jar 0.4, TC4 alembicknock 0.2).
 - 크기 작음 — 문서 기록 없음.
 
-**Alchemical Furnace**(TileAlchemyFurnace, blockStoneDevice 0) — TC5 대체물
+~~**Alchemical Furnace**(TileAlchemyFurnace, blockStoneDevice 0)~~ — 고침(2026-12-15): id·클래스를 `alchemical_furnace`로 바꾸고 TC5 Tier를 뺐다. 녹인 상을 모두 남기고, 40틱(Alumentum 20틱)마다 위로 다섯 칸의 Alembic에 TC4 두 단계로 붓는다. Bellows는 여섯 면, 경도 3/15, 돌 소리, 빛 12, 바닥 칸에서 양동이만 꺼낸다. 옛 설명: TC5 대체물
 - 이름과 id가 TC5의 Essentia Smelter(`essentia_smelter`)다. TC4 이름은 Alchemical Furnace다.
 - 녹일 때 우리는 80%만 남기고, Taint는 그 값의 0.66배만 남긴다(EssentiaSmelterBlockEntity.java:51, 202). TC4 `smeltItem`은 모두 더한다. 쓰지 않는 TC5 Tier THAUMIUM/VOID도 남아 있다.
 - Alembic으로 올리는 간격은 TC4가 40틱, Alumentum이면 20틱이다(TileAlchemyFurnace.java:213). 우리는 Alumentum이면 32틱이다(:143). TC4는 위로 5칸까지 보고, 한 번에 그 상을 담은 Alembic마다 1씩 넣는다(:218, 238). 우리는 한 번에 1점이고 높이 제한이 없다(AlembicBlockEntity.java:157).
 - 크기 중간 — 문서 기록 없음(10D에 TC5 값을 원본 값으로 적었다).
 
-**Alchemical Furnace 외형**(blockStoneDevice 0) — 그림 다름
+~~**Alchemical Furnace 외형**(blockStoneDevice 0)~~ — 고침(2026-12-15): 방향이 없고 네 옆면이 `al_furnace_front_off/on`, 윗면은 담긴 것이 있으면 `top_filled`, 아랫면은 `al_furnace_side`다. 불꽃·연기는 네 면에서 나오고 crackle 소리를 뺐다. 옛 설명: 그림 다름
 - 우리는 앞면이 하나인 orientable JSON이다. 아랫면은 바닐라 `furnace_top`이고 `top_filled`가 없다. TC4는 방향이 없다. 네 옆면 모두 `al_furnace_front_off/on`, 윗면은 vis가 있으면 `top_filled`, 아랫면은 `al_furnace_side`다(BlockStoneDevice.java:153-176).
 - 불꽃·연기가 TC4는 네 면, 우리는 앞면에서만 나온다. TC4에 없는 crackle 소리가 있다(EssentiaSmelterBlock.java:133-150).
 - 크기 작음 — 문서 기록 없음.
@@ -228,7 +228,7 @@ Advanced Alchemical Furnace(+nozzle), Alchemical Centrifuge, Essentia Reservoir,
 - 우리는 받는 쪽이 10틱마다 96칸을 훑어 1점을 바로 끌어온다(TubeBlockEntity.java:7-8). 그래서 라벨 단지 64 대 32 우선순위, venting, Buffer·Bellows 값, Restricted 동작이 TC4와 다르다.
 - 크기 큼 — 문서 기록 있음(PORTING_PLAN 326, 338, 1173, 1216).
 
-**Essentia Tube 계열 외형**(blockTube 0~6) — 그림 다름
+~~**Essentia Tube 계열 외형**(blockTube 0~6)~~ — 고침(2026-12-15): 묶음 8에서 `pipe_*` 상자로 그리게 됐다. 옛 설명: 그림 다름
 - ~~관이 보이지 않는다. `LegacyTubeModel`이 쓰는 `models/legacy/tube.obj`는 TC4 jar에 없는 TC5 파일이다. 그림 `block/legacy/tube`와 아이템 아이콘 여섯도 `withoutFour`에 있다(LegacyAssets.java:783-787).~~ 고침(2026-12-14): TC4 `BlockTubeRenderer`대로 축마다 2/16 상자와 가운데 상자(`pipe_1~3`·`pipe_filter`·`_core`·`pipe_buffer`·`pipe_restrict`)로 그리고, Jar·Alembic·Arcane Bore 쪽은 6/16 더 뻗는다. 아이템도 `renderInventoryBlock` 모양이다. Oneway·Buffer 표시기 차이는 묶음 8에 남았다.
 - TC4는 BlockTubeRenderer가 jar에 있는 `pipe_*` 그림 아홉 장으로 상자를 그린다(BlockTube.java:67-75).
 - 크기 큼 — 문서 기록 있음(2단계 "관 메시").
@@ -245,7 +245,7 @@ Advanced Alchemical Furnace(+nozzle), Alchemical Centrifuge, Essentia Reservoir,
 - 조인 면 표시(TC4 TileTubeBufferRenderer)가 없다. 동작 차이는 관 계열 항목에 넣었다.
 - 크기 작음 — 문서 기록 있음(PORTING_PLAN 1173).
 
-**Warded Jar / Void Jar**(TileJarFillable·TileJarFillableVoid, blockJar 0/3) — 그림 다름
+~~**Warded Jar / Void Jar**(TileJarFillable·TileJarFillableVoid, blockJar 0/3)~~ — 고침(2026-12-15): 액체를 `JarRenderer`가 양/64×0.625 높이로 연속해서 그리고(빛 12 이상), 라벨은 `models/label.png` 위에 상 아이콘을 ±2° 기울여 그린다. 블록 상태 FILL·LABELLED를 뺐다. 옛 설명: 그림 다름
 - ~~유리 몸체가 그려지지 않는다.~~ 고침(2026-12-14): 몸체(3~13, 높이 12)와 뚜껑(5~11, 12~14)을 `jar_side/top/bottom`으로, Void Jar는 `_void`로 그린다. 옛 설명: `models/block/jar/jar.json`은 `elements`가 비어 있어 액체와 라벨만 그린다. TC5 몸체 덧씌우기는 438c677에서 빠졌고 `withoutFour`에도 적혀 있지 않다. 아이템, Node in a Jar, Brain in a Jar도 같은 모델을 쓴다(ModBlockStateProvider.java:426-427). TC4는 BlockJarRenderer가 `jar_side/top/bottom`(void는 `_void`)로 몸체와 뚜껑을 그린다.
 - 액체 높이는 우리가 4단계 블록 상태다. TC4는 양/64×0.625로 연속이다(TileJarRenderer.java:110). 라벨도 우리는 아이템 그림을 칠하고, TC4는 `models/label.png` 위에 상 아이콘을 그린다(:65-82).
 - 크기 큼 — 문서 기록 없음.
@@ -259,7 +259,7 @@ Advanced Alchemical Furnace(+nozzle), Alchemical Centrifuge, Essentia Reservoir,
 - 내보낼 때 입자가 CLOUD다(CrystallizerBlockEntity.java:103). TC4는 FXVent다(TileEssentiaCrystalizer.java:294). 동작은 같다.
 - 크기 작음 — 문서 기록 없음.
 
-**Essentia Mirror**(TileMirrorEssentia, blockMirror 6~11) — 동작 다름
+~~**Essentia Mirror**(TileMirrorEssentia, blockMirror 6~11)~~ — 고침(2026-12-15): 내주기만 하고(받기 없음), 불안정이 쌓이지 않는다. 건너편에서 단지와 Essentia Reservoir를 찾는다(TC4 `ignoreMirror`라 다른 거울은 보지 않는다). 옛 설명: 동작 다름
 - TC4는 내주기만 한다(`doesContainerAccept` false). 우리는 건너편 단지에 넣기도 한다(MirrorBlockEntity.java:286-300).
 - 우리는 한 점마다 불안정을 쌓고 Order 비스로 가라앉힌다(:139-148, 279, 296). TC4 TileMirrorEssentia에는 불안정이 없다. 이것은 TC5 동작이다.
 - 우리는 건너편에서 단지만 찾는다(:251). TC4 `EssentiaHandler`는 단지, Essentia Reservoir, 다른 Essentia Mirror를 모두 찾는다.
@@ -334,7 +334,7 @@ Advanced Alchemical Furnace(+nozzle), Alchemical Centrifuge, Essentia Reservoir,
 - ~~우리는 한 번 구울 때마다 1씩 줄인다(InfernalFurnaceBlockEntity.java:80-92). 그래서 5센티비스로 다섯 번을 빠르게 굽고, 비스가 수십 배 적게 든다.~~ 고침(2026-12-14): 굽는 틱마다 줄이고 0이면 다시 끈다.
 - 크기 중간 — 문서 기록 없음(1478의 "한 점이 한 번 빠르게"는 우리 식을 적은 것이다).
 
-**Infernal Furnace Nozzle**(TileArcaneFurnaceNozzle, blockArcaneFurnace 2·4·5·6·8) — 없음
+~~**Infernal Furnace Nozzle**(TileArcaneFurnaceNozzle, blockArcaneFurnace 2·4·5·6·8)~~ — 고침(2026-12-15): 껍데기 칸 2·4·5·6·8이 `FurnaceNozzleBlockEntity`를 갖고, 심장에 닿은 칸이 관으로 Ignis를 5틱마다 1씩 받아 speedyTime +600(60 미만일 때, 흡입 128은 40 미만일 때). 옛 설명: 없음
 - TC4는 껍데기의 변 가운데 칸과 바닥 가운데 칸이 노즐이 된다(BlockArcaneFurnace.java:361-367). 관으로 Ignis 에센시아 1을 받을 때마다 speedyTime +600이다(TileArcaneFurnaceNozzle.java:19-37). 우리 FurnaceShellBlock에는 블록 엔티티도 에센시아 입구도 없다.
 - 크기 중간 — 문서 기록 없음.
 

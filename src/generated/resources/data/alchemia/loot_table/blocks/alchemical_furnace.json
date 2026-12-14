@@ -11,11 +11,11 @@
       "entries": [
         {
           "type": "minecraft:item",
-          "name": "alchemia:essentia_smelter"
+          "name": "alchemia:alchemical_furnace"
         }
       ],
       "rolls": 1.0
     }
   ],
-  "random_sequence": "alchemia:blocks/essentia_smelter"
+  "random_sequence": "alchemia:blocks/alchemical_furnace"
 }

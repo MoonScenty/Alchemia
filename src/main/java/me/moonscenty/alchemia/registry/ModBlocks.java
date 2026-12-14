@@ -22,7 +22,7 @@ import me.moonscenty.alchemia.block.CrucibleBlock;
 import me.moonscenty.alchemia.block.JarBlock;
 import me.moonscenty.alchemia.item.JarBlockItem;
 import me.moonscenty.alchemia.block.TubeBlock;
-import me.moonscenty.alchemia.block.EssentiaSmelterBlock;
+import me.moonscenty.alchemia.block.AlchemicalFurnaceBlock;
 import me.moonscenty.alchemia.block.InfusionMatrixBlock;
 import me.moonscenty.alchemia.block.CrystalBlock;
 import me.moonscenty.alchemia.block.CrystalType;
@@ -96,8 +96,8 @@ public class ModBlocks {
                     .sound(SoundType.METAL)
                     .noOcclusion()));
 
-    public static final DeferredBlock<EssentiaSmelterBlock> ESSENTIA_SMELTER = register("essentia_smelter",
-            () -> new EssentiaSmelterBlock(smelter(MapColor.STONE), EssentiaSmelterBlock.Tier.BASIC));
+    public static final DeferredBlock<AlchemicalFurnaceBlock> ALCHEMICAL_FURNACE = register("alchemical_furnace",
+            () -> new AlchemicalFurnaceBlock(smelter(MapColor.STONE)));
     public static final DeferredBlock<me.moonscenty.alchemia.block.InfernalFurnaceBlock> INFERNAL_FURNACE =
             registerBlockOnly("infernal_furnace", () -> new me.moonscenty.alchemia.block.InfernalFurnaceBlock(
                     BlockBehaviour.Properties.of().mapColor(MapColor.FIRE).strength(10.0F, 500.0F)
@@ -290,9 +290,9 @@ public class ModBlocks {
     private static BlockBehaviour.Properties smelter(MapColor colour) {
         return BlockBehaviour.Properties.ofFullCopy(Blocks.FURNACE)
                 .mapColor(colour)
-                .strength(2.0F, 12.0F)
-                .sound(SoundType.METAL)
-                .lightLevel(state -> state.getValue(EssentiaSmelterBlock.LIT) ? 13 : 0);
+                .strength(3.0F, 15.0F)
+                .sound(SoundType.STONE)
+                .lightLevel(state -> state.getValue(AlchemicalFurnaceBlock.LIT) ? 12 : 0);
     }
 
     private static BlockBehaviour.Properties mirror() {
@@ -627,8 +627,8 @@ public class ModBlocks {
             () -> new me.moonscenty.alchemia.block.eldritch.CrabSpawnerBlock(eldritch().strength(25.0F, 1200.0F)));
     public static final DeferredBlock<me.moonscenty.alchemia.block.eldritch.LiquidDeathBlock> LIQUID_DEATH = registerBlockOnly("liquid_death",
             () -> new me.moonscenty.alchemia.block.eldritch.LiquidDeathBlock(ModFluids.DEATH.get(), BlockBehaviour.Properties.ofFullCopy(Blocks.LAVA)
-                    .mapColor(MapColor.COLOR_PURPLE).lightLevel(state ->
-                            8 * (4 - Math.min(state.getValue(net.minecraft.world.level.block.LiquidBlock.LEVEL), 3)) / 4)));
+                    .mapColor(MapColor.COLOR_PURPLE).lightLevel(state -> 2 * me.moonscenty.alchemia.block.eldritch.LiquidDeathFluid
+                            .atLevel(state.getValue(net.minecraft.world.level.block.LiquidBlock.LEVEL)))));
     public static final DeferredBlock<me.moonscenty.alchemia.block.BannerBlock> BANNER = registerBlockOnly("banner",
             () -> new me.moonscenty.alchemia.block.BannerBlock(BlockBehaviour.Properties.of()
                     .mapColor(MapColor.WOOD).strength(1.0F).sound(SoundType.WOOD).noCollission().noOcclusion()

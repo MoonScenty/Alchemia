@@ -8,8 +8,8 @@ import com.mojang.blaze3d.systems.RenderSystem;
 import me.moonscenty.alchemia.Alchemia;
 import me.moonscenty.alchemia.aspect.Aspect;
 import me.moonscenty.alchemia.aspect.AspectList;
-import me.moonscenty.alchemia.block.entity.EssentiaSmelterBlockEntity;
-import me.moonscenty.alchemia.menu.EssentiaSmelterMenu;
+import me.moonscenty.alchemia.block.entity.AlchemicalFurnaceBlockEntity;
+import me.moonscenty.alchemia.menu.AlchemicalFurnaceMenu;
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
@@ -18,8 +18,8 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.player.Inventory;
 
-public class EssentiaSmelterScreen extends AbstractContainerScreen<EssentiaSmelterMenu> {
-    private static final ResourceLocation PANEL = Alchemia.id("textures/gui/essentia_smelter.png");
+public class AlchemicalFurnaceScreen extends AbstractContainerScreen<AlchemicalFurnaceMenu> {
+    private static final ResourceLocation PANEL = Alchemia.id("textures/gui/alchemical_furnace.png");
     private static final int SHEET = 256;
     private static final int PANEL_W = 176;
     private static final int PANEL_H = 166;
@@ -47,7 +47,7 @@ public class EssentiaSmelterScreen extends AbstractContainerScreen<EssentiaSmelt
     private static final int COOKED_H = 46;
     private static final int COOKED_FROM_X = 216;
 
-    public EssentiaSmelterScreen(EssentiaSmelterMenu menu, Inventory inventory, Component title) {
+    public AlchemicalFurnaceScreen(AlchemicalFurnaceMenu menu, Inventory inventory, Component title) {
         super(menu, inventory, title);
         imageWidth = PANEL_W;
         imageHeight = PANEL_H;
@@ -95,7 +95,7 @@ public class EssentiaSmelterScreen extends AbstractContainerScreen<EssentiaSmelt
         AspectList dissolved = menu.dissolved(minecraft.level);
         List<Component> lines = new ArrayList<>();
         lines.add(Component.translatable("gui.alchemia.essentia_held",
-                menu.held(), EssentiaSmelterBlockEntity.CAPACITY));
+                menu.held(), AlchemicalFurnaceBlockEntity.CAPACITY));
         for (Holder<Aspect> aspect : dissolved.sortedByAmount()) {
             lines.add(Component.literal(dissolved.get(aspect) + "  ")
                     .append(aspect.value().displayName())

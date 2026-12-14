@@ -385,7 +385,7 @@ public final class LegacyAssets {
                 "pipe_restrict", "pipe_oneway")) {
             all.add(block("legacy/" + pipe, pipe));
         }
-        all.add(block("smelter_front", "al_furnace_front_off"));
+        all.add(block("alchemical_furnace_front", "al_furnace_front_off"));
         for (String device : List.of("crucible1", "crucible2", "crucible3", "crucible4", "crucible5", "crucible6",
                 "lamp_side", "lamp_top", "lamp_grow_side", "lamp_grow_top", "lamp_grow_side_off",
                 "lamp_grow_top_off", "lamp_fert_side", "lamp_fert_top", "lamp_fert_side_off", "lamp_fert_top_off",
@@ -401,10 +401,11 @@ public final class LegacyAssets {
         for (String lifter : List.of("liftertop", "lifterside", "arcaneearbottom")) {
             all.add(block("legacy/" + lifter, lifter));
         }
-        all.add(block("smelter_front_on", "al_furnace_front_on"));
-        all.add(block("smelter_side", "al_furnace_side"));
-        all.add(block("smelter_top", "al_furnace_top"));
-        all.add(LegacyAsset.of("textures/gui/essentia_smelter.png").four("textures/gui/gui_alchemyfurnace.png"));
+        all.add(block("alchemical_furnace_front_on", "al_furnace_front_on"));
+        all.add(block("alchemical_furnace_side", "al_furnace_side"));
+        all.add(block("alchemical_furnace_top", "al_furnace_top"));
+        all.add(block("alchemical_furnace_top_filled", "al_furnace_top_filled"));
+        all.add(LegacyAsset.of("textures/gui/alchemical_furnace.png").four("textures/gui/gui_alchemyfurnace.png"));
         all.add(LegacyAsset.of("textures/block/nitor.png").four("textures/items/nitor.png"));
         all.add(LegacyAsset.of("textures/particle/mote.png").four("textures/misc/particles.png")
                 .cropped(0, 224, 32, 32));

@@ -4,14 +4,15 @@ import me.moonscenty.alchemia.Alchemia;
 import me.moonscenty.alchemia.aspect.AspectList;
 import me.moonscenty.alchemia.block.JarBlock;
 import me.moonscenty.alchemia.block.LootBlock;
+import me.moonscenty.alchemia.block.AlembicBlock;
 import me.moonscenty.alchemia.block.entity.AlembicBlockEntity;
 import me.moonscenty.alchemia.block.entity.ArcanePedestalBlockEntity;
 import me.moonscenty.alchemia.block.entity.CrucibleBlockEntity;
-import me.moonscenty.alchemia.block.entity.EssentiaSmelterBlockEntity;
+import me.moonscenty.alchemia.block.entity.AlchemicalFurnaceBlockEntity;
 import me.moonscenty.alchemia.block.entity.JarBlockEntity;
 import me.moonscenty.alchemia.item.WandItem;
 import me.moonscenty.alchemia.menu.ArcaneWorkbenchMenu;
-import me.moonscenty.alchemia.menu.EssentiaSmelterMenu;
+import me.moonscenty.alchemia.menu.AlchemicalFurnaceMenu;
 import me.moonscenty.alchemia.player.ModAttachments;
 import me.moonscenty.alchemia.player.PlayerKnowledge;
 import me.moonscenty.alchemia.registry.ModAspects;
@@ -100,8 +101,9 @@ public class DeviceRulesTests {
         // original TileAlembicRenderer: a plain tube stretches to it instead
         helper.assertFalse(alembic.feeds(Direction.NORTH), "a plain tube gets none");
 
-        alembic.label(ModAspects.FIRE, Direction.SOUTH);
-        helper.assertFalse(alembic.feeds(Direction.SOUTH), "nothing draws through the label");
+        helper.assertValueEqual(alembic.labelFace(), Direction.NORTH, "one side is always closed");
+        helper.setBlock(WHERE, helper.getBlockState(WHERE).setValue(AlembicBlock.FACING, Direction.EAST));
+        helper.assertFalse(alembic.feeds(Direction.EAST), "and nothing draws through the closed side");
         helper.succeed();
     }
 
@@ -136,13 +138,13 @@ public class DeviceRulesTests {
     public static void thePotOnlyMakesWhatYouKnow(GameTestHelper helper) {
         AspectList entropy = AspectList.of(ModAspects.ENTROPY, 1);
         Player novice = helper.makeMockPlayer(GameType.SURVIVAL);
-        hot(helper, entropy).putByHand(new ItemStack(Items.BONE), novice);
+        hot(helper, entropy).throwIn(new ItemStack(Items.BONE), novice);
         helper.assertItemEntityNotPresent(Items.BONE_MEAL, WHERE, 3.0);
 
         Player player = helper.makeMockPlayer(GameType.SURVIVAL);
         player.setData(ModAttachments.KNOWLEDGE,
                 PlayerKnowledge.of(player).withResearch(Alchemia.id("entropic_processing")));
-        hot(helper, entropy).putByHand(new ItemStack(Items.BONE), player);
+        hot(helper, entropy).throwIn(new ItemStack(Items.BONE), player);
         helper.assertItemEntityPresent(Items.BONE_MEAL, WHERE, 3.0);
         helper.succeed();
     }
@@ -196,7 +198,8 @@ public class DeviceRulesTests {
         AlembicBlockEntity alembic = alembic(helper, 4);
         helper.assertFalse(alembic.canInputFrom(Direction.NORTH), "no tube fills it");
         helper.assertFalse(alembic.connectable(Direction.DOWN), "nothing reaches it from below");
-        helper.assertTrue(alembic.canOutputTo(Direction.NORTH), "the sides are open");
+        helper.assertFalse(alembic.canOutputTo(Direction.NORTH), "the closed side gives nothing");
+        helper.assertTrue(alembic.canOutputTo(Direction.EAST), "the other sides are open");
         helper.assertValueEqual(signal(helper), 1 + 4 * 14 / 32, "a comparator reads it");
         helper.succeed();
     }
@@ -210,12 +213,10 @@ public class DeviceRulesTests {
         BlockState state = helper.getBlockState(WHERE);
 
         state.useItemOn(label, helper.getLevel(), player, InteractionHand.MAIN_HAND, face(helper, Direction.UP));
-        helper.assertTrue(alembic.filter().isEmpty(), "only the sides take a label");
-        state.useItemOn(label, helper.getLevel(), player, InteractionHand.MAIN_HAND, face(helper, Direction.EAST));
-        helper.assertTrue(alembic.filter().isPresent(), "a side does");
+        helper.assertTrue(alembic.filter().isPresent(), "the label goes on whatever face is struck");
         helper.assertFalse(alembic.wants(ModAspects.WATER), "it refuses anything else");
         helper.assertTrue(alembic.wants(ModAspects.FIRE), "and takes what it says");
-        helper.assertFalse(alembic.connectable(Direction.EAST), "the labelled side is closed");
+        helper.assertFalse(alembic.connectable(alembic.labelFace()), "the labelled side is closed");
 
         player.setItemInHand(InteractionHand.MAIN_HAND, ItemStack.EMPTY);
         player.setShiftKeyDown(true);
@@ -284,11 +285,11 @@ public class DeviceRulesTests {
     public static void shiftClickSendsFuelToTheFuelSlot(GameTestHelper helper) {
         Player player = helper.makeMockPlayer(GameType.SURVIVAL);
         SimpleContainer smelter = new SimpleContainer(2);
-        EssentiaSmelterMenu menu = new EssentiaSmelterMenu(0, player.getInventory(), smelter,
-                new SimpleContainerData(EssentiaSmelterBlockEntity.READINGS), ContainerLevelAccess.NULL, BlockPos.ZERO);
+        AlchemicalFurnaceMenu menu = new AlchemicalFurnaceMenu(0, player.getInventory(), smelter,
+                new SimpleContainerData(AlchemicalFurnaceBlockEntity.READINGS), ContainerLevelAccess.NULL, BlockPos.ZERO);
         player.getInventory().setItem(9, new ItemStack(Items.COAL, 4));
         menu.quickMoveStack(player, 2);
-        helper.assertTrue(smelter.getItem(EssentiaSmelterBlockEntity.SLOT_FUEL).is(Items.COAL), "coal burns");
+        helper.assertTrue(smelter.getItem(AlchemicalFurnaceBlockEntity.SLOT_FUEL).is(Items.COAL), "coal burns");
         helper.succeed();
     }
 

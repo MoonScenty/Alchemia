@@ -248,7 +248,8 @@ public class MirrorBlockEntity extends SyncedBlockEntity implements EssentiaHold
         Direction out = partner.facing();
         List<EssentiaHolder> found = new ArrayList<>();
         for (BlockEntity near : EssentiaReach.holders(partner.getLevel(), origin, REACHES * 2)) {
-            if (near instanceof JarBlockEntity
+            // original EssentiaHandler: jars and reservoirs, never another mirror
+            if ((near instanceof JarBlockEntity || near instanceof EssentiaReservoirBlockEntity)
                     && inFront(origin, out, near.getBlockPos(), REACHES)) {
                 found.add((EssentiaHolder) near);
             }
@@ -276,25 +277,6 @@ public class MirrorBlockEntity extends SyncedBlockEntity implements EssentiaHold
                 if (partner != null && holder instanceof BlockEntity jar && jar.getLevel() instanceof ServerLevel there) {
                     EssentiaReach.thread(there, jar.getBlockPos(), partner.getBlockPos(), aspect.value().color());
                 }
-                instability++;
-                setChanged();
-                return true;
-            }
-        }
-        return false;
-    }
-
-    @Override
-    public boolean wants(Holder<Aspect> aspect) {
-        return beyond().stream().anyMatch(holder -> holder.wants(aspect));
-    }
-
-    @Override
-    public boolean accept(Holder<Aspect> aspect) {
-        for (EssentiaHolder holder : beyond()) {
-            if (holder.wants(aspect) && holder.accept(aspect)) {
-                instability++;
-                setChanged();
                 return true;
             }
         }

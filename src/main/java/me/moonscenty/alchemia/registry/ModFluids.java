@@ -46,9 +46,11 @@ public final class ModFluids {
                     .sound(SoundActions.BUCKET_FILL, SoundEvents.BUCKET_FILL_LAVA)
                     .sound(SoundActions.BUCKET_EMPTY, SoundEvents.BUCKET_EMPTY_LAVA)));
     public static final DeferredHolder<Fluid, BaseFlowingFluid.Source> DEATH =
-            FLUIDS.register("liquid_death", () -> new BaseFlowingFluid.Source(death()));
+            FLUIDS.register("liquid_death",
+                    () -> new me.moonscenty.alchemia.block.eldritch.LiquidDeathFluid.Source(death()));
     public static final DeferredHolder<Fluid, BaseFlowingFluid.Flowing> FLOWING_DEATH =
-            FLUIDS.register("flowing_liquid_death", () -> new BaseFlowingFluid.Flowing(death()));
+            FLUIDS.register("flowing_liquid_death",
+                    () -> new me.moonscenty.alchemia.block.eldritch.LiquidDeathFluid.Flowing(death()));
 
     private static BaseFlowingFluid.Properties death() {
         return new BaseFlowingFluid.Properties(DEATH_TYPE, DEATH, FLOWING_DEATH)

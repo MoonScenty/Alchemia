@@ -1,0 +1,12 @@
+{
+  "parent": "minecraft:block/cube",
+  "textures": {
+    "down": "alchemia:block/alchemical_furnace_side",
+    "east": "alchemia:block/alchemical_furnace_front",
+    "north": "alchemia:block/alchemical_furnace_front",
+    "particle": "alchemia:block/alchemical_furnace_side",
+    "south": "alchemia:block/alchemical_furnace_front",
+    "up": "alchemia:block/alchemical_furnace_top_filled",
+    "west": "alchemia:block/alchemical_furnace_front"
+  }
+}

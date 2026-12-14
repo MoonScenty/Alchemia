@@ -129,8 +129,8 @@ public class CrucibleTests {
 
         Player maker = helper.makeMockPlayer(GameType.SURVIVAL);
         maker.setData(ModAttachments.KNOWLEDGE, PlayerKnowledge.of(maker).withResearch(Alchemia.id("tallow")));
-        helper.assertTrue(crucible.putByHand(new ItemStack(Items.BLAZE_ROD), maker), "a blaze rod goes in by hand");
-        helper.assertTrue(crucible.putByHand(new ItemStack(Items.ROTTEN_FLESH), maker), "and so does the flesh");
+        helper.assertTrue(crucible.throwIn(new ItemStack(Items.BLAZE_ROD), maker), "a blaze rod goes in by hand");
+        helper.assertTrue(crucible.throwIn(new ItemStack(Items.ROTTEN_FLESH), maker), "and so does the flesh");
         helper.assertValueEqual(crucible.water(), 0, "the work drank what water there was");
 
         helper.runAfterDelay(60, () -> {

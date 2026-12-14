@@ -20,6 +20,7 @@ import net.minecraft.core.Holder;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.entity.player.Player;
@@ -91,15 +92,6 @@ public class CrucibleBlockEntity extends SyncedBlockEntity {
         return taken;
     }
 
-    public void drain() {
-        if (level != null && !level.isClientSide && !dissolved.isEmpty()) {
-            level.blockEvent(worldPosition, getBlockState().getBlock(), BOIL_UP, 5);
-        }
-        spillAll();
-        water = 0;
-        changed();
-    }
-
     @Override
     public boolean triggerEvent(int id, int data) {
         if (id == FORMED) {
@@ -139,13 +131,26 @@ public class CrucibleBlockEntity extends SyncedBlockEntity {
     private void warm(ServerLevel level, BlockPos pos) {
         int before = heat;
         if (water > 0 && CrucibleBlock.heated(level, pos)) {
-            heat = Math.min(HOTTEST, heat + 1);
+            // original: each bellows beside it adds two, whichever way it points
+            if (heat < HOTTEST) {
+                heat += 1 + bellows(level, pos) * 2;
+            }
         } else {
             heat = Math.max(0, heat - 1);
         }
         if ((before > WORKS_AT) != (heat > WORKS_AT)) {
             changed();
         }
+    }
+
+    private static int bellows(ServerLevel level, BlockPos pos) {
+        int count = 0;
+        for (net.minecraft.core.Direction side : net.minecraft.core.Direction.Plane.HORIZONTAL) {
+            if (level.getBlockState(pos.relative(side)).getBlock() instanceof me.moonscenty.alchemia.block.BellowsBlock) {
+                count++;
+            }
+        }
+        return count;
     }
 
     private void swallow(ServerLevel level, BlockPos pos) {
@@ -156,7 +161,14 @@ public class CrucibleBlockEntity extends SyncedBlockEntity {
             }
             ItemStack stack = item.getItem();
             int left = put(level, pos, stack, item.getOwner() instanceof Player player ? player : null);
-            if (left == stack.getCount()) {
+            if (left > 0) {
+                // original: what has no aspects is spat back out
+                stack.setCount(left);
+                item.setItem(stack);
+                item.setDeltaMovement((level.random.nextFloat() - level.random.nextFloat()) * 0.2F, 0.35F,
+                        (level.random.nextFloat() - level.random.nextFloat()) * 0.2F);
+                level.playSound(null, item.blockPosition(), SoundEvents.ITEM_PICKUP, SoundSource.BLOCKS, 0.2F,
+                        (level.random.nextFloat() - level.random.nextFloat()) * 0.7F + 1.0F);
                 continue;
             }
             if (left <= 0) {
@@ -168,7 +180,8 @@ public class CrucibleBlockEntity extends SyncedBlockEntity {
         }
     }
 
-    public boolean putByHand(ItemStack held, Player player) {
+    // as if thrown in by that player
+    public boolean throwIn(ItemStack held, Player player) {
         return level instanceof ServerLevel served && working()
                 && put(served, worldPosition, held.copyWithCount(1), player) == 0;
     }

@@ -39,7 +39,7 @@ public class ModBlockLootProvider extends BlockLootSubProvider {
         var pool = LootPool.lootPool().setRolls(ConstantValue.exactly(1));
         for (var part : me.moonscenty.alchemia.block.AdvancedAlchemicalFurnaceBlock.Part.values()) {
             net.minecraft.world.level.ItemLike item = switch (part) {
-                case CORE -> ModBlocks.ESSENTIA_SMELTER.get();
+                case CORE -> ModBlocks.ALCHEMICAL_FURNACE.get();
                 case NOZZLE, BOTTOM_CORNER -> ModBlocks.ADVANCED_ALCHEMICAL_CONSTRUCT.get();
                 case TOP_EDGE -> ModBlocks.ALCHEMICAL_CONSTRUCT.get();
                 case TOP_CORNER -> ModBlocks.ALEMBIC.get();
@@ -103,7 +103,7 @@ public class ModBlockLootProvider extends BlockLootSubProvider {
         add(ModBlocks.BRAIN_JAR.get(), block -> createSingleItemTable(block).apply(
                 CopyComponentsFunction.copyComponents(CopyComponentsFunction.Source.BLOCK_ENTITY)
                         .include(ModDataComponents.STORED_XP.get())));
-        dropSelf(ModBlocks.ESSENTIA_SMELTER.get());
+        dropSelf(ModBlocks.ALCHEMICAL_FURNACE.get());
         dropSelf(ModBlocks.ALEMBIC.get());
         dropSelf(ModBlocks.ARCANE_WORKBENCH.get());
         dropSelf(ModBlocks.FOCAL_MANIPULATOR.get());

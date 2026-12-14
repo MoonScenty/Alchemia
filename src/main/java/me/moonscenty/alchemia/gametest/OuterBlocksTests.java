@@ -92,4 +92,30 @@ public class OuterBlocksTests {
         helper.succeedWhen(() -> helper.assertTrue(zombie.getHealth() < before || !zombie.isAlive(),
                 "it is dissolving"));
     }
+
+    @GameTest(template = TEMPLATE, timeoutTicks = 400)
+    public static void liquidDeathThinsOutAsItSpreads(GameTestHelper helper) {
+        BlockPos at = new BlockPos(16, 2, 16);
+        for (int x = -3; x <= 3; x++) {
+            for (int z = -3; z <= 3; z++) {
+                helper.setBlock(at.offset(x, -1, z), net.minecraft.world.level.block.Blocks.STONE);
+            }
+        }
+        helper.setBlock(at, ModBlocks.LIQUID_DEATH.get());
+        helper.runAfterDelay(300, () -> {
+            int total = 0;
+            int wet = 0;
+            for (int x = -3; x <= 3; x++) {
+                for (int z = -3; z <= 3; z++) {
+                    int quanta = me.moonscenty.alchemia.block.eldritch.LiquidDeathFluid.quanta(
+                            helper.getBlockState(at.offset(x, 0, z)));
+                    total += quanta;
+                    wet += quanta > 0 ? 1 : 0;
+                }
+            }
+            helper.assertValueEqual(total, 4, "a bucket's worth is four quanta, no more and no less");
+            helper.assertTrue(wet > 1, "and it has spread out into " + wet + " blocks");
+            helper.succeed();
+        });
+    }
 }

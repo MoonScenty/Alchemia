@@ -54,6 +54,15 @@ public class InfernalFurnaceBlockEntity extends BlockEntity implements WorldlyCo
         super(ModBlockEntities.INFERNAL_FURNACE.get(), pos, state);
     }
 
+    public int speedy() {
+        return speedy;
+    }
+
+    public void hurry(int ticks) {
+        speedy += ticks;
+        setChanged();
+    }
+
     private Direction mouth() {
         return getBlockState().getValue(InfernalFurnaceBlock.FACING).getOpposite();
     }

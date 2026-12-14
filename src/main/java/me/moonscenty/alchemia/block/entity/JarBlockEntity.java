@@ -10,7 +10,6 @@ import java.util.Optional;
 
 import me.moonscenty.alchemia.aspect.Aspect;
 import me.moonscenty.alchemia.aspect.AspectList;
-import me.moonscenty.alchemia.block.JarBlock;
 import me.moonscenty.alchemia.essentia.EssentiaHolder;
 import me.moonscenty.alchemia.registry.ModAspects;
 import me.moonscenty.alchemia.registry.ModBlockEntities;
@@ -111,7 +110,6 @@ public class JarBlockEntity extends SyncedBlockEntity implements EssentiaHolder,
     }
 
     public static final int CAPACITY = 64;
-    public static final int STEPS = 4;
 
     private Holder<Aspect> holding;
     private int amount;
@@ -232,15 +230,7 @@ public class JarBlockEntity extends SyncedBlockEntity implements EssentiaHolder,
         if (level == null || level.isClientSide) {
             return;
         }
-        int shown = amount <= 0 ? 0 : Math.max(1, amount * STEPS / CAPACITY);
-        BlockState updated = getBlockState()
-                .setValue(JarBlock.FILL, Math.min(STEPS, shown))
-                .setValue(JarBlock.LABELLED, label != null);
-        if (updated != getBlockState()) {
-            level.setBlock(worldPosition, updated, Block.UPDATE_ALL);
-        } else {
-            level.sendBlockUpdated(worldPosition, getBlockState(), getBlockState(), Block.UPDATE_ALL);
-        }
+        level.sendBlockUpdated(worldPosition, getBlockState(), getBlockState(), Block.UPDATE_ALL);
     }
 
     @Override

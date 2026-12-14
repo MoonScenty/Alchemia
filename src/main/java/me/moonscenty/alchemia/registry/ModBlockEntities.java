@@ -10,7 +10,7 @@ import me.moonscenty.alchemia.block.entity.CrucibleBlockEntity;
 import me.moonscenty.alchemia.block.entity.JarBlockEntity;
 import me.moonscenty.alchemia.block.entity.TubeBlockEntity;
 import me.moonscenty.alchemia.block.entity.ValveTubeBlockEntity;
-import me.moonscenty.alchemia.block.entity.EssentiaSmelterBlockEntity;
+import me.moonscenty.alchemia.block.entity.AlchemicalFurnaceBlockEntity;
 import me.moonscenty.alchemia.block.entity.InfusionMatrixBlockEntity;
 import me.moonscenty.alchemia.block.entity.HoleBlockEntity;
 import me.moonscenty.alchemia.block.entity.NitorBlockEntity;
@@ -75,6 +75,12 @@ public class ModBlockEntities {
                             ModBlocks.MIRROR_ESSENTIA.get())
                     .build(null));
 
+    public static final DeferredHolder<BlockEntityType<?>,
+            BlockEntityType<me.moonscenty.alchemia.block.entity.FurnaceNozzleBlockEntity>> FURNACE_NOZZLE =
+            BLOCK_ENTITIES.register("furnace_nozzle", () -> BlockEntityType.Builder
+                    .of(me.moonscenty.alchemia.block.entity.FurnaceNozzleBlockEntity::new,
+                            ModBlocks.FURNACE_SHELL.get())
+                    .build(null));
     public static final DeferredHolder<BlockEntityType<?>,
             BlockEntityType<me.moonscenty.alchemia.block.entity.InfernalFurnaceBlockEntity>> INFERNAL_FURNACE =
             BLOCK_ENTITIES.register("infernal_furnace", () -> BlockEntityType.Builder
@@ -284,9 +290,9 @@ public class ModBlockEntities {
                     .of(CrucibleBlockEntity::new, ModBlocks.CRUCIBLE.get())
                     .build(null));
 
-    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<EssentiaSmelterBlockEntity>>
-            ESSENTIA_SMELTER = BLOCK_ENTITIES.register("essentia_smelter", () -> BlockEntityType.Builder
-                    .of(EssentiaSmelterBlockEntity::new, ModBlocks.ESSENTIA_SMELTER.get())
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<AlchemicalFurnaceBlockEntity>>
+            ALCHEMICAL_FURNACE = BLOCK_ENTITIES.register("alchemical_furnace", () -> BlockEntityType.Builder
+                    .of(AlchemicalFurnaceBlockEntity::new, ModBlocks.ALCHEMICAL_FURNACE.get())
                     .build(null));
 
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<AlembicBlockEntity>> ALEMBIC =

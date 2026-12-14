@@ -3,10 +3,12 @@ package me.moonscenty.alchemia.block.entity;
 import me.moonscenty.alchemia.aspect.Aspect;
 import me.moonscenty.alchemia.aspect.AspectList;
 import me.moonscenty.alchemia.aspect.Aspects;
-import me.moonscenty.alchemia.block.EssentiaSmelterBlock;
+import me.moonscenty.alchemia.block.AlchemicalFurnaceBlock;
+import me.moonscenty.alchemia.block.BellowsBlock;
+import java.util.ArrayList;
+import java.util.List;
 import me.moonscenty.alchemia.essentia.EssentiaHolder;
-import me.moonscenty.alchemia.registry.ModAspects;
-import me.moonscenty.alchemia.menu.EssentiaSmelterMenu;
+import me.moonscenty.alchemia.menu.AlchemicalFurnaceMenu;
 import me.moonscenty.alchemia.registry.ModBlockEntities;
 import me.moonscenty.alchemia.registry.ModItems;
 import net.minecraft.core.BlockPos;
@@ -26,12 +28,13 @@ import net.minecraft.world.inventory.AbstractContainerMenu;
 import net.minecraft.world.inventory.ContainerLevelAccess;
 import net.minecraft.world.inventory.ContainerData;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
 import net.minecraft.world.item.crafting.RecipeType;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
 
-public class EssentiaSmelterBlockEntity extends SyncedBlockEntity implements WorldlyContainer, MenuProvider, EssentiaHolder {
+public class AlchemicalFurnaceBlockEntity extends SyncedBlockEntity implements WorldlyContainer, MenuProvider, EssentiaHolder {
     public static final int SLOT_INPUT = 0;
     public static final int SLOT_FUEL = 1;
 
@@ -45,11 +48,10 @@ public class EssentiaSmelterBlockEntity extends SyncedBlockEntity implements Wor
     public static final int CAPACITY = 50;
     private static final int PER_ASPECT = 10;
     private static final float BELLOWS_HURRY = 0.125F;
-    // alumentum scales the pour interval (original's value)
-    private static final float HURRIED = 0.8F;
-    // flux is kept two thirds as often as other aspects (original)
-    private static final float FLUX_KEPT = 0.66F;
-    // chance per vent, tried in turn
+    // original TileAlchemyFurnace: pours every 40 ticks, 20 on alumentum, into up to five alembics
+    private static final int POURS_EVERY = 40;
+    private static final int POURS_HURRIED = 20;
+    private static final int ALEMBICS = 5;
 
     private final NonNullList<ItemStack> contents = NonNullList.withSize(2, ItemStack.EMPTY);
     private AspectList held = AspectList.EMPTY;
@@ -88,8 +90,8 @@ public class EssentiaSmelterBlockEntity extends SyncedBlockEntity implements Wor
         return readings;
     }
 
-    public EssentiaSmelterBlockEntity(BlockPos pos, BlockState state) {
-        super(ModBlockEntities.ESSENTIA_SMELTER.get(), pos, state);
+    public AlchemicalFurnaceBlockEntity(BlockPos pos, BlockState state) {
+        super(ModBlockEntities.ALCHEMICAL_FURNACE.get(), pos, state);
     }
 
     @Override
@@ -111,8 +113,9 @@ public class EssentiaSmelterBlockEntity extends SyncedBlockEntity implements Wor
         return burning > 0;
     }
 
-    public static void tick(Level level, BlockPos pos, BlockState state, EssentiaSmelterBlockEntity smelter) {
+    public static void tick(Level level, BlockPos pos, BlockState state, AlchemicalFurnaceBlockEntity smelter) {
         boolean wasLit = smelter.burning > 0;
+        boolean wasFilled = !smelter.held.isEmpty();
         AspectList was = smelter.held;
         if (smelter.burning > 0) {
             smelter.burning--;
@@ -122,8 +125,9 @@ public class EssentiaSmelterBlockEntity extends SyncedBlockEntity implements Wor
         smelter.burn(level);
         smelter.cook();
 
-        if (wasLit != smelter.burning > 0) {
-            level.setBlock(pos, state.setValue(EssentiaSmelterBlock.LIT, smelter.burning > 0), Block.UPDATE_ALL);
+        if (wasLit != smelter.burning > 0 || wasFilled != !smelter.held.isEmpty()) {
+            level.setBlock(pos, state.setValue(AlchemicalFurnaceBlock.LIT, smelter.burning > 0)
+                    .setValue(AlchemicalFurnaceBlock.FILLED, !smelter.held.isEmpty()), Block.UPDATE_ALL);
         }
         if (!was.equals(smelter.held)) {
             level.sendBlockUpdated(pos, state, state, Block.UPDATE_CLIENTS);
@@ -131,31 +135,45 @@ public class EssentiaSmelterBlockEntity extends SyncedBlockEntity implements Wor
         smelter.setChanged();
     }
 
-    private EssentiaSmelterBlock.Tier tier() {
-        return getBlockState().getBlock() instanceof EssentiaSmelterBlock smelter
-                ? smelter.tier() : EssentiaSmelterBlock.Tier.BASIC;
-    }
-
     // keeps pouring after the fire is out
     private void pour(Level level, BlockPos pos) {
-        int every = tier().poursEvery();
-        if (hurried) {
-            every = (int) (every * HURRIED);
-        }
-        if (++counter < every || held.isEmpty()) {
+        counter = (counter + 1) % POURS_EVERY;
+        if (counter % (hurried ? POURS_HURRIED : POURS_EVERY) != 0 || held.isEmpty()) {
             return;
         }
-        counter = 0;
-        pourUp(level, pos);
-    }
-
-    private void pourUp(Level level, BlockPos from) {
-        for (Holder<Aspect> aspect : held.sortedByAmount()) {
-            if (held.get(aspect) > 0 && AlembicBlockEntity.pourInto(level, from, aspect)) {
-                held = held.reduce(aspect, 1);
-                return;
+        // original: every alembic already holding an aspect gets one more, then the first empty one gets one
+        List<Holder<Aspect>> given = new ArrayList<>();
+        for (int up = 1; up <= ALEMBICS; up++) {
+            if (!(level.getBlockEntity(pos.above(up)) instanceof AlembicBlockEntity alembic)) {
+                break;
+            }
+            Holder<Aspect> kind = alembic.holding().orElse(null);
+            if (kind != null && alembic.amount() < AlembicBlockEntity.CAPACITY && held.get(kind) > 0
+                    && alembic.accept(kind)) {
+                held = held.reduce(kind, 1);
+                given.add(kind);
             }
         }
+        for (int up = 1; up <= ALEMBICS; up++) {
+            if (!(level.getBlockEntity(pos.above(up)) instanceof AlembicBlockEntity alembic)) {
+                break;
+            }
+            if (!alembic.isEmpty()) {
+                continue;
+            }
+            Holder<Aspect> kind = alembic.filter().isEmpty() ? anyBut(level, given)
+                    : held.get(alembic.filter().get()) > 0 ? alembic.filter().get() : null;
+            if (kind != null && alembic.accept(kind)) {
+                held = held.reduce(kind, 1);
+                break;
+            }
+        }
+    }
+
+    private Holder<Aspect> anyBut(Level level, List<Holder<Aspect>> given) {
+        List<Holder<Aspect>> left = new ArrayList<>(held.sortedByName());
+        left.removeIf(aspect -> given.stream().anyMatch(other -> other.value() == aspect.value()));
+        return left.isEmpty() ? null : left.get(level.random.nextInt(left.size()));
     }
 
     private void burn(Level level) {
@@ -164,10 +182,10 @@ public class EssentiaSmelterBlockEntity extends SyncedBlockEntity implements Wor
         }
         ItemStack fuel = contents.get(SLOT_FUEL);
         int lasts = fuel.isEmpty() ? 0 : fuel.getBurnTime(RecipeType.SMELTING);
-        hurried = fuel.is(ModItems.ALUMENTUM.get());
         if (lasts <= 0) {
             return;
         }
+        hurried = fuel.is(ModItems.ALUMENTUM.get());
         burning = lasts;
         burnsFor = lasts;
         ItemStack left = fuel.getItem().hasCraftingRemainingItem()
@@ -191,36 +209,12 @@ public class EssentiaSmelterBlockEntity extends SyncedBlockEntity implements Wor
             return;
         }
         cooked = 0;
-        held = held.add(kept(made));
+        held = held.add(made);
         input.shrink(1);
     }
 
-    private AspectList kept(AspectList made) {
-        if (level == null) {
-            return made;
-        }
-        float keeps = tier().efficiency();
-        AspectList kept = made;
-        int lost = 0;
-        for (Holder<Aspect> aspect : made.sortedByName()) {
-            float threshold = aspect.value() == ModAspects.TAINT.value() ? keeps * FLUX_KEPT : keeps;
-            for (int point = 0; point < made.get(aspect); point++) {
-                if (level.random.nextFloat() > threshold) {
-                    kept = kept.reduce(aspect, 1);
-                    lost++;
-                }
-            }
-        }
-        return kept;
-    }
-
     private int bellows() {
-        if (level == null || !getBlockState().hasProperty(me.moonscenty.alchemia.block.EssentiaSmelterBlock.FACING)) {
-            return 0;
-        }
-        net.minecraft.core.Direction front = getBlockState().getValue(me.moonscenty.alchemia.block.EssentiaSmelterBlock.FACING);
-        return me.moonscenty.alchemia.block.BellowsBlock.blowingOn(level, worldPosition,
-                front.getClockWise(), front.getCounterClockWise(), front.getOpposite());
+        return level == null ? 0 : BellowsBlock.blowingOn(level, worldPosition, Direction.values());
     }
 
     private boolean canCook() {
@@ -243,7 +237,7 @@ public class EssentiaSmelterBlockEntity extends SyncedBlockEntity implements Wor
 
     @Override
     public AbstractContainerMenu createMenu(int id, Inventory inventory, Player player) {
-        return new EssentiaSmelterMenu(id, inventory, this, readings,
+        return new AlchemicalFurnaceMenu(id, inventory, this, readings,
                 ContainerLevelAccess.create(level, worldPosition), worldPosition);
     }
 
@@ -301,7 +295,7 @@ public class EssentiaSmelterBlockEntity extends SyncedBlockEntity implements Wor
 
     @Override
     public int[] getSlotsForFace(Direction side) {
-        // sides take what is smelted, the bottom takes fuel, the top takes nothing [TileSmelter]
+        // sides take what is smelted, the bottom takes fuel, the top takes nothing
         return switch (side) {
             case UP -> new int[0];
             case DOWN -> new int[] {SLOT_FUEL};
@@ -316,7 +310,8 @@ public class EssentiaSmelterBlockEntity extends SyncedBlockEntity implements Wor
 
     @Override
     public boolean canTakeItemThroughFace(int slot, ItemStack stack, Direction side) {
-        return false;
+        // original: only an emptied bucket comes back out of the fuel slot below
+        return side != Direction.DOWN || slot != SLOT_FUEL || stack.is(Items.BUCKET);
     }
 
     @Override

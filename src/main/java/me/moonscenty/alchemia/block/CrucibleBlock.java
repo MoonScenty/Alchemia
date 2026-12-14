@@ -7,7 +7,6 @@ import me.moonscenty.alchemia.client.CrucibleEffects;
 import me.moonscenty.alchemia.registry.ModBlockEntities;
 import me.moonscenty.alchemia.registry.ModTags;
 import net.minecraft.core.BlockPos;
-import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.util.RandomSource;
@@ -104,11 +103,10 @@ public class CrucibleBlock extends BaseEntityBlock {
         return level.getBlockEntity(pos) instanceof CrucibleBlockEntity crucible && crucible.working();
     }
 
-    // a bucket of water refills and washes out whatever is dissolved
+    // original: any water container tops it up
     @Override
     protected ItemInteractionResult useItemOn(ItemStack held, BlockState state, Level level, BlockPos pos,
             Player player, InteractionHand hand, BlockHitResult hit) {
-        int filled = state.getValue(LEVEL);
 
         if (!(level.getBlockEntity(pos) instanceof CrucibleBlockEntity crucible)) {
             return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
@@ -131,27 +129,6 @@ public class CrucibleBlock extends BaseEntityBlock {
             return ItemInteractionResult.sidedSuccess(level.isClientSide);
         }
 
-        if (!held.isEmpty() && !player.isSecondaryUseActive() && hit.getDirection() == net.minecraft.core.Direction.UP
-                && !(held.getItem() instanceof me.moonscenty.alchemia.item.WandItem) && !held.is(Items.BUCKET)
-                && crucible.working()) {
-            if (!level.isClientSide && crucible.putByHand(held, player) && !player.getAbilities().instabuild) {
-                held.shrink(1);
-            }
-            return ItemInteractionResult.sidedSuccess(level.isClientSide);
-        }
-
-        if (held.is(Items.BUCKET) && filled == FULL) {
-            if (!level.isClientSide) {
-                crucible.drain();
-                if (!player.getAbilities().instabuild) {
-                    held.shrink(1);
-                    player.getInventory().placeItemBackInInventory(new ItemStack(Items.WATER_BUCKET));
-                }
-                level.playSound(null, pos, SoundEvents.BUCKET_FILL, SoundSource.BLOCKS, 1.0F, 1.0F);
-            }
-            return ItemInteractionResult.sidedSuccess(level.isClientSide);
-        }
-
         return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
     }
 
@@ -160,19 +137,6 @@ public class CrucibleBlock extends BaseEntityBlock {
         if (!level.isClientSide && entity instanceof net.minecraft.world.entity.LivingEntity living
                 && level.getBlockEntity(pos) instanceof CrucibleBlockEntity crucible) {
             crucible.touched(living);
-        }
-    }
-
-    @Override
-    protected boolean isRandomlyTicking(BlockState state) {
-        return state.getValue(LEVEL) < FULL;
-    }
-
-    @Override
-    protected void randomTick(BlockState state, ServerLevel level, BlockPos pos, RandomSource random) {
-        if (level.isRainingAt(pos.above()) && random.nextFloat() < 0.05F && !heated(level, pos)
-                && level.getBlockEntity(pos) instanceof CrucibleBlockEntity crucible) {
-            crucible.fill();
         }
     }
 

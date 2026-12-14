@@ -5,7 +5,7 @@ import java.util.List;
 
 import me.moonscenty.alchemia.Alchemia;
 import me.moonscenty.alchemia.block.taint.FluxGooBlock;
-import me.moonscenty.alchemia.block.EssentiaSmelterBlock;
+import me.moonscenty.alchemia.block.AlchemicalFurnaceBlock;
 import me.moonscenty.alchemia.block.JarBlock;
 import me.moonscenty.alchemia.registry.ModBlocks;
 import me.moonscenty.alchemia.registry.StoneSet;
@@ -47,7 +47,7 @@ public class ModBlockStateProvider extends BlockStateProvider {
         crucible();
         tube();
         jar();
-        essentiaSmelter();
+        alchemicalFurnace();
         alembic();
         arcaneWorkbench();
         focalManipulator();
@@ -251,16 +251,9 @@ public class ModBlockStateProvider extends BlockStateProvider {
     }
 
     private void jar(JarBlock jar, String folder) {
-        getVariantBuilder(jar).forAllStates(state -> {
-            int fill = state.getValue(JarBlock.FILL);
-            String label = state.getValue(JarBlock.LABELLED) ? "jar_labelled" : "jar";
-            return ConfiguredModel.builder()
-                    .modelFile(models().getExistingFile(
-                            modLoc("block/" + folder + "/" + label + (fill == 0 ? "" : "_" + fill))))
-                    // the label faces north in the model
-                    .rotationY(((int) state.getValue(JarBlock.FACING).toYRot() + 180) % 360)
-                    .build();
-        });
+        // liquid and label are drawn by JarRenderer
+        ModelFile body = models().getExistingFile(modLoc("block/" + folder + "/jar"));
+        getVariantBuilder(jar).forAllStates(state -> ConfiguredModel.builder().modelFile(body).build());
     }
 
     private void tube() {
@@ -295,16 +288,19 @@ public class ModBlockStateProvider extends BlockStateProvider {
                 modLoc("block/travel_stone")));
     }
 
-    private void essentiaSmelter() {
-        smelter(ModBlocks.ESSENTIA_SMELTER.get(), "essentia_smelter", "smelter", mcLoc("block/furnace_top"));
-    }
-
-    private void smelter(EssentiaSmelterBlock block, String name, String faces, ResourceLocation bottom) {
-        ModelFile off = models().orientableWithBottom(name, modLoc("block/" + faces + "_side"),
-                modLoc("block/" + faces + "_front"), bottom, modLoc("block/smelter_top"));
-        ModelFile on = models().orientableWithBottom(name + "_on", modLoc("block/" + faces + "_side"),
-                modLoc("block/" + faces + "_front_on"), bottom, modLoc("block/smelter_top"));
-        horizontalBlock(block, state -> state.getValue(EssentiaSmelterBlock.LIT) ? on : off);
+    // original BlockStoneDevice 0: no facing, all four sides light up
+    private void alchemicalFurnace() {
+        var block = ModBlocks.ALCHEMICAL_FURNACE.get();
+        getVariantBuilder(block).forAllStates(state -> {
+            boolean lit = state.getValue(AlchemicalFurnaceBlock.LIT);
+            boolean filled = state.getValue(AlchemicalFurnaceBlock.FILLED);
+            String name = "alchemical_furnace" + (lit ? "_on" : "") + (filled ? "_filled" : "");
+            ResourceLocation side = modLoc("block/alchemical_furnace_front" + (lit ? "_on" : ""));
+            ModelFile model = models().cube(name, modLoc("block/alchemical_furnace_side"),
+                    modLoc("block/alchemical_furnace_top" + (filled ? "_filled" : "")), side, side, side, side)
+                    .texture("particle", modLoc("block/alchemical_furnace_side"));
+            return ConfiguredModel.builder().modelFile(model).build();
+        });
     }
 
     // original's nine boxes: a cross on the floor and four posts at its ends
@@ -592,7 +588,7 @@ public class ModBlockStateProvider extends BlockStateProvider {
 
     private void focalManipulator() {
         // original BlockStoneDevice 13 breaks with al_furnace_side
-        drawnElsewhere(ModBlocks.FOCAL_MANIPULATOR, "block/smelter_side");
+        drawnElsewhere(ModBlocks.FOCAL_MANIPULATOR, "block/alchemical_furnace_side");
     }
 
     private void nodeStabilizer() {

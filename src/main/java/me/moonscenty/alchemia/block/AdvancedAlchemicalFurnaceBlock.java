@@ -65,7 +65,7 @@ public class AdvancedAlchemicalFurnaceBlock extends BaseEntityBlock {
 
         BlockState original() {
             return switch (this) {
-                case CORE -> ModBlocks.ESSENTIA_SMELTER.get().defaultBlockState();
+                case CORE -> ModBlocks.ALCHEMICAL_FURNACE.get().defaultBlockState();
                 case NOZZLE, BOTTOM_CORNER -> ModBlocks.ADVANCED_ALCHEMICAL_CONSTRUCT.get().defaultBlockState();
                 case TOP_EDGE -> ModBlocks.ALCHEMICAL_CONSTRUCT.get().defaultBlockState();
                 case TOP_CORNER -> ModBlocks.ALEMBIC.get().defaultBlockState();
@@ -206,7 +206,7 @@ public class AdvancedAlchemicalFurnaceBlock extends BaseEntityBlock {
             return false;
         }
         for (BlockPos core : BlockPos.betweenClosed(clicked.offset(-1, -1, -1), clicked.offset(1, 1, 1))) {
-            if (!level.getBlockState(core).is(ModBlocks.ESSENTIA_SMELTER.get())) {
+            if (!level.getBlockState(core).is(ModBlocks.ALCHEMICAL_FURNACE.get())) {
                 continue;
             }
             BlockPos found = core.immutable();
@@ -230,7 +230,7 @@ public class AdvancedAlchemicalFurnaceBlock extends BaseEntityBlock {
                     boolean fine = switch (BLUEPRINT[y][x + 1][z + 1]) {
                         case 1 -> state.is(ModBlocks.ALEMBIC.get());
                         case 2 -> state.is(ModBlocks.ALCHEMICAL_CONSTRUCT.get());
-                        case 3 -> state.is(ModBlocks.ESSENTIA_SMELTER.get());
+                        case 3 -> state.is(ModBlocks.ALCHEMICAL_FURNACE.get());
                         case 4 -> state.is(ModBlocks.ADVANCED_ALCHEMICAL_CONSTRUCT.get());
                         default -> true;
                     };

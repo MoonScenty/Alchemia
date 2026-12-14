@@ -2,6 +2,10 @@ package me.moonscenty.alchemia.block;
 
 import com.mojang.serialization.MapCodec;
 
+import javax.annotation.Nullable;
+
+import me.moonscenty.alchemia.block.entity.FurnaceNozzleBlockEntity;
+import me.moonscenty.alchemia.registry.ModBlockEntities;
 import me.moonscenty.alchemia.registry.ModBlocks;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -9,6 +13,10 @@ import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.EntityBlock;
+import net.minecraft.world.level.block.entity.BlockEntity;
+import net.minecraft.world.level.block.entity.BlockEntityTicker;
+import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.block.state.properties.IntegerProperty;
@@ -17,7 +25,7 @@ import net.minecraft.world.phys.shapes.Shapes;
 import net.minecraft.world.phys.shapes.VoxelShape;
 
 // original BlockArcaneFurnace metas 1..10: 1 + x + 3z in the layer, 10 where the iron bars were
-public class FurnaceShellBlock extends Block {
+public class FurnaceShellBlock extends Block implements EntityBlock {
     public static final MapCodec<FurnaceShellBlock> CODEC = simpleCodec(FurnaceShellBlock::new);
     public static final IntegerProperty CELL = IntegerProperty.create("cell", 1, 10);
     public static final int BARS = 10;
@@ -35,6 +43,25 @@ public class FurnaceShellBlock extends Block {
     @Override
     protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
         builder.add(CELL);
+    }
+
+    // original createTileEntity: the edge middles and the floor middle become nozzles
+    public static boolean nozzle(int cell) {
+        return cell == 2 || cell == 4 || cell == 5 || cell == 6 || cell == 8;
+    }
+
+    @Nullable
+    @Override
+    public BlockEntity newBlockEntity(BlockPos pos, BlockState state) {
+        return nozzle(state.getValue(CELL)) ? new FurnaceNozzleBlockEntity(pos, state) : null;
+    }
+
+    @Nullable
+    @Override
+    public <T extends BlockEntity> BlockEntityTicker<T> getTicker(Level level, BlockState state,
+            BlockEntityType<T> type) {
+        return level.isClientSide || type != ModBlockEntities.FURNACE_NOZZLE.get() ? null
+                : (at, pos, here, nozzle) -> FurnaceNozzleBlockEntity.tick(at, pos, here, (FurnaceNozzleBlockEntity) nozzle);
     }
 
     // original getItemDropped

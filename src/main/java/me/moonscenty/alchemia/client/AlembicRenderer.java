@@ -5,7 +5,7 @@ import com.mojang.math.Axis;
 
 import me.moonscenty.alchemia.Alchemia;
 import me.moonscenty.alchemia.block.AlembicBlock;
-import me.moonscenty.alchemia.block.EssentiaSmelterBlock;
+import me.moonscenty.alchemia.block.AlchemicalFurnaceBlock;
 import me.moonscenty.alchemia.block.entity.AlembicBlockEntity;
 import me.moonscenty.alchemia.client.legacy.LegacyAssets;
 import me.moonscenty.alchemia.client.legacy.LegacyCached;
@@ -49,7 +49,7 @@ public class AlembicRenderer implements BlockEntityRenderer<AlembicBlockEntity> 
             case EAST -> 180.0F;
             default -> 0.0F;
         }));
-        if (below instanceof EssentiaSmelterBlock) {
+        if (below instanceof AlchemicalFurnaceBlock) {
             legacy.render("TubeMain", pose.last(), buffer, -1, light, overlay);
             legacy.render("Legs", pose.last(), buffer, -1, light, overlay);
         } else if (below instanceof AlembicBlock) {

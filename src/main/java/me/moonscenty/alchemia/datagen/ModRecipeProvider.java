@@ -564,7 +564,7 @@ public class ModRecipeProvider extends RecipeProvider {
                 Map.of('G', Ingredient.of(Tags.Items.INGOTS_GOLD),
                         'W', Ingredient.of(ModBlocks.SILVERWOOD.planks())), "GWG");
 
-        arcane(output, "essentia_smelter", "distil_essentia", new ItemStack(ModBlocks.ESSENTIA_SMELTER.get()),
+        arcane(output, "alchemical_furnace", "distil_essentia", new ItemStack(ModBlocks.ALCHEMICAL_FURNACE.get()),
                 AspectList.of(ModAspects.FIRE, 5).add(ModAspects.WATER, 5),
                 Map.of('C', Ingredient.of(ModBlocks.CRUCIBLE),
                         'F', Ingredient.of(Items.FURNACE),

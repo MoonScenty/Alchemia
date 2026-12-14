@@ -55,7 +55,7 @@ public class InstrumentTests {
         helper.assertTrue(type.getString().equals(ModAspects.FIRE.value().displayName().getString()),
                 "a jar with fire in it pulls for fire, not " + type.getString());
 
-        helper.setBlock(HERE.east(2), ModBlocks.ESSENTIA_SMELTER.get());
+        helper.setBlock(HERE.east(2), ModBlocks.ALCHEMICAL_FURNACE.get());
         helper.assertTrue(EssentiaResonatorItem.report(helper.getLevel(), helper.absolutePos(HERE.east(2)),
                 Direction.UP).isEmpty(), "a smelter is no essentia transport, so it keeps its own click");
         helper.succeed();

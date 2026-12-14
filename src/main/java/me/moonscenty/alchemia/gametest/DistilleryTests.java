@@ -128,7 +128,6 @@ public class DistilleryTests {
         helper.assertValueEqual(jar.amount(), 0, "emptied again");
         helper.assertTrue(jar.label().isPresent() && jar.holding().isPresent(),
                 "and it still says what belongs in it");
-        helper.assertTrue(helper.getBlockState(START).getValue(JarBlock.LABELLED), "which the model is told about");
         helper.succeed();
     }
 

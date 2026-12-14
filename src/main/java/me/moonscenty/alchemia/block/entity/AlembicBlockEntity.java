@@ -16,7 +16,6 @@ import net.minecraft.core.Direction;
 import net.minecraft.core.Holder;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.nbt.CompoundTag;
-import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
 
@@ -31,7 +30,6 @@ public class AlembicBlockEntity extends SyncedBlockEntity implements EssentiaHol
     private Holder<Aspect> holding;
     private int amount;
     private Holder<Aspect> filter;
-    private Direction labelFace = Direction.DOWN;
 
     public AlembicBlockEntity(BlockPos pos, BlockState state) {
         super(ModBlockEntities.ALEMBIC.get(), pos, state);
@@ -53,19 +51,19 @@ public class AlembicBlockEntity extends SyncedBlockEntity implements EssentiaHol
         return Optional.ofNullable(filter);
     }
 
+    // original TileAlembic.facing: the label sits there and tubes never join there
     public Direction labelFace() {
-        return labelFace;
+        return getBlockState().hasProperty(me.moonscenty.alchemia.block.AlembicBlock.FACING)
+                ? getBlockState().getValue(me.moonscenty.alchemia.block.AlembicBlock.FACING) : Direction.NORTH;
     }
 
-    public void label(Holder<Aspect> aspect, Direction face) {
+    public void label(Holder<Aspect> aspect) {
         filter = aspect;
-        labelFace = face;
         changed();
     }
 
     public void unlabel() {
         filter = null;
-        labelFace = Direction.DOWN;
         changed();
     }
 
@@ -80,7 +78,7 @@ public class AlembicBlockEntity extends SyncedBlockEntity implements EssentiaHol
     // original TileAlembic: tubes may only draw from it, never through the label or the bottom
     @Override
     public boolean connectable(Direction face) {
-        return face != labelFace && face != Direction.DOWN;
+        return face != labelFace() && face != Direction.DOWN;
     }
 
     @Override
@@ -196,30 +194,12 @@ public class AlembicBlockEntity extends SyncedBlockEntity implements EssentiaHol
         changed(Block.UPDATE_ALL);
     }
 
-    public static boolean pourInto(Level level, BlockPos from, Holder<Aspect> aspect) {
-        // first pass prefers a vessel already holding this aspect, second allows an empty one
-        for (boolean fussy : new boolean[] {true, false}) {
-            for (int up = 1; ; up++) {
-                BlockPos at = from.above(up);
-                if (!(level.getBlockEntity(at) instanceof AlembicBlockEntity alembic)) {
-                    break;
-                }
-                boolean matching = !alembic.isEmpty() && alembic.wants(aspect);
-                if ((fussy ? matching : alembic.wants(aspect)) && alembic.accept(aspect)) {
-                    return true;
-                }
-            }
-        }
-        return false;
-    }
-
     @Override
     protected void loadAdditional(CompoundTag tag, HolderLookup.Provider registries) {
         super.loadAdditional(tag, registries);
         amount = tag.getInt("amount");
         holding = tag.contains("aspect") ? ModAspects.byId(tag.getString("aspect")) : null;
         filter = tag.contains("filter") ? ModAspects.byId(tag.getString("filter")) : null;
-        labelFace = Direction.from3DDataValue(tag.getByte("label_face"));
     }
 
     @Override
@@ -232,6 +212,5 @@ public class AlembicBlockEntity extends SyncedBlockEntity implements EssentiaHol
         if (filter != null) {
             tag.putString("filter", filter.value().id().toString());
         }
-        tag.putByte("label_face", (byte) labelFace.get3DDataValue());
     }
 }

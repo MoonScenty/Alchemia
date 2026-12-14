@@ -20,7 +20,7 @@
               }
             }
           ],
-          "name": "alchemia:essentia_smelter"
+          "name": "alchemia:alchemical_furnace"
         },
         {
           "type": "minecraft:item",

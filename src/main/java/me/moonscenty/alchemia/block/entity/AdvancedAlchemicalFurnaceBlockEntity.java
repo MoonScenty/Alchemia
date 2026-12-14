@@ -73,7 +73,7 @@ public class AdvancedAlchemicalFurnaceBlockEntity extends SyncedBlockEntity {
             AdvancedAlchemicalFurnaceBlockEntity furnace) {
         furnace.count++;
         if (furnace.destroy) {
-            level.setBlock(pos, ModBlocks.ESSENTIA_SMELTER.get().defaultBlockState(), Block.UPDATE_ALL);
+            level.setBlock(pos, ModBlocks.ALCHEMICAL_FURNACE.get().defaultBlockState(), Block.UPDATE_ALL);
             return;
         }
         if (furnace.processed > 0) {

@@ -1,7 +1,7 @@
 package me.moonscenty.alchemia.gametest;
 
 import me.moonscenty.alchemia.Alchemia;
-import me.moonscenty.alchemia.block.entity.EssentiaSmelterBlockEntity;
+import me.moonscenty.alchemia.block.entity.AlchemicalFurnaceBlockEntity;
 import me.moonscenty.alchemia.registry.ModBlocks;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -18,14 +18,14 @@ public class EssentiaFittingsTests {
 
     @GameTest(template = TEMPLATE)
     public static void aSmelterIsFedFromTheSidesAndFuelledFromBelow(GameTestHelper helper) {
-        helper.setBlock(JAR, ModBlocks.ESSENTIA_SMELTER.get());
-        EssentiaSmelterBlockEntity smelter = (EssentiaSmelterBlockEntity) helper.getLevel()
+        helper.setBlock(JAR, ModBlocks.ALCHEMICAL_FURNACE.get());
+        AlchemicalFurnaceBlockEntity smelter = (AlchemicalFurnaceBlockEntity) helper.getLevel()
                 .getBlockEntity(helper.absolutePos(JAR));
         helper.assertValueEqual(smelter.getSlotsForFace(Direction.UP).length, 0, "nothing goes in at the top");
-        helper.assertValueEqual(smelter.getSlotsForFace(Direction.DOWN)[0], EssentiaSmelterBlockEntity.SLOT_FUEL,
+        helper.assertValueEqual(smelter.getSlotsForFace(Direction.DOWN)[0], AlchemicalFurnaceBlockEntity.SLOT_FUEL,
                 "fuel goes in at the bottom");
         for (Direction side : Direction.Plane.HORIZONTAL) {
-            helper.assertValueEqual(smelter.getSlotsForFace(side)[0], EssentiaSmelterBlockEntity.SLOT_INPUT,
+            helper.assertValueEqual(smelter.getSlotsForFace(side)[0], AlchemicalFurnaceBlockEntity.SLOT_INPUT,
                     "what is smelted goes in at the " + side.getName());
         }
         helper.succeed();

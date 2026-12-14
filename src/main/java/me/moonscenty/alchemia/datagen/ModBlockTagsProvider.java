@@ -50,7 +50,7 @@ public class ModBlockTagsProvider extends BlockTagsProvider {
                 .addTag(ModTags.Blocks.CRYSTALS)
                 .add(ModBlocks.THAUMATORIUM.get(), ModBlocks.MNEMONIC_MATRIX.get(), ModBlocks.BRAIN_JAR.get())
                 .add(ModBlocks.INFERNAL_FURNACE.get(), ModBlocks.FURNACE_SHELL.get())
-                .add(ModBlocks.CRUCIBLE.get(), ModBlocks.ESSENTIA_SMELTER.get(), ModBlocks.ALEMBIC.get(),
+                .add(ModBlocks.CRUCIBLE.get(), ModBlocks.ALCHEMICAL_FURNACE.get(), ModBlocks.ALEMBIC.get(),
                         ModBlocks.TUBE.get(), ModBlocks.JAR.get(), ModBlocks.VOID_JAR.get())
                 .add(ModBlocks.TUBE_VALVE.get(), ModBlocks.TUBE_ONEWAY.get(), ModBlocks.TUBE_RESTRICT.get(),
                         ModBlocks.TUBE_FILTER.get(), ModBlocks.TUBE_BUFFER.get())
@@ -95,7 +95,7 @@ public class ModBlockTagsProvider extends BlockTagsProvider {
 
         tag(ModTags.Blocks.HEATS_CRUCIBLE).add(
                 Blocks.FIRE, Blocks.SOUL_FIRE, Blocks.LAVA, Blocks.MAGMA_BLOCK,
-                Blocks.CAMPFIRE, Blocks.SOUL_CAMPFIRE);
+                Blocks.CAMPFIRE, Blocks.SOUL_CAMPFIRE, ModBlocks.NITOR.get());
         // original ConfigBlocks: only cinnabar ore and amber bearing stone want an iron pick
         tag(BlockTags.NEEDS_IRON_TOOL).addTag(ModTags.Blocks.ORES_CINNABAR).addTag(ModTags.Blocks.ORES_AMBER);
 

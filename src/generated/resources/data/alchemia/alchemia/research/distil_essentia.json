@@ -1,7 +1,7 @@
 {
   "category": "alchemia:alchemy",
   "column": 5,
-  "icon": "alchemia:essentia_smelter",
+  "icon": "alchemia:alchemical_furnace",
   "pages": [
     {
       "type": "text",
@@ -9,7 +9,7 @@
     },
     {
       "type": "recipe",
-      "recipe": "alchemia:essentia_smelter"
+      "recipe": "alchemia:alchemical_furnace"
     },
     {
       "type": "text",

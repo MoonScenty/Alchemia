@@ -365,9 +365,9 @@ public class ModResearchProvider {
                 ModAspects.HEAL, 5, ModAspects.ELDRITCH, 5).parents("bath_salts").recipes("sanity_soap").in(c);
         r("arcane_spa", at, ModBlocks.SPA.get(), -6, -5, 1, ModAspects.WATER, 3, ModAspects.MECHANISM, 3,
                 ModAspects.ORDER, 3).secondary().parents("bath_salts").recipes("spa").in(c);
-        r("distil_essentia", at, ModBlocks.ESSENTIA_SMELTER.get(), 5, -1, 1, ModAspects.MAGIC, 3, ModAspects.WATER, 3,
+        r("distil_essentia", at, ModBlocks.ALCHEMICAL_FURNACE.get(), 5, -1, 1, ModAspects.MAGIC, 3, ModAspects.WATER, 3,
                 ModAspects.SLIME, 3).parents("nitor", "alumentum").siblings("jar_label")
-                .recipes("essentia_smelter", "filter", "alembic", "alchemical_construct").in(c);
+                .recipes("alchemical_furnace", "filter", "alembic", "alchemical_construct").in(c);
         r("jar_label", at, ModBlocks.JAR.get(), 4, -3, 0).round().parents("distil_essentia").recipes("jar")
                 .in(c);
         r("jar_void", at, ModBlocks.VOID_JAR.get(), 5, -5, 1, ModAspects.WATER, 3, ModAspects.ENTROPY, 3,
@@ -703,7 +703,7 @@ public class ModResearchProvider {
                         ModBlocks.ALEMBIC.get(), ModBlocks.ALCHEMICAL_CONSTRUCT.get(), ModBlocks.ALEMBIC.get(),
                         ModBlocks.ADVANCED_ALCHEMICAL_CONSTRUCT.get(), ModBlocks.ADVANCED_ALCHEMICAL_CONSTRUCT.get(),
                         ModBlocks.ADVANCED_ALCHEMICAL_CONSTRUCT.get(), ModBlocks.ADVANCED_ALCHEMICAL_CONSTRUCT.get(),
-                        ModBlocks.ESSENTIA_SMELTER.get(), ModBlocks.ADVANCED_ALCHEMICAL_CONSTRUCT.get(),
+                        ModBlocks.ALCHEMICAL_FURNACE.get(), ModBlocks.ADVANCED_ALCHEMICAL_CONSTRUCT.get(),
                         ModBlocks.ADVANCED_ALCHEMICAL_CONSTRUCT.get(), ModBlocks.ADVANCED_ALCHEMICAL_CONSTRUCT.get(),
                         ModBlocks.ADVANCED_ALCHEMICAL_CONSTRUCT.get())),
                 "thaumatorium", List.of(construct(AspectList.of(ModAspects.FIRE, 50).add(ModAspects.ORDER, 100)
@@ -743,7 +743,7 @@ public class ModResearchProvider {
             Map.entry("armor_fortress", "T T R:fortress_helm R:fortress_chest R:fortress_legs"),
             Map.entry("crucible", "T T T C T R:balanced_shard_from_air|balanced_shard_from_fire|balanced_shard_from_water|balanced_shard_from_earth|balanced_shard_from_order|balanced_shard_from_entropy T R:salis_mundus_smelting"),
             Map.entry("ethereal_bloom", "T R:ethereal_bloom T"),
-            Map.entry("distil_essentia", "T R:essentia_smelter T R:filter R:alembic R:alchemical_construct"),
+            Map.entry("distil_essentia", "T R:alchemical_furnace T R:filter R:alembic R:alchemical_construct"),
             Map.entry("jar_label", "T R:jar T R:jar_label T R:jar_label_writing R:jar_label_wiping"),
             Map.entry("tubes", "T R:tube T R:tube_valve T R:essentia_resonator T"),
             Map.entry("tube_filter", "T R:tube_filter T R:tube_restrict R:tube_oneway"),

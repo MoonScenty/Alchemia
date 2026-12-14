@@ -32,17 +32,13 @@ import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
-import net.minecraft.world.level.block.state.properties.BooleanProperty;
 import net.minecraft.world.level.block.state.properties.DirectionProperty;
-import net.minecraft.world.level.block.state.properties.IntegerProperty;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.VoxelShape;
 
 public class JarBlock extends BaseEntityBlock {
-    public static final IntegerProperty FILL = IntegerProperty.create("fill", 0, JarBlockEntity.STEPS);
 
-    public static final BooleanProperty LABELLED = BooleanProperty.create("labelled");
 
     public static final DirectionProperty FACING = BlockStateProperties.HORIZONTAL_FACING;
 
@@ -55,8 +51,6 @@ public class JarBlock extends BaseEntityBlock {
     public JarBlock(Properties properties) {
         super(properties);
         registerDefaultState(stateDefinition.any()
-                .setValue(FILL, 0)
-                .setValue(LABELLED, false)
                 .setValue(FACING, Direction.NORTH));
     }
 
@@ -67,7 +61,7 @@ public class JarBlock extends BaseEntityBlock {
 
     @Override
     protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
-        builder.add(FILL, LABELLED, FACING);
+        builder.add(FACING);
     }
 
     @Override

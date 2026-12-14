@@ -31,6 +31,7 @@ import net.minecraft.world.level.block.state.properties.DirectionProperty;
 import java.util.Optional;
 import me.moonscenty.alchemia.aspect.Aspect;
 import me.moonscenty.alchemia.item.PhialItem;
+import me.moonscenty.alchemia.item.WandItem;
 import me.moonscenty.alchemia.registry.ModItems;
 import net.minecraft.core.Holder;
 import net.minecraft.world.InteractionHand;
@@ -121,8 +122,20 @@ public class AlembicBlock extends BaseEntityBlock {
     @Override
     protected ItemInteractionResult useItemOn(ItemStack stack, BlockState state, Level level, BlockPos pos,
             Player player, InteractionHand hand, BlockHitResult hit) {
-        if (!stack.is(ModItems.JAR_LABEL.get()) || !hit.getDirection().getAxis().isHorizontal()
-                || !(level.getBlockEntity(pos) instanceof AlembicBlockEntity alembic) || alembic.filter().isPresent()) {
+        if (!(level.getBlockEntity(pos) instanceof AlembicBlockEntity alembic)) {
+            return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
+        }
+        // original onWandRightClick: the closed side turns to the side struck
+        if (stack.getItem() instanceof WandItem) {
+            if (!hit.getDirection().getAxis().isHorizontal()) {
+                return ItemInteractionResult.SKIP_DEFAULT_BLOCK_INTERACTION;
+            }
+            if (!level.isClientSide) {
+                level.setBlock(pos, state.setValue(FACING, hit.getDirection()), Block.UPDATE_ALL);
+            }
+            return ItemInteractionResult.sidedSuccess(level.isClientSide);
+        }
+        if (!stack.is(ModItems.JAR_LABEL.get()) || alembic.filter().isPresent()) {
             return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
         }
         Optional<Holder<Aspect>> word = alembic.amount() > 0 ? alembic.holding() : PhialItem.inside(stack);
@@ -130,9 +143,9 @@ public class AlembicBlock extends BaseEntityBlock {
             return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
         }
         if (!level.isClientSide) {
-            alembic.label(word.get(), hit.getDirection());
+            alembic.label(word.get());
             stack.consume(1, player);
-            level.playSound(null, pos, ModSounds.PAGE.get(), SoundSource.BLOCKS, 1.0F, 1.0F);
+            level.playSound(null, pos, ModSounds.PAGE.get(), SoundSource.BLOCKS, 1.0F, 0.9F);
         }
         return ItemInteractionResult.sidedSuccess(level.isClientSide);
     }
@@ -158,35 +171,44 @@ public class AlembicBlock extends BaseEntityBlock {
         if (!player.getMainHandItem().isEmpty()) {
             return InteractionResult.PASS;
         }
+        if (level.isClientSide) {
+            return InteractionResult.SUCCESS;
+        }
         if (player.isShiftKeyDown()) {
-            if (level.isClientSide) {
-                return InteractionResult.SUCCESS;
-            }
-            if (alembic.filter().isPresent() && hit.getDirection() == alembic.labelFace()) {
+            if (alembic.filter().isPresent()) {
                 popResourceFromFace(level, pos, hit.getDirection(), new ItemStack(ModItems.JAR_LABEL.get()));
                 alembic.unlabel();
-                level.playSound(null, pos, ModSounds.PAGE.get(), SoundSource.BLOCKS, 1.0F, 1.0F);
+                level.playSound(null, pos, ModSounds.PAGE.get(), SoundSource.BLOCKS, 1.0F, 1.1F);
                 return InteractionResult.CONSUME;
             }
-            level.playSound(null, pos, ModSounds.JAR.get(), SoundSource.BLOCKS, 0.4F, 1.0F);
+            level.playSound(null, pos, ModSounds.ALEMBIC_KNOCK.get(), SoundSource.BLOCKS, 0.2F, 1.0F);
             level.playSound(null, pos, SoundEvents.GENERIC_SWIM, SoundSource.BLOCKS, 0.5F,
                     1.0F + (level.random.nextFloat() - level.random.nextFloat()) * 0.3F);
             alembic.pourOut();
             return InteractionResult.CONSUME;
         }
-        if (level.isClientSide) {
-            return InteractionResult.SUCCESS;
-        }
-        player.displayClientMessage(alembic.holding()
-                .map(aspect -> Component.translatable("block.alchemia.alembic.holding",
-                        aspect.value().displayName(), alembic.amount(), AlembicBlockEntity.CAPACITY))
-                .orElse(Component.translatable("block.alchemia.alembic.empty"))
-                .copy().withStyle(ChatFormatting.GRAY), true);
+        // original: a knock tells only roughly how full it is
+        player.sendSystemMessage(Component.translatable("block.alchemia.alembic.msg." + fullness(alembic))
+                .withStyle(ChatFormatting.DARK_AQUA));
+        level.playSound(null, pos, ModSounds.ALEMBIC_KNOCK.get(), SoundSource.BLOCKS, 0.2F, 1.0F);
         return InteractionResult.CONSUME;
+    }
+
+    private static int fullness(AlembicBlockEntity alembic) {
+        int amount = alembic.amount();
+        int most = AlembicBlockEntity.CAPACITY;
+        if (amount <= 0) {
+            return 1;
+        }
+        return amount < most * 0.4 ? 2 : amount < most * 0.8 ? 3 : amount < most ? 4 : 5;
     }
 
     @Override
     protected void onRemove(BlockState state, Level level, BlockPos pos, BlockState replacement, boolean moving) {
+        if (!state.is(replacement.getBlock()) && level.getBlockEntity(pos) instanceof AlembicBlockEntity alembic
+                && alembic.filter().isPresent()) {
+            Block.popResource(level, pos, new ItemStack(ModItems.JAR_LABEL.get()));
+        }
         Spills.onRemove(state, replacement, level, pos);
         super.onRemove(state, level, pos, replacement, moving);
     }

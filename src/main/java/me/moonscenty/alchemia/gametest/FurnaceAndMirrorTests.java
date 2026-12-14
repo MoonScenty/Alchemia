@@ -77,6 +77,29 @@ public class FurnaceAndMirrorTests {
         helper.succeed();
     }
 
+    @GameTest(template = TEMPLATE, timeoutTicks = 200)
+    public static void aNozzleDrinksIgnisToHurryTheFurnace(GameTestHelper helper) {
+        layOut(helper);
+        InfernalFurnaceBlock.build(helper.getLevel(), helper.absolutePos(CORNER));
+        BlockPos heart = helper.absolutePos(CORNER.offset(1, 1, 1));
+        InfernalFurnaceBlockEntity furnace = (InfernalFurnaceBlockEntity) helper.getLevel().getBlockEntity(heart);
+        helper.assertTrue(helper.getLevel().getBlockEntity(helper.absolutePos(CORNER.offset(1, 1, 2)))
+                instanceof me.moonscenty.alchemia.block.entity.FurnaceNozzleBlockEntity, "the back edge is a nozzle");
+        helper.assertFalse(helper.getLevel().getBlockEntity(helper.absolutePos(CORNER.offset(0, 1, 0)))
+                instanceof me.moonscenty.alchemia.block.entity.FurnaceNozzleBlockEntity, "a corner is not");
+        helper.setBlock(CORNER.offset(1, 0, 3), ModBlocks.JAR.get());
+        helper.setBlock(CORNER.offset(1, 1, 3), ModBlocks.TUBE.get());
+        JarBlockEntity jar = (JarBlockEntity) helper.getLevel().getBlockEntity(helper.absolutePos(CORNER.offset(1, 0, 3)));
+        for (int point = 0; point < 5; point++) {
+            jar.accept(ModAspects.FIRE);
+        }
+        helper.runAfterDelay(120, () -> {
+            helper.assertTrue(furnace.speedy() >= 600, "a point of ignis lends it speed: " + furnace.speedy());
+            helper.assertTrue(jar.amount() >= 3, "and it stops drinking while that lasts");
+            helper.succeed();
+        });
+    }
+
     @GameTest(template = TEMPLATE)
     public static void breakingAnInfernalFurnacePutsItBack(GameTestHelper helper) {
         layOut(helper);

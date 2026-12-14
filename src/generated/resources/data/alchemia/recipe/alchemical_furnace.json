@@ -19,7 +19,7 @@
   "research": "alchemia:distil_essentia",
   "result": {
     "count": 1,
-    "id": "alchemia:essentia_smelter"
+    "id": "alchemia:alchemical_furnace"
   },
   "vis": {
     "alchemia:aqua": 5,

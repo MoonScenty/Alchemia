@@ -11,7 +11,6 @@ import me.moonscenty.alchemia.block.entity.AdvancedAlchemicalFurnaceBlockEntity;
 import me.moonscenty.alchemia.block.entity.AdvancedAlchemicalFurnaceNozzleBlockEntity;
 import me.moonscenty.alchemia.block.entity.EssentiaReservoirBlockEntity;
 import me.moonscenty.alchemia.block.entity.JarBlockEntity;
-import me.moonscenty.alchemia.block.entity.TubeBlockEntity;
 import me.moonscenty.alchemia.item.WandItem;
 import me.moonscenty.alchemia.player.ModAttachments;
 import me.moonscenty.alchemia.player.PlayerKnowledge;
@@ -154,7 +153,7 @@ public class MediumArcanaTests {
             for (int z = -1; z <= 1; z++) {
                 boolean centre = x == 0 && z == 0;
                 boolean corner = x != 0 && z != 0;
-                helper.setBlock(CORE.offset(x, 0, z), centre ? ModBlocks.ESSENTIA_SMELTER.get()
+                helper.setBlock(CORE.offset(x, 0, z), centre ? ModBlocks.ALCHEMICAL_FURNACE.get()
                         : ModBlocks.ADVANCED_ALCHEMICAL_CONSTRUCT.get());
                 if (!centre) {
                     helper.setBlock(CORE.offset(x, 1, z), corner ? ModBlocks.ALEMBIC.get()
@@ -198,7 +197,7 @@ public class MediumArcanaTests {
         helper.setBlock(CORE.south(), Blocks.AIR);
         AdvancedAlchemicalFurnaceBlockEntity.serverTick(helper.getLevel(), helper.absolutePos(CORE),
                 helper.getBlockState(CORE), furnace);
-        helper.assertBlockPresent(ModBlocks.ESSENTIA_SMELTER.get(), CORE);
+        helper.assertBlockPresent(ModBlocks.ALCHEMICAL_FURNACE.get(), CORE);
         helper.assertBlockPresent(ModBlocks.ADVANCED_ALCHEMICAL_CONSTRUCT.get(), CORE.east());
         helper.assertBlockPresent(ModBlocks.ADVANCED_ALCHEMICAL_CONSTRUCT.get(), CORE.east().north());
         helper.assertBlockPresent(ModBlocks.ALCHEMICAL_CONSTRUCT.get(), CORE.above().east());

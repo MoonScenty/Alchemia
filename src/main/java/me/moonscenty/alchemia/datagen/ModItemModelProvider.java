@@ -41,7 +41,7 @@ public class ModItemModelProvider extends ItemModelProvider {
         withExistingParent("hand_mirror", mcLoc("item/handheld")).texture("layer0", modLoc("item/legacy/hand_mirror"));
         matrix();
         tubes();
-        withExistingParent("essentia_smelter", modLoc("block/essentia_smelter"));
+        withExistingParent("alchemical_furnace", modLoc("block/alchemical_furnace"));
         withExistingParent("mnemonic_matrix", modLoc("block/mnemonic_matrix"));
         withExistingParent("brain_jar", modLoc("block/brain_jar_item"));
         heldAsBlock("alembic", "item/legacy/alembic");

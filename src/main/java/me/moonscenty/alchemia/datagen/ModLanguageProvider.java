@@ -386,7 +386,7 @@ public abstract class ModLanguageProvider extends LanguageProvider {
         add("item.alchemia.creative_only", pick("Creative only", "크리에이티브 전용"));
         addBlock(ModBlocks.RESEARCH_TABLE, pick("Research Table", "연구 탁자"));
         addBlock(ModBlocks.CRUCIBLE, pick("Crucible", "도가니"));
-        addBlock(ModBlocks.ESSENTIA_SMELTER, pick("Alchemical Furnace", "연금 화로"));
+        addBlock(ModBlocks.ALCHEMICAL_FURNACE, pick("Alchemical Furnace", "연금 화로"));
         addBlock(ModBlocks.ALEMBIC, pick("Arcane Alembic", "비전 증류기"));
         addBlock(ModBlocks.TUBE, pick("Essentia Tube", "에센시아 관"));
         addBlock(ModBlocks.TUBE_VALVE, pick("Essentia Valve", "에센시아 밸브"));
@@ -533,10 +533,13 @@ public abstract class ModLanguageProvider extends LanguageProvider {
         add("block.alchemia.jar.empty", pick("Empty", "비어 있다"));
         add("item.alchemia.jar.labelled", pick("Labelled: %s", "라벨: %s"));
         add("block.alchemia.jar.holding", pick("%s — %s of %s", "%s — %s / %s"));
-        add("block.alchemia.alembic.empty", pick("Empty", "비어 있다"));
-        add("gui.alchemia.essentia_held", pick("Essentia  %s / %s", "에센시아  %s / %s"));
+                add("gui.alchemia.essentia_held", pick("Essentia  %s / %s", "에센시아  %s / %s"));
         add("gui.alchemia.essentia_empty", pick("Nothing in it yet", "아직 아무것도 없다"));
-        add("block.alchemia.alembic.holding", pick("%s — %s of %s", "%s — %s / %s"));
+        add("block.alchemia.alembic.msg.1", pick("Nothing sloshes inside.", "안에서 아무것도 찰랑이지 않는다."));
+        add("block.alchemia.alembic.msg.2", pick("Something sloshes about at the bottom.", "바닥에서 무언가 조금 찰랑인다."));
+        add("block.alchemia.alembic.msg.3", pick("It sounds about half full.", "반쯤 찬 소리가 난다."));
+        add("block.alchemia.alembic.msg.4", pick("It sounds nearly full.", "거의 찬 소리가 난다."));
+        add("block.alchemia.alembic.msg.5", pick("It sounds full to the brim.", "가득 찬 소리가 난다."));
         addBlock(ModBlocks.ARCANE_WORKBENCH, pick("Arcane Worktable", "비전 작업대"));
 
         // --- wand ---
@@ -750,8 +753,8 @@ public abstract class ModLanguageProvider extends LanguageProvider {
                  "You have mastered the basics of alchemy and are ready to make more complex substances from scratch: clay, cobweb, mossy cobblestone, ice, lava and grass, all hard to come by otherwise.",
                  "연금술의 기초를 익혀 더 복잡한 물질을 처음부터 만들 수 있다. 점토, 거미줄, 이끼 낀 조약돌, 얼음, 용암, 잔디처럼 달리 얻기 어려운 것들이다."},
                 {"alumentum", "Alumentum", "알루멘툼",
-                 "Coal that has been round again. What comes out of the water holds four times the fire it went in with, and in an alchemical furnace it does one thing more: the work goes a fifth quicker while it lasts. A slow furnace is the price of a smelter, and this is the one thing that can be spent against it. Thrown, it goes off where it lands; a dispenser will throw it too.",
-                 "한 번 더 돌린 석탄이다. 물에서 나온 것은 들어갈 때의 네 배를 품고 있고, 연금 화로에서는 한 가지를 더 한다 — 타는 동안 일이 5분의 1만큼 빨라진다. 느린 것이 화로의 값인데, 그 값에 맞설 수 있는 것이 이것 하나다. 던지면 떨어진 곳에서 터진다. 디스펜서로도 던질 수 있다."},
+                 "Coal that has been round again. What comes out of the water holds four times the fire it went in with, and in an alchemical furnace it does one thing more: while it burns, the furnace sends its slurry up to the alembics twice as often. Thrown, it goes off where it lands; a dispenser will throw it too.",
+                 "한 번 더 돌린 석탄이다. 물에서 나온 것은 들어갈 때의 네 배를 품고 있고, 연금 화로에서는 한 가지를 더 한다 — 타는 동안 화로가 증류기로 슬러리를 두 배 자주 올려 보낸다. 던지면 떨어진 곳에서 터진다. 디스펜서로도 던질 수 있다."},
                 {"arc_table", "Arcane Worktable", "비전 작업대",
                  "A bench with a cloth laid over it and a place to set a wand down. Lay a wand on a table and it becomes one. What is shaped here costs vis as well as materials, and the vis comes out of the wand — so the bench is only ever as good as what is lying on it.",
                  "천을 덮고 완드를 놓을 자리를 낸 작업대. 탁자에 완드를 올려 두면 이것이 된다. 여기서 만드는 것은 재료 말고도 비스를 먹으며, 그 비스는 완드에서 나온다. 그러니 작업대는 그 위에 놓인 것만큼만 쓸모가 있다."},
@@ -822,8 +825,8 @@ public abstract class ModLanguageProvider extends LanguageProvider {
                  "Most of the book is in a crabbed script you cannot read, but enough of it is plain to say what the cult is after. Nobody knows where they came from. They are working towards a rite they call Apertis Oculis, the Opening of the Eye. What opening it would do, the book does not say; you doubt very much that it is anything good. Knights in crimson plate and clerics in crimson robes come through rips in the air wherever the cult has a mind to be, and fight as one.",
                  "책 대부분은 읽을 수 없는 꼬부랑 글씨지만, 교단이 무엇을 노리는지 알 만큼은 읽힌다. 그들이 어디서 왔는지는 아무도 모른다. 그들은 '아페르티스 오쿨리스', 곧 눈 뜨기라 부르는 의식을 완성하려 한다. 무엇을 여는 의식인지 책은 말하지 않는다. 좋은 것일 리는 없을 것 같다. 진홍 판금의 기사와 진홍 로브의 사제가 교단이 마음먹은 곳마다 허공의 틈으로 건너와 한 몸처럼 싸운다."},
                 {"crucible", "Crucible", "도가니",
-                 "Strike an ordinary cauldron with a wand and it becomes a crucible, a tool no thaumaturge goes long without. It takes things apart into the essentia they are made of, and lets that essentia be put together again another way. Set it over steady heat, a fire, lava, a magma block or a lit campfire, and fill it with water. Once the water boils, whatever is thrown in comes apart and floats there as essentia.",
-                 "평범한 가마솥을 완드로 치면 도가니가 된다. 이 기예에서 이만큼 자주 손이 가는 도구도 없다. 사물을 그것을 이루는 에센시아로 풀어 놓고, 그 에센시아를 다른 모양으로 다시 엮게 해 준다. 불, 용암, 마그마 블록, 불 붙은 모닥불처럼 꺼지지 않는 열 위에 올리고 물을 채운다. 물이 끓기 시작하면 던져 넣은 것은 무엇이든 풀어져 에센시아로 떠 있게 된다."},
+                 "Strike an ordinary cauldron with a wand and it becomes a crucible, a tool no thaumaturge goes long without. It takes things apart into the essentia they are made of, and lets that essentia be put together again another way. Set it over steady heat, a fire, lava, a magma block, a lit campfire or a nitor, and fill it with water; a bellows beside it hurries the boil. Then whatever is thrown in comes apart into essentia, and what has none is spat back out.",
+                 "평범한 가마솥을 완드로 치면 도가니가 된다. 이 기예에서 이만큼 자주 손이 가는 도구도 없다. 사물을 그것을 이루는 에센시아로 풀어 놓고, 그 에센시아를 다른 모양으로 다시 엮게 해 준다. 불, 용암, 마그마 블록, 불 붙은 모닥불, 니토르처럼 꺼지지 않는 열 위에 올리고 물을 채운다. 옆에 풀무를 두면 물이 더 빨리 끓는다. 물이 끓기 시작하면 던져 넣은 것은 무엇이든 풀어져 에센시아로 떠 있게 된다. 에센시아가 없는 것은 도로 튀어나온다."},
                 {"distil_essentia", "Distillation", "증류",
                  "Sooner or later you will need many kinds of essentia close at hand, not only the primals a wand draws in. Burning a thing is a crude way to ask what it is made of, but an honest one, and the alchemical furnace asks it. It burns fuel like any furnace, but instead of smelting what is put in, it boils it down into a murky slurry of raw essentia, every aspect still mixed together.",
                  "언젠가는 완드가 길어 오는 원초 상만이 아니라 여러 가지 에센시아를 가까이 두어야 한다. 무엇으로 이루어졌는지 묻는 데에 태우는 것은 거칠지만 정직한 방법이고, 연금 화로가 바로 그렇게 묻는다. 여느 화로처럼 연료를 때지만, 넣은 것을 굽는 대신 끓여서 상이 모두 뒤섞인 탁한 날것의 에센시아 슬러리로 만든다."},
@@ -1279,14 +1282,14 @@ public abstract class ModLanguageProvider extends LanguageProvider {
                  "A redstone signal switches the stabilizer off, and it lets the node go. While it holds, its pistons push further out the longer it keeps its grip.",
                  "레드스톤 신호를 주면 안정기가 꺼지고 노드를 놓아준다. 붙들고 있는 동안에는 오래 붙들수록 피스톤이 더 밀려 나온다."},
                 {"infernal_furnace", "2",
-                 "Build it three blocks every way: nether brick at the corners, obsidian on the edges and the floor, still lava in the middle with air above it, and iron bars in place of one of the four obsidian blocks beside the lava. Strike it with a wand to wake it. Things dropped in through the top are smelted and spat out where the bars were; anything that will not smelt is burned to nothing. A little flux escapes from it now and again.",
-                 "사방 세 칸으로 쌓는다. 모서리는 네더 벽돌, 변과 바닥은 흑요석, 가운데는 위가 비어 있는 고인 용암, 그리고 용암 옆 흑요석 넷 가운데 하나 자리에 철창을 둔다. 완드로 치면 깨어난다. 위로 떨어뜨린 것은 녹여서 철창이 있던 쪽으로 뱉는다. 녹지 않는 것은 타서 없어진다. 이따금 플럭스가 조금 새어 나온다."},
+                 "Build it three blocks every way: nether brick at the corners, obsidian on the edges and the floor, still lava in the middle with air above it, and iron bars in place of one of the four obsidian blocks beside the lava. Strike it with a wand to wake it. What is dropped in through the top is smelted and spat out where the bars were, or burned to nothing. A little flux escapes now and again. The obsidian touching the lava, below it and on its other sides, drinks ignis from a tube, and each point speeds the furnace for thirty seconds.",
+                 "사방 세 칸으로 쌓는다. 모서리는 네더 벽돌, 변과 바닥은 흑요석, 가운데는 위가 비어 있는 고인 용암, 그리고 용암 옆 흑요석 넷 가운데 하나 자리에 철창을 둔다. 완드로 치면 깨어난다. 위로 떨어뜨린 것은 녹여서 철창이 있던 쪽으로 뱉는다. 녹지 않는 것은 타서 없어진다. 이따금 플럭스가 조금 새어 나온다. 용암에 닿은 나머지 세 옆과 아래의 흑요석은 관으로 이그니스 에센시아를 받아 마시고, 한 점을 마실 때마다 화로가 30초 동안 더 빨리 일한다."},
                 {"runic_armor", "2",
                  "The shield fills again by itself, a point every two seconds, and every point is paid for with half a point each of air and earth vis, taken from an amulet of vis or a wand you carry. Once beaten all the way down, it waits four seconds before it starts to fill.\nThe charms cannot be enchanted in the ordinary way, but you are sure there are other ways to make them stronger, waiting to be found.",
                  "보호막은 스스로 다시 찬다. 2초마다 1씩 차고, 한 점마다 비스 부적이나 지닌 완드에서 공기와 흙 비스를 반 점씩 치른다. 끝까지 깎이고 나면 4초를 기다렸다가 다시 차기 시작한다.\n이 장신구들은 보통 방법으로는 마법부여할 수 없다. 하지만 더 강하게 만들 다른 길이 있을 것이 분명하고, 그것은 아직 찾아내기를 기다리고 있다."},
                 {"mirror_essentia", "2",
-                 "So something reaching for essentia near one mirror, an altar or a lamp, draws on the jars kept by the other, however far away they stand. Like the other mirrors, it is unsettled by use.",
-                 "그래서 한쪽 거울 근처에서 에센시아를 찾는 제단이나 램프는, 아무리 멀리 있든 다른 쪽 거울 곁의 단지에서 끌어 쓴다. 다른 거울처럼 쓰면 흔들린다."},
+                 "So something reaching for essentia near one mirror, an altar or a lamp, draws on the jars and reservoirs kept by the other, however far away they stand. It only ever gives; nothing can be put back through it.",
+                 "그래서 한쪽 거울 근처에서 에센시아를 찾는 제단이나 램프는, 아무리 멀리 있든 다른 쪽 거울 곁의 단지와 저장조에서 끌어 쓴다. 내주기만 할 뿐, 거울을 거쳐 되돌려 넣을 수는 없다."},
                 {"elemental_pick", "2",
                  "Used against any surface, it sounds out the stone behind it. For a few moments the ores, water and lava nearby show themselves, to you alone. Each tap wears the pick a little, so it is best spent where you mean to dig.",
                  "어떤 면에 대고 쓰면 그 너머의 돌을 짚어 본다. 잠시 동안 가까운 광석과 물과 용암이 드러나며, 그것은 쓴 사람에게만 보인다. 두드릴 때마다 곡괭이가 조금씩 닳으니, 파 들어갈 곳에서 쓰는 것이 좋다."},
@@ -1324,8 +1327,8 @@ public abstract class ModLanguageProvider extends LanguageProvider {
                  "If you know a formula and the right essentia is floating in the water, drop in the one thing it calls for last, its catalyst. The catalyst draws the essentia it needs into itself, turns into something new, and the crucible throws it out. Whatever is left over stays in the water for next time. Each working also uses some of the water, so top the pot up now and then. Do not leave essentia sitting long. A compound slowly boils down into one of its two parts, and a primal simply boils away.",
                  "제법을 알고 물에 알맞은 에센시아가 떠 있다면, 그 제법이 마지막으로 부르는 하나, 곧 촉매를 떨어뜨린다. 촉매는 필요한 에센시아를 제 안으로 끌어들여 새것으로 바뀌고, 도가니가 그것을 밖으로 뱉어 낸다. 남은 에센시아는 다음을 위해 물에 그대로 남는다. 일할 때마다 물도 조금씩 줄어드니 이따금 다시 채워야 한다. 다만 에센시아를 오래 묵혀 두지는 마라. 복합 상은 천천히 끓어 두 부분 가운데 하나로 줄고, 원초 상은 그냥 끓어 없어진다."},
                 {"crucible", "3",
-                 "What boils away is not merely wasted. It fouls the air about the crucible, and flux gas and flux goo gather above and beside it. Overfilling the pot does the same: past a hundred points, the excess leaks out a point at a time. A full crucible can be emptied with a bucket, but everything dissolved in it is thrown into the air at once, so it is not a thing to do lightly. And anything living that stands in the boiling water will be scalded.",
-                 "끓어 없어진 것은 그저 버려지는 데서 끝나지 않는다. 도가니 둘레의 공기를 더럽혀, 위와 옆으로 플럭스 기체와 플럭스 구스가 고인다. 너무 많이 채워도 마찬가지다. 백 점을 넘으면 넘친 만큼이 한 점씩 새어 나간다. 물이 가득한 도가니는 양동이로 퍼내 비울 수 있지만, 녹아 있던 것이 한꺼번에 공기 중으로 쏟아지니 가볍게 할 일은 아니다. 끓는 물에 들어선 산 것은 데고 만다."},
+                 "What boils away is not merely wasted. It fouls the air about the crucible, and flux gas and flux goo gather above and beside it. Overfilling the pot does the same: past a hundred points, the excess leaks out a point at a time. Breaking the crucible throws much of what is dissolved in it into the air at once, so it is not a thing to do lightly. And anything living that stands in the boiling water will be scalded.",
+                 "끓어 없어진 것은 그저 버려지는 데서 끝나지 않는다. 도가니 둘레의 공기를 더럽혀, 위와 옆으로 플럭스 기체와 플럭스 구스가 고인다. 너무 많이 채워도 마찬가지다. 백 점을 넘으면 넘친 만큼이 한 점씩 새어 나간다. 도가니를 부수면 녹아 있던 것의 상당수가 한꺼번에 공기 중으로 쏟아지니 가볍게 할 일은 아니다. 끓는 물에 들어선 산 것은 데고 만다."},
                 {"crucible", "4",
                  "A few workings are simple enough for anyone to manage, and their formulae follow. The first is the balanced shard: an ordinary vis shard steeped in the five primals it does not already hold, until it rings evenly with all six at once. Put a balanced shard in a furnace and it becomes salis mundus, of which more on the next page.",
                  "누구나 해낼 만큼 쉬운 일도 몇 가지 있으니, 그 제법은 뒤에 실었다. 첫째는 균형 조각이다. 흔한 비스 조각을 아직 지니지 않은 다섯 원초 상에 담가, 여섯 모두와 고르게 울리게 만든 것이다. 균형 조각을 화로에 구우면 살리스 문두스가 되는데, 다음 장에서 다룬다."},
@@ -1381,8 +1384,8 @@ public abstract class ModLanguageProvider extends LanguageProvider {
                  "While it is in hand, an outline shows where its blocks would go. The change tool setting key turns the square: laid flat against the face struck, or standing out from it upright or on its side. Every block laid costs the shovel a point of wear. Crouch while using it and all of this is set aside; it is only a shovel.",
                  "손에 들고 있으면 블록이 놓일 자리가 윤곽으로 보인다. 도구 설정 바꾸기 키로 네모가 서는 방향을 바꾼다. 친 면에 납작하게 붙이거나, 면에서 튀어나오게 세로로 혹은 가로로 세운다. 블록 하나를 깔 때마다 삽이 한 점씩 닳는다. 웅크리고 쓰면 이 모든 것이 멈추고 그냥 삽이 된다."},
                 {"distil_essentia", "2",
-                 "To sort the slurry out, set an arcane alembic on top of the smelter. The slurry rises into it slowly, and the alembic catches it one aspect at a time. Alembics can be stacked one above another over a single smelter, each holding an aspect of its own. Alumentum burned in the smelter sends the slurry up a fifth faster. Draw the essentia off with a phial, with a jar held against the alembic, or by tube.",
-                 "슬러리를 가르려면 연금 화로 위에 비전 증류기를 올린다. 슬러리가 천천히 그리로 올라오고, 증류기가 그것을 상 하나씩 받아 낸다. 화로 하나 위에 증류기를 여럿 쌓을 수 있고, 저마다 제 상을 하나씩 담는다. 화로에서 알루멘툼을 때면 슬러리가 5분의 1만큼 빨리 올라간다. 에센시아는 유리병으로, 증류기에 단지를 대서, 혹은 관으로 뽑아낸다."},
+                 "To sort the slurry out, set an arcane alembic on top of the furnace. Every two seconds the slurry rises into it, and the alembic catches it one aspect at a time. Up to five alembics can be stacked over a single furnace, each holding an aspect of its own: each one already holding something gets a point of it, and the lowest empty one a point of something else. Alumentum burned in the furnace sends the slurry up twice as often. Draw the essentia off with a phial, with a jar held against the alembic, or by tube.",
+                 "슬러리를 가르려면 연금 화로 위에 비전 증류기를 올린다. 2초마다 슬러리 한 점이 그리로 올라오고, 증류기가 그것을 상 하나씩 받아 낸다. 화로 하나 위에 증류기를 다섯까지 쌓을 수 있고, 저마다 제 상을 하나씩 담는다. 이미 무언가 담은 증류기는 저마다 제 상을 한 점씩 받고, 가장 아래의 빈 증류기는 다른 상을 한 점 받는다. 화로에서 알루멘툼을 때면 슬러리가 두 배 자주 올라간다. 에센시아는 유리병으로, 증류기에 단지를 대서, 혹은 관으로 뽑아낸다."},
                 {"enchant", "2",
                  "Every two seconds, while the item is worn or sits in the hotbar, repair mends a point of wear at its first level and two at its second. It goes only on the tools, weapons and armour of thaumaturgy, and it will not go together with unbreaking.",
                  "물건을 입고 있거나 핫바에 두면 수리는 2초마다 1단계에서 한 점, 2단계에서 두 점씩 고친다. 마법학의 도구·무기·갑옷에만 붙고, 내구성과는 함께 붙지 않는다."},

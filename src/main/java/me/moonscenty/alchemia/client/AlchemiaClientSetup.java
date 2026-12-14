@@ -14,7 +14,6 @@ import net.minecraft.core.Holder;
 import net.minecraft.util.FastColor;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
-import me.moonscenty.alchemia.block.entity.JarBlockEntity;
 import me.moonscenty.alchemia.client.particle.EssenceParticle;
 import me.moonscenty.alchemia.client.particle.SparkleParticle;
 import me.moonscenty.alchemia.registry.ModBlocks;
@@ -225,7 +224,7 @@ public class AlchemiaClientSetup {
         event.register(ModMenus.RESEARCH_TABLE.get(), ResearchTableScreen::new);
         event.register(ModMenus.ARCANE_WORKBENCH.get(), ArcaneWorkbenchScreen::new);
         event.register(ModMenus.DECONSTRUCTION_TABLE.get(), DeconstructionTableScreen::new);
-        event.register(ModMenus.ESSENTIA_SMELTER.get(), EssentiaSmelterScreen::new);
+        event.register(ModMenus.ALCHEMICAL_FURNACE.get(), AlchemicalFurnaceScreen::new);
         event.register(ModMenus.HAND_MIRROR.get(), HandMirrorScreen::new);
         event.register(ModMenus.HARNESS.get(), HarnessScreen::new);
         event.register(ModMenus.ARCANE_BORE.get(), ArcaneBoreScreen::new);
@@ -248,12 +247,6 @@ public class AlchemiaClientSetup {
                 level != null && pos != null && level.getBlockEntity(pos) instanceof FilterTubeBlockEntity filter
                         ? filter.only().map(aspect -> aspect.value().color()).orElse(0xFFFFFF)
                         : 0xFFFFFF, ModBlocks.TUBE_FILTER.get());
-
-        event.register((state, level, pos, tint) ->
-                level != null && pos != null && level.getBlockEntity(pos) instanceof JarBlockEntity jar
-                        ? (tint == 1 ? jar.label().map(aspect -> aspect.value().color()).orElse(0xFFFFFF)
-                                     : jar.colour())
-                        : 0xFFFFFF, ModBlocks.JAR.get(), ModBlocks.VOID_JAR.get());
 
         // original BlockLifterRenderer: a green glow on top, violet at the sides
         event.register((state, level, pos, tint) -> tint == 0 ? 0x00A000 : tint == 1 ? 0xDD11FF : -1,
@@ -466,6 +459,7 @@ public class AlchemiaClientSetup {
         event.registerBlockEntityRenderer(ModBlockEntities.MIRROR.get(), MirrorRenderer::new);
         event.registerBlockEntityRenderer(ModBlockEntities.ARCANE_BORE.get(), ArcaneBoreRenderer::new);
         event.registerBlockEntityRenderer(ModBlockEntities.ARCANE_BORE_BASE.get(), ArcaneBoreBaseRenderer::new);
+        event.registerBlockEntityRenderer(ModBlockEntities.JAR.get(), JarRenderer::new);
         event.registerBlockEntityRenderer(ModBlockEntities.NODE_JAR.get(), NodeJarRenderer::new);
         event.registerBlockEntityRenderer(ModBlockEntities.BRAIN_JAR.get(), BrainJarRenderer::new);
         event.registerBlockEntityRenderer(ModBlockEntities.ETHEREAL_BLOOM.get(), EtherealBloomRenderer::new);

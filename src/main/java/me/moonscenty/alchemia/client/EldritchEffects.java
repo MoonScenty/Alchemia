@@ -208,7 +208,7 @@ public final class EldritchEffects {
         }
     }
 
-    public static void deathBubble(net.minecraft.world.level.Level world, net.minecraft.core.BlockPos pos, int flowed,
+    public static void deathBubble(net.minecraft.world.level.Level world, net.minecraft.core.BlockPos pos, int meta,
             RandomSource random) {
         if (!(world instanceof ClientLevel level)) {
             return;
@@ -216,7 +216,7 @@ public final class EldritchEffects {
         // original BlockFluidDeath: a slimy bubble each display tick
         float size = 0.075F + random.nextFloat() * 0.075F;
         Minecraft.getInstance().particleEngine.add(new me.moonscenty.alchemia.client.particle.SlimyBubbleParticle(level,
-                pos.getX() + random.nextFloat(), pos.getY() + 0.1F + 0.225F * (3 - Math.min(flowed, 3)),
+                pos.getX() + random.nextFloat(), pos.getY() + 0.1F + 0.225F * meta,
                 pos.getZ() + random.nextFloat(), size, 0.3F - random.nextFloat() * 0.1F, 0.0F,
                 0.4F + random.nextFloat() * 0.1F, 0.8F));
     }
