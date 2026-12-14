@@ -29,11 +29,8 @@ import net.neoforged.neoforge.network.PacketDistributor;
 
 @EventBusSubscriber(modid = Alchemia.MODID)
 public final class RunicShield {
-    // ticks between points, the charged ring's speed-up, and the delay after breaking
-    public static final int RECHARGE = 40;
-    private static final int SHIELD_COST = 50;
+    // the charged ring's speed-up in ticks; the original counted 500 ms
     public static final int CHARGED_RING_QUICKER = 10;
-    public static final int BROKEN_WAIT = 80;
     private static final int RECOUNT = 100;
 
     public enum Upgrade {
@@ -94,13 +91,15 @@ public final class RunicShield {
             return;
         }
         long now = level.getGameTime();
-        // TC4 shieldCost: half a point each of aer and terra from the inventory
-        AspectList recharge = AspectList.of(ModAspects.AIR, SHIELD_COST).add(ModAspects.EARTH, SHIELD_COST);
+        // TC4 shieldCost, shieldRecharge (ms) and shieldWait
+        int cost = me.moonscenty.alchemia.AlchemiaConfig.server(me.moonscenty.alchemia.AlchemiaConfig.RUNIC_COST);
+        AspectList recharge = AspectList.of(ModAspects.AIR, cost).add(ModAspects.EARTH, cost);
         if (state.charge > state.most) {
             state.charge = state.most;
         } else if (state.charge < state.most && state.next < now
                 && me.moonscenty.alchemia.item.VisInventory.consume(player, recharge)) {
-            state.next = now + Math.max(0, RECHARGE - state.charged * CHARGED_RING_QUICKER);
+            int every = me.moonscenty.alchemia.AlchemiaConfig.server(me.moonscenty.alchemia.AlchemiaConfig.RUNIC_RECHARGE_SPEED) / 50;
+            state.next = now + Math.max(0, every - state.charged * CHARGED_RING_QUICKER);
             state.charge++;
         }
         tell(player, state);
@@ -211,7 +210,7 @@ public final class RunicShield {
             level.playSound(null, player, ModSounds.RUNIC_SHIELD_CHARGE.get(), SoundSource.PLAYERS, 1.0F, 1.0F);
         }
         if (charge <= 0) {
-            state.next = now + BROKEN_WAIT;
+            state.next = now + me.moonscenty.alchemia.AlchemiaConfig.server(me.moonscenty.alchemia.AlchemiaConfig.RUNIC_RECHARGE_DELAY);
         }
         state.charge = charge;
         tell(player, state);

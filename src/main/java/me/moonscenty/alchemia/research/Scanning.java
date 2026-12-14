@@ -29,7 +29,6 @@ import net.minecraft.world.phys.Vec3;
 public final class Scanning {
     public static final double REACH = 9.0;
     // original's values: the scanning soft cap per aspect, and what a new aspect adds
-    public static final int SOFT_CAP = 100;
     private static final int DISCOVERY_BONUS = 2;
 
     private Scanning() {
@@ -139,10 +138,11 @@ public final class Scanning {
                     ChatFormatting.DARK_AQUA);
         }
         int held = known.points(aspect);
-        if (held >= SOFT_CAP) {
+        int cap = me.moonscenty.alchemia.AlchemiaConfig.server(me.moonscenty.alchemia.AlchemiaConfig.ASPECT_TOTAL_CAP);
+        if (held >= cap) {
             amount = (int) Math.sqrt(amount);
         }
-        if (amount > 1 && held >= SOFT_CAP * 1.25F) {
+        if (amount > 1 && held >= cap * 1.25F) {
             amount = 1;
         }
         int added = amount;

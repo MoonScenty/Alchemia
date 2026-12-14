@@ -79,7 +79,11 @@ public final class WandDial {
         RenderSystem.enableBlend();
         RenderSystem.defaultBlendFunc();
         var pose = graphics.pose();
+        boolean bottom = me.moonscenty.alchemia.AlchemiaConfig.WAND_DIAL_BOTTOM.get();
         pose.pushPose();
+        if (bottom) {
+            pose.translate(0.0F, graphics.guiHeight() - 32, 0.0F);
+        }
         pose.pushPose();
         pose.scale(0.5F, 0.5F, 1.0F);
         graphics.blit(HUD, 0, 0, 0, 0, 64, 64);
@@ -89,7 +93,7 @@ public final class WandDial {
         for (Holder<Aspect> primal : ModAspects.primals()) {
             int amount = now.get(primal);
             pose.pushPose();
-            pose.mulPose(Axis.ZP.rotationDegrees(90.0F - 15.0F + index * 24.0F));
+            pose.mulPose(Axis.ZP.rotationDegrees((bottom ? 0.0F : 90.0F) - 15.0F + index * 24.0F));
             pose.translate(0.0F, -32.0F, 0.0F);
             pose.scale(0.5F, 0.5F, 1.0F);
             int filled = (int) (30.0F * amount / most);

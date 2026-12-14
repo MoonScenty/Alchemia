@@ -63,7 +63,7 @@ TC4(1.7.10-4.2.3.5) 원본 코드와 우리 코드를 일곱 갈래로 나눠 �
 ~~13. **주입·마법 장치**: Runic Matrix·Infusion Pillar(값 25, 모서리 돌, 남는 기둥과 짝 부수기, 주입 중 폭발, 뒤틀림 사고 1~5, candles 태그), Ethereal Bloom TC4 동작, Node in a Jar 애니메이션·몸체, Lamp of Growth 대상 처리·입자, Brain in a Jar 경험치 쏟기, Arcane Bore Base 여섯 면, Arcane Spa 아랫면, Research Table 리본 색, Arcane Worktable 소리, 완드 조립 때 마개·막대 연구 확인.~~ (2026-12-15 끝)
 ~~14. **아이템·엔티티 동작**: Wand 툴팁, Research Notes 툴팁, Phial·Ethereal Essence·Crystallized Essence 이름·툴팁, Eldritch Eye, Boots of the Traveller, Excavation Enlarge 비용, Primal 구슬 흔들림, Frost Shard, Orb of Primal Energy, Following Item 벽 뚫기, Magic Item·PermanentItem, Runic Shielding 충전·HUD, Runed Stone 아이템·상, Thaumonomicon Cheat Sheet, Eldritch Obelisk Placer, Thaumometer 끊기·`cameraticks`. 우리만 있는 `scan`·`poof` 소리와 ScanHintOverlay는 걷어낼지 먼저 묻는다.~~ (2026-12-15 끝)
 ~~15. **월드 생성**: Mound, Eldritch Ring과 미로 연동, Key Room 수호자, Big Magic Tree 잎, Silverwood 묘목 나무·둘레 Vishroom, End 노드, Eldritch 바이옴 사전 갈래, Hilltop Stones·Totem·Wizard Tower·Banker Home 배치 제약, 월드 생성 설정. 우리만 있는 Passage Room은 걷어낼지 먼저 묻는다.~~ (2026-12-15 끝, 남은 부분은 각 항목에 적음)
-16. **체계·설정**: 상 값(Charged Creeper, 플레이어 스캔, 재료 유도의 보너스), 제작 뒤틀림(Primal Staff 막대 태그, Thaumatorium), 명령어 구조, Config 옵션.
+~~16. **체계·설정**: 상 값(Charged Creeper, 플레이어 스캔, 재료 유도의 보너스), 제작 뒤틀림(Primal Staff 막대 태그, Thaumatorium), 명령어 구조, Config 옵션.~~ (2026-12-15 끝)
 17. **그림과 효과**: Focal Manipulator 작업 입자, Paving Stone of Warding 룬 입자, Empty Space 터널 면, Eldritch Obelisk Outer Lands 그림, Ancient Locking Mechanism 반짝이, Eldritch Nothing 16겹 렌더, Alumentum·Ember·Explosive Fireball·Pech Blast·Primal Arrow 그림, Tainted Crust 착지 효과·수명, Magical Forest 꽃·풀·Eerie 잎 색, 효과 색 여섯·셰이더 둘, 연구 글 속 그림(`<IMG>`), Nitor 아이템 그림.
 
 ---
@@ -1002,7 +1002,7 @@ TC4 연구 글에는 있는데 우리 코드에는 없는 동작이다. 글에�
 - **Vis 할인 수치**(`item/VisDiscount.java`)
   - Goggles 5, Harness 5(Air)/2, robe 2/2/1, Void Robe 5, Cultist Robe 1, Cultist Boots 1, Cultist Plate 0.
   - exhaustion은 레벨마다 −10, 바닥값 0.1, sceptre −0.1, frugal /10.
-- **Wand dial HUD**(`client/WandDial.java`): renderCastingWandHud와 같다. 다른 것은 차이 18의 설정 하나뿐이다.
+- **Wand dial HUD**(`client/WandDial.java`): renderCastingWandHud와 같다. `wand_dial_bottom` 설정도 있다.
 - **Loot bag**(`item/LootBagItem.java`, ItemLootBag, Utils.generateLoot, Config 526–581 대조)
   - 열면 8~12개가 나오고 coins 소리가 난다.
   - 장비 확률은 0.025×rarity이고, genGear 품질 사다리가 같다.
@@ -1072,17 +1072,17 @@ TC4 연구 글에는 있는데 우리 코드에는 없는 동작이다. 글에�
    - 1.7.10에만 있는 것(켜진 redstone ore, 철·금 가루, 불·물·용암·포털 블록, 켜진 화로)은 1.21 적응으로 보고 뺐다.
    - `blockCosmeticSolid` meta 0(Earth 4, Darkness 2, Eldritch 2)과 Taint Fibres meta 1–4: 확인 못 함.
 
-2. **Charged Creeper의 entity aspect** — 없음
+2. ~~**Charged Creeper의 entity aspect** — 없음~~ 고침(2026-12-15): 충전된 creeper는 Herba 3, Ignis 3, Potentia 3을 따로 갖는다(`aspect/Aspects.java`).
    - TC4: NBT `powered` 조건으로 Plant 3, Fire 3, Potentia 3을 준다.
    - 우리: 스캔 키에서만 구분하고(`research/Scanning.java:92`) aspect는 일반 creeper와 같다.
    - 크기: 작음. 문서 기록: 없음.
-3. **Player 스캔** — 없음
+3. ~~**Player 스캔** — 없음~~ 고침(2026-12-15): `Aspects.ofPlayer`가 Humanus 4에 "player_이름"의 hashCode를 씨드로 고른 상 셋을 4씩 더한다. azanor·direwolf20·pahimar의 몫도 TC4대로다.
    - TC4 ScanManager: Man 4에 플레이어 이름을 씨드로 고른 aspect 셋을 각 4씩 더한다.
    - 우리: 데이터 맵에 player가 없어 `Aspects.of`가 빈 목록을 돌려주고(`aspect/Aspects.java:71-79`), "nothing" 메시지가 나온다.
    - 크기: 작음. 문서 기록: 없음.
 4. **Golem entity tag** — 없음. Golem 엔티티가 없다. 크기: 중간. 문서 기록: 있음(golemancy 미해결).
 5. **TaintSpore, TaintSwarmer entity tag** — 없음. 엔티티가 없다(TC4 ConfigEntities 133–135). 크기: 작음. 문서 기록: 확인 못 함.
-6. **재료 유도 시 bonus 포함** — 동작 다름
+6. ~~**재료 유도 시 bonus 포함** — 동작 다름~~ 고침(2026-12-15): 유도용 값(`RAW`)과 보너스를 더한 값(`CACHE`)을 나눠, 레시피에는 보너스 없는 값만 넘긴다. splash 물약의 Entropy 2는 효과가 있을 때만 준다.
    - TC4: 재료의 getObjectTags만 쓴다.
    - 우리: 캐시에 bonus를 적용한 값을 넣고 그것을 재료값으로 다시 쓴다(`aspect/Aspects.java:66`).
    - 또 splash 물약은 늘 Entropy 2를 받는다(TC4와 사소한 차이).
@@ -1122,11 +1122,11 @@ TC4 연구 글에는 있는데 우리 코드에는 없는 동작이다. 글에�
     - TC4: aspect 아이콘이 붙은 화면 알림, `random.orb` 소리, 연구 완료 팝업.
     - 우리: 채팅(`research/Scanning.java`의 `say`)과 vanilla advancement 틀의 toast(`client/ResearchToast.java`)를 쓴다.
     - 크기: 중간. 문서 기록: 일부(toast만, 계획 1346).
-14. **WARPS_WHEN_MADE 태그** — 값 다름
+14. ~~**WARPS_WHEN_MADE 태그** — 값 다름~~ 고침(2026-12-15): Primal Staff 막대를 넣었다. 남은 것: Golem placer meta 4(golemancy).
     - Primal Staff rod(TC4 itemWandRod meta 100, warp 1)가 빠졌다(`datagen/ModItemTagsProvider.java:41`).
     - Golem placer meta 4는 golemancy 대기 중이다.
     - 크기: 작음. 문서 기록: 없음(golem 쪽만 있음).
-15. **Thaumatorium 제작 warp** — 동작 다름
+15. ~~**Thaumatorium 제작 warp** — 동작 다름~~ 고침(2026-12-15): TC4 recipePlayer처럼 레시피를 고른 사람을 기억해 두고(`choosers`), 만들 때 그 사람에게 CraftWarp를 부른다.
     - TC4: Thaumatorium도 crafting 이벤트를 발생시켜 sticky warp를 준다.
     - 우리: `ThaumatoriumBlockEntity`가 CraftWarp를 부르지 않는다.
     - 크기: 작음. 문서 기록: 없음.
@@ -1134,13 +1134,19 @@ TC4 연구 글에는 있는데 우리 코드에는 없는 동작이다. 글에�
     - TC4 ItemBaubleBlanks: 1%.
     - 우리 `item/bauble/ApprenticeRingItem.java:13`: `OFF = 5`, 곧 5%.
     - 크기: 중간. 문서 기록: 없음.
-17. **설정 `wand_dial_bottom`** — 없음. dial을 아래에 두는 옵션이다. 크기: 작음. 문서 기록: 없음.
-18. **Config 옵션 대부분** — 없음
+17. ~~**설정 `wand_dial_bottom`** — 없음~~ 고침(2026-12-15): client `wandDialBottom`. 다이얼을 화면 아래로 내리고 막대 각도의 90도를 뺀다. 옛 설명: dial을 아래에 두는 옵션이다. 크기: 작음. 문서 기록: 없음.
+18. ~~**Config 옵션 대부분** — 없음~~ 고침(2026-12-15): TC4에 있고 우리에게 그 기능이 있는 것을 넣었다.
+    - common: nodeRarity, specialNodeRarity, biomeTaintSpread(정수, 0이면 땅이 안 번진다), biomeTaintFromFlux, spawn 토글 6개(자연 스폰만 막는다), blueMagicalForest(biome modifier `blue_forest`).
+    - server(접속하면 받는다): researchDifficulty, aspectTotalCap, hardModeNodes, wussMode, runicRechargeSpeed·Delay·Cost.
+    - client: wandDialBottom, colorBlind, shaders, crooked, glowingTaint.
+    - 옛 `taintSpreads`는 fibre 번짐까지 막았지만 TC4에는 그런 옵션이 없어 지웠다.
+    - 남은 것: allow_mirrors, allow_warded_stone(레시피·연구를 켜고 끄는 조건이 필요하다), portablehole_blacklist, notification_delay/max(PlayerNotifications 없음), golem 설정.
+    - 옛 설명:
     - TC4에는 옵션이 약 60개 있다. 우리 `AlchemiaConfig.java`에는 4개뿐이다.
     - 빠진 예: wuss_mode, color_blind, shaders, hard_mode_nodes, node_rarity, special_node_rarity, research_difficulty, aspect_total_cap, 생성·스폰 토글, allow_mirrors, allow_cheat_sheet, allow_warded_stone, glowing_taint, runic 설정, notification delay/max, taint biome weight, blue_magical_forest, biome_taint_from_flux.
     - 이 가운데 상당수는 1.21과 무관하다.
     - 크기: 중간. 문서 기록: 일부(soilToDirt만).
-19. **명령어 구조** — 동작 다름
+19. ~~**명령어 구조** — 동작 다름~~ 고침(2026-12-15): `/thaumcraft`·`/thaum`·`/tc` 아래에 TC4의 `help`, `research <list|player> <all|reset|연구>`(부모·숨은 부모·형제까지), `aspect <player> <aspect|all> <양>`, `warp <player> <add|set> <양> [PERM|TEMP]`를 두었다. 우리만 있던 하위 명령은 지웠다.
     - TC4: `thaum`/`tc` 아래에 `help`, `research list`, `research <player> <all|reset|key>`, `aspect <player> <aspect|all> <amt>`, `warp <player> <add|set> <amt> [PERM|TEMP]`.
     - 우리 `player/ThaumcraftCommand.java`: 자기 자신만 대상으로 하고 `aspects list/discover/points/forget`, `research list/grant/forget`, `warp get/check/<kind>`를 둔다. 별칭은 `thaumcraft`/`tc`이다.
     - 크기: 작음. 문서 기록: 확인 못 함.

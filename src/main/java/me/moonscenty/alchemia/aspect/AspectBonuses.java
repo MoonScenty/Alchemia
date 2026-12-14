@@ -133,11 +133,12 @@ public final class AspectBonuses {
             return base;
         }
         AspectList result = base.mergeMax(ModAspects.WATER, 1);
-        if (stack.getItem() instanceof SplashPotionItem) {
+        var effects = stack.getOrDefault(DataComponents.POTION_CONTENTS, PotionContents.EMPTY).getAllEffects();
+        // original: only a splash potion that holds an effect
+        if (stack.getItem() instanceof SplashPotionItem && effects.iterator().hasNext()) {
             result = result.mergeMax(ModAspects.ENTROPY, 2);
         }
-        for (MobEffectInstance effect : stack.getOrDefault(DataComponents.POTION_CONTENTS, PotionContents.EMPTY)
-                .getAllEffects()) {
+        for (MobEffectInstance effect : effects) {
             int level = effect.getAmplifier() + 1;
             result = result.mergeMax(ModAspects.MAGIC, level * 2);
             Holder<Aspect> aspect = FROM_EFFECT.get(effect.getEffect());

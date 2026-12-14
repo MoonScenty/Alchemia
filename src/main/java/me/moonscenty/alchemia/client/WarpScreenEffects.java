@@ -63,7 +63,7 @@ public final class WarpScreenEffects {
             vignette--;
         }
         for (Filter filter : FILTERS) {
-            boolean wanted = player.hasEffect(filter.effect());
+            boolean wanted = me.moonscenty.alchemia.AlchemiaConfig.SHADERS.get() && player.hasEffect(filter.effect());
             if (wanted && !ACTIVE.containsKey(filter)) {
                 load(client, filter);
             } else if (!wanted && ACTIVE.containsKey(filter)) {

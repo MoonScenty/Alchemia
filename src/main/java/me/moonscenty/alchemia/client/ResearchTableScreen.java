@@ -233,6 +233,11 @@ public class ResearchTableScreen extends AbstractContainerScreen<ResearchTableMe
         float red = 0.7F + Mth.sin((float) (ticks / 10.0)) * 0.15F;
         float green = 0.7F + Mth.sin((float) (ticks / 11.0)) * 0.15F;
         float blue = 0.7F + Mth.sin((float) (ticks / 12.0)) * 0.15F;
+        if (me.moonscenty.alchemia.AlchemiaConfig.COLOR_BLIND.get()) {
+            red /= 1.8F;
+            green /= 1.8F;
+            blue /= 1.8F;
+        }
         RenderSystem.enableBlend();
         RenderSystem.blendFunc(GlStateManager.SourceFactor.SRC_ALPHA, GlStateManager.DestFactor.ONE);
         graphics.setColor(red, green, blue, 1F);

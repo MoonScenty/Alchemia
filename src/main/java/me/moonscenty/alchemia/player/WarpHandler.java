@@ -45,7 +45,8 @@ public class WarpHandler {
         if (player.level().isClientSide || !(player instanceof ServerPlayer server)) {
             return;
         }
-        if (player.tickCount > 0 && player.tickCount % CHECK_INTERVAL == 0 && !player.hasEffect(ModEffects.WARP_WARD)) {
+        if (!me.moonscenty.alchemia.AlchemiaConfig.server(me.moonscenty.alchemia.AlchemiaConfig.WUSS_MODE) && player.tickCount > 0 && player.tickCount % CHECK_INTERVAL == 0
+                && !player.hasEffect(ModEffects.WARP_WARD)) {
             check(server);
         }
         // original's period

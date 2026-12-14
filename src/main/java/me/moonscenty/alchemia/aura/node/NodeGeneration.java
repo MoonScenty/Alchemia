@@ -22,8 +22,13 @@ import net.minecraft.world.level.block.state.BlockState;
 // TC4 ThaumcraftWorldGenerator.createRandomNodeAt / createNodeAt
 public final class NodeGeneration {
     // original Config defaults
-    public static final int NODE_RARITY = 36;
-    public static final int SPECIAL_NODE_RARITY = 18;
+    public static int nodeRarity() {
+        return me.moonscenty.alchemia.AlchemiaConfig.NODE_RARITY.get();
+    }
+
+    public static int specialNodeRarity() {
+        return me.moonscenty.alchemia.AlchemiaConfig.SPECIAL_NODE_RARITY.get();
+    }
 
     private NodeGeneration() {
     }
@@ -35,7 +40,7 @@ public final class NodeGeneration {
             type = NodeType.PURE;
         } else if (eerie) {
             type = NodeType.DARK;
-        } else if (random.nextInt(SPECIAL_NODE_RARITY) == 0) {
+        } else if (random.nextInt(specialNodeRarity()) == 0) {
             type = switch (random.nextInt(10)) {
                 case 0, 1, 2 -> NodeType.DARK;
                 case 3, 4, 5 -> NodeType.UNSTABLE;
@@ -45,7 +50,7 @@ public final class NodeGeneration {
         }
 
         NodeModifier modifier = null;
-        if (random.nextInt(SPECIAL_NODE_RARITY / 2) == 0) {
+        if (random.nextInt(specialNodeRarity() / 2) == 0) {
             modifier = NodeModifier.values()[random.nextInt(3)];
         }
 
@@ -75,7 +80,7 @@ public final class NodeGeneration {
         }
         for (int i = 0; i < 3; i++) {
             if (random.nextBoolean()) {
-                List<Holder<Aspect>> pool = random.nextInt(SPECIAL_NODE_RARITY) == 0 ? complexes : basics;
+                List<Holder<Aspect>> pool = random.nextInt(specialNodeRarity()) == 0 ? complexes : basics;
                 found = found.mergeMax(pool.get(random.nextInt(pool.size())), 1);
             }
         }

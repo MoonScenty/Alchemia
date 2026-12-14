@@ -58,6 +58,30 @@ public class AspectRuleTests {
         helper.assertValueEqual(splash.get(ModAspects.ENTROPY), 2, "splashing is entropy");
         helper.assertValueEqual(splash.get(ModAspects.FIRE), 2, "fire resistance has its own mix");
         helper.assertValueEqual(splash.get(ModAspects.ARMOR), 1, "of fire and armour");
+        AspectList splashedWater = Aspects.of(PotionContents.createItemStack(Items.SPLASH_POTION, Potions.WATER));
+        helper.assertValueEqual(splashedWater.get(ModAspects.ENTROPY), 0, "a splash of nothing has no entropy");
+        helper.succeed();
+    }
+
+    @GameTest(template = TEMPLATE)
+    public static void aChargedCreeperAndAPlayerHaveTheirOwnAspects(GameTestHelper helper) {
+        var creeper = helper.spawnWithNoFreeWill(EntityType.CREEPER, new BlockPos(1, 2, 1));
+        AspectList plain = Aspects.of(creeper);
+        helper.assertValueEqual(plain.get(ModAspects.ENERGY), 0, "a plain creeper has no potentia");
+        var saved = new net.minecraft.nbt.CompoundTag();
+        creeper.addAdditionalSaveData(saved);
+        saved.putBoolean("powered", true);
+        creeper.readAdditionalSaveData(saved);
+        AspectList charged = Aspects.of(creeper);
+        helper.assertValueEqual(charged.get(ModAspects.PLANT), 3, "a charged creeper has herba 3");
+        helper.assertValueEqual(charged.get(ModAspects.FIRE), 3, "ignis 3");
+        helper.assertValueEqual(charged.get(ModAspects.ENERGY), 3, "and potentia 3");
+
+        AspectList someone = Aspects.ofPlayer("someone");
+        helper.assertTrue(someone.get(ModAspects.MAN) >= 4, "a player is humanus");
+        int total = someone.sortedByName().stream().mapToInt(someone::get).sum();
+        helper.assertValueEqual(total, 16, "with three more aspects of four each");
+        helper.assertValueEqual(Aspects.ofPlayer("someone"), someone, "always the same three for one name");
         helper.succeed();
     }
 

@@ -84,7 +84,7 @@ public class EssentiaDeviceTests {
 
         BlockPos at = helper.absolutePos(crucible.above());
         var it = (me.moonscenty.alchemia.block.entity.ThaumatoriumBlockEntity) helper.getLevel().getBlockEntity(at);
-        it.toggle(Alchemia.id("thaumium_ingot_from_iron"));
+        it.toggle(Alchemia.id("thaumium_ingot_from_iron"), null);
         it.setItem(0, new net.minecraft.world.item.ItemStack(net.minecraft.world.item.Items.IRON_INGOT, 2));
 
         for (int tick = 0; tick < 200; tick++) {
@@ -113,7 +113,7 @@ public class EssentiaDeviceTests {
         helper.setBlock(crucible.above(2), made.setValue(me.moonscenty.alchemia.block.ThaumatoriumBlock.TOP, true));
         BlockPos at = helper.absolutePos(crucible.above());
         var it = (me.moonscenty.alchemia.block.entity.ThaumatoriumBlockEntity) helper.getLevel().getBlockEntity(at);
-        it.toggle(Alchemia.id("thaumium_ingot_from_iron"));
+        it.toggle(Alchemia.id("thaumium_ingot_from_iron"), null);
         it.setItem(0, new net.minecraft.world.item.ItemStack(net.minecraft.world.item.Items.IRON_INGOT));
         for (int tick = 0; tick < 50; tick++) {
             me.moonscenty.alchemia.block.entity.ThaumatoriumBlockEntity.serverTick(helper.getLevel(), at,

@@ -20,9 +20,6 @@ import net.minecraft.world.level.block.state.BlockState;
 
 // original BlockTaintFibres' spreading, shared with BlockTaint
 public final class TaintSpread {
-    // TC4's biome_taint_spread 200, times five
-    public static final int LAND_SPREADS_ONE_IN = 1000;
-
     private TaintSpread() {
     }
 
@@ -57,9 +54,6 @@ public final class TaintSpread {
 
     // TC4 BlockTaintFibres.spreadFibres: on open ground one in ten becomes a growth
     public static boolean spreadFibres(ServerLevel level, BlockPos at) {
-        if (!AlchemiaConfig.TAINT_SPREADS.get()) {
-            return false;
-        }
         BlockState state = level.getBlockState(at);
         boolean soft = state.isAir() || state.canBeReplaced() || state.getBlock() instanceof FlowerBlock
                 || state.is(BlockTags.LEAVES);
@@ -99,11 +93,12 @@ public final class TaintSpread {
     // TC4 taintBiomeSpread: now and then the land beside a well-rooted patch turns;
     // land here comes in cells four blocks wide, so beside is a cell over
     public static void spreadLand(ServerLevel level, BlockPos from, RandomSource random) {
-        if (!AlchemiaConfig.TAINT_SPREADS.get()) {
+        int rate = AlchemiaConfig.BIOME_TAINT_SPREAD.get();
+        if (rate <= 0) {
             return;
         }
         BlockPos beside = from.offset((random.nextInt(3) - 1) * 4, 0, (random.nextInt(3) - 1) * 4);
-        if (!inTaintedLand(level, beside) && random.nextInt(LAND_SPREADS_ONE_IN) == 0
+        if (!inTaintedLand(level, beside) && random.nextInt(rate * 5) == 0
                 && adjacentTaint(level, from) >= 2) {
             spoil(level, beside, true);
             roots(level, from, random);

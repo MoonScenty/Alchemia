@@ -72,7 +72,8 @@ public final class NodeBehaviour {
     }
 
     private static boolean hungryFirst(Level level, BlockPos pos, AuraNodeBlockEntity node, boolean change) {
-        if (node.type != NodeType.HUNGRY) {
+        // original hard_mode_nodes
+        if (node.type != NodeType.HUNGRY || !me.moonscenty.alchemia.AlchemiaConfig.server(me.moonscenty.alchemia.AlchemiaConfig.HARD_MODE_NODES)) {
             return change;
         }
         Vec3 centre = Vec3.atCenterOf(pos);
@@ -266,7 +267,7 @@ public final class NodeBehaviour {
         if (node.type == NodeType.TAINTED && node.count % 50 == 0) {
             BlockPos spot = pos.offset(random.nextInt(8) - random.nextInt(8), 0, random.nextInt(8) - random.nextInt(8));
             paint(level, spot, ModBiomes.TAINTED_LAND);
-            if (random.nextBoolean()) {
+            if (me.moonscenty.alchemia.AlchemiaConfig.server(me.moonscenty.alchemia.AlchemiaConfig.HARD_MODE_NODES) && random.nextBoolean()) {
                 BlockPos fibre = pos.offset(random.nextInt(5) - random.nextInt(5), random.nextInt(5) - random.nextInt(5),
                         random.nextInt(5) - random.nextInt(5));
                 TaintSpread.spreadFibres(level, fibre);
@@ -336,7 +337,7 @@ public final class NodeBehaviour {
         BlockPos spot = pos.offset(random.nextInt(12) - random.nextInt(12), 0,
                 random.nextInt(12) - random.nextInt(12));
         paint(level, spot, ModBiomes.EERIE);
-        if (random.nextBoolean()
+        if (me.moonscenty.alchemia.AlchemiaConfig.server(me.moonscenty.alchemia.AlchemiaConfig.HARD_MODE_NODES) && random.nextBoolean()
                 && level.getNearestPlayer(pos.getX() + 0.5, pos.getY() + 0.5, pos.getZ() + 0.5, 24.0, false) != null) {
             var zombie = ModEntities.FURIOUS_ZOMBIE.get().create(level);
             if (zombie != null && level.getEntitiesOfClass(zombie.getClass(), new AABB(pos).inflate(10.0, 6.0, 10.0))

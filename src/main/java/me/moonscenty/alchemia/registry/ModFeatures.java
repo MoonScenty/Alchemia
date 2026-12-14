@@ -53,6 +53,9 @@ public class ModFeatures {
     public static final DeferredHolder<com.mojang.serialization.MapCodec<? extends net.neoforged.neoforge.common.world.BiomeModifier>,
             com.mojang.serialization.MapCodec<me.moonscenty.alchemia.worldgen.HalloweenSpawnsModifier>> HALLOWEEN_SPAWNS =
             BIOME_MODIFIERS.register("halloween_spawns", () -> me.moonscenty.alchemia.worldgen.HalloweenSpawnsModifier.CODEC);
+    public static final DeferredHolder<com.mojang.serialization.MapCodec<? extends net.neoforged.neoforge.common.world.BiomeModifier>,
+            com.mojang.serialization.MapCodec<me.moonscenty.alchemia.worldgen.BlueForestModifier>> BLUE_FOREST =
+            BIOME_MODIFIERS.register("blue_forest", () -> me.moonscenty.alchemia.worldgen.BlueForestModifier.CODEC);
 
     public static final DeferredHolder<Feature<?>, InfusedStoneFeature> INFUSED_STONE = FEATURES.register("infused_stone",
             () -> new InfusedStoneFeature(NoneFeatureConfiguration.CODEC));

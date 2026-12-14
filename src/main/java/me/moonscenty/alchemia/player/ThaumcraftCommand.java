@@ -1,23 +1,27 @@
 package me.moonscenty.alchemia.player;
 
-import java.util.Locale;
+import java.util.List;
 
 import com.mojang.brigadier.arguments.IntegerArgumentType;
+import com.mojang.brigadier.arguments.StringArgumentType;
 import com.mojang.brigadier.builder.LiteralArgumentBuilder;
-import com.mojang.brigadier.exceptions.CommandSyntaxException;
 
 import me.moonscenty.alchemia.Alchemia;
 import me.moonscenty.alchemia.aspect.Aspect;
 import me.moonscenty.alchemia.registry.ModAspects;
 import me.moonscenty.alchemia.research.ModResearch;
+import me.moonscenty.alchemia.research.ResearchCompletion;
 import me.moonscenty.alchemia.research.ResearchEntry;
 import me.moonscenty.alchemia.research.StartingResearch;
+
+import net.minecraft.ChatFormatting;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
 import net.minecraft.commands.SharedSuggestionProvider;
+import net.minecraft.commands.arguments.EntityArgument;
 import net.minecraft.commands.arguments.ResourceLocationArgument;
-import net.minecraft.core.Registry;
 import net.minecraft.core.Holder;
+import net.minecraft.core.Registry;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerPlayer;
@@ -31,170 +35,179 @@ public class ThaumcraftCommand {
     public static void onRegisterCommands(RegisterCommandsEvent event) {
         var main = event.getDispatcher().register(Commands.literal("thaumcraft")
                 .requires(source -> source.hasPermission(2))
-                .then(aspects())
+                .then(Commands.literal("help").executes(context -> help(context.getSource())))
                 .then(research())
+                .then(aspect())
                 .then(warp()));
-        event.getDispatcher().register(Commands.literal("tc")
-                .requires(source -> source.hasPermission(2))
-                .redirect(main));
+        // original aliases
+        for (String alias : new String[] {"thaum", "tc"}) {
+            event.getDispatcher().register(Commands.literal(alias)
+                    .requires(source -> source.hasPermission(2))
+                    .redirect(main));
+        }
     }
 
-    private static LiteralArgumentBuilder<CommandSourceStack> aspects() {
-        return Commands.literal("aspects")
-                .then(Commands.literal("list").executes(context -> listAspects(context.getSource())))
-                .then(Commands.literal("discover")
-                        .then(Commands.literal("all").executes(context -> discoverAll(context.getSource())))
-                        .then(Commands.argument("aspect", ResourceLocationArgument.id())
-                                .executes(context -> discover(context.getSource(), ResourceLocationArgument.getId(context, "aspect")))))
-                .then(Commands.literal("points")
-                        .then(Commands.argument("amount", IntegerArgumentType.integer(-1000, 1000))
-                                .executes(context -> addPoints(context.getSource(),
-                                        IntegerArgumentType.getInteger(context, "amount")))))
-                .then(Commands.literal("forget").executes(context -> forget(context.getSource())));
+    private static int help(CommandSourceStack source) {
+        for (String line : new String[] {
+                "/thaum and /tc work as well as /thaumcraft.",
+                "Give a player research, every entry, or set them back to the start:",
+                "  /thaumcraft research <list|player> <all|reset|research>",
+                "Give a player research points of one aspect or of all:",
+                "  /thaumcraft aspect <player> <aspect|all> <amount>",
+                "Add to or set a player's warp; without PERM or TEMP it is the ordinary kind:",
+                "  /thaumcraft warp <player> <add|set> <amount> [PERM|TEMP]"}) {
+            source.sendSystemMessage(Component.literal(line).withStyle(ChatFormatting.DARK_AQUA));
+        }
+        return 1;
     }
 
     private static LiteralArgumentBuilder<CommandSourceStack> research() {
         return Commands.literal("research")
                 .then(Commands.literal("list").executes(context -> listResearch(context.getSource())))
-                .then(Commands.literal("grant")
-                        .then(Commands.literal("all").executes(context -> grantAll(context.getSource())))
-                        .then(Commands.argument("entry", ResourceLocationArgument.id())
+                .then(Commands.argument("player", EntityArgument.player())
+                        .then(Commands.literal("all").executes(context -> grantAll(context.getSource(),
+                                EntityArgument.getPlayer(context, "player"))))
+                        .then(Commands.literal("reset").executes(context -> reset(context.getSource(),
+                                EntityArgument.getPlayer(context, "player"))))
+                        .then(Commands.argument("research", ResourceLocationArgument.id())
                                 .suggests((context, builder) -> SharedSuggestionProvider.suggestResource(
                                         entries(context.getSource()).keySet(), builder))
-                                .executes(context -> grant(context.getSource(), ResourceLocationArgument.getId(context, "entry")))))
-                .then(Commands.literal("forget").executes(context -> forgetResearch(context.getSource())));
+                                .executes(context -> grant(context.getSource(),
+                                        EntityArgument.getPlayer(context, "player"),
+                                        ResourceLocationArgument.getId(context, "research")))));
     }
 
     private static Registry<ResearchEntry> entries(CommandSourceStack source) {
         return source.registryAccess().registryOrThrow(ModResearch.ENTRY_KEY);
     }
 
-    private static int listResearch(CommandSourceStack source) throws CommandSyntaxException {
-        PlayerKnowledge knowledge = PlayerKnowledge.of(source.getPlayerOrException());
-        Registry<ResearchEntry> entries = entries(source);
-        String done = knowledge.completedResearch().stream().map(ResourceLocation::toString).sorted()
-                .reduce((a, b) -> a + ", " + b).orElse("-");
-        source.sendSuccess(() -> Component.literal("Completed " + knowledge.completedResearch().size()
-                + " of " + entries.size() + ": " + done), false);
-        return knowledge.completedResearch().size();
+    private static void done(CommandSourceStack source, ServerPlayer player, String told) {
+        player.sendSystemMessage(Component.literal(source.getTextName() + " " + told).withStyle(ChatFormatting.DARK_PURPLE));
+        source.sendSuccess(() -> Component.literal("Success!").withStyle(ChatFormatting.DARK_PURPLE), true);
     }
 
-    private static int grant(CommandSourceStack source, ResourceLocation id) throws CommandSyntaxException {
-        ServerPlayer player = source.getPlayerOrException();
+    private static int listResearch(CommandSourceStack source) {
+        entries(source).keySet().stream().sorted().forEach(id ->
+                source.sendSystemMessage(Component.literal(id.toString()).withStyle(ChatFormatting.DARK_PURPLE)));
+        return entries(source).size();
+    }
+
+    private static int grant(CommandSourceStack source, ServerPlayer player, ResourceLocation id) {
         if (!entries(source).containsKey(id)) {
             source.sendFailure(Component.literal("No such research: " + id));
             return 0;
         }
-        PlayerKnowledge.update(player, knowledge -> knowledge.withResearch(id));
-        source.sendSuccess(() -> Component.literal("Completed " + id), false);
+        grantWithRequisites(source, player, id);
+        done(source, player, "gave you " + id + " and all it rests on.");
         return 1;
     }
 
-    private static int grantAll(CommandSourceStack source) throws CommandSyntaxException {
-        ServerPlayer player = source.getPlayerOrException();
-        Registry<ResearchEntry> entries = entries(source);
-        PlayerKnowledge.update(player, knowledge -> {
-            for (ResourceLocation id : entries.keySet()) {
-                knowledge = knowledge.withResearch(id);
+    // original giveRecursiveResearch: parents, hidden parents and siblings too
+    private static void grantWithRequisites(CommandSourceStack source, ServerPlayer player, ResourceLocation id) {
+        if (PlayerKnowledge.of(player).hasResearch(id)) {
+            return;
+        }
+        ResearchCompletion.learn(player, id);
+        entries(source).getOptional(id).ifPresent(entry -> {
+            for (List<ResourceLocation> next : List.of(entry.parents(), entry.hiddenParents(), entry.siblings())) {
+                for (ResourceLocation other : next) {
+                    grantWithRequisites(source, player, other);
+                }
             }
-            return knowledge;
         });
-        source.sendSuccess(() -> Component.literal("Completed every piece of research"), false);
+    }
+
+    private static int grantAll(CommandSourceStack source, ServerPlayer player) {
+        Registry<ResearchEntry> entries = entries(source);
+        for (ResourceLocation id : entries.keySet()) {
+            ResearchCompletion.learn(player, id);
+        }
+        done(source, player, "gave you all research.");
         return entries.size();
     }
 
-    // re-grants the starting entries, or the book would have nothing to open
-    private static int forgetResearch(CommandSourceStack source) throws CommandSyntaxException {
-        ServerPlayer player = source.getPlayerOrException();
+    // original resetResearch: back to the entries a reader starts with
+    private static int reset(CommandSourceStack source, ServerPlayer player) {
         PlayerKnowledge.update(player, PlayerKnowledge::withoutResearch);
         StartingResearch.grant(player);
-        source.sendSuccess(() -> Component.literal("Back to only what a reader starts with"), false);
+        done(source, player, "set your research back to the start.");
         return 1;
+    }
+
+    private static LiteralArgumentBuilder<CommandSourceStack> aspect() {
+        return Commands.literal("aspect")
+                .then(Commands.argument("player", EntityArgument.player())
+                        .then(Commands.argument("aspect", StringArgumentType.word())
+                                .suggests((context, builder) -> SharedSuggestionProvider.suggest(
+                                        java.util.stream.Stream.concat(java.util.stream.Stream.of("all"),
+                                                ModAspects.REGISTRY.keySet().stream().map(ResourceLocation::getPath)),
+                                        builder))
+                                .then(Commands.argument("amount", IntegerArgumentType.integer(1))
+                                        .executes(context -> giveAspect(context.getSource(),
+                                                EntityArgument.getPlayer(context, "player"),
+                                                StringArgumentType.getString(context, "aspect"),
+                                                IntegerArgumentType.getInteger(context, "amount"))))));
+    }
+
+    // original giveAspect: points in the pool, which is also what discovers it
+    private static int giveAspect(CommandSourceStack source, ServerPlayer player, String named, int amount) {
+        List<Holder<Aspect>> given = new java.util.ArrayList<>();
+        if (named.equalsIgnoreCase("all")) {
+            ModAspects.REGISTRY.holders().forEach(given::add);
+        } else {
+            ModAspects.REGISTRY.holders().filter(aspect -> aspect.key().location().getPath()
+                    .equalsIgnoreCase(named) || aspect.value().displayName().getString().equalsIgnoreCase(named))
+                    .findFirst().ifPresent(given::add);
+        }
+        if (given.isEmpty()) {
+            source.sendFailure(Component.literal("Aspect does not exist."));
+            return 0;
+        }
+        PlayerKnowledge.update(player, knowledge -> {
+            for (Holder<Aspect> aspect : given) {
+                knowledge = knowledge.withAspect(aspect).withPoints(aspect, amount);
+            }
+            return knowledge;
+        });
+        done(source, player, "gave you " + amount + " of "
+                + (given.size() > 1 ? "all the aspects." : given.getFirst().value().displayName().getString() + "."));
+        return given.size();
     }
 
     private static LiteralArgumentBuilder<CommandSourceStack> warp() {
-        LiteralArgumentBuilder<CommandSourceStack> command = Commands.literal("warp")
-                .then(Commands.literal("get").executes(context -> showWarp(context.getSource())))
-                .then(Commands.literal("check").executes(context -> forceCheck(context.getSource())));
+        return Commands.literal("warp")
+                .then(Commands.argument("player", EntityArgument.player())
+                        .then(Commands.literal("add")
+                                .then(warpAmount(IntegerArgumentType.integer(-100, 100), true)))
+                        .then(Commands.literal("set")
+                                .then(warpAmount(IntegerArgumentType.integer(0), false))));
+    }
 
-        for (WarpData.Kind kind : WarpData.Kind.values()) {
-            command = command.then(Commands.literal(kind.name().toLowerCase(Locale.ROOT))
-                    .then(Commands.argument("amount", IntegerArgumentType.integer(-1000, 1000))
-                            .executes(context -> addWarp(context.getSource(), kind, IntegerArgumentType.getInteger(context, "amount")))));
+    private static com.mojang.brigadier.builder.RequiredArgumentBuilder<CommandSourceStack, Integer> warpAmount(
+            IntegerArgumentType range, boolean adding) {
+        var amount = Commands.argument("amount", range)
+                .executes(context -> warp(context.getSource(), EntityArgument.getPlayer(context, "player"),
+                        IntegerArgumentType.getInteger(context, "amount"), WarpData.Kind.STICKY, adding));
+        for (WarpData.Kind kind : new WarpData.Kind[] {WarpData.Kind.PERMANENT, WarpData.Kind.TEMPORARY}) {
+            amount.then(Commands.literal(kind == WarpData.Kind.PERMANENT ? "PERM" : "TEMP")
+                    .executes(context -> warp(context.getSource(), EntityArgument.getPlayer(context, "player"),
+                            IntegerArgumentType.getInteger(context, "amount"), kind, adding)));
         }
-        return command;
+        return amount;
     }
 
-    private static int listAspects(CommandSourceStack source) throws CommandSyntaxException {
-        PlayerKnowledge knowledge = PlayerKnowledge.of(source.getPlayerOrException());
-        String known = knowledge.discovered().stream()
-                .map(aspect -> aspect.value().tag() + " " + knowledge.points(aspect))
-                .reduce((a, b) -> a + ", " + b).orElse("-");
-        source.sendSuccess(() -> Component.literal("Discovered " + knowledge.pool().size()
-                + " of " + ModAspects.REGISTRY.size() + ": " + known), false);
-        return knowledge.pool().size();
-    }
-
-    private static int discover(CommandSourceStack source, ResourceLocation id) throws CommandSyntaxException {
-        ServerPlayer player = source.getPlayerOrException();
-        Holder<Aspect> aspect = ModAspects.REGISTRY.getHolder(id).orElse(null);
-        if (aspect == null) {
-            source.sendFailure(Component.literal("No such aspect: " + id));
-            return 0;
-        }
-        PlayerKnowledge.update(player, knowledge -> knowledge.withAspect(aspect));
-        source.sendSuccess(() -> Component.literal("Discovered " + aspect.value().tag()), false);
-        return 1;
-    }
-
-    private static int discoverAll(CommandSourceStack source) throws CommandSyntaxException {
-        ServerPlayer player = source.getPlayerOrException();
-        PlayerKnowledge.update(player, knowledge -> {
-            for (Holder<Aspect> aspect : ModAspects.REGISTRY.holders().map(holder -> (Holder<Aspect>) holder)
-                    .toList()) {
-                knowledge = knowledge.withAspect(aspect);
-            }
-            return knowledge;
-        });
-        source.sendSuccess(() -> Component.literal("Discovered every aspect"), false);
-        return ModAspects.REGISTRY.size();
-    }
-
-    // research points of every discovered aspect
-    private static int addPoints(CommandSourceStack source, int amount) throws CommandSyntaxException {
-        ServerPlayer player = source.getPlayerOrException();
-        PlayerKnowledge.update(player, knowledge -> {
-            for (Holder<Aspect> aspect : knowledge.discovered()) {
-                knowledge = knowledge.withPoints(aspect, amount);
-            }
-            return knowledge;
-        });
-        return listAspects(source);
-    }
-
-    private static int forget(CommandSourceStack source) throws CommandSyntaxException {
-        ServerPlayer player = source.getPlayerOrException();
-        PlayerKnowledge.update(player, PlayerKnowledge::withoutAspects);
-        source.sendSuccess(() -> Component.literal("Back to knowing only the primals"), false);
-        return 1;
-    }
-
-    private static int showWarp(CommandSourceStack source) throws CommandSyntaxException {
-        WarpData warp = WarpData.of(source.getPlayerOrException());
-        source.sendSuccess(() -> Component.literal("Warp: permanent " + warp.permanent() + ", sticky " + warp.sticky()
-                + ", temporary " + warp.temporary() + " (total " + warp.total() + "), counter " + warp.counter()), false);
-        return warp.total();
-    }
-
-    private static int addWarp(CommandSourceStack source, WarpData.Kind kind, int amount)
-            throws CommandSyntaxException {
-        ServerPlayer player = source.getPlayerOrException();
-        WarpHandler.add(player, kind, amount);
-        return showWarp(source);
-    }
-
-    private static int forceCheck(CommandSourceStack source) throws CommandSyntaxException {
-        WarpHandler.check(source.getPlayerOrException());
-        return showWarp(source);
+    // original: straight into the player's knowledge, the counter untouched
+    private static int warp(CommandSourceStack source, ServerPlayer player, int amount, WarpData.Kind kind,
+            boolean adding) {
+        WarpData was = WarpData.of(player);
+        int now = Math.max(0, adding ? was.of(kind) + amount : amount);
+        WarpData set = switch (kind) {
+            case PERMANENT -> new WarpData(now, was.sticky(), was.temporary(), was.counter());
+            case STICKY -> new WarpData(was.permanent(), now, was.temporary(), was.counter());
+            case TEMPORARY -> new WarpData(was.permanent(), was.sticky(), now, was.counter());
+        };
+        player.setData(ModAttachments.WARP, set);
+        done(source, player, adding ? "added " + amount + " warp to your total." : "set your warp to " + amount);
+        return now;
     }
 }

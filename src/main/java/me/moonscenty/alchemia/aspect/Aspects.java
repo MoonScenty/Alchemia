@@ -12,6 +12,7 @@ import me.moonscenty.alchemia.Alchemia;
 import me.moonscenty.alchemia.crafting.ArcaneRecipe;
 import me.moonscenty.alchemia.crafting.CrucibleRecipe;
 import me.moonscenty.alchemia.crafting.InfusionRecipe;
+import me.moonscenty.alchemia.registry.ModAspects;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.item.Item;
@@ -29,6 +30,8 @@ public final class Aspects {
     private static final int MAX_DEPTH = 32;
 
     private static final Map<Item, AspectList> CACHE = new ConcurrentHashMap<>();
+    // original getObjectTags: what recipes pass on, before getBonusTags
+    private static final Map<Item, AspectList> RAW = new ConcurrentHashMap<>();
     private static Map<Item, List<RecipeHolder<?>>> byResult = Map.of();
     private static HolderLookup.Provider registries;
 
@@ -39,6 +42,7 @@ public final class Aspects {
         registries = lookup;
         byResult = indexByResult(recipes, lookup);
         CACHE.clear();
+        RAW.clear();
         Alchemia.LOGGER.debug("Aspect lookup bound to {} recipes with results", byResult.size());
     }
 
@@ -54,23 +58,59 @@ public final class Aspects {
     }
 
     public static AspectList of(Item item) {
-        return lookup(item, new HashSet<>());
-    }
-
-    private static AspectList lookup(Item item, Set<Item> visiting) {
         AspectList known = CACHE.get(item);
         if (known != null) {
             return known;
         }
+        AspectList bonused = AspectBonuses.ofItem(item, lookup(item, new HashSet<>())).capAt(MAX_PER_ASPECT).cull();
+        CACHE.put(item, bonused);
+        return bonused;
+    }
 
-        AspectList resolved = AspectBonuses.ofItem(item, resolve(item, visiting)).capAt(MAX_PER_ASPECT).cull();
-        CACHE.put(item, resolved);
+    private static AspectList lookup(Item item, Set<Item> visiting) {
+        AspectList known = RAW.get(item);
+        if (known != null) {
+            return known;
+        }
+        AspectList resolved = resolve(item, visiting).capAt(MAX_PER_ASPECT).cull();
+        RAW.put(item, resolved);
         return resolved;
     }
 
     public static AspectList of(net.minecraft.world.entity.Entity entity) {
+        if (entity instanceof net.minecraft.world.entity.player.Player player) {
+            return ofPlayer(player.getGameProfile().getName());
+        }
+        // original: a powered creeper has its own entry
+        if (entity instanceof net.minecraft.world.entity.monster.Creeper creeper && creeper.isPowered()) {
+            return AspectList.of(ModAspects.PLANT, 3).add(ModAspects.FIRE, 3).add(ModAspects.ENERGY, 3);
+        }
         AspectList kind = of(entity.getType());
         return entity instanceof OwnAspects own ? kind.add(own.ownAspects()) : kind;
+    }
+
+    // original ScanManager.generateEntityAspects: humanus 4 and three aspects picked by the name
+    public static AspectList ofPlayer(String name) {
+        AspectList man = AspectList.of(ModAspects.MAN, 4);
+        switch (name.toLowerCase(java.util.Locale.ROOT)) {
+            case "azanor" -> {
+                return man.add(ModAspects.ELDRITCH, 20);
+            }
+            case "direwolf20" -> {
+                return man.add(ModAspects.BEAST, 20);
+            }
+            case "pahimar" -> {
+                return man.add(ModAspects.EXCHANGE, 20);
+            }
+            default -> {
+                java.util.Random random = new java.util.Random(("player_" + name).hashCode());
+                var all = ModAspects.REGISTRY.holders().toList();
+                for (int i = 0; i < 3; i++) {
+                    man = man.add(all.get(random.nextInt(all.size())), 4);
+                }
+                return man;
+            }
+        }
     }
 
     public static AspectList of(EntityType<?> type) {

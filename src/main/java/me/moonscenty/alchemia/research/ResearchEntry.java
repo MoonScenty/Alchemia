@@ -101,8 +101,13 @@ public record ResearchEntry(
         return flags.autoUnlock();
     }
 
+    // original research_difficulty: -1 all bought with points, 1 all from notes
     public boolean secondary() {
-        return flags.secondary();
+        return switch (me.moonscenty.alchemia.AlchemiaConfig.server(me.moonscenty.alchemia.AlchemiaConfig.RESEARCH_DIFFICULTY)) {
+            case -1 -> !requirements.isEmpty();
+            case 1 -> false;
+            default -> flags.secondary();
+        };
     }
 
     // original's "@" keys: the mark that hidden or lost research has turned up

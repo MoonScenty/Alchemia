@@ -60,6 +60,8 @@ public class ThaumatoriumBlockEntity extends SyncedBlockEntity implements Essent
     private final NonNullList<ItemStack> catalyst = NonNullList.withSize(1, ItemStack.EMPTY);
     private AspectList essentia = AspectList.EMPTY;
     private final List<ResourceLocation> recipes = new ArrayList<>();
+    // original recipePlayer: who chose each recipe, to take the warp of what it makes
+    private final java.util.Map<ResourceLocation, java.util.UUID> choosers = new java.util.HashMap<>();
     private int remembers = REMEMBERS;
     @Nullable
     private Holder<Aspect> drawing;
@@ -121,6 +123,10 @@ public class ThaumatoriumBlockEntity extends SyncedBlockEntity implements Essent
         }
         if (it.drawing == null) {
             it.complete(level, pos, made, container);
+            java.util.UUID chooser = it.choosers.get(recipe.id());
+            if (chooser != null) {
+                me.moonscenty.alchemia.player.CraftWarp.made(level.getPlayerByUUID(chooser), made);
+            }
         } else {
             it.drawFromBeside(level, pos);
         }
@@ -175,7 +181,7 @@ public class ThaumatoriumBlockEntity extends SyncedBlockEntity implements Essent
         if (now != remembers) {
             remembers = now;
             while (recipes.size() > remembers) {
-                recipes.remove(recipes.size() - 1);
+                choosers.remove(recipes.remove(recipes.size() - 1));
             }
             changed();
         }
@@ -262,16 +268,21 @@ public class ThaumatoriumBlockEntity extends SyncedBlockEntity implements Essent
         return main == null ? REMEMBERS : main.remembers;
     }
 
-    public void toggle(ResourceLocation recipe) {
+    public void toggle(ResourceLocation recipe, @Nullable Player chooser) {
         ThaumatoriumBlockEntity main = main();
         if (main == null) {
             return;
         }
-        if (!main.recipes.remove(recipe)) {
+        if (main.recipes.remove(recipe)) {
+            main.choosers.remove(recipe);
+        } else {
             if (main.recipes.size() >= main.remembers) {
                 return;
             }
             main.recipes.add(recipe);
+            if (chooser != null) {
+                main.choosers.put(recipe, chooser.getUUID());
+            }
         }
         main.changed();
     }
@@ -454,6 +465,13 @@ public class ThaumatoriumBlockEntity extends SyncedBlockEntity implements Essent
         for (Tag entry : tag.getList("recipes", Tag.TAG_STRING)) {
             recipes.add(ResourceLocation.parse(entry.getAsString()));
         }
+        choosers.clear();
+        CompoundTag chosen = tag.getCompound("choosers");
+        for (String id : chosen.getAllKeys()) {
+            if (chosen.hasUUID(id)) {
+                choosers.put(ResourceLocation.parse(id), chosen.getUUID(id));
+            }
+        }
     }
 
     @Override
@@ -465,5 +483,8 @@ public class ThaumatoriumBlockEntity extends SyncedBlockEntity implements Essent
         ListTag listed = new ListTag();
         recipes.forEach(id -> listed.add(StringTag.valueOf(id.toString())));
         tag.put("recipes", listed);
+        CompoundTag chosen = new CompoundTag();
+        choosers.forEach((id, who) -> chosen.putUUID(id.toString(), who));
+        tag.put("choosers", chosen);
     }
 }

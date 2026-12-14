@@ -84,7 +84,8 @@ public class JarRenderer implements BlockEntityRenderer<JarBlockEntity> {
             int overlay) {
         Direction facing = jar.getBlockState().getValue(JarBlock.FACING);
         // original "crooked" labels: a tilt of up to two degrees either way
-        float tilt = (aspect.id().getPath().hashCode() + jar.getBlockPos().getX() + facing.get3DDataValue()) % 4 - 2;
+        float tilt = me.moonscenty.alchemia.AlchemiaConfig.CROOKED.get()
+                ? (aspect.id().getPath().hashCode() + jar.getBlockPos().getX() + facing.get3DDataValue()) % 4 - 2 : 0;
         pose.pushPose();
         pose.translate(0.5F, 0.41F, 0.5F);
         pose.mulPose(Axis.YP.rotationDegrees(180.0F - facing.toYRot()));

@@ -50,7 +50,8 @@ public final class ResearchCompletion {
         }
     }
 
-    private static void learn(Player player, ResourceLocation id) {
+    // original ResearchManager.completeResearch: quietly, with the entry's warp
+    public static void learn(Player player, ResourceLocation id) {
         if (!PlayerKnowledge.of(player).hasResearch(id)) {
             PlayerKnowledge.update(player, known -> known.withResearch(id));
             entries(player).getOptional(id).ifPresent(entry -> settle(player, entry.warp()));
@@ -59,7 +60,7 @@ public final class ResearchCompletion {
 
     // one point is permanent; more is split, the larger half permanent and the rest sticky
     public static void settle(Player player, int warp) {
-        if (warp <= 0) {
+        if (warp <= 0 || me.moonscenty.alchemia.AlchemiaConfig.server(me.moonscenty.alchemia.AlchemiaConfig.WUSS_MODE)) {
             return;
         }
         int sticking = warp > 1 ? warp / 2 : 0;

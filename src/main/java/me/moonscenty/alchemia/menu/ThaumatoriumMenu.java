@@ -79,7 +79,7 @@ public class ThaumatoriumMenu extends AlchemiaMenu {
         if (thaumatorium == null || id < 0 || id >= offered.size()) {
             return false;
         }
-        thaumatorium.toggle(offered.get(id).id());
+        thaumatorium.toggle(offered.get(id).id(), clicker);
         return true;
     }
 

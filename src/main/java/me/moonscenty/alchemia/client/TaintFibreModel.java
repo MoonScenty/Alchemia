@@ -98,7 +98,7 @@ public class TaintFibreModel extends BakedModelWrapper<BakedModel> {
             }
             face(quads, held, SKIN, skin, 0, 0);
             int fleck = (int) (picked >> (6 + held.ordinal() * 2) & 3L);
-            if (growth == 0 && fleck != 0) {
+            if (growth == 0 && fleck != 0 && me.moonscenty.alchemia.AlchemiaConfig.GLOWING_TAINT.get()) {
                 face(quads, held, FLECKS, sprite("taint_over_" + fleck), -1, FLECK_LIGHT);
             }
         }

@@ -435,23 +435,31 @@ public class ModEntities {
                 Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, me.moonscenty.alchemia.entity.InhabitedZombie::checkSpawnRules,
                 RegisterSpawnPlacementsEvent.Operation.REPLACE);
         event.register(ELDRITCH_GUARDIAN.get(), SpawnPlacementTypes.ON_GROUND,
-                Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, me.moonscenty.alchemia.entity.EldritchGuardian::checkSpawnRules,
+                Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
+                when(me.moonscenty.alchemia.AlchemiaConfig.SPAWN_ELDER_CREATURES, me.moonscenty.alchemia.entity.EldritchGuardian::checkSpawnRules),
                 RegisterSpawnPlacementsEvent.Operation.REPLACE);
         event.register(ELDRITCH_CRAB.get(), SpawnPlacementTypes.ON_GROUND, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
                 Monster::checkMonsterSpawnRules, RegisterSpawnPlacementsEvent.Operation.REPLACE);
         event.register(ANGRY_ZOMBIE.get(), SpawnPlacementTypes.ON_GROUND, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
-                Monster::checkMonsterSpawnRules, RegisterSpawnPlacementsEvent.Operation.REPLACE);
+                when(me.moonscenty.alchemia.AlchemiaConfig.SPAWN_ANGRY_ZOMBIES, Monster::checkMonsterSpawnRules), RegisterSpawnPlacementsEvent.Operation.REPLACE);
         event.register(FURIOUS_ZOMBIE.get(), SpawnPlacementTypes.ON_GROUND, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
                 Monster::checkMonsterSpawnRules, RegisterSpawnPlacementsEvent.Operation.REPLACE);
         event.register(FIRE_BAT.get(), SpawnPlacementTypes.ON_GROUND, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
-                FireBat::checkSpawnRules, RegisterSpawnPlacementsEvent.Operation.REPLACE);
+                when(me.moonscenty.alchemia.AlchemiaConfig.SPAWN_FIRE_BATS, FireBat::checkSpawnRules), RegisterSpawnPlacementsEvent.Operation.REPLACE);
         event.register(WISP.get(), SpawnPlacementTypes.ON_GROUND, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
-                me.moonscenty.alchemia.entity.Wisp::checkSpawnRules, RegisterSpawnPlacementsEvent.Operation.REPLACE);
+                when(me.moonscenty.alchemia.AlchemiaConfig.SPAWN_WISPS, me.moonscenty.alchemia.entity.Wisp::checkSpawnRules), RegisterSpawnPlacementsEvent.Operation.REPLACE);
         event.register(PECH.get(), SpawnPlacementTypes.ON_GROUND, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
-                me.moonscenty.alchemia.entity.Pech::checkSpawnRules, RegisterSpawnPlacementsEvent.Operation.REPLACE);
+                when(me.moonscenty.alchemia.AlchemiaConfig.SPAWN_PECHS, me.moonscenty.alchemia.entity.Pech::checkSpawnRules), RegisterSpawnPlacementsEvent.Operation.REPLACE);
         event.register(TAINTACLE.get(), SpawnPlacementTypes.ON_GROUND, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
-                me.moonscenty.alchemia.entity.Taintacle::checkSpawnRules,
+                when(me.moonscenty.alchemia.AlchemiaConfig.SPAWN_TAINTACLES, me.moonscenty.alchemia.entity.Taintacle::checkSpawnRules),
                 RegisterSpawnPlacementsEvent.Operation.REPLACE);
+    }
+
+    // original spawn_* switches took the creature off the spawn lists, so only natural spawning stops
+    private static <T extends net.minecraft.world.entity.Entity> net.minecraft.world.entity.SpawnPlacements.SpawnPredicate<T> when(
+            java.util.function.Supplier<Boolean> on, net.minecraft.world.entity.SpawnPlacements.SpawnPredicate<T> rule) {
+        return (type, level, why, pos, random) -> (on.get() || why != net.minecraft.world.entity.MobSpawnType.NATURAL
+                && why != net.minecraft.world.entity.MobSpawnType.CHUNK_GENERATION) && rule.test(type, level, why, pos, random);
     }
 
     private ModEntities() {

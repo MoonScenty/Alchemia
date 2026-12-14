@@ -106,6 +106,7 @@ public class ModWorldgen {
     public static final ResourceKey<BiomeModifier> SPAWN_ANGRY_ZOMBIES = biomeModifier("spawn_angry_zombies");
     public static final ResourceKey<BiomeModifier> SPAWN_FIREBATS = biomeModifier("spawn_firebats");
     public static final ResourceKey<BiomeModifier> SPAWN_HALLOWEEN_FIREBATS = biomeModifier("spawn_halloween_firebats");
+    public static final ResourceKey<BiomeModifier> BLUE_FOREST = biomeModifier("blue_forest");
     public static final ResourceKey<BiomeModifier> SPAWN_WISPS = biomeModifier("spawn_wisps");
     public static final ResourceKey<BiomeModifier> SPAWN_PECHS = biomeModifier("spawn_pechs");
 
@@ -326,6 +327,7 @@ public class ModWorldgen {
                 biomes.getOrThrow(BiomeTags.IS_NETHER),
                 new net.minecraft.world.level.biome.MobSpawnSettings.SpawnerData(
                         me.moonscenty.alchemia.registry.ModEntities.FIRE_BAT.get(), 10, 1, 2)));
+        context.register(BLUE_FOREST, new BlueForestModifier(HolderSet.direct(biomes.getOrThrow(ModBiomes.MAGICAL_FOREST))));
         // original: on 31 October fire bats join the angry zombies' lands
         context.register(SPAWN_HALLOWEEN_FIREBATS, new HalloweenSpawnsModifier(
                 biomes.getOrThrow(ModTags.Biomes.HAS_ANGRY_ZOMBIES),

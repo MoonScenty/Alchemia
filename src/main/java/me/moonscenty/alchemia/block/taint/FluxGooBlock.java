@@ -69,7 +69,7 @@ public class FluxGooBlock extends SettlingLayerBlock {
         } else if (depth >= 6 && open) {
             if (random.nextInt(25) == 0) {
                 slime(level, pos, 2);
-            } else if (AlchemiaConfig.TAINT_SPREADS.get() && random.nextInt(50) == 0) {
+            } else if (AlchemiaConfig.BIOME_TAINT_FROM_FLUX.get() && random.nextInt(50) == 0) {
                 TaintSpread.spoil(level, pos, true);
                 level.setBlock(pos, TaintSpread.fibres(level, pos), Block.UPDATE_ALL);
             }

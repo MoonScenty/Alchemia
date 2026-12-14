@@ -69,6 +69,7 @@ public class Alchemia {
         modEventBus.addListener(ModEntities::spawnPlacements);
 
         modContainer.registerConfig(ModConfig.Type.COMMON, AlchemiaConfig.COMMON_SPEC);
+        modContainer.registerConfig(ModConfig.Type.SERVER, AlchemiaConfig.SERVER_SPEC);
         modContainer.registerConfig(ModConfig.Type.CLIENT, AlchemiaConfig.CLIENT_SPEC);
     }
 
