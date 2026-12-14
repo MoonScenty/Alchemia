@@ -1,0 +1,342 @@
+{
+  "elements": [
+    {
+      "faces": {
+        "down": {
+          "cullface": "down",
+          "texture": "#bottom"
+        },
+        "east": {
+          "cullface": "east",
+          "texture": "#side"
+        },
+        "north": {
+          "cullface": "north",
+          "texture": "#side"
+        },
+        "south": {
+          "cullface": "south",
+          "texture": "#side"
+        },
+        "up": {
+          "texture": "#top"
+        },
+        "west": {
+          "cullface": "west",
+          "texture": "#side"
+        }
+      },
+      "from": [
+        0,
+        0,
+        0
+      ],
+      "to": [
+        16,
+        3,
+        16
+      ]
+    },
+    {
+      "faces": {
+        "down": {
+          "texture": "#bottom"
+        },
+        "east": {
+          "texture": "#side"
+        },
+        "north": {
+          "texture": "#side"
+        },
+        "south": {
+          "texture": "#side"
+        },
+        "up": {
+          "cullface": "up",
+          "texture": "#top"
+        },
+        "west": {
+          "texture": "#side"
+        }
+      },
+      "from": [
+        4,
+        3,
+        4
+      ],
+      "to": [
+        12,
+        16,
+        12
+      ]
+    },
+    {
+      "faces": {
+        "down": {
+          "texture": "#bell_top"
+        },
+        "east": {
+          "texture": "#bell_side"
+        },
+        "north": {
+          "texture": "#bell_side"
+        },
+        "south": {
+          "texture": "#bell_side"
+        },
+        "up": {
+          "cullface": "up",
+          "texture": "#bell_top"
+        },
+        "west": {
+          "texture": "#bell_side"
+        }
+      },
+      "from": [
+        4,
+        8,
+        1
+      ],
+      "to": [
+        12,
+        16,
+        3
+      ]
+    },
+    {
+      "faces": {
+        "down": {
+          "texture": "#bell_top"
+        },
+        "east": {
+          "texture": "#bell_side"
+        },
+        "north": {
+          "texture": "#bell_side"
+        },
+        "south": {
+          "texture": "#bell_side"
+        },
+        "up": {
+          "texture": "#bell_top"
+        },
+        "west": {
+          "texture": "#bell_side"
+        }
+      },
+      "from": [
+        5,
+        8,
+        3
+      ],
+      "to": [
+        11,
+        15,
+        4
+      ]
+    },
+    {
+      "faces": {
+        "down": {
+          "texture": "#bell_top"
+        },
+        "east": {
+          "texture": "#bell_side"
+        },
+        "north": {
+          "texture": "#bell_side"
+        },
+        "south": {
+          "texture": "#bell_side"
+        },
+        "up": {
+          "cullface": "up",
+          "texture": "#bell_top"
+        },
+        "west": {
+          "texture": "#bell_side"
+        }
+      },
+      "from": [
+        1,
+        8,
+        4
+      ],
+      "to": [
+        3,
+        16,
+        12
+      ]
+    },
+    {
+      "faces": {
+        "down": {
+          "texture": "#bell_top"
+        },
+        "east": {
+          "texture": "#bell_side"
+        },
+        "north": {
+          "texture": "#bell_side"
+        },
+        "south": {
+          "texture": "#bell_side"
+        },
+        "up": {
+          "texture": "#bell_top"
+        },
+        "west": {
+          "texture": "#bell_side"
+        }
+      },
+      "from": [
+        3,
+        8,
+        5
+      ],
+      "to": [
+        4,
+        15,
+        11
+      ]
+    },
+    {
+      "faces": {
+        "down": {
+          "texture": "#bell_top"
+        },
+        "east": {
+          "texture": "#bell_side"
+        },
+        "north": {
+          "texture": "#bell_side"
+        },
+        "south": {
+          "texture": "#bell_side"
+        },
+        "up": {
+          "cullface": "up",
+          "texture": "#bell_top"
+        },
+        "west": {
+          "texture": "#bell_side"
+        }
+      },
+      "from": [
+        4,
+        8,
+        13
+      ],
+      "to": [
+        12,
+        16,
+        15
+      ]
+    },
+    {
+      "faces": {
+        "down": {
+          "texture": "#bell_top"
+        },
+        "east": {
+          "texture": "#bell_side"
+        },
+        "north": {
+          "texture": "#bell_side"
+        },
+        "south": {
+          "texture": "#bell_side"
+        },
+        "up": {
+          "texture": "#bell_top"
+        },
+        "west": {
+          "texture": "#bell_side"
+        }
+      },
+      "from": [
+        5,
+        8,
+        12
+      ],
+      "to": [
+        11,
+        15,
+        13
+      ]
+    },
+    {
+      "faces": {
+        "down": {
+          "texture": "#bell_top"
+        },
+        "east": {
+          "texture": "#bell_side"
+        },
+        "north": {
+          "texture": "#bell_side"
+        },
+        "south": {
+          "texture": "#bell_side"
+        },
+        "up": {
+          "cullface": "up",
+          "texture": "#bell_top"
+        },
+        "west": {
+          "texture": "#bell_side"
+        }
+      },
+      "from": [
+        13,
+        8,
+        4
+      ],
+      "to": [
+        15,
+        16,
+        12
+      ]
+    },
+    {
+      "faces": {
+        "down": {
+          "texture": "#bell_top"
+        },
+        "east": {
+          "texture": "#bell_side"
+        },
+        "north": {
+          "texture": "#bell_side"
+        },
+        "south": {
+          "texture": "#bell_side"
+        },
+        "up": {
+          "texture": "#bell_top"
+        },
+        "west": {
+          "texture": "#bell_side"
+        }
+      },
+      "from": [
+        12,
+        8,
+        5
+      ],
+      "to": [
+        13,
+        15,
+        11
+      ]
+    }
+  ],
+  "textures": {
+    "bell_side": "alchemia:block/legacy/arcaneearbellside",
+    "bell_top": "alchemia:block/legacy/arcaneearbelltop",
+    "bottom": "alchemia:block/legacy/arcaneearbottom",
+    "particle": "alchemia:block/legacy/arcaneearsideon",
+    "side": "alchemia:block/legacy/arcaneearsideon",
+    "top": "alchemia:block/legacy/arcaneeartopoff"
+  }
+}

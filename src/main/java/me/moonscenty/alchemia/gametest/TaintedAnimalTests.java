@@ -67,6 +67,8 @@ public class TaintedAnimalTests {
         // adult only: a baby leaves a smaller slime; slimes from other plots may wander near
         if (zombie instanceof net.minecraft.world.entity.monster.Zombie grown) {
             grown.setBaby(false);
+            // a leader zombie may roll extra health
+            grown.getAttribute(net.minecraft.world.entity.ai.attributes.Attributes.MAX_HEALTH).removeModifiers();
         }
         zombie.kill();
         var slimes = helper.getLevel().getEntitiesOfClass(ThaumicSlime.class, zombie.getBoundingBox().inflate(1.0));

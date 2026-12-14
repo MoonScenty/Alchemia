@@ -252,8 +252,7 @@ public class DeviceTests {
         BlockPos stone = new BlockPos(3, 2, 3);
         helper.setBlock(stone, Blocks.STONE);
         BlockPos earAt = stone.above();
-        helper.setBlock(earAt, ModBlocks.ARCANE_EAR.get().defaultBlockState()
-                .setValue(me.moonscenty.alchemia.block.ArcaneEarBlock.FACING, Direction.UP));
+        helper.setBlock(earAt, ModBlocks.ARCANE_EAR.get());
         var ear = (me.moonscenty.alchemia.block.entity.ArcaneEarBlockEntity) helper.getBlockEntity(earAt);
         ear.raisePitch();
         helper.assertTrue(ear.voice() == net.minecraft.world.level.block.state.properties.NoteBlockInstrument.BASEDRUM,

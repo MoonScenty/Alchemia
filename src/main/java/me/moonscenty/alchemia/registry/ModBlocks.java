@@ -102,12 +102,14 @@ public class ModBlocks {
             () -> new EssentiaSmelterBlock(smelter(MapColor.STONE), EssentiaSmelterBlock.Tier.BASIC));
     public static final DeferredBlock<me.moonscenty.alchemia.block.InfernalFurnaceBlock> INFERNAL_FURNACE =
             registerBlockOnly("infernal_furnace", () -> new me.moonscenty.alchemia.block.InfernalFurnaceBlock(
-                    BlockBehaviour.Properties.of().mapColor(MapColor.FIRE).strength(2.0F, 12.0F)
+                    BlockBehaviour.Properties.of().mapColor(MapColor.FIRE).strength(10.0F, 500.0F)
                             .sound(net.minecraft.world.level.block.SoundType.STONE).lightLevel(state -> 13)
                             .noOcclusion().requiresCorrectToolForDrops()));
     public static final DeferredBlock<me.moonscenty.alchemia.block.FurnaceShellBlock> FURNACE_SHELL =
             registerBlockOnly("furnace_shell", () -> new me.moonscenty.alchemia.block.FurnaceShellBlock(
-                    BlockBehaviour.Properties.of().mapColor(MapColor.NETHER).strength(2.5F)
+                    BlockBehaviour.Properties.of().mapColor(MapColor.NETHER).strength(10.0F, 500.0F)
+                            .lightLevel(state -> state.getValue(me.moonscenty.alchemia.block.FurnaceShellBlock.CELL)
+                                    == me.moonscenty.alchemia.block.FurnaceShellBlock.BARS ? 13 : 3)
                             .sound(net.minecraft.world.level.block.SoundType.STONE).noOcclusion()
                             .requiresCorrectToolForDrops()));
 

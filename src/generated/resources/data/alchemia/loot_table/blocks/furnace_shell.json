@@ -10,26 +10,134 @@
       ],
       "entries": [
         {
-          "type": "minecraft:alternatives",
-          "children": [
+          "type": "minecraft:item",
+          "conditions": [
             {
-              "type": "minecraft:item",
-              "conditions": [
-                {
-                  "block": "alchemia:furnace_shell",
-                  "condition": "minecraft:block_state_property",
-                  "properties": {
-                    "obsidian": "true"
-                  }
-                }
-              ],
-              "name": "minecraft:obsidian"
-            },
-            {
-              "type": "minecraft:item",
-              "name": "minecraft:nether_bricks"
+              "block": "alchemia:furnace_shell",
+              "condition": "minecraft:block_state_property",
+              "properties": {
+                "cell": "1"
+              }
             }
-          ]
+          ],
+          "name": "minecraft:nether_bricks"
+        },
+        {
+          "type": "minecraft:item",
+          "conditions": [
+            {
+              "block": "alchemia:furnace_shell",
+              "condition": "minecraft:block_state_property",
+              "properties": {
+                "cell": "2"
+              }
+            }
+          ],
+          "name": "minecraft:obsidian"
+        },
+        {
+          "type": "minecraft:item",
+          "conditions": [
+            {
+              "block": "alchemia:furnace_shell",
+              "condition": "minecraft:block_state_property",
+              "properties": {
+                "cell": "3"
+              }
+            }
+          ],
+          "name": "minecraft:nether_bricks"
+        },
+        {
+          "type": "minecraft:item",
+          "conditions": [
+            {
+              "block": "alchemia:furnace_shell",
+              "condition": "minecraft:block_state_property",
+              "properties": {
+                "cell": "4"
+              }
+            }
+          ],
+          "name": "minecraft:obsidian"
+        },
+        {
+          "type": "minecraft:item",
+          "conditions": [
+            {
+              "block": "alchemia:furnace_shell",
+              "condition": "minecraft:block_state_property",
+              "properties": {
+                "cell": "5"
+              }
+            }
+          ],
+          "name": "minecraft:obsidian"
+        },
+        {
+          "type": "minecraft:item",
+          "conditions": [
+            {
+              "block": "alchemia:furnace_shell",
+              "condition": "minecraft:block_state_property",
+              "properties": {
+                "cell": "6"
+              }
+            }
+          ],
+          "name": "minecraft:obsidian"
+        },
+        {
+          "type": "minecraft:item",
+          "conditions": [
+            {
+              "block": "alchemia:furnace_shell",
+              "condition": "minecraft:block_state_property",
+              "properties": {
+                "cell": "7"
+              }
+            }
+          ],
+          "name": "minecraft:nether_bricks"
+        },
+        {
+          "type": "minecraft:item",
+          "conditions": [
+            {
+              "block": "alchemia:furnace_shell",
+              "condition": "minecraft:block_state_property",
+              "properties": {
+                "cell": "8"
+              }
+            }
+          ],
+          "name": "minecraft:obsidian"
+        },
+        {
+          "type": "minecraft:item",
+          "conditions": [
+            {
+              "block": "alchemia:furnace_shell",
+              "condition": "minecraft:block_state_property",
+              "properties": {
+                "cell": "9"
+              }
+            }
+          ],
+          "name": "minecraft:nether_bricks"
+        },
+        {
+          "type": "minecraft:item",
+          "conditions": [
+            {
+              "block": "alchemia:furnace_shell",
+              "condition": "minecraft:block_state_property",
+              "properties": {
+                "cell": "10"
+              }
+            }
+          ],
+          "name": "minecraft:iron_bars"
         }
       ],
       "rolls": 1.0

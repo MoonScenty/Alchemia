@@ -20,14 +20,14 @@ public class ModItemModelProvider extends ItemModelProvider {
     @Override
     protected void registerModels() {
         wands();
-        held("crucible", modLoc("block/crucible"));
+        held("crucible", modLoc("block/crucible_inventory"));
         ModelFile fullJar = held("jar_filled", modLoc("block/jar/jar_4"));
         held("jar", modLoc("block/jar/jar"))
                 .override().predicate(Alchemia.id("filled"), 1).model(fullJar).end();
         ModelFile fullVoidJar = held("void_jar_filled", modLoc("block/void_jar/jar_4"));
         held("void_jar", modLoc("block/void_jar/jar"))
                 .override().predicate(Alchemia.id("filled"), 1).model(fullVoidJar).end();
-        held("arcane_pedestal", modLoc("block/pedestal"));
+        held("arcane_pedestal", modLoc("block/arcane_pedestal"));
         withExistingParent("ethereal_bloom", mcLoc("item/generated")).texture("layer0", modLoc("block/ethereal_bloom"));
         for (String[] mirror : new String[][] {{"mirror", "mirrorframe"}, {"mirror_essentia", "mirrorframe2"}}) {
             ModelFile open = withExistingParent(mirror[0] + "_on", mcLoc("item/generated"))
@@ -44,8 +44,6 @@ public class ModItemModelProvider extends ItemModelProvider {
         withExistingParent("essentia_smelter", modLoc("block/essentia_smelter"));
         withExistingParent("mnemonic_matrix", modLoc("block/mnemonic_matrix"));
         withExistingParent("brain_jar", modLoc("block/brain_jar_item"));
-        withExistingParent("arcane_workbench", modLoc("block/arcane_workbench"));
-        withExistingParent("focal_manipulator", modLoc("block/focal_manipulator"));
         heldAsBlock("alembic", "item/legacy/alembic");
         heldAsBlock("node_stabilizer", "item/legacy/node_stabilizer");
         heldAsBlock("advanced_node_stabilizer", "item/legacy/node_stabilizer");
@@ -133,10 +131,6 @@ public class ModItemModelProvider extends ItemModelProvider {
                 mcLoc("item/generated")).texture("layer0", modLoc("item/apprentice_ring")));
         withExistingParent("liquid_death_bucket", mcLoc("item/generated"))
                 .texture("layer0", modLoc("item/legacy/liquid_death_bucket"));
-        withExistingParent("banner", mcLoc("item/generated")).texture("layer0", modLoc("item/banner_stand"))
-                .texture("layer1", modLoc("item/banner")).texture("layer2", modLoc("item/banner_symbol"));
-        withExistingParent("crimson_banner", mcLoc("item/generated")).texture("layer0", modLoc("item/banner_stand"))
-                .texture("layer1", modLoc("item/banner_cultist"));
         for (var egg : java.util.List.of(ModItems.CULTIST_KNIGHT_SPAWN_EGG, ModItems.CULTIST_CLERIC_SPAWN_EGG,
                 ModItems.ELDRITCH_CRAB_SPAWN_EGG, ModItems.INHABITED_ZOMBIE_SPAWN_EGG,
                 ModItems.ELDRITCH_GUARDIAN_SPAWN_EGG, ModItems.MIND_SPIDER_SPAWN_EGG)) {
@@ -247,8 +241,7 @@ public class ModItemModelProvider extends ItemModelProvider {
         withExistingParent("arcane_lamp", modLoc("block/arcane_lamp_on"));
         withExistingParent("growth_lamp", modLoc("block/growth_lamp_on"));
         withExistingParent("fertility_lamp", modLoc("block/fertility_lamp_on"));
-        getBuilder("recharge_pedestal").parent(new net.neoforged.neoforge.client.model.generators.ModelFile
-                .UncheckedModelFile(modLoc("block/legacy/recharge_pedestal")));
+        withExistingParent("recharge_pedestal", modLoc("block/recharge_pedestal"));
         withExistingParent("bath_salts", mcLoc("item/generated")).texture("layer0", modLoc("item/legacy/bath_salts"));
         withExistingParent("purifying_fluid_bucket", mcLoc("item/generated"))
                 .texture("layer0", modLoc("item/legacy/purifying_fluid_bucket"));
@@ -274,7 +267,8 @@ public class ModItemModelProvider extends ItemModelProvider {
                 .end();
         java.util.List<String> devices = new java.util.ArrayList<>(java.util.List.of("centrifuge", "crystallizer",
                 "arcane_bore", "arcane_bore_base", "vis_relay", "workbench_charger", "node_transducer",
-                "deconstruction_table", "node_jar", "mixed_crystal", "wooden_table"));
+                "deconstruction_table", "node_jar", "mixed_crystal", "wooden_table", "arcane_workbench",
+                "focal_manipulator", "banner", "crimson_banner"));
         ModBlocks.CRYSTALS.values().forEach(crystal -> devices.add(crystal.getId().getPath()));
         for (String device : devices) {
             getBuilder(device).parent(new net.neoforged.neoforge.client.model.generators.ModelFile
@@ -292,6 +286,20 @@ public class ModItemModelProvider extends ItemModelProvider {
                     .end();
         }
 
+        // the banner stands two blocks tall
+        for (String banner : java.util.List.of("banner", "crimson_banner")) {
+            getBuilder(banner).transforms()
+                    .transform(net.minecraft.world.item.ItemDisplayContext.GUI).rotation(30, 225, 0).scale(0.3125F)
+                    .end()
+                    .transform(net.minecraft.world.item.ItemDisplayContext.GROUND).translation(0, 3, 0).scale(0.125F)
+                    .end()
+                    .transform(net.minecraft.world.item.ItemDisplayContext.FIXED).scale(0.25F).end()
+                    .transform(net.minecraft.world.item.ItemDisplayContext.THIRD_PERSON_RIGHT_HAND)
+                    .rotation(75, 45, 0).translation(0, 2.5F, 0).scale(0.1875F).end()
+                    .transform(net.minecraft.world.item.ItemDisplayContext.FIRST_PERSON_RIGHT_HAND)
+                    .rotation(0, 45, 0).scale(0.2F).end()
+                    .end();
+        }
         ModItems.FOCI.keySet().stream().filter(name -> !name.equals("warding")).forEach(name -> withExistingParent(
                 "focus_" + name, mcLoc("item/generated")).texture("layer0", modLoc("item/wand/focus_" + name)));
         // original draws the ornament under the focus

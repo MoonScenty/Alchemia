@@ -1,8 +1,5 @@
 package me.moonscenty.alchemia.block;
 
-import java.util.EnumMap;
-import java.util.Map;
-
 import com.mojang.serialization.MapCodec;
 
 import me.moonscenty.alchemia.block.entity.ArcaneEarBlockEntity;
@@ -11,14 +8,10 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.player.Player;
-import net.minecraft.world.item.context.BlockPlaceContext;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Level;
-import net.minecraft.world.level.LevelAccessor;
-import net.minecraft.world.level.LevelReader;
 import net.minecraft.world.level.block.BaseEntityBlock;
 import net.minecraft.world.level.block.Block;
-import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.RenderShape;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.entity.BlockEntityTicker;
@@ -27,26 +20,16 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.block.state.properties.BooleanProperty;
-import net.minecraft.world.level.block.state.properties.DirectionProperty;
 import net.minecraft.world.phys.BlockHitResult;
-import net.minecraft.world.phys.shapes.CollisionContext;
-import net.minecraft.world.phys.shapes.VoxelShape;
 
 public class ArcaneEarBlock extends BaseEntityBlock {
     public static final MapCodec<ArcaneEarBlock> CODEC = simpleCodec(ArcaneEarBlock::new);
-    public static final DirectionProperty FACING = BlockStateProperties.FACING;
+    // original BlockWoodenDevice 1: a full upright block that hears through the block beneath it
     public static final BooleanProperty ENABLED = BlockStateProperties.ENABLED;
-    private static final Map<Direction, VoxelShape> SHAPES = new EnumMap<>(Map.of(
-            Direction.DOWN, Block.box(2, 10, 2, 14, 16, 14),
-            Direction.UP, Block.box(2, 0, 2, 14, 6, 14),
-            Direction.NORTH, Block.box(2, 2, 10, 14, 14, 16),
-            Direction.SOUTH, Block.box(2, 2, 0, 14, 14, 6),
-            Direction.WEST, Block.box(10, 2, 2, 16, 14, 14),
-            Direction.EAST, Block.box(0, 2, 2, 6, 14, 14)));
 
     public ArcaneEarBlock(Properties properties) {
         super(properties);
-        registerDefaultState(stateDefinition.any().setValue(FACING, Direction.UP).setValue(ENABLED, false));
+        registerDefaultState(stateDefinition.any().setValue(ENABLED, false));
     }
 
     @Override
@@ -56,28 +39,7 @@ public class ArcaneEarBlock extends BaseEntityBlock {
 
     @Override
     protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
-        builder.add(FACING, ENABLED);
-    }
-
-    @Override
-    public BlockState getStateForPlacement(BlockPlaceContext context) {
-        BlockState state = defaultBlockState().setValue(FACING, context.getClickedFace());
-        return state.canSurvive(context.getLevel(), context.getClickedPos()) ? state : null;
-    }
-
-    @Override
-    protected boolean canSurvive(BlockState state, LevelReader level, BlockPos pos) {
-        Direction facing = state.getValue(FACING);
-        BlockPos on = pos.relative(facing.getOpposite());
-        return level.getBlockState(on).isFaceSturdy(level, on, facing);
-    }
-
-    @Override
-    protected BlockState updateShape(BlockState state, Direction side, BlockState other, LevelAccessor level,
-            BlockPos pos, BlockPos otherPos) {
-        return side == state.getValue(FACING).getOpposite() && !canSurvive(state, level, pos)
-                ? Blocks.AIR.defaultBlockState()
-                : super.updateShape(state, side, other, level, pos, otherPos);
+        builder.add(ENABLED);
     }
 
     @Override
@@ -111,13 +73,8 @@ public class ArcaneEarBlock extends BaseEntityBlock {
         super.onRemove(state, level, pos, replacement, moving);
         if (signalling && !moving) {
             level.updateNeighborsAt(pos, this);
-            level.updateNeighborsAt(pos.relative(state.getValue(FACING).getOpposite()), this);
+            level.updateNeighborsAt(pos.below(), this);
         }
-    }
-
-    @Override
-    protected VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {
-        return SHAPES.get(state.getValue(FACING));
     }
 
     @Override

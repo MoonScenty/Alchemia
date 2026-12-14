@@ -84,14 +84,26 @@ public class ArcanePedestalBlock extends BaseEntityBlock {
         if (level.isClientSide) {
             return InteractionResult.SUCCESS;
         }
+        // original InventoryUtils.dropItemsAtEntity
         ItemStack standing = stand.held();
         stand.hold(ItemStack.EMPTY);
-        if (!player.getInventory().add(standing)) {
-            player.drop(standing, false);
-        }
+        level.addFreshEntity(new net.minecraft.world.entity.item.ItemEntity(level, player.getX(), player.getY(),
+                player.getZ(), standing, 0.0, 0.0, 0.0));
         level.playSound(null, pos, SoundEvents.ITEM_PICKUP, SoundSource.BLOCKS, 0.2F,
                 ((level.random.nextFloat() - level.random.nextFloat()) * 0.7F + 1.0F) * 1.5F);
         return InteractionResult.CONSUME;
+    }
+
+    // original BlockStoneDevice: anything set on top knocks off what it holds
+    @Override
+    protected void neighborChanged(BlockState state, Level level, BlockPos pos, Block neighbour, BlockPos from,
+            boolean moving) {
+        super.neighborChanged(state, level, pos, neighbour, from, moving);
+        if (!level.isClientSide && !level.isEmptyBlock(pos.above())
+                && level.getBlockEntity(pos) instanceof ArcanePedestalBlockEntity stand && !stand.held().isEmpty()) {
+            popResource(level, pos, stand.held());
+            stand.hold(ItemStack.EMPTY);
+        }
     }
 
     @Override

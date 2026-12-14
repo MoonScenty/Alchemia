@@ -9,7 +9,6 @@ import me.moonscenty.alchemia.Alchemia;
 import me.moonscenty.alchemia.block.ArcaneEarBlock;
 import me.moonscenty.alchemia.registry.ModBlockEntities;
 import net.minecraft.core.BlockPos;
-import net.minecraft.core.Direction;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.nbt.CompoundTag;
@@ -82,15 +81,14 @@ public class ArcaneEarBlockEntity extends SyncedBlockEntity {
     }
 
     public NoteBlockInstrument voice() {
-        Direction facing = getBlockState().getValue(ArcaneEarBlock.FACING);
-        return level.getBlockState(worldPosition.relative(facing.getOpposite())).instrument();
+        return level.getBlockState(worldPosition.below()).instrument();
     }
 
     private void signal(boolean on) {
         BlockState state = getBlockState();
         if (state.getValue(ArcaneEarBlock.ENABLED) != on) {
             level.setBlock(worldPosition, state.setValue(ArcaneEarBlock.ENABLED, on), Block.UPDATE_ALL);
-            level.updateNeighborsAt(worldPosition.relative(state.getValue(ArcaneEarBlock.FACING).getOpposite()),
+            level.updateNeighborsAt(worldPosition.below(),
                     state.getBlock());
         }
     }
@@ -102,7 +100,8 @@ public class ArcaneEarBlockEntity extends SyncedBlockEntity {
     }
 
     public void play(boolean aloud) {
-        if (!(level instanceof ServerLevel served)) {
+        // original triggerNote: only with air above
+        if (!(level instanceof ServerLevel served) || !level.isEmptyBlock(worldPosition.above())) {
             return;
         }
         served.sendParticles(ParticleTypes.NOTE, worldPosition.getX() + 0.5, worldPosition.getY() + 0.5,

@@ -1,7 +1,7 @@
 {
   "variants": {
     "": {
-      "model": "alchemia:block/pedestal"
+      "model": "alchemia:block/arcane_pedestal"
     }
   }
 }

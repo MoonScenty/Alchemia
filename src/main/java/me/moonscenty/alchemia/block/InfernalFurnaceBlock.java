@@ -41,7 +41,7 @@ import net.minecraft.world.phys.shapes.VoxelShape;
 public class InfernalFurnaceBlock extends BaseEntityBlock {
     public static final MapCodec<InfernalFurnaceBlock> CODEC = simpleCodec(InfernalFurnaceBlock::new);
     public static final DirectionProperty FACING = BlockStateProperties.HORIZONTAL_FACING;
-    private static final VoxelShape SURFACE = Block.box(0.0, 0.0, 0.0, 16.0, 8.0, 16.0);
+    private static final VoxelShape SURFACE = Block.box(0.0, 0.0, 0.0, 16.0, 4.0, 16.0);
     public static final java.util.function.Supplier<AspectList> COSTS =
             () -> AspectList.of(ModAspects.FIRE, 50).add(ModAspects.EARTH, 50);
     // guards against each shell block re-triggering undo while the furnace comes apart
@@ -123,14 +123,9 @@ public class InfernalFurnaceBlock extends BaseEntityBlock {
             for (BlockPos at : BlockPos.betweenClosed(heart.offset(-1, -1, -1), heart.offset(1, 1, 1))) {
                 BlockState there = level.getBlockState(at);
                 if (there.getBlock() instanceof FurnaceShellBlock) {
-                    level.setBlock(at, there.getValue(FurnaceShellBlock.OBSIDIAN)
-                            ? Blocks.OBSIDIAN.defaultBlockState() : Blocks.NETHER_BRICKS.defaultBlockState(),
+                    level.setBlock(at, FurnaceShellBlock.original(there.getValue(FurnaceShellBlock.CELL)),
                             Block.UPDATE_ALL);
                 }
-            }
-            BlockPos mouth = heart.relative(state.getValue(FACING).getOpposite());
-            if (level.isEmptyBlock(mouth)) {
-                level.setBlock(mouth, Blocks.IRON_BARS.defaultBlockState(), Block.UPDATE_ALL);
             }
             if (!heartDone && level.getBlockState(heart).is(ModBlocks.INFERNAL_FURNACE.get())) {
                 level.setBlock(heart, Blocks.LAVA.defaultBlockState(), Block.UPDATE_ALL);
@@ -214,13 +209,10 @@ public class InfernalFurnaceBlock extends BaseEntityBlock {
                     for (int z = 0; z < 3; z++) {
                         BlockPos at = base.offset(x, y, z);
                         BlockState there = level.getBlockState(at);
-                        if (there.is(Blocks.IRON_BARS)) {
-                            level.setBlock(at, Blocks.AIR.defaultBlockState(), Block.UPDATE_ALL);
-                        } else if (x != 1 && z != 1) {
-                            level.setBlock(at, ModBlocks.FURNACE_SHELL.get().defaultBlockState(), Block.UPDATE_ALL);
-                        } else if (!(x == 1 && z == 1 && y > 0)) {
+                        if (!(x == 1 && z == 1 && y > 0)) {
+                            int cell = there.is(Blocks.IRON_BARS) ? FurnaceShellBlock.BARS : 1 + x + 3 * z;
                             level.setBlock(at, ModBlocks.FURNACE_SHELL.get().defaultBlockState()
-                                    .setValue(FurnaceShellBlock.OBSIDIAN, true), Block.UPDATE_ALL);
+                                    .setValue(FurnaceShellBlock.CELL, cell), Block.UPDATE_ALL);
                         }
                     }
                 }

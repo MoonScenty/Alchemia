@@ -3,6 +3,8 @@ package me.moonscenty.alchemia.client;
 import java.util.HashMap;
 import java.util.Map;
 
+import javax.annotation.Nullable;
+
 import org.joml.Matrix4f;
 
 import com.mojang.blaze3d.vertex.PoseStack;
@@ -15,6 +17,11 @@ import me.moonscenty.alchemia.client.legacy.LegacyAssets;
 import me.moonscenty.alchemia.client.legacy.LegacyCached;
 import me.moonscenty.alchemia.client.legacy.LegacyModels;
 import me.moonscenty.alchemia.client.legacy.model.LegacyModelBaker;
+import me.moonscenty.alchemia.aspect.Aspect;
+import me.moonscenty.alchemia.registry.ModDataComponents;
+import me.moonscenty.alchemia.registry.ModItems;
+import net.minecraft.core.Holder;
+import net.minecraft.core.component.DataComponents;
 import net.minecraft.client.model.geom.ModelPart;
 import net.minecraft.client.renderer.LightTexture;
 import net.minecraft.client.renderer.MultiBufferSource;
@@ -25,6 +32,8 @@ import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.FastColor;
 import net.minecraft.util.Mth;
+import net.minecraft.world.item.DyeColor;
+import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.phys.AABB;
 
 public class BannerRenderer implements BlockEntityRenderer<BannerBlockEntity> {
@@ -47,21 +56,43 @@ public class BannerRenderer implements BlockEntityRenderer<BannerBlockEntity> {
     @Override
     public void render(BannerBlockEntity banner, float partial, PoseStack pose, MultiBufferSource buffers, int light,
             int overlay) {
-        Map<String, ModelPart> parts = PARTS.get();
-        if (parts.size() != 5) {
-            return;
-        }
         long time = banner.getLevel() == null ? 0 : banner.getLevel().getGameTime();
-        boolean cult = banner.isCult() && banner.aspect() == null;
-        VertexConsumer buffer = buffers.getBuffer(RenderType.entityCutoutNoCull(cult ? CULT : BLANK));
-        int colour = banner.colour() == null ? -1 : FastColor.ARGB32.opaque(banner.colour().getTextureDiffuseColor());
-
+        float t = banner.getBlockPos().getX() * 7 + banner.getBlockPos().getY() * 9 + banner.getBlockPos().getZ() * 13
+                + time + partial;
         pose.pushPose();
         pose.translate(0.5F, 1.5F, 0.5F);
         pose.mulPose(Axis.XP.rotationDegrees(180.0F));
         pose.mulPose(Axis.YP.rotationDegrees(180.0F));
         pose.mulPose(Axis.YP.rotationDegrees(banner.facing() * 360.0F / 16.0F));
-        if (!banner.onWall()) {
+        draw(pose, buffers, banner.isCult() && banner.aspect() == null, banner.colour(), banner.aspect(),
+                banner.onWall(), t, light, overlay);
+        pose.popPose();
+    }
+
+    // original ItemBannerRenderer: the same model with no facing, sway or wall
+    public static void drawItem(ItemStack stack, PoseStack pose, MultiBufferSource buffers, int light, int overlay) {
+        boolean cult = stack.is(ModItems.CRIMSON_BANNER.get());
+        pose.pushPose();
+        pose.translate(0.5F, 0.5F, 0.5F);
+        pose.mulPose(Axis.YP.rotationDegrees(180.0F));
+        pose.translate(-0.5F, -1.0F, -0.5F);
+        pose.translate(0.5F, 1.5F, 0.5F);
+        pose.mulPose(Axis.XP.rotationDegrees(180.0F));
+        draw(pose, buffers, cult, cult ? null : stack.getOrDefault(DataComponents.BASE_COLOR, DyeColor.WHITE),
+                cult ? null : stack.get(ModDataComponents.ESSENTIA.get()), false, 0.0F, light, overlay);
+        pose.popPose();
+    }
+
+    private static void draw(PoseStack pose, MultiBufferSource buffers, boolean cult, @Nullable DyeColor dye,
+            @Nullable Holder<Aspect> aspect, boolean onWall, float t, int light, int overlay) {
+        Map<String, ModelPart> parts = PARTS.get();
+        if (parts.size() != 5) {
+            return;
+        }
+        VertexConsumer buffer = buffers.getBuffer(RenderType.entityCutoutNoCull(cult ? CULT : BLANK));
+        // original Utils.colors are the firework colours
+        int colour = dye == null ? -1 : FastColor.ARGB32.opaque(dye.getFireworkColor());
+        if (!onWall) {
             parts.get("Pole").render(pose, buffer, light, overlay);
         } else {
             pose.translate(0.0F, 1.0F, -0.4125F);
@@ -69,21 +100,19 @@ public class BannerRenderer implements BlockEntityRenderer<BannerBlockEntity> {
         parts.get("Beam").render(pose, buffer, light, overlay);
         parts.get("B1").render(pose, buffer, light, overlay, colour);
         parts.get("B2").render(pose, buffer, light, overlay, colour);
-        float t = banner.getBlockPos().getX() * 7 + banner.getBlockPos().getY() * 9 + banner.getBlockPos().getZ() * 13
-                + time + partial;
         float wave = (0.005F + 0.005F * Mth.cos(t * Mth.PI * 0.02F)) * Mth.PI;
         ModelPart cloth = parts.get("Banner");
         cloth.xRot = wave;
         cloth.render(pose, buffer, light, overlay, colour);
 
-        if (banner.aspect() != null) {
+        if (aspect != null) {
             pose.pushPose();
             pose.translate(0.0F, 0.0F, 0.05001F);
             pose.scale(0.0375F, 0.0375F, 0.0375F);
             pose.mulPose(Axis.YP.rotationDegrees(180.0F));
             pose.mulPose(Axis.XP.rotationDegrees(-wave * Mth.RAD_TO_DEG * 2.0F));
-            int tint = banner.aspect().value().color();
-            VertexConsumer icon = buffers.getBuffer(RenderType.entityTranslucent(banner.aspect().value().icon()));
+            int tint = aspect.value().color();
+            VertexConsumer icon = buffers.getBuffer(RenderType.entityTranslucent(aspect.value().icon()));
             Matrix4f matrix = pose.last().pose();
             corner(icon, matrix, -8.0F, 4.0F, 0.0F, 0.0F, tint);
             corner(icon, matrix, -8.0F, 20.0F, 0.0F, 1.0F, tint);
@@ -91,7 +120,6 @@ public class BannerRenderer implements BlockEntityRenderer<BannerBlockEntity> {
             corner(icon, matrix, 8.0F, 4.0F, 1.0F, 0.0F, tint);
             pose.popPose();
         }
-        pose.popPose();
     }
 
     private static void corner(VertexConsumer buffer, Matrix4f matrix, float x, float y, float u, float v, int tint) {

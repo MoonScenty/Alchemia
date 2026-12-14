@@ -1,5 +1,5 @@
 {
-  "parent": "alchemia:block/pedestal",
+  "parent": "alchemia:block/arcane_pedestal",
   "display": {
     "firstperson_lefthand": {
       "rotation": [

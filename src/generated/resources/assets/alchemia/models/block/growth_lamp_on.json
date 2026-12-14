@@ -1,7 +1,41 @@
 {
-  "parent": "alchemia:block/legacy/lamp",
+  "elements": [
+    {
+      "faces": {
+        "down": {
+          "texture": "#top"
+        },
+        "east": {
+          "texture": "#side"
+        },
+        "north": {
+          "texture": "#side"
+        },
+        "south": {
+          "texture": "#side"
+        },
+        "up": {
+          "texture": "#top"
+        },
+        "west": {
+          "texture": "#side"
+        }
+      },
+      "from": [
+        4,
+        2,
+        4
+      ],
+      "to": [
+        12,
+        14,
+        12
+      ]
+    }
+  ],
   "textures": {
-    "particle": "alchemia:block/legacy/lamp_grow_on",
-    "side": "alchemia:block/legacy/lamp_grow_on"
+    "particle": "alchemia:block/legacy/lamp_grow_side",
+    "side": "alchemia:block/legacy/lamp_grow_side",
+    "top": "alchemia:block/legacy/lamp_grow_top"
   }
 }

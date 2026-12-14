@@ -3,6 +3,7 @@ package me.moonscenty.alchemia.client;
 import com.mojang.blaze3d.vertex.PoseStack;
 
 import me.moonscenty.alchemia.registry.ModBlocks;
+import me.moonscenty.alchemia.registry.ModItems;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.BlockEntityWithoutLevelRenderer;
 import net.minecraft.client.renderer.MultiBufferSource;
@@ -37,6 +38,18 @@ public class DeviceItemRenderer extends BlockEntityWithoutLevelRenderer {
             pose.popPose();
         } else if (stack.is(ModBlocks.WOODEN_TABLE.get().asItem())) {
             TableRenderer.draw(pose, buffers, false, light, overlay);
+        } else if (stack.is(ModItems.BANNER.get()) || stack.is(ModItems.CRIMSON_BANNER.get())) {
+            BannerRenderer.drawItem(stack, pose, buffers, light, overlay);
+        } else if (stack.is(ModBlocks.ARCANE_WORKBENCH.get().asItem())) {
+            // original BlockTableRenderer turns the worktable a quarter in the hand
+            pose.pushPose();
+            pose.translate(0.5F, 0.5F, 0.5F);
+            pose.mulPose(com.mojang.math.Axis.YP.rotationDegrees(90.0F));
+            pose.translate(-0.5F, -0.5F, -0.5F);
+            DeconstructionTableRenderer.drawTable(pose, buffers, ArcaneWorkbenchRenderer.TEXTURE, light, overlay);
+            pose.popPose();
+        } else if (stack.is(ModBlocks.FOCAL_MANIPULATOR.get().asItem())) {
+            DeconstructionTableRenderer.drawTable(pose, buffers, FocalManipulatorRenderer.TEXTURE, light, overlay);
         } else if (stack.is(ModBlocks.DECONSTRUCTION_TABLE.get().asItem())) {
             DeconstructionTableRenderer.drawTable(pose, buffers, light, overlay);
         } else if (stack.is(ModBlocks.CENTRIFUGE.get().asItem())) {

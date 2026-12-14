@@ -52,7 +52,7 @@ TC4(1.7.10-4.2.3.5) 원본 코드와 우리 코드를 일곱 갈래로 나눠 �
 ~~5. **월드 구조물과 블록**: Obsidian Tile·Totem·Charged Totem, Eldritch Ring 바닥, Hilltop Stones, Totem 생성, Mana Pod·Mana Bean, 마을 Wizard Tower·Banker Home과 두 주민.~~ (2026-12-14 끝, 남은 부분은 각 항목에 적음)
 6. ~~**Outer Lands**: Eldritch Nothing·Impassable 등 블록, 빈 공기 지형과 미로 크기, TC4 방 배치, Runed Stone 함정, Eldritch Stone 정리.~~ (2026-12-14 끝, 남은 부분은 각 항목에 적음)
 7. ~~**레시피와 연구 페이지**: TC5 레시피(Infusion Matrix, Arcane Pedestal, Alchemical Construct, Primal Charm), 연구 페이지 구성과 순서.~~ (2026-12-14 끝, 남은 부분은 각 항목에 적음)
-8. **장치 동작과 모양**: Essentia Tube 흡입 체계, Research Table 두 칸 구조, Levitator, 2단계 블록 모양.
+~~8. **장치 동작과 모양**: Essentia Tube 흡입 체계, Research Table 두 칸 구조, Levitator, 2단계 블록 모양.~~ (2026-12-14 끝, 남은 부분은 각 항목에 적음)
 9. **블록·아이템 값**: 경도·빛·드롭·이름 차이, Thaumium 도구 값, 수리 재료, Sinister Lodestone, Traveling Trunk.
 10. **Golemancy**: 따로 큰 작업.
 11. **뒤틀림 문구와 알림**: TC4 사건 대응, PlayerNotifications, 연구 알림 팝업.
@@ -150,7 +150,7 @@ Air/Fire/Water/Earth/Order/Entropy Infused Stone, Crystal Cluster(6색), Mixed C
 
 #### blockCandle
 
-- **Tallow Candle**(blockCandle 0~15) — 그림 다름 — TC4 렌더러는 몸통 6~10×0.5 + 심지 `candlestub` + 위치 난수로 1~5개 촛농을 그린다(`client/renderers/block/BlockCandleRenderer.java`). 우리 모델 `block/candle`은 `withoutFour`(`LegacyAssets.java:790`)라 빠진 모델로 보인다. 색도 TC4 `Utils.colors`(=바닐라 불꽃놀이 색)가 아니라 `DyeColor.getMapColor()`(`client/AlchemiaClientSetup.java:162-163,229-230`)라 블록·아이템 색이 다르다. 놓기 조건은 TC4 "윗면이 단단함", 우리 `canSupportCenter` — 크기 중간 — 문서 기록 있음(1561, 모양만; 색은 없음).
+- ~~**Tallow Candle**(blockCandle 0~15)~~ — 고침(2026-12-14): 몸통·심지와 위치 난수 촛농 1~5개를 그리고, 색은 불꽃놀이 색, 놓기는 윗면이 단단할 때. 옛 설명: 그림 다름 — TC4 렌더러는 몸통 6~10×0.5 + 심지 `candlestub` + 위치 난수로 1~5개 촛농을 그린다(`client/renderers/block/BlockCandleRenderer.java`). 우리 모델 `block/candle`은 `withoutFour`(`LegacyAssets.java:790`)라 빠진 모델로 보인다. 색도 TC4 `Utils.colors`(=바닐라 불꽃놀이 색)가 아니라 `DyeColor.getMapColor()`(`client/AlchemiaClientSetup.java:162-163,229-230`)라 블록·아이템 색이 다르다. 놓기 조건은 TC4 "윗면이 단단함", 우리 `canSupportCenter` — 크기 중간 — 문서 기록 있음(1561, 모양만; 색은 없음).
 
 #### blockEldritch (타일 아닌 것)
 
@@ -193,7 +193,7 @@ Advanced Alchemical Furnace(+nozzle), Alchemical Centrifuge, Essentia Reservoir,
 - TC4에 없는 동작이 남아 있다: 손으로 넣기, 빈 양동이로 비우기, 비로 채우기(CrucibleBlock.java:135-153, 170-176). 상이 없는 물건을 `random.pop`과 함께 튕겨 내는 TC4 동작은 없다.
 - 크기 중간 — 문서 기록 없음(손 넣기·비는 7A에 TC5 시절 기능으로만 적혀 있다).
 
-**Crucible 외형**(blockMetalDevice 0) — 그림 다름
+~~**Crucible 외형**(blockMetalDevice 0)~~ — 고침(2026-12-14): `crucible1~6`으로 몸체, 안쪽 벽 넷, 4/16 높이 바닥을 그린다. 아이템은 윗면이 `crucible4`다. 옛 설명: 그림 다름
 - 모델 `block/crucible`이 `withoutFour`에 있어(LegacyAssets.java:790) 몸체가 빠진 모델로 보인다. TC4는 BlockMetalDeviceRenderer가 `crucible1~6`으로 그린다. 물 높이는 TC4대로 그린다.
 - 크기 큼 — 문서 기록 있음(2단계 TC5 JSON 목록).
 
@@ -232,7 +232,7 @@ Advanced Alchemical Furnace(+nozzle), Alchemical Centrifuge, Essentia Reservoir,
 - 우리는 Phial 말고 원시 Shard로도 필터를 건다(FilterTubeBlock.java:56, 94). TC4는 Phial만 받는다.
 - 크기 작음 — 문서 기록 있음(PORTING_PLAN 335).
 
-**Essentia Buffer**(TileTubeBuffer, blockTube 4) — 그림 다름
+~~**Essentia Buffer**(TileTubeBuffer, blockTube 4)~~ — 고침(2026-12-14): 조인 면마다 띠를 그린다(조임 파랑, 잠금 빨강). Directional Tube 띠 셋도 TC4 렌더러 값으로 맞췄다. 옛 설명: 그림 다름
 - 조인 면 표시(TC4 TileTubeBufferRenderer)가 없다. 동작 차이는 관 계열 항목에 넣었다.
 - 크기 작음 — 문서 기록 있음(PORTING_PLAN 1173).
 
@@ -241,12 +241,12 @@ Advanced Alchemical Furnace(+nozzle), Alchemical Centrifuge, Essentia Reservoir,
 - 액체 높이는 우리가 4단계 블록 상태다. TC4는 양/64×0.625로 연속이다(TileJarRenderer.java:110). 라벨도 우리는 아이템 그림을 칠하고, TC4는 `models/label.png` 위에 상 아이콘을 그린다(:65-82).
 - 크기 큼 — 문서 기록 없음.
 
-**Thaumatorium**(TileThaumatorium/Top, blockMetalDevice 10/11) — 그림 다름
+~~**Thaumatorium**(TileThaumatorium/Top, blockMetalDevice 10/11)~~ — 고침(2026-12-14): 내보낼 때 흰 FXVent(`VentParticle`)를 쓰고, 부서짐 입자는 TC4 아이콘 `alchemyblock`이다. 옛 설명: 그림 다름
 - 완성품을 내보낼 때 바닐라 CLOUD를 쓴다(ThaumatoriumBlockEntity.java:134). TC4는 FXVent이고, 우리에게 `VentParticle`이 있는데 쓰지 않는다.
 - 부술 때 입자 그림이 TC5 놋쇠 `block/brass_block`이다. `withoutFour`에 있어 빠진 그림으로 나온다. 동작과 GUI는 같다.
 - 크기 작음 — 문서 기록 없음.
 
-**Essentia Crystallizer**(TileEssentiaCrystalizer, blockTube 7) — 그림 다름
+~~**Essentia Crystallizer**(TileEssentiaCrystalizer, blockTube 7)~~ — 고침(2026-12-14): 내보낼 때 흰 FXVent(`VentParticle`)를 쓴다. 옛 설명: 그림 다름
 - 내보낼 때 입자가 CLOUD다(CrystallizerBlockEntity.java:103). TC4는 FXVent다(TileEssentiaCrystalizer.java:294). 동작은 같다.
 - 크기 작음 — 문서 기록 없음.
 
@@ -258,9 +258,9 @@ Advanced Alchemical Furnace(+nozzle), Alchemical Centrifuge, Essentia Reservoir,
 
 #### 비전·비스·주입·탁자
 
-**Arcane Worktable**(TileArcaneWorkbench, blockTable 15) — 그림 다름(+동작 다름)
-- 몸체가 보이지 않는다. TC4는 `ModelArcaneWorkbench`에 `worktable.png`를 입혀 그린다(TileArcaneWorkbenchRenderer:23). 우리 `block/arcane_workbench`는 `withoutFour`에 있다(LegacyAssets.java:789). `worktable.png`는 매핑조차 없고, 렌더러는 완드만 그린다.
-- 완드 위치가 다르다: TC4 (0.65, 1.0625, 0.25), 우리 (0.55, 1.0625, 0.2)(ArcaneWorkbenchRenderer.java:18-20). 바닐라 아이템 변환을 보정한 값인지는 확인 못 함.
+**Arcane Worktable**(TileArcaneWorkbench, blockTable 15) — 동작 다름(그림은 고침)
+- ~~몸체가 보이지 않는다.~~ 고침(2026-12-14): `ModelArcaneWorkbench`에 `worktable.png`를 입혀 그리고, 아이템은 90° 돌린다. 옛 설명: TC4는 `ModelArcaneWorkbench`에 `worktable.png`를 입혀 그린다(TileArcaneWorkbenchRenderer:23). 우리 `block/arcane_workbench`는 `withoutFour`에 있다(LegacyAssets.java:789). `worktable.png`는 매핑조차 없고, 렌더러는 완드만 그린다.
+- ~~완드 위치가 다르다: TC4 (0.65, 1.0625, 0.25), 우리 (0.55, 1.0625, 0.2)(ArcaneWorkbenchRenderer.java:18-20).~~ 고침(2026-12-14): TC4 값으로 바꿨다.
 - 우리는 열 때 바닐라 양털 소리를 낸다(ArcaneWorkbenchBlock.java:48). TC4는 소리가 없다.
 - ~~TC4는 지팡이로도 Table을 작업대로 바꾼다(BlockTable.java:282-287). 우리는 지팡이면 바꾸지 않는다(WoodenTableBlock.java:29).~~ 고침(2026-12-14): 지팡이로도 바뀌고, 지팡이만 작업대에 들어가지 않는다.
 - 크기 중간 — 문서 기록 있음(몸체만, 2단계). 완드 위치·소리·지팡이는 기록 없음.
@@ -283,13 +283,13 @@ Advanced Alchemical Furnace(+nozzle), Alchemical Centrifuge, Essentia Reservoir,
 - 일시 뒤틀림 사고가 TC4는 1~5(TileInfusionMatrix.java:658), 우리는 2~5다(InfusionMishaps.java:140). 안정화 태그에 TC4에 없는 바닐라 `#minecraft:candles`가 들어 있다.
 - 크기 중간 — 문서 기록 없음(387행은 2~5를 원본 값으로 적었다).
 
-**Arcane Pedestal**(TilePedestal, blockStoneDevice 1) — 그림 다름(+동작 다름)
+~~**Arcane Pedestal**(TilePedestal, blockStoneDevice 1)~~ — 고침(2026-12-14): 상자 셋 모델, 1°/틱 회전·sin(t/16)×0.05 흔들림·블록 2배, 위에 블록이 놓이면 떨구기, 꺼낼 때 플레이어 자리에 떨구기. 옛 설명: 그림 다름(+동작 다름)
 - 모델 `block/pedestal`이 `withoutFour`에 있다. 그림 `pedestal_side/top`은 매핑돼 있다.
 - TC4 렌더러는 1°/틱으로 돌고, sin(t/16)×0.05로 흔들리며, 블록 아이템을 2배로 그린다(TilePedestalRenderer:22-27). 우리는 4°/틱, 64틱 주기이고 2배 확대가 없다(ArcanePedestalRenderer.java:15-18).
 - TC4는 위에 블록이 놓이면 든 것을 떨구고(BlockStoneDevice.java:306-309), 손에 무엇을 들었든 먼저 빼 준다. 우리는 둘 다 하지 않는다.
 - 크기 중간 — 문서 기록 있음(모델만). 렌더러·동작은 기록 없음.
 
-**Wand Recharge Pedestal**(TileWandPedestal, blockStoneDevice 5) — 그림 다름
+~~**Wand Recharge Pedestal**(TileWandPedestal, blockStoneDevice 5)~~ — 고침(2026-12-14): `wandpedestal_side/top`과 `pedestal_top`으로 상자 셋을 그린다. 옛 설명: 그림 다름
 - 블록 모델 `block/legacy/recharge_pedestal`이 `withoutFour`에 있다(ModBlockStateProvider.java:350). TC4 jar에는 `wandpedestal_side/top`이 있고 상자 셋으로 그린다(BlockStoneDevice.java:69-70, BlockStoneDeviceRenderer:279-288). 이 그림은 매핑되지 않았다. 동작은 같다.
 - 크기 작음 — 문서 기록 틀림. 2단계는 "TC4 그림이 없는 것: Recharge Pedestal"이라고 적었다.
 
@@ -309,12 +309,12 @@ Advanced Alchemical Furnace(+nozzle), Alchemical Centrifuge, Essentia Reservoir,
 - TC4는 부수면 모은 경험치를 구슬로 다 쏟고 빈 병을 떨군다(BlockJar.java:166-180). 우리는 경험치를 아이템 컴포넌트 `STORED_XP`에 담아 들고 나온다(BrainJarBlockEntity.java:121-130). 2000·6칸 흡입·비교기·마법 부여 +2는 같다.
 - 크기 작음 — 문서 기록 없음.
 
-**Mnemonic Matrix**(TileBrainbox, blockMetalDevice 12) — 그림 다름
+~~**Mnemonic Matrix**(TileBrainbox, blockMetalDevice 12)~~ — 고침(2026-12-14): `brain_box` 상자(3~13)에 받친 쪽 4×4 막대를 붙인다. 아이템은 상자만. 옛 설명: 그림 다름
 - `block/mnemonic_matrix`가 `withoutFour`에 있어 빠진 모델로 보인다. TC4는 `brainbox` 상자(3~13)에 바라보는 쪽 막대를 붙여 그린다(BlockMetalDeviceRenderer:162-190). 그림 `brain_box`는 매핑돼 있다.
 - 크기 작음 — 문서 기록 있음.
 
-**Focal Manipulator**(TileFocalManipulator, blockStoneDevice 13) — 그림 다름
-- 블록 엔티티 렌더러가 없고(AlchemiaClientSetup에 등록 없음), `block/focal_manipulator`는 `withoutFour`에 있다. TC4는 `ModelArcaneWorkbench`에 `wandtable.png`(매핑 없음)를 입혀 그리고, 위에서 포커스가 돈다(TileFocalManipulatorRenderer:26-44). 작업 중 +1.25 높이의 입자도 우리에게 없다.
+**Focal Manipulator**(TileFocalManipulator, blockStoneDevice 13) — 그림 다름(일부 고침)
+- 고침(2026-12-14): `ModelArcaneWorkbench`에 `wandtable.png`를 입혀 그리고, 위에서 포커스가 돈다. 남은 것: 작업 중 입자. 옛 설명: 블록 엔티티 렌더러가 없고(AlchemiaClientSetup에 등록 없음), `block/focal_manipulator`는 `withoutFour`에 있다. TC4는 `ModelArcaneWorkbench`에 `wandtable.png`(매핑 없음)를 입혀 그리고, 위에서 포커스가 돈다(TileFocalManipulatorRenderer:26-44). 작업 중 +1.25 높이의 입자도 우리에게 없다.
 - 화면(192×233, 칸 88,60)과 동작(5틱마다 최대 100, 레벨 = 단계×8)은 같다.
 - 크기 중간 — 문서 기록 일부(모양만 있음).
 
@@ -329,12 +329,12 @@ Advanced Alchemical Furnace(+nozzle), Alchemical Centrifuge, Essentia Reservoir,
 - TC4는 껍데기의 변 가운데 칸과 바닥 가운데 칸이 노즐이 된다(BlockArcaneFurnace.java:361-367). 관으로 Ignis 에센시아 1을 받을 때마다 speedyTime +600이다(TileArcaneFurnaceNozzle.java:19-37). 우리 FurnaceShellBlock에는 블록 엔티티도 에센시아 입구도 없다.
 - 크기 중간 — 문서 기록 없음.
 
-**Infernal Furnace 모양** — TC5 대체물
+~~**Infernal Furnace 모양**~~ — 고침(2026-12-14): 27칸이 TC4 메타 번호(1 + x + 3z, 철창 10)를 들고 `furnace0~26`을 TC4 규칙대로 이어 붙인다. 철창 칸은 남아 입구 면 둘과 불꽃을 그리고, 심장 쪽 절반만 막는다. 심장은 용암 상자(높이 4/16). 경도 10, 저항 500, 빛 3(심장·철창 13). 노즐은 아래 항목에 남았다. 옛 설명: TC5 대체물
 - TC4는 27칸을 모두 blockArcaneFurnace 메타 0~10으로 바꾸고, `furnace0~26` 이어 붙는 그림으로 그린다(BlockArcaneFurnace.java:44-48, WandManager.java:466-485). 심장과 철창 칸은 빛 13이다.
 - 우리는 껍데기를 보이지 않게 하고(FurnaceShellBlock.java:34) 심장 칸의 TC5 JSON `block/infernal_furnace` 하나로 그린다. 이 JSON은 `withoutFour`에 있어 빠진 모델로 보인다.
 - 크기 중간 — 문서 기록 있음(2단계, 1561).
 
-**Arcane Lamp·Lamp of Growth·Lamp of Fertility 모양**(blockMetalDevice 7/8/13) — TC5 대체물
+~~**Arcane Lamp·Lamp of Growth·Lamp of Fertility 모양**(blockMetalDevice 7/8/13)~~ — 고침(2026-12-14): 돌리지 않는 4~12×2~14 상자에 TC4 램프 그림(꺼지면 `_off`)을 입히고, 받친 쪽에 `Bore.png` 노즐을 그린다(받침이 Arcane Bore Base면 하나 더). 옛 설명: TC5 대체물
 - TC4는 W4~W12×W2~W14 상자 하나로 그린다(BlockMetalDeviceRenderer.java:154-157). 그림은 `lamp_side/top`, `lamp_grow_*(_off)`, `lamp_fert_*(_off)`이다(BlockMetalDevice.java:81-92). jar에 있지만 매핑되지 않았다.
 - 우리는 TC5 `legacy/lamp`·`lamp_stand` JSON과 TC5 그림을 쓴다. 모두 `withoutFour`에 있다. TC4 렌더러가 받침에 붙을 때 `Bore.png`로 무엇을 그리는지는 바이트코드만 남아 있어 확인 못 함.
 - 크기 중간 — 문서 기록 있음(1561).
@@ -353,7 +353,7 @@ Advanced Alchemical Furnace(+nozzle), Alchemical Centrifuge, Essentia Reservoir,
 - TC4에는 레드스톤 끄기가 없고 빛이 8/15다. 우리는 신호가 있으면 멈추고 빛이 0/15다(FertilityLampBlockEntity.java:39). Victus 4칸·300틱·7칸·7마리 상한·2 소모는 같다.
 - 크기 작음 — 문서 기록 없음.
 
-**Arcane Ear**(TileSensor, blockWoodenDevice 1) — TC5 대체물
+~~**Arcane Ear**(TileSensor, blockWoodenDevice 1)~~ — 고침(2026-12-14): 바닥에 서는 꽉 찬 블록으로 바꿨다. 받침·기둥·종 여덟을 `arcaneear*`로 그리고, 소리는 아래 블록으로 정하며 위가 비어야 울린다. 옛 설명: TC5 대체물
 - TC4 귀는 바닥에 서는 한 방향뿐이다. 소리 종류는 아래 블록 재질로 정하고, 위가 공기여야 울린다(TileSensor updateTone/triggerNote). `arcaneear*` 그림 일곱으로 받침·기둥·종을 그린다(BlockWoodenDeviceRenderer.java:189-230).
 - 우리는 여섯 방향 FACING이고(ArcaneEarBlock.java:37, 64), 모델은 `withoutFour`에 있는 TC5 `arcane_ear_on/off` JSON이다. 64칸·10틱 신호·음 25단은 같다. 소리 종류를 블록 `instrument()`로 읽는 것은 1.21 적응이다.
 - 크기 중간 — 문서 기록 있음(모양만, 1561). 방향 차이는 기록 없음.
@@ -393,7 +393,7 @@ Advanced Alchemical Furnace(+nozzle), Alchemical Centrifuge, Essentia Reservoir,
 - 동작(3×3, 앞으로 뚫기, 시간 뒤 되돌리기)은 같다. TC4는 막힌 이웃 면에 `tunnel.png`·`particlefield.png`로 엔드포털 같은 면을 그린다(TileHoleRenderer.java:20-60). 가장자리 반짝이(TileHole.java:41, 112)를 내고 닫힐 때 `blockSparkle`을 낸다. 우리는 공기 모델이고 렌더러도 입자도 없다(blockstates/hole.json).
 - 크기 중간 — 문서 기록 없음.
 
-**Crimson Cult Banner 아이템**(TileBanner, blockWoodenDevice 8) — 그림 다름
+~~**Crimson Cult Banner 아이템**(TileBanner, blockWoodenDevice 8)~~ — 고침(2026-12-14): 아이템도 `ModelBanner`로 그린다. 천 색은 TC4 `Utils.colors`(불꽃놀이 색)다. 옛 설명: 그림 다름
 - 블록 동작은 같다. TC4 아이템은 `ItemBannerRenderer`로 `ModelBanner`를 그린다. 우리 아이템 그림 `item/banner*`는 `withoutFour`에 있어 빠진 그림으로 보인다.
 - 크기 작음 — 문서 기록 있음(1563 "깃발 아이템").
 

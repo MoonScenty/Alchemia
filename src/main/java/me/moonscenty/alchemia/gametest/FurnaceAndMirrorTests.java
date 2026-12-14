@@ -50,7 +50,13 @@ public class FurnaceAndMirrorTests {
         helper.assertTrue(InfernalFurnaceBlock.fits(helper.getLevel(), corner), "the layout fits");
         InfernalFurnaceBlock.build(helper.getLevel(), corner);
         helper.assertBlockPresent(ModBlocks.INFERNAL_FURNACE.get(), CORNER.offset(1, 1, 1));
-        helper.assertBlockPresent(Blocks.AIR, CORNER.offset(1, 1, 0));
+        // original keeps the bars as furnace meta 10
+        helper.assertBlockState(CORNER.offset(1, 1, 0), state -> state.is(ModBlocks.FURNACE_SHELL.get())
+                && state.getValue(me.moonscenty.alchemia.block.FurnaceShellBlock.CELL)
+                == me.moonscenty.alchemia.block.FurnaceShellBlock.BARS, () -> "the bars become the mouth cell");
+        helper.assertBlockState(CORNER.offset(2, 0, 0), state -> state.is(ModBlocks.FURNACE_SHELL.get())
+                && state.getValue(me.moonscenty.alchemia.block.FurnaceShellBlock.CELL) == 3,
+                () -> "cells are numbered 1 + x + 3z");
         helper.assertTrue(helper.getBlockState(CORNER.offset(1, 1, 1)).getValue(InfernalFurnaceBlock.FACING)
                 == Direction.SOUTH, "it faces away from the mouth");
         helper.succeed();

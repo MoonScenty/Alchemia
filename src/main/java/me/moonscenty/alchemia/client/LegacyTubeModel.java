@@ -158,9 +158,17 @@ public class LegacyTubeModel extends BakedModelWrapper<BakedModel> {
                 .apply(Alchemia.id("block/legacy/" + name));
     }
 
-    private static void box(List<BakedQuad> quads, TextureAtlasSprite sprite, int tint, float x1, float y1,
+    static void box(List<BakedQuad> quads, TextureAtlasSprite sprite, int tint, float x1, float y1,
             float z1, float x2, float y2, float z2) {
         for (Direction face : Direction.values()) {
+            face(quads, sprite, tint, face, x1, y1, z1, x2, y2, z2);
+        }
+    }
+
+    // one side of the box, with the block-face uv of where it sits
+    static void face(List<BakedQuad> quads, TextureAtlasSprite sprite, int tint, Direction face, float x1, float y1,
+            float z1, float x2, float y2, float z2) {
+        {
             float[][] corners = switch (face) {
                 case DOWN -> new float[][] {{x1, y1, z2}, {x1, y1, z1}, {x2, y1, z1}, {x2, y1, z2}};
                 case UP -> new float[][] {{x1, y2, z1}, {x1, y2, z2}, {x2, y2, z2}, {x2, y2, z1}};

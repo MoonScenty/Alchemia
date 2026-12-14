@@ -69,6 +69,12 @@ public class AlchemiaClientSetup {
                 .getPossibleStates().forEach(state -> event.getModels().computeIfPresent(
                         BlockModelShaper.stateToModelLocation(state),
                         (location, ours) -> new LegacyTubeModel(ours, state))));
+        ModBlocks.FURNACE_SHELL.get().getStateDefinition().getPossibleStates().forEach(state -> event.getModels()
+                .computeIfPresent(BlockModelShaper.stateToModelLocation(state),
+                        (location, ours) -> new FurnaceModel(ours)));
+        ModBlocks.TALLOW_CANDLES.values().forEach(candle -> candle.get().getStateDefinition().getPossibleStates()
+                .forEach(state -> event.getModels().computeIfPresent(BlockModelShaper.stateToModelLocation(state),
+                        (location, ours) -> new CandleModel(ours))));
         ModBlocks.TAINT_FIBRE.get().getStateDefinition().getPossibleStates().forEach(state -> event.getModels()
                 .computeIfPresent(BlockModelShaper.stateToModelLocation(state),
                         (location, ours) -> new TaintFibreModel(ours, state)));
@@ -165,24 +171,12 @@ public class AlchemiaClientSetup {
     @SubscribeEvent
     public static void registerItemColours(RegisterColorHandlersEvent.Item event) {
         ModBlocks.TALLOW_CANDLES.forEach((dye, candle) -> event.register((stack, tint) ->
-                tint == 0 ? FastColor.ARGB32.opaque(dye.getMapColor().col) : -1, candle.get()));
+                tint == 0 ? FastColor.ARGB32.opaque(dye.getFireworkColor()) : -1, candle.get()));
         event.register((stack, tint) -> tint == 0 ? named(stack) : PLAIN, ModItems.PHIAL.get());
         event.register((stack, tint) -> tint == 0 ? FastColor.ARGB32.opaque(0x00A000)
                 : tint == 1 ? FastColor.ARGB32.opaque(0xDD11FF) : -1, ModBlocks.LEVITATOR.get());
         ModItems.APPRENTICE_RINGS.values().forEach(ring -> event.register((stack, tint) ->
                 FastColor.ARGB32.opaque(ring.get().primal().value().color()), ring.get()));
-        event.register((stack, tint) -> {
-            net.minecraft.world.item.DyeColor dye = stack.getOrDefault(
-                    net.minecraft.core.component.DataComponents.BASE_COLOR, net.minecraft.world.item.DyeColor.WHITE);
-            if (tint == 1) {
-                return FastColor.ARGB32.opaque(dye.getTextureDiffuseColor());
-            }
-            if (tint == 2) {
-                return stack.has(ModDataComponents.ESSENTIA.get()) ? named(stack)
-                        : FastColor.ARGB32.opaque(dye.getTextureDiffuseColor());
-            }
-            return PLAIN;
-        }, ModItems.BANNER.get());
         event.register((stack, tint) -> tint == 0 ? named(stack) : PLAIN, ModItems.CRYSTALLIZED_ESSENCE.get());
         event.register((stack, tint) -> tint == 0 ? named(stack) : PLAIN, ModItems.WISPY_ESSENCE.get());
         // original ItemManaBean.getColorFromItemStack: a bean with no aspect cycles through them all
@@ -249,7 +243,7 @@ public class AlchemiaClientSetup {
                         me.moonscenty.alchemia.block.WardedBlock.held(level, pos), level, pos, tint),
                 ModBlocks.WARDED.get());
         ModBlocks.TALLOW_CANDLES.forEach((dye, candle) -> event.register((state, level, pos, tint) ->
-                tint == 0 ? dye.getMapColor().col : 0xFFFFFF, candle.get()));
+                tint == 0 ? dye.getFireworkColor() : 0xFFFFFF, candle.get()));
         event.register((state, level, pos, tint) ->
                 level != null && pos != null && level.getBlockEntity(pos) instanceof FilterTubeBlockEntity filter
                         ? filter.only().map(aspect -> aspect.value().color()).orElse(0xFFFFFF)
@@ -289,7 +283,8 @@ public class AlchemiaClientSetup {
                 ModBlocks.ARCANE_BORE.get().asItem(), ModBlocks.ARCANE_BORE_BASE.get().asItem(),
                 ModBlocks.VIS_RELAY.get().asItem(), ModBlocks.WORKBENCH_CHARGER.get().asItem(),
                 ModBlocks.NODE_TRANSDUCER.get().asItem(), ModBlocks.DECONSTRUCTION_TABLE.get().asItem(),
-                ModBlocks.WOODEN_TABLE.get().asItem());
+                ModBlocks.WOODEN_TABLE.get().asItem(), ModBlocks.ARCANE_WORKBENCH.get().asItem(),
+                ModBlocks.FOCAL_MANIPULATOR.get().asItem(), ModItems.BANNER.get(), ModItems.CRIMSON_BANNER.get());
         event.registerItem(new net.neoforged.neoforge.client.extensions.common.IClientItemExtensions() {
             @Override
             public net.minecraft.client.renderer.BlockEntityWithoutLevelRenderer getCustomRenderer() {
@@ -453,6 +448,7 @@ public class AlchemiaClientSetup {
         event.registerBlockEntityRenderer(ModBlockEntities.ENERGIZED_NODE.get(), EnergizedNodeRenderer::new);
         event.registerBlockEntityRenderer(ModBlockEntities.AURA_NODE.get(), AuraNodeRenderer::new);
         event.registerBlockEntityRenderer(ModBlockEntities.ARCANE_WORKBENCH.get(), ArcaneWorkbenchRenderer::new);
+        event.registerBlockEntityRenderer(ModBlockEntities.FOCAL_MANIPULATOR.get(), FocalManipulatorRenderer::new);
         event.registerBlockEntityRenderer(ModBlockEntities.DECONSTRUCTION_TABLE.get(), DeconstructionTableRenderer::new);
         event.registerBlockEntityRenderer(ModBlockEntities.CRUCIBLE.get(), CrucibleRenderer::new);
         event.registerBlockEntityRenderer(ModBlockEntities.ALEMBIC.get(), AlembicRenderer::new);
@@ -461,6 +457,10 @@ public class AlchemiaClientSetup {
         event.registerBlockEntityRenderer(ModBlockEntities.INFUSION_MATRIX.get(), InfusionMatrixRenderer::new);
         event.registerBlockEntityRenderer(ModBlockEntities.TUBE_VALVE.get(), ValveHandleRenderer::new);
         event.registerBlockEntityRenderer(ModBlockEntities.TUBE.get(), OnewayMarkRenderer::new);
+        event.registerBlockEntityRenderer(ModBlockEntities.TUBE_BUFFER.get(), BufferMarkRenderer::new);
+        event.registerBlockEntityRenderer(ModBlockEntities.ARCANE_LAMP.get(), LampRenderer::new);
+        event.registerBlockEntityRenderer(ModBlockEntities.GROWTH_LAMP.get(), LampRenderer::new);
+        event.registerBlockEntityRenderer(ModBlockEntities.FERTILITY_LAMP.get(), LampRenderer::new);
         event.registerBlockEntityRenderer(ModBlockEntities.BELLOWS.get(), BellowsRenderer::new);
         event.registerBlockEntityRenderer(ModBlockEntities.CENTRIFUGE.get(), CentrifugeRenderer::new);
         event.registerBlockEntityRenderer(ModBlockEntities.MIRROR.get(), MirrorRenderer::new);

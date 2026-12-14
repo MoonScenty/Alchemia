@@ -188,8 +188,53 @@ public class ModBlockStateProvider extends BlockStateProvider {
                         .renderType("cutout")));
     }
 
+    // original BlockRenderer.drawFaces: bottom, top, then the sides; faces on the block's edge cull
+    private static void legacyBox(net.neoforged.neoforge.client.model.generators.BlockModelBuilder model, float x1, float y1, float z1, float x2,
+            float y2, float z2, String bottom, String top, String side, int tint) {
+        model.element().from(x1, y1, z1).to(x2, y2, z2).allFaces((face, built) -> {
+            built.texture(face == Direction.DOWN ? bottom : face == Direction.UP ? top : side);
+            float edge = switch (face) {
+                case DOWN -> y1;
+                case UP -> 16 - y2;
+                case NORTH -> z1;
+                case SOUTH -> 16 - z2;
+                case WEST -> x1;
+                case EAST -> 16 - x2;
+            };
+            if (edge == 0) {
+                built.cullface(face);
+            }
+            if (tint >= 0) {
+                built.tintindex(tint);
+            }
+        }).end();
+    }
+
+    // original BlockMetalDeviceRenderer: the pot, its four inner walls and the floor at 4/16
     private void crucible() {
-        simpleBlock(ModBlocks.CRUCIBLE.get(), models().getExistingFile(modLoc("block/crucible")));
+        var model = models().getBuilder("crucible").renderType("cutout")
+                .texture("particle", modLoc("block/legacy/crucible3"))
+                .texture("top", modLoc("block/legacy/crucible1")).texture("bottom", modLoc("block/legacy/crucible2"))
+                .texture("side", modLoc("block/legacy/crucible3")).texture("inside", modLoc("block/legacy/crucible5"))
+                .texture("floor", modLoc("block/legacy/crucible6"));
+        legacyBox(model, 0, 0, 0, 16, 16, 16, "#bottom", "#top", "#side", -1);
+        float wall = 1.968F;
+        model.element().from(wall, 0, 0).to(wall, 16, 16).face(Direction.EAST).texture("#inside").uvs(0, 0, 16, 16)
+                .end().end();
+        model.element().from(16 - wall, 0, 0).to(16 - wall, 16, 16).face(Direction.WEST).texture("#inside")
+                .uvs(0, 0, 16, 16).end().end();
+        model.element().from(0, 0, wall).to(16, 16, wall).face(Direction.SOUTH).texture("#inside")
+                .uvs(0, 0, 16, 16).end().end();
+        model.element().from(0, 0, 16 - wall).to(16, 16, 16 - wall).face(Direction.NORTH).texture("#inside")
+                .uvs(0, 0, 16, 16).end().end();
+        model.element().from(0, 4, 0).to(16, 4, 16).face(Direction.UP).texture("#floor").uvs(0, 0, 16, 16).end()
+                .face(Direction.DOWN).texture("#floor").uvs(0, 0, 16, 16).end().end();
+        simpleBlock(ModBlocks.CRUCIBLE.get(), model);
+        // the inventory block has crucible4 on top and no inside
+        models().cube("crucible_inventory", modLoc("block/legacy/crucible2"), modLoc("block/legacy/crucible4"),
+                modLoc("block/legacy/crucible3"), modLoc("block/legacy/crucible3"), modLoc("block/legacy/crucible3"),
+                modLoc("block/legacy/crucible3")).texture("particle", modLoc("block/legacy/crucible3"))
+                .renderType("cutout");
     }
 
     private void jar() {
@@ -228,7 +273,13 @@ public class ModBlockStateProvider extends BlockStateProvider {
     }
 
     private void altar() {
-        simpleBlock(ModBlocks.ARCANE_PEDESTAL.get(), models().getExistingFile(modLoc("block/pedestal")));
+        // original BlockStoneDeviceRenderer meta 1
+        var pedestal = models().getBuilder("arcane_pedestal").texture("particle", modLoc("block/legacy/pedestal_side"))
+                .texture("top", modLoc("block/legacy/pedestal_top")).texture("side", modLoc("block/legacy/pedestal_side"));
+        legacyBox(pedestal, 0, 0, 0, 16, 4, 16, "#top", "#top", "#side", -1);
+        legacyBox(pedestal, 4, 4, 4, 12, 12, 12, "#top", "#top", "#side", -1);
+        legacyBox(pedestal, 2, 12, 2, 14, 16, 14, "#top", "#top", "#side", -1);
+        simpleBlock(ModBlocks.ARCANE_PEDESTAL.get(), pedestal);
         simpleBlock(ModBlocks.INFUSION_MATRIX.get(), models().getExistingFile(modLoc("block/infusion_matrix")));
         outerStone();
         simpleBlock(ModBlocks.HOLE.get(), models().getExistingFile(mcLoc("block/air")));
@@ -319,48 +370,45 @@ public class ModBlockStateProvider extends BlockStateProvider {
     }
 
     private void arcaneWorkbench() {
-        simpleBlock(ModBlocks.ARCANE_WORKBENCH.get(), models().getExistingFile(modLoc("block/arcane_workbench")));
+        drawnElsewhere(ModBlocks.ARCANE_WORKBENCH, "block/legacy/woodplain");
     }
 
+    // original BlockMetalDeviceRenderer: an upright 4..12 x 2..14 box; the nozzle is drawn by LampRenderer
     private void lamps() {
-        lamp(ModBlocks.ARCANE_LAMP, "lamp_on", "lamp_off");
-        lamp(ModBlocks.GROWTH_LAMP, "lamp_grow_on", "lamp_grow_off");
-        lamp(ModBlocks.FERTILITY_LAMP, "lamp_fert_on", "lamp_fert_off");
+        lamp(ModBlocks.ARCANE_LAMP, "lamp", "lamp");
+        lamp(ModBlocks.GROWTH_LAMP, "lamp_grow", "lamp_grow_%s_off");
+        lamp(ModBlocks.FERTILITY_LAMP, "lamp_fert", "lamp_fert_%s_off");
     }
 
     private void lamp(DeferredBlock<me.moonscenty.alchemia.block.LampBlock> block, String lit, String dark) {
         String name = block.getId().getPath();
-        var body = new net.neoforged.neoforge.client.model.generators.ModelFile.UncheckedModelFile(
-                modLoc("block/legacy/lamp"));
-        var stand = new net.neoforged.neoforge.client.model.generators.ModelFile.UncheckedModelFile(
-                modLoc("block/legacy/lamp_stand"));
-        var on = models().getBuilder(name + "_on").parent(body)
-                .texture("side", modLoc("block/legacy/" + lit)).texture("particle", modLoc("block/legacy/" + lit));
-        var off = models().getBuilder(name + "_off").parent(body)
-                .texture("side", modLoc("block/legacy/" + dark)).texture("particle", modLoc("block/legacy/" + dark));
-        var parts = getMultipartBuilder(block.get());
-        parts.part().modelFile(on).addModel().condition(me.moonscenty.alchemia.block.LampBlock.ENABLED, true).end();
-        parts.part().modelFile(off).addModel().condition(me.moonscenty.alchemia.block.LampBlock.ENABLED, false).end();
-        int[][] turns = {{0, 0}, {180, 0}, {90, 180}, {90, 0}, {90, 90}, {90, 270}};
-        net.minecraft.core.Direction[] faces = {net.minecraft.core.Direction.DOWN, net.minecraft.core.Direction.UP,
-                net.minecraft.core.Direction.NORTH, net.minecraft.core.Direction.SOUTH,
-                net.minecraft.core.Direction.WEST, net.minecraft.core.Direction.EAST};
-        for (int i = 0; i < faces.length; i++) {
-            parts.part().modelFile(stand).rotationX(turns[i][0]).rotationY(turns[i][1]).addModel()
-                    .condition(me.moonscenty.alchemia.block.LampBlock.FACING, faces[i]).end();
-        }
+        var on = lampModel(name + "_on", lit + "_%s");
+        var off = dark.contains("%") ? lampModel(name + "_off", dark) : lampModel(name + "_off", dark + "_%s");
+        getVariantBuilder(block.get()).forAllStates(state -> ConfiguredModel.builder()
+                .modelFile(state.getValue(me.moonscenty.alchemia.block.LampBlock.ENABLED) ? on : off).build());
+    }
+
+    private net.neoforged.neoforge.client.model.generators.BlockModelBuilder lampModel(String name, String pattern) {
+        var model = models().getBuilder(name)
+                .texture("particle", modLoc("block/legacy/" + pattern.formatted("side")))
+                .texture("top", modLoc("block/legacy/" + pattern.formatted("top")))
+                .texture("side", modLoc("block/legacy/" + pattern.formatted("side")));
+        legacyBox(model, 4, 2, 4, 12, 14, 12, "#top", "#top", "#side", -1);
+        return model;
     }
 
     private void smallDevices() {
         lamps();
         drawnElsewhere(ModBlocks.HUNGRY_CHEST, "block/greatwood_planks");
-        drawnElsewhere(ModBlocks.LAMP_LIGHT, "block/legacy/lamp_on");
+        drawnElsewhere(ModBlocks.LAMP_LIGHT, "block/legacy/lamp_top");
     }
 
     private void signalDevices() {
         levitator();
-        facingSix(ModBlocks.ARCANE_EAR.get(), me.moonscenty.alchemia.block.ArcaneEarBlock.FACING,
-                me.moonscenty.alchemia.block.ArcaneEarBlock.ENABLED, "arcane_ear");
+        var on = arcaneEar("arcane_ear_on", "arcaneeartopon");
+        var off = arcaneEar("arcane_ear_off", "arcaneeartopoff");
+        getVariantBuilder(ModBlocks.ARCANE_EAR.get()).forAllStates(state -> ConfiguredModel.builder()
+                .modelFile(state.getValue(me.moonscenty.alchemia.block.ArcaneEarBlock.ENABLED) ? on : off).build());
     }
 
     private void spa() {
@@ -375,8 +423,34 @@ public class ModBlockStateProvider extends BlockStateProvider {
     }
 
     private void auraDevices() {
-        simpleBlock(ModBlocks.RECHARGE_PEDESTAL.get(), new net.neoforged.neoforge.client.model.generators.ModelFile
-                .UncheckedModelFile(modLoc("block/legacy/recharge_pedestal")));
+        // original BlockStoneDeviceRenderer meta 5
+        var pedestal = models().getBuilder("recharge_pedestal")
+                .texture("particle", modLoc("block/legacy/wandpedestal_side"))
+                .texture("bottom", modLoc("block/legacy/pedestal_top"))
+                .texture("top", modLoc("block/legacy/wandpedestal_top"))
+                .texture("side", modLoc("block/legacy/wandpedestal_side"));
+        legacyBox(pedestal, 0, 0, 0, 16, 4, 16, "#bottom", "#top", "#side", -1);
+        legacyBox(pedestal, 2, 4, 2, 14, 8, 14, "#bottom", "#top", "#side", -1);
+        legacyBox(pedestal, 4, 8, 4, 12, 16, 12, "#bottom", "#top", "#side", -1);
+        simpleBlock(ModBlocks.RECHARGE_PEDESTAL.get(), pedestal);
+    }
+
+    // original BlockWoodenDeviceRenderer meta 1: base, column, then the eight bell pieces
+    private net.neoforged.neoforge.client.model.generators.BlockModelBuilder arcaneEar(String name, String top) {
+        var model = models().getBuilder(name).texture("particle", modLoc("block/legacy/arcaneearsideon"))
+                .texture("bottom", modLoc("block/legacy/arcaneearbottom")).texture("top", modLoc("block/legacy/" + top))
+                .texture("side", modLoc("block/legacy/arcaneearsideon"))
+                .texture("bell_top", modLoc("block/legacy/arcaneearbelltop"))
+                .texture("bell_side", modLoc("block/legacy/arcaneearbellside"));
+        legacyBox(model, 0, 0, 0, 16, 3, 16, "#bottom", "#top", "#side", -1);
+        legacyBox(model, 4, 3, 4, 12, 16, 12, "#bottom", "#top", "#side", -1);
+        int[][] bells = {{4, 8, 1, 12, 16, 3}, {5, 8, 3, 11, 15, 4}, {1, 8, 4, 3, 16, 12}, {3, 8, 5, 4, 15, 11},
+            {4, 8, 13, 12, 16, 15}, {5, 8, 12, 11, 15, 13}, {13, 8, 4, 15, 16, 12}, {12, 8, 5, 13, 15, 11}};
+        for (int[] bell : bells) {
+            legacyBox(model, bell[0], bell[1], bell[2], bell[3], bell[4], bell[5], "#bell_top", "#bell_top",
+                    "#bell_side", -1);
+        }
+        return model;
     }
 
     // original BlockLifterRenderer: the box, then the glow just inside it, bright while unpowered
@@ -484,12 +558,14 @@ public class ModBlockStateProvider extends BlockStateProvider {
         simpleBlockItem(ModBlocks.ARCANE_PRESSURE_PLATE.get(), plates[0][0]);
         simpleBlockWithItem(ModBlocks.WARDED_GLASS.get(), models().cubeAll("warded_glass", modLoc("block/warded_glass_1"))
                 .renderType("translucent"));
-        horizontalBlock(ModBlocks.INFERNAL_FURNACE.get(), models().getExistingFile(modLoc("block/infernal_furnace")));
-        ModelFile brick = models().getBuilder("furnace_shell_brick").texture("particle", mcLoc("block/nether_bricks"));
-        ModelFile obsidian = models().getBuilder("furnace_shell_obsidian").texture("particle", mcLoc("block/obsidian"));
-        getVariantBuilder(ModBlocks.FURNACE_SHELL.get()).forAllStates(state -> ConfiguredModel.builder()
-                .modelFile(state.getValue(me.moonscenty.alchemia.block.FurnaceShellBlock.OBSIDIAN) ? obsidian : brick)
-                .build());
+        // original BlockArcaneFurnaceRenderer: the heart is a lava cube; FurnaceModel draws the shell faces
+        var heart = models().getBuilder("infernal_furnace").texture("particle", mcLoc("block/lava_still"))
+                .texture("all", mcLoc("block/lava_still"));
+        legacyBox(heart, 0, 0, 0, 16, 16, 16, "#all", "#all", "#all", -1);
+        getVariantBuilder(ModBlocks.INFERNAL_FURNACE.get()).partialState().setModels(new ConfiguredModel(heart));
+        getVariantBuilder(ModBlocks.FURNACE_SHELL.get()).partialState().setModels(new ConfiguredModel(
+                models().getBuilder("furnace_shell").renderType("cutout")
+                        .texture("particle", modLoc("block/legacy/furnace7"))));
         for (var bore : java.util.List.of(ModBlocks.ARCANE_BORE, ModBlocks.ARCANE_BORE_BASE)) {
             getVariantBuilder(bore.get()).partialState().setModels(new ConfiguredModel(
                     models().getBuilder(bore.getId().getPath()).texture("particle", modLoc("block/greatwood_planks"))));
@@ -497,29 +573,33 @@ public class ModBlockStateProvider extends BlockStateProvider {
         simpleBlock(ModBlocks.NODE_JAR.get(), models().getExistingFile(modLoc("block/jar/jar")));
         simpleBlock(ModBlocks.BRAIN_JAR.get(), models().getExistingFile(modLoc("block/jar/jar")));
         getVariantBuilder(ModBlocks.THAUMATORIUM.get()).partialState().setModels(new ConfiguredModel(
-                models().getBuilder("thaumatorium").texture("particle", modLoc("block/brass_block"))));
-        ModelFile matrix = models().getExistingFile(modLoc("block/mnemonic_matrix"));
-        getVariantBuilder(ModBlocks.MNEMONIC_MATRIX.get()).forAllStates(state -> {
-            Direction facing = state.getValue(me.moonscenty.alchemia.block.MnemonicMatrixBlock.FACING);
-            int x = switch (facing) {
-                case UP -> 180;
-                case DOWN -> 0;
-                default -> 90;
-            };
-            int y = switch (facing) {
-                case WEST -> 90;
-                case EAST -> 270;
-                case NORTH -> 180;
-                default -> 0;
-            };
-            return ConfiguredModel.builder().modelFile(matrix).rotationX(x).rotationY(y).build();
-        });
+                models().getBuilder("thaumatorium").texture("particle", modLoc("block/alchemical_construct"))));
+        // original BlockMetalDeviceRenderer meta 12: the 3..13 box and a stalk to what holds it
+        var core = models().getBuilder("mnemonic_matrix").texture("particle", modLoc("block/legacy/brain_box"))
+                .texture("all", modLoc("block/legacy/brain_box"));
+        legacyBox(core, 3, 3, 3, 13, 13, 13, "#all", "#all", "#all", -1);
+        var matrix = getMultipartBuilder(ModBlocks.MNEMONIC_MATRIX.get());
+        matrix.part().modelFile(core).addModel().end();
+        for (Direction toward : Direction.values()) {
+            float[] from = {6, 6, 6};
+            float[] to = {10, 10, 10};
+            int axis = toward.getAxis().ordinal();
+            boolean far = toward.getAxisDirection() == Direction.AxisDirection.POSITIVE;
+            from[axis] = far ? 13 : 0;
+            to[axis] = far ? 16 : 3;
+            var stalk = models().getBuilder("mnemonic_matrix_" + toward.getSerializedName())
+                    .texture("particle", modLoc("block/legacy/brain_box")).texture("all", modLoc("block/legacy/brain_box"));
+            legacyBox(stalk, from[0], from[1], from[2], to[0], to[1], to[2], "#all", "#all", "#all", -1);
+            matrix.part().modelFile(stalk).addModel()
+                    .condition(me.moonscenty.alchemia.block.MnemonicMatrixBlock.FACING, toward).end();
+        }
         getVariantBuilder(ModBlocks.CRYSTALLIZER.get()).partialState().setModels(new ConfiguredModel(
                 models().getBuilder("crystallizer").texture("particle", modLoc("block/greatwood_planks"))));
     }
 
     private void focalManipulator() {
-        simpleBlock(ModBlocks.FOCAL_MANIPULATOR.get(), models().getExistingFile(modLoc("block/focal_manipulator")));
+        // original BlockStoneDevice 13 breaks with al_furnace_side
+        drawnElsewhere(ModBlocks.FOCAL_MANIPULATOR, "block/smelter_side");
     }
 
     private void nodeStabilizer() {
@@ -620,9 +700,13 @@ public class ModBlockStateProvider extends BlockStateProvider {
         simpleBlockWithItem(ModBlocks.ALCHEMICAL_CONSTRUCT);
         simpleBlockWithItem(ModBlocks.ADVANCED_ALCHEMICAL_CONSTRUCT);
         simpleBlockWithItem(ModBlocks.FLESH_BLOCK.get(), models().cubeAll("flesh_block", modLoc("block/legacy/flesh")));
-        ModelFile candle = models().getExistingFile(modLoc("block/candle"));
-        ModBlocks.TALLOW_CANDLES.forEach((dye, block) -> getVariantBuilder(block.get()).partialState()
-                .modelForState().modelFile(candle).rotationY(90 * (dye.getId() % 4)).addModel());
+        // original BlockCandleRenderer: a tinted body and a plain wick; CandleModel adds the drips
+        var candle = models().getBuilder("candle").renderType("cutout")
+                .texture("particle", modLoc("block/legacy/candle")).texture("body", modLoc("block/legacy/candle"))
+                .texture("wick", modLoc("block/legacy/candlestub"));
+        legacyBox(candle, 6, 0, 6, 10, 8, 10, "#body", "#body", "#body", 0);
+        legacyBox(candle, 7.6F, 8, 7.6F, 8.4F, 10, 8.4F, "#wick", "#wick", "#wick", -1);
+        ModBlocks.TALLOW_CANDLES.forEach((dye, block) -> simpleBlock(block.get(), candle));
         simpleBlockWithItem(ModBlocks.GLOWING_CRUSTED_STONE);
         lootBlock(ModBlocks.LOOT_URN.get(), "loot_urn",
                 new int[][] {{3, 0, 3, 13, 1, 13}, {2, 1, 2, 14, 13, 14}, {4, 13, 4, 12, 16, 12}});

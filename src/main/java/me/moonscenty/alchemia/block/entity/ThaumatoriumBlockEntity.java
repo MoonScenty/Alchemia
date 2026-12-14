@@ -133,11 +133,12 @@ public class ThaumatoriumBlockEntity extends SyncedBlockEntity implements Essent
         it.venting--;
         Direction front = it.front();
         var random = level.random;
-        level.addParticle(net.minecraft.core.particles.ParticleTypes.CLOUD,
+        // original: a white FXVent out of the front
+        me.moonscenty.alchemia.client.TubeVents.puff(level,
                 pos.getX() + 0.5 + jitter(random) + front.getStepX() / 2.0, pos.getY() + 0.5 + jitter(random),
                 pos.getZ() + 0.5 + jitter(random) + front.getStepZ() / 2.0,
-                front.getStepX() / 16.0 + jitter(random) / 4.0, jitter(random) / 4.0,
-                front.getStepZ() / 16.0 + jitter(random) / 4.0);
+                front.getStepX() / 4.0 + jitter(random), jitter(random), front.getStepZ() / 4.0 + jitter(random),
+                0xFFFFFF);
     }
 
     private static double jitter(net.minecraft.util.RandomSource random) {

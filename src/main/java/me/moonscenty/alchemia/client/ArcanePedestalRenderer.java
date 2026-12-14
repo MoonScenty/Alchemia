@@ -11,11 +11,11 @@ import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.world.item.ItemDisplayContext;
 import net.minecraft.world.item.ItemStack;
 
+// original TilePedestalRenderer: a degree a tick, a slow bob, blocks shown twice as big
 public class ArcanePedestalRenderer implements BlockEntityRenderer<ArcanePedestalBlockEntity> {
     private static final float STANDS = 1.15F;
     private static final float BOBS = 0.05F;
-    private static final float TURNS_IN = 90.0F;
-    private static final float BOBS_IN = 64.0F;
+    private static final float BOBS_SLOWLY = 16.0F;
 
     public ArcanePedestalRenderer(BlockEntityRendererProvider.Context context) {
     }
@@ -24,15 +24,18 @@ public class ArcanePedestalRenderer implements BlockEntityRenderer<ArcanePedesta
     public void render(ArcanePedestalBlockEntity stand, float partial, PoseStack pose, MultiBufferSource buffers,
             int light, int overlay) {
         ItemStack held = stand.held();
-        if (held.isEmpty()) {
+        Minecraft client = Minecraft.getInstance();
+        if (held.isEmpty() || client.player == null) {
             return;
         }
-        float ticks = stand.getLevel() == null ? 0.0F : stand.getLevel().getGameTime() % 100000L + partial;
-
+        float ticks = client.player.tickCount + partial;
         pose.pushPose();
-        pose.translate(0.5, STANDS + BOBS * Math.sin(ticks / BOBS_IN * Math.PI * 2), 0.5);
-        pose.mulPose(com.mojang.math.Axis.YP.rotationDegrees(ticks / TURNS_IN * 360.0F));
-        Minecraft.getInstance().getItemRenderer().renderStatic(held, ItemDisplayContext.GROUND, light,
+        pose.translate(0.5, STANDS + Math.sin(ticks % 32767.0F / BOBS_SLOWLY) * BOBS, 0.5);
+        pose.mulPose(com.mojang.math.Axis.YP.rotationDegrees(ticks % 360.0F));
+        if (held.getItem() instanceof net.minecraft.world.item.BlockItem) {
+            pose.scale(2.0F, 2.0F, 2.0F);
+        }
+        client.getItemRenderer().renderStatic(held.copyWithCount(1), ItemDisplayContext.GROUND, light,
                 OverlayTexture.NO_OVERLAY, pose, buffers, stand.getLevel(), 0);
         pose.popPose();
     }

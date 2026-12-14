@@ -41,6 +41,12 @@ public class DeconstructionTableRenderer implements BlockEntityRenderer<Deconstr
     }
 
     public static void drawTable(PoseStack pose, MultiBufferSource buffers, int light, int overlay) {
+        drawTable(pose, buffers, TEXTURE, light, overlay);
+    }
+
+    // original ModelArcaneWorkbench, shared by the worktable and the focal manipulator
+    public static void drawTable(PoseStack pose, MultiBufferSource buffers, ResourceLocation texture, int light,
+            int overlay) {
         ModelPart[] parts = PARTS.get();
         if (parts == null) {
             return;
@@ -48,7 +54,7 @@ public class DeconstructionTableRenderer implements BlockEntityRenderer<Deconstr
         pose.pushPose();
         pose.translate(0.5F, 1.0F, 0.5F);
         pose.mulPose(Axis.XP.rotationDegrees(180.0F));
-        VertexConsumer buffer = buffers.getBuffer(RenderType.entityCutoutNoCull(TEXTURE));
+        VertexConsumer buffer = buffers.getBuffer(RenderType.entityCutoutNoCull(texture));
         for (ModelPart part : parts) {
             part.render(pose, buffer, light, overlay);
         }

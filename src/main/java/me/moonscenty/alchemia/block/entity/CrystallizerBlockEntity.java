@@ -102,12 +102,13 @@ public class CrystallizerBlockEntity extends SyncedBlockEntity implements Essent
             crystallizer.venting--;
             Direction out = crystallizer.facing().getOpposite();
             var random = level.random;
-            level.addParticle(net.minecraft.core.particles.ParticleTypes.CLOUD,
+            // original: a white FXVent out of the back
+            me.moonscenty.alchemia.client.TubeVents.puff(level,
                     pos.getX() + 0.5 + jitter(random) + out.getStepX() / 2.1,
                     pos.getY() + 0.5 + jitter(random) + out.getStepY() / 2.1,
                     pos.getZ() + 0.5 + jitter(random) + out.getStepZ() / 2.1,
-                    out.getStepX() / 4.0 + jitter(random) / 4.0, out.getStepY() / 4.0 + jitter(random) / 4.0,
-                    out.getStepZ() / 4.0 + jitter(random) / 4.0);
+                    out.getStepX() / 4.0 + jitter(random), out.getStepY() / 4.0 + jitter(random),
+                    out.getStepZ() / 4.0 + jitter(random), 0xFFFFFF);
         }
     }
 

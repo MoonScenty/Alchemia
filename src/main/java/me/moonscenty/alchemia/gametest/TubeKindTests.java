@@ -141,7 +141,7 @@ public class TubeKindTests {
 
         // original: the changed pull vents the run for a while first
         filter.only(ModAspects.METAL);
-        run(helper, START.east(3), 12 * TURN);
+        run(helper, START.east(3), 20 * TURN);
         helper.assertTrue(to.amount() > 0, "and passes what it was set to");
         helper.succeed();
     }

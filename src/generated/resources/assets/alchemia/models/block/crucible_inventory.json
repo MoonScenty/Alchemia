@@ -1,0 +1,13 @@
+{
+  "parent": "minecraft:block/cube",
+  "render_type": "minecraft:cutout",
+  "textures": {
+    "down": "alchemia:block/legacy/crucible2",
+    "east": "alchemia:block/legacy/crucible3",
+    "north": "alchemia:block/legacy/crucible3",
+    "particle": "alchemia:block/legacy/crucible3",
+    "south": "alchemia:block/legacy/crucible3",
+    "up": "alchemia:block/legacy/crucible4",
+    "west": "alchemia:block/legacy/crucible3"
+  }
+}

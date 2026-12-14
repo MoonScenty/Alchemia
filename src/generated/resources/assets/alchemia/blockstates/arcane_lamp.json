@@ -1,76 +1,40 @@
 {
-  "multipart": [
-    {
-      "apply": {
-        "model": "alchemia:block/arcane_lamp_on"
-      },
-      "when": {
-        "enabled": "true"
-      }
+  "variants": {
+    "enabled=false,facing=down": {
+      "model": "alchemia:block/arcane_lamp_off"
     },
-    {
-      "apply": {
-        "model": "alchemia:block/arcane_lamp_off"
-      },
-      "when": {
-        "enabled": "false"
-      }
+    "enabled=false,facing=east": {
+      "model": "alchemia:block/arcane_lamp_off"
     },
-    {
-      "apply": {
-        "model": "alchemia:block/legacy/lamp_stand"
-      },
-      "when": {
-        "facing": "down"
-      }
+    "enabled=false,facing=north": {
+      "model": "alchemia:block/arcane_lamp_off"
     },
-    {
-      "apply": {
-        "model": "alchemia:block/legacy/lamp_stand",
-        "x": 180
-      },
-      "when": {
-        "facing": "up"
-      }
+    "enabled=false,facing=south": {
+      "model": "alchemia:block/arcane_lamp_off"
     },
-    {
-      "apply": {
-        "model": "alchemia:block/legacy/lamp_stand",
-        "x": 90,
-        "y": 180
-      },
-      "when": {
-        "facing": "north"
-      }
+    "enabled=false,facing=up": {
+      "model": "alchemia:block/arcane_lamp_off"
     },
-    {
-      "apply": {
-        "model": "alchemia:block/legacy/lamp_stand",
-        "x": 90
-      },
-      "when": {
-        "facing": "south"
-      }
+    "enabled=false,facing=west": {
+      "model": "alchemia:block/arcane_lamp_off"
     },
-    {
-      "apply": {
-        "model": "alchemia:block/legacy/lamp_stand",
-        "x": 90,
-        "y": 90
-      },
-      "when": {
-        "facing": "west"
-      }
+    "enabled=true,facing=down": {
+      "model": "alchemia:block/arcane_lamp_on"
     },
-    {
-      "apply": {
-        "model": "alchemia:block/legacy/lamp_stand",
-        "x": 90,
-        "y": 270
-      },
-      "when": {
-        "facing": "east"
-      }
+    "enabled=true,facing=east": {
+      "model": "alchemia:block/arcane_lamp_on"
+    },
+    "enabled=true,facing=north": {
+      "model": "alchemia:block/arcane_lamp_on"
+    },
+    "enabled=true,facing=south": {
+      "model": "alchemia:block/arcane_lamp_on"
+    },
+    "enabled=true,facing=up": {
+      "model": "alchemia:block/arcane_lamp_on"
+    },
+    "enabled=true,facing=west": {
+      "model": "alchemia:block/arcane_lamp_on"
     }
-  ]
+  }
 }

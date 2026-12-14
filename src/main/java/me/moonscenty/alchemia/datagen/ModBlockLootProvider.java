@@ -1,6 +1,5 @@
 package me.moonscenty.alchemia.datagen;
 
-import net.minecraft.world.level.block.Blocks;
 import java.util.Set;
 
 import me.moonscenty.alchemia.block.CrystalType;
@@ -119,14 +118,16 @@ public class ModBlockLootProvider extends BlockLootSubProvider {
         }
         add(ModBlocks.INFERNAL_FURNACE.get(), noDrop());
         advancedFurnace();
-        add(ModBlocks.FURNACE_SHELL.get(), block -> LootTable.lootTable()
-                .withPool(applyExplosionCondition(block, LootPool.lootPool().setRolls(ConstantValue.exactly(1))
-                        .add(LootItem.lootTableItem(Blocks.OBSIDIAN)
-                                .when(LootItemBlockStatePropertyCondition.hasBlockStateProperties(block)
-                                        .setProperties(StatePropertiesPredicate.Builder.properties()
-                                                .hasProperty(me.moonscenty.alchemia.block.FurnaceShellBlock.OBSIDIAN,
-                                                        true)))
-                                .otherwise(LootItem.lootTableItem(Blocks.NETHER_BRICKS))))));
+        add(ModBlocks.FURNACE_SHELL.get(), block -> {
+            LootPool.Builder pool = LootPool.lootPool().setRolls(ConstantValue.exactly(1));
+            for (int cell = 1; cell <= me.moonscenty.alchemia.block.FurnaceShellBlock.BARS; cell++) {
+                pool.add(LootItem.lootTableItem(me.moonscenty.alchemia.block.FurnaceShellBlock.original(cell).getBlock())
+                        .when(LootItemBlockStatePropertyCondition.hasBlockStateProperties(block)
+                                .setProperties(StatePropertiesPredicate.Builder.properties()
+                                        .hasProperty(me.moonscenty.alchemia.block.FurnaceShellBlock.CELL, cell))));
+            }
+            return LootTable.lootTable().withPool(applyExplosionCondition(block, pool));
+        });
         dropSelf(ModBlocks.WOODEN_TABLE.get());
         dropSelf(ModBlocks.DECONSTRUCTION_TABLE.get());
         dropSelf(ModBlocks.ETHEREAL_BLOOM.get());

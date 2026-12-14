@@ -1,5 +1,5 @@
 {
-  "parent": "alchemia:block/crucible",
+  "parent": "alchemia:block/crucible_inventory",
   "display": {
     "firstperson_lefthand": {
       "rotation": [

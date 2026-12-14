@@ -216,6 +216,10 @@ public final class LegacyAssets {
         all.add(LegacyAsset.of("textures/entity/table.png").four("textures/models/table.png").forModel(TABLE));
         all.add(LegacyAsset.of("textures/entity/deconstruction_table.png").four("textures/models/decontable.png")
                 .forModel(WORKBENCH));
+        all.add(LegacyAsset.of("textures/entity/arcane_workbench.png").four("textures/models/worktable.png")
+                .forModel(WORKBENCH));
+        all.add(LegacyAsset.of("textures/entity/focal_manipulator.png").four("textures/models/wandtable.png")
+                .forModel(WORKBENCH));
         all.add(LegacyAsset.of("textures/gui/deconstruction_table.png").four("textures/gui/gui_decontable.png"));
         all.add(block("legacy/woodplain", "woodplain"));
 
@@ -382,6 +386,18 @@ public final class LegacyAssets {
             all.add(block("legacy/" + pipe, pipe));
         }
         all.add(block("smelter_front", "al_furnace_front_off"));
+        for (String device : List.of("crucible1", "crucible2", "crucible3", "crucible4", "crucible5", "crucible6",
+                "lamp_side", "lamp_top", "lamp_grow_side", "lamp_grow_top", "lamp_grow_side_off",
+                "lamp_grow_top_off", "lamp_fert_side", "lamp_fert_top", "lamp_fert_side_off", "lamp_fert_top_off",
+                "wandpedestal_side", "wandpedestal_top", "arcaneearsideon", "arcaneeartopon", "arcaneeartopoff",
+                "arcaneearbellside", "arcaneearbelltop")) {
+            all.add(block("legacy/" + device, device));
+        }
+        for (int furnace = 0; furnace < 27; furnace++) {
+            if (furnace != 8 && furnace != 24) {
+                all.add(block("legacy/furnace" + furnace, "furnace" + furnace));
+            }
+        }
         for (String lifter : List.of("liftertop", "lifterside", "arcaneearbottom")) {
             all.add(block("legacy/" + lifter, lifter));
         }
@@ -827,16 +843,10 @@ public final class LegacyAssets {
     // no Thaumcraft 4 original yet: datagen may point at these, and the game shows them missing
     private static void withoutFour(List<LegacyAsset> all) {
         String[] textures = {
-            "block/brass_block", "block/legacy/lamp_fert_off", "block/legacy/lamp_fert_on",
-            "block/legacy/lamp_grow_off", "block/legacy/lamp_grow_on", "block/legacy/lamp_off",
-            "block/legacy/lamp_on", "block/legacy/void_metal", "block/nitor_core",
-            "item/banner", "item/banner_cultist", "item/banner_stand", "item/banner_symbol",
+            "block/legacy/void_metal", "block/nitor_core",
             "item/thaumometer"};
         String[] models = {
-            "block/arcane_ear_off", "block/arcane_ear_on", "block/arcane_workbench", "block/brain_jar_item",
-            "block/candle", "block/crucible", "block/focal_manipulator", "block/infernal_furnace",
-            "block/legacy/lamp", "block/legacy/lamp_stand", "block/legacy/recharge_pedestal",
-            "block/mnemonic_matrix", "block/pedestal"};
+            "block/brain_jar_item"};
         for (String texture : textures) {
             all.add(LegacyAsset.of("textures/" + texture + ".png"));
         }

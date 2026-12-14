@@ -1,8 +1,7 @@
 {
   "variants": {
     "": {
-      "model": "alchemia:block/candle",
-      "y": 90
+      "model": "alchemia:block/candle"
     }
   }
 }

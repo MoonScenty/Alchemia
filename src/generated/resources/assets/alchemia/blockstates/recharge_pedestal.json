@@ -1,7 +1,7 @@
 {
   "variants": {
     "": {
-      "model": "alchemia:block/legacy/recharge_pedestal"
+      "model": "alchemia:block/recharge_pedestal"
     }
   }
 }
