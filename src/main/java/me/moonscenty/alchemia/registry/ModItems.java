@@ -142,7 +142,7 @@ public class ModItems {
                     ModEntities.FURIOUS_ZOMBIE, 0xFFC0FF, 0x004000, new Item.Properties()));
     public static final DeferredItem<net.neoforged.neoforge.common.DeferredSpawnEggItem> FIREBAT_SPAWN_EGG =
             ITEMS.register("firebat_spawn_egg", () -> new net.neoforged.neoforge.common.DeferredSpawnEggItem(
-                    ModEntities.FIRE_BAT, 0xFFC0FF, 0xF00000, new Item.Properties()));
+                    ModEntities.FIRE_BAT, 0xFFC0FF, 0xC00000, new Item.Properties()));
     public static final DeferredItem<net.neoforged.neoforge.common.DeferredSpawnEggItem> WISP_SPAWN_EGG =
             ITEMS.register("wisp_spawn_egg", () -> new net.neoforged.neoforge.common.DeferredSpawnEggItem(
                     ModEntities.WISP, 0xFFC0FF, 0xFFFFFF, new Item.Properties()));
@@ -151,10 +151,10 @@ public class ModItems {
                     ModEntities.PECH, 0xFFC0FF, 0x400040, new Item.Properties()));
     public static final DeferredItem<net.neoforged.neoforge.common.DeferredSpawnEggItem> TAINT_CRAWLER_SPAWN_EGG =
             ITEMS.register("taint_crawler_spawn_egg", () -> new net.neoforged.neoforge.common.DeferredSpawnEggItem(
-                    ModEntities.TAINT_CRAWLER, 0xA206A2, 0x303030, new Item.Properties()));
+                    ModEntities.TAINT_CRAWLER, 0xFFC0FF, 0x404040, new Item.Properties()));
     public static final DeferredItem<net.neoforged.neoforge.common.DeferredSpawnEggItem> TAINT_SWARM_SPAWN_EGG =
             ITEMS.register("taint_swarm_spawn_egg", () -> new net.neoforged.neoforge.common.DeferredSpawnEggItem(
-                    ModEntities.TAINT_SWARM, 0xA206A2, 0xFF8080, new Item.Properties()));
+                    ModEntities.TAINT_SWARM, 0xFFC0FF, 0x800050, new Item.Properties()));
     // original ItemSpawnerEgg.addMapping colours
     public static final DeferredItem<net.neoforged.neoforge.common.DeferredSpawnEggItem> TAINT_SPORE_SPAWN_EGG =
             ITEMS.register("taint_spore_spawn_egg", () -> new net.neoforged.neoforge.common.DeferredSpawnEggItem(
@@ -164,28 +164,28 @@ public class ModItems {
                     ModEntities.TAINT_SPORE_SWARMER, 0xFFC0FF, 0x800060, new Item.Properties()));
     public static final DeferredItem<net.neoforged.neoforge.common.DeferredSpawnEggItem> TAINTACLE_SPAWN_EGG =
             ITEMS.register("taintacle_spawn_egg", () -> new net.neoforged.neoforge.common.DeferredSpawnEggItem(
-                    ModEntities.TAINTACLE, 0xA206A2, 0x443344, new Item.Properties()));
+                    ModEntities.TAINTACLE, 0xFFC0FF, 0x800080, new Item.Properties()));
     public static final DeferredItem<net.neoforged.neoforge.common.DeferredSpawnEggItem> TAINTED_COW_SPAWN_EGG =
             ITEMS.register("tainted_cow_spawn_egg", () -> new net.neoforged.neoforge.common.DeferredSpawnEggItem(
-                    ModEntities.TAINTED_COW, 0xA206A2, 0x7E3B3B, new Item.Properties()));
+                    ModEntities.TAINTED_COW, 0xFFC0FF, 0x7E3A3B, new Item.Properties()));
     public static final DeferredItem<net.neoforged.neoforge.common.DeferredSpawnEggItem> TAINTED_PIG_SPAWN_EGG =
             ITEMS.register("tainted_pig_spawn_egg", () -> new net.neoforged.neoforge.common.DeferredSpawnEggItem(
-                    ModEntities.TAINTED_PIG, 0xA206A2, 0xEF98AF, new Item.Properties()));
+                    ModEntities.TAINTED_PIG, 0xFFC0FF, 0xEF99EF, new Item.Properties()));
     public static final DeferredItem<net.neoforged.neoforge.common.DeferredSpawnEggItem> TAINTED_CHICKEN_SPAWN_EGG =
             ITEMS.register("tainted_chicken_spawn_egg", () -> new net.neoforged.neoforge.common.DeferredSpawnEggItem(
-                    ModEntities.TAINTED_CHICKEN, 0xA206A2, 0xC0C0C0, new Item.Properties()));
+                    ModEntities.TAINTED_CHICKEN, 0xFFC0FF, 0xC0C0C0, new Item.Properties()));
     public static final DeferredItem<net.neoforged.neoforge.common.DeferredSpawnEggItem> TAINTED_SHEEP_SPAWN_EGG =
             ITEMS.register("tainted_sheep_spawn_egg", () -> new net.neoforged.neoforge.common.DeferredSpawnEggItem(
-                    ModEntities.TAINTED_SHEEP, 0xA206A2, 0x808080, new Item.Properties()));
+                    ModEntities.TAINTED_SHEEP, 0xFFC0FF, 0x808080, new Item.Properties()));
     public static final DeferredItem<net.neoforged.neoforge.common.DeferredSpawnEggItem> TAINTED_CREEPER_SPAWN_EGG =
             ITEMS.register("tainted_creeper_spawn_egg", () -> new net.neoforged.neoforge.common.DeferredSpawnEggItem(
-                    ModEntities.TAINTED_CREEPER, 0xA206A2, 0x00FF00, new Item.Properties()));
+                    ModEntities.TAINTED_CREEPER, 0xFFC0FF, 0x00FF00, new Item.Properties()));
     public static final DeferredItem<net.neoforged.neoforge.common.DeferredSpawnEggItem> TAINTED_VILLAGER_SPAWN_EGG =
             ITEMS.register("tainted_villager_spawn_egg", () -> new net.neoforged.neoforge.common.DeferredSpawnEggItem(
-                    ModEntities.TAINTED_VILLAGER, 0xA206A2, 0x00FFFF, new Item.Properties()));
+                    ModEntities.TAINTED_VILLAGER, 0xFFC0FF, 0x00FFFF, new Item.Properties()));
     public static final DeferredItem<net.neoforged.neoforge.common.DeferredSpawnEggItem> THAUMIC_SLIME_SPAWN_EGG =
             ITEMS.register("thaumic_slime_spawn_egg", () -> new net.neoforged.neoforge.common.DeferredSpawnEggItem(
-                    ModEntities.THAUMIC_SLIME, 0xA206A2, 0xFF80FF, new Item.Properties()));
+                    ModEntities.THAUMIC_SLIME, 0xFFC0FF, 0xFF80FF, new Item.Properties()));
     public static final DeferredItem<me.moonscenty.alchemia.item.TaintedItem> TAINTED_GOO =
             ITEMS.registerItem("tainted_goo", me.moonscenty.alchemia.item.TaintedItem::new);
     public static final DeferredItem<me.moonscenty.alchemia.item.TaintedItem> TAINT_TENDRIL =
@@ -212,16 +212,16 @@ public class ModItems {
                     new Item.Properties().stacksTo(1).rarity(net.minecraft.world.item.Rarity.UNCOMMON)));
     public static final DeferredItem<net.neoforged.neoforge.common.DeferredSpawnEggItem> CULTIST_KNIGHT_SPAWN_EGG =
             ITEMS.register("cultist_knight_spawn_egg", () -> new net.neoforged.neoforge.common.DeferredSpawnEggItem(
-                    ModEntities.CULTIST_KNIGHT, 0x900608, 0x000080, new Item.Properties()));
+                    ModEntities.CULTIST_KNIGHT, 0xFF5055, 0x000080, new Item.Properties()));
     public static final DeferredItem<net.neoforged.neoforge.common.DeferredSpawnEggItem> CULTIST_CLERIC_SPAWN_EGG =
             ITEMS.register("cultist_cleric_spawn_egg", () -> new net.neoforged.neoforge.common.DeferredSpawnEggItem(
-                    ModEntities.CULTIST_CLERIC, 0x900608, 0x800000, new Item.Properties()));
+                    ModEntities.CULTIST_CLERIC, 0xFF5055, 0x800000, new Item.Properties()));
     public static final DeferredItem<net.neoforged.neoforge.common.DeferredSpawnEggItem> ELDRITCH_CRAB_SPAWN_EGG =
             ITEMS.register("eldritch_crab_spawn_egg", () -> new net.neoforged.neoforge.common.DeferredSpawnEggItem(
-                    ModEntities.ELDRITCH_CRAB, 0x808080, 0x550000, new Item.Properties()));
+                    ModEntities.ELDRITCH_CRAB, 0x555555, 0x550000, new Item.Properties()));
     public static final DeferredItem<net.neoforged.neoforge.common.DeferredSpawnEggItem> INHABITED_ZOMBIE_SPAWN_EGG =
             ITEMS.register("inhabited_zombie_spawn_egg", () -> new net.neoforged.neoforge.common.DeferredSpawnEggItem(
-                    ModEntities.INHABITED_ZOMBIE, 0x808080, 0x550000, new Item.Properties()));
+                    ModEntities.INHABITED_ZOMBIE, 0x557755, 0x550000, new Item.Properties()));
     public static final DeferredItem<me.moonscenty.alchemia.block.BannerItem> BANNER = ITEMS.register("banner",
             () -> new me.moonscenty.alchemia.block.BannerItem(new Item.Properties().stacksTo(16), false));
     public static final DeferredItem<me.moonscenty.alchemia.block.BannerItem> CRIMSON_BANNER = ITEMS.register(
@@ -310,10 +310,28 @@ public class ModItems {
                     .rarity(net.minecraft.world.item.Rarity.UNCOMMON)));
     public static final DeferredItem<net.neoforged.neoforge.common.DeferredSpawnEggItem> ELDRITCH_GUARDIAN_SPAWN_EGG =
             ITEMS.register("eldritch_guardian_spawn_egg", () -> new net.neoforged.neoforge.common.DeferredSpawnEggItem(
-                    ModEntities.ELDRITCH_GUARDIAN, 0x808080, 0x000000, new Item.Properties()));
+                    ModEntities.ELDRITCH_GUARDIAN, 0x222222, 0x404040, new Item.Properties()));
     public static final DeferredItem<net.neoforged.neoforge.common.DeferredSpawnEggItem> MIND_SPIDER_SPAWN_EGG =
             ITEMS.register("mind_spider_spawn_egg", () -> new net.neoforged.neoforge.common.DeferredSpawnEggItem(
-                    ModEntities.MIND_SPIDER, 0x4C3E30, 0x444444, new Item.Properties()));
+                    ModEntities.MIND_SPIDER, 0xAAAAAA, 0x404040, new Item.Properties()));
+    public static final DeferredItem<net.neoforged.neoforge.common.DeferredSpawnEggItem> ELDRITCH_WARDEN_SPAWN_EGG =
+            ITEMS.register("eldritch_warden_spawn_egg", () -> new net.neoforged.neoforge.common.DeferredSpawnEggItem(
+                    ModEntities.ELDRITCH_WARDEN, 0x552222, 0x404040, new Item.Properties()));
+    public static final DeferredItem<net.neoforged.neoforge.common.DeferredSpawnEggItem> ELDRITCH_GOLEM_SPAWN_EGG =
+            ITEMS.register("eldritch_golem_spawn_egg", () -> new net.neoforged.neoforge.common.DeferredSpawnEggItem(
+                    ModEntities.ELDRITCH_GOLEM, 0x555555, 0x404040, new Item.Properties()));
+    public static final DeferredItem<net.neoforged.neoforge.common.DeferredSpawnEggItem> CULTIST_LEADER_SPAWN_EGG =
+            ITEMS.register("cultist_leader_spawn_egg", () -> new net.neoforged.neoforge.common.DeferredSpawnEggItem(
+                    ModEntities.CULTIST_LEADER, 0xFF5055, 0x505050, new Item.Properties()));
+    public static final DeferredItem<net.neoforged.neoforge.common.DeferredSpawnEggItem> CULTIST_PORTAL_SPAWN_EGG =
+            ITEMS.register("cultist_portal_spawn_egg", () -> new net.neoforged.neoforge.common.DeferredSpawnEggItem(
+                    ModEntities.CULTIST_PORTAL, 0xFF5055, 0xFF50FF, new Item.Properties()));
+    public static final DeferredItem<net.neoforged.neoforge.common.DeferredSpawnEggItem> TAINTACLE_TINY_SPAWN_EGG =
+            ITEMS.register("taintacle_tiny_spawn_egg", () -> new net.neoforged.neoforge.common.DeferredSpawnEggItem(
+                    ModEntities.TAINTACLE_TINY, 0xFFC0FF, 0x800090, new Item.Properties()));
+    public static final DeferredItem<net.neoforged.neoforge.common.DeferredSpawnEggItem> TAINTACLE_GIANT_SPAWN_EGG =
+            ITEMS.register("taintacle_giant_spawn_egg", () -> new net.neoforged.neoforge.common.DeferredSpawnEggItem(
+                    ModEntities.TAINTACLE_GIANT, 0xFFC0FF, 0x808080, new Item.Properties()));
     public static final DeferredItem<Item> MIRRORED_GLASS = ITEMS.registerSimpleItem("mirrored_glass");
     public static final DeferredItem<me.moonscenty.alchemia.item.HandMirrorItem> HAND_MIRROR =
             ITEMS.register("hand_mirror", () -> new me.moonscenty.alchemia.item.HandMirrorItem(

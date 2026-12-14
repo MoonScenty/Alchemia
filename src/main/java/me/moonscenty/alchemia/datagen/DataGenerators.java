@@ -41,7 +41,7 @@ public class DataGenerators {
         // mod biomes come from the entries provider, so biome tags must look them up through it
         DatapackBuiltinEntriesProvider entries = generator.addProvider(event.includeServer(),
                 new DatapackBuiltinEntriesProvider(output, lookupProvider, ModDatapackEntries.BUILDER,
-                        Set.of(Alchemia.MODID)));
+                        ModResearchProvider::gates, Set.of(Alchemia.MODID)));
         generator.addProvider(event.includeServer(), new ModBiomeTagsProvider(output, entries.getRegistryProvider(),
                 existingFileHelper));
         generator.addProvider(event.includeServer(), new ModDamageTypeTagsProvider(output,

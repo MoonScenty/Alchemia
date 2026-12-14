@@ -24,19 +24,25 @@ public abstract class TaintedBeast extends Monster implements TaintedMob {
 
     @Override
     protected void registerGoals() {
+        int after = goalsAfter();
         goalSelector.addGoal(0, new FloatGoal(this));
-        goalSelector.addGoal(2, new QuickMeleeGoal(this, 1.0, false));
-        goalSelector.addGoal(5, new RandomStrollGoal(this, 1.0));
-        goalSelector.addGoal(6, new LookAtPlayerGoal(this, Player.class, 6.0F));
-        goalSelector.addGoal(7, new RandomLookAroundGoal(this));
+        goalSelector.addGoal(2 + after, new QuickMeleeGoal(this, 1.0, false));
+        goalSelector.addGoal(5 + after, new RandomStrollGoal(this, 1.0));
+        goalSelector.addGoal(6 + after, new LookAtPlayerGoal(this, Player.class, 6.0F));
+        goalSelector.addGoal(7 + after, new RandomLookAroundGoal(this));
         targetSelector.addGoal(0, new HurtByTargetGoal(this));
-        targetSelector.addGoal(2, new NearestAttackableTargetGoal<>(this, Player.class, true));
+        targetSelector.addGoal(2 + after, new NearestAttackableTargetGoal<>(this, Player.class, true));
         if (huntsVillagers()) {
-            targetSelector.addGoal(2, new NearestAttackableTargetGoal<>(this, AbstractVillager.class, false));
+            targetSelector.addGoal(2 + after, new NearestAttackableTargetGoal<>(this, AbstractVillager.class, false));
         }
         if (huntsAnimals()) {
             targetSelector.addGoal(8, new NearestAttackableTargetGoal<>(this, Animal.class, false));
         }
+    }
+
+    // how far behind its own goals the common ones come
+    protected int goalsAfter() {
+        return 0;
     }
 
     protected boolean huntsVillagers() {

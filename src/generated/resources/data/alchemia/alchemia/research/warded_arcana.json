@@ -1,4 +1,10 @@
 {
+  "neoforge:conditions": [
+    {
+      "type": "alchemia:config",
+      "option": "allow_warded_stone"
+    }
+  ],
   "category": "alchemia:artifice",
   "column": -5,
   "complexity": 2,

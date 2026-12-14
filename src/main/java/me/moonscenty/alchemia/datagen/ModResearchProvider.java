@@ -32,6 +32,27 @@ import net.minecraft.world.level.block.Blocks;
 
 // original's ConfigResearch, leaving out what is not built yet
 public class ModResearchProvider {
+    // original: entries registered only while their config allows them
+    private static final java.util.Map<String, String> GATED = java.util.Map.of(
+            "mirror", me.moonscenty.alchemia.ConfigCondition.MIRRORS,
+            "mirror_hand", me.moonscenty.alchemia.ConfigCondition.MIRRORS,
+            "mirror_essentia", me.moonscenty.alchemia.ConfigCondition.MIRRORS,
+            "focus_warding", me.moonscenty.alchemia.ConfigCondition.WARDED_STONE,
+            "warded_arcana", me.moonscenty.alchemia.ConfigCondition.WARDED_STONE);
+
+    public static java.util.Optional<me.moonscenty.alchemia.ConfigCondition> gate(
+            @javax.annotation.Nullable String research) {
+        return java.util.Optional.ofNullable(research == null ? null : GATED.get(research))
+                .map(me.moonscenty.alchemia.ConfigCondition::new);
+    }
+
+    public static void gates(java.util.function.BiConsumer<net.minecraft.resources.ResourceKey<?>,
+            net.neoforged.neoforge.common.conditions.ICondition> conditions) {
+        GATED.forEach((research, option) -> conditions.accept(net.minecraft.resources.ResourceKey.create(
+                me.moonscenty.alchemia.research.ModResearch.ENTRY_KEY, Alchemia.id(research)),
+                new me.moonscenty.alchemia.ConfigCondition(option)));
+    }
+
     public static void categories(BootstrapContext<ResearchCategory> context) {
         category(context, ModResearch.BASICS, "basics", 0, null);
         category(context, ModResearch.THAUMATURGY, "thaumaturgy", 1, null);

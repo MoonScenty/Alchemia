@@ -37,6 +37,19 @@ import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.VoxelShape;
 
 public class ArcanePressurePlateBlock extends Block implements EntityBlock {
+    public static final float UNWARDED = 2.0F;
+
+    @Override
+    protected float getDestroyProgress(BlockState state, Player player, BlockGetter level, BlockPos pos) {
+        return Warding.destroyProgress(state, player, pos, UNWARDED);
+    }
+
+    @Override
+    protected java.util.List<ItemStack> getDrops(BlockState state,
+            net.minecraft.world.level.storage.loot.LootParams.Builder params) {
+        return Warding.drops(this);
+    }
+
     public static final MapCodec<ArcanePressurePlateBlock> CODEC = simpleCodec(ArcanePressurePlateBlock::new);
     public static final BooleanProperty PRESSED = BlockStateProperties.POWERED;
     // 0 everything, 1 everything but its people, 2 only its people

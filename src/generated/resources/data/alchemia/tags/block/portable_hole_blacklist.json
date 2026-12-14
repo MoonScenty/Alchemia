@@ -1,0 +1,19 @@
+{
+  "values": [
+    "#minecraft:beds",
+    "#minecraft:doors",
+    "#alchemia:eldritch_stonework",
+    "minecraft:piston",
+    "minecraft:sticky_piston",
+    "minecraft:piston_head",
+    "minecraft:moving_piston",
+    "alchemia:glowing_crusted_stone",
+    "alchemia:glyphed_stone",
+    "alchemia:ancient_doorway",
+    "alchemia:eldritch_lock",
+    "alchemia:runed_stone",
+    "alchemia:flux_goo",
+    "alchemia:flux_gas",
+    "alchemia:infernal_furnace"
+  ]
+}

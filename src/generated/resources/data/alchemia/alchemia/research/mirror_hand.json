@@ -1,4 +1,10 @@
 {
+  "neoforge:conditions": [
+    {
+      "type": "alchemia:config",
+      "option": "allow_mirrors"
+    }
+  ],
   "category": "alchemia:artifice",
   "column": 1,
   "complexity": 2,

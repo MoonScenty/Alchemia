@@ -134,7 +134,10 @@ public class ModItemModelProvider extends ItemModelProvider {
                 .texture("layer0", modLoc("item/legacy/liquid_death_bucket"));
         for (var egg : java.util.List.of(ModItems.CULTIST_KNIGHT_SPAWN_EGG, ModItems.CULTIST_CLERIC_SPAWN_EGG,
                 ModItems.ELDRITCH_CRAB_SPAWN_EGG, ModItems.INHABITED_ZOMBIE_SPAWN_EGG,
-                ModItems.ELDRITCH_GUARDIAN_SPAWN_EGG, ModItems.MIND_SPIDER_SPAWN_EGG)) {
+                ModItems.ELDRITCH_GUARDIAN_SPAWN_EGG, ModItems.MIND_SPIDER_SPAWN_EGG,
+                ModItems.ELDRITCH_WARDEN_SPAWN_EGG, ModItems.ELDRITCH_GOLEM_SPAWN_EGG, ModItems.CULTIST_LEADER_SPAWN_EGG,
+                ModItems.CULTIST_PORTAL_SPAWN_EGG, ModItems.TAINTACLE_TINY_SPAWN_EGG,
+                ModItems.TAINTACLE_GIANT_SPAWN_EGG)) {
             withExistingParent(egg.getId().getPath(), mcLoc("item/template_spawn_egg"));
         }
         for (String hoard : new String[] {"coin", "knowledge_fragment", "tainted_goo", "taint_tendril"}) {

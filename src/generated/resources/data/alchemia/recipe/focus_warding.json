@@ -1,4 +1,10 @@
 {
+  "neoforge:conditions": [
+    {
+      "type": "alchemia:config",
+      "option": "allow_warded_stone"
+    }
+  ],
   "type": "alchemia:infusion",
   "central": {
     "item": "minecraft:nether_star"

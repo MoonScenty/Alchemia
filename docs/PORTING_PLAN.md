@@ -918,7 +918,7 @@ python tools/remap_tiny.py legacymappings/mappings tc4/decompiled/thaumcraft tc4
       - **진홍 검은 원본보다 1 약하다**(원본 7.5+맨손 1, 여기 7.5). 원본처럼 "보통 검 위에 3.5"로 맞췄는데 지금 검이 원본 시절보다 1씩 약하다.
       - **게가 원본 의도대로 다섯 번에 한 번 놓는다.** 원본은 놓는 호출이 자리만 고쳐서 사실상 놓지 않았다.
       - ~~진홍 의식서가 짝 연구를 주지 않고, 뒤틀림을 직접 준다~~ → 14D-2에서 연구 완료 뒤틀림과 짝 연구가 생겨 원본대로 됐다.
-      - 수호자의 비명은 원본의 반구 물결 대신 바닐라 소닉 붐 파티클. 정신 거미의 '보는 사람만'이 그림자까지 숨긴다(원본은 그림자가 남들에게 보였다). 환영 거미의 1분은 저장해도 이어진다(원본은 잊었다). 구체가 두 번 터지지 않는다.
+      - 수호자의 비명은 원본의 반구 물결 대신 바닐라 소닉 붐 파티클(2026-12-15에 반구 물결로 고침). 정신 거미의 '보는 사람만'이 그림자까지 숨긴다(원본은 그림자가 남들에게 보였다). 환영 거미의 1분은 저장해도 이어진다(원본은 잊었다). 구체가 두 번 터지지 않는다.
       - 안개는 원본의 지수 안개 대신 시야 끝이 12칸까지 다가오는 거리 안개.
       - 사제의 제단 의식(떠서 읊조리며 제단과 줄로 이어짐)과 제단·깃발·고리, 껍데기·게의 외부 차원 생성, 게 구멍(Crusted Opening)은 제단·외부 차원(13C·13D)과 함께.
       - 정신 거미의 스캔 상(플럭스 2·불 2)은 원본이 오염된 크리퍼 줄을 잘못 베낀 것인데 그대로 두었다.
@@ -1573,6 +1573,7 @@ python tools/remap_tiny.py legacymappings/mappings tc4/decompiled/thaumcraft tc4
   - [x] **묶음 15: 월드 생성** (2026-12-15). `worldgen/SurfaceFeature`가 TC4 `generateSurface`처럼 노드 → Mound/Ring/Hilltop 중 하나 → Totem을 한 줄로 고른다. Eldritch Ring은 놓일 때 미로를 만들고, 미로가 겹치면 놓이지 않는다. Big Magic Tree 잎 세 겹, Silverwood 묘목 7~11칸·꽃 없음, Silverwood 둘레 Vishroom 제거, End 노드·광석 제거, Eldritch 바이옴 MAGICAL·SPOOKY·END 태그, 월드 생성 켜기·끄기 설정 여섯을 넣었다. Mound·Key Room·Passage Room은 이미 맞아 문서만 고쳤다.
   - [x] **묶음 16: 체계·설정** (2026-12-15). 충전된 creeper와 플레이어(이름을 씨드로 고른 상 셋)가 자기 상을 갖는다. 재료 유도에는 보너스 없는 값만 쓰고, splash 물약 Entropy는 효과가 있을 때만 준다. Primal Staff 막대가 만들 때 뒤틀림을 주고, Thaumatorium은 레시피를 고른 사람에게 제작 뒤틀림을 준다. 명령어를 TC4처럼 `help`·`research`·`aspect`·`warp <player>` 구조로 바꾸고 `/thaum` 별칭을 더했다. 설정에 TC4 옵션을 더했다: common(노드 희귀도, 땅 taint 번짐·flux taint, 스폰 토글 6개, 파란 magical forest), server(연구 난이도, 상 점수 상한, hard mode 노드, wuss mode, runic 세 값), client(다이얼 아래, color blind, shaders, crooked, 빛나는 taint).
   - [x] **묶음 17: 그림과 효과** (2026-12-15). Paving Stone of Warding·Ancient Locking Mechanism·Focal Manipulator·Empty Space·Tainted Crust 입자를 TC4 FX로 바꾸고, Empty Space 터널 면과 먼 거리 한 장 그림을 넣었다. Outer Lands 오벨리스크와 제단 Capstone 그림, Nitor 아이템 그림, Primal Arrow 렌더러, 포커스 발사체·Alumentum·Pech Blast 자취, Magical Forest 꽃·풀·수련·버섯, Eerie 잎 색, 효과 색 여섯, Unnatural Hunger·Sun Scorned 셰이더, 연구 글 속 그림을 TC4대로 했다.
+  - [x] **작은 차이 정리** (2026-12-15). Spawn Egg 색을 TC4 값으로 맞추고 빠진 알 여섯을 넣었다. Bottled Taint가 깨질 때 `taintsplosionFX`를 낸다. Eldritch Guardian·Eldritch Warden의 비명은 TC4 `FXSonic`(hemis 반구, ripple 그림)이다. Tainted Sheep은 풀 뜯기를 싸움보다 먼저 한다. 설정 allowMirrors·allowWardedStone(startup, 연구·레시피 조건, 접속할 때 동기화)과 portableHoleBlacklist(common, 블록 태그 `alchemia:portable_hole_blacklist`)를 넣었다.
 - [ ] **2단계: 빈 것 채우기**
   - TC5 JSON 블록 모양을 쓰던 블록(Research Table, Arcane Workbench, Crucible, 받침대, 양초, 램프, Arcane Ear, Focal Manipulator, Infernal Furnace, Mnemonic Matrix, 탁자 등): TC4 렌더러·블록 그림(`lamp_side/top`, `arcaneear*`, `crucible1~6`, `pipe_*`, `pedestal_*`, `metalbase` …)을 보고 우리 JSON을 새로 짓는다.
   - TC4가 코드로 그리던 것: 밸브 고리(밸브 그림을 두께 있게, 지금은 막대만 그린다), Research Table 몸체(TC4는 두 칸짜리라 지금은 잉크병·두루마리만), 완드·지팡이·관·결정 메시.

@@ -442,13 +442,16 @@ public class ModBlocks {
     public static final DeferredBlock<me.moonscenty.alchemia.block.ArcaneDoorBlock> ARCANE_DOOR = register("arcane_door",
             () -> new me.moonscenty.alchemia.block.ArcaneDoorBlock(BlockBehaviour.Properties.of()
                     .mapColor(MapColor.METAL).sound(net.minecraft.world.level.block.SoundType.METAL)
-                    .strength(-1.0F, 999.0F).noOcclusion().noLootTable()
+                    .strength(me.moonscenty.alchemia.block.Warding.hardness(
+                            me.moonscenty.alchemia.block.ArcaneDoorBlock.UNWARDED), 999.0F).noOcclusion().noLootTable()
                     .pushReaction(net.minecraft.world.level.material.PushReaction.BLOCK)),
             net.minecraft.world.item.DoubleHighBlockItem::new);
     public static final DeferredBlock<me.moonscenty.alchemia.block.ArcanePressurePlateBlock> ARCANE_PRESSURE_PLATE =
             register("arcane_pressure_plate", () -> new me.moonscenty.alchemia.block.ArcanePressurePlateBlock(
                     BlockBehaviour.Properties.of().mapColor(MapColor.WOOD)
-                            .sound(net.minecraft.world.level.block.SoundType.WOOD).strength(-1.0F, 999.0F)
+                            .sound(net.minecraft.world.level.block.SoundType.WOOD).strength(
+                                    me.moonscenty.alchemia.block.Warding.hardness(
+                                            me.moonscenty.alchemia.block.ArcanePressurePlateBlock.UNWARDED), 999.0F)
                             .noCollission().noLootTable()
                             .pushReaction(net.minecraft.world.level.material.PushReaction.BLOCK)));
     // original: hardness 3, resistance 17; built by a wand, never placed
@@ -467,7 +470,9 @@ public class ModBlocks {
     public static final DeferredBlock<me.moonscenty.alchemia.block.WardedGlassBlock> WARDED_GLASS =
             register("warded_glass", () -> new me.moonscenty.alchemia.block.WardedGlassBlock(
                     BlockBehaviour.Properties.of().mapColor(MapColor.NONE)
-                            .sound(net.minecraft.world.level.block.SoundType.STONE).strength(-1.0F, 999.0F)
+                            .sound(net.minecraft.world.level.block.SoundType.STONE).strength(
+                                    me.moonscenty.alchemia.block.Warding.hardness(
+                                            me.moonscenty.alchemia.block.WardedGlassBlock.UNWARDED), 999.0F)
                             .noOcclusion().noLootTable().isValidSpawn(Blocks::never)
                             .pushReaction(net.minecraft.world.level.material.PushReaction.BLOCK)));
 

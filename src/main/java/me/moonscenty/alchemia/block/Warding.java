@@ -25,8 +25,34 @@ import net.neoforged.neoforge.event.entity.EntityJoinLevelEvent;
 @EventBusSubscriber(modid = Alchemia.MODID)
 public final class Warding {
     private static final int PEARL_REACH = 5;
+    // the client takes the server's word; until then its own setting
+    private static Boolean told;
 
     private Warding() {
+    }
+
+    public static boolean wards() {
+        return told != null ? told : me.moonscenty.alchemia.AlchemiaConfig.ALLOW_WARDED_STONE.get();
+    }
+
+    public static void told(boolean wards) {
+        told = wards;
+    }
+
+    // original getBlockHardness: unbreakable while warding is on, otherwise the given hardness
+    public static float destroyProgress(BlockState state, Player player, BlockPos pos, float hardness) {
+        if (wards()) {
+            return 0.0F;
+        }
+        return player.getDigSpeed(state, pos) / hardness / (player.hasCorrectToolForDrops(state) ? 30.0F : 100.0F);
+    }
+
+    public static float hardness(float unwarded) {
+        return me.moonscenty.alchemia.AlchemiaConfig.ALLOW_WARDED_STONE.get() ? -1.0F : unwarded;
+    }
+
+    public static java.util.List<ItemStack> drops(Block block) {
+        return wards() ? java.util.List.of() : java.util.List.of(new ItemStack(block));
     }
 
     @Nullable
@@ -56,7 +82,7 @@ public final class Warding {
             return false;
         }
         OwnedBlockEntity owned = owned(level, pos);
-        if (owned == null || !owned.isOwner(player)) {
+        if (owned == null || wards() && !owned.isOwner(player)) {
             return false;
         }
         if (!level.isClientSide) {
@@ -66,6 +92,15 @@ public final class Warding {
             level.removeBlock(pos, false);
         }
         return true;
+    }
+
+    @SubscribeEvent
+    public static void tell(net.neoforged.neoforge.event.entity.player.PlayerEvent.PlayerLoggedInEvent event) {
+        if (event.getEntity() instanceof net.minecraft.server.level.ServerPlayer player) {
+            net.neoforged.neoforge.network.PacketDistributor.sendToPlayer(player,
+                    new me.moonscenty.alchemia.network.WardingSync(
+                            me.moonscenty.alchemia.AlchemiaConfig.ALLOW_WARDED_STONE.get()));
+        }
     }
 
     @SubscribeEvent

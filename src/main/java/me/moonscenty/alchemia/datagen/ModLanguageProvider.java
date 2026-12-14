@@ -227,6 +227,12 @@ public abstract class ModLanguageProvider extends LanguageProvider {
         add("item.alchemia.crimson_robe_helm", pick("Crimson Cult Hood", "진홍 교단 두건"));
         add("item.alchemia.crimson_robe_legs", pick("Crimson Cult Leggings", "진홍 교단 바지"));
         add("item.alchemia.cultist_cleric_spawn_egg", pick("Crimson Cleric Spawn Egg", "진홍 사제 생성 알"));
+        add("item.alchemia.cultist_leader_spawn_egg", pick("Crimson Praetor Spawn Egg", "진홍 집정관 생성 알"));
+        add("item.alchemia.cultist_portal_spawn_egg", pick("Crimson Portal Spawn Egg", "진홍 차원문 생성 알"));
+        add("item.alchemia.eldritch_golem_spawn_egg", pick("Eldritch Construct Spawn Egg", "엘드리치 구조체 생성 알"));
+        add("item.alchemia.eldritch_warden_spawn_egg", pick("Eldritch Warden Spawn Egg", "엘드리치 감시자 생성 알"));
+        add("item.alchemia.taintacle_giant_spawn_egg", pick("Giant Taintacle Spawn Egg", "거대 오염 촉수 생성 알"));
+        add("item.alchemia.taintacle_tiny_spawn_egg", pick("Taint Tendril Spawn Egg", "오염 덩굴손 생성 알"));
         add("item.alchemia.cultist_knight_spawn_egg", pick("Crimson Knight Spawn Egg", "진홍 기사 생성 알"));
         add("item.alchemia.eldritch_crab_spawn_egg", pick("Eldritch Crab Spawn Egg", "엘드리치 게 생성 알"));
         add("item.alchemia.eldritch_eye", pick("Eldritch Eye", "엘드리치의 눈"));

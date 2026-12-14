@@ -63,11 +63,13 @@ public class Alchemia {
         ModWandParts.CAP_ENTRIES.register(modEventBus);
         ModAttachments.ATTACHMENTS.register(modEventBus);
         ModEffects.EFFECTS.register(modEventBus);
+        ConfigCondition.CODECS.register(modEventBus);
         me.moonscenty.alchemia.village.ModProfessions.PROFESSIONS.register(modEventBus);
         modEventBus.addListener(this::commonSetup);
         modEventBus.addListener(ModEntities::attributes);
         modEventBus.addListener(ModEntities::spawnPlacements);
 
+        modContainer.registerConfig(ModConfig.Type.STARTUP, AlchemiaConfig.STARTUP_SPEC);
         modContainer.registerConfig(ModConfig.Type.COMMON, AlchemiaConfig.COMMON_SPEC);
         modContainer.registerConfig(ModConfig.Type.SERVER, AlchemiaConfig.SERVER_SPEC);
         modContainer.registerConfig(ModConfig.Type.CLIENT, AlchemiaConfig.CLIENT_SPEC);

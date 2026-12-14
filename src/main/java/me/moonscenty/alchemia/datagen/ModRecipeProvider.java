@@ -547,8 +547,9 @@ public class ModRecipeProvider extends RecipeProvider {
 
     private void arcane(RecipeOutput output, String name, String research, ItemStack result, AspectList cost,
             Map<Character, Ingredient> key, String... pattern) {
-        output.accept(Alchemia.id(name), new ArcaneShapedRecipe("", ShapedRecipePattern.of(key, pattern), result,
-                cost, Optional.ofNullable(research).map(Alchemia::id)), null);
+        gated(output, research).accept(Alchemia.id(name), new ArcaneShapedRecipe("",
+                ShapedRecipePattern.of(key, pattern), result, cost, Optional.ofNullable(research).map(Alchemia::id)),
+                null);
     }
 
     private void shapeless(RecipeOutput output, String name, String research, ItemStack result, AspectList cost,
@@ -1035,9 +1036,14 @@ public class ModRecipeProvider extends RecipeProvider {
                 new ItemStack(ModItems.WAND_RODS.get(name).get()), cost, instability, "rod_" + name);
     }
 
+    private static RecipeOutput gated(RecipeOutput output, String research) {
+        return ModResearchProvider.gate(research).<RecipeOutput>map(output::withConditions).orElse(output);
+    }
+
     private void infusion(RecipeOutput output, String name, Ingredient central, List<Ingredient> ring,
             ItemStack result, AspectList essentia, int instability, String research) {
-        output.accept(Alchemia.id(name), new InfusionRecipe(central, ring, result, essentia, instability,
+        gated(output, research).accept(Alchemia.id(name), new InfusionRecipe(central, ring, result, essentia,
+                instability,
                 Optional.ofNullable(research).map(Alchemia::id)), null);
     }
 

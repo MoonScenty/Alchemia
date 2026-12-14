@@ -172,7 +172,8 @@ public class SpellTests {
     @GameTest(template = TEMPLATE)
     public static void aPortableHoleRefusesTheBlacklist(GameTestHelper helper) {
         helper.assertTrue(HoleBlock.borable(Blocks.STONE.defaultBlockState()), "stone opens");
-        for (Block refused : new Block[] {Blocks.PISTON, Blocks.OAK_DOOR, Blocks.RED_BED, ModBlocks.INFERNAL_FURNACE.get()}) {
+        for (Block refused : new Block[] {Blocks.PISTON, Blocks.OAK_DOOR, Blocks.RED_BED, ModBlocks.INFERNAL_FURNACE.get(),
+                ModBlocks.GLYPHED_STONE.get(), ModBlocks.ELDRITCH_ALTAR.get(), ModBlocks.FLUX_GOO.get()}) {
             helper.assertFalse(HoleBlock.borable(refused.defaultBlockState()), refused + " does not");
         }
         helper.succeed();

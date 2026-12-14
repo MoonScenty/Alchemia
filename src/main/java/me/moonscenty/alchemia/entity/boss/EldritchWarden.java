@@ -270,7 +270,7 @@ public class EldritchWarden extends ThaumcraftBoss implements RangedAttackMob, E
                 armLiftL = 0.9F;
                 armLiftR = 0.9F;
             }
-            case 19 -> me.moonscenty.alchemia.client.EldritchEffects.screech(this);
+            case 19 -> me.moonscenty.alchemia.client.SonicEffects.screech(this);
             default -> super.handleEntityEvent(id);
         }
     }

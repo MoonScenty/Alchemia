@@ -85,7 +85,35 @@ public class AlchemiaConfig {
                     "piece of research and every aspect.")
             .define("allowCheatSheet", false);
 
+    public static final ModConfigSpec.ConfigValue<java.util.List<? extends String>> PORTABLE_HOLE_BLACKLIST =
+            COMMON_BUILDER
+                    .comment("Blocks the portable hole focus never opens up, besides those in the",
+                            "alchemia:portable_hole_blacklist block tag.")
+                    .defineListAllowEmpty("portableHoleBlacklist", java.util.List.of("minecraft:iron_door"), () -> "",
+                            o -> o instanceof String s && net.minecraft.resources.ResourceLocation.tryParse(s) != null);
+
     static final ModConfigSpec COMMON_SPEC = COMMON_BUILDER.build();
+
+    public static boolean holeRefuses(net.minecraft.world.level.block.state.BlockState state) {
+        net.minecraft.resources.ResourceLocation key = net.minecraft.core.registries.BuiltInRegistries.BLOCK
+                .getKey(state.getBlock());
+        return PORTABLE_HOLE_BLACKLIST.get().stream()
+                .anyMatch(name -> key.equals(net.minecraft.resources.ResourceLocation.tryParse(name)));
+    }
+
+    // read once at start-up: blocks and data depend on these
+    private static final ModConfigSpec.Builder STARTUP_BUILDER = new ModConfigSpec.Builder();
+
+    public static final ModConfigSpec.BooleanValue ALLOW_MIRRORS = STARTUP_BUILDER
+            .comment("Whether mirrors can be researched and made.")
+            .define("allowMirrors", true);
+    public static final ModConfigSpec.BooleanValue ALLOW_WARDED_STONE = STARTUP_BUILDER
+            .comment("Whether arcane doors, arcane pressure plates and warded glass are unbreakable, and only",
+                    "their owner's wand takes them back. Off, they break like other blocks, anyone's wand takes",
+                    "them, and their research is gone.")
+            .define("allowWardedStone", true);
+
+    static final ModConfigSpec STARTUP_SPEC = STARTUP_BUILDER.build();
 
     // the server's own, sent to everyone who joins
     private static final ModConfigSpec.Builder SERVER_BUILDER = new ModConfigSpec.Builder();

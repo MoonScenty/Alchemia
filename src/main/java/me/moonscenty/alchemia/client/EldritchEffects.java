@@ -122,24 +122,6 @@ public final class EldritchEffects {
         }
     }
 
-    public static void screech(me.moonscenty.alchemia.entity.boss.EldritchWarden warden) {
-        if (!(warden.level() instanceof ClientLevel level)) {
-            return;
-        }
-        for (int i = 0; i < 36; i++) {
-            double angle = Math.toRadians(i * 10);
-            Minecraft.getInstance().particleEngine.add(new GenericParticle(level, warden.getX(),
-                    warden.getEyeY() - 0.5, warden.getZ(), Math.cos(angle) * 0.6, 0.0, Math.sin(angle) * 0.6,
-                    LegacySheet.COVER, 16)
-                    .lasts(10)
-                    .colour(0.3F, 0.1F, 0.4F)
-                    .opacity(0.6F, 0.0F)
-                    .cells(WISP_CELLS, WISP_FRAMES, 1)
-                    .loops()
-                    .size(1.0F, 2.0F));
-        }
-    }
-
     public static void golemNeck(me.moonscenty.alchemia.entity.boss.EldritchGolem golem) {
         if (!(golem.level() instanceof ClientLevel level)) {
             return;

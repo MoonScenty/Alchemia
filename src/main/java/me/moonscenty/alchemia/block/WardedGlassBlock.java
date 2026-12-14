@@ -10,6 +10,7 @@ import me.moonscenty.alchemia.block.entity.OwnedBlockEntity;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Explosion;
@@ -20,6 +21,19 @@ import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 
 public class WardedGlassBlock extends TransparentBlock implements EntityBlock {
+    public static final float UNWARDED = 5.0F;
+
+    @Override
+    protected float getDestroyProgress(BlockState state, Player player, BlockGetter level, BlockPos pos) {
+        return Warding.destroyProgress(state, player, pos, UNWARDED);
+    }
+
+    @Override
+    protected java.util.List<ItemStack> getDrops(BlockState state,
+            net.minecraft.world.level.storage.loot.LootParams.Builder params) {
+        return Warding.drops(this);
+    }
+
     public static final MapCodec<WardedGlassBlock> CODEC = simpleCodec(WardedGlassBlock::new);
 
     public WardedGlassBlock(Properties properties) {

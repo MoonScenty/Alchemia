@@ -408,7 +408,7 @@ Advanced Alchemical Furnace(+nozzle), Alchemical Centrifuge, Essentia Reservoir,
 
 #### 엘드리치
 
-**Eldritch Altar**(TileEldritchAltar, blockEldritch 0) — 동작 다름
+~~**Eldritch Altar**(TileEldritchAltar, blockEldritch 0)~~ — 정리(2026-12-15): 아래 차이는 2026-12-14에 모두 고쳤다. 옛 설명: 동작 다름
 - ~~TC4는 제단 바로 위의 노드가 DARK(Sinister)일 때만 Oculus가 열린다(WandManager.java:528-536). 값은 원초마다 100 비스다(`consumeAllVisCrafting` ×100, :538-547).~~
 - ~~우리는 위 노드를 보지 않고 무엇이 있든 차원문으로 바꾼다(Oculus.java:24-38). 값은 원초마다 500 비스다(Oculus.java:18, 29).~~ 고침(2026-12-14): 위 노드가 Sinister가 아니면 열리지 않고, 값은 100이다.
 - 눈 끼우기·소환(80틱 뒤 40틱마다, 사제 넷→기사, 수호자)·NBT는 TC4 그대로다(EldritchAltarBlockEntity.java:68-153). 미로를 동기로 만드는 것(`ensureMaze`)은 1.21 적응이다.
@@ -516,7 +516,7 @@ Alumentum, Thaumium Ingot, Quicksilver, Magic Tallow, Amber, Enchanted Fabric, V
 
 ~~**Nitor** (`ItemResource` 메타 1)~~ — 고침(2026-12-15): 아이템 모델은 TC4 `items/nitor.png` 그대로 한 겹이다. 블록 아이템인 것은 1.21 적응으로 남는다. 옛 설명: 1.21 적응 / 그림 다름 — TC4는 아이템이고, 쓰면 `blockAiry` 1을 놓는다. 우리는 블록 아이템이다(`block/NitorBlock`). 아이템 모델이 `layer1 block/nitor_core`를 쓰는데, 이 그림은 `withoutFour`에 있어 빠진 그림으로 보인다(`datagen/ModBlockStateProvider.java:92-95`, `client/legacy/LegacyAssets.java:783`). — 크기 작음 — 문서 기록 있음(`withoutFour` 일괄 기록).
 
-**Spawn Egg** (`ItemSpawnerEgg`) — 1.21 적응 — 몹마다 알을 나눈 것은 적응이다. 다만 색이 TC4 `addMapping`과 다르다. 예: Firebat 두 번째 색은 TC4 0xC00000, 우리 0xF00000. 오염 몹·Thaumic Slime의 첫 색은 TC4 0xFFC0FF, 우리 0xA206A2. Mind Spider는 TC4 0xAAAAAA/0x404040, 우리 0x4C3E30/0x444444. Eldritch Guardian은 TC4 0x222222/0x404040, 우리 0x808080/0x000000. Cultist는 TC4 첫 색 0xFF5555, 우리 0x900608. 또 엔티티는 있는데 알이 없는 것이 있다: Eldritch Warden, Eldritch Golem, Cultist Leader, Cultist Portal, Taintacle Tiny/Giant(`registry/ModItems.java:131-185`, `registry/ModEntities.java`). — 크기 작음 — 문서 기록 없음.
+~~**Spawn Egg** (`ItemSpawnerEgg`)~~ — 고침(2026-12-15): 색을 TC4 `addMapping` 값으로 맞추고, 없던 알(Eldritch Warden, Eldritch Golem, Cultist Leader, Cultist Portal, Taintacle Tiny/Giant)을 넣었다. 몹마다 알을 나눈 것은 1.21 적응이다. 옛 설명: 1.21 적응 — 몹마다 알을 나눈 것은 적응이다. 다만 색이 TC4 `addMapping`과 다르다. 예: Firebat 두 번째 색은 TC4 0xC00000, 우리 0xF00000. 오염 몹·Thaumic Slime의 첫 색은 TC4 0xFFC0FF, 우리 0xA206A2. Mind Spider는 TC4 0xAAAAAA/0x404040, 우리 0x4C3E30/0x444444. Eldritch Guardian은 TC4 0x222222/0x404040, 우리 0x808080/0x000000. Cultist는 TC4 첫 색 0xFF5555, 우리 0x900608. 또 엔티티는 있는데 알이 없는 것이 있다: Eldritch Warden, Eldritch Golem, Cultist Leader, Cultist Portal, Taintacle Tiny/Giant(`registry/ModItems.java:131-185`, `registry/ModEntities.java`). — 크기 작음 — 문서 기록 없음.
 
 #### 도구
 
@@ -597,7 +597,7 @@ Alumentum, Thaumium Ingot, Quicksilver, Magic Tallow, Amber, Enchanted Fabric, V
 
 ~~**Tainted Pig**(EntityTaintPig)~~ — 고침(2026-12-14): 오염 독 물기 없앰, 사라지지 않음. 옛 설명: 상태 동작 다름 — 물 때 오염 독(TaintedBeast.java:69). TC4는 사라지지 않는데(EntityTaintPig.java:57) 우리는 사라진다. 값·방어 2·떨굼(1/3)·그림은 같다 — 크기 작음 — 문서 기록 없음
 
-~~**Tainted Sheep**(EntityTaintSheep)~~ — 고침(2026-12-14): 털이 다시 자라지 않음, 뜯은 자리 바이옴 칠, 털을 물들이지 않음, 독 없앰, 사라지지 않음. 노리기 우선순위(3 ↔ 2)만 남음. 옛 설명: 상태 동작 다름 — 풀을 뜯으면 우리는 털이 다시 자란다(TaintedSheep.java:127-128, 235). TC4 `AIConvertGrass`는 `eatGrassBonus`를 부르는데 EntityMob에서는 빈 메서드라 털이 자라지 않는다. TC4는 뜯은 자리의 바이옴을 오염으로 칠하는데(AIConvertGrass.java `Utils.setBiomeAt`) 우리는 칠하지 않는다. 그래서 오염 땅 밖의 섬유는 시든다.
+~~**Tainted Sheep**(EntityTaintSheep)~~ — 고침(2026-12-14): 털이 다시 자라지 않음, 뜯은 자리 바이옴 칠, 털을 물들이지 않음, 독 없앰, 사라지지 않음. 고침(2026-12-15): 풀 뜯기가 2, 싸움과 노리기가 3으로 TC4 순서다. 옛 설명: 상태 동작 다름 — 풀을 뜯으면 우리는 털이 다시 자란다(TaintedSheep.java:127-128, 235). TC4 `AIConvertGrass`는 `eatGrassBonus`를 부르는데 EntityMob에서는 빈 메서드라 털이 자라지 않는다. TC4는 뜯은 자리의 바이옴을 오염으로 칠하는데(AIConvertGrass.java `Utils.setBiomeAt`) 우리는 칠하지 않는다. 그래서 오염 땅 밖의 섬유는 시든다.
   그 밖: 물 때 오염 독. 사라지지 않음(TC4 :59) / 우리는 사라짐. 털 그림에 우리는 보라를 한 번 더 곱한다(TaintedAnimalRenderers.java:189). TC4는 `sheep_fur.png`를 물들이지 않는다(RenderTaintSheep.java:24-29). 노리기 우선순위는 TC4 3, 우리 2 — 크기 작음 — 문서 기록 없음(11D는 "털이 다시 자란다", "원본처럼 보라로 물들인다"고 적었다)
 
 ~~**Tainted Creeper**(EntityTaintCreeper)~~ — 고침(2026-12-14): 뽑힌 칸 바이옴 칠, 사라지지 않음. 옛 설명: 상태 동작 다름 — 터질 때 TC4는 뽑힌 칸의 바이옴을 오염으로 칠하고, 그 칸에만 섬유를 놓는다(EntityTaintCreeper.java:160-170). 우리는 바이옴을 칠하지 않는다(TaintedCreeper.java:137-156). TC4는 사라지지 않는데(:64) 우리는 사라진다. 퓨즈 30, 힘 1.5, 블록 안 부숨, 6칸 독 100틱, 떨굼은 같다. 고양이 피하기는 1.21 적응 — 크기 작음 — 문서 기록 없음
@@ -612,11 +612,11 @@ Alumentum, Thaumium Ingot, Quicksilver, Magic Tallow, Amber, Enchanted Fabric, V
 
 ~~**Tainted Crust**(EntityFallingTaint)~~ — 고침(2026-12-15): 떠날 때와 닿을 때 `taintLandFX`(검보라 점액 조각 10개)를 보낸다. 600틱 수명은 바닐라 `FallingBlockEntity`도 600틱이고 `dropItem`이 꺼져 있어 TC4처럼 그냥 사라진다. 옛 설명: 상태 1.21 적응 — (2026-12-14: 깊이 4 이상 Flux Goo에서 멈춤과 통나무 곁에서 버티기는 고침, 이웃 조건 없이 떨어짐. 착지 입자·600틱 수명은 남음) 우리는 바닐라 `FallingBlockEntity`로 떨어뜨린다(TaintGroundBlock.java:114-123). TC4 전용 엔티티와 다른 점: 깊이 4 이상인 Flux Goo 위에서 멈추는 처리, 착지 `taintLandFX` 입자, 600틱 수명(EntityFallingTaint.java:77-118). 착지 `gore` 소리는 같다 — 크기 작음 — 문서 기록 없음
 
-~~**Bottled Taint**(EntityBottleTaint)~~ — 고침(2026-12-14): ±5 폭, 칠한 칸에 Taint Fibres. 깨짐 효과(`taintsplosionFX`)만 남음. 옛 설명: 상태 동작 다름 — 깨질 때 TC4는 칠한 칸에 Taint Fibres(메타 0)를 놓는다(EntityBottleTaint.java:63-72). 우리는 Flux Goo를 놓고(TC5식), 퍼지는 폭도 ±5가 아니라 ±4다(ThrownTaintBottle.java:68-90). 효과도 TC4 `taintsplosionFX`·`bottleTaintBreak`가 아니라 아이템 조각이다. 독 5칸 100틱, 중력 0.05, 속도 0.5·−20°, 바이옴 칠, 그림(던진 아이템)은 같다 — 크기 작음 — 문서 기록 없음
+~~**Bottled Taint**(EntityBottleTaint)~~ — 고침(2026-12-14): ±5 폭, 칠한 칸에 Taint Fibres. 고침(2026-12-15): 깨질 때 `taintsplosionFX`(점액 조각 100개)를 낸다. 옛 설명: 상태 동작 다름 — 깨질 때 TC4는 칠한 칸에 Taint Fibres(메타 0)를 놓는다(EntityBottleTaint.java:63-72). 우리는 Flux Goo를 놓고(TC5식), 퍼지는 폭도 ±5가 아니라 ±4다(ThrownTaintBottle.java:68-90). 효과도 TC4 `taintsplosionFX`·`bottleTaintBreak`가 아니라 아이템 조각이다. 독 5칸 100틱, 중력 0.05, 속도 0.5·−20°, 바이옴 칠, 그림(던진 아이템)은 같다 — 크기 작음 — 문서 기록 없음
 
 #### B. 엘드리치·교단
 
-~~**Eldritch Guardian**(EntityEldritchGuardian)~~ — 고침(2026-12-14): Eldritch Eye는 `dropRareDrop`, 대상 위치+속도 조준, Outer Lands에서 불투명. 비명 FX만 남음. 옛 설명: 상태 [동작 다름] — 귀한 드롭 Eldritch Eye: TC4는 1.7.10 `dropRareDrop`(최근 피격 시 약 5/200+약탈/200, EntityEldritchGuardian.java:185), 우리는 10분의 1(Outer Lands는 20분의 1)·최근 피격 조건 없음(entity/EldritchGuardian.java:259, TC5 값). 구체 조준이 TC4는 대상 위치+속도로 겨누는데(:284) 우리는 제 시선 방향(:222). 렌더: TC4는 Outer Lands에서 불투명(base 1.0, RenderEldritchGuardian.java:54), 우리는 어디서나 6할·거리 흐림(client/EldritchGuardianRenderer.java:28). 비명 FX는 바닐라 소닉 붐 — 크기 [작음] — 문서 기록 [있음(소닉 붐만, 13B "원본과 다른 점") / 드롭 확률·조준·투명도는 없음]
+~~**Eldritch Guardian**(EntityEldritchGuardian)~~ — 고침(2026-12-14): Eldritch Eye는 `dropRareDrop`, 대상 위치+속도 조준, Outer Lands에서 불투명. 고침(2026-12-15): 비명은 TC4 `FXSonic`처럼 눈앞에 `hemis` 반구를 `ripple` 그림으로 그린다. Eldritch Warden의 비명도 같다. 옛 설명: 상태 [동작 다름] — 귀한 드롭 Eldritch Eye: TC4는 1.7.10 `dropRareDrop`(최근 피격 시 약 5/200+약탈/200, EntityEldritchGuardian.java:185), 우리는 10분의 1(Outer Lands는 20분의 1)·최근 피격 조건 없음(entity/EldritchGuardian.java:259, TC5 값). 구체 조준이 TC4는 대상 위치+속도로 겨누는데(:284) 우리는 제 시선 방향(:222). 렌더: TC4는 Outer Lands에서 불투명(base 1.0, RenderEldritchGuardian.java:54), 우리는 어디서나 6할·거리 흐림(client/EldritchGuardianRenderer.java:28). 비명 FX는 바닐라 소닉 붐 — 크기 [작음] — 문서 기록 [있음(소닉 붐만, 13B "원본과 다른 점") / 드롭 확률·조준·투명도는 없음]
 
 ~~**Eldritch Crab**(EntityEldritchCrab)~~ — 고침(2026-12-14): `craboverlay.png` 빛 덧그림, `EldritchMob` 뗌. 속도는 TC4에서도 `applyEntityAttributes`가 투구를 알기 전에 돌아 사실상 늘 0.3이라 그대로 둠. 옛 설명: 상태 [그림 다름] — TC4 렌더러는 두 번째 패스로 `craboverlay.png`를 빛(lightmap 200)으로 덧그리는데(RenderEldritchCrab.java:17,33-50) 우리 렌더러는 `crab.png`만 그리고 덧그림을 가져오지도 않음(client/EldritchCrabRenderer.java, LegacyAssets에 craboverlay 없음). 속도: TC4는 투구가 있으면 0.275(:55), 우리는 늘 0.3(entity/EldritchCrab.java:63). 우리 게는 `EldritchMob`을 달아(:43) 수호자·보스의 한편·흡수 방패 소리 대상이 되지만 TC4 게는 IEldritchMob이 아님. 올라탄 뒤 1/5로 내리는 것은 의도대로 고침 — 크기 [작음] — 문서 기록 [있음(내리기 고침만) / 나머지 없음]
 
@@ -1081,7 +1081,7 @@ TC4 연구 글에는 있는데 우리 코드에는 없는 동작이다. 글에�
    - 우리: 데이터 맵에 player가 없어 `Aspects.of`가 빈 목록을 돌려주고(`aspect/Aspects.java:71-79`), "nothing" 메시지가 나온다.
    - 크기: 작음. 문서 기록: 없음.
 4. **Golem entity tag** — 없음. Golem 엔티티가 없다. 크기: 중간. 문서 기록: 있음(golemancy 미해결).
-5. **TaintSpore, TaintSwarmer entity tag** — 없음. 엔티티가 없다(TC4 ConfigEntities 133–135). 크기: 작음. 문서 기록: 확인 못 함.
+5. ~~**TaintSpore, TaintSwarmer entity tag** — 없음~~ 고침(2026-12-15): 이미 있다(Taint 2·Air 2, `ModDataMapProvider`). 옛 설명: 엔티티가 없다(TC4 ConfigEntities 133–135). 크기: 작음. 문서 기록: 확인 못 함.
 6. ~~**재료 유도 시 bonus 포함** — 동작 다름~~ 고침(2026-12-15): 유도용 값(`RAW`)과 보너스를 더한 값(`CACHE`)을 나눠, 레시피에는 보너스 없는 값만 넘긴다. splash 물약의 Entropy 2는 효과가 있을 때만 준다.
    - TC4: 재료의 getObjectTags만 쓴다.
    - 우리: 캐시에 bonus를 적용한 값을 넣고 그것을 재료값으로 다시 쓴다(`aspect/Aspects.java:66`).
@@ -1140,7 +1140,9 @@ TC4 연구 글에는 있는데 우리 코드에는 없는 동작이다. 글에�
     - server(접속하면 받는다): researchDifficulty, aspectTotalCap, hardModeNodes, wussMode, runicRechargeSpeed·Delay·Cost.
     - client: wandDialBottom, colorBlind, shaders, crooked, glowingTaint.
     - 옛 `taintSpreads`는 fibre 번짐까지 막았지만 TC4에는 그런 옵션이 없어 지웠다.
-    - 남은 것: allow_mirrors, allow_warded_stone(레시피·연구를 켜고 끄는 조건이 필요하다), portablehole_blacklist, notification_delay/max(PlayerNotifications 없음), golem 설정.
+    - startup(시작할 때 한 번 읽는다): allowMirrors, allowWardedStone. 끄면 해당 연구·레시피가 `alchemia:config` 조건으로 빠진다. allowWardedStone을 끄면 Arcane Door 15, Arcane Pressure Plate 2, Warded Glass 5 경도로 부서지고 제 아이템을 떨구며, 누구의 완드로도 거둘 수 있다. 서버 값은 접속할 때 보낸다(TC4 `PacketConfig`). 고침(2026-12-15).
+    - common: portableHoleBlacklist(기본 iron_door). TC4 API 목록은 블록 태그 `alchemia:portable_hole_blacklist`다(침대, 문, 피스톤, 엘드리치 블록, Flux Goo·Gas, Infernal Furnace). 고침(2026-12-15).
+    - 남은 것: notification_delay/max(PlayerNotifications 없음), golem 설정.
     - 옛 설명:
     - TC4에는 옵션이 약 60개 있다. 우리 `AlchemiaConfig.java`에는 4개뿐이다.
     - 빠진 예: wuss_mode, color_blind, shaders, hard_mode_nodes, node_rarity, special_node_rarity, research_difficulty, aspect_total_cap, 생성·스폰 토글, allow_mirrors, allow_cheat_sheet, allow_warded_stone, glowing_taint, runic 설정, notification delay/max, taint biome weight, blue_magical_forest, biome_taint_from_flux.

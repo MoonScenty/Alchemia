@@ -33,6 +33,20 @@ import net.minecraft.world.phys.BlockHitResult;
 import java.util.UUID;
 
 public class ArcaneDoorBlock extends DoorBlock implements EntityBlock {
+    public static final float UNWARDED = 15.0F;
+
+    @Override
+    protected float getDestroyProgress(BlockState state, Player player, BlockGetter level, BlockPos pos) {
+        return Warding.destroyProgress(state, player, pos, UNWARDED);
+    }
+
+    @Override
+    protected java.util.List<ItemStack> getDrops(BlockState state,
+            net.minecraft.world.level.storage.loot.LootParams.Builder params) {
+        return state.getValue(HALF) == net.minecraft.world.level.block.state.properties.DoubleBlockHalf.LOWER
+                ? Warding.drops(this) : java.util.List.of();
+    }
+
     public static final MapCodec<ArcaneDoorBlock> CODEC = simpleCodec(ArcaneDoorBlock::new);
 
     public ArcaneDoorBlock(Properties properties) {

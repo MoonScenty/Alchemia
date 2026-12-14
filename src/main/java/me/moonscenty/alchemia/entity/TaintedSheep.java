@@ -64,6 +64,12 @@ public class TaintedSheep extends TaintedBeast implements IShearable {
         goalSelector.addGoal(2, graze);
     }
 
+    // original EntityTaintSheep: grazing comes before fighting
+    @Override
+    protected int goalsAfter() {
+        return 1;
+    }
+
     @Override
     protected boolean huntsAnimals() {
         return false;

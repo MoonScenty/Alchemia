@@ -1,4 +1,10 @@
 {
+  "neoforge:conditions": [
+    {
+      "type": "alchemia:config",
+      "option": "allow_warded_stone"
+    }
+  ],
   "category": "alchemia:thaumaturgy",
   "column": -2,
   "complexity": 3,

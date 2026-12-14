@@ -15,7 +15,6 @@ import me.moonscenty.alchemia.registry.ModEntities;
 import me.moonscenty.alchemia.registry.ModItems;
 import me.moonscenty.alchemia.registry.ModSounds;
 import net.minecraft.core.BlockPos;
-import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
@@ -54,6 +53,7 @@ import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.network.PacketDistributor;
 
 public class EldritchGuardian extends Monster implements RangedAttackMob, EldritchMob, ArmLifting {
+    private static final byte SCREECHES = 19;
     public float armLiftL;
     public float armLiftR;
 
@@ -226,10 +226,7 @@ public class EldritchGuardian extends Monster implements RangedAttackMob, Eldrit
             playSound(ModSounds.EG_ATTACK.get(), 2.0F, 1.0F + random.nextFloat() * 0.1F);
             level().addFreshEntity(orb);
         } else if (hasLineOfSight(target)) {
-            if (level() instanceof ServerLevel served) {
-                Vec3 face = getEyePosition().add(getLookAngle().scale(1.5));
-                served.sendParticles(ParticleTypes.SONIC_BOOM, face.x, face.y, face.z, 1, 0.0, 0.0, 0.0, 0.0);
-            }
+            level().broadcastEntityEvent(this, SCREECHES);
             target.addEffect(new MobEffectInstance(MobEffects.WITHER, 400, 0), this);
             if (target instanceof Player player) {
                 WarpHandler.add(player, WarpData.Kind.TEMPORARY, 1 + random.nextInt(3));
@@ -240,10 +237,13 @@ public class EldritchGuardian extends Monster implements RangedAttackMob, Eldrit
 
     @Override
     public void handleEntityEvent(byte id) {
+        // SCREECHES: original PacketFXSonic
         if (id == 15) {
             armLiftL = 0.5F;
         } else if (id == 16) {
             armLiftR = 0.5F;
+        } else if (id == SCREECHES) {
+            me.moonscenty.alchemia.client.SonicEffects.screech(this);
         } else {
             super.handleEntityEvent(id);
         }

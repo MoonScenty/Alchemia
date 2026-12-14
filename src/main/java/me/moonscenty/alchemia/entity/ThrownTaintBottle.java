@@ -2,12 +2,10 @@ package me.moonscenty.alchemia.entity;
 
 import me.moonscenty.alchemia.aura.BiomePaint;
 import me.moonscenty.alchemia.player.effect.ModEffects;
-import me.moonscenty.alchemia.registry.ModBlocks;
 import me.moonscenty.alchemia.registry.ModEntities;
 import me.moonscenty.alchemia.registry.ModItems;
 import me.moonscenty.alchemia.worldgen.ModBiomes;
 import net.minecraft.core.BlockPos;
-import net.minecraft.core.Direction;
 import net.minecraft.core.particles.ItemParticleOption;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.server.level.ServerLevel;
@@ -17,7 +15,6 @@ import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.projectile.ThrowableItemProjectile;
 import net.minecraft.world.item.Item;
-import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.phys.AABB;
@@ -94,12 +91,8 @@ public class ThrownTaintBottle extends ThrowableItemProjectile {
             level().addParticle(new ItemParticleOption(ParticleTypes.ITEM, getItem()), getX(), getY(), getZ(),
                     random.nextGaussian() * 0.15, random.nextDouble() * 0.2, random.nextGaussian() * 0.15);
         }
-        ItemStack goo = new ItemStack(ModItems.TAINTED_GOO.get());
-        for (int i = 0; i < 40; i++) {
-            level().addParticle(new ItemParticleOption(ParticleTypes.ITEM, goo), getX(),
-                    getY() + random.nextFloat() * getBbHeight(), getZ(), (random.nextFloat() * 2.0 - 1.0) * 0.3,
-                    (random.nextFloat() * 2.0 - 1.0) * 0.3 + 0.1, (random.nextFloat() * 2.0 - 1.0) * 0.3);
-        }
+        // original taintsplosionFX, the same burst a tainted creeper gives
+        me.moonscenty.alchemia.client.TaintEffects.taintsplosion(this);
         level().playLocalSound(getX(), getY(), getZ(), SoundEvents.SPLASH_POTION_BREAK, getSoundSource(), 1.0F,
                 random.nextFloat() * 0.1F + 0.9F, false);
     }

@@ -1,4 +1,10 @@
 {
+  "neoforge:conditions": [
+    {
+      "type": "alchemia:config",
+      "option": "allow_warded_stone"
+    }
+  ],
   "type": "alchemia:arcane_shaped",
   "key": {
     "B": {
