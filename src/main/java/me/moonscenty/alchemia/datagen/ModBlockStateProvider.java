@@ -64,7 +64,7 @@ public class ModBlockStateProvider extends BlockStateProvider {
         ModBlocks.STONE_SETS.forEach(this::stoneSet);
         runedStone(ModBlocks.ARCANE_STONE.get(), "arcane_stone");
         // faces are picked per block in PickedFaceModel
-        simpleBlock(ModBlocks.RUNED_STONE.get(), models().cubeAll("runed_stone", modLoc("block/runed_stone")));
+        simpleBlockWithItem(ModBlocks.RUNED_STONE.get(), models().cubeAll("runed_stone", modLoc("block/runed_stone")));
         simpleBlockWithItem(ModBlocks.ANCIENT_STONE_NO_SPAWN.get(), models().cubeAll("ancient_stone_no_spawn",
                 modLoc("block/ancient_stone")));
         obsidianTotems();

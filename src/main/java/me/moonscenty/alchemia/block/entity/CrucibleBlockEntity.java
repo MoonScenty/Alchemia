@@ -266,8 +266,10 @@ public class CrucibleBlockEntity extends SyncedBlockEntity {
 
 
     private static void eject(ServerLevel level, BlockPos pos, ItemStack made) {
-        ItemEntity out = new ItemEntity(level, pos.getX() + 0.5, pos.getY() + 1.2, pos.getZ() + 0.5, made);
-        out.setDeltaMovement(0.0, 0.15, 0.0);
+        // original ejectItem: a special item that rises out of the brew
+        var out = me.moonscenty.alchemia.entity.SpecialItem.at(level, pos.getX() + 0.5, pos.getY() + 0.71,
+                pos.getZ() + 0.5, made);
+        out.setDeltaMovement(0.0, 0.1, 0.0);
         out.getPersistentData().putBoolean(MADE_HERE, true);
         level.addFreshEntity(out);
     }

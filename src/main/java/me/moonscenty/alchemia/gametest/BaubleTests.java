@@ -19,7 +19,6 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.world.entity.EquipmentSlot;
-import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
@@ -63,10 +62,10 @@ public class BaubleTests {
         RunicShield.markDirty(player);
         RunicShield.tick(player);
         helper.assertValueEqual(RunicShield.most(player), 7, "a ring of five and a robe hardened twice");
-        helper.assertTrue(player.getAttributeValue(Attributes.MAX_ABSORPTION) >= 7, "and hearts that hold it");
         helper.succeedWhen(() -> {
             RunicShield.tick(player);
-            helper.assertTrue(player.getAbsorptionAmount() >= 1.0F, "a point of shield came back");
+            helper.assertTrue(RunicShield.charge(player) >= 1, "a point of shield came back");
+            helper.assertValueEqual(player.getAbsorptionAmount(), 0.0F, "kept apart from golden hearts");
         });
     }
 

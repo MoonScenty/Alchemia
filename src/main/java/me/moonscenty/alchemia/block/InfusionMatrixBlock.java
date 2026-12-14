@@ -74,8 +74,6 @@ public class InfusionMatrixBlock extends BaseEntityBlock {
             case WOKEN -> {
                 say(player, "block.alchemia.infusion_matrix.woken");
                 level.playSound(null, pos, ModSounds.WAND.get(), SoundSource.BLOCKS, 1.0F, 1.0F);
-                level.playSound(null, pos, ModSounds.POOF.get(), SoundSource.BLOCKS, 0.4F,
-                        1.0F + (float) level.random.nextGaussian() * 0.05F);
             }
             case UNBUILT -> {
                 say(player, "block.alchemia.infusion_matrix.unbuilt");

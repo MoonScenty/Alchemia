@@ -43,9 +43,15 @@ public final class EldritchEffects {
     // original blockRunes
     public static void rune(net.minecraft.world.level.Level world, double x, double y, double z, float r, float g,
             float b, int ticks) {
+        rune(world, x, y, z, r, g, b, ticks, 0.0F);
+    }
+
+    public static void rune(net.minecraft.world.level.Level world, double x, double y, double z, float r, float g,
+            float b, int ticks, float gravity) {
         if (world instanceof ClientLevel level) {
             Minecraft.getInstance().particleEngine.add(
-                    new me.moonscenty.alchemia.client.particle.RuneParticle(level, x, y, z, r, g, b, ticks));
+                    new me.moonscenty.alchemia.client.particle.RuneParticle(level, x, y, z, r, g, b, ticks)
+                            .falling(gravity));
         }
     }
 

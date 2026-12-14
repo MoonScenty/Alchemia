@@ -361,6 +361,8 @@ public class ModDataMapProvider extends DataMapProvider {
         item(ModBlocks.ANCIENT_DOORWAY, eldritch);
         item(ModBlocks.GLOWING_CRUSTED_STONE, a(LIGHT, 1).add(EARTH, 1).add(ELDRITCH, 1));
         item(ModBlocks.GLYPHED_STONE, a(MIND, 2).add(EARTH, 1).add(ELDRITCH, 1));
+        // original: blockEldritch's catch-all, which meta 10 never overrides
+        item(ModBlocks.RUNED_STONE, a(VOID, 8).add(ELDRITCH, 8).add(SENSES, 4));
         item(ModBlocks.ANCIENT_STONE.block(), a(EARTH, 1).add(ELDRITCH, 1));
         item(ModBlocks.ANCIENT_ROCK, a(EARTH, 1).add(ELDRITCH, 1));
     }

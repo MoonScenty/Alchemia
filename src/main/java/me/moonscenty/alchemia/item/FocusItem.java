@@ -68,7 +68,7 @@ public class FocusItem extends Item {
         worked(stack, lines);
     }
 
-    private static void worked(ItemStack stack, List<Component> lines) {
+    public static void worked(ItemStack stack, List<Component> lines) {
         java.util.Map<FocusUpgrade, Integer> counted = new java.util.LinkedHashMap<>();
         for (FocusUpgrade upgrade : FocusUpgrades.on(stack)) {
             counted.merge(upgrade, 1, Integer::sum);

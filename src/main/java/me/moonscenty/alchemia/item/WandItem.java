@@ -3,7 +3,6 @@ package me.moonscenty.alchemia.item;
 import net.minecraft.world.level.block.state.BlockState;
 import java.util.List;
 
-
 import me.moonscenty.alchemia.aspect.Aspect;
 import me.moonscenty.alchemia.aspect.AspectList;
 import me.moonscenty.alchemia.registry.ModAspects;
@@ -14,7 +13,6 @@ import me.moonscenty.alchemia.registry.ModSounds;
 import me.moonscenty.alchemia.registry.ModWandParts;
 import me.moonscenty.alchemia.wand.WandCap;
 import me.moonscenty.alchemia.wand.WandRod;
-import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Holder;
 import net.minecraft.network.chat.Component;
@@ -30,11 +28,9 @@ import net.minecraft.world.InteractionResultHolder;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.item.UseAnim;
 import net.minecraft.world.entity.Entity;
-import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.TooltipFlag;
 import net.minecraft.world.item.component.ItemContainerContents;
 import net.minecraft.world.item.context.UseOnContext;
 import net.minecraft.world.level.Level;
@@ -112,6 +108,14 @@ public class WandItem extends Item implements VisHolder {
     private static AspectList fine(ItemStack stack) {
         AspectList stored = stack.get(ModDataComponents.VIS.get());
         return stored == null ? AspectList.EMPTY : stored;
+    }
+
+    public static int heldFine(ItemStack stack, Holder<Aspect> aspect) {
+        return fine(stack).get(aspect);
+    }
+
+    public static boolean hasVis(ItemStack stack) {
+        return stack.has(ModDataComponents.VIS.get());
     }
 
     @Override
@@ -345,8 +349,6 @@ public class WandItem extends Item implements VisHolder {
                 level.removeBlock(pos, false);
                 drop(level, pos, new ItemStack(ModItems.THAUMONOMICON.get()));
                 level.playSound(null, pos, ModSounds.WAND.get(), SoundSource.BLOCKS, 1.0F, 1.0F);
-                level.playSound(null, pos, ModSounds.POOF.get(), SoundSource.BLOCKS, 0.4F,
-                        1.0F + (float) level.random.nextGaussian() * 0.05F);
             }
             return InteractionResult.sidedSuccess(level.isClientSide);
         }
@@ -430,7 +432,8 @@ public class WandItem extends Item implements VisHolder {
     }
 
     private static void drop(Level level, BlockPos pos, ItemStack stack) {
-        ItemEntity item = new ItemEntity(level, pos.getX() + 0.5, pos.getY() + 0.3, pos.getZ() + 0.5, stack);
+        var item = me.moonscenty.alchemia.entity.SpecialItem.at(level, pos.getX() + 0.5, pos.getY() + 0.3,
+                pos.getZ() + 0.5, stack);
         item.setDeltaMovement(0, 0, 0);
         level.addFreshEntity(item);
     }
@@ -455,39 +458,6 @@ public class WandItem extends Item implements VisHolder {
                                         .ADD_VALUE),
                         net.minecraft.world.entity.EquipmentSlotGroup.MAINHAND)
                 .build();
-    }
-
-    @Override
-    public void appendHoverText(ItemStack stack, TooltipContext context, List<Component> lines, TooltipFlag flag) {
-        ItemStack fitted = focus(stack);
-        if (!fitted.isEmpty()) {
-            lines.add(Component.translatable("item.alchemia.wand.focus", fitted.getHoverName())
-                    .withStyle(ChatFormatting.LIGHT_PURPLE));
-        }
-        int room = capacity(stack);
-        for (Holder<Aspect> aspect : ModAspects.primals()) {
-            int have = held(stack, aspect);
-            if (have > 0) {
-                lines.add(Component.translatable("item.alchemia.wand.vis",
-                                aspect.value().displayName(), have, room)
-                        .withStyle(ChatFormatting.GRAY));
-            }
-        }
-        if (cap(stack).discount() != 1.0F) {
-            lines.add(Component.translatable("item.alchemia.wand.discount",
-                            Math.round((cap(stack).discount() - 1.0F) * 100))
-                    .withStyle(cap(stack).discount() < 1.0F ? ChatFormatting.GREEN : ChatFormatting.RED));
-        }
-        WandCap cap = cap(stack);
-        if (!cap.special().isEmpty() && cap.specialDiscount() != cap.discount()) {
-            Component named = cap.special().stream()
-                    .map(key -> ModAspects.REGISTRY.getHolder(key).map(aspect -> aspect.value().displayName())
-                            .orElse(Component.literal(key.location().getPath())))
-                    .reduce((a, b) -> a.copy().append(", ").append(b)).orElse(Component.empty());
-            lines.add(Component.translatable("item.alchemia.wand.discount_for", named,
-                            Math.round((cap.specialDiscount() - 1.0F) * 100))
-                    .withStyle(cap.specialDiscount() < 1.0F ? ChatFormatting.GREEN : ChatFormatting.GRAY));
-        }
     }
 
     @Override

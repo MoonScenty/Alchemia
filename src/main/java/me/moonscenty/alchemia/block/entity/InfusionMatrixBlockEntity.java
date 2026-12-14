@@ -510,9 +510,6 @@ public class InfusionMatrixBlockEntity extends SyncedBlockEntity {
         if (worker != null) {
             me.moonscenty.alchemia.player.CraftWarp.made(level.getPlayerByUUID(worker), made);
         }
-        level.playSound(null, pos, ModSounds.WAND.get(), SoundSource.BLOCKS, 0.5F, 1.0F);
-        level.playSound(null, pos.below(UNDER), ModSounds.POOF.get(), SoundSource.BLOCKS, 0.4F,
-                1.0F + (float) level.random.nextGaussian() * 0.05F);
         stop();
     }
 

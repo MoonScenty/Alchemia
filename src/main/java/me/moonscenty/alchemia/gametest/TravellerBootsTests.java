@@ -2,7 +2,6 @@ package me.moonscenty.alchemia.gametest;
 
 import me.moonscenty.alchemia.Alchemia;
 import me.moonscenty.alchemia.item.TravellerBootsEvents;
-import me.moonscenty.alchemia.item.TravellerBootsItem;
 import me.moonscenty.alchemia.registry.ModItems;
 import net.minecraft.core.BlockPos;
 import net.minecraft.gametest.framework.GameTest;
@@ -28,16 +27,21 @@ public class TravellerBootsTests {
         double bare = walker.getAttributeValue(Attributes.STEP_HEIGHT);
         helper.assertTrue(bare < 1.0, "bare legs do not make a step of a whole block: " + bare);
 
-        double[] adds = {0.0};
-        new ItemStack(ModItems.TRAVELLER_BOOTS.get()).forEachModifier(EquipmentSlot.FEET, (attribute, modifier) -> {
-            if (attribute.value() == Attributes.STEP_HEIGHT.value()) {
-                adds[0] += modifier.amount();
-            }
-        });
+        walker.setItemSlot(EquipmentSlot.FEET, new ItemStack(ModItems.TRAVELLER_BOOTS.get()));
+        TravellerBootsEvents.walked(walker);
+        helper.assertValueEqual(walker.getAttributeValue(Attributes.STEP_HEIGHT), bare, "standing still, no stride yet");
 
-        helper.assertValueEqual(adds[0], TravellerBootsItem.STRIDES, "and the boots add their own stride");
-        helper.assertTrue(bare + adds[0] >= 1.0,
-                "which is enough between them: " + (bare + adds[0]));
+        walker.zza = 1.0F;
+        TravellerBootsEvents.walked(walker);
+        helper.assertTrue(walker.getAttributeValue(Attributes.STEP_HEIGHT) >= 1.0,
+                "walking forward, a step of a whole block");
+        walker.zza = 0.0F;
+        TravellerBootsEvents.walked(walker);
+        helper.assertTrue(walker.getAttributeValue(Attributes.STEP_HEIGHT) >= 1.0, "and it stays when stopping");
+
+        walker.setShiftKeyDown(true);
+        TravellerBootsEvents.walked(walker);
+        helper.assertValueEqual(walker.getAttributeValue(Attributes.STEP_HEIGHT), bare, "sneaking takes it away");
         helper.succeed();
     }
 

@@ -27,6 +27,11 @@ public class AlchemiaConfig {
                     "game's own share of ten. Nought leaves it out. Takes effect for land not yet made.")
             .defineInRange("taintedLandWeight", 1, 0, 50);
 
+    public static final ModConfigSpec.BooleanValue ALLOW_CHEAT_SHEET = COMMON_BUILDER
+            .comment("Whether the Thaumonomicon cheat sheet is in the creative list and, read, teaches every",
+                    "piece of research and every aspect.")
+            .define("allowCheatSheet", false);
+
     static final ModConfigSpec COMMON_SPEC = COMMON_BUILDER.build();
 
     private static final ModConfigSpec.Builder CLIENT_BUILDER = new ModConfigSpec.Builder();

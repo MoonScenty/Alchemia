@@ -49,6 +49,15 @@ public class RuneParticle extends LegacyParticle {
         if (age++ >= lifetime) {
             remove();
         }
+        yd -= 0.04 * gravity;
+        x += xd;
+        y += yd;
+        z += zd;
+    }
+
+    public RuneParticle falling(float gravity) {
+        this.gravity = gravity;
+        return this;
     }
 
     @Override

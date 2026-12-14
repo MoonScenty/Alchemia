@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "alchemia:item/discovery",
+    "layer1": "alchemia:item/discovery_overlay"
+  }
+}

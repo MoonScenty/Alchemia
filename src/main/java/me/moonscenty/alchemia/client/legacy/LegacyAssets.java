@@ -192,6 +192,10 @@ public final class LegacyAssets {
         all.add(LegacyAsset.of("textures/item/legacy/scanscreen.png").four("textures/models/scanscreen.png"));
         all.add(item("thaumonomicon", "thaumonomicon"));
         all.add(item("research_notes", "researchnotes"));
+        all.add(item("thaumonomicon_cheat", "thaumonomiconcheat"));
+        all.add(item("research_notes_overlay", "researchnotesoverlay"));
+        all.add(item("discovery", "discovery"));
+        all.add(item("discovery_overlay", "discoveryoverlay"));
         all.add(item("scribing_tools", "inkwell"));
         all.add(LegacyAsset.of("textures/misc/script.png").four("textures/misc/script.png"));
 
@@ -756,6 +760,7 @@ public final class LegacyAssets {
         all.add(LegacyAsset.of("textures/entity/eldritch_guardian.png")
                 .four("textures/models/eldritch_guardian.png").forModel(ELDRITCH_GUARDIAN));
         all.add(item("eldritch_eye", "eldritch_object"));
+        all.add(item("obelisk_placer", "ob_placer"));
         all.add(LegacyAsset.of("textures/entity/eldritch_crab.png").four("textures/models/crab.png")
                 .forModel(ELDRITCH_CRAB));
         all.add(LegacyAsset.of("textures/entity/eldritch_crab_overlay.png").four("textures/models/craboverlay.png")

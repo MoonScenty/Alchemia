@@ -164,8 +164,6 @@ public final class Swapping {
         BlockState now = swap.laying().defaultBlockState();
         level.setBlockAndUpdate(at, now);
         swap.laying().setPlacedBy(level, at, now, caster, new ItemStack(swap.laying()));
-        level.playSound(null, at, ModSounds.POOF.get(), SoundSource.BLOCKS, 0.4F,
-                1.0F + (float) level.random.nextGaussian() * 0.05F);
 
         if (swap.spreads() > 0) {
             for (BlockPos next : BlockPos.betweenClosed(at.offset(-1, -1, -1), at.offset(1, 1, 1))) {

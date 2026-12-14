@@ -784,9 +784,9 @@ public final class MazeBuilder {
         connections(cx, cz, y, 3, true);
         set(new BlockPos(x + 8, y + 2, z + 8), ModBlocks.ELDRITCH_CAP.get().defaultBlockState());
         // the tablet floats over the cap and never despawns
-        net.minecraft.world.entity.item.ItemEntity tablet = new net.minecraft.world.entity.item.ItemEntity(
-                level.getLevel(), x + 8.5, y + 3.5, z + 8.5, new ItemStack(ModItems.RUNED_TABLET.get()), 0.0, 0.0, 0.0);
-        tablet.setUnlimitedLifetime();
+        var tablet = me.moonscenty.alchemia.entity.PermanentItem.at(level.getLevel(), x + 8.5, y + 3.5, z + 8.5,
+                new ItemStack(ModItems.RUNED_TABLET.get()));
+        tablet.setDeltaMovement(0.0, 0.0, 0.0);
         level.addFreshEntity(tablet);
         int count = 2 + byDifficulty();
         for (int i = 0; i < count; i++) {

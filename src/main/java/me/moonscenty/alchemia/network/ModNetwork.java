@@ -44,6 +44,8 @@ public class ModNetwork {
                         me.moonscenty.alchemia.item.Hover.toggle(player);
                     }
                 }));
+        registrar.playToClient(RunicCharge.TYPE, RunicCharge.STREAM_CODEC, (payload, context) -> context.enqueueWork(
+                () -> me.moonscenty.alchemia.client.RunicShieldBar.set(payload.charge(), payload.most())));
         registrar.playToClient(ShieldRunes.TYPE, ShieldRunes.STREAM_CODEC, (payload, context) -> context.enqueueWork(
                 () -> me.moonscenty.alchemia.client.ShieldRunesRenderer.flare(payload.shielded(), payload.from())));
         registrar.playToClient(BlockSparkle.TYPE, BlockSparkle.STREAM_CODEC, (payload, context) -> context.enqueueWork(

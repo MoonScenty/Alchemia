@@ -63,7 +63,10 @@ public class ModItems {
             () -> new ResearchNoteItem(new Item.Properties().rarity(Rarity.RARE)));
 
     public static final DeferredItem<Item> THAUMONOMICON = ITEMS.register("thaumonomicon",
-            () -> new ThaumonomiconItem(new Item.Properties().stacksTo(1).rarity(Rarity.UNCOMMON)));
+            () -> new ThaumonomiconItem(new Item.Properties().stacksTo(1).rarity(Rarity.UNCOMMON), false));
+    // original ItemThaumonomicon 42
+    public static final DeferredItem<Item> THAUMONOMICON_CHEAT = ITEMS.register("thaumonomicon_cheat",
+            () -> new ThaumonomiconItem(new Item.Properties().stacksTo(1).rarity(Rarity.EPIC), true));
 
     public static final DeferredItem<Item> WAND = ITEMS.register("wand",
             () -> new WandItem(new Item.Properties().rarity(Rarity.UNCOMMON)));
@@ -301,7 +304,10 @@ public class ModItems {
     }
 
     public static final DeferredItem<Item> ELDRITCH_EYE = ITEMS.register("eldritch_eye",
-            () -> new Item(new Item.Properties().rarity(net.minecraft.world.item.Rarity.UNCOMMON)));
+            () -> new Item(new Item.Properties().stacksTo(1).rarity(net.minecraft.world.item.Rarity.UNCOMMON)));
+    public static final DeferredItem<me.moonscenty.alchemia.item.ObeliskPlacerItem> OBELISK_PLACER = ITEMS.register(
+            "obelisk_placer", () -> new me.moonscenty.alchemia.item.ObeliskPlacerItem(new Item.Properties().stacksTo(1)
+                    .rarity(net.minecraft.world.item.Rarity.UNCOMMON)));
     public static final DeferredItem<net.neoforged.neoforge.common.DeferredSpawnEggItem> ELDRITCH_GUARDIAN_SPAWN_EGG =
             ITEMS.register("eldritch_guardian_spawn_egg", () -> new net.neoforged.neoforge.common.DeferredSpawnEggItem(
                     ModEntities.ELDRITCH_GUARDIAN, 0x808080, 0x000000, new Item.Properties()));

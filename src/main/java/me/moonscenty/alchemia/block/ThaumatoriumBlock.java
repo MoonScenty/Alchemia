@@ -152,10 +152,6 @@ public class ThaumatoriumBlock extends BaseEntityBlock {
         level.setBlock(base, made, Block.UPDATE_CLIENTS);
         level.setBlock(base.above(), made.setValue(TOP, true), Block.UPDATE_ALL);
         level.playSound(null, base, ModSounds.WAND.get(), SoundSource.BLOCKS, 1.0F, 1.0F);
-        for (BlockPos puff : new BlockPos[] {base, base.above()}) {
-            level.playSound(null, puff, ModSounds.POOF.get(), SoundSource.BLOCKS, 0.4F,
-                    1.0F + (float) level.random.nextGaussian() * 0.05F);
-        }
         return true;
     }
 

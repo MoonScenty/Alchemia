@@ -1,6 +1,15 @@
 {
   "parent": "minecraft:item/generated",
+  "overrides": [
+    {
+      "model": "alchemia:item/research_notes_complete",
+      "predicate": {
+        "alchemia:complete": 1.0
+      }
+    }
+  ],
   "textures": {
-    "layer0": "alchemia:item/research_notes"
+    "layer0": "alchemia:item/research_notes",
+    "layer1": "alchemia:item/research_notes_overlay"
   }
 }

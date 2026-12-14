@@ -1,15 +1,12 @@
 package me.moonscenty.alchemia.item;
 
-import java.util.List;
 import java.util.Map;
 import java.util.Optional;
 
 import me.moonscenty.alchemia.aspect.Aspect;
 import me.moonscenty.alchemia.essentia.EssentiaHolder;
 import me.moonscenty.alchemia.registry.ModDataComponents;
-import net.minecraft.ChatFormatting;
 import net.minecraft.core.Holder;
-import net.minecraft.network.chat.Component;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.InteractionHand;
@@ -17,7 +14,6 @@ import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.TooltipFlag;
 import net.minecraft.world.item.context.UseOnContext;
 import net.minecraft.world.level.Level;
 
@@ -55,11 +51,19 @@ public class PhialItem extends Item implements me.moonscenty.alchemia.aspect.Con
     public InteractionResult useOn(UseOnContext context) {
         Level level = context.getLevel();
         Player player = context.getPlayer();
-        if (player == null || !(level.getBlockEntity(context.getClickedPos()) instanceof EssentiaHolder vessel)) {
+        // original ItemEssence: filled from an alembic or a jar, poured only into a jar with room
+        var there = level.getBlockEntity(context.getClickedPos());
+        if (player == null || !(there instanceof me.moonscenty.alchemia.block.entity.JarBlockEntity
+                || there instanceof me.moonscenty.alchemia.block.entity.AlembicBlockEntity)) {
             return InteractionResult.PASS;
         }
+        EssentiaHolder vessel = (EssentiaHolder) there;
         ItemStack held = context.getItemInHand();
         Optional<Holder<Aspect>> carrying = inside(held);
+        if (carrying.isPresent() && !(there instanceof me.moonscenty.alchemia.block.entity.JarBlockEntity jar
+                && jar.amount() <= me.moonscenty.alchemia.block.entity.JarBlockEntity.CAPACITY - DRAUGHT)) {
+            return InteractionResult.PASS;
+        }
 
         if (level.isClientSide) {
             // client-side guess so the arm swings; the server decides
@@ -121,18 +125,4 @@ public class PhialItem extends Item implements me.moonscenty.alchemia.aspect.Con
         }
     }
 
-    @Override
-    public Component getName(ItemStack stack) {
-        return inside(stack)
-                .map(aspect -> (Component) Component.translatable(getDescriptionId() + ".filled",
-                        aspect.value().displayName()))
-                .orElseGet(() -> super.getName(stack));
-    }
-
-    @Override
-    public void appendHoverText(ItemStack stack, TooltipContext context, List<Component> lines, TooltipFlag flag) {
-        inside(stack).ifPresent(aspect -> lines.add(Component
-                .translatable("item.alchemia.phial.holding", aspect.value().displayName(), DRAUGHT)
-                .withStyle(ChatFormatting.GRAY)));
-    }
 }

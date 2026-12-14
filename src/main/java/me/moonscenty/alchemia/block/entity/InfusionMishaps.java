@@ -6,7 +6,6 @@ import me.moonscenty.alchemia.network.BlockArc;
 import me.moonscenty.alchemia.player.WarpData;
 import me.moonscenty.alchemia.player.WarpHandler;
 import me.moonscenty.alchemia.player.effect.ModEffects;
-import me.moonscenty.alchemia.registry.ModSounds;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvents;
@@ -97,8 +96,6 @@ public final class InfusionMishaps {
                 level.explode(null, at.getX() + 0.5, at.getY() + 0.5, at.getZ() + 0.5, 1.0F,
                         Level.ExplosionInteraction.NONE);
             }
-            level.playSound(null, at, ModSounds.POOF.get(), SoundSource.BLOCKS, 0.4F,
-                    1.0F + (float) level.random.nextGaussian() * 0.05F);
             return;
         }
     }

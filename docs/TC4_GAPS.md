@@ -61,7 +61,7 @@ TC4(1.7.10-4.2.3.5) 원본 코드와 우리 코드를 일곱 갈래로 나눠 �
 
 ~~12. **연금 장치**: Alchemical Furnace를 TC4대로(이름·id, 녹이기 100%, Alembic 간격·5칸, 네 옆면 그림·불꽃), Crucible(Nitor 열원, Bellows 가속, TC4에 없는 손 넣기·양동이·비 걷기, 상 없는 것 튕겨 내기), Arcane Alembic(안내 말·두드림, 막힌 면·지팡이 돌리기, 라벨 드롭), Essentia Mirror(내주기만, 불안정 없음, Reservoir·Mirror도 찾기), Warded Jar 액체 높이·라벨, Essentia Tube `pipe_*` 그림, Infernal Furnace Nozzle, Liquid Death 유한 유체.~~ (2026-12-15 끝)
 ~~13. **주입·마법 장치**: Runic Matrix·Infusion Pillar(값 25, 모서리 돌, 남는 기둥과 짝 부수기, 주입 중 폭발, 뒤틀림 사고 1~5, candles 태그), Ethereal Bloom TC4 동작, Node in a Jar 애니메이션·몸체, Lamp of Growth 대상 처리·입자, Brain in a Jar 경험치 쏟기, Arcane Bore Base 여섯 면, Arcane Spa 아랫면, Research Table 리본 색, Arcane Worktable 소리, 완드 조립 때 마개·막대 연구 확인.~~ (2026-12-15 끝)
-14. **아이템·엔티티 동작**: Wand 툴팁, Research Notes 툴팁, Phial·Ethereal Essence·Crystallized Essence 이름·툴팁, Eldritch Eye, Boots of the Traveller, Excavation Enlarge 비용, Primal 구슬 흔들림, Frost Shard, Orb of Primal Energy, Following Item 벽 뚫기, Magic Item·PermanentItem, Runic Shielding 충전·HUD, Runed Stone 아이템·상, Thaumonomicon Cheat Sheet, Eldritch Obelisk Placer, Thaumometer 끊기·`cameraticks`. 우리만 있는 `scan`·`poof` 소리와 ScanHintOverlay는 걷어낼지 먼저 묻는다.
+~~14. **아이템·엔티티 동작**: Wand 툴팁, Research Notes 툴팁, Phial·Ethereal Essence·Crystallized Essence 이름·툴팁, Eldritch Eye, Boots of the Traveller, Excavation Enlarge 비용, Primal 구슬 흔들림, Frost Shard, Orb of Primal Energy, Following Item 벽 뚫기, Magic Item·PermanentItem, Runic Shielding 충전·HUD, Runed Stone 아이템·상, Thaumonomicon Cheat Sheet, Eldritch Obelisk Placer, Thaumometer 끊기·`cameraticks`. 우리만 있는 `scan`·`poof` 소리와 ScanHintOverlay는 걷어낼지 먼저 묻는다.~~ (2026-12-15 끝)
 15. **월드 생성**: Mound, Eldritch Ring과 미로 연동, Key Room 수호자, Big Magic Tree 잎, Silverwood 묘목 나무·둘레 Vishroom, End 노드, Eldritch 바이옴 사전 갈래, Hilltop Stones·Totem·Wizard Tower·Banker Home 배치 제약, 월드 생성 설정. 우리만 있는 Passage Room은 걷어낼지 먼저 묻는다.
 16. **체계·설정**: 상 값(Charged Creeper, 플레이어 스캔, 재료 유도의 보너스), 제작 뒤틀림(Primal Staff 막대 태그, Thaumatorium), 명령어 구조, Config 옵션.
 17. **그림과 효과**: Focal Manipulator 작업 입자, Paving Stone of Warding 룬 입자, Empty Space 터널 면, Eldritch Obelisk Outer Lands 그림, Ancient Locking Mechanism 반짝이, Eldritch Nothing 16겹 렌더, Alumentum·Ember·Explosive Fireball·Pech Blast·Primal Arrow 그림, Tainted Crust 착지 효과·수명, Magical Forest 꽃·풀·Eerie 잎 색, 효과 색 여섯·셰이더 둘, 연구 글 속 그림(`<IMG>`), Nitor 아이템 그림.
@@ -424,7 +424,7 @@ Advanced Alchemical Furnace(+nozzle), Alchemical Centrifuge, Essentia Reservoir,
 - 문을 지울 때 TC4는 `PacketFXBlockSparkle`(0x400040)이다(:110-124). 우리는 바닐라 보라 Dust다(BossRooms.java:83-89). 서판 끼우기·5틱 pump·100틱 뒤 ice와 보스 고르기는 같다.
 - 크기 작음 — 문서 기록 없음.
 
-~~**Runed Stone**(TileEldritchTrap, blockEldritch 10)~~ — 고침(2026-12-14): 블록 추가(`runed_stone`, 아이템 없음): 경도 15·저항 30, 빛 0, 스폰 불가, 드롭 없음, 경험치 1~4. 블록 엔티티가 20틱 뒤부터 10~34틱마다 3칸 안 가장 가까운 플레이어(관전자 제외)에게 마법 피해 2, 반반으로 일시 뒤틀림 1~2, 블록에서 눈까지 번개(Node Zap 패킷을 두 점 사이로 넓힘). 둘레 빈칸에 TC4 `particles.png` 6행 룬 입자를 면에 붙여 띄운다. 그림 `es_5~8`을 면마다 고른다. 미로 장식의 1/24과 함정 통로(11)의 벽 1/3에 놓인다. 남은 것: TC4는 메타 10의 ItemBlock이 있어 스캔·상이 있었는데(공허 8·엘드리치 8·감각 4) 우리는 아이템이 없어 상도 없다. 섬세한 손길로 캐면 1.21 규칙대로 경험치가 없다. 옛 설명(아래 줄까지): 없음
+~~**Runed Stone**(TileEldritchTrap, blockEldritch 10)~~ — 고침(2026-12-14): 블록 추가(`runed_stone`, 아이템 없음): 경도 15·저항 30, 빛 0, 스폰 불가, 드롭 없음, 경험치 1~4. 블록 엔티티가 20틱 뒤부터 10~34틱마다 3칸 안 가장 가까운 플레이어(관전자 제외)에게 마법 피해 2, 반반으로 일시 뒤틀림 1~2, 블록에서 눈까지 번개(Node Zap 패킷을 두 점 사이로 넓힘). 둘레 빈칸에 TC4 `particles.png` 6행 룬 입자를 면에 붙여 띄운다. 그림 `es_5~8`을 면마다 고른다. 미로 장식의 1/24과 함정 통로(11)의 벽 1/3에 놓인다. 고침(2026-12-15): 아이템을 붙이고(크리에이티브 목록에서는 숨김) 상 공허 8·엘드리치 8·감각 4를 준다. 남은 것: 섬세한 손길로 캐면 1.21 규칙대로 경험치가 없다. 옛 설명(아래 줄까지): 없음
 - TC4는 20틱 뒤부터 10~34틱마다 3칸 안 가장 가까운 플레이어에게 마법 피해 2를 준다. 반반 확률로 일시 뒤틀림 1~2를 더하고, `PacketFXBlockZap`을 낸다(TileEldritchTrap.java:15-49). 블록 둘레에 `blockRunes` 입자를 낸다(BlockEldritch.java:301-318).
 - 우리에게는 블록이 없고, 미로 장식 칸은 벽으로 둔다.
 - 크기 중간 — 문서 기록 있음(1547).
@@ -462,7 +462,7 @@ Alumentum, Thaumium Ingot, Quicksilver, Magic Tallow, Amber, Enchanted Fabric, V
 
 ~~**Sceptre 조립 값** (`ArcaneSceptreRecipe`) — 동작 다름 — TC4는 마개×막대×1.5이다(`common/lib/crafting/ArcaneSceptreRecipe.java:63`). 우리는 ×10이다(`crafting/ArcaneSceptreRecipe.java:33,53`). 용량 1.5배와 −10%는 같다. — 크기 중간 — 문서 기록 없음.~~ 고침(2026-12-14).
 
-**Wand 툴팁** — 동작 다름 — TC4는 금색 "Capacity: N" 줄을 둔다. 그 아래에 상별 양을 `a | b | …`로 잇고 평균 소모율(%)을 붙이며, Shift를 누르면 상마다 소모율과 포커스 1회 값을 보인다. 포커스 이름은 굵은 초록이다(`ItemWandCasting.java:134-205`). 우리는 "상 have/room" 줄과 마개 할인 줄만 보이고 Shift 정보가 없다(`item/WandItem.java` `appendHoverText`). — 크기 작음 — 문서 기록 없음.
+~~**Wand 툴팁**~~ — 고침(2026-12-15): 금색 Capacity 줄과 평균 비스 값(%), 상별 양 `a | b | …`(원시 색), Shift면 상마다 값·비율·포커스 1회 값, 굵은 기울임 초록 포커스 이름과 Shift 때 강화 목록(`client/ItemTooltips.java` `wand`). 옛 설명: 동작 다름 — TC4는 금색 "Capacity: N" 줄을 둔다. 그 아래에 상별 양을 `a | b | …`로 잇고 평균 소모율(%)을 붙이며, Shift를 누르면 상마다 소모율과 포커스 1회 값을 보인다. 포커스 이름은 굵은 초록이다(`ItemWandCasting.java:134-205`). 우리는 "상 have/room" 줄과 마개 할인 줄만 보이고 Shift 정보가 없다(`item/WandItem.java` `appendHoverText`). — 크기 작음 — 문서 기록 없음.
 
 ~~**Primal Staff Core** (`itemWandRod` 메타 100, `STAFF_ROD_PRIMAL`) — 동작 다름 — TC4의 만드는 값은 32이고 희귀도는 일반이다(`ConfigItems.java:309`). 우리는 만드는 값이 28이고(`registry/ModWandParts.java:59-60`) 아이템 희귀도가 UNCOMMON이다(`registry/ModItems.java:359`). 만드는 값은 완드 상 값(`aspect/AspectBonuses.java:126`)과 셉터 값에 들어간다. — 크기 작음 — 문서 기록 없음(문서 1509줄은 "원초 32"로 적어 코드와 어긋남).~~ 고침(2026-12-14).
 
@@ -472,9 +472,9 @@ Alumentum, Thaumium Ingot, Quicksilver, Magic Tallow, Amber, Enchanted Fabric, V
 
 ~~**포커스 비스 값 전부** (`ItemFocusFire/Frost/Shock/Excavation/Hellbat/Pech/PortableHole/Primal/Trade/Warding`) — 동작 다름 — TC4 값은 센티비스이다. Fire 0.1, Frost 0.05/0.02/0.02, Shock 0.25, Excavation 0.15(부순 블록마다), Hellbat 2/1/1, Pech 0.1×3, Portable Hole 엔트로피·공기 0.1(흙 없음), Primal 상마다 0.5~2.5, Trade 0.05×3, Warding 0.25/0.25/0.1이다(각 `foci/ItemFocus*.java` `cost` 필드). 우리는 정수 비스로 Fire 2, Frost 2/1/2, Shock 8, Excavation 1, Hellbat 10/5/5, Pech 2×3, Hole 엔트로피·공기·흙 25씩, Primal 10~18, Trade 1×3, Warding 1×3이다(`registry/ModItems.java:367-391`, `item/FocusItem.java` `primalCost`). 업그레이드 변종 값도 같은 비율로 크다(`wand/FocusUpgrades.java` fire/frost/shock/hellbat). 대개 10~200배 비싸고, Hole은 TC4에 없는 흙 값이 붙는다. 쿨다운과 업그레이드 표는 TC4와 같다. — 크기 큼 — 문서 기록 있음(Warding만, 1529줄). 나머지는 없음.~~ 고침(2026-12-14).
 
-**Wand Focus: Excavation의 Enlarge 추가 값** — TC4에 없음(우리만 있음) — TC4 `getVisCost`에는 Enlarge가 없다. 대신 Enlarge 단계만큼 이웃 블록을 더 부수며, 부술 때마다 기본값을 다시 받는다(`ItemFocusExcavation.java:70-98,196-204`). 우리는 기본값에 Enlarge 단계만큼 흙을 얹는다(`wand/FocusUpgrades.java:259`). — 크기 작음 — 문서 기록 없음.
+~~**Wand Focus: Excavation의 Enlarge 추가 값**~~ — 고침(2026-12-15): 다시 보니 이미 TC4와 같다: 값에 Enlarge를 얹지 않고, Enlarge 단계만큼 이웃을 더 부수며 부술 때마다 기본값을 받는다(`wand/spell/Excavation.java`). 옛 설명: TC4에 없음(우리만 있음) — TC4 `getVisCost`에는 Enlarge가 없다. 대신 Enlarge 단계만큼 이웃 블록을 더 부수며, 부술 때마다 기본값을 다시 받는다(`ItemFocusExcavation.java:70-98,196-204`). 우리는 기본값에 Enlarge 단계만큼 흙을 얹는다(`wand/FocusUpgrades.java:259`). — 크기 작음 — 문서 기록 없음.
 
-**Wand Focus: Primal 구슬 궤적** (`EntityPrimalOrb`) — 동작 다름 — TC4 보통 구슬은 20틱 뒤부터 무작위로 흔들리며 난다(`common/entities/projectile/EntityPrimalOrb.java:90-94`). 우리는 곧게 날고, Seeker만 꺾인다(`wand/spell/PrimalOrb.java:63` 주석). — 크기 작음 — 문서 기록 없음.
+~~**Wand Focus: Primal 구슬 궤적** (`EntityPrimalOrb`)~~ — 고침(2026-12-15): 속도 0.5, 중력 0.001, 20틱 뒤 보통 구슬은 흔들리고 Seeker는 16칸 안 가장 가까운 생물로 ±0.2씩 꺾인다(`wand/spell/PrimalOrb.java`). 옛 설명: 동작 다름 — TC4 보통 구슬은 20틱 뒤부터 무작위로 흔들리며 난다(`common/entities/projectile/EntityPrimalOrb.java:90-94`). 우리는 곧게 날고, Seeker만 꺾인다(`wand/spell/PrimalOrb.java:63` 주석). — 크기 작음 — 문서 기록 없음.
 
 ~~**Focus Pouch** (`ItemFocusPouchBauble`)~~ — 고침(2026-12-14): RARE, 툴팁 없음. 옛 설명: 동작 다름 — TC4 희귀도는 RARE이고 툴팁이 없다(`ItemFocusPouch.java:40-41`). 우리는 UNCOMMON이고 "holding n/18" 툴팁을 붙인다(`item/FocusPouchItem.java:27`). 18칸과 허리띠 칸은 같다. — 크기 작음 — 문서 기록 없음.
 
@@ -482,19 +482,19 @@ Alumentum, Thaumium Ingot, Quicksilver, Magic Tallow, Amber, Enchanted Fabric, V
 
 ~~**Thaumometer** (`ItemThaumometer`)~~ — 고침(2026-12-14): 25틱 중 남은 5틱, 곧 20틱에 스캔하고 UNCOMMON. 옛 설명: 동작 다름 — TC4는 사용 시간 25틱이고 남은 틱이 5 이하가 되면 스캔한다. 곧 20틱이 걸린다(`relics/ItemThaumometer.java:56,178`). 희귀도는 UNCOMMON이다. 우리는 30틱이 걸리고(`item/ThaumometerItem.java:18`) 희귀도가 없다(`registry/ModItems.java` THAUMOMETER). 모양은 TC4처럼 `scanner.obj`이다. — 크기 작음 — 문서 기록 없음.
 
-~~**Research Notes** (`ItemResearchNotes`)~~ — 고침(2026-12-14): 노트 RARE, 다 푼 노트 EPIC. 남은 것: 1개씩 쌓이기는 1.21 아이템 코덱이 최대보다 큰 묶음을 거부해 TC4식 복사(묶음 +1)가 깨지므로 64로 둔다. 툴팁(연구 이름·글·`tc.forbidden`)도 아직 "풀었음/안 풀었음"이다. 옛 설명: 동작 다름 — TC4는 1개씩 쌓이고, 희귀도는 노트 RARE, 발견(메타 64 이상) EPIC이다. 툴팁에는 연구 이름(금색), 연구 글(기울임), 뒤틀림 경고 "tc.forbidden"을 보인다(`ItemResearchNotes.java:40,104-125`). 우리는 64개까지 쌓이고(`registry/ModItems.java:62`) 희귀도가 없다. 툴팁도 "풀었음/안 풀었음"만 보인다(`item/ResearchNoteItem.java` `appendHoverText`). — 크기 작음 — 문서 기록 없음.
+~~**Research Notes** (`ItemResearchNotes`)~~ — 고침(2026-12-14): 노트 RARE, 다 푼 노트 EPIC. 고침(2026-12-15): 툴팁은 금색 연구 이름, 기울임 글, 뒤틀림이 있으면 굵은 보라 경고. 그림은 노트·발견 두 겹에 가장 많은 상 색을 칠한다. 남은 것: 1개씩 쌓이기는 1.21 아이템 코덱이 최대보다 큰 묶음을 거부해 TC4식 복사(묶음 +1)가 깨지므로 64로 둔다. 옛 설명: 동작 다름 — TC4는 1개씩 쌓이고, 희귀도는 노트 RARE, 발견(메타 64 이상) EPIC이다. 툴팁에는 연구 이름(금색), 연구 글(기울임), 뒤틀림 경고 "tc.forbidden"을 보인다(`ItemResearchNotes.java:40,104-125`). 우리는 64개까지 쌓이고(`registry/ModItems.java:62`) 희귀도가 없다. 툴팁도 "풀었음/안 풀었음"만 보인다(`item/ResearchNoteItem.java` `appendHoverText`). — 크기 작음 — 문서 기록 없음.
 
-**Thaumonomicon Cheat Sheet** (`ItemThaumonomicon` 메타 42, EPIC, 모든 연구 열기) — 없음 — 우리는 그 그림을 연구 탭 아이콘으로만 쓴다(`client/legacy/LegacyAssets.java:216`). — 크기 작음(크리에이티브 전용) — 문서 기록 없음.
+~~**Thaumonomicon Cheat Sheet** (`ItemThaumonomicon` 메타 42, EPIC, 모든 연구 열기)~~ — 고침(2026-12-15): `thaumonomicon_cheat` 아이템(EPIC, `thaumonomiconcheat` 그림). 설정 `allowCheatSheet`(기본 꺼짐)일 때만 크리에이티브 목록에 나오고, 읽으면 모든 연구와 못 찾은 상(각 50점)을 준다. 꺼져 있으면 보통 책처럼 형제 연구만 거둔다. 옛 설명: 없음 — 우리는 그 그림을 연구 탭 아이콘으로만 쓴다(`client/legacy/LegacyAssets.java:216`). — 크기 작음(크리에이티브 전용) — 문서 기록 없음.
 
 #### 엘드리치 물건 (`ItemEldritchObject`)
 
 ~~**Primordial Pearl** (메타 3)~~ — 고침(2026-12-14): 1개씩, EPIC, 우리 말로 쓴 툴팁 두 줄, 불에 타지 않는 성질을 뺐다. 옛 설명: 동작 다름 — TC4는 1개씩 쌓이고 EPIC이다. 툴팁 두 줄("The very fabric of magic…")이 있고 불에 타지 않는 성질은 없다(`ItemEldritchObject.java:32,49-53,73-76`). 우리는 64개, 희귀도 없음, 툴팁 없음, `fireResistant`이다(`registry/ModItems.java:215`). 노드에 쓰는 동작은 같다. — 크기 작음 — 문서 기록 없음.
 
-**Eldritch Eye** (메타 0) — 동작 다름 — TC4는 1개씩 쌓이고 UNCOMMON이며 툴팁 "It seems to be watching you."가 있다. 우리는 64개까지 쌓이고 툴팁이 없다(`registry/ModItems.java:292`, 일반 `Item`). — 크기 작음 — 문서 기록 없음.
+~~**Eldritch Eye** (메타 0)~~ — 고침(2026-12-15): 1개씩 쌓이고 UNCOMMON, 어두운 보라 툴팁 한 줄. 옛 설명: 동작 다름 — TC4는 1개씩 쌓이고 UNCOMMON이며 툴팁 "It seems to be watching you."가 있다. 우리는 64개까지 쌓이고 툴팁이 없다(`registry/ModItems.java:292`, 일반 `Item`). — 크기 작음 — 문서 기록 없음.
 
 ~~**Crimson Rites** (메타 1)~~ — 고침(2026-12-14): UNCOMMON. 옛 설명: 동작 다름 — TC4 희귀도는 기본 UNCOMMON이다(`ItemEldritchObject.java:51`). 우리는 RARE이다(`registry/ModItems.java:195-197`). 우클릭으로 CRIMSON을 여는 것과 툴팁 두 줄은 같다. — 크기 작음 — 문서 기록 없음.
 
-**Eldritch Obelisk Placer** (메타 4, 크리에이티브 전용, 오벨리스크 6칸 세움) — 없음 — 우리 ModItems에 없다. — 크기 작음 — 문서 기록 없음.
+~~**Eldritch Obelisk Placer** (메타 4, 크리에이티브 전용, 오벨리스크 6칸 세움)~~ — 고침(2026-12-15): `obelisk_placer` 아이템(UNCOMMON, `ob_placer` 그림, 크리에이티브 목록). 윗면에 쓰면 위 6칸이 비었을 때 제단과 오벨리스크를 세운다(`item/ObeliskPlacerItem.java`). 옛 설명: 없음 — 우리 ModItems에 없다. — 크기 작음 — 문서 기록 없음.
 
 #### 자원 그 밖
 
@@ -506,7 +506,7 @@ Alumentum, Thaumium Ingot, Quicksilver, Magic Tallow, Amber, Enchanted Fabric, V
 
 ~~**Bucket of Liquid Death / Bucket of Purifying Fluid**~~ — 고침(2026-12-14): 둘 다 일반. 옛 설명: 동작 다름 — TC4 희귀도는 일반이다. 우리는 둘 다 RARE이다(`registry/ModItems.java:229,322`). — 크기 작음 — 문서 기록 없음.
 
-**Glass Phial / Ethereal Essence / Crystallized Essence** — 동작 다름 — TC4는 이름이 그대로이고, 툴팁에 "상 x 8 / x2 / x1"을 보인다. 상이 없으면 색이 0.5초마다 돈다. 결정 정수는 상이 없으면 무작위 상을 받는다(`ItemEssence`·`ItemWispEssence`·`ItemCrystalEssence`). 우리는 이름에 상을 넣고("… of X") 툴팁을 "holding" 문장으로 바꿨다(`item/PhialItem.java`, `item/WispyEssenceItem.java`, `item/CrystallizedEssenceItem.java`). Phial은 TC4에서 Alembic과 보통·공허 단지에만 쓰이고, 우리는 모든 `EssentiaHolder`에 쓰인다. — 크기 작음 — 문서 기록 없음.
+~~**Glass Phial / Ethereal Essence / Crystallized Essence**~~ — 고침(2026-12-15): 이름은 그대로, 툴팁은 `상 x 8`/`상 x2`/`상 x1`, 상이 없으면 0.5초마다 색이 돌고, 결정 정수는 상이 없으면 무작위 상을 받는다. Phial은 단지와 Alembic에만 쓴다. 옛 설명: 동작 다름 — TC4는 이름이 그대로이고, 툴팁에 "상 x 8 / x2 / x1"을 보인다. 상이 없으면 색이 0.5초마다 돈다. 결정 정수는 상이 없으면 무작위 상을 받는다(`ItemEssence`·`ItemWispEssence`·`ItemCrystalEssence`). 우리는 이름에 상을 넣고("… of X") 툴팁을 "holding" 문장으로 바꿨다(`item/PhialItem.java`, `item/WispyEssenceItem.java`, `item/CrystallizedEssenceItem.java`). Phial은 TC4에서 Alembic과 보통·공허 단지에만 쓰이고, 우리는 모든 `EssentiaHolder`에 쓰인다. — 크기 작음 — 문서 기록 없음.
 
 ~~**Sinister Lodestone** (`ItemCompassStone`)~~ — 고침(2026-12-14): 클라이언트가 최근 10초 안에 들은 Sinister 노드를 가리킨다. 노드는 50틱마다 제 위치를 알린다(`aura/node/NodeBehaviour.java`), 시야 0.66·256칸. 차원문 쪽 연결은 걷어냈고 연구 글도 고쳤다. 옛 설명: 동작 다름 — TC4는 클라이언트가 최근 10초 안에 본 **Sinister(DARK) 노드**를 가리키고, 그 노드는 50틱마다 제 위치를 알린다(`common/tiles/TileNode.java:126`, `ItemCompassStone.java:21-44`, 시야 0.66·256칸). 우리는 **엘드리치 차원문**을 가리킨다(`item/SinisterStoneItem.java`, `block/eldritch/EldritchPortalBlockEntity.java:26`). — 크기 중간 — 문서 기록 없음.
 
@@ -538,9 +538,9 @@ Alumentum, Thaumium Ingot, Quicksilver, Magic Tallow, Amber, Enchanted Fabric, V
 
 ~~**Apprentice's Ring 여섯** (`ItemBaubleBlanks` 3~8) — TC5 대체물 — TC4는 그 원시에 1% 할인이고 희귀도는 일반이다(`ItemBaubleBlanks.java` `getVisDiscount` = 1, 툴팁 "…: 1%"). 우리는 5%이고 UNCOMMON이다(`item/bauble/ApprenticeRingItem.java:13`, `registry/ModItems.java` `registerApprenticeRings`). — 크기 중간 — 문서 기록 있음(986줄에 "5% 할인"이 TC5 값으로 적혀 있음).~~ 고침(2026-12-14).
 
-**Runic Shielding(룬 보호막 전체)** (`EventHandlerRunic`) — 동작 다름 — TC4는 제 충전 수치(`runicCharge`)를 따로 두고 HUD 막대로 보인다(`PacketRunicCharge`, `EventHandlerRunic.java:208-266`). 우리는 바닐라 흡수 체력(노란 하트)으로 구현했다(`item/bauble/RunicShield.java:99`). 값, 쿨다운 400/400/1200틱, 공기·흙 각 0.5는 같다. — 크기 중간 — 문서 기록 있음(987·995줄).
+~~**Runic Shielding(룬 보호막 전체)** (`EventHandlerRunic`)~~ — 고침(2026-12-15): 흡수 체력 대신 제 충전값을 두고 `network/RunicCharge`로 보낸다. 핫바 위 HUD 막대(`client/RunicShieldBar.java`, particles.png 칸 그대로). 익사·시듦·공허·굶주림은 막지 않고, 0이 되면 Kinetic·Healing·Emergency가 터지며 깨진 뒤 80틱 기다린다. 몹(Warded 챔피언·엘드리치)은 그대로 흡수 체력이다. 옛 설명: 동작 다름 — TC4는 제 충전 수치(`runicCharge`)를 따로 두고 HUD 막대로 보인다(`PacketRunicCharge`, `EventHandlerRunic.java:208-266`). 우리는 바닐라 흡수 체력(노란 하트)으로 구현했다(`item/bauble/RunicShield.java:99`). 값, 쿨다운 400/400/1200틱, 공기·흙 각 0.5는 같다. — 크기 중간 — 문서 기록 있음(987·995줄).
 
-**Boots of the Traveller** (`ItemBootsTraveller`) — 동작 다름 — TC4는 앞으로 걷고 웅크리지 않을 때만 발걸음을 1.0으로 올린다. 공중 조작은 하네스로 떠 있으면 0.03, 아니면 0.05이다(`ItemBootsTraveller.java:50-71`). 우리는 신고 있으면 늘 +0.4(곧 1.0)이고 공중은 늘 0.05이다(`item/TravellerBootsItem.java:16`, `item/TravellerBootsEvents.java`). — 크기 작음 — 문서 기록 없음.
+~~**Boots of the Traveller** (`ItemBootsTraveller`)~~ — 고침(2026-12-15): 앞으로 걷고 웅크리지 않을 때만 일시 STEP_HEIGHT +0.4(`alchemia:traveller_stride`), 웅크리거나 벗으면 뺀다. 공중 조작은 하네스로 떠 있으면 0.03, 아니면 0.05. 옛 설명: 동작 다름 — TC4는 앞으로 걷고 웅크리지 않을 때만 발걸음을 1.0으로 올린다. 공중 조작은 하네스로 떠 있으면 0.03, 아니면 0.05이다(`ItemBootsTraveller.java:50-71`). 우리는 신고 있으면 늘 +0.4(곧 1.0)이고 공중은 늘 0.05이다(`item/TravellerBootsItem.java:16`, `item/TravellerBootsEvents.java`). — 크기 작음 — 문서 기록 없음.
 
 #### 없는 체계
 
@@ -685,7 +685,7 @@ Alumentum, Thaumium Ingot, Quicksilver, Magic Tallow, Amber, Enchanted Fabric, V
 
 **Explosive Fireball**(EntityExplosiveOrb) — 상태 [그림 다름] — 우리 `fire_orb`(wand/spell/FireOrb)가 이것이다. 세기 1+효력×0.4, 직격 ×1.5, 블록을 부수지 않는 폭발, Alchemist's Fire면 불, 중력 0.01, 500틱은 같다. 다른 점은 셋이다. 첫째, 이름: 레지스트리 이름은 `fire_orb`이고 lang 이름이 없다(TC4 "ExplosiveOrb" = Explosive Fireball). 둘째, 크기: 우리 0.5(ModEntities.java:88), TC4는 `EntityThrowable` 기본값 0.25. 셋째, 그림: TC4 `RenderExplosiveOrb`는 `particles2.png` 4프레임 빌보드에 `drawGenericParticles` 151번 연기를 쓰고, 우리는 그림 없이 FLAME만 낸다. 맞으면 튕겨 나는 TC4 `attackEntityFrom`(EntityExplosiveOrb.java:83)은 `canBeCollidedWith`가 false라 사실상 죽은 코드다. — 크기 [작음] — 문서 기록 [있음](541줄 그림 없음; 이름·크기는 없음)
 
-**Frost Shard**(EntityFrostShard) — 상태 [동작 다름] — 다른 점은 넷이다.
+~~**Frost Shard**(EntityFrostShard)~~ — 고침(2026-12-15): 몸에 맞으면 ×0.66, 수명 제한 없음(튕김으로만 사라짐), 히트박스 0.15+피해×0.15, 산탄 조각은 맞힌 뒤 무적 시간 0. 그림·파티클·lang 이름은 17번 묶음에 남음. 옛 설명: 상태 [동작 다름] — 다른 점은 넷이다.
 - 몸에 맞고 튀는 속도: TC4 ×0.66 뒤 ×bounce(EntityFrostShard.java:70-72), 우리 ×0.15(FrostShard.java:34).
 - 수명: 우리만 100틱에 사라진다(FrostShard.java:29). TC4는 튕김 횟수로만 사라진다.
 - 히트박스: TC4는 피해에 따라 `0.15+피해×0.15`로 자란다(242줄). 우리는 0.25로 고정이다.
@@ -695,26 +695,26 @@ Alumentum, Thaumium Ingot, Quicksilver, Magic Tallow, Amber, Enchanted Fabric, V
 
 ~~**Shocking Orb**(EntityShockOrb)~~ — 고침(2026-12-14): 맞으면 `burst(3.0)`, 보이는 엔티티 모두 때림, 크기 0.25. 그림(`particles.png` 6프레임)과 lang 이름만 남음. 옛 설명: 상태 [그림 다름] — 범위 4+확대×2, 피해 5+효력×1.33(정수), 중력 0.05, 500틱, 둘레 20번 전격 블록 깔기, `shock` 소리는 같다. TC4 `RenderElectricOrb`는 `particles.png` 맨 아래 줄 6프레임에 크기 맥동이 있고 맞으면 `burst(3.0)`을 낸다. 우리는 그림 없이 ELECTRIC_SPARK만 쓴다(ShockOrb.java:49,66). 더 작은 차이: TC4는 모든 엔티티(아이템 등)를 때리지만 우리는 LivingEntity만 때린다(ShockOrb.java:60 ↔ EntityShockOrb.java:33). 크기는 우리 0.5, TC4 0.25. lang 이름이 없다. — 크기 [작음] — 문서 기록 [있음](541줄, TC5 대조 때)
 
-**Orb of Primal Energy**(EntityPrimalOrb) — 상태 [동작 다름] — 이동, 잘못될 때, 그림이 모두 다르다.
+~~**Orb of Primal Energy**(EntityPrimalOrb)~~ — 고침(2026-12-15): 이동(위 Primal 구슬 궤적)과 잘못될 때(반반으로 최대 10기둥 오염 폭발 또는 무작위 노드)는 TC4대로. 그림과 크기·lang 이름은 17번 묶음에 남음. 옛 설명: 상태 [동작 다름] — 이동, 잘못될 때, 그림이 모두 다르다.
 - 이동: TC4는 속도 0.5에 중력 0.001이다(EntityPrimalOrb.java:47-51). 20틱 뒤 보통 구슬은 무작위로 흔들리고(92-94줄), Seeker는 ±0.2로 속도를 잘라 조향한다(123-125줄). 우리는 속도 1.5, 중력 0이다(Thrown.java:17, PrimalOrb.java:59). 보통 구슬은 곧게 날고, Seeker는 0틱부터 자르지 않고 조향한다(PrimalOrb.java:71).
 - 잘못될 때: TC4는 반반으로 오염 폭발(최대 10기둥의 바이옴을 오염 땅으로 바꾸고 표면에 섬유, 184-197줄) 또는 무작위 노드 생성(174줄)이다. 우리는 ±6 안에 섬유만 15번 깐다(PrimalOrb.java:100-113). 바이옴 변경과 노드 생성이 없다.
 - 그림: TC4 `RenderPrimalOrb`는 상 색 광선 12줄과 `particles.png` 빌보드, `wispFX4` 6개다. 우리는 그림 없이 WITCH 파티클만 낸다. 크기는 우리 0.5, TC4 0.25. lang 이름이 없다. — 크기 [중간] — 문서 기록 [있음](PrimalOrb.java:66 주석과 541줄; 노드·바이옴 갈래 누락은 없음)
 
-**Pech Blast**(EntityPechBlast, lang 이름 없음) — 상태 [그림 다름] — 피해 2+세기, 100+40×연장 틱, 셋 중 하나/Nightshade면 셋, 범위 2, 중력 0.025, 속도 1.5, 500틱은 같다. TC4는 `wispFX2`·sparkle 자취와 터질 때 `wispFX3` 27개를 내고 소리가 없다. 우리는 바닐라 WITCH 파티클과 TC4에 없는 `poof` 소리를 낸다(PechBlast.java:64,80-81). 렌더러는 양쪽 다 그리지 않는다. — 크기 [작음] — 문서 기록 [있음](535줄 "파티클 자취만")
+**Pech Blast**(EntityPechBlast, lang 이름 없음) — 상태 [그림 다름] — 피해 2+세기, 100+40×연장 틱, 셋 중 하나/Nightshade면 셋, 범위 2, 중력 0.025, 속도 1.5, 500틱은 같다. TC4는 `wispFX2`·sparkle 자취와 터질 때 `wispFX3` 27개를 내고 소리가 없다. 우리는 바닐라 WITCH 파티클을 낸다(TC4에 없던 소리는 2026-12-15에 뺐다). 렌더러는 양쪽 다 그리지 않는다. — 크기 [작음] — 문서 기록 [있음](535줄 "파티클 자취만")
 
 **Primal Arrow**(EntityPrimalArrow) — 상태 [그림 다름] — 피해 2.1(흙 ×1.5, 질서·엔트로피 ×0.8), 갈래별 효과(물 굼뜸 4, 질서 나약 4, 엔트로피 시듦, 불 +5초), 흙 넉백 +1, 땅에서 100틱, 크기 0.5는 같다.
 - 빛 색: TC4 `RenderPrimalArrow`는 `BlockCustomOreItem.colors`(조각 색)로 `wisp.png` 빛을 화살에 붙여 그린다. 우리는 상 색을 2틱짜리 파티클로 뿌린다(PrimalArrow.java:69-72, EldritchEffects.java:153). 불·물·흙·질서·엔트로피는 색이 다르다.
 - 화살대: TC4는 가산 합성이고, 땅에 박힌 동안 100틱에 걸쳐 흐려진다. 우리는 바닐라 `ArrowRenderer`다(PrimalArrowRenderer.java).
 - 발사(1.21 적응): TC4는 `ArrowLooseEvent`로 인벤토리 어디든 원시 화살이 있으면 어느 활이든 그것을 먼저 쏜다(EventHandlerEntity.java:604-640). 우리는 바닐라 화살 아이템 규칙을 따른다. — 크기 [작음] — 문서 기록 [없음]
 
-**Following Item**(EntityFollowingItem) — 상태 [동작 다름] — 끌려오는 식(age 20에서 줄어듦, 0.5 도착, 중력 0.04 상쇄, 폭발 면역)과 꼬리(sparkle/거품)는 같다. TC4는 쫓는 동안 `noClip = true`라 블록을 뚫고 온다(EntityFollowingItem.java:36). 우리 `FollowingItem`은 `noPhysics`를 켜지 않아 벽에 걸릴 수 있다. 렌더러는 양쪽 다 보통 아이템이다. — 크기 [작음] — 문서 기록 [없음]
+~~**Following Item**(EntityFollowingItem)~~ — 고침(2026-12-15): 다시 보니 같다: 1.7.10 EntityItem은 매 틱 noClip을 다시 계산하므로 TC4도 벽에 걸린다. 이제 `SpecialItem`을 이어받아 빛줄기를 그린다. 옛 설명: 상태 [동작 다름] — 끌려오는 식(age 20에서 줄어듦, 0.5 도착, 중력 0.04 상쇄, 폭발 면역)과 꼬리(sparkle/거품)는 같다. TC4는 쫓는 동안 `noClip = true`라 블록을 뚫고 온다(EntityFollowingItem.java:36). 우리 `FollowingItem`은 `noPhysics`를 켜지 않아 벽에 걸릴 수 있다. 렌더러는 양쪽 다 보통 아이템이다. — 크기 [작음] — 문서 기록 [없음]
 
-**Magic Item**(EntitySpecialItem) — 상태 [없음] — 우리는 이 엔티티 대신 바닐라 `ItemEntity`를 쓴다. TC4 SpecialItem은 위로 들려 중력을 상쇄해 떠 있고, 폭발에 다치지 않으며, `RenderSpecialItem`이 둘레에 빛줄기를 그린다. 쓰이는 곳마다 차이가 있다.
+~~**Magic Item**(EntitySpecialItem)~~ — 고침(2026-12-15): `entity/SpecialItem.java`(위로 들려 뜨고 폭발 면역)와 `client/SpecialItemRenderer.java`(빛줄기 10/5줄). Crucible 결과물, Thaumonomicon 만들기, 원시 진주(1개)에 쓴다. 옛 설명: 상태 [없음] — 우리는 이 엔티티 대신 바닐라 `ItemEntity`를 쓴다. TC4 SpecialItem은 위로 들려 중력을 상쇄해 떠 있고, 폭발에 다치지 않으며, `RenderSpecialItem`이 둘레에 빛줄기를 그린다. 쓰이는 곳마다 차이가 있다.
 - Crucible 결과물(TileCrucible.java:267): 우리는 떨어진다(CrucibleBlockEntity.java:256).
 - Thaumonomicon 만들기(WandManager.java:507): 우리는 떨어진다(WandItem.java:423).
 - 보스·Crimson Portal·Giant Taintacle의 Primordial Pearl(EntityUtils.java:260): 우리는 `setNoGravity`로 띄우지만 폭발에는 다치고 빛줄기가 없다. 수도 TC4는 1개인데 우리는 1~2개다(ThaumcraftBoss.java:297-305). — 크기 [중간] — 문서 기록 [있음](972줄 "원시 진주 1~2(떠 있는)"; TC5 값으로 적힘)
 
-**PermanentItem**(EntityPermanentItem) — 상태 [없음] — TC4는 열쇠 방 받침 위 Eldritch Object(메타 2)를 사라지지 않고 떠 있으며 폭발에 면역인 엔티티로 둔다(GenKeyRoom.java:96). 우리는 `ItemEntity.setUnlimitedLifetime()`만 쓴다(MazeBuilder.java:817-821). 그래서 중력이 있어 받침으로 떨어지고, 폭발에 사라질 수 있으며, 빛줄기가 없다. — 크기 [작음] — 문서 기록 [없음]
+~~**PermanentItem**(EntityPermanentItem)~~ — 고침(2026-12-15): `entity/PermanentItem.java`(SpecialItem + 사라지지 않음). 열쇠 방 받침의 Runed Tablet에 쓴다. 옛 설명: 상태 [없음] — TC4는 열쇠 방 받침 위 Eldritch Object(메타 2)를 사라지지 않고 떠 있으며 폭발에 면역인 엔티티로 둔다(GenKeyRoom.java:96). 우리는 `ItemEntity.setUnlimitedLifetime()`만 쓴다(MazeBuilder.java:817-821). 그래서 중력이 있어 받침으로 떨어지고, 폭발에 사라질 수 있으며, 빛줄기가 없다. — 크기 [작음] — 문서 기록 [없음]
 
 **SpecialItemGrate**(EntityItemGrate) — 상태 [1.21 적응] — TC4는 Grate가 내놓는 아이템을 이 엔티티로 띄워, 격자 안에서 밀려 나오지 않게 했다(EntityItemGrate.java, TileGrate.java:29). 우리는 엔티티 없이 같은 결과를 낸다. Grate 충돌 모양이 `ItemEntity`에게 비어 있고(ItemGrateBlock.java:58), 보통 `ItemEntity`를 −0.1로 떨군다(ItemGrateBlock.java:105). — 크기 [작음] — 문서 기록 [있음](1525줄 Item Grate)
 
@@ -1145,16 +1145,16 @@ TC4 연구 글에는 있는데 우리 코드에는 없는 동작이다. 글에�
     - 우리 `player/ThaumcraftCommand.java`: 자기 자신만 대상으로 하고 `aspects list/discover/points/forget`, `research list/grant/forget`, `warp get/check/<kind>`를 둔다. 별칭은 `thaumcraft`/`tc`이다.
     - 크기: 작음. 문서 기록: 확인 못 함.
 20. **소리 `golemironshoot`, `upgrade`** — 없음. golem 소리다. 크기: 작음. 문서 기록: 있음(golemancy 미해결).
-21. **소리 `scan`** — TC4에 없음(우리만 있음)
+21. ~~**소리 `scan`**~~ — 고침(2026-12-15): 지웠다. Thaumometer는 TC4처럼 2틱마다 `cameraticks`를 낸다. 옛 설명: TC4에 없음(우리만 있음)
     - 에셋 없이 Thaumometer 사용을 시작할 때 재생한다(`item/ThaumometerItem.java:38`).
     - TC4는 2틱마다 `cameraticks`를 낸다.
     - 크기: 작음. 문서 기록: 없음.
-22. **소리 `poof`** — TC4에 없음(우리만 있음). vanilla fizz를 재생한다. 크기: 작음. 문서 기록: 있음.
-23. **ScanHintOverlay** — TC4에 없음(우리만 있음)
+22. ~~**소리 `poof`**~~ — 고침(2026-12-15): 지웠다. TC4가 fizz를 내는 곳(주입 폭발 플럭스 기체 등)은 바닐라 소리를 바로 쓰고, TC4에 소리가 없는 곳(책장, Runic Matrix 깨우기·끝, Thaumatorium 만들기, Equal Trade, Pech Blast)은 소리를 뺐다. 옛 설명: TC4에 없음(우리만 있음). vanilla fizz를 재생한다. 크기: 작음. 문서 기록: 있음.
+23. ~~**ScanHintOverlay**~~ — 고침(2026-12-15): 지웠다. 대신 Thaumometer를 쓰는 동안 읽을 것이 남은 대상에 rune 입자를 띄운다(`client/ThaumometerRunes.java`). 옛 설명: TC4에 없음(우리만 있음)
     - 우리 `client/ScanHintOverlay.java`는 조준한 대상 아래에 "읽을 것 있음/없음" 문구와 진행 막대를 그린다.
     - TC4: 유효한 대상에 rune 입자만 띄운다.
     - 크기: 작음. 문서 기록: 없음.
-24. ~~**Thaumometer 시간과 소리** — 동작 다름~~ 고침(2026-12-14): 20틱에 스캔한다. 남은 것: 대상이 바뀌면 끊기는 것과 `cameraticks`.
+24. ~~**Thaumometer 시간과 소리** — 동작 다름~~ 고침(2026-12-14): 20틱에 스캔한다. 고침(2026-12-15): 시작할 때의 대상에서 눈을 떼면 그 사용은 끝나지 않고, 2틱마다 `cameraticks`를 낸다.
     - TC4: 사용 25, count ≤ 5에서 완료(약 20틱), 대상이 바뀌면 끊긴다.
     - 우리: `SCAN_TICKS = 30`(`item/ThaumometerItem.java:18`), 성공하면 `learn` 소리.
     - 크기: 작음. 문서 기록: 없음.

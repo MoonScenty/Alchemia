@@ -89,6 +89,7 @@ public class ModItemModelProvider extends ItemModelProvider {
         handheldItem(ModItems.CRIMSON_BLADE.get());
         basicItem(ModItems.CRIMSON_RITES.get());
         basicItem(ModItems.ELDRITCH_EYE.get());
+        basicItem(ModItems.OBELISK_PLACER.get());
         basicItem(ModItems.PRIMORDIAL_PEARL.get());
         basicItem(ModItems.LOOT_BAG_COMMON.get());
         basicItem(ModItems.LOOT_BAG_UNCOMMON.get());
@@ -157,8 +158,14 @@ public class ModItemModelProvider extends ItemModelProvider {
         basicItem(ModItems.ALUMENTUM.get());
         basicItem(ModItems.THAUMOMETER.get());
         basicItem(ModItems.SCRIBING_TOOLS.get());
-        basicItem(ModItems.RESEARCH_NOTES.get());
+        // original ItemResearchNotes: a tinted overlay; a finished note is a discovery
+        ModelFile discovery = withExistingParent("research_notes_complete", "item/generated")
+                .texture("layer0", modLoc("item/discovery")).texture("layer1", modLoc("item/discovery_overlay"));
+        withExistingParent("research_notes", "item/generated")
+                .texture("layer0", modLoc("item/research_notes")).texture("layer1", modLoc("item/research_notes_overlay"))
+                .override().predicate(Alchemia.id("complete"), 1).model(discovery).end();
         basicItem(ModItems.THAUMONOMICON.get());
+        basicItem(ModItems.THAUMONOMICON_CHEAT.get());
 
         ModBlocks.PLANTS.forEach(plant -> {
             String name = plant.getId().getPath();

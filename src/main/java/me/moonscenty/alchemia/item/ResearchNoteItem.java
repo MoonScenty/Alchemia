@@ -116,12 +116,44 @@ public class ResearchNoteItem extends Item {
             return;
         }
         ResearchNote note = noteOn(stack);
-        if (note == null) {
+        ResearchEntry entry = note == null || context.registries() == null ? null
+                : context.registries().lookup(me.moonscenty.alchemia.research.ModResearch.ENTRY_KEY)
+                        .flatMap(entries -> entries.get(net.minecraft.resources.ResourceKey.create(
+                                me.moonscenty.alchemia.research.ModResearch.ENTRY_KEY, note.research())))
+                        .map(net.minecraft.core.Holder::value).orElse(null);
+        if (entry == null) {
             return;
         }
-        lines.add(Component.translatable(note.complete()
-                ? "item.alchemia.research_notes.solved"
-                : "item.alchemia.research_notes.unsolved")
-                .withStyle(note.complete() ? ChatFormatting.GREEN : ChatFormatting.GRAY));
+        // original: name, text, and a warning for forbidden research
+        lines.add(ResearchEntry.displayName(note.research()).copy().withStyle(ChatFormatting.GOLD));
+        lines.add(ResearchEntry.description(note.research()).copy().withStyle(ChatFormatting.ITALIC));
+        if (entry.warp() > 0) {
+            lines.add(Component.translatable("research.alchemia.forbidden",
+                    Component.translatable("research.alchemia.forbidden." + Math.min(5, entry.warp())))
+                    .withStyle(ChatFormatting.BOLD, ChatFormatting.DARK_PURPLE));
+        }
     }
+
+    // original ResearchManager.createNote: the colour of the research's largest aspect
+    public static int colour(ResearchNote note, net.minecraft.core.RegistryAccess registries) {
+        int colour = PLAIN;
+        if (note == null) {
+            return colour;
+        }
+        ResearchEntry entry = registries.registryOrThrow(me.moonscenty.alchemia.research.ModResearch.ENTRY_KEY)
+                .get(note.research());
+        if (entry == null) {
+            return colour;
+        }
+        int highest = 0;
+        for (var aspect : entry.requirements().asMap().entrySet()) {
+            if (aspect.getValue() > highest) {
+                highest = aspect.getValue();
+                colour = aspect.getKey().value().color();
+            }
+        }
+        return colour;
+    }
+
+    public static final int PLAIN = 0x999999;
 }

@@ -3,6 +3,9 @@ package me.moonscenty.alchemia.item;
 import me.moonscenty.alchemia.Alchemia;
 import me.moonscenty.alchemia.registry.ModItems;
 import net.minecraft.world.entity.EquipmentSlot;
+import net.minecraft.world.entity.ai.attributes.AttributeModifier;
+import net.minecraft.world.entity.ai.attributes.Attributes;
+import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.bus.api.SubscribeEvent;
@@ -17,6 +20,8 @@ public final class TravellerBootsEvents {
     private static final float WADING = 4.0F;
     // air control; a falling player normally has a fifth of this
     private static final float IN_AIR = 0.05F;
+    private static final float HOVERING = 0.03F;
+    private static final net.minecraft.resources.ResourceLocation STRIDE = Alchemia.id("traveller_stride");
     // original's value
     public static final double JUMPS = 0.275;
     // share of fall distance forgotten per tick
@@ -42,7 +47,13 @@ public final class TravellerBootsEvents {
     }
 
     public static void walked(Player walker) {
-        if (!walker.getItemBySlot(EquipmentSlot.FEET).is(ModItems.TRAVELLER_BOOTS.get())) {
+        boolean shod = walker.getItemBySlot(EquipmentSlot.FEET).is(ModItems.TRAVELLER_BOOTS.get());
+        var step = walker.getAttribute(Attributes.STEP_HEIGHT);
+        // original: the long stride starts when walking forward and stays until sneaking or unshod
+        if (step != null && (!shod || walker.isShiftKeyDown())) {
+            step.removeModifier(STRIDE);
+        }
+        if (!shod) {
             return;
         }
 
@@ -53,10 +64,15 @@ public final class TravellerBootsEvents {
         if (walker.getAbilities().flying || walker.zza <= 0.0F) {
             return;
         }
+        if (step != null && !walker.isShiftKeyDown() && !step.hasModifier(STRIDE)) {
+            step.addTransientModifier(new AttributeModifier(STRIDE, TravellerBootsItem.STRIDES,
+                    AttributeModifier.Operation.ADD_VALUE));
+        }
         if (walker.onGround()) {
             walker.moveRelative(walker.isInWater() ? PUSHES / WADING : PUSHES, new Vec3(0.0, 0.0, 1.0));
         } else {
-            walker.setSpeed(IN_AIR);
+            ItemStack harness = Hover.worn(walker);
+            walker.setSpeed(!harness.isEmpty() && ThaumostaticHarnessItem.hovering(harness) ? HOVERING : IN_AIR);
         }
     }
 }

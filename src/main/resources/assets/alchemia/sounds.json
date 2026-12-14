@@ -196,10 +196,6 @@
       "alchemia:legacy/tool2"
     ]
   },
-  "scan": {
-    "subtitle": "subtitles.alchemia.golem.order",
-    "sounds": []
-  },
   "wand": {
     "subtitle": "subtitles.alchemia.made",
     "sounds": [
@@ -290,12 +286,6 @@
     "subtitle": "subtitles.alchemia.eldritch_guardian.death",
     "sounds": [
       "alchemia:legacy/egdeath"
-    ]
-  },
-  "poof": {
-    "subtitle": "subtitles.alchemia.poof",
-    "sounds": [
-      "minecraft:random/fizz"
     ]
   },
   "spill": {

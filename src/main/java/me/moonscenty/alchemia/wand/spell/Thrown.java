@@ -106,7 +106,11 @@ public final class Thrown {
         if (Casting.has(wand, FocusUpgrade.SEEKER)) {
             orb.seeking();
         }
-        return let(level, caster, orb, ModSounds.ICE.get(), 0.3F, 0.8F + level.random.nextFloat() * 0.1F);
+        orb.shootFromRotation(caster, caster.getXRot(), caster.getYRot(), 0.0F, PrimalOrb.FLIES, TRUE);
+        level.addFreshEntity(orb);
+        level.playSound(null, caster.getX(), caster.getY(), caster.getZ(), ModSounds.ICE.get(), SoundSource.PLAYERS,
+                0.3F, 0.8F + level.random.nextFloat() * 0.1F);
+        return true;
     }
 
     public static boolean pech(ServerLevel level, LivingEntity caster, ItemStack wand, HitResult aim, int heldFor) {

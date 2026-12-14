@@ -167,6 +167,7 @@ public abstract class ModLanguageProvider extends LanguageProvider {
         add("block.alchemia.shock", pick("Static Field", "정전기장"));
         add("entity.alchemia.angry_zombie", pick("Angry Zombie", "성난 좀비"));
         add("entity.alchemia.aura_node", pick("Aura Node", "오라 노드"));
+        add("entity.alchemia.special_item", pick("Magic Item", "마법 아이템"));
         add("entity.alchemia.cultist_cleric", pick("Crimson Cleric", "진홍 사제"));
         add("entity.alchemia.cultist_knight", pick("Crimson Knight", "진홍 기사"));
         add("entity.alchemia.cultist_leader", pick("Crimson Praetor", "진홍 집정관"));
@@ -225,6 +226,7 @@ public abstract class ModLanguageProvider extends LanguageProvider {
         add("item.alchemia.cultist_knight_spawn_egg", pick("Crimson Knight Spawn Egg", "진홍 기사 생성 알"));
         add("item.alchemia.eldritch_crab_spawn_egg", pick("Eldritch Crab Spawn Egg", "엘드리치 게 생성 알"));
         add("item.alchemia.eldritch_eye", pick("Eldritch Eye", "엘드리치의 눈"));
+        add("item.alchemia.obelisk_placer", pick("Eldritch Obelisk Placer", "엘드리치 오벨리스크 세우개"));
         add("item.alchemia.eldritch_guardian_spawn_egg", pick("Eldritch Guardian Spawn Egg", "엘드리치 수호자 생성 알"));
         add("item.alchemia.firebat_spawn_egg", pick("Firebat Spawn Egg", "불박쥐 생성 알"));
         add("item.alchemia.furious_zombie_spawn_egg", pick("Furious Zombie Spawn Egg", "격노한 좀비 생성 알"));
@@ -252,7 +254,6 @@ public abstract class ModLanguageProvider extends LanguageProvider {
         add("entity.minecraft.villager.alchemia.wizard", pick("Wizard", "마법사"));
         add("entity.minecraft.villager.alchemia.banker", pick("Banker", "은행원"));
         addBlock(ModBlocks.MANA_POD, pick("Mana Pod", "마나 꼬투리"));
-        add("item.alchemia.wispy_essence.holding", pick("Two points of %s", "%s 두 점"));
         add("item.alchemia.zombie_brain", pick("Zombie Brain", "좀비 뇌"));
     }
 
@@ -303,8 +304,6 @@ public abstract class ModLanguageProvider extends LanguageProvider {
         addMetalGear();
         addItem(ModItems.TRAVELLER_BOOTS, pick("Boots of the Traveler", "여행자의 장화"));
         addItem(ModItems.GOGGLES, pick("Goggles of Revealing", "계시의 고글"));
-        add("item.alchemia.crystallized_essence.of", pick("Crystallized %s", "결정화된 %s"));
-        add("item.alchemia.crystallized_essence.holding", pick("One point of %s", "%s 한 점"));
         elementalTools();
         addBlock(ModBlocks.NITOR, pick("Nitor", "니토르"));
         addItem(ModItems.VOID_SEED, pick("Void Seed", "공허 씨앗"));
@@ -331,6 +330,10 @@ public abstract class ModLanguageProvider extends LanguageProvider {
         addBlock(ModBlocks.ADVANCED_ALCHEMICAL_CONSTRUCT, pick("Advanced Alchemical Construct", "고급 연금술 구조체"));
         add("item.alchemia.thaumostatic_harness.holds", pick("%s x %s", "%s x %s"));
         add("item.alchemia.unknown_aspect", pick("Unknown aspect", "알 수 없는 상"));
+        add("item.alchemia.obelisk_placer.tooltip", pick("For creative mode only", "크리에이티브 모드 전용"));
+        add("item.alchemia.eldritch_eye.tooltip", pick("You feel it looking back at you.", "이쪽을 마주 보고 있는 느낌이 든다."));
+        add("item.alchemia.aspect_amount", "%s x %s");
+        add("item.alchemia.aspect_amount_tight", "%s x%s");
         add("key.alchemia.hover", pick("Thaumostatic harness", "타우모스태틱 하네스"));
         add("screen.alchemia.missing_jars.title", pick("Alchemia needs the original Thaumcraft",
                 "Alchemia에는 원본 Thaumcraft가 필요합니다"));
@@ -489,7 +492,6 @@ public abstract class ModLanguageProvider extends LanguageProvider {
         add("subtitles.alchemia.pump", pick("Lock turns", "자물쇠가 돈다"));
         add("subtitles.alchemia.runicshieldcharge", pick("Runes catch", "룬이 깨어난다"));
         add("subtitles.alchemia.evilportal", pick("Way hums", "길이 웅웅거린다"));
-        add("subtitles.alchemia.poof", pick("Something vanishes in a puff", "펑 하고 연기가 터진다"));
         add("subtitles.alchemia.spill", pick("Crucible spills", "도가니가 넘친다"));
         add("subtitles.alchemia.bubble", pick("Crucible bubbles", "도가니가 보글거린다"));
         add("subtitles.alchemia.jar", pick("Glass clinks", "유리가 달그락거린다"));
@@ -525,8 +527,6 @@ public abstract class ModLanguageProvider extends LanguageProvider {
         add("block.alchemia.infusion_matrix.owed", pick("Still thirsty for %s", "아직 %s을(를) 원한다"));
         addItem(ModItems.FILTER, pick("Vis Filter", "비스 여과망"));
         addItem(ModItems.PHIAL, pick("Glass Phial", "유리 약병"));
-        add("item.alchemia.phial.filled", pick("Phial of %s", "%s 유리병"));
-        add("item.alchemia.phial.holding", pick("%s — %s points", "%s — %s점"));
         addItem(ModItems.JAR_LABEL, pick("Jar Label", "단지 라벨"));
         add("item.alchemia.jar_label.written", pick("Label: %s", "%s 라벨"));
         add("item.alchemia.jar_label.blank", pick("Nothing written on it yet", "아직 아무것도 적혀 있지 않다"));
@@ -547,10 +547,6 @@ public abstract class ModLanguageProvider extends LanguageProvider {
         add("item.alchemia.wand.named", pick("%s Capped %s Wand", "%s 씌운 %s 완드"));
         add("item.alchemia.staff.named", pick("%s Capped %s Staff", "%s 씌운 %s 지팡이"));
         add("item.alchemia.sceptre.named", pick("%s Capped %s Sceptre", "%s 씌운 %s 셉터"));
-        add("item.alchemia.wand.vis", pick("%s %s / %s", "%s %s / %s"));
-        add("item.alchemia.wand.discount", pick("Spends %s%% more", "%s%% 더 씀"));
-        add("item.alchemia.wand.discount_for", pick("%s: spends %s%% more", "%s: %s%% 더 씀"));
-        add("item.alchemia.wand.focus", pick("Focus: %s", "포커스: %s"));
         add("item.alchemia.wand.focus_fitted", pick("Fitted %s", "%s 끼움"));
         add("item.alchemia.wand.focus_removed", pick("Took off %s", "%s 뺌"));
         add("key.categories.alchemia", "Alchemia");
@@ -586,6 +582,8 @@ public abstract class ModLanguageProvider extends LanguageProvider {
         addItem(ModItems.SCRIBING_TOOLS, pick("Scribing Tools", "필기구"));
         addItem(ModItems.RESEARCH_NOTES, pick("Research Notes", "연구 노트"));
         addItem(ModItems.THAUMONOMICON, pick("Thaumonomicon", "타우모노미콘"));
+        addItem(ModItems.THAUMONOMICON_CHEAT, pick("Thaumonomicon", "타우모노미콘"));
+        add("item.alchemia.thaumonomicon_cheat.tooltip", pick("Cheat Sheet", "치트 시트"));
         add("research.alchemia.locked", pick("Something must come first", "먼저 알아내야 할 것이 있다"));
         add("research.alchemia.purchase", pick("Click to learn this with your research points",
                 "클릭하면 연구 점수로 배운다"));
@@ -604,10 +602,11 @@ public abstract class ModLanguageProvider extends LanguageProvider {
         for (int line = 0; line < charm.length; line++) {
             add("item.alchemia.primal_charm." + line, pick(charm[line][0], charm[line][1]));
         }
-        add("item.alchemia.wand.vis_cost", pick(" %s: %s%% of the price", " %s: 값의 %s%%"));
+        add("item.alchemia.wand.capacity", pick("Capacity %s", "용량 %s"));
+        add("item.alchemia.wand.vis_cost", pick("(%s%% vis cost)", "(비스 값 %s%%)"));
         add("item.alchemia.wand.focus_cost", pick(", %s a cast", ", 한 번에 %s"));
         add("item.alchemia.wand.focus_cost_tick", pick(", %s a tick", ", 틱마다 %s"));
-        add("item.alchemia.wand.vis_cost_average", pick("(%s%% of the price on average)", "(평균 값의 %s%%)"));
+        add("item.alchemia.wand.vis_cost_average", pick(" (%s%% vis cost on average)", " (평균 비스 값 %s%%)"));
         add("gui.alchemia.no_ink.0", pick("Your scribing tools have run dry!", "필기구의 잉크가 다 떨어졌다!"));
         add("gui.alchemia.no_ink.1", pick("Refill them to carry on.", "다시 채워야 계속할 수 있다."));
         add("gui.alchemia.manipulator.vis_cost", pick("Vis cost", "비스 값"));
@@ -639,8 +638,6 @@ public abstract class ModLanguageProvider extends LanguageProvider {
         add("item.alchemia.research_notes.unknown", pick("Unread Knowledge", "읽지 않은 지식"));
         add("item.alchemia.research_notes.reveal", pick("Right-click to read it through", "우클릭해서 읽어 본다"));
         add("item.alchemia.research_notes.on", pick("Research Notes: %s", "연구 노트: %s"));
-        add("item.alchemia.research_notes.unsolved", pick("Not worked out yet", "아직 풀지 못했다"));
-        add("item.alchemia.research_notes.solved", pick("Worked out", "풀어냈다"));
 
         add("note.alchemia.written", pick("You draw up a fresh set of notes.", "새 연구 노트를 그려냈다."));
         add("note.alchemia.already_carried", pick("You are already carrying those notes.", "이미 그 연구 노트를 지니고 있다."));
@@ -729,8 +726,6 @@ public abstract class ModLanguageProvider extends LanguageProvider {
         add("scan.alchemia.points", pick("%s +%s", "%s +%s"));
         add("scan.alchemia.discovered", pick("You have found a new aspect: %s", "새로운 상을 찾았다: %s"));
         add("scan.alchemia.parent", pick("To make sense of this you must first study %s", "이걸 이해하려면 먼저 %s을(를) 알아야 한다"));
-        add("scan.alchemia.hint.unread", pick("%s — not yet read", "%s — 아직 읽지 않음"));
-        add("scan.alchemia.hint.read", pick("%s — nothing further", "%s — 더 알아낼 것 없음"));
 
         // --- research categories ---
         String[][] categories = {

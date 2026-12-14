@@ -29,12 +29,13 @@ public class FrostShard extends Bolt {
     // gravity for spikes, then for splinters
     private static final double FALLS = 0.05;
     private static final double DRIFTS = 0.015;
-    private static final int MELTS_AFTER = 100;
     private static final int CHILLS_FOR = 200;
     // original: share of speed kept off anything, off a body, and how many bounces
     private static final double KEEPS = 0.5;
     private static final double KEEPS_BOULDER = 0.8;
-    private static final double KEEPS_OFF_FLESH = 0.15;
+    private static final double KEEPS_OFF_FLESH = 0.66;
+    // original setDamage: the shard grows with its bite
+    private static final float SIZE = 0.15F;
     private static final int BOUNCES = 3;
     private static final int BOUNCES_BOULDER = 6;
     private static final double LIFTS = -0.9;
@@ -70,6 +71,20 @@ public class FrostShard extends Bolt {
         builder.define(HURT, HURTS);
     }
 
+    @Override
+    public net.minecraft.world.entity.EntityDimensions getDimensions(net.minecraft.world.entity.Pose pose) {
+        float side = SIZE + hurts() * SIZE;
+        return net.minecraft.world.entity.EntityDimensions.scalable(side, side);
+    }
+
+    @Override
+    public void onSyncedDataUpdated(EntityDataAccessor<?> key) {
+        super.onSyncedDataUpdated(key);
+        if (HURT.equals(key)) {
+            refreshDimensions();
+        }
+    }
+
     public FrostShard biting(float hurts, int chills) {
         entityData.set(HURT, hurts);
         this.chills = chills;
@@ -92,9 +107,10 @@ public class FrostShard extends Bolt {
         return ParticleTypes.SNOWFLAKE;
     }
 
+    // original: only the bounces wear it out
     @Override
     protected int lives() {
-        return MELTS_AFTER;
+        return Integer.MAX_VALUE;
     }
 
     @Override
@@ -141,15 +157,13 @@ public class FrostShard extends Bolt {
 
     private void strike(ServerLevel level, Entity body, HitResult where) {
         Vec3 before = body.getDeltaMovement();
-        // original: splinters get through the moment of grace, more often the longer they fly
-        if (splinter && body.invulnerableTime > 0 && random.nextInt(10) < tickCount + 3) {
-            body.invulnerableTime = 0;
-        }
         body.hurt(damageSources().thrown(this, getOwner()), hurts());
         if (chills > 0 && body instanceof LivingEntity chilled) {
             chilled.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, CHILLS_FOR, chills - 1));
         }
+        // original: a splinter leaves no moment of grace behind it
         if (splinter) {
+            body.invulnerableTime = 0;
             body.setDeltaMovement(before.add(body.getDeltaMovement().subtract(before).scale(0.1)));
             land(level, where);
             discard();

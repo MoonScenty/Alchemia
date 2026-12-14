@@ -1,16 +1,12 @@
 package me.moonscenty.alchemia.item;
 
-import java.util.List;
 import java.util.Optional;
 
 import me.moonscenty.alchemia.aspect.Aspect;
 import me.moonscenty.alchemia.registry.ModDataComponents;
-import net.minecraft.ChatFormatting;
 import net.minecraft.core.Holder;
-import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.TooltipFlag;
 
 public class CrystallizedEssenceItem extends Item implements me.moonscenty.alchemia.aspect.ContainedAspects {
     public CrystallizedEssenceItem(Properties properties) {
@@ -33,18 +29,15 @@ public class CrystallizedEssenceItem extends Item implements me.moonscenty.alche
                 .orElse(me.moonscenty.alchemia.aspect.AspectList.EMPTY);
     }
 
+    // original ItemCrystalEssence.onUpdate: a crystal with no aspect takes one at random
     @Override
-    public Component getName(ItemStack stack) {
-        return inside(stack)
-                .map(aspect -> (Component) Component.translatable(getDescriptionId() + ".of",
-                        aspect.value().displayName()))
-                .orElseGet(() -> super.getName(stack));
-    }
-
-    @Override
-    public void appendHoverText(ItemStack stack, TooltipContext context, List<Component> lines, TooltipFlag flag) {
-        inside(stack).ifPresent(aspect -> lines.add(Component
-                .translatable("item.alchemia.crystallized_essence.holding", aspect.value().displayName())
-                .withStyle(ChatFormatting.GRAY)));
+    public void inventoryTick(ItemStack stack, net.minecraft.world.level.Level level, net.minecraft.world.entity.Entity holder,
+            int slot, boolean selected) {
+        if (!level.isClientSide && inside(stack).isEmpty()) {
+            var all = me.moonscenty.alchemia.registry.ModAspects.REGISTRY.holders().toList();
+            if (!all.isEmpty()) {
+                stack.set(ModDataComponents.ESSENTIA.get(), all.get(level.random.nextInt(all.size())));
+            }
+        }
     }
 }

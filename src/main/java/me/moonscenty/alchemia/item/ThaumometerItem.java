@@ -17,6 +17,7 @@ import net.minecraft.world.level.Level;
 public class ThaumometerItem extends Item {
     // original: a 25-tick use that scans with 5 left
     public static final int SCAN_TICKS = 20;
+    private static final java.util.Map<java.util.UUID, ScanTarget> STARTED = new java.util.HashMap<>();
 
     public ThaumometerItem(Properties properties) {
         super(properties);
@@ -36,7 +37,8 @@ public class ThaumometerItem extends Item {
     public InteractionResultHolder<ItemStack> use(Level level, Player player, InteractionHand hand) {
         player.startUsingItem(hand);
         if (!level.isClientSide) {
-            level.playSound(null, player.blockPosition(), ModSounds.SCAN.get(), SoundSource.PLAYERS, 0.5F, 1.0F);
+            Scanning.lookingAt(player).ifPresentOrElse(target -> STARTED.put(player.getUUID(), target),
+                    () -> STARTED.remove(player.getUUID()));
         }
         return InteractionResultHolder.consume(player.getItemInHand(hand));
     }
@@ -46,21 +48,36 @@ public class ThaumometerItem extends Item {
         if (level.isClientSide || !(entity instanceof Player player)) {
             return;
         }
-        if (getUseDuration(stack, entity) - remaining != SCAN_TICKS) {
+        int used = getUseDuration(stack, entity) - remaining;
+        ScanTarget started = STARTED.get(player.getUUID());
+        ScanTarget target = Scanning.lookingAt(player).orElse(null);
+        // original: looking away drops the scan until the next use
+        if (started == null || target == null || !started.sameAs(target)) {
+            STARTED.remove(player.getUUID());
+            if (used == SCAN_TICKS && target == null) {
+                player.displayClientMessage(Component.translatable("scan.alchemia.nothing_there"), true);
+            }
             return;
         }
-
-        ScanTarget target = Scanning.lookingAt(player).orElse(null);
-        if (target == null) {
-            player.displayClientMessage(Component.translatable("scan.alchemia.nothing_there"), true);
-        } else {
-            boolean learned = !Scanning.scan(player, target).isEmpty();
-            if (learned) {
-                level.playSound(null, player.blockPosition(), ModSounds.LEARN.get(), SoundSource.PLAYERS, 0.3F,
-                        1.0F + level.random.nextFloat() * 0.1F);
-            }
+        if (used % 2 == 0) {
+            level.playSound(null, player.getX(), player.getY(), player.getZ(), ModSounds.CAMERA_TICKS.get(),
+                    SoundSource.PLAYERS, 0.2F, 0.45F + level.random.nextFloat() * 0.1F);
+        }
+        if (used != SCAN_TICKS) {
+            return;
+        }
+        STARTED.remove(player.getUUID());
+        if (!Scanning.scan(player, target).isEmpty()) {
+            level.playSound(null, player.blockPosition(), ModSounds.LEARN.get(), SoundSource.PLAYERS, 0.3F,
+                    1.0F + level.random.nextFloat() * 0.1F);
         }
         player.stopUsingItem();
         player.getCooldowns().addCooldown(this, 10);
     }
+
+    @Override
+    public void releaseUsing(ItemStack stack, Level level, LivingEntity entity, int remaining) {
+        STARTED.remove(entity.getUUID());
+    }
+
 }

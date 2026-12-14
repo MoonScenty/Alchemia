@@ -127,17 +127,17 @@ public class SpellTests {
     }
 
     @GameTest(template = TEMPLATE)
-    public static void aSplinterGetsPastTheGrace(GameTestHelper helper) {
+    public static void aSplinterLeavesNoGraceBehind(GameTestHelper helper) {
         Player caster = helper.makeMockPlayer(GameType.SURVIVAL);
         LivingEntity zombie = helper.spawn(EntityType.ZOMBIE, new BlockPos(8, 2, 8));
-        zombie.hurt(zombie.damageSources().generic(), 5.0F);
         float had = zombie.getHealth();
         FrostShard shard = new FrostShard(helper.getLevel(), caster).biting(1.0F, 0).asSplinter();
         shard.tickCount = 10;
         shard.setDeltaMovement(1.0, 0.0, 0.0);
 
         shard.lands(new EntityHitResult(zombie));
-        helper.assertTrue(zombie.getHealth() < had, "it still drew blood");
+        helper.assertTrue(zombie.getHealth() < had, "it drew blood");
+        helper.assertValueEqual(zombie.invulnerableTime, 0, "and the next splinter may strike at once");
         helper.assertFalse(shard.isAlive(), "and a splinter dies in the wound");
         helper.succeed();
     }

@@ -37,7 +37,6 @@ public final class ModSounds {
 
     public static final DeferredHolder<SoundEvent, SoundEvent> CAMERA_CLACK = sound("cameraclack");
     public static final DeferredHolder<SoundEvent, SoundEvent> TOOL = sound("tool");
-    public static final DeferredHolder<SoundEvent, SoundEvent> SCAN = sound("scan");
     public static final DeferredHolder<SoundEvent, SoundEvent> WAND = sound("wand");
     public static final DeferredHolder<SoundEvent, SoundEvent> CRAFT_START = sound("craftstart");
 
@@ -57,7 +56,6 @@ public final class ModSounds {
     public static final DeferredHolder<SoundEvent, SoundEvent> KEY = sound("key");
     public static final DeferredHolder<SoundEvent, SoundEvent> DOOR_FAIL = sound("doorfail");
 
-    public static final DeferredHolder<SoundEvent, SoundEvent> POOF = sound("poof");
     public static final DeferredHolder<SoundEvent, SoundEvent> SPILL = sound("spill");
     public static final DeferredHolder<SoundEvent, SoundEvent> BUBBLE = sound("bubble");
 

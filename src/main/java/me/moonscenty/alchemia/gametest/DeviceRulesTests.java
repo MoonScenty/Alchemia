@@ -139,14 +139,21 @@ public class DeviceRulesTests {
         AspectList entropy = AspectList.of(ModAspects.ENTROPY, 1);
         Player novice = helper.makeMockPlayer(GameType.SURVIVAL);
         hot(helper, entropy).throwIn(new ItemStack(Items.BONE), novice);
-        helper.assertItemEntityNotPresent(Items.BONE_MEAL, WHERE, 3.0);
+        helper.assertFalse(made(helper, Items.BONE_MEAL), "a novice makes nothing");
 
         Player player = helper.makeMockPlayer(GameType.SURVIVAL);
         player.setData(ModAttachments.KNOWLEDGE,
                 PlayerKnowledge.of(player).withResearch(Alchemia.id("entropic_processing")));
         hot(helper, entropy).throwIn(new ItemStack(Items.BONE), player);
-        helper.assertItemEntityPresent(Items.BONE_MEAL, WHERE, 3.0);
+        helper.assertTrue(made(helper, Items.BONE_MEAL), "the pot gives up bone meal");
         helper.succeed();
+    }
+
+    // the pot's yield floats up as a magic item, not a plain one
+    private static boolean made(GameTestHelper helper, net.minecraft.world.item.Item item) {
+        return !helper.getLevel().getEntitiesOfClass(net.minecraft.world.entity.item.ItemEntity.class,
+                new net.minecraft.world.phys.AABB(helper.absolutePos(WHERE)).inflate(3.0),
+                found -> found.getItem().is(item)).isEmpty();
     }
 
     @GameTest(template = TEMPLATE)

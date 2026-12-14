@@ -10,7 +10,6 @@ import me.moonscenty.alchemia.item.Worn;
 import me.moonscenty.alchemia.network.ShieldRunes;
 import me.moonscenty.alchemia.registry.ModAspects;
 import me.moonscenty.alchemia.registry.ModSounds;
-import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.damagesource.DamageTypes;
@@ -18,9 +17,6 @@ import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.LivingEntity;
-import net.minecraft.world.entity.ai.attributes.AttributeInstance;
-import net.minecraft.world.entity.ai.attributes.AttributeModifier;
-import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
@@ -39,7 +35,6 @@ public final class RunicShield {
     public static final int CHARGED_RING_QUICKER = 10;
     public static final int BROKEN_WAIT = 80;
     private static final int RECOUNT = 100;
-    private static final ResourceLocation HOLDS = Alchemia.id("runic_shield");
 
     public enum Upgrade {
         NONE, CHARGED, KINETIC, HEALING, EMERGENCY
@@ -51,7 +46,8 @@ public final class RunicShield {
         int kinetic;
         int healing;
         int emergency;
-        int last;
+        int charge;
+        int sent = -1;
         long next;
         boolean dirty = true;
         final long[] cooldown = new long[Upgrade.values().length];
@@ -93,22 +89,34 @@ public final class RunicShield {
             recount(player, state);
         }
         if (state.most <= 0) {
+            state.charge = 0;
+            tell(player, state);
             return;
         }
         long now = level.getGameTime();
-        int current = (int) player.getAbsorptionAmount();
-        if (current == 0 && state.last > 0) {
-            state.next = now + BROKEN_WAIT;
-            state.last = 0;
-        }
         // TC4 shieldCost: half a point each of aer and terra from the inventory
         AspectList recharge = AspectList.of(ModAspects.AIR, SHIELD_COST).add(ModAspects.EARTH, SHIELD_COST);
-        if (current < state.most && state.next < now
+        if (state.charge > state.most) {
+            state.charge = state.most;
+        } else if (state.charge < state.most && state.next < now
                 && me.moonscenty.alchemia.item.VisInventory.consume(player, recharge)) {
             state.next = now + Math.max(0, RECHARGE - state.charged * CHARGED_RING_QUICKER);
-            player.setAbsorptionAmount(current + 1);
-            state.last = current + 1;
+            state.charge++;
         }
+        tell(player, state);
+    }
+
+    public static int charge(Player player) {
+        State state = STATES.get(player.getUUID());
+        return state == null ? 0 : state.charge;
+    }
+
+    private static void tell(Player player, State state) {
+        if (state.sent != state.charge && player instanceof net.minecraft.server.level.ServerPlayer served) {
+            PacketDistributor.sendToPlayer(served, new me.moonscenty.alchemia.network.RunicCharge(state.charge,
+                    state.most));
+        }
+        state.sent = state.charge;
     }
 
     private static void recount(Player player, State state) {
@@ -133,27 +141,17 @@ public final class RunicShield {
                 }
             }
         }
-        if (most < state.most) {
-            player.setAbsorptionAmount(Math.max(0.0F, player.getAbsorptionAmount() - (state.most - most)));
-        }
         state.most = most;
         state.charged = charged;
         state.kinetic = kinetic;
         state.healing = healing;
         state.emergency = emergency;
-        AttributeInstance hearts = player.getAttribute(Attributes.MAX_ABSORPTION);
-        if (hearts != null) {
-            hearts.removeModifier(HOLDS);
-            if (most > 0) {
-                hearts.addTransientModifier(new AttributeModifier(HOLDS, most, AttributeModifier.Operation.ADD_VALUE));
-            }
-        }
     }
 
     @SubscribeEvent
     public static void struck(LivingIncomingDamageEvent event) {
         LivingEntity struck = event.getEntity();
-        if (!(struck.level() instanceof ServerLevel level) || struck.getAbsorptionAmount() <= 0) {
+        if (!(struck.level() instanceof ServerLevel level)) {
             return;
         }
         int target = event.getSource().getEntity() != null ? event.getSource().getEntity().getId() : -1;
@@ -164,6 +162,9 @@ public final class RunicShield {
             target = -3;
         }
         if (!(struck instanceof Player player)) {
+            if (struck.getAbsorptionAmount() <= 0) {
+                return;
+            }
             // warded champions and eldritch mobs flash runes on their own absorption
             if (struck instanceof net.minecraft.world.entity.monster.Monster && (me.moonscenty.alchemia.entity.Champions
                     .modifier(struck) == me.moonscenty.alchemia.entity.ChampionModifier.WARDED
@@ -175,32 +176,45 @@ public final class RunicShield {
             }
             return;
         }
-        State state = STATES.get(player.getUUID());
-        if (state == null || state.most <= 0) {
+        // original: drowning, withering, the void and hunger go straight through
+        var source = event.getSource();
+        if (source.is(DamageTypes.DROWN) || source.is(DamageTypes.WITHER) || source.is(DamageTypes.FELL_OUT_OF_WORLD)
+                || source.is(DamageTypes.STARVE)) {
             return;
         }
-        PacketDistributor.sendToPlayersNear(level, null, player.getX(), player.getY(), player.getZ(), 32.0,
-                new ShieldRunes(player.getId(), target));
-        int charge = (int) player.getAbsorptionAmount();
-        if (charge > event.getAmount()) {
+        State state = STATES.get(player.getUUID());
+        if (state == null || state.most <= 0 || state.charge <= 0) {
             return;
+        }
+        PacketDistributor.sendToPlayersNear(level, null, player.getX(), player.getY(), player.getZ(), 64.0,
+                new ShieldRunes(player.getId(), target));
+        int charge = state.charge;
+        if (charge > event.getAmount()) {
+            charge = (int) (charge - event.getAmount());
+            event.setAmount(0.0F);
+        } else {
+            event.setAmount(event.getAmount() - charge);
+            charge = 0;
         }
         long now = level.getGameTime();
-        if (state.kinetic > 0 && ready(state, Upgrade.KINETIC, now, 400)) {
+        if (charge <= 0 && state.kinetic > 0 && ready(state, Upgrade.KINETIC, now, 400)) {
             level.explode(player, player.getX(), player.getY() + player.getBbHeight() / 2.0, player.getZ(),
                     1.5F + state.kinetic * 0.5F, false, Level.ExplosionInteraction.NONE);
         }
-        if (state.healing > 0 && ready(state, Upgrade.HEALING, now, 400)) {
+        if (charge <= 0 && state.healing > 0 && ready(state, Upgrade.HEALING, now, 400)) {
             player.addEffect(new MobEffectInstance(MobEffects.REGENERATION, 240, state.healing));
             level.playSound(null, player, ModSounds.RUNIC_SHIELD_EFFECT.get(), SoundSource.PLAYERS, 1.0F, 1.0F);
         }
-        if (state.emergency > 0 && ready(state, Upgrade.EMERGENCY, now, 1200)) {
-            float restored = Math.min(state.most, 8 * state.emergency);
-            // deferred past this blow so the points stand against the next; the original never restored them
-            level.getServer().execute(() -> player.setAbsorptionAmount(Math.max(player.getAbsorptionAmount(),
-                    restored)));
+        if (charge <= 0 && state.emergency > 0 && ready(state, Upgrade.EMERGENCY, now, 1200)) {
+            charge = Math.min(state.most, 8 * state.emergency);
+            state.dirty = true;
             level.playSound(null, player, ModSounds.RUNIC_SHIELD_CHARGE.get(), SoundSource.PLAYERS, 1.0F, 1.0F);
         }
+        if (charge <= 0) {
+            state.next = now + BROKEN_WAIT;
+        }
+        state.charge = charge;
+        tell(player, state);
     }
 
     @SubscribeEvent

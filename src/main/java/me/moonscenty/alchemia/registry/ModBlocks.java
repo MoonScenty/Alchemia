@@ -603,7 +603,7 @@ public class ModBlocks {
                             .sound(SoundType.WOOL).pushReaction(net.minecraft.world.level.material.PushReaction.BLOCK)));
     // original BlockEldritch 10, a trap
     public static final DeferredBlock<me.moonscenty.alchemia.block.eldritch.RunedStoneBlock> RUNED_STONE =
-            registerBlockOnly("runed_stone", () -> new me.moonscenty.alchemia.block.eldritch.RunedStoneBlock(
+            register("runed_stone", () -> new me.moonscenty.alchemia.block.eldritch.RunedStoneBlock(
                     stone(MapColor.COLOR_BLACK).strength(15.0F, 30.0F).noLootTable()
                             .isValidSpawn(ModBlocks::never)));
     public static final DeferredBlock<me.moonscenty.alchemia.block.eldritch.EldritchLockBlock> ELDRITCH_LOCK = registerBlockOnly("eldritch_lock",

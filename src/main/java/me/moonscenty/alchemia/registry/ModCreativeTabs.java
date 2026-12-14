@@ -22,8 +22,10 @@ public class ModCreativeTabs {
                 // original keeps these out of the creative list
                 java.util.Set<net.minecraft.world.item.Item> hidden = java.util.Set.of(
                         ModBlocks.GLYPHED_STONE.get().asItem(), ModBlocks.ANCIENT_DOORWAY.get().asItem(),
-                        ModBlocks.ANCIENT_STONE_NO_SPAWN.get().asItem());
+                        ModBlocks.ANCIENT_STONE_NO_SPAWN.get().asItem(), ModBlocks.RUNED_STONE.get().asItem());
+                boolean cheats = me.moonscenty.alchemia.AlchemiaConfig.ALLOW_CHEAT_SHEET.get();
                 ModItems.ITEMS.getEntries().stream().map(item -> item.get()).filter(item -> !hidden.contains(item))
+                        .filter(item -> cheats || item != ModItems.THAUMONOMICON_CHEAT.get())
                         .forEach(output::accept);
                 output.accept(WandItem.brimming(WandItem.of(ModWandParts.SILVERWOOD, ModWandParts.VOID)));
                 ModAspects.REGISTRY.holders().forEach(aspect -> {

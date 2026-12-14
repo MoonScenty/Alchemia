@@ -19,6 +19,23 @@ public sealed interface ScanTarget {
 
     Component displayName();
 
+    // original ScanResult.equals: the same thing still under the crosshair
+    default boolean sameAs(ScanTarget other) {
+        if (this instanceof OfItem(ItemStack mine) && other instanceof OfItem(ItemStack theirs)) {
+            return ItemStack.isSameItemSameComponents(mine, theirs);
+        }
+        if (this instanceof OfBlock(Level l, BlockPos at, BlockState state) && other instanceof OfBlock block) {
+            return at.equals(block.pos()) && state.getBlock() == block.state().getBlock();
+        }
+        if (this instanceof OfEntity(Entity entity) && other instanceof OfEntity(Entity seen)) {
+            return entity == seen;
+        }
+        if (this instanceof OfNode(AuraNodeBlockEntity node) && other instanceof OfNode(AuraNodeBlockEntity seen)) {
+            return node == seen;
+        }
+        return false;
+    }
+
     record OfItem(ItemStack stack) implements ScanTarget {
         @Override
         public AspectList aspects() {

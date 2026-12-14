@@ -37,6 +37,26 @@ public class ModEntities {
 
 
 
+    public static final DeferredHolder<EntityType<?>, EntityType<me.moonscenty.alchemia.entity.SpecialItem>>
+            SPECIAL_ITEM = ENTITIES.register("special_item", () -> EntityType.Builder
+                    .<me.moonscenty.alchemia.entity.SpecialItem>of(me.moonscenty.alchemia.entity.SpecialItem::new,
+                            MobCategory.MISC)
+                    .sized(0.25F, 0.25F)
+                    .eyeHeight(0.2125F)
+                    .clientTrackingRange(6)
+                    .updateInterval(20)
+                    .noSummon()
+                    .build("special_item"));
+    public static final DeferredHolder<EntityType<?>, EntityType<me.moonscenty.alchemia.entity.PermanentItem>>
+            PERMANENT_ITEM = ENTITIES.register("permanent_item", () -> EntityType.Builder
+                    .<me.moonscenty.alchemia.entity.PermanentItem>of(me.moonscenty.alchemia.entity.PermanentItem::new,
+                            MobCategory.MISC)
+                    .sized(0.25F, 0.25F)
+                    .eyeHeight(0.2125F)
+                    .clientTrackingRange(6)
+                    .updateInterval(20)
+                    .noSummon()
+                    .build("permanent_item"));
     public static final DeferredHolder<EntityType<?>, EntityType<me.moonscenty.alchemia.entity.FollowingItem>>
             FOLLOWING_ITEM = ENTITIES.register("following_item", () -> EntityType.Builder
                     .<me.moonscenty.alchemia.entity.FollowingItem>of(me.moonscenty.alchemia.entity.FollowingItem::new,

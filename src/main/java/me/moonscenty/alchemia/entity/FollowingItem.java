@@ -5,8 +5,6 @@ import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.syncher.EntityDataAccessor;
 import net.minecraft.network.syncher.EntityDataSerializers;
 import net.minecraft.network.syncher.SynchedEntityData;
-import net.minecraft.tags.DamageTypeTags;
-import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.item.ItemEntity;
@@ -14,7 +12,7 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.Vec3;
 
 // original's EntityFollowingItem: a drop that flies to whoever broke it, then floats like the original's special items
-public class FollowingItem extends ItemEntity {
+public class FollowingItem extends SpecialItem {
     private static final EntityDataAccessor<Integer> TARGET =
             SynchedEntityData.defineId(FollowingItem.class, EntityDataSerializers.INT);
     private static final EntityDataAccessor<Integer> TRAIL =
@@ -76,16 +74,7 @@ public class FollowingItem extends ItemEntity {
                 me.moonscenty.alchemia.client.FollowingItemTrail.leave(this);
             }
         }
-        // the original's special item: lifted against gravity, and its rise damped
-        Vec3 moving = getDeltaMovement();
-        double up = moving.y > 0.0 ? moving.y * 0.9 : moving.y;
-        setDeltaMovement(moving.x, up + GRAVITY, moving.z);
         super.tick();
-    }
-
-    @Override
-    public boolean hurt(DamageSource source, float amount) {
-        return !source.is(DamageTypeTags.IS_EXPLOSION) && super.hurt(source, amount);
     }
 
     @Override

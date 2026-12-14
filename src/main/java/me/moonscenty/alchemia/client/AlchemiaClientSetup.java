@@ -134,6 +134,10 @@ public class AlchemiaClientSetup {
             ItemProperties.register(item, Alchemia.id("linked"), (stack, level, holder, seed) ->
                     stack.has(ModDataComponents.MIRROR_LINK.get()) ? 1 : 0);
         }
+        ItemProperties.register(ModItems.RESEARCH_NOTES.get(), Alchemia.id("complete"), (stack, level, holder, seed) -> {
+            var note = me.moonscenty.alchemia.item.ResearchNoteItem.noteOn(stack);
+            return note != null && note.complete() ? 1 : 0;
+        });
         ItemProperties.register(ModItems.BONE_BOW.get(), Alchemia.id("pulling"), (stack, level, holder, seed) ->
                 holder != null && holder.isUsingItem() && holder.getUseItem() == stack ? 1 : 0);
         ItemProperties.register(ModItems.BONE_BOW.get(), Alchemia.id("pull"), (stack, level, holder, seed) ->
@@ -172,12 +176,16 @@ public class AlchemiaClientSetup {
         ModBlocks.TALLOW_CANDLES.forEach((dye, candle) -> event.register((stack, tint) ->
                 tint == 0 ? FastColor.ARGB32.opaque(dye.getFireworkColor()) : -1, candle.get()));
         event.register((stack, tint) -> tint == 0 ? named(stack) : PLAIN, ModItems.PHIAL.get());
+        event.register((stack, tint) -> tint != 1 || Minecraft.getInstance().level == null ? -1
+                : FastColor.ARGB32.opaque(me.moonscenty.alchemia.item.ResearchNoteItem.colour(
+                        me.moonscenty.alchemia.item.ResearchNoteItem.noteOn(stack),
+                        Minecraft.getInstance().level.registryAccess())), ModItems.RESEARCH_NOTES.get());
         event.register((stack, tint) -> tint == 0 ? FastColor.ARGB32.opaque(0x00A000)
                 : tint == 1 ? FastColor.ARGB32.opaque(0xDD11FF) : -1, ModBlocks.LEVITATOR.get());
         ModItems.APPRENTICE_RINGS.values().forEach(ring -> event.register((stack, tint) ->
                 FastColor.ARGB32.opaque(ring.get().primal().value().color()), ring.get()));
-        event.register((stack, tint) -> tint == 0 ? named(stack) : PLAIN, ModItems.CRYSTALLIZED_ESSENCE.get());
-        event.register((stack, tint) -> tint == 0 ? named(stack) : PLAIN, ModItems.WISPY_ESSENCE.get());
+        event.register((stack, tint) -> tint == 0 ? cycling(stack) : PLAIN, ModItems.CRYSTALLIZED_ESSENCE.get());
+        event.register((stack, tint) -> tint == 0 ? cycling(stack) : PLAIN, ModItems.WISPY_ESSENCE.get());
         // original ItemManaBean.getColorFromItemStack: a bean with no aspect cycles through them all
         event.register((stack, tint) -> {
             Holder<me.moonscenty.alchemia.aspect.Aspect> aspect = stack.get(ModDataComponents.ESSENTIA.get());
@@ -212,6 +220,16 @@ public class AlchemiaClientSetup {
         AspectList held = stack.get(ModDataComponents.CONTENTS.get());
         return held == null || held.isEmpty() ? PLAIN
                 : FastColor.ARGB32.opaque(held.sortedByAmount().getFirst().value().color());
+    }
+
+    // original ItemWispEssence/ItemCrystalEssence: with no aspect the colour turns every half second
+    private static int cycling(ItemStack stack) {
+        if (stack.has(ModDataComponents.ESSENTIA.get())) {
+            return named(stack);
+        }
+        var all = me.moonscenty.alchemia.registry.ModAspects.REGISTRY.stream().toList();
+        return all.isEmpty() ? PLAIN
+                : FastColor.ARGB32.opaque(all.get((int) (System.currentTimeMillis() / 500L % all.size())).color());
     }
 
     private static int named(ItemStack stack) {
@@ -388,7 +406,9 @@ public class AlchemiaClientSetup {
         event.registerBlockEntityRenderer(ModBlockEntities.CRAB_SPAWNER.get(), CrabSpawnerRenderer::new);
         event.registerBlockEntityRenderer(ModBlockEntities.ELDRITCH_NOTHING.get(), EldritchNothingRenderer::new);
         event.registerEntityRenderer(ModEntities.ASPECT_ORB.get(), AspectOrbRenderer::new);
-        event.registerEntityRenderer(ModEntities.FOLLOWING_ITEM.get(), net.minecraft.client.renderer.entity.ItemEntityRenderer::new);
+        event.registerEntityRenderer(ModEntities.FOLLOWING_ITEM.get(), SpecialItemRenderer::new);
+        event.registerEntityRenderer(ModEntities.SPECIAL_ITEM.get(), SpecialItemRenderer::new);
+        event.registerEntityRenderer(ModEntities.PERMANENT_ITEM.get(), SpecialItemRenderer::new);
         event.registerEntityRenderer(ModEntities.PRIMAL_ARROW.get(), PrimalArrowRenderer::new);
         event.registerEntityRenderer(ModEntities.ALUMENTUM.get(),
                 net.minecraft.client.renderer.entity.NoopRenderer::new);
