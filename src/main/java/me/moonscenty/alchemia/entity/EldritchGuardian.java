@@ -217,9 +217,12 @@ public class EldritchGuardian extends Monster implements RangedAttackMob, Eldrit
             lastBlast = !lastBlast;
             level().broadcastEntityEvent(this, (byte) (lastBlast ? 16 : 15));
             float side = (getYRot() + (lastBlast ? 90 : 180)) % 360.0F * net.minecraft.util.Mth.DEG_TO_RAD;
-            orb.setPos(orb.getX() - Math.cos(side) * 0.5, orb.getY(), orb.getZ() - Math.sin(side) * 0.5);
-            Vec3 look = getLookAngle();
-            orb.shoot(look.x, look.y, look.z, 1.0F, 2.0F);
+            orb.setPos(orb.getX() - Math.cos(side) * 0.5, orb.getY() - 0.057777777 * getBbHeight(),
+                    orb.getZ() - Math.sin(side) * 0.5);
+            // original: leads the target by one tick of its motion
+            Vec3 moving = target.getDeltaMovement();
+            orb.shoot(target.getX() + moving.x - getX(), target.getY() - getY() - target.getBbHeight() / 2.0F,
+                    target.getZ() + moving.z - getZ(), 1.0F, 2.0F);
             playSound(ModSounds.EG_ATTACK.get(), 2.0F, 1.0F + random.nextFloat() * 0.1F);
             level().addFreshEntity(orb);
         } else if (hasLineOfSight(target)) {
@@ -255,8 +258,7 @@ public class EldritchGuardian extends Monster implements RangedAttackMob, Eldrit
         if (random.nextBoolean()) {
             spawnAtLocation(WispyEssenceItem.of(ModAspects.ELDRITCH), 1.0F);
         }
-        int looting = Looting.of(source);
-        if (random.nextInt(10 + (warded() ? 10 : 0)) <= looting / 2.0F) {
+        if (Looting.rare(this, recentlyHit, Looting.of(source))) {
             spawnAtLocation(new ItemStack(ModItems.ELDRITCH_EYE.get()));
         }
     }

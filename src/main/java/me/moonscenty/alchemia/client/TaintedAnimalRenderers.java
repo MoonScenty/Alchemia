@@ -26,7 +26,6 @@ import net.minecraft.client.renderer.entity.layers.RenderLayer;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.Mth;
 import net.minecraft.world.entity.monster.Slime;
-import net.minecraft.world.item.DyeColor;
 
 public final class TaintedAnimalRenderers {
     private TaintedAnimalRenderers() {
@@ -186,7 +185,7 @@ public final class TaintedAnimalRenderers {
             }
             coloredCutoutModelCopyLayerRender(getParentModel(), fur, FUR, pose, buffers, light, sheep, limbSwing,
                     limbSwingAmount, age, netHeadYaw, headPitch, partial,
-                    DyeColor.PURPLE.getTextureDiffuseColor());
+                    -1);
         }
     }
 

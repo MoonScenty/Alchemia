@@ -74,7 +74,7 @@ public class MobTests {
         Zombie zombie = ordinary(helper, EntityType.ZOMBIE, new BlockPos(4, 2, 4));
         double bite = zombie.getAttributeValue(Attributes.ATTACK_DAMAGE);
         Champions.make(zombie, ChampionModifier.UNDYING);
-        helper.assertValueEqual(zombie.getMaxHealth(), 120.0F, "its health");
+        helper.assertValueEqual(zombie.getMaxHealth(), 50.0F, "its health");
         helper.assertValueEqual(zombie.getAttributeValue(Attributes.ATTACK_DAMAGE), bite * 3.0, "its bite");
         helper.assertTrue(zombie.hasCustomName(), "it has a name");
         helper.assertValueEqual(Champions.modifier(zombie), ChampionModifier.UNDYING, "what it is champion of");

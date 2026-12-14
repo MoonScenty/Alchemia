@@ -82,6 +82,16 @@ public class LightningBolt extends Particle {
         bolt.finalizeBolt();
     }
 
+    // original ClientProxy.bolt: from an entity to another's eyes, less 0.7
+    public static void entityBolt(ClientLevel level, net.minecraft.world.entity.Entity from,
+            net.minecraft.world.entity.Entity to) {
+        LightningBolt bolt = new LightningBolt(level, from.getX(), from.getY(), from.getZ(), to.getX(),
+                to.getEyeY() - 0.7, to.getZ(), level.random.nextLong(), 3, 0.4F, 4);
+        bolt.defaultFractal();
+        bolt.setType(0);
+        bolt.finalizeBolt();
+    }
+
     public void setType(int type) {
         this.type = type;
     }

@@ -44,7 +44,7 @@ public class BossTests {
                 MobSpawnType.EVENT, null);
         helper.getLevel().addFreshEntity(warden);
         helper.assertTrue(warden.spawnTimer() == EldritchWarden.RISING, "it is rising");
-        helper.assertTrue(warden.getAbsorptionAmount() >= 264.0F - 1.0F, "behind its shield: "
+        helper.assertTrue(warden.getAbsorptionAmount() >= 132.0F - 1.0F, "behind its shield: "
                 + warden.getAbsorptionAmount());
         helper.assertFalse(warden.hurt(helper.getLevel().damageSources().generic(), 10.0F), "untouchable as it wakes");
         helper.assertTrue(Champions.isChampion(warden) && warden.hasCustomName(), "a named champion");

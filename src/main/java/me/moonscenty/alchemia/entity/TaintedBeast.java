@@ -65,13 +65,10 @@ public abstract class TaintedBeast extends Monster implements TaintedMob {
         }
     }
 
+    // original: tainted beasts stay put when the player leaves, all but the cow
     @Override
-    public boolean doHurtTarget(Entity victim) {
-        if (!super.doHurtTarget(victim)) {
-            return false;
-        }
-        TaintedMob.poison(this, victim);
-        return true;
+    public boolean removeWhenFarAway(double distance) {
+        return false;
     }
 
     @Override

@@ -19,7 +19,7 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.ServerLevelAccessor;
 import net.minecraft.world.level.block.state.BlockState;
 
-public class MindSpider extends Spider implements EldritchMob {
+public class MindSpider extends Spider {
     private static final EntityDataAccessor<Boolean> HARMLESS = SynchedEntityData.defineId(MindSpider.class,
             EntityDataSerializers.BOOLEAN);
     private static final EntityDataAccessor<String> VIEWER = SynchedEntityData.defineId(MindSpider.class,

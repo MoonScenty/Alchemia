@@ -1,6 +1,11 @@
 package me.moonscenty.alchemia.entity;
 
 import me.moonscenty.alchemia.block.taint.Tainted;
+import me.moonscenty.alchemia.aura.BiomePaint;
+import me.moonscenty.alchemia.block.taint.TaintFibreBlock;
+import me.moonscenty.alchemia.registry.ModBlocks;
+import me.moonscenty.alchemia.worldgen.ModBiomes;
+import net.minecraft.util.Mth;
 import me.moonscenty.alchemia.registry.ModEntities;
 import me.moonscenty.alchemia.registry.ModItems;
 import me.moonscenty.alchemia.registry.ModSounds;
@@ -17,10 +22,6 @@ import net.minecraft.world.entity.MobSpawnType;
 import net.minecraft.world.entity.MoverType;
 import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
-import net.minecraft.world.entity.ai.goal.LookAtPlayerGoal;
-import net.minecraft.world.entity.ai.goal.RandomLookAroundGoal;
-import net.minecraft.world.entity.ai.goal.target.HurtByTargetGoal;
-import net.minecraft.world.entity.ai.goal.target.NearestAttackableTargetGoal;
 import net.minecraft.world.entity.monster.Monster;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
@@ -37,8 +38,8 @@ public class Taintacle extends Monster implements TaintedMob {
     // original's values
     private static final double LIVES = 50.0;
     private static final double LASHES = 7.0;
-    private static final float REACHES = 2.0F;
 
+    private int lashIn;
     // client-side
     public float flail = 1.0F;
 
@@ -59,21 +60,32 @@ public class Taintacle extends Monster implements TaintedMob {
                 .add(Attributes.KNOCKBACK_RESISTANCE, 1.0);
     }
 
+    // original EntityTaintacle runs no goals: it picks prey, faces it, and lashes or sends tendrils
     @Override
     protected void registerGoals() {
-        goalSelector.addGoal(1, new QuickMeleeGoal(this, 1.0, false));
-        goalSelector.addGoal(2, new LookAtPlayerGoal(this, Player.class, 6.0F));
-        goalSelector.addGoal(3, new RandomLookAroundGoal(this));
-        targetSelector.addGoal(0, new HurtByTargetGoal(this));
-        targetSelector.addGoal(1, new NearestAttackableTargetGoal<>(this, Player.class, true));
     }
 
+    // original: dark, on bare fibres or tainted soil in the Tainted Land, with no other taintacle near
     public static boolean checkSpawnRules(EntityType<? extends Taintacle> type, ServerLevelAccessor level,
             MobSpawnType reason, BlockPos pos, RandomSource random) {
-        return level.getDifficulty() != Difficulty.PEACEFUL && onTaint(level, pos);
+        if (level.getDifficulty() == Difficulty.PEACEFUL || !isDarkEnoughToSpawn(level, pos, random)
+                || !inTaint(level, pos)) {
+            return false;
+        }
+        var here = level.getBlockState(pos);
+        boolean rooted = here.is(ModBlocks.TAINT_FIBRE.get()) && here.getValue(TaintFibreBlock.GROWTH) == 0
+                || here.is(ModBlocks.TAINT_SOIL.get());
+        return rooted && level.getEntitiesOfClass(Taintacle.class, new AABB(pos).inflate(24.0, 8.0, 24.0)).isEmpty();
     }
 
-    public static boolean onTaint(LevelAccessor level, BlockPos pos) {
+    // the exact cell, as the painter writes it; getBiome() fuzzes towards neighbours
+    public static boolean inTaint(LevelAccessor level, BlockPos pos) {
+        return level.getNoiseBiome(net.minecraft.core.QuartPos.fromBlock(pos.getX()),
+                net.minecraft.core.QuartPos.fromBlock(pos.getY()), net.minecraft.core.QuartPos.fromBlock(pos.getZ()))
+                .is(ModBiomes.TAINTED_LAND);
+    }
+
+    private static boolean onTaint(LevelAccessor level, BlockPos pos) {
         return level.getBlockState(pos).getBlock() instanceof Tainted
                 || level.getBlockState(pos.below()).getBlock() instanceof Tainted;
     }
@@ -94,27 +106,10 @@ public class Taintacle extends Monster implements TaintedMob {
     }
 
     @Override
-    protected AABB getAttackBoundingBox() {
-        double reach = reach();
-        return super.getAttackBoundingBox().inflate(reach, 0.0, reach);
-    }
-
-    protected double reach() {
-        return REACHES + random.nextFloat();
-    }
-
-    @Override
     public void tick() {
         super.tick();
-        if (level() instanceof ServerLevel served && tickCount % 20 == 0) {
-            if (!onTaint(served, blockPosition())) {
-                hurt(damageSources().starve(), 1.0F);
-            }
-            LivingEntity target = getTarget();
-            if (sendsTendrils() && tickCount % 40 == 0 && target != null && distanceToSqr(target) > 16.0
-                    && distanceToSqr(target) < 256.0 && getSensing().hasLineOfSight(target)) {
-                tendrilUnder(served, target);
-            }
+        if (level() instanceof ServerLevel served && tickCount % 20 == 0 && !inTaint(served, blockPosition())) {
+            hurt(damageSources().starve(), 1.0F);
         }
         if (level().isClientSide) {
             if (flail > 1.0F) {
@@ -126,31 +121,122 @@ public class Taintacle extends Monster implements TaintedMob {
         }
     }
 
+    @Override
+    protected void customServerAiStep() {
+        super.customServerAiStep();
+        if (lashIn > 0) {
+            lashIn--;
+        }
+        LivingEntity target = getTarget();
+        if (target == null) {
+            setTarget(prey());
+        } else if (target.isAlive() && agitated(target)) {
+            if (hasLineOfSight(target)) {
+                strike(target, distanceTo(target));
+            }
+        } else {
+            setTarget(null);
+        }
+        if (getTarget() != null) {
+            face(getTarget());
+        }
+    }
+
+    // the nearest untainted living thing within six heights across and three up
+    private LivingEntity prey() {
+        double across = getBbHeight() * 6.0;
+        double up = getBbHeight() * 3.0;
+        LivingEntity nearest = null;
+        double best = Double.MAX_VALUE;
+        for (LivingEntity near : level().getEntitiesOfClass(LivingEntity.class,
+                new AABB(position(), position()).inflate(across, up, across),
+                near -> near != this && !(near instanceof TaintedMob) && canAttack(near))) {
+            double away = near.distanceToSqr(this);
+            if (away < best) {
+                best = away;
+                nearest = near;
+            }
+        }
+        return nearest;
+    }
+
+    private boolean agitated(LivingEntity target) {
+        double reach = getBbHeight() * 7.0;
+        return target.distanceToSqr(this) < reach * reach;
+    }
+
+    private void face(LivingEntity target) {
+        float toward = (float) (Mth.atan2(target.getZ() - getZ(), target.getX() - getX()) * Mth.RAD_TO_DEG) - 90.0F;
+        float turned = getYRot() + Mth.clamp(Mth.wrapDegrees(toward - getYRot()), -5.0F, 5.0F);
+        setYRot(turned);
+        setYBodyRot(turned);
+        setYHeadRot(turned);
+    }
+
+    private void strike(LivingEntity target, float distance) {
+        if (lashIn > 0) {
+            return;
+        }
+        if (distance <= getBbHeight() && target.getBoundingBox().maxY > getBoundingBox().minY
+                && target.getBoundingBox().minY < getBoundingBox().maxY) {
+            lashIn = 20;
+            doHurtTarget(target);
+        } else if (distance > getBbHeight() && target.onGround() && sendsTendrils()) {
+            tendrilUnder((ServerLevel) level(), target);
+        }
+    }
+
     protected boolean sendsTendrils() {
         return true;
     }
 
-    private void tendrilUnder(ServerLevel level, LivingEntity target) {
-        boolean outer = level.getBiome(target.blockPosition()).is(me.moonscenty.alchemia.worldgen.ModBiomes.ELDRITCH);
-        if (!outer && !onTaint(level, target.blockPosition())) {
+    // original: in the Outer Lands anywhere, in the Tainted Land only over taint; Outer Lands ground is tainted
+    private void tendrilUnder(ServerLevel level, Entity target) {
+        BlockPos at = BlockPos.containing(target.getX(), target.getBoundingBox().minY, target.getZ());
+        boolean outer = level.getBiome(at).is(ModBiomes.ELDRITCH);
+        if (!outer && !(inTaint(level, at) && onTaint(level, at))) {
             return;
         }
-        if (outer && level.isEmptyBlock(target.blockPosition())) {
-            level.setBlock(target.blockPosition(), me.moonscenty.alchemia.block.taint.TaintFibreBlock.fitted(level,
-                    target.blockPosition(), me.moonscenty.alchemia.registry.ModBlocks.TAINT_FIBRE.get().defaultBlockState()), 3);
-        }
+        lashIn = 40 + random.nextInt(20);
         TaintacleTiny tendril = new TaintacleTiny(level);
         tendril.moveTo(target.getX() + random.nextFloat() - random.nextFloat(), target.getY(),
                 target.getZ() + random.nextFloat() - random.nextFloat(), 0.0F, 0.0F);
         level.addFreshEntity(tendril);
         playSound(ModSounds.TENTACLE.get(), getSoundVolume(), getVoicePitch());
+        if (outer && level.isEmptyBlock(at) && besideSolid(level, at)) {
+            BiomePaint.named(level, ModBiomes.TAINTED_LAND).ifPresent(tainted -> BiomePaint.paint(level, at, tainted));
+            level.setBlock(at, TaintFibreBlock.fitted(level, at, ModBlocks.TAINT_FIBRE.get().defaultBlockState()), 3);
+        }
+    }
+
+    private static boolean besideSolid(ServerLevel level, BlockPos at) {
+        for (net.minecraft.core.Direction side : net.minecraft.core.Direction.values()) {
+            if (level.getBlockState(at.relative(side)).isSolid()) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    @Override
+    public boolean hurt(DamageSource source, float amount) {
+        if (!level().isClientSide && sendsTendrils() && source.getEntity() != null
+                && distanceTo(source.getEntity()) > 16.0F) {
+            tendrilUnder((ServerLevel) level(), source.getEntity());
+        }
+        boolean hurt = super.hurt(source, amount);
+        if (hurt && source.getEntity() instanceof LivingEntity attacker && attacker != this) {
+            setTarget(attacker);
+        }
+        return hurt;
     }
 
     @Override
     public boolean doHurtTarget(Entity target) {
         level().broadcastEntityEvent(this, FLAILS);
         playSound(ModSounds.TENTACLE.get(), getSoundVolume(), getVoicePitch());
-        return super.doHurtTarget(target);
+        return target.hurt(me.moonscenty.alchemia.registry.ModDamageTypes.tentacle(this),
+                (float) getAttributeValue(Attributes.ATTACK_DAMAGE));
     }
 
     @Override
@@ -201,6 +287,6 @@ public class Taintacle extends Monster implements TaintedMob {
 
     @Override
     public boolean isPushable() {
-        return false;
+        return true;
     }
 }

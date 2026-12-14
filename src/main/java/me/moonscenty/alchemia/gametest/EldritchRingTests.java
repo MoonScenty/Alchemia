@@ -81,15 +81,21 @@ public class EldritchRingTests {
     public static void anObeliskKeepsTheOuterLandsStrong(GameTestHelper helper) {
         BlockPos at = new BlockPos(4, 2, 4);
         helper.setBlock(at, ModBlocks.ELDRITCH_OBELISK.get());
+        var guardian = new me.moonscenty.alchemia.entity.EldritchGuardian(helper.getLevel());
+        guardian.setData(ModAttachments.CHAMPION, Champions.ORDINARY);
+        guardian.moveTo(helper.absoluteVec(new BlockPos(6, 2, 4).getBottomCenter()));
+        guardian.setNoAi(true);
+        helper.getLevel().addFreshEntity(guardian);
         EldritchCrab crab = new EldritchCrab(helper.getLevel());
         crab.setData(ModAttachments.CHAMPION, Champions.ORDINARY);
-        crab.moveTo(helper.absoluteVec(new BlockPos(6, 2, 4).getBottomCenter()));
+        crab.moveTo(helper.absoluteVec(new BlockPos(4, 2, 6).getBottomCenter()));
         crab.setNoAi(true);
         helper.getLevel().addFreshEntity(crab);
         BlockPos absolute = helper.absolutePos(at);
         EldritchObeliskBlockEntity.tick(helper.getLevel(), absolute, helper.getLevel().getBlockState(absolute),
                 (EldritchObeliskBlockEntity) helper.getLevel().getBlockEntity(absolute));
-        helper.assertTrue(crab.hasEffect(MobEffects.DAMAGE_BOOST), "the crab is strong");
+        helper.assertTrue(guardian.hasEffect(MobEffects.DAMAGE_BOOST), "the guardian is strong");
+        helper.assertFalse(crab.hasEffect(MobEffects.DAMAGE_BOOST), "the crab is not of the eldritch side");
         helper.succeed();
     }
 

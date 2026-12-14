@@ -142,14 +142,19 @@ public class TaintedCreeper extends Monster implements TaintedMob {
                 near.addEffect(new MobEffectInstance(ModEffects.TAINT_POISON, POISONED_FOR, 0, false, true), this);
             }
         }
+        // original: each picked spot not yet Tainted Land is painted, and gets fibres if it can hold them
         BlockPos at = blockPosition();
+        var tainted = me.moonscenty.alchemia.aura.BiomePaint.named(level,
+                me.moonscenty.alchemia.worldgen.ModBiomes.TAINTED_LAND);
         for (int tries = 0; tries < 10; tries++) {
-            if (!random.nextBoolean()) {
-                continue;
-            }
             BlockPos spot = new BlockPos(at.getX() + (int) ((random.nextFloat() - random.nextFloat()) * 5.0F),
                     at.getY(),
                     at.getZ() + (int) ((random.nextFloat() - random.nextFloat()) * 5.0F));
+            if (!level.random.nextBoolean() || tainted.isEmpty()
+                    || Taintacle.inTaint(level, spot)) {
+                continue;
+            }
+            me.moonscenty.alchemia.aura.BiomePaint.paint(level, spot, tainted.get());
             if (level.getBlockState(spot.below()).isRedstoneConductor(level, spot.below())
                     && level.getBlockState(spot).canBeReplaced()) {
                 level.setBlockAndUpdate(spot, TaintSpread.fibres(level, spot));
@@ -181,6 +186,11 @@ public class TaintedCreeper extends Monster implements TaintedMob {
     protected void dropCustomDeathLoot(ServerLevel level, DamageSource source, boolean recentlyHit) {
         super.dropCustomDeathLoot(level, source, recentlyHit);
         spawnAtLocation(TaintedMob.gooOrTendril(random, 0.5F), getBbHeight() / 2.0F);
+    }
+
+    @Override
+    public boolean removeWhenFarAway(double distance) {
+        return false;
     }
 
     private static final class Swell extends Goal {

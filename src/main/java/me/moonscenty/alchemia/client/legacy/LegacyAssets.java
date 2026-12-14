@@ -523,6 +523,8 @@ public final class LegacyAssets {
         all.add(LegacyAsset.of("textures/item/legacy/knowledge_fragment.png")
                 .four("textures/items/knowledgefragment.png"));
         all.add(LegacyAsset.of("textures/entity/taint_crawler.png").four("textures/models/taint_spider.png"));
+        all.add(LegacyAsset.of("textures/entity/taint_crawler_eyes.png")
+                .four("textures/models/taint_spider_eyes.png"));
         all.add(LegacyAsset.of("textures/entity/taintacle.png").four("textures/models/taintacle.png")
                 .forModel(TAINTACLE));
         all.add(LegacyAsset.of("textures/item/legacy/tainted_goo.png").four("textures/items/taint_slime.png"));
@@ -704,6 +706,8 @@ public final class LegacyAssets {
                 .four("textures/models/eldritch_guardian.png").forModel(ELDRITCH_GUARDIAN));
         all.add(item("eldritch_eye", "eldritch_object"));
         all.add(LegacyAsset.of("textures/entity/eldritch_crab.png").four("textures/models/crab.png")
+                .forModel(ELDRITCH_CRAB));
+        all.add(LegacyAsset.of("textures/entity/eldritch_crab_overlay.png").four("textures/models/craboverlay.png")
                 .forModel(ELDRITCH_CRAB));
         for (String sound : List.of("chant1", "chant2", "chant3", "monolith", "wandfail", "egattack", "shock1",
                 "shock2", "learn", "crabtalk1", "crabtalk2", "crabtalk3", "crabclaw", "crabdeath", "egidle1", "egidle2",

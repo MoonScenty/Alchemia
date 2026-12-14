@@ -30,7 +30,7 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.ServerLevelAccessor;
 import net.minecraft.world.phys.AABB;
 
-public class InhabitedZombie extends Zombie implements EldritchMob {
+public class InhabitedZombie extends Zombie {
     public InhabitedZombie(EntityType<? extends InhabitedZombie> type, Level level) {
         super(type, level);
     }

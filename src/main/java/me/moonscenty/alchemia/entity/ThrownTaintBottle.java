@@ -68,28 +68,20 @@ public class ThrownTaintBottle extends ThrowableItemProjectile {
     private void spread(ServerLevel level) {
         BlockPos here = blockPosition();
         for (int tries = 0; tries < SPOTS; tries++) {
-            int x = (int) ((random.nextFloat() - random.nextFloat()) * 4.0F);
-            int z = (int) ((random.nextFloat() - random.nextFloat()) * 4.0F);
+            int x = (int) ((random.nextFloat() - random.nextFloat()) * 5.0F);
+            int z = (int) ((random.nextFloat() - random.nextFloat()) * 5.0F);
             BlockPos at = here.offset(x, 0, z);
             if (!level.random.nextBoolean()
                     || BiomePaint.at(level, at).is(ModBiomes.TAINTED_LAND)) {
                 continue;
             }
             BiomePaint.named(level, ModBiomes.TAINTED_LAND).ifPresent(tainted -> BiomePaint.paint(level, at, tainted));
-            if (!goo(level, at)) {
-                goo(level, at.below());
+            // original: fibres where the ground is a full block
+            BlockPos under = at.below();
+            if (level.getBlockState(under).isRedstoneConductor(level, under) && level.getBlockState(at).canBeReplaced()) {
+                level.setBlock(at, me.moonscenty.alchemia.block.taint.TaintSpread.fibres(level, at), Block.UPDATE_ALL);
             }
         }
-    }
-
-    private static boolean goo(ServerLevel level, BlockPos at) {
-        BlockPos under = at.below();
-        if (level.getBlockState(under).isFaceSturdy(level, under, Direction.UP)
-                && level.getBlockState(at).canBeReplaced()) {
-            level.setBlock(at, ModBlocks.FLUX_GOO.get().defaultBlockState(), Block.UPDATE_ALL);
-            return true;
-        }
-        return false;
     }
 
     @Override

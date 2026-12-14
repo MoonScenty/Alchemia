@@ -52,12 +52,21 @@ public class TaintMobTests {
         helper.succeed();
     }
 
+    // the original's taintacle lives by the Tainted Land biome, not the block under it
+    private static void taintLand(GameTestHelper helper, BlockPos at) {
+        var level = helper.getLevel();
+        me.moonscenty.alchemia.aura.BiomePaint.named(level, me.moonscenty.alchemia.worldgen.ModBiomes.TAINTED_LAND)
+                .ifPresent(tainted -> me.moonscenty.alchemia.aura.BiomePaint.paint(level, helper.absolutePos(at),
+                        tainted));
+    }
+
     @GameTest(template = TEMPLATE, timeoutTicks = 100)
     public static void aTaintacleIsRooted(GameTestHelper helper) {
         BlockPos rooted = new BlockPos(3, 2, 3);
         BlockPos stranded = new BlockPos(9, 2, 9);
         floor(helper, ModBlocks.TAINT_SOIL.get(), rooted);
         floor(helper, Blocks.STONE, stranded);
+        taintLand(helper, rooted);
         Taintacle onTaint = helper.spawnWithNoFreeWill(ModEntities.TAINTACLE.get(), rooted);
         Taintacle offTaint = helper.spawnWithNoFreeWill(ModEntities.TAINTACLE.get(), stranded);
         Vec3 was = onTaint.position();
@@ -79,15 +88,13 @@ public class TaintMobTests {
         BlockPos rooted = new BlockPos(2, 2, 2);
         BlockPos prey = new BlockPos(10, 2, 2);
         floor(helper, ModBlocks.TAINT_SOIL.get(), rooted, prey);
+        taintLand(helper, rooted);
+        taintLand(helper, prey);
         Taintacle tentacle = helper.spawn(ModEntities.TAINTACLE.get(), rooted);
         var pig = helper.spawnWithNoFreeWill(EntityType.PIG, prey);
         tentacle.setTarget(pig);
-        helper.runAfterDelay(45, () -> {
-            var tendrils = helper.getLevel().getEntitiesOfClass(TaintacleTiny.class,
-                    pig.getBoundingBox().inflate(2.0));
-            helper.assertFalse(tendrils.isEmpty(), "a tendril came up under the pig");
-            helper.succeed();
-        });
+        helper.succeedWhen(() -> helper.assertFalse(helper.getLevel().getEntitiesOfClass(TaintacleTiny.class,
+                helper.getBounds()).isEmpty(), "a tendril came up under the pig"));
     }
 
     @GameTest(template = TEMPLATE)

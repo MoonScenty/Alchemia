@@ -6,7 +6,7 @@ import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 
 import me.moonscenty.alchemia.Alchemia;
-import me.moonscenty.alchemia.entity.cult.CultistPortal;
+import me.moonscenty.alchemia.entity.boss.CultistPortal;
 import net.minecraft.client.renderer.LightTexture;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.RenderType;
@@ -22,18 +22,16 @@ public class CultistPortalRenderer extends EntityRenderer<CultistPortal> {
 
     public CultistPortalRenderer(EntityRendererProvider.Context context) {
         super(context);
-        shadowRadius = 0.0F;
+        shadowRadius = 0.1F;
+        shadowStrength = 0.5F;
     }
 
     @Override
     public void render(CultistPortal portal, float yaw, float partial, PoseStack pose, MultiBufferSource buffers,
             int light) {
-        if (!portal.isActive()) {
-            return;
-        }
         long frameClock = System.nanoTime() / 50_000_000L;
-        float halfHeight = 1.4F;
-        float open = Math.min(50.0F, portal.awake + partial);
+        float halfHeight = 1.5F;
+        float open = Math.min(50.0F, portal.tickCount + partial);
         if (portal.hurtTime > 0) {
             float flinch = Mth.sin(portal.hurtTime * 72.0F * Mth.DEG_TO_RAD);
             halfHeight -= flinch / 4.0F;
@@ -44,10 +42,10 @@ public class CultistPortalRenderer extends EntityRenderer<CultistPortal> {
             halfHeight += swell / 4.0F;
             open += 12.0F * swell;
         }
-        float halfWidth = open / 50.0F * 1.25F;
+        float halfWidth = open / 50.0F * 1.3F;
         float worn = (1.0F - portal.getHealth() / portal.getMaxHealth()) / 3.0F;
-        float a = Mth.sin(portal.awake / (5.0F - 12.0F * worn)) * worn + worn;
-        float b = Mth.sin(portal.awake / (6.0F - 15.0F * worn)) * worn + worn;
+        float a = Mth.sin(portal.tickCount / (5.0F - 12.0F * worn)) * worn + worn;
+        float b = Mth.sin(portal.tickCount / (6.0F - 15.0F * worn)) * worn + worn;
         float alpha = Mth.clamp(1.0F - a, 0.0F, 1.0F);
         halfHeight -= a / 4.0F;
         halfWidth -= b / 3.0F;

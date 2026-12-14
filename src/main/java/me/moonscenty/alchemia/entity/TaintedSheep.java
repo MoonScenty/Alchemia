@@ -124,10 +124,6 @@ public class TaintedSheep extends TaintedBeast implements IShearable {
         return grazing > 0 ? Mth.PI / 5.0F : getXRot() * Mth.DEG_TO_RAD;
     }
 
-    public void ate() {
-        setSheared(false);
-    }
-
     @Override
     public boolean isShearable(Player player, ItemStack item, Level level, BlockPos pos) {
         return isAlive() && !isSheared();
@@ -228,16 +224,22 @@ public class TaintedSheep extends TaintedBeast implements IShearable {
             if (left != 4 || !(sheep.level() instanceof ServerLevel level)) {
                 return;
             }
+            // original AIConvertGrass: fibres and Tainted Land where it eats; its wool does not grow back
             BlockPos at = sheep.blockPosition();
             if (level.getBlockState(at).is(Blocks.SHORT_GRASS)) {
                 level.levelEvent(2001, at, Block.getId(Blocks.SHORT_GRASS.defaultBlockState()));
                 level.setBlockAndUpdate(at, TaintSpread.fibres(level, at));
-                sheep.ate();
+                taint(level, at);
             } else if (level.getBlockState(at.below()).is(Blocks.GRASS_BLOCK)) {
                 level.levelEvent(2001, at.below(), Block.getId(Blocks.GRASS_BLOCK.defaultBlockState()));
                 level.setBlockAndUpdate(at, TaintSpread.fibres(level, at));
-                sheep.ate();
+                taint(level, at);
             }
+        }
+
+        private static void taint(ServerLevel level, BlockPos at) {
+            me.moonscenty.alchemia.aura.BiomePaint.named(level, me.moonscenty.alchemia.worldgen.ModBiomes.TAINTED_LAND)
+                    .ifPresent(tainted -> me.moonscenty.alchemia.aura.BiomePaint.paint(level, at, tainted));
         }
     }
 }

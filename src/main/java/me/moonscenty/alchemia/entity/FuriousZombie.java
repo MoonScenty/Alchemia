@@ -10,6 +10,7 @@ import net.minecraft.world.level.Level;
 
 // Unlike the original, the hitbox grows exactly with the model: its size is its anger.
 public class FuriousZombie extends AngryZombie {
+    public static final float BODY = 1.2F;
     private static final float CALM = 1.0F;
     private static final float FURIOUS = 2.0F;
     private static final float PER_BLOW = 0.1F;
@@ -63,8 +64,9 @@ public class FuriousZombie extends AngryZombie {
             anger = Math.max(CALM, anger - COOLS);
         }
         getAttribute(Attributes.ATTACK_DAMAGE).setBaseValue(BITE + (anger - CALM) * BITE_PER_ANGER);
-        if (getAttribute(Attributes.SCALE).getBaseValue() != anger) {
-            getAttribute(Attributes.SCALE).setBaseValue(anger);
+        // original: the body is (1.2 + anger) times a zombie's, the drawing only anger times
+        if (getAttribute(Attributes.SCALE).getBaseValue() != BODY + anger) {
+            getAttribute(Attributes.SCALE).setBaseValue(BODY + anger);
         }
     }
 }

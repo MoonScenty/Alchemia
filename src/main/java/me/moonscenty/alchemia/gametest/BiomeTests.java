@@ -151,7 +151,7 @@ public class BiomeTests {
     public static void theWildGrowsWhereTheOriginalPutsIt(GameTestHelper helper) {
         Holder<Biome> forest = any(helper, ModBiomes.MAGICAL_FOREST);
         helper.assertTrue(forest.is(ModTags.Biomes.HAS_GREATWOOD), "greatwood grows in the magical forest too");
-        helper.assertTrue(forest.is(ModTags.Biomes.HAS_ANGRY_ZOMBIES), "and angry zombies walk there");
+        helper.assertFalse(forest.is(ModTags.Biomes.HAS_ANGRY_ZOMBIES), "angry zombies keep to the plain lands");
         helper.assertFalse(forest.is(ModTags.Biomes.HAS_SILVERWOOD), "the forest grows its own silverwood");
         helper.assertTrue(any(helper, net.minecraft.world.level.biome.Biomes.FOREST).is(ModTags.Biomes.HAS_SILVERWOOD),
                 "silverwood stands in plain forest");
@@ -172,13 +172,15 @@ public class BiomeTests {
         var forest = any(helper, ModBiomes.MAGICAL_FOREST).value().getMobSettings()
                 .getMobs(net.minecraft.world.entity.MobCategory.MONSTER).unwrap();
         int pechWeight = 0;
+        int most = 0;
         for (var data : forest) {
             if (data.type == me.moonscenty.alchemia.registry.ModEntities.PECH.get()) {
                 pechWeight += data.getWeight().asInt();
-                helper.assertValueEqual(data.maxCount, 1, "pechs come one at a time");
+                most = Math.max(most, data.maxCount);
             }
         }
         helper.assertValueEqual(pechWeight, 20, "pech weight in the magical forest");
+        helper.assertValueEqual(most, 2, "the forest's own pechs come up to two");
 
         var eerie = any(helper, ModBiomes.EERIE).value().getMobSettings()
                 .getMobs(net.minecraft.world.entity.MobCategory.CREATURE).unwrap();

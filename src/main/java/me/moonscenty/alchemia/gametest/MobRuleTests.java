@@ -3,7 +3,6 @@ package me.moonscenty.alchemia.gametest;
 import me.moonscenty.alchemia.Alchemia;
 import me.moonscenty.alchemia.entity.ChampionModifier;
 import me.moonscenty.alchemia.entity.Champions;
-import me.moonscenty.alchemia.entity.EldritchCrab;
 import me.moonscenty.alchemia.entity.EldritchGuardian;
 import me.moonscenty.alchemia.entity.Pech;
 import me.moonscenty.alchemia.entity.Wisp;
@@ -28,7 +27,7 @@ public class MobRuleTests {
     private static final BlockPos AT = new BlockPos(8, 2, 8);
 
     private static boolean thornsLand(GameTestHelper helper, float shield) {
-        EldritchCrab crab = helper.spawnWithNoFreeWill(ModEntities.ELDRITCH_CRAB.get(), AT);
+        var crab = helper.spawnWithNoFreeWill(ModEntities.ELDRITCH_GUARDIAN.get(), AT);
         Zombie biter = helper.spawnWithNoFreeWill(EntityType.ZOMBIE, AT.east(2));
         Champions.make(crab, ChampionModifier.SPINED);
         crab.getAttribute(Attributes.MAX_ABSORPTION).setBaseValue(20.0);

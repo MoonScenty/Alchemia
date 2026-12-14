@@ -142,7 +142,7 @@ public final class Champions {
         boss.setData(ModAttachments.CHAMPION, modifier.ordinal());
         switch (modifier) {
             case BOLD -> add(boss, Attributes.MOVEMENT_SPEED, BOLD, 0.3, AttributeModifier.Operation.ADD_MULTIPLIED_BASE);
-            case MIGHTY -> add(boss, Attributes.ATTACK_DAMAGE, MIGHTY, 2.0,
+            case MIGHTY -> add(boss, Attributes.ATTACK_DAMAGE, MIGHTY, 3.0,
                     AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL);
             case WARDED -> {
                 int ward = ward(boss);
@@ -165,13 +165,13 @@ public final class Champions {
             modifier = ChampionModifier.BOLD;
         }
         mob.setData(ModAttachments.CHAMPION, modifier.ordinal());
-        add(mob, Attributes.MAX_HEALTH, HEALTH, 100.0, AttributeModifier.Operation.ADD_VALUE);
+        add(mob, Attributes.MAX_HEALTH, HEALTH, 30.0, AttributeModifier.Operation.ADD_VALUE);
         add(mob, Attributes.ATTACK_DAMAGE, DAMAGE, 2.0, AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL);
         mob.heal(25.0F);
         mob.setCustomName(Component.translatable(modifier.translationKey()).append(" ").append(mob.getName()));
         switch (modifier) {
             case BOLD -> add(mob, Attributes.MOVEMENT_SPEED, BOLD, 0.3, AttributeModifier.Operation.ADD_MULTIPLIED_BASE);
-            case MIGHTY -> add(mob, Attributes.ATTACK_DAMAGE, MIGHTY, 2.0,
+            case MIGHTY -> add(mob, Attributes.ATTACK_DAMAGE, MIGHTY, 3.0,
                     AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL);
             case WARDED -> {
                 int ward = ward(mob);

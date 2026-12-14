@@ -182,7 +182,7 @@ public abstract class ModLanguageProvider extends LanguageProvider {
         add("entity.alchemia.firebat", pick("Firebat", "불박쥐"));
         add("entity.alchemia.furious_zombie", pick("Furious Zombie", "격노한 좀비"));
         add("entity.alchemia.golem_orb", pick("Energy Orb", "에너지 구체"));
-        add("entity.alchemia.greater_cultist_portal", pick("Crimson Portal", "진홍 차원문"));
+        add("entity.alchemia.cultist_portal", pick("Crimson Portal", "진홍 차원문"));
         add("entity.alchemia.inhabited_zombie", pick("Shambling Husk", "비틀거리는 껍데기"));
         add("entity.alchemia.mind_spider", pick("Mind Spider", "정신 거미"));
         add("entity.alchemia.pech", pick("Pech Forager", "페크 채집꾼"));
@@ -692,6 +692,7 @@ public abstract class ModLanguageProvider extends LanguageProvider {
         add("message.alchemia.taint_item_poison", pick("The %s melts away and leaves its taint in you.",
                 "%s이(가) 녹아내리며 오염을 옮겼다."));
         add("death.attack.alchemia.dissolve", pick("%1$s melted away", "%1$s이(가) 녹아 없어졌다"));
+        add("death.attack.alchemia.tentacle", pick("%1$s was wrung out by %2$s", "%1$s이(가) %2$s에게 졸려 죽었다"));
         add("death.attack.alchemia.dissolve.player", pick("%1$s melted away while fighting %2$s",
                 "%1$s이(가) %2$s와(과) 싸우다 녹아 없어졌다"));
         add("note.alchemia.already_known", pick("You already know that.", "이미 알고 있다."));

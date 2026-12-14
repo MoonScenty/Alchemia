@@ -46,12 +46,8 @@ public class Wisp extends FlyingMob implements Enemy, OwnAspects {
     private static final double LIVES = 22.0;
     private static final double ZAPS = 3.0;
     private static final double REACH = 16.0;
-    private static final double ACROSS = 0.5;
-    private static final double UP = 0.7;
-    private static final double CLOSES = 0.1;
-    private static final float DRIFTING = 0.15F;
-    private static final float CHASING = 0.5F;
-    private static final double FALLS_OFF = 0.6;
+    private static final double ROAMS = 16.0;
+    private static final double PUSH = 0.1;
     private static final int GRUDGE = 200;
     private static final int ZAP_AT = 20;
     private static final float LANDS_ON_STILL = 0.66F;
@@ -59,8 +55,8 @@ public class Wisp extends FlyingMob implements Enemy, OwnAspects {
     // no natural spawn with this many wisps within 16 blocks
     private static final int CROWD = 8;
 
-    @Nullable
-    private BlockPos driftingTo;
+    private Vec3 waypoint = Vec3.ZERO;
+    private int courseChangeCooldown;
     private int grudge;
     private int attackCounter;
 
@@ -146,83 +142,99 @@ public class Wisp extends FlyingMob implements Enemy, OwnAspects {
                 me.moonscenty.alchemia.client.WispEffects.trail(this);
             }
         }
-        Vec3 moving = getDeltaMovement();
-        setDeltaMovement(moving.x, moving.y * FALLS_OFF, moving.z);
     }
 
+    // original EntityWisp.updateEntityActionState: a waypoint flight that never chases, zapping what it marks
     @Override
-    public void aiStep() {
-        super.aiStep();
-        if (!isAlive() || level().isClientSide) {
-            return;
-        }
+    protected void customServerAiStep() {
+        super.customServerAiStep();
         if (aspect() == null) {
-            setAspect(random.nextInt(10) != 0 ? ModAspects.randomPrimal(random)
-                    : ModAspects.compounds().get(random.nextInt(ModAspects.compounds().size())));
+            setAspect(firstAspect());
         }
         if (level().getDifficulty() == Difficulty.PEACEFUL) {
             discard();
             return;
         }
+        roam();
         LivingEntity target = getTarget();
-        if (target != null && hasLineOfSight(target)) {
-            if (distanceToSqr(target) > REACH * REACH / 2.0) {
-                steer(target.getX(), target.getY() + target.getEyeHeight() * 0.66, target.getZ(), CHASING);
-            }
-        } else {
-            drift();
-        }
-        if (target instanceof Player player && player.getAbilities().invulnerable
-                || target != null && !target.isAlive()) {
+        if (target != null && !target.isAlive()) {
             setTarget(null);
         }
         grudge--;
         if (random.nextInt(1000) == 0 && (getTarget() == null || grudge-- <= 0)) {
             Player nearest = level().getNearestPlayer(this, REACH);
-            setTarget(nearest);
-            if (nearest != null) {
+            setTarget(nearest != null && nearest.getAbilities().invulnerable ? null : nearest);
+            if (getTarget() != null) {
                 grudge = 50;
             }
         }
         zap();
     }
 
-    private void drift() {
-        if (driftingTo != null && (!level().isEmptyBlock(driftingTo)
-                || driftingTo.getY() < level().getMinBuildHeight() + 1
-                || driftingTo.getY() > level().getHeight(
-                        net.minecraft.world.level.levelgen.Heightmap.Types.MOTION_BLOCKING,
-                        driftingTo.getX(), driftingTo.getZ()) + 8)) {
-            driftingTo = null;
+    private Holder<Aspect> firstAspect() {
+        if (level().getBiome(BlockPos.containing(Math.ceil(getX()), getY(), Math.ceil(getZ())))
+                .is(me.moonscenty.alchemia.worldgen.ModBiomes.EERIE)) {
+            return java.util.List.<Holder<Aspect>>of(ModAspects.DARKNESS, ModAspects.UNDEAD, ModAspects.ENTROPY, ModAspects.ELDRITCH,
+                    ModAspects.POISON, ModAspects.DEATH).get(random.nextInt(6));
         }
-        if (driftingTo == null || random.nextInt(30) == 0 || driftingTo.distToCenterSqr(position()) < 4.0) {
-            driftingTo = BlockPos.containing(getX() + random.nextInt(7) - random.nextInt(7),
-                    getY() + random.nextInt(6) - 2, getZ() + random.nextInt(7) - random.nextInt(7));
-        }
-        steer(driftingTo.getX() + 0.5, driftingTo.getY() + 0.1, driftingTo.getZ() + 0.5, DRIFTING);
+        return level().random.nextInt(10) != 0 ? ModAspects.randomPrimal(level().random)
+                : ModAspects.compounds().get(level().random.nextInt(ModAspects.compounds().size()));
     }
 
-    private void steer(double x, double y, double z, float forward) {
-        Vec3 moving = getDeltaMovement();
-        double dx = moving.x + (Math.signum(x - getX()) * ACROSS - moving.x) * CLOSES;
-        double dy = moving.y + (Math.signum(y - getY()) * UP - moving.y) * CLOSES;
-        double dz = moving.z + (Math.signum(z - getZ()) * ACROSS - moving.z) * CLOSES;
-        setDeltaMovement(dx, dy, dz);
-        float facing = (float) (Mth.atan2(dz, dx) * Mth.RAD_TO_DEG) - 90.0F;
-        zza = forward;
-        setYRot(getYRot() + Mth.wrapDegrees(facing - getYRot()));
+    private void roam() {
+        Vec3 toward = waypoint.subtract(position());
+        double away = toward.lengthSqr();
+        if (away < 1.0 || away > 3600.0) {
+            waypoint = position().add((random.nextFloat() * 2.0F - 1.0F) * ROAMS,
+                    (random.nextFloat() * 2.0F - 1.0F) * ROAMS, (random.nextFloat() * 2.0F - 1.0F) * ROAMS);
+            toward = waypoint.subtract(position());
+            away = toward.lengthSqr();
+        }
+        if (courseChangeCooldown-- <= 0) {
+            courseChangeCooldown += random.nextInt(5) + 2;
+            double length = Math.sqrt(away);
+            if (traversable(toward, length)) {
+                setDeltaMovement(getDeltaMovement().add(toward.scale(PUSH / length)));
+            } else {
+                waypoint = position();
+            }
+        }
+    }
+
+    private boolean traversable(Vec3 toward, double length) {
+        Vec3 step = toward.scale(1.0 / length);
+        net.minecraft.world.phys.AABB box = getBoundingBox();
+        for (int i = 1; i < length; i++) {
+            box = box.move(step);
+            if (!level().noCollision(this, box)) {
+                return false;
+            }
+        }
+        BlockPos at = BlockPos.containing((int) waypoint.x, (int) waypoint.y, (int) waypoint.z);
+        if (!level().getFluidState(at).isEmpty()) {
+            return false;
+        }
+        for (int down = 0; down < 11; down++) {
+            if (!level().isEmptyBlock(at.below(down))) {
+                return true;
+            }
+        }
+        return false;
     }
 
     private void zap() {
         LivingEntity target = getTarget();
         if (target == null || target.distanceToSqr(this) >= REACH * REACH) {
+            Vec3 moving = getDeltaMovement();
+            face(-(float) Mth.atan2(moving.x, moving.z) * Mth.RAD_TO_DEG);
+            if (attackCounter > 0) {
+                attackCounter--;
+            }
             return;
         }
         double dx = target.getX() - getX();
         double dz = target.getZ() - getZ();
-        float facing = -(float) Mth.atan2(dx, dz) * Mth.RAD_TO_DEG;
-        setYRot(facing);
-        yBodyRot = facing;
+        face(-(float) Mth.atan2(dx, dz) * Mth.RAD_TO_DEG);
         if (!hasLineOfSight(target)) {
             if (attackCounter > 0) {
                 attackCounter--;
@@ -233,7 +245,7 @@ public class Wisp extends FlyingMob implements Enemy, OwnAspects {
             return;
         }
         playSound(ModSounds.ZAP.get(), 1.0F, 1.1F);
-        spark((ServerLevel) level(), target);
+        me.moonscenty.alchemia.network.WispZap.send(this, target);
         float damage = (float) getAttributeValue(Attributes.ATTACK_DAMAGE);
         Vec3 moving = target.getDeltaMovement();
         boolean still = Math.abs(moving.x) <= 0.1 && Math.abs(moving.y) <= 0.1 && Math.abs(moving.z) <= 0.1;
@@ -243,14 +255,9 @@ public class Wisp extends FlyingMob implements Enemy, OwnAspects {
         attackCounter = -20 + random.nextInt(20);
     }
 
-    private void spark(ServerLevel level, LivingEntity target) {
-        Vec3 from = position().add(0.0, getBbHeight() / 2.0, 0.0);
-        Vec3 to = target.position().add(0.0, target.getBbHeight() / 2.0, 0.0);
-        int steps = Math.max(2, (int) (from.distanceTo(to) * 3));
-        for (int step = 0; step <= steps; step++) {
-            Vec3 at = from.lerp(to, step / (double) steps);
-            level.sendParticles(ParticleTypes.ELECTRIC_SPARK, at.x, at.y, at.z, 1, 0.05, 0.05, 0.05, 0.0);
-        }
+    private void face(float yaw) {
+        setYRot(yaw);
+        yBodyRot = yaw;
     }
 
     @Override
@@ -310,18 +317,6 @@ public class Wisp extends FlyingMob implements Enemy, OwnAspects {
     public void readAdditionalSaveData(CompoundTag tag) {
         super.readAdditionalSaveData(tag);
         entityData.set(ASPECT, tag.getString("Aspect"));
-    }
-
-    public static boolean fromFlux(ServerLevel level, BlockPos ground, RandomSource random) {
-        if (ground.getY() + 5 >= level.getMaxBuildHeight()) {
-            return false;
-        }
-        Wisp wisp = new Wisp(level);
-        wisp.moveTo(ground.getX() + 0.5, ground.getY() + 5, ground.getZ() + 0.5, 0.0F, 0.0F);
-        if (random.nextInt(3) == 0) {
-            wisp.setAspect(ModAspects.TAINT);
-        }
-        return level.addFreshEntity(wisp);
     }
 
     @Override

@@ -7,8 +7,6 @@ import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.util.RandomSource;
 
 public final class WispEffects {
-    private static final int PUFF = 8;
-
     private WispEffects() {
     }
 
@@ -26,9 +24,22 @@ public final class WispEffects {
                 0.0F));
     }
 
+    // original: FXBurst at the wisp's middle
     public static void burst(Wisp wisp) {
-        for (int mote = 0; mote < PUFF; mote++) {
-            trail(wisp);
+        if (wisp.level() instanceof ClientLevel level) {
+            NodeEffects.burst(level, wisp.getX(), wisp.getY() + 0.45, wisp.getZ(), 1.0F);
+        }
+    }
+
+    public static void zap(me.moonscenty.alchemia.network.WispZap zap) {
+        ClientLevel level = Minecraft.getInstance().level;
+        if (level == null) {
+            return;
+        }
+        var wisp = level.getEntity(zap.wisp());
+        var target = level.getEntity(zap.target());
+        if (wisp != null && target != null) {
+            me.moonscenty.alchemia.client.particle.LightningBolt.entityBolt(level, wisp, target);
         }
     }
 }

@@ -1,7 +1,6 @@
 package me.moonscenty.alchemia.entity.boss;
 
 import me.moonscenty.alchemia.entity.Champions;
-import me.moonscenty.alchemia.entity.EldritchMob;
 import me.moonscenty.alchemia.entity.Taintacle;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.network.chat.Component;
@@ -26,7 +25,7 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.ServerLevelAccessor;
 import net.minecraft.world.phys.AABB;
 
-public class TaintacleGiant extends Taintacle implements EldritchMob {
+public class TaintacleGiant extends Taintacle {
     private static final EntityDataAccessor<Integer> ANGER = SynchedEntityData.defineId(TaintacleGiant.class,
             EntityDataSerializers.INT);
     private final ServerBossEvent bar = new ServerBossEvent(Component.empty(), BossEvent.BossBarColor.PURPLE,
@@ -40,7 +39,7 @@ public class TaintacleGiant extends Taintacle implements EldritchMob {
 
     public static AttributeSupplier.Builder attributes() {
         return Taintacle.attributes()
-                .add(Attributes.MAX_HEALTH, 175.0)
+                .add(Attributes.MAX_HEALTH, 125.0)
                 .add(Attributes.ATTACK_DAMAGE, 9.0)
                 .add(Attributes.KNOCKBACK_RESISTANCE, 0.0);
     }
@@ -49,11 +48,6 @@ public class TaintacleGiant extends Taintacle implements EldritchMob {
     protected void defineSynchedData(SynchedEntityData.Builder builder) {
         super.defineSynchedData(builder);
         builder.define(ANGER, 0);
-    }
-
-    @Override
-    protected double reach() {
-        return 2.5 + random.nextFloat();
     }
 
     @Override
@@ -113,7 +107,7 @@ public class TaintacleGiant extends Taintacle implements EldritchMob {
     protected void dropCustomDeathLoot(ServerLevel level, DamageSource source, boolean recentlyHit) {
         if (level.getEntitiesOfClass(TaintacleGiant.class, new AABB(blockPosition()).inflate(48.0),
                 other -> other != this && other.isAlive()).isEmpty()) {
-            ThaumcraftBoss.dropPearls(this);
+            ThaumcraftBoss.dropPearl(this);
         }
     }
 

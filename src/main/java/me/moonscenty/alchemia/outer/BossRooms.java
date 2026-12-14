@@ -5,7 +5,7 @@ import me.moonscenty.alchemia.entity.Champions;
 import me.moonscenty.alchemia.entity.Taintacle;
 import me.moonscenty.alchemia.entity.boss.EldritchGolem;
 import me.moonscenty.alchemia.entity.boss.EldritchWarden;
-import me.moonscenty.alchemia.entity.boss.GreaterCultistPortal;
+import me.moonscenty.alchemia.entity.boss.CultistPortal;
 import me.moonscenty.alchemia.entity.boss.TaintacleGiant;
 import me.moonscenty.alchemia.aura.BiomePaint;
 import me.moonscenty.alchemia.worldgen.ModBiomes;
@@ -241,7 +241,7 @@ public final class BossRooms {
                 }
             }
         }
-        GreaterCultistPortal portal = ModEntities.GREATER_CULTIST_PORTAL.get().create(level);
+        CultistPortal portal = ModEntities.CULTIST_PORTAL.get().create(level);
         if (portal != null) {
             portal.moveTo(x + 0.5, y + 2, z + 0.5, 0.0F, 0.0F);
             level.addFreshEntity(portal);

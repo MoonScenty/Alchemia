@@ -53,6 +53,8 @@ public class ModNetwork {
                 () -> me.moonscenty.alchemia.client.BlockBubbles.around(payload.at(), payload.colour())));
         registrar.playToClient(NodeZap.TYPE, NodeZap.STREAM_CODEC, (payload, context) -> context.enqueueWork(
                 () -> me.moonscenty.alchemia.client.NodeEffects.zap(payload.from(), payload.to())));
+        registrar.playToClient(WispZap.TYPE, WispZap.STREAM_CODEC, (payload, context) -> context.enqueueWork(
+                () -> me.moonscenty.alchemia.client.WispEffects.zap(payload)));
         registrar.playToClient(BlockArc.TYPE, BlockArc.STREAM_CODEC, (payload, context) -> context.enqueueWork(
                 () -> me.moonscenty.alchemia.client.EldritchEffects.blockArc(payload)));
         registrar.playToClient(ResearchLearned.TYPE, ResearchLearned.STREAM_CODEC, (payload, context) -> context

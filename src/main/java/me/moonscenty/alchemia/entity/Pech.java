@@ -9,7 +9,6 @@ import javax.annotation.Nullable;
 import me.moonscenty.alchemia.aspect.AspectList;
 import me.moonscenty.alchemia.aspect.OwnAspects;
 import me.moonscenty.alchemia.item.WandItem;
-import me.moonscenty.alchemia.item.WispyEssenceItem;
 import me.moonscenty.alchemia.menu.PechMenu;
 import me.moonscenty.alchemia.registry.ModAspects;
 import me.moonscenty.alchemia.registry.ModEntities;
@@ -535,20 +534,17 @@ public class Pech extends Monster implements RangedAttackMob, OwnAspects {
     @Override
     protected void dropCustomDeathLoot(ServerLevel level, DamageSource source, boolean recentlyHit) {
         int looting = Looting.of(source);
+        // original EntityPech.dropFewItems; its Mana Beans wait on the Mana Bean itself
         for (int slot = 0; slot < PACK; slot++) {
             ItemStack held = pack.get(slot);
-            if (!held.isEmpty() && random.nextFloat() < 0.33F) {
+            if (!held.isEmpty() && level.random.nextFloat() < 0.88F) {
                 spawnAtLocation(held.copy(), 1.5F);
-            } else if (random.nextFloat() > 0.33F) {
-                spawnAtLocation(new ItemStack(ModItems.COIN.get()), 1.5F);
             }
         }
-        for (int tries = 0; tries < 1 + looting; tries++) {
-            if (random.nextBoolean()) {
-                spawnAtLocation(WispyEssenceItem.of(ModAspects.randomPrimal(random)), 1.5F);
-            }
+        if (level.random.nextInt(10) < 1 + looting) {
+            spawnAtLocation(new ItemStack(ModItems.COIN.get()), 1.5F);
         }
-        if (random.nextInt(50) < 1 + looting) {
+        if (Looting.rare(this, recentlyHit, looting)) {
             spawnAtLocation(new ItemStack(ModItems.KNOWLEDGE_FRAGMENT.get()), 1.5F);
         }
         super.dropCustomDeathLoot(level, source, recentlyHit);

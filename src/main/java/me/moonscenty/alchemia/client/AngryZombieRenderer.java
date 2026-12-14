@@ -14,6 +14,16 @@ public class AngryZombieRenderer extends ZombieRenderer {
     }
 
     @Override
+    protected void scale(Zombie zombie, com.mojang.blaze3d.vertex.PoseStack pose, float partial) {
+        super.scale(zombie, pose, partial);
+        if (zombie instanceof me.moonscenty.alchemia.entity.FuriousZombie) {
+            float body = zombie.getScale();
+            float drawn = Math.max(0.0F, body - me.moonscenty.alchemia.entity.FuriousZombie.BODY) / body;
+            pose.scale(drawn, drawn, drawn);
+        }
+    }
+
+    @Override
     public ResourceLocation getTextureLocation(Zombie zombie) {
         return SKIN;
     }

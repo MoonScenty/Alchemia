@@ -26,7 +26,10 @@ public class EldritchGuardianRenderer extends MobRenderer<EldritchGuardian, Eldr
             int light) {
         var viewer = Minecraft.getInstance().getCameraEntity();
         float alpha = SOLID;
-        if (viewer != null) {
+        // original: solid in the Outer Lands, faint elsewhere
+        if (guardian.level().dimension() == me.moonscenty.alchemia.outer.OuterLands.LEVEL) {
+            alpha = 1.0F;
+        } else if (viewer != null) {
             float far = guardian.level().getDifficulty() == Difficulty.HARD ? 576.0F : 1024.0F;
             float away = (float) guardian.distanceToSqr(viewer);
             if (away >= NEAR) {

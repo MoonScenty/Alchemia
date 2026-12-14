@@ -1,29 +1,13 @@
 package me.moonscenty.alchemia.entity;
 
-import me.moonscenty.alchemia.player.effect.ModEffects;
 import me.moonscenty.alchemia.registry.ModItems;
 import net.minecraft.util.RandomSource;
-import net.minecraft.world.Difficulty;
-import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.entity.Entity;
-import net.minecraft.world.entity.LivingEntity;
-import net.minecraft.world.entity.Mob;
 import net.minecraft.world.item.ItemStack;
 
 public interface TaintedMob {
     static boolean allied(Entity other) {
         return other instanceof TaintedMob;
-    }
-
-    static void poison(Mob biter, Entity victim) {
-        if (!(victim instanceof LivingEntity living)) {
-            return;
-        }
-        Difficulty difficulty = biter.level().getDifficulty();
-        int strength = difficulty == Difficulty.NORMAL ? 3 : difficulty == Difficulty.HARD ? 6 : 0;
-        if (strength > 0 && biter.getRandom().nextInt(strength + 1) > 2) {
-            living.addEffect(new MobEffectInstance(ModEffects.TAINT_POISON, strength * 20, 0), biter);
-        }
     }
 
     static ItemStack gooOrTendril(RandomSource random, float goo) {

@@ -36,7 +36,7 @@ public class TaintSwarm extends Monster implements TaintedMob {
     // original's values
     private static final double LIVES = 30.0;
     private static final double BITES = 2.0;
-    private static final double HUNTS = 8.0;
+    private static final double HUNTS = 12.0;
     private static final float REACH = 3.0F;
     private static final int WEAKENS_FOR = 100;
     // damage per tick to a summoned swarm with nothing to bite
@@ -129,7 +129,7 @@ public class TaintSwarm extends Monster implements TaintedMob {
         if (driftingTo != null && (!level().isEmptyBlock(driftingTo)
                 || driftingTo.getY() < level().getMinBuildHeight() + 1
                 || driftingTo.getY() > level().getHeight(Heightmap.Types.MOTION_BLOCKING, driftingTo.getX(),
-                        driftingTo.getZ()) + 2
+                        driftingTo.getZ()) + 8
                 || !level().getBiome(driftingTo).is(me.moonscenty.alchemia.worldgen.ModBiomes.TAINTED_LAND))) {
             driftingTo = null;
         }
@@ -206,11 +206,6 @@ public class TaintSwarm extends Monster implements TaintedMob {
     @Override
     protected float getSoundVolume() {
         return 0.1F;
-    }
-
-    @Override
-    protected SoundEvent getAmbientSound() {
-        return ModSounds.SWARM.get();
     }
 
     @Override

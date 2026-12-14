@@ -241,7 +241,7 @@ public abstract class ThaumcraftBoss extends Monster {
             }
             if (amount > MOST_A_BLOW_DOES) {
                 if (anger() == 0) {
-                    enrage(amount, 10.0F);
+                    enrage(amount);
                     if (source.getEntity() instanceof Player player) {
                         player.sendSystemMessage(Component.translatable("entity.alchemia.boss.enraged",
                                 getDisplayName()));
@@ -253,9 +253,9 @@ public abstract class ThaumcraftBoss extends Monster {
         return super.hurt(source, amount);
     }
 
-    protected void enrage(float amount, float strengthBy) {
+    protected void enrage(float amount) {
         addEffect(new MobEffectInstance(MobEffects.REGENERATION, 200, (int) (amount / 15.0F)));
-        addEffect(new MobEffectInstance(MobEffects.DAMAGE_BOOST, 200, (int) (amount / strengthBy)));
+        addEffect(new MobEffectInstance(MobEffects.DAMAGE_BOOST, 200, (int) (amount / 40.0F)));
         addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SPEED, 200, (int) (amount / 40.0F)));
         setAnger(200);
     }
@@ -287,16 +287,16 @@ public abstract class ThaumcraftBoss extends Monster {
     @Override
     protected void dropCustomDeathLoot(ServerLevel level, DamageSource source, boolean recentlyHit) {
         super.dropCustomDeathLoot(level, source, recentlyHit);
-        dropPearls(this);
+        dropPearl(this);
         ItemEntity bag = spawnAtLocation(new ItemStack(ModItems.LOOT_BAG_RARE.get()), 1.5F);
         if (bag != null) {
             bag.setUnlimitedLifetime();
         }
     }
 
-    public static void dropPearls(LivingEntity from) {
+    public static void dropPearl(LivingEntity from) {
         ItemEntity pearls = new ItemEntity(from.level(), from.getX(), from.getY() + from.getBbHeight() / 2.0,
-                from.getZ(), new ItemStack(ModItems.PRIMORDIAL_PEARL.get(), 1 + from.getRandom().nextInt(2)));
+                from.getZ(), new ItemStack(ModItems.PRIMORDIAL_PEARL.get()));
         pearls.setDeltaMovement(0.0, 0.1, 0.0);
         pearls.setNoGravity(true);
         pearls.setUnlimitedLifetime();

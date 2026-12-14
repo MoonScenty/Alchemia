@@ -8,7 +8,7 @@ import net.minecraft.world.level.Level;
 
 public class TaintacleTiny extends Taintacle {
     // original's values
-    private static final double LIVES = 5.0;
+    private static final double LIVES = 8.0;
     private static final double LASHES = 2.0;
     private static final int LASTS = 200;
 
@@ -27,11 +27,6 @@ public class TaintacleTiny extends Taintacle {
         return Taintacle.attributes()
                 .add(Attributes.MAX_HEALTH, LIVES)
                 .add(Attributes.ATTACK_DAMAGE, LASHES);
-    }
-
-    @Override
-    protected double reach() {
-        return 0.0;
     }
 
     @Override

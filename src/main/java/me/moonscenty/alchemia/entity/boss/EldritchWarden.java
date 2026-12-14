@@ -64,11 +64,11 @@ public class EldritchWarden extends ThaumcraftBoss implements RangedAttackMob, E
 
     public static AttributeSupplier.Builder attributes() {
         return bossAttributes()
-                .add(Attributes.MAX_HEALTH, 400.0)
+                .add(Attributes.MAX_HEALTH, 200.0)
                 .add(Attributes.MOVEMENT_SPEED, 0.33)
                 .add(Attributes.ATTACK_DAMAGE, 10.0)
                 .add(Attributes.ARMOR, 4.0)
-                .add(Attributes.MAX_ABSORPTION, 264.0);
+                .add(Attributes.MAX_ABSORPTION, 132.0);
     }
 
     @Override

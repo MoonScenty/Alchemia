@@ -32,7 +32,7 @@ public class CultistKnight extends Cultist {
     }
 
     public static AttributeSupplier.Builder attributes() {
-        return Cultist.attributes().add(Attributes.MAX_HEALTH, 30.0);
+        return Cultist.attributes().add(Attributes.MAX_HEALTH, 36.0);
     }
 
     @Override

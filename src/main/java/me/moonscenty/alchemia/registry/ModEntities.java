@@ -98,7 +98,7 @@ public class ModEntities {
     public static final DeferredHolder<EntityType<?>, EntityType<ShockOrb>> SHOCK_ORB =
             ENTITIES.register("shock_orb", () -> EntityType.Builder
                     .<ShockOrb>of(ShockOrb::new, MobCategory.MISC)
-                    .sized(0.5F, 0.5F)
+                    .sized(0.25F, 0.25F)
                     .clientTrackingRange(8)
                     .updateInterval(4)
                     .noSummon()
@@ -121,11 +121,11 @@ public class ModEntities {
                     .<me.moonscenty.alchemia.entity.boss.CultistLeader>of(me.moonscenty.alchemia.entity.boss.CultistLeader::new, MobCategory.MONSTER)
                     .sized(0.75F, 2.25F).clientTrackingRange(10).updateInterval(3)
                     .build("cultist_leader"));
-    public static final DeferredHolder<EntityType<?>, EntityType<me.moonscenty.alchemia.entity.boss.GreaterCultistPortal>> GREATER_CULTIST_PORTAL =
-            ENTITIES.register("greater_cultist_portal", () -> EntityType.Builder
-                    .<me.moonscenty.alchemia.entity.boss.GreaterCultistPortal>of(me.moonscenty.alchemia.entity.boss.GreaterCultistPortal::new, MobCategory.MONSTER)
+    public static final DeferredHolder<EntityType<?>, EntityType<me.moonscenty.alchemia.entity.boss.CultistPortal>> CULTIST_PORTAL =
+            ENTITIES.register("cultist_portal", () -> EntityType.Builder
+                    .<me.moonscenty.alchemia.entity.boss.CultistPortal>of(me.moonscenty.alchemia.entity.boss.CultistPortal::new, MobCategory.MONSTER)
                     .sized(1.5F, 3.0F).fireImmune().clientTrackingRange(10).updateInterval(20)
-                    .build("greater_cultist_portal"));
+                    .build("cultist_portal"));
     public static final DeferredHolder<EntityType<?>, EntityType<me.moonscenty.alchemia.entity.boss.TaintacleGiant>> TAINTACLE_GIANT =
             ENTITIES.register("taintacle_giant", () -> EntityType.Builder
                     .<me.moonscenty.alchemia.entity.boss.TaintacleGiant>of(me.moonscenty.alchemia.entity.boss.TaintacleGiant::new, MobCategory.MONSTER)
@@ -175,7 +175,6 @@ public class ModEntities {
                     .<me.moonscenty.alchemia.entity.Wisp>of(me.moonscenty.alchemia.entity.Wisp::new,
                             MobCategory.MONSTER)
                     .sized(0.9F, 0.9F)
-                    .fireImmune()
                     .clientTrackingRange(8)
                     .updateInterval(3)
                     .build("wisp"));
@@ -209,7 +208,7 @@ public class ModEntities {
             TAINTACLE = ENTITIES.register("taintacle", () -> EntityType.Builder
                     .<me.moonscenty.alchemia.entity.Taintacle>of(me.moonscenty.alchemia.entity.Taintacle::new,
                             MobCategory.MONSTER)
-                    .sized(0.8F, 3.0F)
+                    .sized(0.66F, 3.0F)
                     .clientTrackingRange(8)
                     .build("taintacle"));
     public static final DeferredHolder<EntityType<?>, EntityType<me.moonscenty.alchemia.entity.TaintacleTiny>>
@@ -339,8 +338,8 @@ public class ModEntities {
             MIND_SPIDER = ENTITIES.register("mind_spider", () -> EntityType.Builder
                     .<me.moonscenty.alchemia.entity.MindSpider>of(
                             me.moonscenty.alchemia.entity.MindSpider::new, MobCategory.MONSTER)
-                    .sized(0.7F, 0.5F)
-                    .eyeHeight(0.45F)
+                    .sized(0.3F, 0.3F)
+                    .eyeHeight(0.25F)
                     .clientTrackingRange(8)
                     .build("mind_spider"));
     public static final DeferredHolder<EntityType<?>, EntityType<me.moonscenty.alchemia.entity.EldritchOrb>>
@@ -367,7 +366,7 @@ public class ModEntities {
         event.put(ELDRITCH_WARDEN.get(), me.moonscenty.alchemia.entity.boss.EldritchWarden.attributes().build());
         event.put(ELDRITCH_GOLEM.get(), me.moonscenty.alchemia.entity.boss.EldritchGolem.attributes().build());
         event.put(CULTIST_LEADER.get(), me.moonscenty.alchemia.entity.boss.CultistLeader.attributes().build());
-        event.put(GREATER_CULTIST_PORTAL.get(), me.moonscenty.alchemia.entity.boss.GreaterCultistPortal.attributes().build());
+        event.put(CULTIST_PORTAL.get(), me.moonscenty.alchemia.entity.boss.CultistPortal.attributes().build());
         event.put(TAINTACLE_GIANT.get(), me.moonscenty.alchemia.entity.boss.TaintacleGiant.attributes().build());
         event.put(CULTIST_KNIGHT.get(), me.moonscenty.alchemia.entity.cult.CultistKnight.attributes().build());
         event.put(ELDRITCH_CRAB.get(), me.moonscenty.alchemia.entity.EldritchCrab.attributes().build());
@@ -408,7 +407,7 @@ public class ModEntities {
                 Monster::checkMonsterSpawnRules, RegisterSpawnPlacementsEvent.Operation.REPLACE);
         event.register(FIRE_BAT.get(), SpawnPlacementTypes.ON_GROUND, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
                 FireBat::checkSpawnRules, RegisterSpawnPlacementsEvent.Operation.REPLACE);
-        event.register(WISP.get(), SpawnPlacementTypes.NO_RESTRICTIONS, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
+        event.register(WISP.get(), SpawnPlacementTypes.ON_GROUND, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
                 me.moonscenty.alchemia.entity.Wisp::checkSpawnRules, RegisterSpawnPlacementsEvent.Operation.REPLACE);
         event.register(PECH.get(), SpawnPlacementTypes.ON_GROUND, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
                 me.moonscenty.alchemia.entity.Pech::checkSpawnRules, RegisterSpawnPlacementsEvent.Operation.REPLACE);

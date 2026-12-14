@@ -20,6 +20,7 @@ import net.minecraft.world.phys.HitResult;
 import net.minecraft.world.phys.Vec3;
 
 public class GolemOrb extends ThrowableProjectile {
+    private static final byte BURSTS = 17;
     private static final EntityDataAccessor<Integer> TARGET = SynchedEntityData.defineId(GolemOrb.class,
             EntityDataSerializers.INT);
     private static final EntityDataAccessor<Boolean> RED = SynchedEntityData.defineId(GolemOrb.class,
@@ -88,7 +89,17 @@ public class GolemOrb extends ThrowableProjectile {
         super.onHit(hit);
         if (!level().isClientSide) {
             playSound(ModSounds.SHOCK.get(), 1.0F, 1.0F + (random.nextFloat() - random.nextFloat()) * 0.2F);
+            level().broadcastEntityEvent(this, BURSTS);
             discard();
+        }
+    }
+
+    @Override
+    public void handleEntityEvent(byte id) {
+        if (id == BURSTS) {
+            me.moonscenty.alchemia.client.NodeEffects.burst(this, 1.0F);
+        } else {
+            super.handleEntityEvent(id);
         }
     }
 

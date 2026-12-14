@@ -61,4 +61,9 @@ public class TaintedCow extends TaintedBeast {
         super.dropCustomDeathLoot(level, source, recentlyHit);
         spawnAtLocation(TaintedMob.gooOrTendril(random, 0.5F), getBbHeight() / 2.0F);
     }
+
+    @Override
+    public boolean removeWhenFarAway(double distance) {
+        return true;
+    }
 }

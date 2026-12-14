@@ -2,8 +2,6 @@ package me.moonscenty.alchemia.entity.cult;
 
 import me.moonscenty.alchemia.entity.Home;
 import me.moonscenty.alchemia.entity.Looting;
-import me.moonscenty.alchemia.item.CrimsonRitesItem;
-import me.moonscenty.alchemia.player.PlayerKnowledge;
 import me.moonscenty.alchemia.registry.ModItems;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.server.level.ServerLevel;
@@ -22,16 +20,14 @@ import net.minecraft.world.entity.ai.goal.target.TargetGoal;
 import net.minecraft.world.entity.ai.navigation.GroundPathNavigation;
 import net.minecraft.world.entity.ai.targeting.TargetingConditions;
 import net.minecraft.world.entity.monster.Monster;
-import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.ServerLevelAccessor;
 import net.minecraft.world.phys.AABB;
-import net.neoforged.neoforge.common.util.FakePlayer;
 
 public abstract class Cultist extends Monster {
-    // original's: twice the follow range across, 10 up
-    private static final double CALLS_ACROSS = 64.0;
+    // original AICultistHurtByTarget: the follow range across, 10 up
+    private static final double CALLS_ACROSS = 32.0;
     private static final double CALLS_UP = 10.0;
 
     protected Cultist(EntityType<? extends Cultist> type, Level level) {
@@ -89,22 +85,15 @@ public abstract class Cultist extends Monster {
         super.dropCustomDeathLoot(level, source, recentlyHit);
         int looting = Looting.of(source);
         int roll = random.nextInt(10);
-        if (roll <= 1) {
+        if (roll == 0) {
+            spawnAtLocation(new ItemStack(ModItems.KNOWLEDGE_FRAGMENT.get()), 1.5F);
+        } else if (roll == 1) {
             spawnAtLocation(new ItemStack(ModItems.VOID_SEED.get()), 1.5F);
         } else if (roll <= 3 + looting) {
             spawnAtLocation(new ItemStack(ModItems.COIN.get()), 1.5F);
         }
-        if (recentlyHit && random.nextFloat() < 0.025F + looting * 0.01F) {
-            spawnAtLocation(new ItemStack(ModItems.KNOWLEDGE_FRAGMENT.get()), 1.0F);
-        }
-        if (source.getEntity() instanceof Player killer && !(killer instanceof FakePlayer)) {
-            int odds = PlayerKnowledge.of(killer).hasResearch(CrimsonRitesItem.RESEARCH) ? 50 : 4;
-            if (killer.getInventory().contains(new ItemStack(ModItems.CRIMSON_RITES.get()))) {
-                odds = 100;
-            }
-            if (random.nextInt(odds) == 0) {
-                spawnAtLocation(new ItemStack(ModItems.CRIMSON_RITES.get()), getEyeHeight());
-            }
+        if (Looting.rare(this, recentlyHit, looting)) {
+            spawnAtLocation(new ItemStack(ModItems.CRIMSON_RITES.get()), 1.0F);
         }
     }
 

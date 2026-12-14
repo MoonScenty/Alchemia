@@ -55,9 +55,11 @@ public class TaintedVillager extends TaintedBeast {
     @Override
     protected void dropCustomDeathLoot(ServerLevel level, DamageSource source, boolean recentlyHit) {
         super.dropCustomDeathLoot(level, source, recentlyHit);
-        spawnAtLocation(TaintedMob.gooOrTendril(random, 1.0F / 3.0F), getBbHeight() / 2.0F);
+        if (level.random.nextInt(2) == 0) {
+            spawnAtLocation(TaintedMob.gooOrTendril(level.random, 0.5F), getBbHeight() / 2.0F);
+        }
         int looting = Looting.of(source);
-        if (random.nextInt(8) < 1 + looting) {
+        if (level.random.nextInt(13) < 1 + looting) {
             spawnAtLocation(new net.minecraft.world.item.ItemStack(me.moonscenty.alchemia.registry.ModItems.COIN.get()),
                     1.5F);
         }

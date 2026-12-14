@@ -50,13 +50,9 @@ public class ModBiomeTagsProvider extends BiomeTagsProvider {
                 .add(Biomes.DESERT)
                 .addTag(BiomeTags.IS_BADLANDS);
 
+        // original: the overworld's spawn biomes, whose hills are gone now
         tag(ModTags.Biomes.HAS_ANGRY_ZOMBIES)
-                .addTag(BiomeTags.IS_FOREST)
-                .addTag(BiomeTags.IS_TAIGA)
-                .addTag(BiomeTags.IS_HILL)
-                .addTag(BiomeTags.IS_SAVANNA)
-                .add(Biomes.PLAINS, Biomes.SUNFLOWER_PLAINS, Biomes.SWAMP, Biomes.DESERT, Biomes.SNOWY_PLAINS,
-                        Biomes.ICE_SPIKES, ModBiomes.MAGICAL_FOREST);
+                .add(Biomes.FOREST, Biomes.PLAINS, Biomes.TAIGA, Biomes.JUNGLE);
 
         tag(ModTags.Biomes.NODE_DARKENS_INTO)
                 .add(ModBiomes.EERIE);

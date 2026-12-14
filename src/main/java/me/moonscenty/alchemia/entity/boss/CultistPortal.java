@@ -2,9 +2,10 @@ package me.moonscenty.alchemia.entity.boss;
 
 import me.moonscenty.alchemia.block.BannerBlockEntity;
 import me.moonscenty.alchemia.block.LootBlock;
-import me.moonscenty.alchemia.network.BlockArc;
 import me.moonscenty.alchemia.entity.cult.Cultist;
-import me.moonscenty.alchemia.entity.cult.CultistPortal;
+import me.moonscenty.alchemia.entity.cult.CultistCleric;
+import me.moonscenty.alchemia.entity.cult.CultistKnight;
+import me.moonscenty.alchemia.network.BlockArc;
 import me.moonscenty.alchemia.registry.ModBlocks;
 import me.moonscenty.alchemia.registry.ModEntities;
 import me.moonscenty.alchemia.registry.ModSounds;
@@ -14,10 +15,16 @@ import net.minecraft.nbt.CompoundTag;
 import net.minecraft.server.level.ServerBossEvent;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.sounds.SoundEvent;
 import net.minecraft.world.BossEvent;
+import net.minecraft.world.Difficulty;
 import net.minecraft.world.damagesource.DamageSource;
+import net.minecraft.world.effect.MobEffectInstance;
+import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.Mob;
+import net.minecraft.world.entity.MobSpawnType;
+import net.minecraft.world.entity.MoverType;
 import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.monster.Monster;
@@ -25,21 +32,25 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.phys.AABB;
+import net.minecraft.world.phys.Vec3;
 
-public class GreaterCultistPortal extends CultistPortal {
+// original EntityCultistPortal
+public class CultistPortal extends Monster {
     private static final double WAKES_WITHIN = 48.0;
     private static final int PRAETOR = 12;
+    private static final byte PULSES = 16;
 
     private int stage;
     private int stageCounter = 200;
+    // client-side, for rendering
+    public int pulse;
     private final ServerBossEvent bar = new ServerBossEvent(net.minecraft.network.chat.Component.empty(),
             BossEvent.BossBarColor.RED, BossEvent.BossBarOverlay.PROGRESS);
 
-    public GreaterCultistPortal(EntityType<? extends GreaterCultistPortal> type, Level level) {
+    public CultistPortal(EntityType<? extends CultistPortal> type, Level level) {
         super(type, level);
         xpReward = 30;
         setPersistenceRequired();
-        activate();
     }
 
     public static AttributeSupplier.Builder attributes() {
@@ -56,11 +67,21 @@ public class GreaterCultistPortal extends CultistPortal {
     }
 
     @Override
-    protected void think(ServerLevel level) {
+    public void tick() {
+        super.tick();
+        if (pulse > 0) {
+            pulse--;
+        }
+        if (level() instanceof ServerLevel served) {
+            think(served);
+        }
+    }
+
+    private void think(ServerLevel level) {
         if (stageCounter > 0) {
             stageCounter--;
             if (stageCounter == 160 && stage == 0) {
-                level.broadcastEntityEvent(this, (byte) 16);
+                level.broadcastEntityEvent(this, PULSES);
                 for (Direction side : Direction.Plane.HORIZONTAL) {
                     BlockPos at = new BlockPos((int) getX() - side.getStepX() * 6, (int) getY(),
                             (int) getZ() + side.getStepZ() * 6);
@@ -82,7 +103,7 @@ public class GreaterCultistPortal extends CultistPortal {
                 int k = (int) getZ() + random.nextInt(5) - random.nextInt(5);
                 BlockPos at = new BlockPos(i, (int) getY(), k);
                 if (i != (int) getX() && k != (int) getZ() && level.isEmptyBlock(at)) {
-                    level.broadcastEntityEvent(this, (byte) 16);
+                    level.broadcastEntityEvent(this, PULSES);
                     float roll = level.random.nextFloat();
                     int rarity = roll < 0.05F ? 2 : roll < 0.2F ? 1 : 0;
                     level.setBlock(at, ModBlocks.LOOT_CRATE.get().defaultBlockState()
@@ -92,7 +113,7 @@ public class GreaterCultistPortal extends CultistPortal {
                 }
             }
         } else if (level.getNearestPlayer(this, WAKES_WITHIN) != null) {
-            level.broadcastEntityEvent(this, (byte) 16);
+            level.broadcastEntityEvent(this, PULSES);
             if (stage < 5) {
                 stageCounter = 15 + random.nextInt(10 - stage) - stage;
                 letThrough(level);
@@ -118,8 +139,7 @@ public class GreaterCultistPortal extends CultistPortal {
         return level().getEntitiesOfClass(Cultist.class, new AABB(blockPosition()).inflate(32.0)).size() * 20;
     }
 
-    @Override
-    public void letThrough(ServerLevel level) {
+    private void letThrough(ServerLevel level) {
         bringThrough(level, newCultist(level));
         if (stage > PRAETOR) {
             hurt(damageSources().fellOutOfWorld(), 5 + random.nextInt(5));
@@ -133,9 +153,30 @@ public class GreaterCultistPortal extends CultistPortal {
         }
     }
 
-    @Override
-    protected void settle(Mob arrival) {
+
+    // two knights to each cleric
+    private Cultist newCultist(ServerLevel level) {
+        return random.nextFloat() > 0.33F ? new CultistKnight(level) : new CultistCleric(level);
+    }
+
+    private void bringThrough(ServerLevel level, Mob arrival) {
+        arrival.moveTo(getX() + random.nextFloat() - random.nextFloat(), getY() + 0.25,
+                getZ() + random.nextFloat() - random.nextFloat(), random.nextFloat() * 360.0F, 0.0F);
+        arrival.finalizeSpawn(level, level.getCurrentDifficultyAt(arrival.blockPosition()), MobSpawnType.MOB_SUMMONED,
+                null);
         arrival.restrictTo(blockPosition(), 32);
+        level.addFreshEntity(arrival);
+        arrival.spawnAnim();
+        arrival.playSound(ModSounds.WAND_FAIL.get(), 1.0F, 1.0F);
+    }
+
+    @Override
+    public void handleEntityEvent(byte id) {
+        if (id == PULSES) {
+            pulse = 10;
+        } else {
+            super.handleEntityEvent(id);
+        }
     }
 
     @Override
@@ -150,17 +191,79 @@ public class GreaterCultistPortal extends CultistPortal {
         if (!level().isClientSide) {
             level().explode(this, getX(), getY(), getZ(), 2.0F, false, Level.ExplosionInteraction.NONE);
         }
-        dieQuietly(source);
+        super.die(source);
     }
 
     @Override
     protected void dropCustomDeathLoot(ServerLevel level, DamageSource source, boolean recentlyHit) {
-        ThaumcraftBoss.dropPearls(this);
+        ThaumcraftBoss.dropPearl(this);
+    }
+
+    @Override
+    public void move(MoverType type, Vec3 by) {
+    }
+
+    @Override
+    public boolean isPushable() {
+        return false;
+    }
+
+    @Override
+    public boolean canBeAffected(MobEffectInstance effect) {
+        return false;
+    }
+
+    @Override
+    public boolean causeFallDamage(float distance, float multiplier, DamageSource source) {
+        return false;
+    }
+
+    @Override
+    public void aiStep() {
+    }
+
+    @Override
+    protected void doPush(Entity entity) {
     }
 
     @Override
     public boolean removeWhenFarAway(double distance) {
         return false;
+    }
+
+    @Override
+    public float getLightLevelDependentMagicValue() {
+        return 1.0F;
+    }
+
+    @Override
+    protected SoundEvent getAmbientSound() {
+        return ModSounds.MONOLITH.get();
+    }
+
+    @Override
+    public int getAmbientSoundInterval() {
+        return 540;
+    }
+
+    @Override
+    protected float getSoundVolume() {
+        return 0.75F;
+    }
+
+    @Override
+    protected SoundEvent getHurtSound(DamageSource source) {
+        return ModSounds.ZAP.get();
+    }
+
+    @Override
+    protected SoundEvent getDeathSound() {
+        return ModSounds.SHOCK.get();
+    }
+
+    @Override
+    public boolean checkSpawnRules(net.minecraft.world.level.LevelAccessor level, MobSpawnType reason) {
+        return level.getDifficulty() != Difficulty.PEACEFUL;
     }
 
     @Override
@@ -186,6 +289,5 @@ public class GreaterCultistPortal extends CultistPortal {
     public void readAdditionalSaveData(CompoundTag tag) {
         super.readAdditionalSaveData(tag);
         stage = tag.getInt("stage");
-        activate();
     }
 }

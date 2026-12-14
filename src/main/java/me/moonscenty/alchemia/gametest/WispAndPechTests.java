@@ -63,12 +63,8 @@ public class WispAndPechTests {
     }
 
     @GameTest(template = TEMPLATE)
-    public static void fluxLetsOutAWisp(GameTestHelper helper) {
-        BlockPos ground = helper.absolutePos(new BlockPos(4, 1, 4));
-        helper.assertTrue(Wisp.fromFlux(helper.getLevel(), ground, RandomSource.create(1L)), "one came");
-        var found = helper.getLevel().getEntitiesOfClass(Wisp.class, helper.getBounds().inflate(4));
-        helper.assertTrue(found.size() == 1 && Math.abs(found.getFirst().getY() - (ground.getY() + 5)) < 0.01,
-                "five blocks up");
+    public static void aWispIsNotFireproof(GameTestHelper helper) {
+        helper.assertFalse(ModEntities.WISP.get().fireImmune(), "the original's wisp burns");
         helper.succeed();
     }
 
@@ -144,15 +140,18 @@ public class WispAndPechTests {
     }
 
     @GameTest(template = TEMPLATE)
-    public static void aPechLeavesCoins(GameTestHelper helper) {
+    public static void aPechLeavesItsPack(GameTestHelper helper) {
         var pech = pech(helper, new BlockPos(4, 2, 4));
         pech.setKind(me.moonscenty.alchemia.entity.Pech.MAGE);
         helper.assertValueEqual(Aspects.of(pech).get(ModAspects.WEAPON), 2, "a mage fights");
         helper.assertValueEqual(Aspects.of(pech).get(ModAspects.MAN), 2, "as well as being a pech");
+        for (int slot = 0; slot < pech.pack().size(); slot++) {
+            pech.pack().set(slot, new net.minecraft.world.item.ItemStack(net.minecraft.world.item.Items.GOLD_NUGGET));
+        }
         pech.kill();
-        long coins = helper.getLevel().getEntitiesOfClass(ItemEntity.class, helper.getBounds().inflate(4)).stream()
-                .filter(item -> item.getItem().is(ModItems.COIN.get())).count();
-        helper.assertTrue(coins > 0, "it left coins");
+        long nuggets = helper.getLevel().getEntitiesOfClass(ItemEntity.class, helper.getBounds().inflate(4)).stream()
+                .filter(item -> item.getItem().is(net.minecraft.world.item.Items.GOLD_NUGGET)).count();
+        helper.assertTrue(nuggets > 0, "it left what it carried");
         helper.succeed();
     }
 }

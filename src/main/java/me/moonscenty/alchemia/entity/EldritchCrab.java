@@ -40,7 +40,7 @@ import net.minecraft.world.level.ServerLevelAccessor;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.core.BlockPos;
 
-public class EldritchCrab extends Monster implements EldritchMob {
+public class EldritchCrab extends Monster {
     private static final EntityDataAccessor<Byte> FLAGS = SynchedEntityData.defineId(EldritchCrab.class,
             EntityDataSerializers.BYTE);
     private static final int HELM = 1;

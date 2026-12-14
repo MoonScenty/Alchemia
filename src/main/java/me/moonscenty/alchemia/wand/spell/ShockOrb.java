@@ -13,12 +13,13 @@ import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.HitResult;
+import net.minecraft.world.phys.Vec3;
 
 public class ShockOrb extends Bolt {
+    private static final byte BURSTS = 17;
     private static final int REACHES = 4;
     private static final float HURTS = 5.0F;
     private static final int BURNS_OUT = 500;
-    private static final int SPARKS = 60;
     // original: tries at electrifying the ground around the blast
     private static final int GROUNDS = 20;
 
@@ -57,16 +58,31 @@ public class ShockOrb extends Bolt {
     @Override
     protected void land(ServerLevel level, HitResult where) {
         Entity thrower = getOwner();
-        for (LivingEntity caught : level.getEntitiesOfClass(LivingEntity.class,
-                new AABB(position(), position()).inflate(reaches),
-                alive -> alive.hasLineOfSight(this))) {
+        // original: everything in reach that the orb can see, items included
+        for (Entity caught : level.getEntities(this, new AABB(position(), position()).inflate(reaches),
+                other -> seen(level, other))) {
             caught.hurt(damageSources().indirectMagic(this, thrower), hurts);
         }
         electrify(level);
-        level.sendParticles(ParticleTypes.ELECTRIC_SPARK, getX(), getY(), getZ(),
-                SPARKS, reaches / 2.0, 0.5, reaches / 2.0, 0.2);
+        level.broadcastEntityEvent(this, BURSTS);
         level.playSound(null, getX(), getY(), getZ(), ModSounds.SHOCK.get(),
                 SoundSource.PLAYERS, 1.0F, 1.0F + (random.nextFloat() - random.nextFloat()) * 0.2F);
+    }
+
+    private boolean seen(ServerLevel level, Entity other) {
+        Vec3 to = new Vec3(other.getX(), other.getEyeY(), other.getZ());
+        return level.clip(new net.minecraft.world.level.ClipContext(position(), to,
+                net.minecraft.world.level.ClipContext.Block.COLLIDER, net.minecraft.world.level.ClipContext.Fluid.NONE,
+                this)).getType() == HitResult.Type.MISS;
+    }
+
+    @Override
+    public void handleEntityEvent(byte id) {
+        if (id == BURSTS) {
+            me.moonscenty.alchemia.client.NodeEffects.burst(this, 3.0F);
+        } else {
+            super.handleEntityEvent(id);
+        }
     }
 
     // original: drops straight down from above the blast to open ground the orb can see

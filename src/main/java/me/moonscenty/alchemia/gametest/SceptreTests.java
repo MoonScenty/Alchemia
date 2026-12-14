@@ -72,7 +72,7 @@ public class SceptreTests {
     @GameTest(template = TEMPLATE)
     public static void theOriginalsFightersSwingQuickly(GameTestHelper helper) {
         for (EntityType<? extends Mob> type : List.<EntityType<? extends Mob>>of(ModEntities.TAINTED_COW.get(),
-                ModEntities.TAINTED_CREEPER.get(), ModEntities.TAINTACLE.get(),
+                ModEntities.TAINTED_CREEPER.get(),
                 ModEntities.CULTIST_KNIGHT.get(), ModEntities.ELDRITCH_GUARDIAN.get())) {
             Mob mob = type.create(helper.getLevel());
             helper.assertTrue(quick(mob), type.getDescriptionId() + " should swing every half second");

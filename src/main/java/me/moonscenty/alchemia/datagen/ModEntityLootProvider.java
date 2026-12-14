@@ -35,23 +35,34 @@ public class ModEntityLootProvider extends EntityLootSubProvider {
                 .add(LootItem.lootTableItem(ModItems.ZOMBIE_BRAIN.get()))
                 .when(LootItemRandomChanceWithEnchantedBonusCondition.randomChanceAndLootingBoost(registries, 0.5F,
                         0.1F)));
-        add(ModEntities.ANGRY_ZOMBIE.get(), rare(angry));
+        // original EntityBrainyZombie keeps the 1.7.10 zombie's rare drop
+        add(ModEntities.ANGRY_ZOMBIE.get(), rare(angry, LootItem.lootTableItem(Items.IRON_INGOT),
+                LootItem.lootTableItem(Items.CARROT), LootItem.lootTableItem(Items.POTATO)));
 
-        add(ModEntities.FURIOUS_ZOMBIE.get(), rare(LootTable.lootTable().withPool(LootPool.lootPool()
+        LootTable.Builder furious = LootTable.lootTable().withPool(LootPool.lootPool()
                 .setRolls(ConstantValue.exactly(12))
                 .add(LootItem.lootTableItem(Items.ROTTEN_FLESH)
                         .apply(SetItemCountFunction.setCount(ConstantValue.exactly(2)))
-                        .when(LootItemRandomChanceCondition.randomChance(0.5F))))));
+                        .when(LootItemRandomChanceCondition.randomChance(0.5F))));
+        furious.withPool(LootPool.lootPool().setRolls(ConstantValue.exactly(1))
+                .add(LootItem.lootTableItem(ModItems.ZOMBIE_BRAIN.get()))
+                .when(LootItemRandomChanceWithEnchantedBonusCondition.randomChanceAndLootingBoost(registries, 0.5F,
+                        0.1F)));
+        add(ModEntities.FURIOUS_ZOMBIE.get(), rare(furious, LootItem.lootTableItem(ModItems.THAUMIUM_INGOT.get()),
+                LootItem.lootTableItem(Items.CARROT), LootItem.lootTableItem(Items.POTATO),
+                LootItem.lootTableItem(ModItems.AMBER.get())));
     }
 
-    private LootTable.Builder rare(LootTable.Builder table) {
-        return table.withPool(LootPool.lootPool().setRolls(ConstantValue.exactly(1))
-                .add(LootItem.lootTableItem(Items.IRON_INGOT))
-                .add(LootItem.lootTableItem(Items.CARROT))
-                .add(LootItem.lootTableItem(Items.POTATO))
-                .when(LootItemKilledByPlayerCondition.killedByPlayer())
+    // 1.7.10 dropRareDrop: lately hit by a player, (5 + looting) in 200
+    private LootTable.Builder rare(LootTable.Builder table,
+            net.minecraft.world.level.storage.loot.entries.LootPoolEntryContainer.Builder<?>... drops) {
+        LootPool.Builder pool = LootPool.lootPool().setRolls(ConstantValue.exactly(1));
+        for (var drop : drops) {
+            pool.add(drop);
+        }
+        return table.withPool(pool.when(LootItemKilledByPlayerCondition.killedByPlayer())
                 .when(LootItemRandomChanceWithEnchantedBonusCondition.randomChanceAndLootingBoost(registries, 0.025F,
-                        0.01F)));
+                        0.005F)));
     }
 
     @Override

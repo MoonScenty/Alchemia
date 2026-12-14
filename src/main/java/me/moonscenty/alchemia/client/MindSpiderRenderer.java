@@ -11,18 +11,20 @@ import net.minecraft.client.renderer.RenderType;
 import net.minecraft.client.renderer.culling.Frustum;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
 import net.minecraft.client.renderer.entity.MobRenderer;
-import net.minecraft.client.renderer.entity.layers.SpiderEyesLayer;
+import net.minecraft.client.renderer.entity.layers.EyesLayer;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.FastColor;
 
 public class MindSpiderRenderer extends MobRenderer<MindSpider, SpiderModel<MindSpider>> {
-    private static final ResourceLocation SKIN = ResourceLocation.withDefaultNamespace(
-            "textures/entity/spider/spider.png");
-    private static final float SCALE = 0.6F;
+    // original RenderMindSpider: the taint spider's skin and eyes, at three tenths
+    private static final ResourceLocation SKIN = me.moonscenty.alchemia.Alchemia.id("textures/entity/taint_crawler.png");
+    private static final RenderType EYES = RenderType.eyes(
+            me.moonscenty.alchemia.Alchemia.id("textures/entity/taint_crawler_eyes.png"));
+    private static final float SCALE = 0.3F;
 
     public MindSpiderRenderer(EntityRendererProvider.Context context) {
-        super(context, new Ghostly(context), 0.5F);
-        addLayer(new SpiderEyesLayer<>(this) {
+        super(context, new Ghostly(context), 0.0F);
+        addLayer(new EyesLayer<>(this) {
             @Override
             public void render(PoseStack pose, net.minecraft.client.renderer.MultiBufferSource buffers, int light,
                     MindSpider spider, float limbSwing, float limbSwingAmount, float partial, float age,
@@ -30,6 +32,11 @@ public class MindSpiderRenderer extends MobRenderer<MindSpider, SpiderModel<Mind
                 ((Ghostly) getParentModel()).alpha = 1.0F;
                 super.render(pose, buffers, light, spider, limbSwing, limbSwingAmount, partial, age, headYaw,
                         headPitch);
+            }
+
+            @Override
+            public RenderType renderType() {
+                return EYES;
             }
         });
     }

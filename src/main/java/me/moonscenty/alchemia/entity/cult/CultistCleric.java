@@ -37,7 +37,6 @@ public class CultistCleric extends Cultist implements RangedAttackMob {
             net.minecraft.network.syncher.SynchedEntityData.defineId(CultistCleric.class,
                     net.minecraft.network.syncher.EntityDataSerializers.OPTIONAL_BLOCK_POS);
     private static final int RITUAL = 1;
-    public int rage;
     public CultistCleric(EntityType<? extends CultistCleric> type, Level level) {
         super(type, level);
     }
@@ -47,7 +46,7 @@ public class CultistCleric extends Cultist implements RangedAttackMob {
     }
 
     public static AttributeSupplier.Builder attributes() {
-        return Cultist.attributes().add(Attributes.MAX_HEALTH, 24.0);
+        return Cultist.attributes().add(Attributes.MAX_HEALTH, 30.0);
     }
 
     @Override
@@ -91,9 +90,6 @@ public class CultistCleric extends Cultist implements RangedAttackMob {
             return;
         }
         if (!level().isClientSide) {
-            if (rage >= 5) {
-                setRitualist(false);
-            }
             return;
         }
         altar().ifPresent(at -> getLookControl().setLookAt(at.getX() + 0.5, at.getY() + 1.5, at.getZ() + 0.5,
@@ -105,25 +101,11 @@ public class CultistCleric extends Cultist implements RangedAttackMob {
         return !isRitualist() && super.removeWhenFarAway(distance);
     }
 
+    // original AICultistHurtByTarget: a third of the time it leaves the rite
     public void calledOn(net.minecraft.world.entity.LivingEntity attacker) {
-        rage++;
-        level().broadcastEntityEvent(this, (byte) 19);
         if (random.nextInt(3) == 0) {
             setRitualist(false);
             setTarget(attacker);
-        }
-    }
-
-    @Override
-    public void handleEntityEvent(byte id) {
-        if (id == 19) {
-            for (int i = 0; i < 3; i++) {
-                level().addParticle(net.minecraft.core.particles.ParticleTypes.ANGRY_VILLAGER, getRandomX(1.0),
-                        getY() + 0.5 + random.nextDouble() * getBbHeight(), getRandomZ(1.0),
-                        random.nextGaussian() * 0.02, random.nextGaussian() * 0.02, random.nextGaussian() * 0.02);
-            }
-        } else {
-            super.handleEntityEvent(id);
         }
     }
 

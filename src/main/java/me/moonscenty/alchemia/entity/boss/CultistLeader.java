@@ -48,7 +48,7 @@ public class CultistLeader extends ThaumcraftBoss implements RangedAttackMob {
 
     public static AttributeSupplier.Builder attributes() {
         return bossAttributes()
-                .add(Attributes.MAX_HEALTH, 150.0)
+                .add(Attributes.MAX_HEALTH, 125.0)
                 .add(Attributes.MOVEMENT_SPEED, 0.32)
                 .add(Attributes.ATTACK_DAMAGE, 5.0);
     }

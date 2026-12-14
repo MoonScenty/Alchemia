@@ -92,8 +92,10 @@ public class EldritchMobTests {
     public static void eldritchThingsAreOfOneSide(GameTestHelper helper) {
         var level = helper.getLevel();
         EldritchGuardian guardian = ordinary(helper, new EldritchGuardian(level), new BlockPos(4, 2, 4));
+        EldritchGuardian other = ordinary(helper, new EldritchGuardian(level), new BlockPos(6, 2, 4));
         EldritchCrab crab = ordinary(helper, new EldritchCrab(level), new BlockPos(8, 2, 4));
-        helper.assertTrue(guardian.isAlliedTo(crab), "the guardian spares the crab");
+        helper.assertTrue(guardian.isAlliedTo(other), "the guardian spares its kind");
+        helper.assertFalse(guardian.isAlliedTo(crab), "the original's crab is not of the eldritch side");
         helper.succeed();
     }
 

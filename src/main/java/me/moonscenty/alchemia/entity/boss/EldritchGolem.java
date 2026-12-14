@@ -63,7 +63,7 @@ public class EldritchGolem extends ThaumcraftBoss implements EldritchMob, Ranged
 
     public static AttributeSupplier.Builder attributes() {
         return bossAttributes()
-                .add(Attributes.MAX_HEALTH, 400.0)
+                .add(Attributes.MAX_HEALTH, 250.0)
                 .add(Attributes.MOVEMENT_SPEED, 0.3)
                 .add(Attributes.ATTACK_DAMAGE, 10.0)
                 .add(Attributes.ARMOR, 6.0);

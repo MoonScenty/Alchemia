@@ -91,7 +91,7 @@ public final class ModBiomes {
         spawns.addSpawn(MobCategory.MONSTER, new MobSpawnSettings.SpawnerData(EntityType.ENDERMAN, 3, 1, 1));
         spawns.addSpawn(MobCategory.MONSTER, new MobSpawnSettings.SpawnerData(ModEntities.WISP.get(), 10, 1, 2));
         // with the pechs given to every magical land, the original's forest ends up holding two such lines
-        spawns.addSpawn(MobCategory.MONSTER, new MobSpawnSettings.SpawnerData(ModEntities.PECH.get(), 10, 1, 1));
+        spawns.addSpawn(MobCategory.MONSTER, new MobSpawnSettings.SpawnerData(ModEntities.PECH.get(), 10, 1, 2));
 
         return land(0.7F, 0.6F, 0x55FF81, 0x66FFC5, sky(0.7F), 0x0077EE, spawns, generation,
                 net.minecraft.sounds.Musics.createGameMusic(SoundEvents.MUSIC_BIOME_FOREST));

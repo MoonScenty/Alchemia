@@ -79,6 +79,12 @@ public final class NodeEffects {
                 SoundSource.BLOCKS, 0.1F, 1.0F + level.random.nextFloat() * 0.2F, false);
     }
 
+    public static void burst(net.minecraft.world.entity.Entity at, float size) {
+        if (at.level() instanceof ClientLevel level) {
+            burst(level, at.getX(), at.getY(), at.getZ(), size);
+        }
+    }
+
     // original FXBurst: the last strip of nodes.png, played once
     public static void burst(ClientLevel level, double x, double y, double z, float size) {
         float scale = (level.random.nextFloat() * 0.5F + 0.5F) * 2.0F * size * 10.0F;

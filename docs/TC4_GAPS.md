@@ -47,7 +47,7 @@ TC4(1.7.10-4.2.3.5) 원본 코드와 우리 코드를 일곱 갈래로 나눠 �
 
 1. ~~**보이지 않거나 깨진 것**~~ (2026-12-14 끝, 남은 부분은 각 항목에 적음): Essentia Tube 모델(`tube.obj`가 TC4 jar에 없음), Jar 유리 몸체가 그려지지 않음, 포커스 발사체 다섯이 보이지 않음, Fibrous Taint 모델 없음, Mound가 생성되지 않음, 보스 알림 lang 키 없음, 데이터 맵에 값이 있으면 레시피 유도를 하지 않아 Sandstone 등에 상이 없음.
 ~~2. **비스 값 체계**: 막대 용량과 자연 충전, 포커스 비용(센티비스), 완드 조립값(마개 × 막대)과 셉터 ×1.5, 지팡이 할인 −0.1, Apprentice's Ring 1%, 구조물 깨우는 값(주입 제단 25, Thaumatorium, Oculus), Infernal Furnace 비스 소모, 뒤틀림 감소의 장비 규칙.~~ (2026-12-14 끝)
-3. **몹 값**: 보스·교단 체력과 드롭, Champion, Taint 계열 수치, Wisp·Pech 동작.
+~~3. **몹 값**: 보스·교단 체력과 드롭, Champion, Taint 계열 수치, Wisp·Pech 동작.~~ (2026-12-14 끝, 남은 부분은 각 항목에 적음)
 4. **오염 체계**: Taint Spore·Spore Swarmer, Tainted Crawler·Thaumic Slime의 TC4 구현, Crusted Taint·Tainted Soil 값, Fibrous Taint의 TC4 형태(Tainted Grass·Plant·Spore Stalk), Tainted Land 자연 생성.
 5. **월드 구조물과 블록**: Obsidian Tile·Totem·Charged Totem, Eldritch Ring 바닥, Hilltop Stones, Totem 생성, Mana Pod·Mana Bean, 마을 Wizard Tower·Banker Home과 두 주민.
 6. **Outer Lands**: Eldritch Nothing·Impassable 등 블록, 빈 공기 지형과 미로 크기, TC4 방 배치, Runed Stone 함정, Eldritch Stone 정리.
@@ -557,7 +557,7 @@ Alumentum, Thaumium Ingot, Quicksilver, Magic Tallow, Amber, Enchanted Fabric, V
 
 **같은 것**: Aspect Orb, Eldritch Orb, Watcher(TC4는 클래스만 있고 등록하지 않음, 우리도 없음), 뒤틀림 소환(Eldritch Guardian·Mind Spider), Outer Lands·Eerie 몬스터 목록, Crusted Opening의 Eldritch Crab 생성, Eldritch Altar의 교단·수호자 생성, 일반 좀비의 Zombie Brain 드롭, 주민의 Gold Coin 드롭, Firebat 네더 스폰(10·1~2), Wisp 스폰 목록(네더 5·Magical Forest 10·Eerie 3), Furious Zombie 스폰(Eerie 8), Pech 스폰 규칙. (Firebat·Pech·Angry Zombie의 능력치·AI·그림, Pech 거래 값 계산, Taintacle과 오염 짐승의 모형·가죽·능력치도 TC4와 같다. 이것들은 아래에 다른 점만 따로 적었다.)
 
-**우리만 있는 것(ModEntities 훑음)**: 등록된 엔티티는 모두 TC4 짝이 있다. `fire_orb`는 Explosive Fireball, `greater_cultist_portal`은 Crimson Portal이다. TC5 잔재는 등록되지 않은 `entity/cult/CultistPortal.java`(Lesser Portal), `Wisp.fromFlux`, `OwnedDeaths`, 그리고 Crab·Husk에 붙은 `EldritchMob`이다. 아래 해당 항목에 적었다.
+**우리만 있는 것(ModEntities 훑음)**: 등록된 엔티티는 모두 TC4 짝이 있다. `fire_orb`는 Explosive Fireball, `cultist_portal`은 Crimson Portal이다(2026-12-14에 `greater_cultist_portal`에서 바꿈). TC5 잔재는 등록되지 않은 `entity/cult/CultistPortal.java`(Lesser Portal), `Wisp.fromFlux`, `OwnedDeaths`, 그리고 Crab·Husk에 붙은 `EldritchMob`이다. 아래 해당 항목에 적었다.
 
 ### 차이 목록
 
@@ -566,34 +566,34 @@ Alumentum, Thaumium Ingot, Quicksilver, Magic Tallow, Amber, Enchanted Fabric, V
 **Tainted Crawler**(EntityTaintSpider) — 상태 TC5 대체물 — TC4는 바닐라 거미(`EntitySpider`)를 이어받는다: 거미 AI(벽 타기, 2~6칸에서 뛰어들기, 밝으면 덜 공격적), 거미 소리 피치 0.7, 체력 5, 경험치 2, 1/6로 점액·덩굴손(EntityTaintSpider.java:14-56). 우리 것은 TC5 `EntityTaintCrawler`를 옮긴 것이라 체력 8·속도 0.275·경험치 3, 좀벌레 소리, 지나간 칸에 섬유를 깔고, 물 때 오염 독을 걸며, 1/8로 떨군다(TaintCrawler.java:37-45, 81-121, 130-147). TC4에 없는 동작이 셋이고 거미 동작은 없다.
   그림: TC4는 거미 모형 ×0.4(세로 ×1.25)에 `taint_spider.png`와 눈 층 `taint_spider_eyes.png`(RenderTaintSpider.java:18-60). 우리는 좀벌레 모형 ×0.7에 거미 가죽을 입힌다(TaintCrawlerRenderer, LegacyAssets.java:515). UV가 안 맞고 눈 층은 가져오지도 않는다. 출처도 다르다: TC4는 Taint Spore가 터질 때와 Infested 챔피언에서만 나오지만, 우리는 오염 독으로 죽은 동물·절지동물에서 나온다(아래 변환 항목) — 크기 큼 — 문서 기록 없음(11C는 TC5 클래스를 옮겼다고만 적었다)
 
-**Taint Swarm**(EntityTaintSwarm) — 상태 동작 다름 — 우리 게임에는 자연히 생기는 곳이 없다. TC4는 Taint Spore Swarmer가 500틱마다 하나씩 낸다(EntityTaintSporeSwarmer.java:52-90). 우리는 TC5 간헐천을 지우면서 출처가 사라져 알로만 나온다.
+~~**Taint Swarm**(EntityTaintSwarm)~~ — 고침(2026-12-14): 쫓는 거리 12, 떠도는 높이 상한 +8, 평소 소리 없앰. 출처(Spore Swarmer)는 묶음 4에 남음. 옛 설명: 상태 동작 다름 — 우리 게임에는 자연히 생기는 곳이 없다. TC4는 Taint Spore Swarmer가 500틱마다 하나씩 낸다(EntityTaintSporeSwarmer.java:52-90). 우리는 TC5 간헐천을 지우면서 출처가 사라져 알로만 나온다.
   값 차이: 쫓기 시작하는 거리 TC4 12, 우리 8(EntityTaintSwarm.java:223 / TaintSwarm.java:38). 떠도는 높이 상한 TC4 지면 +8, 우리 +2(EntityTaintSwarm.java:122 / TaintSwarm.java:131). TC4는 평소 소리가 없는데(`getLivingSound` ""), 우리는 `swarm`을 낸다(EntityTaintSwarm.java:58 / TaintSwarm.java:212). `damBonus`를 저장하지 않는다. 그 밖(체력 30, 공격 2, 나약함 100틱, 10~14틱 간격, 2×2, 떨굼 1/2 점액, 그림 없음·FXSwarm)은 같다 — 크기 중간 — 문서 기록 없음
 
 **Taint Spore**(EntityTaintSpore) — 상태 없음 — 우리에게 엔티티가 없다. TC4에서는 오염 바이옴의 성장 섬유(메타 3)가 1/10로 줄기(메타 4)가 되면서 그 위에 생긴다(BlockTaintFibres.java:157-170). 1200틱마다 커지고(최대 10), 플레이어가 닿거나 줄기가 사라지면 크기/3+rand(크기/2+1)마리의 Tainted Crawler로 터진다. 오염 바이옴 밖에서는 굶는다(EntityTaintSpore.java:107-176). 모형은 `ModelTaintSpore`, 그림은 `taint_spore.png`. 우리 `TaintFibreBlock.GROWTH`에는 포자 줄기 단계가 없다 — 크기 중간 — 문서 기록 없음
 
 **Taint Spore Swarmer**(EntityTaintSporeSwarmer) — 상태 없음 — 우리에게 엔티티가 없다. TC4에서는 오염 바이옴의 Taint Crust(메타 0)가 1/200로, 둘레 16칸 안에 다른 것이 없으면 이것으로 바뀐다(BlockTaint.java:163-177). 체력 75, 1×1, 16칸 안에 플레이어가 있으면 500틱마다, 그리고 죽을 때 Taint Swarm을 낸다. 점액·덩굴손 둘을 떨군다(EntityTaintSporeSwarmer.java:35-160). 모형은 `ModelTaintSporeSwarmer`. 이것이 없어서 Taint Swarm에 출처가 없다 — 크기 중간 — 문서 기록 없음
 
-**Taintacle**(EntityTaintacle) — 상태 동작 다름 — 노리는 것: TC4는 오염되지 않은 산 것 모두(높이×6 안에서 가장 가까운 것, 동물·주민·몹 포함)를 노린다(EntityTaintacle.java:72-96). 우리는 플레이어만 노린다(Taintacle.java:67-68).
+~~**Taintacle**(EntityTaintacle)~~ — 고침(2026-12-14): TC4대로 다시 씀: 오염되지 않은 산 것 모두를 노림, 덩굴손 조건과 40~60틱 쿨, 16칸 밖에서 맞으면 덩굴손, Outer Lands 바이옴 칠, 바이옴 기준 시듦, 생성 조건(어둠·24×8 밀집·섬유/흙), 0.66×3, `tentacle` 피해원. 옛 설명: 상태 동작 다름 — 노리는 것: TC4는 오염되지 않은 산 것 모두(높이×6 안에서 가장 가까운 것, 동물·주민·몹 포함)를 노린다(EntityTaintacle.java:72-96). 우리는 플레이어만 노린다(Taintacle.java:67-68).
   덩굴손: TC4는 대상이 키(3칸)보다 멀고 땅에 있으면 공격 쿨마다 올리고(40~60틱), 16칸 밖에서 맞아도 올린다(EntityTaintacle.java:152-164, 240-249). 우리는 4~16칸에서 40틱마다, 시선이 닿을 때만 올리고, 멀리서 맞을 때는 올리지 않는다(Taintacle.java:114-117). Outer Lands에서 섬유를 깔 때 TC4는 바이옴도 오염으로 칠하는데 우리는 칠하지 않는다.
   시듦·생성: TC4는 오염 바이옴 밖에서 시든다(:116-121). 우리는 발밑이 오염 블록이 아니면 시든다(:110). TC4 생성은 어두워야 하고, 24×8 안에 다른 촉수가 없어야 하며, 섬유(메타 0)나 오염 흙 위여야 한다(:34-51). 우리는 밝기·밀집을 보지 않는다(:71-79). 크기 TC4 0.66×3, 우리 0.8×3(ModEntities.java). 피해원은 TC4 `tentacle`, 우리는 일반 몹 공격이다 — 크기 중간 — 문서 기록 없음
 
-**Taint Tendril**(EntityTaintacleSmall) — 상태 동작 다름 — 체력 TC4 8, 우리 5(EntityTaintacleSmall.java:21 / TaintacleTiny.java:175). 노리는 대상이 플레이어뿐인 점은 Taintacle과 같다. 수명 200틱, 떨굼 없음, 0.22×1, 6마디 모형은 같다 — 크기 작음 — 문서 기록 없음
+~~**Taint Tendril**(EntityTaintacleSmall)~~ — 고침(2026-12-14): 체력 8, 노리는 대상은 Taintacle과 같음. 옛 설명: 상태 동작 다름 — 체력 TC4 8, 우리 5(EntityTaintacleSmall.java:21 / TaintacleTiny.java:175). 노리는 대상이 플레이어뿐인 점은 Taintacle과 같다. 수명 200틱, 떨굼 없음, 0.22×1, 6마디 모형은 같다 — 크기 작음 — 문서 기록 없음
 
-**Giant Taintacle**(EntityTaintacleGiant) — 상태 동작 다름 — 체력 TC4 125, 우리 175(EntityTaintacleGiant.java:31 / TaintacleGiant.java:43). 떨굼: TC4는 48칸 안에 다른 거대 촉수가 없으면 Primordial Pearl 하나(`entityDropSpecialItem`). 우리는 `dropPearls`로 1~2개(TaintacleGiant.java:116, ThaumcraftBoss.java:297-299). 노리는 대상은 위 Taintacle과 같은 차이다.
+~~**Giant Taintacle**(EntityTaintacleGiant)~~ — 고침(2026-12-14): 체력 125, 진주 하나. 옛 설명: 상태 동작 다름 — 체력 TC4 125, 우리 175(EntityTaintacleGiant.java:31 / TaintacleGiant.java:43). 떨굼: TC4는 48칸 안에 다른 거대 촉수가 없으면 Primordial Pearl 하나(`entityDropSpecialItem`). 우리는 `dropPearls`로 1~2개(TaintacleGiant.java:116, ThaumcraftBoss.java:297-299). 노리는 대상은 위 Taintacle과 같은 차이다.
   같은 것: 분노, 30틱마다 회복, 35 상한, 물속 숨쉬기, 1.1×6, ×1.33 그림, 자물쇠 방에서 나는 방식 — 크기 작음 — 문서 기록 없음
 
-**Tainted Chicken**(EntityTaintChicken) — 상태 동작 다름 — 우리 `TaintedBeast`는 물 때 오염 독을 건다(TaintedBeast.java:69-73). TC4 오염 짐승에는 이런 게 없다(`attackEntityAsMob` 재정의 없음). TC4는 사라지지 않는데(`canDespawn` false, :56), 우리는 멀어지면 사라진다. 값·뛰어들기·느린 낙하·떨굼(1/4 점액, 아니면 덩굴손)·그림은 같다 — 크기 작음 — 문서 기록 없음
+~~**Tainted Chicken**(EntityTaintChicken)~~ — 고침(2026-12-14): 오염 독 물기 없앰, 사라지지 않음. 옛 설명: 상태 동작 다름 — 우리 `TaintedBeast`는 물 때 오염 독을 건다(TaintedBeast.java:69-73). TC4 오염 짐승에는 이런 게 없다(`attackEntityAsMob` 재정의 없음). TC4는 사라지지 않는데(`canDespawn` false, :56), 우리는 멀어지면 사라진다. 값·뛰어들기·느린 낙하·떨굼(1/4 점액, 아니면 덩굴손)·그림은 같다 — 크기 작음 — 문서 기록 없음
 
-**Tainted Cow**(EntityTaintCow) — 상태 동작 다름 — 물 때 오염 독을 건다(TaintedBeast.java:69). TC4에는 없다. 사라짐(둘 다 사라짐)·값·소리·떨굼(반반)·그림은 같다 — 크기 작음 — 문서 기록 없음
+~~**Tainted Cow**(EntityTaintCow)~~ — 고침(2026-12-14): 오염 독 물기 없앰. 옛 설명: 상태 동작 다름 — 물 때 오염 독을 건다(TaintedBeast.java:69). TC4에는 없다. 사라짐(둘 다 사라짐)·값·소리·떨굼(반반)·그림은 같다 — 크기 작음 — 문서 기록 없음
 
-**Tainted Pig**(EntityTaintPig) — 상태 동작 다름 — 물 때 오염 독(TaintedBeast.java:69). TC4는 사라지지 않는데(EntityTaintPig.java:57) 우리는 사라진다. 값·방어 2·떨굼(1/3)·그림은 같다 — 크기 작음 — 문서 기록 없음
+~~**Tainted Pig**(EntityTaintPig)~~ — 고침(2026-12-14): 오염 독 물기 없앰, 사라지지 않음. 옛 설명: 상태 동작 다름 — 물 때 오염 독(TaintedBeast.java:69). TC4는 사라지지 않는데(EntityTaintPig.java:57) 우리는 사라진다. 값·방어 2·떨굼(1/3)·그림은 같다 — 크기 작음 — 문서 기록 없음
 
-**Tainted Sheep**(EntityTaintSheep) — 상태 동작 다름 — 풀을 뜯으면 우리는 털이 다시 자란다(TaintedSheep.java:127-128, 235). TC4 `AIConvertGrass`는 `eatGrassBonus`를 부르는데 EntityMob에서는 빈 메서드라 털이 자라지 않는다. TC4는 뜯은 자리의 바이옴을 오염으로 칠하는데(AIConvertGrass.java `Utils.setBiomeAt`) 우리는 칠하지 않는다. 그래서 오염 땅 밖의 섬유는 시든다.
+~~**Tainted Sheep**(EntityTaintSheep)~~ — 고침(2026-12-14): 털이 다시 자라지 않음, 뜯은 자리 바이옴 칠, 털을 물들이지 않음, 독 없앰, 사라지지 않음. 노리기 우선순위(3 ↔ 2)만 남음. 옛 설명: 상태 동작 다름 — 풀을 뜯으면 우리는 털이 다시 자란다(TaintedSheep.java:127-128, 235). TC4 `AIConvertGrass`는 `eatGrassBonus`를 부르는데 EntityMob에서는 빈 메서드라 털이 자라지 않는다. TC4는 뜯은 자리의 바이옴을 오염으로 칠하는데(AIConvertGrass.java `Utils.setBiomeAt`) 우리는 칠하지 않는다. 그래서 오염 땅 밖의 섬유는 시든다.
   그 밖: 물 때 오염 독. 사라지지 않음(TC4 :59) / 우리는 사라짐. 털 그림에 우리는 보라를 한 번 더 곱한다(TaintedAnimalRenderers.java:189). TC4는 `sheep_fur.png`를 물들이지 않는다(RenderTaintSheep.java:24-29). 노리기 우선순위는 TC4 3, 우리 2 — 크기 작음 — 문서 기록 없음(11D는 "털이 다시 자란다", "원본처럼 보라로 물들인다"고 적었다)
 
-**Tainted Creeper**(EntityTaintCreeper) — 상태 동작 다름 — 터질 때 TC4는 뽑힌 칸의 바이옴을 오염으로 칠하고, 그 칸에만 섬유를 놓는다(EntityTaintCreeper.java:160-170). 우리는 바이옴을 칠하지 않는다(TaintedCreeper.java:137-156). TC4는 사라지지 않는데(:64) 우리는 사라진다. 퓨즈 30, 힘 1.5, 블록 안 부숨, 6칸 독 100틱, 떨굼은 같다. 고양이 피하기는 1.21 적응 — 크기 작음 — 문서 기록 없음
+~~**Tainted Creeper**(EntityTaintCreeper)~~ — 고침(2026-12-14): 뽑힌 칸 바이옴 칠, 사라지지 않음. 옛 설명: 상태 동작 다름 — 터질 때 TC4는 뽑힌 칸의 바이옴을 오염으로 칠하고, 그 칸에만 섬유를 놓는다(EntityTaintCreeper.java:160-170). 우리는 바이옴을 칠하지 않는다(TaintedCreeper.java:137-156). TC4는 사라지지 않는데(:64) 우리는 사라진다. 퓨즈 30, 힘 1.5, 블록 안 부숨, 6칸 독 100틱, 떨굼은 같다. 고양이 피하기는 1.21 적응 — 크기 작음 — 문서 기록 없음
 
-**Tainted Villager**(EntityTaintVillager) — 상태 동작 다름 — 떨굼: TC4는 1/2 확률로 점액·덩굴손을 반반, Gold Coin은 (1+행운)/13(EntityTaintVillager.java:128-139). 우리는 늘 하나(점액 1/3, 아니면 덩굴손), 금화는 (1+행운)/8(TaintedVillager.java:58-60). 물 때 오염 독. 사라지지 않음(TC4 :120) / 우리는 사라짐. 마을 체계가 없는 것은 문서에 있다 — 크기 작음 — 문서 기록 없음(떨굼·독 차이)
+~~**Tainted Villager**(EntityTaintVillager)~~ — 고침(2026-12-14): 떨굼 1/2로 점액·덩굴손 반반, 금화 (1+행운)/13, 독 없앰, 사라지지 않음. 옛 설명: 상태 동작 다름 — 떨굼: TC4는 1/2 확률로 점액·덩굴손을 반반, Gold Coin은 (1+행운)/13(EntityTaintVillager.java:128-139). 우리는 늘 하나(점액 1/3, 아니면 덩굴손), 금화는 (1+행운)/8(TaintedVillager.java:58-60). 물 때 오염 독. 사라지지 않음(TC4 :120) / 우리는 사라짐. 마을 체계가 없는 것은 문서에 있다 — 크기 작음 — 문서 기록 없음(떨굼·독 차이)
 
 **Thaumic Slime**(EntityThaumicSlime) — 상태 TC5 대체물 — 우리 것은 바닐라 `Slime` 위에 지었다(ThaumicSlime.java:22). 그래서 크기 체계가 TC4와 다르다. TC4는 크기가 질량(최대 100)이다: 체력=크기, 공격=크기, 상자 0.25√크기+0.25, 경험치 √크기, 죽으면 √크기개로 나뉜다(EntityThaumicSlime.java:82-89, 258-272). 우리는 바닐라 크기로 셈한다: 체력 크기², 공격 크기+1, 상자 0.52×크기, 경험치 크기+2, 크기만큼 나뉜다(:115, :145).
   TC4에만 있는 것: 플레이어가 없으면 16칸 안의 슬라임에 다가가 합쳐진다(:161-200). 우리에게는 없다.
@@ -603,66 +603,66 @@ Alumentum, Thaumium Ingot, Quicksilver, Magic Tallow, Amber, Enchanted Fabric, V
 
 **Tainted Crust**(EntityFallingTaint) — 상태 1.21 적응 — 우리는 바닐라 `FallingBlockEntity`로 떨어뜨린다(TaintGroundBlock.java:114-123). TC4 전용 엔티티와 다른 점: 깊이 4 이상인 Flux Goo 위에서 멈추는 처리, 착지 `taintLandFX` 입자, 600틱 수명(EntityFallingTaint.java:77-118). 착지 `gore` 소리는 같다 — 크기 작음 — 문서 기록 없음
 
-**Bottled Taint**(EntityBottleTaint) — 상태 동작 다름 — 깨질 때 TC4는 칠한 칸에 Taint Fibres(메타 0)를 놓는다(EntityBottleTaint.java:63-72). 우리는 Flux Goo를 놓고(TC5식), 퍼지는 폭도 ±5가 아니라 ±4다(ThrownTaintBottle.java:68-90). 효과도 TC4 `taintsplosionFX`·`bottleTaintBreak`가 아니라 아이템 조각이다. 독 5칸 100틱, 중력 0.05, 속도 0.5·−20°, 바이옴 칠, 그림(던진 아이템)은 같다 — 크기 작음 — 문서 기록 없음
+~~**Bottled Taint**(EntityBottleTaint)~~ — 고침(2026-12-14): ±5 폭, 칠한 칸에 Taint Fibres. 깨짐 효과(`taintsplosionFX`)만 남음. 옛 설명: 상태 동작 다름 — 깨질 때 TC4는 칠한 칸에 Taint Fibres(메타 0)를 놓는다(EntityBottleTaint.java:63-72). 우리는 Flux Goo를 놓고(TC5식), 퍼지는 폭도 ±5가 아니라 ±4다(ThrownTaintBottle.java:68-90). 효과도 TC4 `taintsplosionFX`·`bottleTaintBreak`가 아니라 아이템 조각이다. 독 5칸 100틱, 중력 0.05, 속도 0.5·−20°, 바이옴 칠, 그림(던진 아이템)은 같다 — 크기 작음 — 문서 기록 없음
 
 #### B. 엘드리치·교단
 
-**Eldritch Guardian**(EntityEldritchGuardian) — 상태 [동작 다름] — 귀한 드롭 Eldritch Eye: TC4는 1.7.10 `dropRareDrop`(최근 피격 시 약 5/200+약탈/200, EntityEldritchGuardian.java:185), 우리는 10분의 1(Outer Lands는 20분의 1)·최근 피격 조건 없음(entity/EldritchGuardian.java:259, TC5 값). 구체 조준이 TC4는 대상 위치+속도로 겨누는데(:284) 우리는 제 시선 방향(:222). 렌더: TC4는 Outer Lands에서 불투명(base 1.0, RenderEldritchGuardian.java:54), 우리는 어디서나 6할·거리 흐림(client/EldritchGuardianRenderer.java:28). 비명 FX는 바닐라 소닉 붐 — 크기 [작음] — 문서 기록 [있음(소닉 붐만, 13B "원본과 다른 점") / 드롭 확률·조준·투명도는 없음]
+~~**Eldritch Guardian**(EntityEldritchGuardian)~~ — 고침(2026-12-14): Eldritch Eye는 `dropRareDrop`, 대상 위치+속도 조준, Outer Lands에서 불투명. 비명 FX만 남음. 옛 설명: 상태 [동작 다름] — 귀한 드롭 Eldritch Eye: TC4는 1.7.10 `dropRareDrop`(최근 피격 시 약 5/200+약탈/200, EntityEldritchGuardian.java:185), 우리는 10분의 1(Outer Lands는 20분의 1)·최근 피격 조건 없음(entity/EldritchGuardian.java:259, TC5 값). 구체 조준이 TC4는 대상 위치+속도로 겨누는데(:284) 우리는 제 시선 방향(:222). 렌더: TC4는 Outer Lands에서 불투명(base 1.0, RenderEldritchGuardian.java:54), 우리는 어디서나 6할·거리 흐림(client/EldritchGuardianRenderer.java:28). 비명 FX는 바닐라 소닉 붐 — 크기 [작음] — 문서 기록 [있음(소닉 붐만, 13B "원본과 다른 점") / 드롭 확률·조준·투명도는 없음]
 
-**Eldritch Crab**(EntityEldritchCrab) — 상태 [그림 다름] — TC4 렌더러는 두 번째 패스로 `craboverlay.png`를 빛(lightmap 200)으로 덧그리는데(RenderEldritchCrab.java:17,33-50) 우리 렌더러는 `crab.png`만 그리고 덧그림을 가져오지도 않음(client/EldritchCrabRenderer.java, LegacyAssets에 craboverlay 없음). 속도: TC4는 투구가 있으면 0.275(:55), 우리는 늘 0.3(entity/EldritchCrab.java:63). 우리 게는 `EldritchMob`을 달아(:43) 수호자·보스의 한편·흡수 방패 소리 대상이 되지만 TC4 게는 IEldritchMob이 아님. 올라탄 뒤 1/5로 내리는 것은 의도대로 고침 — 크기 [작음] — 문서 기록 [있음(내리기 고침만) / 나머지 없음]
+~~**Eldritch Crab**(EntityEldritchCrab)~~ — 고침(2026-12-14): `craboverlay.png` 빛 덧그림, `EldritchMob` 뗌. 속도는 TC4에서도 `applyEntityAttributes`가 투구를 알기 전에 돌아 사실상 늘 0.3이라 그대로 둠. 옛 설명: 상태 [그림 다름] — TC4 렌더러는 두 번째 패스로 `craboverlay.png`를 빛(lightmap 200)으로 덧그리는데(RenderEldritchCrab.java:17,33-50) 우리 렌더러는 `crab.png`만 그리고 덧그림을 가져오지도 않음(client/EldritchCrabRenderer.java, LegacyAssets에 craboverlay 없음). 속도: TC4는 투구가 있으면 0.275(:55), 우리는 늘 0.3(entity/EldritchCrab.java:63). 우리 게는 `EldritchMob`을 달아(:43) 수호자·보스의 한편·흡수 방패 소리 대상이 되지만 TC4 게는 IEldritchMob이 아님. 올라탄 뒤 1/5로 내리는 것은 의도대로 고침 — 크기 [작음] — 문서 기록 [있음(내리기 고침만) / 나머지 없음]
 
-**Shambling Husk**(EntityInhabitedZombie) — 상태 [동작 다름] — 우리만 `EldritchMob`을 단다(entity/InhabitedZombie.java:33). TC4 껍데기 좀비는 IEldritchMob이 아니어서 수호자·감시자·보스와 한편이 아니고 바깥 땅 방패 처리 대상도 아님. 체력 30·공격 5·투구/흉갑/각반 확률·죽을 때 투구 쓴 게·32칸 하나 규칙은 같음 — 크기 [작음] — 문서 기록 [없음]
+~~**Shambling Husk**(EntityInhabitedZombie)~~ — 고침(2026-12-14): `EldritchMob` 뗌. 옛 설명: 상태 [동작 다름] — 우리만 `EldritchMob`을 단다(entity/InhabitedZombie.java:33). TC4 껍데기 좀비는 IEldritchMob이 아니어서 수호자·감시자·보스와 한편이 아니고 바깥 땅 방패 처리 대상도 아님. 체력 30·공격 5·투구/흉갑/각반 확률·죽을 때 투구 쓴 게·32칸 하나 규칙은 같음 — 크기 [작음] — 문서 기록 [없음]
 
-**Eldritch Warden**(EntityEldritchWarden) — 상태 [동작 다름] — 체력 TC4 200(EntityEldritchWarden.java:104) ↔ 우리 400(entity/boss/EldritchWarden.java:67). 방패가 기본 체력×0.66이라 TC4 132 ↔ 우리 264(MAX_ABSORPTION 264, :71). 그 밖(방어 +4, 속도 0.33, 공격 10, 구체 80%·비명, 흡취 고리, 광란 무적)은 같음 — 크기 [중간] — 문서 기록 [없음(13D에 400·264가 원본 값처럼 적혀 있음)]
+~~**Eldritch Warden**(EntityEldritchWarden)~~ — 고침(2026-12-14): 체력 200, 방패 132. 옛 설명: 상태 [동작 다름] — 체력 TC4 200(EntityEldritchWarden.java:104) ↔ 우리 400(entity/boss/EldritchWarden.java:67). 방패가 기본 체력×0.66이라 TC4 132 ↔ 우리 264(MAX_ABSORPTION 264, :71). 그 밖(방어 +4, 속도 0.33, 공격 10, 구체 80%·비명, 흡취 고리, 광란 무적)은 같음 — 크기 [중간] — 문서 기록 [없음(13D에 400·264가 원본 값처럼 적혀 있음)]
 
-**Eldritch Construct**(EntityEldritchGolem) — 상태 [동작 다름] — 체력 TC4 250(EntityEldritchGolem.java:108) ↔ 우리 400(entity/boss/EldritchGolem.java:66). 방어 +6·공격 10·속도 0.3·머리 날림·빔 충전·무른 블록 부수기는 같음 — 크기 [중간] — 문서 기록 [없음(13D에 400이 원본처럼 적힘)]
+~~**Eldritch Construct**(EntityEldritchGolem)~~ — 고침(2026-12-14): 체력 250. 옛 설명: 상태 [동작 다름] — 체력 TC4 250(EntityEldritchGolem.java:108) ↔ 우리 400(entity/boss/EldritchGolem.java:66). 방어 +6·공격 10·속도 0.3·머리 날림·빔 충전·무른 블록 부수기는 같음 — 크기 [중간] — 문서 기록 [없음(13D에 400이 원본처럼 적힘)]
 
-**보스 공통**(EntityThaumcraftBoss) — 상태 [동작 다름] — 드롭 Primordial Pearl: TC4는 늘 1개(EntityThaumcraftBoss.java:214), 우리는 1~2개(entity/boss/ThaumcraftBoss.java:299, Crimson Portal도 이것을 씀). 35 넘는 일격의 분노에서 힘·속도 단계: TC4 둘 다 피해/40(:238-239), 우리 힘은 피해/10(:244 `enrage(amount, 10.0F)`). 대상 바꾸기·인원수 보정은 TC4가 버그로 거의 안 돌던 것을 의도대로 고쳐 돌림 — 크기 [중간] — 문서 기록 [있음(대상 바꾸기 고침만, 13D) / 진주 1~2는 원본처럼 적힘, 분노 단계 없음]
+~~**보스 공통**(EntityThaumcraftBoss)~~ — 고침(2026-12-14): 진주 하나, 분노 힘·속도 모두 피해/40. 옛 설명: 상태 [동작 다름] — 드롭 Primordial Pearl: TC4는 늘 1개(EntityThaumcraftBoss.java:214), 우리는 1~2개(entity/boss/ThaumcraftBoss.java:299, Crimson Portal도 이것을 씀). 35 넘는 일격의 분노에서 힘·속도 단계: TC4 둘 다 피해/40(:238-239), 우리 힘은 피해/10(:244 `enrage(amount, 10.0F)`). 대상 바꾸기·인원수 보정은 TC4가 버그로 거의 안 돌던 것을 의도대로 고쳐 돌림 — 크기 [중간] — 문서 기록 [있음(대상 바꾸기 고침만, 13D) / 진주 1~2는 원본처럼 적힘, 분노 단계 없음]
 
-**Crimson Knight**(EntityCultistKnight) — 상태 [동작 다름] — 체력 TC4 36(EntityCultistKnight.java:41) ↔ 우리 30(entity/cult/CultistKnight.java:35). TC4의 EntityAIRestrictOpenDoor는 없음(1.21에 해당 목표 없음). 장비·특수 무기 확률·마법부여는 같음 — 크기 [작음] — 문서 기록 [없음(13B에 30이 원본처럼 적힘)]
+~~**Crimson Knight**(EntityCultistKnight)~~ — 고침(2026-12-14): 체력 36. 옛 설명: 상태 [동작 다름] — 체력 TC4 36(EntityCultistKnight.java:41) ↔ 우리 30(entity/cult/CultistKnight.java:35). TC4의 EntityAIRestrictOpenDoor는 없음(1.21에 해당 목표 없음). 장비·특수 무기 확률·마법부여는 같음 — 크기 [작음] — 문서 기록 [없음(13B에 30이 원본처럼 적힘)]
 
-**Crimson Cleric**(EntityCultistCleric) — 상태 [동작 다름] — 체력 TC4 30(EntityCultistCleric.java:51) ↔ 우리 24(entity/cult/CultistCleric.java:50). 의식 중 불려 나올 때 TC4는 3분의 1로 깨는 것뿐(AICultistHurtByTarget.java:48-51)인데, 우리는 `rage`를 세어 5번이면 의식을 끊고 성난 입자를 띄움(:94, :108-112, TC5식). 주문(구체 1/3·화염구 셋)·제단 집중은 같음 — 크기 [작음] — 문서 기록 [없음]
+~~**Crimson Cleric**(EntityCultistCleric)~~ — 고침(2026-12-14): 체력 30, 불려 나올 때 1/3로 의식을 깨고 공격자를 노림(rage 없앰). 옛 설명: 상태 [동작 다름] — 체력 TC4 30(EntityCultistCleric.java:51) ↔ 우리 24(entity/cult/CultistCleric.java:50). 의식 중 불려 나올 때 TC4는 3분의 1로 깨는 것뿐(AICultistHurtByTarget.java:48-51)인데, 우리는 `rage`를 세어 5번이면 의식을 끊고 성난 입자를 띄움(:94, :108-112, TC5식). 주문(구체 1/3·화염구 셋)·제단 집중은 같음 — 크기 [작음] — 문서 기록 [없음]
 
-**교단원 공통**(EntityCultist, AICultistHurtByTarget) — 상태 [동작 다름] — 드롭: TC4는 10 중 0이면 Knowledge Fragment, 1이면 Void Seed, 2~(3+약탈)이면 Gold Coin(EntityCultist.java:47-57), 우리는 0~1이 Void Seed(20%)이고 지식의 조각은 따로 최근 피격 2.5%+약탈 1%(entity/cult/Cultist.java:92-98). Crimson Rites: TC4는 1.7.10 귀한 드롭(최근 피격 약 2.5%+, :60), 우리는 연구 여부·소지에 따라 1/4·1/50·1/100(:101-103, TC5식). 맞을 때 부르는 범위 TC4 ±32(추적 거리, :43) ↔ 우리 ±64(:34) — 크기 [중간] — 문서 기록 [없음(13B에 TC5 값이 원본처럼 적힘)]
+~~**교단원 공통**(EntityCultist, AICultistHurtByTarget)~~ — 고침(2026-12-14): 드롭 TC4대로(0 조각, 1 Void Seed, 2~3+약탈 금화), Crimson Rites는 `dropRareDrop`, 부르는 범위 ±32. 옛 설명: 상태 [동작 다름] — 드롭: TC4는 10 중 0이면 Knowledge Fragment, 1이면 Void Seed, 2~(3+약탈)이면 Gold Coin(EntityCultist.java:47-57), 우리는 0~1이 Void Seed(20%)이고 지식의 조각은 따로 최근 피격 2.5%+약탈 1%(entity/cult/Cultist.java:92-98). Crimson Rites: TC4는 1.7.10 귀한 드롭(최근 피격 약 2.5%+, :60), 우리는 연구 여부·소지에 따라 1/4·1/50·1/100(:101-103, TC5식). 맞을 때 부르는 범위 TC4 ±32(추적 거리, :43) ↔ 우리 ±64(:34) — 크기 [중간] — 문서 기록 [없음(13B에 TC5 값이 원본처럼 적힘)]
 
-**Praetor**(EntityCultistLeader) — 상태 [동작 다름] — 체력 TC4 125(EntityCultistLeader.java:73) ↔ 우리 150(entity/boss/CultistLeader.java:51). 장비·마법부여·8칸 재생·붉은 구체·귀한 주머니만은 같음. 분노 단계 차이는 보스 공통 항목 — 크기 [작음] — 문서 기록 [없음(13D에 150이 원본처럼 적힘)]
+~~**Praetor**(EntityCultistLeader)~~ — 고침(2026-12-14): 체력 125. 옛 설명: 상태 [동작 다름] — 체력 TC4 125(EntityCultistLeader.java:73) ↔ 우리 150(entity/boss/CultistLeader.java:51). 장비·마법부여·8칸 재생·붉은 구체·귀한 주머니만은 같음. 분노 단계 차이는 보스 공통 항목 — 크기 [작음] — 문서 기록 [없음(13D에 150이 원본처럼 적힘)]
 
-**Crimson Portal**(EntityCultistPortal) — 상태 [TC5 대체물] — 동작(체력 500, 깃발 넷·상자, 48칸, 물결 13번째 Praetor, 닿으면 8)은 TC4와 같지만, 등록 id가 TC5 이름 `greater_cultist_portal`(registry/ModEntities.java:125)이고 TC5 Lesser Portal 클래스 `entity/cult/CultistPortal.java`(체력 100, 닿으면 4, 32칸 깨어남)가 미등록 부모로 남아 있음. 진주 1~2(TC4 1, EntityCultistPortal.java:288). 그림 크기: TC4 반폭 1.3·반높이 1.5(RenderCultistPortal.java:36,50) ↔ 우리 1.25·1.4(client/CultistPortalRenderer.java:35,47) — 크기 [작음] — 문서 기록 [있음(Lesser Portal을 지웠다는 기록만) / id·크기는 없음]
+~~**Crimson Portal**(EntityCultistPortal)~~ — 고침(2026-12-14): 하나의 `entity/boss/CultistPortal`로 합치고 id를 `cultist_portal`로, Lesser Portal 클래스 지움, 진주 하나, 그림 반폭 1.3·반높이 1.5. 옛 설명: 상태 [TC5 대체물] — 동작(체력 500, 깃발 넷·상자, 48칸, 물결 13번째 Praetor, 닿으면 8)은 TC4와 같지만, 등록 id가 TC5 이름 `greater_cultist_portal`(registry/ModEntities.java:125)이고 TC5 Lesser Portal 클래스 `entity/cult/CultistPortal.java`(체력 100, 닿으면 4, 32칸 깨어남)가 미등록 부모로 남아 있음. 진주 1~2(TC4 1, EntityCultistPortal.java:288). 그림 크기: TC4 반폭 1.3·반높이 1.5(RenderCultistPortal.java:36,50) ↔ 우리 1.25·1.4(client/CultistPortalRenderer.java:35,47) — 크기 [작음] — 문서 기록 [있음(Lesser Portal을 지웠다는 기록만) / id·크기는 없음]
 
-**Mind Spider**(EntityMindSpider) — 상태 [그림 다름] — 크기 TC4 0.3×0.3(EntityMindSpider.java:18) ↔ 우리 0.7×0.5(registry/ModEntities.java:342). 렌더: TC4는 `taint_spider.png`와 `taint_spider_eyes.png`를 0.3배로(RenderMindSpider.java:19,80,102), 우리는 바닐라 `spider.png`·바닐라 눈을 0.6배로(client/MindSpiderRenderer.java:20-21). 체력 1·공격 1·환영·1분 수명은 같음 — 크기 [작음] — 문서 기록 [없음(13B에 0.7×0.5가 적힘)]
+~~**Mind Spider**(EntityMindSpider)~~ — 고침(2026-12-14): 0.3×0.3, `taint_spider.png`와 눈 층을 0.3배로, `EldritchMob` 뗌. 옛 설명: 상태 [그림 다름] — 크기 TC4 0.3×0.3(EntityMindSpider.java:18) ↔ 우리 0.7×0.5(registry/ModEntities.java:342). 렌더: TC4는 `taint_spider.png`와 `taint_spider_eyes.png`를 0.3배로(RenderMindSpider.java:19,80,102), 우리는 바닐라 `spider.png`·바닐라 눈을 0.6배로(client/MindSpiderRenderer.java:20-21). 체력 1·공격 1·환영·1분 수명은 같음 — 크기 [작음] — 문서 기록 [없음(13B에 0.7×0.5가 적힘)]
 
-**Energy Orb**(EntityGolemOrb) — 상태 [그림 다름] — 부딪힐 때 TC4는 `proxy.burst` 터짐 FX를 그리는데(EntityGolemOrb.java:76) 우리는 소리만 내고 사라짐(entity/cult/GolemOrb.java:86-91). 추적·수명 240/160·피해 1.0/0.6·치면 튕김·렌더(particles 칸 0.75/0.875)는 같음 — 크기 [작음] — 문서 기록 [없음]
+~~**Energy Orb**(EntityGolemOrb)~~ — 고침(2026-12-14): 부딪히면 `burst`. 옛 설명: 상태 [그림 다름] — 부딪힐 때 TC4는 `proxy.burst` 터짐 FX를 그리는데(EntityGolemOrb.java:76) 우리는 소리만 내고 사라짐(entity/cult/GolemOrb.java:86-91). 추적·수명 240/160·피해 1.0/0.6·치면 튕김·렌더(particles 칸 0.75/0.875)는 같음 — 크기 [작음] — 문서 기록 [없음]
 
-**챔피언 수식어**(ChampionModifier·EntityUtils.makeChampion·EventHandlerEntity) — 상태 [동작 다름] — 챔피언 체력 TC4 +30(EntityUtils.java:34) ↔ 우리 +100(entity/Champions.java:168). Mighty: TC4 3.0 곱(공격 ×4, :41) ↔ 우리 2.0(×3, :145,:174). 굴림 식·후보 가중(Husk 2, Taintacle 1)·열세 수식어 효과·전리품 주머니·경험치 5~7은 같음(후보 목록의 1.21 몹 추가는 적응) — 크기 [중간] — 문서 기록 [없음(11A에 +100이 원본처럼 적힘)]
+~~**챔피언 수식어**(ChampionModifier·EntityUtils.makeChampion·EventHandlerEntity)~~ — 고침(2026-12-14): 체력 +30, Mighty 3.0. 옛 설명: 상태 [동작 다름] — 챔피언 체력 TC4 +30(EntityUtils.java:34) ↔ 우리 +100(entity/Champions.java:168). Mighty: TC4 3.0 곱(공격 ×4, :41) ↔ 우리 2.0(×3, :145,:174). 굴림 식·후보 가중(Husk 2, Taintacle 1)·열세 수식어 효과·전리품 주머니·경험치 5~7은 같음(후보 목록의 1.21 몹 추가는 적응) — 크기 [중간] — 문서 기록 [없음(11A에 +100이 원본처럼 적힘)]
 
 #### C. 그 밖의 몹과 자연 스폰
 
 
-**Wisp**(EntityWisp) — 동작 다름 — 움직임이 TC5식 박쥐 비행이다. TC4는 ±16칸 웨이포인트로 2~6틱마다 0.1씩 밀고 웨이포인트 아래 11칸 안에 땅이 없으면 다시 고르며 대상을 쫓지 않는다(`EntityWisp.java:155-178,232-259`). 우리는 ±7칸 목표로 `signum` 조향, y속도 ×0.6, 대상이 11칸 넘게 멀면 쫓아간다(`entity/Wisp.java:149-151,168-214`). 또 TC4는 Eerie 바이옴에서 상을 Tenebrae·Exanimis·Perditio·Alienis·Venenum·Mortuus 중 하나로 고르는데(`EntityWisp.java:119-139`) 우리는 없다(`Wisp.java:159-162`). 우리만 불 면역이다(`ModEntities.java:178`, TC4엔 `isImmuneToFire` 없음). — 크기 중간 — 문서 기록 없음
+~~**Wisp**(EntityWisp)~~ — 고침(2026-12-14): ±16칸 웨이포인트 비행(쫓지 않음), Eerie 상 고르기, 불 면역 뗌. 옛 설명: 동작 다름 — 움직임이 TC5식 박쥐 비행이다. TC4는 ±16칸 웨이포인트로 2~6틱마다 0.1씩 밀고 웨이포인트 아래 11칸 안에 땅이 없으면 다시 고르며 대상을 쫓지 않는다(`EntityWisp.java:155-178,232-259`). 우리는 ±7칸 목표로 `signum` 조향, y속도 ×0.6, 대상이 11칸 넘게 멀면 쫓아간다(`entity/Wisp.java:149-151,168-214`). 또 TC4는 Eerie 바이옴에서 상을 Tenebrae·Exanimis·Perditio·Alienis·Venenum·Mortuus 중 하나로 고르는데(`EntityWisp.java:119-139`) 우리는 없다(`Wisp.java:159-162`). 우리만 불 면역이다(`ModEntities.java:178`, TC4엔 `isImmuneToFire` 없음). — 크기 중간 — 문서 기록 없음
 
-**Wisp 번개**(PacketFXWispZap) — 그림 다름 — TC4는 공격 때 `FXLightningBolt`(정밀 4, type 0)를 대상까지 그린다(`PacketFXWispZap:43`, `ClientProxy.bolt:763-768`). 우리는 바닐라 `ELECTRIC_SPARK` 입자 줄(`Wisp.java:246-254`). 우리에게 `client/particle/LightningBolt`가 이미 있다. — 크기 작음 — 문서 기록 없음
+~~**Wisp 번개**(PacketFXWispZap)~~ — 고침(2026-12-14): `WispZap` 패킷으로 `LightningBolt.entityBolt`(정밀 4)를 그림. 옛 설명: 그림 다름 — TC4는 공격 때 `FXLightningBolt`(정밀 4, type 0)를 대상까지 그린다(`PacketFXWispZap:43`, `ClientProxy.bolt:763-768`). 우리는 바닐라 `ELECTRIC_SPARK` 입자 줄(`Wisp.java:246-254`). 우리에게 `client/particle/LightningBolt`가 이미 있다. — 크기 작음 — 문서 기록 없음
 
-**Wisp.fromFlux**(없음) — TC4에 없음(우리만 있음) — 플럭스에서 Wisp(1/3 Taint 상)를 내는 TC5 잔재(`Wisp.java:315-325`). 게임 코드에서는 쓰지 않고 `gametest/WispAndPechTests.java:66`만 부른다. TC4에서 Wisp를 만드는 곳은 스폰 목록뿐. — 크기 작음 — 문서 기록 없음
+~~**Wisp.fromFlux**(없음)~~ — 고침(2026-12-14): 지움. 옛 설명: TC4에 없음(우리만 있음) — 플럭스에서 Wisp(1/3 Taint 상)를 내는 TC5 잔재(`Wisp.java:315-325`). 게임 코드에서는 쓰지 않고 `gametest/WispAndPechTests.java:66`만 부른다. TC4에서 Wisp를 만드는 곳은 스폰 목록뿐. — 크기 작음 — 문서 기록 없음
 
-**Pech 죽을 때 드롭**(EntityPech.dropFewItems) — TC5 대체물 — TC4: 짐 칸마다 88%로 그 물건, Mana Bean(원초 상 하나)을 (1+약탈)번 반반, Gold Coin 하나를 (1+약탈)/10, Knowledge Fragment는 `dropRareDrop`(최근 맞음 + 2.5%)(`EntityPech.java:324-350`). 우리: 짐 칸마다 33%로 물건, 아니면 67%로 칸마다 Gold Coin(빈 칸도), Mana Bean 대신 Wispy Essence, Knowledge Fragment는 (1+약탈)/50로 늘(`entity/Pech.java:536-555`). Mana Bean이 없어서 Pech가 값 1로 쳐 주는 Mana Bean(`EntityPech.java:744`)도 빠졌다. — 크기 중간 — 문서 기록 없음(거래 쪽 Mana Bean만 `PORTING_PLAN.md:1551`에)
+~~**Pech 죽을 때 드롭**(EntityPech.dropFewItems)~~ — 고침(2026-12-14): 짐 칸마다 88%, 금화 (1+약탈)/10, 조각은 `dropRareDrop`. Mana Bean은 아이템이 없어 묶음 5에 남음. 옛 설명: TC5 대체물 — TC4: 짐 칸마다 88%로 그 물건, Mana Bean(원초 상 하나)을 (1+약탈)번 반반, Gold Coin 하나를 (1+약탈)/10, Knowledge Fragment는 `dropRareDrop`(최근 맞음 + 2.5%)(`EntityPech.java:324-350`). 우리: 짐 칸마다 33%로 물건, 아니면 67%로 칸마다 Gold Coin(빈 칸도), Mana Bean 대신 Wispy Essence, Knowledge Fragment는 (1+약탈)/50로 늘(`entity/Pech.java:536-555`). Mana Bean이 없어서 Pech가 값 1로 쳐 주는 Mana Bean(`EntityPech.java:744`)도 빠졌다. — 크기 중간 — 문서 기록 없음(거래 쪽 Mana Bean만 `PORTING_PLAN.md:1551`에)
 
 **Firebat 악마 체력**(EntityFireBat) — 동작 다름 — TC4는 `applyEntityAttributes`가 악마인지 알기 전에 돌아 악마도 체력 5(`EntityFireBat.java:75`). 우리는 15로 둔다(`entity/FireBat.java:48-49,161-165`). — 크기 작음 — 문서 기록 있음(`PORTING_PLAN.md:602`, 의도된 차이)
 
-**Furious Zombie 드롭**(EntityGiantBrainyZombie) — 동작 다름 — TC4는 썩은 살점(2개×반반×12) 외에 Zombie Brain을 (5+약탈)/10로 떨구고(`EntityGiantBrainyZombie.java:70-72`), 드문 드롭이 Thaumium Ingot·당근·감자·Amber 각 1/4다(`:75-89`). 우리 전리품 표는 뇌가 없고 드문 드롭이 바닐라 좀비의 철·당근·감자다(`datagen/ModEntityLootProvider.java:40`, `loot_table/entities/furious_zombie.json`). — 크기 작음 — 문서 기록 있음(`PORTING_PLAN.md:736` "뇌는 없다"로 TC4와 다르게 적힘)
+~~**Furious Zombie 드롭**(EntityGiantBrainyZombie)~~ — 고침(2026-12-14): 뇌 (5+약탈)/10, 드문 드롭 Thaumium Ingot·당근·감자·Amber. 옛 설명: 동작 다름 — TC4는 썩은 살점(2개×반반×12) 외에 Zombie Brain을 (5+약탈)/10로 떨구고(`EntityGiantBrainyZombie.java:70-72`), 드문 드롭이 Thaumium Ingot·당근·감자·Amber 각 1/4다(`:75-89`). 우리 전리품 표는 뇌가 없고 드문 드롭이 바닐라 좀비의 철·당근·감자다(`datagen/ModEntityLootProvider.java:40`, `loot_table/entities/furious_zombie.json`). — 크기 작음 — 문서 기록 있음(`PORTING_PLAN.md:736` "뇌는 없다"로 TC4와 다르게 적힘)
 
-**Furious Zombie 몸집**(EntityGiantBrainyZombie) — 동작 다름 — TC4 히트박스는 (1.2+분노)배(0.6×1.8 기준, 처음 1.32×3.96)이고 그림만 분노배(`EntityGiantBrainyZombie.java:16,24`, `RenderBrainyZombie.java:26-28`). 우리는 `SCALE` 속성으로 둘 다 분노배(`entity/FuriousZombie.java:106-108`). — 크기 작음 — 문서 기록 있음(`PORTING_PLAN.md:744`, 의도된 차이)
+~~**Furious Zombie 몸집**(EntityGiantBrainyZombie)~~ — 고침(2026-12-14): 몸은 (1.2+분노)배, 그림은 분노배. 옛 설명: 동작 다름 — TC4 히트박스는 (1.2+분노)배(0.6×1.8 기준, 처음 1.32×3.96)이고 그림만 분노배(`EntityGiantBrainyZombie.java:16,24`, `RenderBrainyZombie.java:26-28`). 우리는 `SCALE` 속성으로 둘 다 분노배(`entity/FuriousZombie.java:106-108`). — 크기 작음 — 문서 기록 있음(`PORTING_PLAN.md:744`, 의도된 차이)
 
 **Angry Zombie / Furious Zombie**(EntityBrainyZombie) — 1.21 적응 — TC4는 1.7.10 좀비라 5%로 주민 좀비가 되어 `bzombievil.png`를 입는다(`RenderBrainyZombie.java:17,23`). 우리는 주민 형태가 없다(`client/AngryZombieRenderer.java:17-19`). 크기 0.6×1.95(1.7.10은 0.6×1.8), 드문 드롭의 약탈 보정 0.01/단계(1.7.10은 0.005), 물에서 드라운드 변환을 막은 것도 1.21 쪽 일이다. — 크기 작음 — 문서 기록 있음(드라운드만, `PORTING_PLAN.md:745`)
 
-**Angry Zombie 스폰 바이옴**(ConfigEntities.initEntitySpawns) — 동작 다름 — TC4는 `WorldChunkManager.allowedBiomes`(Forge 1.7.10 기본: forest·plains·taiga·taigaHills·forestHills·jungle·jungleHills, TC4가 `addSpawnBiome`을 부르지 않으므로 Magical Forest 없음)에 무게 10·1마리(`ConfigEntities.java:158-166`). 우리 `has_angry_zombies`는 숲·타이가·언덕 전부·사바나·평원·해바라기 평원·늪·사막·눈 평원·Ice Spikes·Magical Forest이고 정글이 없다(`datagen/ModBiomeTagsProvider.java:53-59`). Halloween Firebat도 같은 태그를 쓴다(`spawn_halloween_firebats.json`). — 크기 중간 — 문서 기록 있음(`PORTING_PLAN.md:741,1275`, TC4 목록과 다르게 적힘)
+~~**Angry Zombie 스폰 바이옴**(ConfigEntities.initEntitySpawns)~~ — 고침(2026-12-14): 숲·평원·타이가·정글(언덕은 1.21에 없음). 옛 설명: 동작 다름 — TC4는 `WorldChunkManager.allowedBiomes`(Forge 1.7.10 기본: forest·plains·taiga·taigaHills·forestHills·jungle·jungleHills, TC4가 `addSpawnBiome`을 부르지 않으므로 Magical Forest 없음)에 무게 10·1마리(`ConfigEntities.java:158-166`). 우리 `has_angry_zombies`는 숲·타이가·언덕 전부·사바나·평원·해바라기 평원·늪·사막·눈 평원·Ice Spikes·Magical Forest이고 정글이 없다(`datagen/ModBiomeTagsProvider.java:53-59`). Halloween Firebat도 같은 태그를 쓴다(`spawn_halloween_firebats.json`). — 크기 중간 — 문서 기록 있음(`PORTING_PLAN.md:741,1275`, TC4 목록과 다르게 적힘)
 
-**Pech Magical Forest 무리 크기**(BiomeGenMagicalForest) — 동작 다름 — TC4 Magical Forest 자체 목록의 Pech는 무게 10·1~2마리(`BiomeGenMagicalForest.java:44`). 우리는 1~1(`worldgen/ModBiomes.java:93`). 마법 바이옴 공통 10·1~1 줄(`ConfigEntities.java:171`)은 맞다. — 크기 작음 — 문서 기록 있음(`PORTING_PLAN.md:1275`, "한 마리"로 TC4와 다르게 적힘)
+~~**Pech Magical Forest 무리 크기**(BiomeGenMagicalForest)~~ — 고침(2026-12-14): 1~2. 옛 설명: 동작 다름 — TC4 Magical Forest 자체 목록의 Pech는 무게 10·1~2마리(`BiomeGenMagicalForest.java:44`). 우리는 1~1(`worldgen/ModBiomes.java:93`). 마법 바이옴 공통 10·1~1 줄(`ConfigEntities.java:171`)은 맞다. — 크기 작음 — 문서 기록 있음(`PORTING_PLAN.md:1275`, "한 마리"로 TC4와 다르게 적힘)
 
 **Eerie 생물 박쥐**(BiomeGenEerie) — 1.21 적응 — TC4는 생물 목록을 비우고 박쥐(3·1~1)를 넣었다(`BiomeGenEerie.java:19-20`). 우리는 1.21에서 박쥐가 AMBIENT라 생물 목록을 비우고 동굴 박쥐(10·8~8)만 둔다(`worldgen/ModBiomes.java:105-106`). — 크기 작음 — 문서 기록 있음(`PORTING_PLAN.md:1275`는 "생물로 박쥐(3)"가 있다고 적어 코드와 어긋남)
 
-**Wisp 스폰 자리**(SpawnerAnimals) — 동작 다름 — TC4에서 몬스터 종류 스폰은 발밑에 단단한 윗면이 있어야 한다(1.7.10 `canCreatureTypeSpawnAtLocation`). 우리 Wisp는 `NO_RESTRICTIONS`라 공중에서도 난다(`registry/ModEntities.java:411`). — 크기 작음 — 문서 기록 없음
+~~**Wisp 스폰 자리**(SpawnerAnimals)~~ — 고침(2026-12-14): `ON_GROUND`. 옛 설명: 동작 다름 — TC4에서 몬스터 종류 스폰은 발밑에 단단한 윗면이 있어야 한다(1.7.10 `canCreatureTypeSpawnAtLocation`). 우리 Wisp는 `NO_RESTRICTIONS`라 공중에서도 난다(`registry/ModEntities.java:411`). — 크기 작음 — 문서 기록 없음
 
-**OwnedDeaths**(없음) — TC4에 없음(우리만 있음) — 주인 있는 구조물의 죽음을 알리는 TC5 골렘 잔재(`entity/OwnedDeaths.java`). 지금 부르는 곳이 없다. — 크기 작음 — 문서 기록 없음
+~~**OwnedDeaths**(없음)~~ — 고침(2026-12-14): 지움. 옛 설명: TC4에 없음(우리만 있음) — 주인 있는 구조물의 죽음을 알리는 TC5 골렘 잔재(`entity/OwnedDeaths.java`). 지금 부르는 곳이 없다. — 크기 작음 — 문서 기록 없음
 
 #### D. 발사체·특수 아이템 엔티티
 
@@ -684,7 +684,7 @@ Alumentum, Thaumium Ingot, Quicksilver, Magic Tallow, Amber, Enchanted Fabric, V
 
 그림: TC4 `RenderFrostShard`는 `models/orb.obj`에 `blocks/frostshard.png`를 피해 크기로 그린다. 우리는 그림이 없고, 파티클도 TC4 `blockcrack`·sparkle 대신 바닐라 SNOWFLAKE와 얼음 조각을 쓴다. lang 이름도 없다. — 크기 [중간] — 문서 기록 [있음](541줄 그림 없음만; 동작 차이는 없음)
 
-**Shocking Orb**(EntityShockOrb) — 상태 [그림 다름] — 범위 4+확대×2, 피해 5+효력×1.33(정수), 중력 0.05, 500틱, 둘레 20번 전격 블록 깔기, `shock` 소리는 같다. TC4 `RenderElectricOrb`는 `particles.png` 맨 아래 줄 6프레임에 크기 맥동이 있고 맞으면 `burst(3.0)`을 낸다. 우리는 그림 없이 ELECTRIC_SPARK만 쓴다(ShockOrb.java:49,66). 더 작은 차이: TC4는 모든 엔티티(아이템 등)를 때리지만 우리는 LivingEntity만 때린다(ShockOrb.java:60 ↔ EntityShockOrb.java:33). 크기는 우리 0.5, TC4 0.25. lang 이름이 없다. — 크기 [작음] — 문서 기록 [있음](541줄, TC5 대조 때)
+~~**Shocking Orb**(EntityShockOrb)~~ — 고침(2026-12-14): 맞으면 `burst(3.0)`, 보이는 엔티티 모두 때림, 크기 0.25. 그림(`particles.png` 6프레임)과 lang 이름만 남음. 옛 설명: 상태 [그림 다름] — 범위 4+확대×2, 피해 5+효력×1.33(정수), 중력 0.05, 500틱, 둘레 20번 전격 블록 깔기, `shock` 소리는 같다. TC4 `RenderElectricOrb`는 `particles.png` 맨 아래 줄 6프레임에 크기 맥동이 있고 맞으면 `burst(3.0)`을 낸다. 우리는 그림 없이 ELECTRIC_SPARK만 쓴다(ShockOrb.java:49,66). 더 작은 차이: TC4는 모든 엔티티(아이템 등)를 때리지만 우리는 LivingEntity만 때린다(ShockOrb.java:60 ↔ EntityShockOrb.java:33). 크기는 우리 0.5, TC4 0.25. lang 이름이 없다. — 크기 [작음] — 문서 기록 [있음](541줄, TC5 대조 때)
 
 **Orb of Primal Energy**(EntityPrimalOrb) — 상태 [동작 다름] — 이동, 잘못될 때, 그림이 모두 다르다.
 - 이동: TC4는 속도 0.5에 중력 0.001이다(EntityPrimalOrb.java:47-51). 20틱 뒤 보통 구슬은 무작위로 흔들리고(92-94줄), Seeker는 ±0.2로 속도를 잘라 조향한다(123-125줄). 우리는 속도 1.5, 중력 0이다(Thrown.java:17, PrimalOrb.java:59). 보통 구슬은 곧게 날고, Seeker는 0틱부터 자르지 않고 조향한다(PrimalOrb.java:71).
@@ -770,13 +770,13 @@ Cinnabar ore(청크당 18, Y 0~50, 한 블록씩, 맨 돌), Amber ore(청크당 
 
 **Magical Forest 꽃·풀·수련·버섯**(`BiomeGenMagicalForest` 생성자) — 그림 다름 — TC4는 꽃 목록을 비우고 `red_flower` 9종을 무게 10으로 넣는다. 꽃 10, 풀 12(1/4은 고사리), 수련 6, 작은 버섯 6이다(`biomes/BiomeGenMagicalForest.java:50-64,72-74`). 우리는 바닐라 숲 꽃과 기본 꽃(민들레·은방울꽃·라일락 등), 숲 풀, 늪 수련, 기본 버섯을 쓴다(`worldgen/ModBiomes.java:67-79`). — 크기 작음 — 문서 기록 없음.
 
-**Magical Forest Pech 무리 크기** — 동작 다름 — TC4 바이옴 목록의 Pech는 (10, 1~2)이다(`biomes/BiomeGenMagicalForest.java:44`). 우리는 (10, 1~1)이다(`worldgen/ModBiomes.java:94`). 전역 추가분(10, 1)은 둘 다 같다. — 크기 작음 — 문서 기록 있음(1275행. 단 무리 크기는 언급이 없다).
+~~**Magical Forest Pech 무리 크기**~~ — 고침(2026-12-14): 1~2. 옛 설명: 동작 다름 — TC4 바이옴 목록의 Pech는 (10, 1~2)이다(`biomes/BiomeGenMagicalForest.java:44`). 우리는 (10, 1~1)이다(`worldgen/ModBiomes.java:94`). 전역 추가분(10, 1)은 둘 다 같다. — 크기 작음 — 문서 기록 있음(1275행. 단 무리 크기는 언급이 없다).
 
 **Eerie 잎 색**(`BiomeGenEerie.getBiomeFoliageColor`) — 그림 다름 — TC4 잎 색은 4215616 = 0x405340이다(`biomes/BiomeGenEerie.java:51`). 우리는 풀 색과 같은 0x404840을 쓴다(`worldgen/ModBiomes.java:117`). — 크기 작음 — 문서 기록 없음(888행에 "풀과 잎 0x404840"으로 잘못 적혀 있다).
 
 **End의 광석·노드** — 동작 다름 — TC4 `worldGeneration`은 dim −1이면 네더, dim 1이면 아무것도 하지 않는다(`ThaumcraftWorldGenerator.java:98-101`). 우리 `has_ores`·`has_nodes`에는 `#minecraft:is_end`가 들어 있어 End에 들판 노드가 생긴다. 광석은 돌이 없어 사실상 생기지 않는다(`datagen/ModBiomeTagsProvider.java:38-44`). — 크기 작음 — 문서 기록 없음(1271행이 "오버월드·엔드"를 원본으로 적었다).
 
-**Angry Zombie가 나는 바이옴**(`ConfigEntities.initEntitySpawns`) — 동작 다름 — TC4는 `WorldChunkManager.allowedBiomes`에 넣는다. Forge 1.7.10 기본값은 forest·plains·taiga·taigaHills·forestHills·jungle·jungleHills다(`config/ConfigEntities.java:158-165`). 우리 `has_angry_zombies`는 숲·타이가·언덕·사바나 태그, 평원·늪·사막·눈 평원·Ice Spikes·Magical Forest이고 정글이 없다(`datagen/ModBiomeTagsProvider.java:53-58`). Halloween Fire Bat도 같은 목록을 따른다. — 크기 작음 — 문서 기록 없음(1275행 "Magical Forest에도"는 TC5 기준). Forge 목록은 확인 못 함(소스 밖).
+~~**Angry Zombie가 나는 바이옴**(`ConfigEntities.initEntitySpawns`)~~ — 고침(2026-12-14): 숲·평원·타이가·정글. 옛 설명: 동작 다름 — TC4는 `WorldChunkManager.allowedBiomes`에 넣는다. Forge 1.7.10 기본값은 forest·plains·taiga·taigaHills·forestHills·jungle·jungleHills다(`config/ConfigEntities.java:158-165`). 우리 `has_angry_zombies`는 숲·타이가·언덕·사바나 태그, 평원·늪·사막·눈 평원·Ice Spikes·Magical Forest이고 정글이 없다(`datagen/ModBiomeTagsProvider.java:53-58`). Halloween Fire Bat도 같은 목록을 따른다. — 크기 작음 — 문서 기록 없음(1275행 "Magical Forest에도"는 TC5 기준). Forge 목록은 확인 못 함(소스 밖).
 
 **Eldritch 바이옴 사전 갈래** — 동작 다름 — TC4는 Eldritch Lands에 MAGICAL·SPOOKY·END를 붙인다. 그래서 바이옴 오라는 (100+80+80)/3=86이고 상은 SOUL·VOID다(`config/Config.java:835`). 우리 `eldritch`는 어느 태그에도 없어 `BiomeLeanings`가 100과 상 없음을 돌려준다(`datagen/ModBiomeTagsProvider.java:62-67`). — 크기 작음 — 문서 기록 없음.
 
