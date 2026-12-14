@@ -10,8 +10,8 @@
     },
     "foliage_placer": {
       "type": "minecraft:fancy_foliage_placer",
-      "height": 4,
-      "offset": 4,
+      "height": 2,
+      "offset": 2,
       "radius": 2
     },
     "foliage_provider": {
@@ -43,7 +43,7 @@
         "branch_slope": 0.381,
         "crown": 2,
         "leaf_density": 1.0,
-        "leaf_depth": 5,
+        "leaf_depth": 3,
         "loose": true,
         "trunk_share": 0.6618,
         "trunk_size": 1,

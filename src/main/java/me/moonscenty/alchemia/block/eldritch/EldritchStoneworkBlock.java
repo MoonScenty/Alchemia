@@ -83,9 +83,6 @@ public class EldritchStoneworkBlock extends BaseEntityBlock {
         }
         if (!level.isClientSide) {
             altar.addEye();
-            if (level instanceof ServerLevel served) {
-                me.moonscenty.alchemia.outer.Labyrinth.of(served.getServer()).ensureMaze(pos, level.random);
-            }
             held.consume(1, player);
             level.playSound(null, pos, ModSounds.CRYSTAL.get(), SoundSource.BLOCKS, 0.2F, 1.0F);
         }

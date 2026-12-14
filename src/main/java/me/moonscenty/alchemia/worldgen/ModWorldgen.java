@@ -46,8 +46,6 @@ import net.minecraft.world.level.levelgen.placement.PlacementModifier;
 import net.minecraft.world.level.levelgen.placement.RarityFilter;
 import net.minecraft.world.level.levelgen.placement.SurfaceWaterDepthFilter;
 import net.minecraft.world.level.levelgen.structure.templatesystem.BlockMatchTest;
-import net.minecraft.world.level.levelgen.Heightmap;
-import net.minecraft.world.level.levelgen.placement.HeightmapPlacement;
 import net.neoforged.neoforge.common.world.BiomeModifier;
 import net.neoforged.neoforge.common.world.BiomeModifiers;
 import net.neoforged.neoforge.registries.NeoForgeRegistries;
@@ -65,28 +63,21 @@ public class ModWorldgen {
     public static final ResourceKey<ConfiguredFeature<?, ?>> WILD_GREATWOOD_TREE = configured("wild_greatwood_tree");
     public static final ResourceKey<ConfiguredFeature<?, ?>> SILVERWOOD_TREE = configured("silverwood_tree");
     public static final ResourceKey<ConfiguredFeature<?, ?>> TALL_SILVERWOOD_TREE = configured("tall_silverwood_tree");
+    public static final ResourceKey<ConfiguredFeature<?, ?>> SAPLING_SILVERWOOD_TREE = configured("sapling_silverwood_tree");
     public static final ResourceKey<ConfiguredFeature<?, ?>> BIG_MAGIC_TREE = configured("big_magic_tree");
 
     public static final ResourceKey<PlacedFeature> GREATWOOD_TREE_PLACED = placed("greatwood_tree");
     public static final ResourceKey<PlacedFeature> SOME_GREATWOOD_TREE_PLACED = placed("some_greatwood_tree");
     public static final ResourceKey<PlacedFeature> LITTLE_GREATWOOD_TREE_PLACED = placed("little_greatwood_tree");
     public static final ResourceKey<PlacedFeature> SILVERWOOD_TREE_PLACED = placed("silverwood_tree");
-    public static final ResourceKey<ConfiguredFeature<?, ?>> AURA_NODE = configured("aura_node");
+    public static final ResourceKey<ConfiguredFeature<?, ?>> SURFACE = configured("surface");
     public static final ResourceKey<ConfiguredFeature<?, ?>> ELDRITCH_RING = configured("eldritch_ring");
-    public static final ResourceKey<PlacedFeature> ELDRITCH_RING_PLACED = placed("eldritch_ring");
-    public static final ResourceKey<BiomeModifier> ADD_ELDRITCH = biomeModifier("add_eldritch");
     public static final ResourceKey<ConfiguredFeature<?, ?>> MOUND = configured("mound");
-    public static final ResourceKey<PlacedFeature> MOUND_PLACED = placed("mound");
-    public static final ResourceKey<BiomeModifier> ADD_MOUND = biomeModifier("add_mound");
-    public static final ResourceKey<PlacedFeature> AURA_NODE_PLACED = placed("aura_node");
+    public static final ResourceKey<PlacedFeature> SURFACE_PLACED = placed("surface");
     public static final ResourceKey<ConfiguredFeature<?, ?>> MANA_PODS = configured("mana_pods");
     public static final ResourceKey<PlacedFeature> MANA_PODS_PLACED = placed("mana_pods");
     public static final ResourceKey<ConfiguredFeature<?, ?>> HILLTOP_STONES = configured("hilltop_stones");
-    public static final ResourceKey<PlacedFeature> HILLTOP_STONES_PLACED = placed("hilltop_stones");
-    public static final ResourceKey<BiomeModifier> ADD_HILLTOP_STONES = biomeModifier("add_hilltop_stones");
     public static final ResourceKey<ConfiguredFeature<?, ?>> OBSIDIAN_TOTEM = configured("obsidian_totem");
-    public static final ResourceKey<PlacedFeature> OBSIDIAN_TOTEM_PLACED = placed("obsidian_totem");
-    public static final ResourceKey<BiomeModifier> ADD_OBSIDIAN_TOTEM = biomeModifier("add_obsidian_totem");
     public static final ResourceKey<PlacedFeature> ORE_AMBER_PLACED = placed("ore_amber");
     public static final ResourceKey<PlacedFeature> ORE_CINNABAR_PLACED = placed("ore_cinnabar");
     public static final ResourceKey<PlacedFeature> ORE_INFUSED_STONE_PLACED = placed("ore_infused_stone");
@@ -107,7 +98,7 @@ public class ModWorldgen {
     public static final ResourceKey<PlacedFeature> VISHROOMS_BY_TREES_PLACED = placed("vishrooms_by_trees");
 
     public static final ResourceKey<BiomeModifier> ADD_ORES = biomeModifier("add_ores");
-    public static final ResourceKey<BiomeModifier> ADD_NODES = biomeModifier("add_nodes");
+    public static final ResourceKey<BiomeModifier> ADD_SURFACE = biomeModifier("add_surface");
     public static final ResourceKey<BiomeModifier> ADD_GREATWOOD = biomeModifier("add_greatwood");
     public static final ResourceKey<BiomeModifier> ADD_SOME_GREATWOOD = biomeModifier("add_some_greatwood");
     public static final ResourceKey<BiomeModifier> ADD_LITTLE_GREATWOOD = biomeModifier("add_little_greatwood");
@@ -134,25 +125,26 @@ public class ModWorldgen {
         // original: one wild greatwood in 8 shelters a spider nest, never one grown from a sapling
         context.register(WILD_GREATWOOD_TREE, new ConfiguredFeature<>(Feature.TREE, greatwood()
                 .decorators(List.of(new SpiderNestDecorator(1.0F / 8.0F))).build()));
-        // original's silverwood is 7-10 tall, 8-12 inside the magical forest
-        context.register(SILVERWOOD_TREE, silverwood(new SilverwoodTrunkPlacer(7, 3, 0)));
-        context.register(TALL_SILVERWOOD_TREE, silverwood(new SilverwoodTrunkPlacer(8, 4, 0)));
+        // original's silverwood is 7-10 tall, 8-12 inside the magical forest, 7-11 from a sapling and flowerless
+        context.register(SILVERWOOD_TREE, silverwood(new SilverwoodTrunkPlacer(7, 3, 0), true));
+        context.register(TALL_SILVERWOOD_TREE, silverwood(new SilverwoodTrunkPlacer(8, 4, 0), true));
+        context.register(SAPLING_SILVERWOOD_TREE, silverwood(new SilverwoodTrunkPlacer(7, 4, 0), false));
 
-        // original's big magic tree: fancy-oak growth, 11-22 to the crown, leaf balls five layers deep
+        // original's big magic tree: fancy-oak growth, 11-22 to the crown, leaf balls three layers deep
         context.register(BIG_MAGIC_TREE, new ConfiguredFeature<>(Feature.TREE, new TreeConfiguration.TreeConfigurationBuilder(
                 BlockStateProvider.simple(Blocks.OAK_LOG),
-                new BigTreeTrunkPlacer(9, 11, 0, new BigTreeTrunkPlacer.Shape(1, 0.6618, 0.381, 1.0, List.of(1.0), 5,
+                new BigTreeTrunkPlacer(9, 11, 0, new BigTreeTrunkPlacer.Shape(1, 0.6618, 0.381, 1.0, List.of(1.0), 3,
                         true, 2)),
                 BlockStateProvider.simple(Blocks.OAK_LEAVES),
                 new net.minecraft.world.level.levelgen.feature.foliageplacers.FancyFoliagePlacer(ConstantInt.of(2),
-                        ConstantInt.of(4), 4),
+                        ConstantInt.of(2), 2),
                 new TwoLayersFeatureSize(0, 0, 0, java.util.OptionalInt.of(4))).ignoreVines().build()));
 
         context.register(CINDERPEARL_PATCH, new ConfiguredFeature<>(Feature.FLOWER, FeatureUtils.simpleRandomPatchConfiguration(18,
                 PlacementUtils.onlyWhenEmpty(Feature.SIMPLE_BLOCK,
                         new SimpleBlockConfiguration(BlockStateProvider.simple(ModBlocks.CINDERPEARL.get()))))));
 
-        context.register(AURA_NODE, new ConfiguredFeature<>(ModFeatures.AURA_NODE.get(), NoneFeatureConfiguration.INSTANCE));
+        context.register(SURFACE, new ConfiguredFeature<>(ModFeatures.SURFACE.get(), NoneFeatureConfiguration.INSTANCE));
         context.register(ELDRITCH_RING, new ConfiguredFeature<>(ModFeatures.ELDRITCH_RING.get(),
                 NoneFeatureConfiguration.INSTANCE));
         context.register(MOUND, new ConfiguredFeature<>(ModFeatures.MOUND.get(), NoneFeatureConfiguration.INSTANCE));
@@ -223,7 +215,11 @@ public class ModWorldgen {
                 new TwoLayersFeatureSize(1, 1, 2)).ignoreVines();
     }
 
-    private static ConfiguredFeature<?, ?> silverwood(SilverwoodTrunkPlacer trunk) {
+    private static ConfiguredFeature<?, ?> silverwood(SilverwoodTrunkPlacer trunk, boolean flowers) {
+        List<net.minecraft.world.level.levelgen.feature.treedecorators.TreeDecorator> decorators = flowers
+                ? List.of(new UndergrowthDecorator(BlockStateProvider.simple(ModBlocks.SHIMMERLEAF.get()),
+                        BlockTags.DIRT, 18, 8), NodeInTreeDecorator.INSTANCE)
+                : List.of(NodeInTreeDecorator.INSTANCE);
         return new ConfiguredFeature<>(Feature.TREE, new TreeConfiguration.TreeConfigurationBuilder(
                 BlockStateProvider.simple(ModBlocks.SILVERWOOD.log().get()),
                 trunk,
@@ -231,10 +227,7 @@ public class ModWorldgen {
                 new SphereFoliagePlacer(ConstantInt.of(3), ConstantInt.of(0), 3),
                 new TwoLayersFeatureSize(1, 1, 2))
                 // about one silverwood in three gets a small pure node in its trunk
-                .decorators(List.of(
-                        new UndergrowthDecorator(BlockStateProvider.simple(ModBlocks.SHIMMERLEAF.get()), BlockTags.DIRT, 18, 8),
-                        new UndergrowthDecorator(BlockStateProvider.simple(ModBlocks.VISHROOM.get()), BlockTags.DIRT, 10, 6),
-                        NodeInTreeDecorator.INSTANCE))
+                .decorators(decorators)
                 .ignoreVines().build());
     }
 
@@ -243,10 +236,10 @@ public class ModWorldgen {
 
         // original's ores: 20 amber up to 24 under the surface, 18 cinnabar at Y 0-50
         context.register(ORE_AMBER_PLACED, new PlacedFeature(configured.getOrThrow(ORE_AMBER),
-                List.of(CountPlacement.of(20), InSquarePlacement.spread(),
+                List.of(new WorldgenSwitch(WorldgenSwitch.Setting.AMBER_ORE), CountPlacement.of(20), InSquarePlacement.spread(),
                         new BelowSurfacePlacement(24))));
         context.register(ORE_CINNABAR_PLACED, new PlacedFeature(configured.getOrThrow(ORE_CINNABAR),
-                List.of(CountPlacement.of(18), InSquarePlacement.spread(),
+                List.of(new WorldgenSwitch(WorldgenSwitch.Setting.CINNABAR_ORE), CountPlacement.of(18), InSquarePlacement.spread(),
                         HeightRangePlacement.uniform(VerticalAnchor.absolute(0), VerticalAnchor.absolute(50)))));
 
         context.register(CINDERPEARL_PATCH_PLACED, new PlacedFeature(configured.getOrThrow(CINDERPEARL_PATCH),
@@ -262,35 +255,11 @@ public class ModWorldgen {
         context.register(SILVERWOOD_TREE_PLACED, new PlacedFeature(configured.getOrThrow(SILVERWOOD_TREE),
                 tree(60, ModBlocks.SILVERWOOD.sapling().get())));
 
-        // original's odds: ring ~1 in 66 chunks, portal 1 in 500, mound 1 in 150
-        context.register(MOUND_PLACED, new PlacedFeature(configured.getOrThrow(MOUND),
-                List.of(RarityFilter.onAverageOnceEvery(150), InSquarePlacement.spread(),
-                        net.minecraft.world.level.levelgen.placement.HeightmapPlacement.onHeightmap(
-                                net.minecraft.world.level.levelgen.Heightmap.Types.WORLD_SURFACE_WG),
-                        BiomeFilter.biome())));
-        context.register(ELDRITCH_RING_PLACED, new PlacedFeature(configured.getOrThrow(ELDRITCH_RING),
-                List.of(RarityFilter.onAverageOnceEvery(66), InSquarePlacement.spread(),
-                        net.minecraft.world.level.levelgen.placement.HeightmapPlacement.onHeightmap(
-                                net.minecraft.world.level.levelgen.Heightmap.Types.WORLD_SURFACE_WG),
-                        BiomeFilter.biome())));
-
-        context.register(AURA_NODE_PLACED, new PlacedFeature(configured.getOrThrow(AURA_NODE), List.of()));
+        context.register(SURFACE_PLACED, new PlacedFeature(configured.getOrThrow(SURFACE), List.of()));
         // original BiomeGenMagicalForest.decorate: ten tries a chunk
         context.register(MANA_PODS_PLACED, new PlacedFeature(configured.getOrThrow(MANA_PODS),
                 List.of(net.minecraft.world.level.levelgen.placement.CountPlacement.of(10),
                         InSquarePlacement.spread(), BiomeFilter.biome())));
-        // original: hilltop stones 1 in 40 chunks, a totem 1 in node rarity times ten
-        context.register(HILLTOP_STONES_PLACED, new PlacedFeature(configured.getOrThrow(HILLTOP_STONES),
-                List.of(RarityFilter.onAverageOnceEvery(40), InSquarePlacement.spread(),
-                        net.minecraft.world.level.levelgen.placement.HeightmapPlacement.onHeightmap(
-                                net.minecraft.world.level.levelgen.Heightmap.Types.WORLD_SURFACE_WG),
-                        BiomeFilter.biome())));
-        context.register(OBSIDIAN_TOTEM_PLACED, new PlacedFeature(configured.getOrThrow(OBSIDIAN_TOTEM),
-                List.of(RarityFilter.onAverageOnceEvery(
-                        me.moonscenty.alchemia.aura.node.NodeGeneration.NODE_RARITY * 10),
-                        InSquarePlacement.spread(), net.minecraft.world.level.levelgen.placement.HeightmapPlacement
-                                .onHeightmap(net.minecraft.world.level.levelgen.Heightmap.Types.WORLD_SURFACE_WG),
-                        BiomeFilter.biome())));
 
         // original's density
         context.register(MAGICAL_FOREST_TREES_PLACED, new PlacedFeature(configured.getOrThrow(MAGICAL_FOREST_TREES),
@@ -315,13 +284,13 @@ public class ModWorldgen {
         context.register(TAINTED_LAND_FIBRES_PLACED, new PlacedFeature(configured.getOrThrow(TAINTED_LAND_FIBRES),
                 List.of(BiomeFilter.biome())));
 
-        context.register(ORE_INFUSED_STONE_PLACED, new PlacedFeature(configured.getOrThrow(ORE_INFUSED_STONE), List.of()));
+        context.register(ORE_INFUSED_STONE_PLACED, new PlacedFeature(configured.getOrThrow(ORE_INFUSED_STONE),
+                List.of(new WorldgenSwitch(WorldgenSwitch.Setting.INFUSED_STONE))));
     }
 
     public static void bootstrapBiomeModifiers(BootstrapContext<BiomeModifier> context) {
         HolderGetter<PlacedFeature> placed = context.lookup(Registries.PLACED_FEATURE);
         HolderGetter<Biome> biomes = context.lookup(Registries.BIOME);
-        HolderSet<Biome> overworld = biomes.getOrThrow(BiomeTags.IS_OVERWORLD);
         HolderSet<Biome> withOres = biomes.getOrThrow(ModTags.Biomes.HAS_ORES);
 
         context.register(ADD_ORES, new BiomeModifiers.AddFeaturesBiomeModifier(withOres,
@@ -343,21 +312,9 @@ public class ModWorldgen {
         context.register(ADD_CINDERPEARL, new BiomeModifiers.AddFeaturesBiomeModifier(biomes.getOrThrow(ModTags.Biomes.HAS_CINDERPEARL),
                 HolderSet.direct(placed.getOrThrow(CINDERPEARL_PATCH_PLACED)), GenerationStep.Decoration.VEGETAL_DECORATION));
 
-        context.register(ADD_ELDRITCH, new BiomeModifiers.AddFeaturesBiomeModifier(overworld,
-                HolderSet.direct(placed.getOrThrow(ELDRITCH_RING_PLACED)),
-                GenerationStep.Decoration.SURFACE_STRUCTURES));
 
-        context.register(ADD_MOUND, new BiomeModifiers.AddFeaturesBiomeModifier(overworld,
-                HolderSet.direct(placed.getOrThrow(MOUND_PLACED)), GenerationStep.Decoration.SURFACE_STRUCTURES));
-        context.register(ADD_HILLTOP_STONES, new BiomeModifiers.AddFeaturesBiomeModifier(overworld,
-                HolderSet.direct(placed.getOrThrow(HILLTOP_STONES_PLACED)),
-                GenerationStep.Decoration.SURFACE_STRUCTURES));
-        context.register(ADD_OBSIDIAN_TOTEM, new BiomeModifiers.AddFeaturesBiomeModifier(overworld,
-                HolderSet.direct(placed.getOrThrow(OBSIDIAN_TOTEM_PLACED)),
-                GenerationStep.Decoration.SURFACE_STRUCTURES));
-
-        context.register(ADD_NODES, new BiomeModifiers.AddFeaturesBiomeModifier(biomes.getOrThrow(ModTags.Biomes.HAS_NODES),
-                HolderSet.direct(placed.getOrThrow(AURA_NODE_PLACED)), GenerationStep.Decoration.TOP_LAYER_MODIFICATION));
+        context.register(ADD_SURFACE, new BiomeModifiers.AddFeaturesBiomeModifier(biomes.getOrThrow(ModTags.Biomes.HAS_NODES),
+                HolderSet.direct(placed.getOrThrow(SURFACE_PLACED)), GenerationStep.Decoration.TOP_LAYER_MODIFICATION));
 
 
         // original's spawns
@@ -385,7 +342,8 @@ public class ModWorldgen {
     }
 
     private static List<PlacementModifier> tree(int rarity, Block sapling) {
-        return List.of(RarityFilter.onAverageOnceEvery(rarity), InSquarePlacement.spread(), SurfaceWaterDepthFilter.forMaxDepth(0),
+        return List.of(new WorldgenSwitch(WorldgenSwitch.Setting.TREES), RarityFilter.onAverageOnceEvery(rarity),
+                InSquarePlacement.spread(), SurfaceWaterDepthFilter.forMaxDepth(0),
                 PlacementUtils.HEIGHTMAP_OCEAN_FLOOR, BiomeFilter.biome(), PlacementUtils.filteredByBlockSurvival(sapling));
     }
 

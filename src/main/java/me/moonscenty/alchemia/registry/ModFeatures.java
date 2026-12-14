@@ -2,7 +2,7 @@ package me.moonscenty.alchemia.registry;
 
 import me.moonscenty.alchemia.Alchemia;
 import me.moonscenty.alchemia.worldgen.InfusedStoneFeature;
-import me.moonscenty.alchemia.worldgen.NodeFeature;
+import me.moonscenty.alchemia.worldgen.SurfaceFeature;
 import me.moonscenty.alchemia.worldgen.BigTreeTrunkPlacer;
 import me.moonscenty.alchemia.worldgen.SilverwoodTrunkPlacer;
 import me.moonscenty.alchemia.worldgen.SphereFoliagePlacer;
@@ -35,6 +35,9 @@ public class ModFeatures {
     public static final DeferredHolder<net.minecraft.world.level.levelgen.placement.PlacementModifierType<?>,
             net.minecraft.world.level.levelgen.placement.PlacementModifierType<me.moonscenty.alchemia.worldgen.BelowSurfacePlacement>> BELOW_SURFACE =
             PLACEMENTS.register("below_surface", () -> () -> me.moonscenty.alchemia.worldgen.BelowSurfacePlacement.CODEC);
+    public static final DeferredHolder<net.minecraft.world.level.levelgen.placement.PlacementModifierType<?>,
+            net.minecraft.world.level.levelgen.placement.PlacementModifierType<me.moonscenty.alchemia.worldgen.WorldgenSwitch>> WORLDGEN_SWITCH =
+            PLACEMENTS.register("worldgen_switch", () -> () -> me.moonscenty.alchemia.worldgen.WorldgenSwitch.CODEC);
 
     public static final DeferredRegister<TreeDecoratorType<?>> TREE_DECORATORS = DeferredRegister.create(Registries.TREE_DECORATOR_TYPE, Alchemia.MODID);
     public static final DeferredHolder<TreeDecoratorType<?>, TreeDecoratorType<UndergrowthDecorator>> UNDERGROWTH = TREE_DECORATORS.register("undergrowth",
@@ -66,8 +69,8 @@ public class ModFeatures {
             FEATURES.register("mound",
                     () -> new me.moonscenty.alchemia.worldgen.MoundFeature(NoneFeatureConfiguration.CODEC));
 
-    public static final DeferredHolder<Feature<?>, NodeFeature> AURA_NODE = FEATURES.register("aura_node",
-            () -> new NodeFeature(NoneFeatureConfiguration.CODEC));
+    public static final DeferredHolder<Feature<?>, SurfaceFeature> SURFACE = FEATURES.register("surface",
+            () -> new SurfaceFeature(NoneFeatureConfiguration.CODEC));
 
     public static final DeferredHolder<Feature<?>, me.moonscenty.alchemia.worldgen.ManaPodFeature> MANA_POD =
             FEATURES.register("mana_pod",

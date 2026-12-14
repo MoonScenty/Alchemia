@@ -1,5 +1,7 @@
 package me.moonscenty.alchemia.worldgen;
 
+import me.moonscenty.alchemia.outer.Labyrinth;
+
 import com.mojang.serialization.Codec;
 
 import me.moonscenty.alchemia.block.BannerBlockEntity;
@@ -29,10 +31,17 @@ public class EldritchRingFeature extends Feature<NoneFeatureConfiguration> {
         RandomSource random = context.random();
         // the ground block, not the air above it
         BlockPos o = context.origin().below();
+        int width = 11 + random.nextInt(6) * 2;
+        int height = 11 + random.nextInt(6) * 2;
         for (int[] at : new int[][] {{-3, -3}, {0, 0}, {3, 0}, {3, 3}, {0, 3}}) {
             if (!ground(level, o.offset(at[0], 0, at[1]))) {
                 return false;
             }
+        }
+        // original: no ring where its maze would run into another
+        Labyrinth labyrinth = Labyrinth.current();
+        if (labyrinth != null && labyrinth.inRange(o.getX() >> 4, o.getZ() >> 4, width, height)) {
+            return false;
         }
         // original: a slab five deep, a quarter obsidian, the rest tile, cleared four above; corners left
         for (int dx = -3; dx <= 3; dx++) {
@@ -70,6 +79,9 @@ public class EldritchRingFeature extends Feature<NoneFeatureConfiguration> {
             set(level, o.offset(cap[0], 1, cap[1]), ModBlocks.ELDRITCH_CAP.get().defaultBlockState());
         }
         NodeGeneration.createRandomNodeAt(level, o.above(2), random, false, true, false);
+        if (labyrinth != null) {
+            labyrinth.startMaze(o.above(), width, height, random.nextLong());
+        }
         return true;
     }
 

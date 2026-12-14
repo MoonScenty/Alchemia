@@ -50,15 +50,21 @@ public class WorldgenTests {
     }
 
     @GameTest(template = TEMPLATE)
-    public static void silverwoodBringsUndergrowth(GameTestHelper helper) {
+    public static void silverwoodBringsShimmerleafOnly(GameTestHelper helper) {
         layGround(helper, 9);
         place(helper, ModWorldgen.SILVERWOOD_TREE);
+        helper.assertTrue(count(helper, ModBlocks.SHIMMERLEAF.get()) > 0, "no shimmerleaf grew under the silverwood");
+        helper.assertValueEqual(count(helper, ModBlocks.VISHROOM.get()), 0, "and no vishroom");
+        helper.succeed();
+    }
 
-        int shimmerleaf = count(helper, ModBlocks.SHIMMERLEAF.get());
-        int vishroom = count(helper, ModBlocks.VISHROOM.get());
-        Alchemia.LOGGER.info("undergrowth: {} shimmerleaf, {} vishroom", shimmerleaf, vishroom);
-        helper.assertTrue(shimmerleaf > 0, "no shimmerleaf grew under the silverwood");
-        helper.assertTrue(vishroom > 0, "no vishroom grew under the silverwood");
+    @GameTest(template = TEMPLATE)
+    public static void aSaplingSilverwoodHasNoFlowers(GameTestHelper helper) {
+        layGround(helper, 9);
+        place(helper, ModWorldgen.SAPLING_SILVERWOOD_TREE);
+        helper.assertTrue(helper.getLevel().getBlockState(helper.absolutePos(TREE_BASE)).is(ModBlocks.SILVERWOOD.log().get()),
+                "a tree grew");
+        helper.assertValueEqual(count(helper, ModBlocks.SHIMMERLEAF.get()), 0, "with no shimmerleaf round it");
         helper.succeed();
     }
 

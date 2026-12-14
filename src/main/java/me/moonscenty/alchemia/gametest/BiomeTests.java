@@ -58,6 +58,12 @@ public class BiomeTests {
         helper.assertTrue(in(helper, ModBiomes.MAGICAL_FOREST, Tags.Biomes.IS_FOREST), "the forest is a forest");
         helper.assertTrue(in(helper, ModBiomes.EERIE, Tags.Biomes.IS_SPOOKY), "the eerie land is spooky");
         helper.assertTrue(in(helper, ModBiomes.TAINTED_LAND, Tags.Biomes.IS_WASTELAND), "the tainted land is waste");
+        // original: the eldritch lands are magical, spooky and of the End, so their aura is (100+80+80)/3
+        helper.assertTrue(in(helper, ModBiomes.ELDRITCH, Tags.Biomes.IS_MAGICAL), "the eldritch lands are magical");
+        helper.assertTrue(in(helper, ModBiomes.ELDRITCH, Tags.Biomes.IS_SPOOKY), "and spooky");
+        helper.assertTrue(in(helper, ModBiomes.ELDRITCH, net.minecraft.tags.BiomeTags.IS_END), "and of the End");
+        helper.assertValueEqual(me.moonscenty.alchemia.aura.BiomeLeanings.aura(biome(helper, ModBiomes.ELDRITCH)), 86,
+                "the eldritch aura");
         helper.succeed();
     }
 
@@ -164,8 +170,10 @@ public class BiomeTests {
         Holder<Biome> nether = any(helper, net.minecraft.world.level.biome.Biomes.NETHER_WASTES);
         helper.assertTrue(nether.is(ModTags.Biomes.HAS_NODES), "nodes form in the nether");
         helper.assertFalse(nether.is(ModTags.Biomes.HAS_ORES), "ores and crystals do not");
-        helper.assertTrue(any(helper, net.minecraft.world.level.biome.Biomes.THE_END).is(ModTags.Biomes.HAS_ORES),
-                "but they do in the end");
+        // original: the End gets nothing at all
+        var end = any(helper, net.minecraft.world.level.biome.Biomes.THE_END);
+        helper.assertFalse(end.is(ModTags.Biomes.HAS_ORES), "nor in the end");
+        helper.assertFalse(end.is(ModTags.Biomes.HAS_NODES), "where no nodes form either");
         helper.succeed();
     }
 

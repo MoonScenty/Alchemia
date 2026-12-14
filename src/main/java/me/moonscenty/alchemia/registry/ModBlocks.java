@@ -482,7 +482,7 @@ public class ModBlocks {
                     .strength(2.5F).noOcclusion().ignitedByLava()));
 
     public static final WoodSet GREATWOOD = registerWood("greatwood", Blocks.DARK_OAK_LOG, MapColor.COLOR_BROWN, 0, ModWorldgen.GREATWOOD_TREE);
-    public static final WoodSet SILVERWOOD = registerWood("silverwood", Blocks.BIRCH_LOG, MapColor.SAND, 0, ModWorldgen.SILVERWOOD_TREE);
+    public static final WoodSet SILVERWOOD = registerWood("silverwood", Blocks.BIRCH_LOG, MapColor.SAND, 0, ModWorldgen.SAPLING_SILVERWOOD_TREE);
     public static final List<WoodSet> WOODS = List.of(GREATWOOD, SILVERWOOD);
     public static final DeferredBlock<me.moonscenty.alchemia.aura.node.SilverwoodKnotBlock> SILVERWOOD_KNOT =
             registerBlockOnly("silverwood_knot", () -> new me.moonscenty.alchemia.aura.node.SilverwoodKnotBlock(

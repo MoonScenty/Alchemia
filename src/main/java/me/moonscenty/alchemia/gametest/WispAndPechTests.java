@@ -57,7 +57,8 @@ public class WispAndPechTests {
         wisp.hurt(helper.getLevel().damageSources().mobAttack(pig), 0.0F);
         float full = pig.getHealth();
         helper.runAfterDelay(200, () -> {
-            helper.assertTrue(pig.getHealth() < full, "the pig has been zapped");
+            helper.assertTrue(pig.getHealth() < full, "the pig has been zapped (wisp at "
+                    + helper.relativePos(wisp.blockPosition()) + ", sight " + wisp.hasLineOfSight(pig) + ")");
             helper.succeed();
         });
     }

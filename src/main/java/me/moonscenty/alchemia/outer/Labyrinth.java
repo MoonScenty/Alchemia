@@ -71,15 +71,20 @@ public class Labyrinth extends SavedData {
     public boolean ensureMaze(BlockPos altar, RandomSource random) {
         int width = 11 + random.nextInt(6) * 2;
         int height = 11 + random.nextInt(6) * 2;
+        return !startMaze(altar, width, height, random.nextLong());
+    }
+
+    // original MazeThread, started as the ring is laid; false when another maze is in the way
+    public synchronized boolean startMaze(BlockPos altar, int width, int height, long seed) {
         int cx = altar.getX() >> 4;
         int cz = altar.getZ() >> 4;
         if (inRange(cx, cz, width, height)) {
-            return true;
+            return false;
         }
-        place(cx, cz, MazeGenerator.make(width, height, random.nextLong()));
+        place(cx, cz, MazeGenerator.make(width, height, seed));
         links.put(key(cx, cz), altar.above().asLong());
         setDirty();
-        return false;
+        return true;
     }
 
     void place(int x, int z, MazeGenerator maze) {

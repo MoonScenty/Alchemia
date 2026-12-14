@@ -32,9 +32,6 @@ public final class Oculus {
         if (!VisHolder.pay(wand, AspectList.eachPrimal(EACH), player, VisHolder.Spending.CRAFTING)) {
             return false;
         }
-        if (level instanceof net.minecraft.server.level.ServerLevel served) {
-            me.moonscenty.alchemia.outer.Labyrinth.of(served.getServer()).ensureMaze(pos, level.random);
-        }
         if (!level.isClientSide) {
             altar.setOpen(true);
             // the sinister node over the altar gives way to the portal

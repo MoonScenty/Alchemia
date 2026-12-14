@@ -10,7 +10,11 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.util.RandomSource;
+import net.minecraft.world.level.Level;
 import net.minecraft.world.level.WorldGenLevel;
+import net.minecraft.world.level.chunk.ChunkGenerator;
+import net.minecraft.world.level.levelgen.FlatLevelSource;
+import me.moonscenty.alchemia.registry.ModFeatures;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.levelgen.Heightmap;
 import net.minecraft.world.level.levelgen.feature.Feature;
@@ -20,13 +24,14 @@ import net.minecraft.world.level.levelgen.structure.BuiltinStructures;
 import net.minecraft.world.level.levelgen.structure.Structure;
 import net.minecraft.world.level.levelgen.structure.StructureStart;
 
-// TC4 generateSurface aura part: a node over each scattered feature, else 1 in 36 a wild one
-public class NodeFeature extends Feature<NoneFeatureConfiguration> {
+// TC4 generateSurface: a node over each scattered feature, else 1 in 36 a wild one; then in the overworld one of
+// mound (1 in 150), ring (1 in 66) or hilltop stones (1 in 40), and a totem if nothing else came of the chunk
+public class SurfaceFeature extends Feature<NoneFeatureConfiguration> {
     // the original's MapGenScatteredFeature
     private static final Set<ResourceKey<Structure>> TEMPLES = Set.of(BuiltinStructures.DESERT_PYRAMID,
             BuiltinStructures.JUNGLE_TEMPLE, BuiltinStructures.SWAMP_HUT);
 
-    public NodeFeature(Codec<NoneFeatureConfiguration> codec) {
+    public SurfaceFeature(Codec<NoneFeatureConfiguration> codec) {
         super(codec);
     }
 
@@ -35,7 +40,33 @@ public class NodeFeature extends Feature<NoneFeatureConfiguration> {
         WorldGenLevel level = context.level();
         RandomSource random = context.random();
         BlockPos origin = context.origin();
+        boolean made = WorldgenSwitch.Setting.AURA_NODES.on() && aura(level, random, origin);
+        if (!WorldgenSwitch.Setting.STRUCTURES.on() || level.getLevel().dimension() != Level.OVERWORLD
+                || context.chunkGenerator() instanceof FlatLevelSource) {
+            return made;
+        }
+        int x = origin.getX() + random.nextInt(16);
+        int z = origin.getZ() + random.nextInt(16);
+        BlockPos top = new BlockPos(x, level.getHeight(Heightmap.Types.WORLD_SURFACE_WG, x, z), z);
+        ChunkGenerator generator = context.chunkGenerator();
+        NoneFeatureConfiguration none = NoneFeatureConfiguration.INSTANCE;
+        if (random.nextInt(150) == 0) {
+            made |= ModFeatures.MOUND.get().place(none, level, generator, random, top);
+        } else if (random.nextInt(66) == 0) {
+            made |= ModFeatures.ELDRITCH_RING.get().place(none, level, generator, random, top);
+        } else if (random.nextInt(40) == 0) {
+            made |= ModFeatures.HILLTOP_STONES.get().place(none, level, generator, random, top);
+        }
+        if (!made && random.nextInt(NodeGeneration.NODE_RARITY * 10) == 0) {
+            int tx = origin.getX() + random.nextInt(16);
+            int tz = origin.getZ() + random.nextInt(16);
+            made = ModFeatures.OBSIDIAN_TOTEM.get().place(none, level, generator, random,
+                    new BlockPos(tx, level.getHeight(Heightmap.Types.WORLD_SURFACE_WG, tx, tz), tz));
+        }
+        return made;
+    }
 
+    private static boolean aura(WorldGenLevel level, RandomSource random, BlockPos origin) {
         BlockPos temple = templeIn(level, origin);
         if (temple != null) {
             int y = level.getHeight(Heightmap.Types.WORLD_SURFACE_WG, temple.getX(), temple.getZ()) + 3;

@@ -27,6 +27,25 @@ public class AlchemiaConfig {
                     "game's own share of ten. Nought leaves it out. Takes effect for land not yet made.")
             .defineInRange("taintedLandWeight", 1, 0, 50);
 
+    public static final ModConfigSpec.BooleanValue GENERATE_AURA_NODES = COMMON_BUILDER
+            .comment("Whether new land gets wild aura nodes and nodes over temples.")
+            .define("generateAuraNodes", true);
+    public static final ModConfigSpec.BooleanValue GENERATE_STRUCTURES = COMMON_BUILDER
+            .comment("Whether new land gets mounds, eldritch rings, hilltop stones and obsidian totems.")
+            .define("generateStructures", true);
+    public static final ModConfigSpec.BooleanValue GENERATE_CINNABAR_ORE = COMMON_BUILDER
+            .comment("Whether new land gets cinnabar ore.")
+            .define("generateCinnabarOre", true);
+    public static final ModConfigSpec.BooleanValue GENERATE_AMBER_ORE = COMMON_BUILDER
+            .comment("Whether new land gets amber ore.")
+            .define("generateAmberOre", true);
+    public static final ModConfigSpec.BooleanValue GENERATE_INFUSED_STONE = COMMON_BUILDER
+            .comment("Whether new land gets infused stone.")
+            .define("generateInfusedStone", true);
+    public static final ModConfigSpec.BooleanValue GENERATE_TREES = COMMON_BUILDER
+            .comment("Whether greatwood and silverwood grow wild.")
+            .define("generateTrees", true);
+
     public static final ModConfigSpec.BooleanValue ALLOW_CHEAT_SHEET = COMMON_BUILDER
             .comment("Whether the Thaumonomicon cheat sheet is in the creative list and, read, teaches every",
                     "piece of research and every aspect.")
