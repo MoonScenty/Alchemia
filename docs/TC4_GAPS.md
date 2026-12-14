@@ -57,6 +57,15 @@ TC4(1.7.10-4.2.3.5) 원본 코드와 우리 코드를 일곱 갈래로 나눠 �
 10. **Golemancy**: 따로 큰 작업.
 11. **뒤틀림 문구와 알림**: TC4 사건 대응, PlayerNotifications, 연구 알림 팝업.
 
+1~9번에서 남은 것(2026-12-15에 다시 묶음):
+
+12. **연금 장치**: Alchemical Furnace를 TC4대로(이름·id, 녹이기 100%, Alembic 간격·5칸, 네 옆면 그림·불꽃), Crucible(Nitor 열원, Bellows 가속, TC4에 없는 손 넣기·양동이·비 걷기, 상 없는 것 튕겨 내기), Arcane Alembic(안내 말·두드림, 막힌 면·지팡이 돌리기, 라벨 드롭), Essentia Mirror(내주기만, 불안정 없음, Reservoir·Mirror도 찾기), Warded Jar 액체 높이·라벨, Essentia Tube `pipe_*` 그림, Infernal Furnace Nozzle, Liquid Death 유한 유체.
+13. **주입·마법 장치**: Runic Matrix·Infusion Pillar(값 25, 모서리 돌, 남는 기둥과 짝 부수기, 주입 중 폭발, 뒤틀림 사고 1~5, candles 태그), Ethereal Bloom TC4 동작, Node in a Jar 애니메이션·몸체, Lamp of Growth 대상 처리·입자, Brain in a Jar 경험치 쏟기, Arcane Bore Base 여섯 면, Arcane Spa 아랫면, Research Table 리본 색, Arcane Worktable 소리, 완드 조립 때 마개·막대 연구 확인.
+14. **아이템·엔티티 동작**: Wand 툴팁, Research Notes 툴팁, Phial·Ethereal Essence·Crystallized Essence 이름·툴팁, Eldritch Eye, Boots of the Traveller, Excavation Enlarge 비용, Primal 구슬 흔들림, Frost Shard, Orb of Primal Energy, Following Item 벽 뚫기, Magic Item·PermanentItem, Runic Shielding 충전·HUD, Runed Stone 아이템·상, Thaumonomicon Cheat Sheet, Eldritch Obelisk Placer, Thaumometer 끊기·`cameraticks`. 우리만 있는 `scan`·`poof` 소리와 ScanHintOverlay는 걷어낼지 먼저 묻는다.
+15. **월드 생성**: Mound, Eldritch Ring과 미로 연동, Key Room 수호자, Big Magic Tree 잎, Silverwood 묘목 나무·둘레 Vishroom, End 노드, Eldritch 바이옴 사전 갈래, Hilltop Stones·Totem·Wizard Tower·Banker Home 배치 제약, 월드 생성 설정. 우리만 있는 Passage Room은 걷어낼지 먼저 묻는다.
+16. **체계·설정**: 상 값(Charged Creeper, 플레이어 스캔, 재료 유도의 보너스), 제작 뒤틀림(Primal Staff 막대 태그, Thaumatorium), 명령어 구조, Config 옵션.
+17. **그림과 효과**: Focal Manipulator 작업 입자, Paving Stone of Warding 룬 입자, Empty Space 터널 면, Eldritch Obelisk Outer Lands 그림, Ancient Locking Mechanism 반짝이, Eldritch Nothing 16겹 렌더, Alumentum·Ember·Explosive Fireball·Pech Blast·Primal Arrow 그림, Tainted Crust 착지 효과·수명, Magical Forest 꽃·풀·Eerie 잎 색, 효과 색 여섯·셰이더 둘, 연구 글 속 그림(`<IMG>`), Nitor 아이템 그림.
+
 ---
 
 
