@@ -48,9 +48,12 @@ public class ModNetwork {
                 () -> me.moonscenty.alchemia.client.RunicShieldBar.set(payload.charge(), payload.most())));
         registrar.playToClient(ShieldRunes.TYPE, ShieldRunes.STREAM_CODEC, (payload, context) -> context.enqueueWork(
                 () -> me.moonscenty.alchemia.client.ShieldRunesRenderer.flare(payload.shielded(), payload.from())));
+        registrar.playToClient(TaintLanding.TYPE, TaintLanding.STREAM_CODEC, (payload, context) -> context.enqueueWork(
+                () -> me.moonscenty.alchemia.client.TaintEffects.landing(context.player().level(), payload.x(),
+                        payload.y(), payload.z())));
         registrar.playToClient(BlockSparkle.TYPE, BlockSparkle.STREAM_CODEC, (payload, context) -> context.enqueueWork(
                 () -> me.moonscenty.alchemia.client.BlockSparkles.at(context.player().level(), payload.at(),
-                        payload.colour(), 7)));
+                        payload.colour(), payload.count())));
         registrar.playToClient(BlockBubble.TYPE, BlockBubble.STREAM_CODEC, (payload, context) -> context.enqueueWork(
                 () -> me.moonscenty.alchemia.client.BlockBubbles.around(payload.at(), payload.colour())));
         registrar.playToClient(NodeZap.TYPE, NodeZap.STREAM_CODEC, (payload, context) -> context.enqueueWork(

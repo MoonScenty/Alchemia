@@ -140,8 +140,7 @@ public class ModBlockStateProvider extends BlockStateProvider {
         simpleBlock(ModBlocks.NITOR.get(), flame);
         itemModels().getBuilder(ModBlocks.NITOR.getId().getPath())
                 .parent(itemModels().getExistingFile(mcLoc("item/generated")))
-                .texture("layer0", modLoc("block/nitor"))
-                .texture("layer1", modLoc("block/nitor_core"));
+                .texture("layer0", modLoc("block/nitor"));
     }
 
     private static final int[][] TURNS = {{0, 0}, {90, 0}, {0, 90}, {90, 90}};

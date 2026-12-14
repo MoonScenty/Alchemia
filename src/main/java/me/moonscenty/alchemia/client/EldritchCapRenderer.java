@@ -20,9 +20,11 @@ import net.minecraft.world.item.ItemDisplayContext;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.entity.BlockEntity;
 
-// the altar wears the capstone's texture too, as in the original
+// original TileEldritchCapRenderer: the altar has its own cap; in the Outer Lands both wear the second one
 public class EldritchCapRenderer<T extends BlockEntity> implements BlockEntityRenderer<T> {
     static final ResourceLocation CAP = Alchemia.id("textures/entity/obelisk_cap.png");
+    static final ResourceLocation CAP_OUTER = Alchemia.id("textures/entity/obelisk_cap_2.png");
+    private static final ResourceLocation ALTAR = Alchemia.id("textures/entity/obelisk_cap_altar.png");
 
     private static final LegacyCached<Cap> MESH = new LegacyCached<>(() -> LegacyModels.mesh(
             LegacyAssets.OBELISK_CAP_MESH).map(LegacyMesh::flippedV).map(mesh -> new Cap(mesh,
@@ -39,8 +41,10 @@ public class EldritchCapRenderer<T extends BlockEntity> implements BlockEntityRe
             pose.pushPose();
             pose.translate(0.5F, 0.0F, 0.5F);
             pose.mulPose(Axis.XN.rotationDegrees(90.0F));
-            cap.mesh.render(cap.group, pose.last(), buffers.getBuffer(RenderType.entityCutoutNoCull(CAP)), -1, light,
-                    overlay);
+            ResourceLocation texture = outer(stone.getLevel()) ? CAP_OUTER
+                    : stone instanceof EldritchAltarBlockEntity ? ALTAR : CAP;
+            cap.mesh.render(cap.group, pose.last(), buffers.getBuffer(RenderType.entityCutoutNoCull(texture)), -1,
+                    light, overlay);
             pose.popPose();
         }
         if (stone instanceof EldritchAltarBlockEntity altar && altar.eyes() > 0) {
@@ -60,6 +64,10 @@ public class EldritchCapRenderer<T extends BlockEntity> implements BlockEntityRe
                 pose.popPose();
             }
         }
+    }
+
+    static boolean outer(@javax.annotation.Nullable net.minecraft.world.level.Level level) {
+        return level != null && level.dimension() == me.moonscenty.alchemia.outer.OuterLands.LEVEL;
     }
 
     static void drawCap(PoseStack pose, MultiBufferSource buffers, ResourceLocation texture, int light, int overlay) {

@@ -62,6 +62,10 @@ public class PrimalArrow extends AbstractArrow {
         builder.define(KIND, (byte) 0);
     }
 
+    public int groundTime() {
+        return inGroundTime;
+    }
+
     public CrystalType kind() {
         return CrystalType.values()[Mth.clamp(entityData.get(KIND), 0, CrystalType.ENTROPY.ordinal())];
     }
@@ -71,14 +75,6 @@ public class PrimalArrow extends AbstractArrow {
         return new ItemStack(ModItems.PRIMAL_ARROWS.get(kind()).get());
     }
 
-    @Override
-    public void tick() {
-        super.tick();
-        if (level().isClientSide) {
-            me.moonscenty.alchemia.client.EldritchEffects.arrowGlow(level(), getX(), getY(), getZ(),
-                    kind().aspect().value().color());
-        }
-    }
 
     @Override
     protected void tickDespawn() {

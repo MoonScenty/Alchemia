@@ -4,7 +4,6 @@ import java.util.List;
 
 import me.moonscenty.alchemia.entity.Pech;
 import me.moonscenty.alchemia.registry.ModEntities;
-import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
@@ -24,6 +23,7 @@ public class PechBlast extends ThrowableProjectile {
     private static final int LASTS = 100;
     private static final float FALLS = 0.025F;
     private static final int GIVES_UP = 500;
+    private static final byte BURSTS = 17;
     // ticks per rank of extend
     private static final int LONGER = 40;
 
@@ -59,9 +59,18 @@ public class PechBlast extends ThrowableProjectile {
     public void tick() {
         super.tick();
         if (level().isClientSide) {
-            level().addParticle(ParticleTypes.WITCH, getX(), getY(), getZ(), 0.0, 0.0, 0.0);
+            me.moonscenty.alchemia.client.ProjectileEffects.pechBlast(this);
         } else if (tickCount > GIVES_UP) {
             discard();
+        }
+    }
+
+    @Override
+    public void handleEntityEvent(byte id) {
+        if (id == BURSTS) {
+            me.moonscenty.alchemia.client.ProjectileEffects.pechBurst(this);
+        } else {
+            super.handleEntityEvent(id);
         }
     }
 
@@ -75,7 +84,7 @@ public class PechBlast extends ThrowableProjectile {
         if (!(level() instanceof ServerLevel served)) {
             return;
         }
-        served.sendParticles(ParticleTypes.WITCH, getX(), getY(), getZ(), 24, 0.4, 0.4, 0.4, 0.1);
+        served.broadcastEntityEvent(this, BURSTS);
 
         Entity thrower = getOwner();
         List<LivingEntity> caught = served.getEntitiesOfClass(LivingEntity.class,

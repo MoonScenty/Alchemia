@@ -6,7 +6,6 @@ import me.moonscenty.alchemia.block.entity.BarrierStoneBlockEntity;
 import me.moonscenty.alchemia.registry.ModBlockEntities;
 import me.moonscenty.alchemia.registry.ModBlocks;
 import net.minecraft.core.BlockPos;
-import net.minecraft.core.particles.DustParticleOptions;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
@@ -24,15 +23,11 @@ import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.block.state.properties.BooleanProperty;
 import net.minecraft.world.phys.AABB;
-import org.joml.Vector3f;
 
 public class BarrierStoneBlock extends BaseEntityBlock {
     public static final MapCodec<BarrierStoneBlock> CODEC = simpleCodec(BarrierStoneBlock::new);
     public static final BooleanProperty POWERED = BlockStateProperties.POWERED;
 
-    private static final Vector3f BLUE = new Vector3f(0.4F, 0.15F, 0.9F);
-    private static final Vector3f RED = new Vector3f(0.95F, 0.15F, 0.15F);
-    private static final Vector3f PURPLE = new Vector3f(0.8F, 0.0F, 0.65F);
 
     public BarrierStoneBlock(Properties properties) {
         super(properties);
@@ -93,29 +88,38 @@ public class BarrierStoneBlock extends BaseEntityBlock {
                 : createTickerHelper(type, ModBlockEntities.BARRIER_STONE.get(), BarrierStoneBlockEntity::serverTick);
     }
 
+    // original BlockCosmeticSolid meta 3: blue runes when powered, red when the way up is shut,
+    // purple beside the first creature it would push
     @Override
     public void animateTick(BlockState state, Level level, BlockPos pos, RandomSource random) {
-        Vector3f colour = null;
-        int runes = 0;
+        double x = pos.getX() + 0.5;
+        double z = pos.getZ() + 0.5;
         if (state.getValue(POWERED)) {
-            colour = BLUE;
-            runes = 2;
-        } else if (blocked(level, pos.above()) || blocked(level, pos.above(2))) {
-            colour = RED;
-            runes = 3;
-        } else if (!level.getEntitiesOfClass(LivingEntity.class, new AABB(pos).inflate(1.0),
-                living -> !(living instanceof Player)).isEmpty()) {
-            colour = PURPLE;
-            runes = 1;
-        }
-        for (int i = 0; i < runes; i++) {
-            level.addParticle(new DustParticleOptions(colour, 0.6F), pos.getX() + random.nextDouble(),
-                    pos.getY() + 1.0 + random.nextDouble() * 1.8, pos.getZ() + random.nextDouble(), 0.0, 0.02, 0.0);
+            for (int i = 0; i < me.moonscenty.alchemia.client.particle.ParticleBudget.scale(2); i++) {
+                me.moonscenty.alchemia.client.EldritchEffects.rune(level, x, pos.getY() + 1.2, z,
+                        0.2F + random.nextFloat() * 0.4F, random.nextFloat() * 0.3F, 0.8F + random.nextFloat() * 0.2F,
+                        20, -0.02F);
+            }
+        } else if (blocked(level, pos.above())) {
+            for (int i = 0; i < me.moonscenty.alchemia.client.particle.ParticleBudget.scale(3); i++) {
+                me.moonscenty.alchemia.client.EldritchEffects.rune(level, x, pos.getY() + 1.2, z,
+                        0.9F + random.nextFloat() * 0.1F, random.nextFloat() * 0.3F, random.nextFloat() * 0.3F,
+                        24, -0.02F);
+            }
+        } else {
+            for (LivingEntity living : level.getEntitiesOfClass(LivingEntity.class, new AABB(pos).inflate(1.0),
+                    living -> !(living instanceof Player))) {
+                me.moonscenty.alchemia.client.EldritchEffects.rune(level, x,
+                        pos.getY() + 1.1 + random.nextFloat() * Math.max(0.8F, living.getEyeHeight()), z,
+                        0.6F + random.nextFloat() * 0.4F, 0.0F, 0.3F + random.nextFloat() * 0.7F, 20, 0.0F);
+                break;
+            }
         }
     }
 
+    // original: only the block right above counts, and only if it stops movement
     private static boolean blocked(Level level, BlockPos at) {
         BlockState there = level.getBlockState(at);
-        return !there.isAir() && !there.is(ModBlocks.WARDING_AURA.get());
+        return !there.is(ModBlocks.WARDING_AURA.get()) && there.blocksMotion();
     }
 }

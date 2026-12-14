@@ -6,7 +6,6 @@ import net.minecraft.core.HolderGetter;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.data.worldgen.BiomeDefaultFeatures;
 import net.minecraft.data.worldgen.BootstrapContext;
-import net.minecraft.data.worldgen.placement.VegetationPlacements;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.sounds.Music;
 import net.minecraft.sounds.SoundEvents;
@@ -64,17 +63,23 @@ public final class ModBiomes {
             HolderGetter<ConfiguredWorldCarver<?>> carvers) {
         BiomeGenerationSettings.Builder generation = new BiomeGenerationSettings.Builder(placed, carvers);
         everywhere(generation);
-        BiomeDefaultFeatures.addForestFlowers(generation);
         generation.addFeature(GenerationStep.Decoration.LOCAL_MODIFICATIONS,
                 placed.getOrThrow(ModWorldgen.MAGICAL_FOREST_ROCKS_PLACED));
         generation.addFeature(GenerationStep.Decoration.VEGETAL_DECORATION,
                 placed.getOrThrow(ModWorldgen.MAGICAL_FOREST_MUSHROOMS_PLACED));
         generation.addFeature(GenerationStep.Decoration.VEGETAL_DECORATION,
                 placed.getOrThrow(ModWorldgen.MAGICAL_FOREST_TREES_PLACED));
-        BiomeDefaultFeatures.addDefaultFlowers(generation);
-        BiomeDefaultFeatures.addForestGrass(generation);
-        // vanilla swamps place lilies before mushrooms; another order is a feature cycle
-        generation.addFeature(GenerationStep.Decoration.VEGETAL_DECORATION, VegetationPlacements.PATCH_WATERLILY);
+        // original decorator order: flowers, grass, lilies, its own mushrooms, then the usual few
+        generation.addFeature(GenerationStep.Decoration.VEGETAL_DECORATION,
+                placed.getOrThrow(ModWorldgen.MAGICAL_FOREST_FLOWERS_PLACED));
+        generation.addFeature(GenerationStep.Decoration.VEGETAL_DECORATION,
+                placed.getOrThrow(ModWorldgen.MAGICAL_FOREST_GRASS_PLACED));
+        generation.addFeature(GenerationStep.Decoration.VEGETAL_DECORATION,
+                placed.getOrThrow(ModWorldgen.MAGICAL_FOREST_LILIES_PLACED));
+        generation.addFeature(GenerationStep.Decoration.VEGETAL_DECORATION,
+                placed.getOrThrow(ModWorldgen.MAGICAL_FOREST_BROWN_MUSHROOMS_PLACED));
+        generation.addFeature(GenerationStep.Decoration.VEGETAL_DECORATION,
+                placed.getOrThrow(ModWorldgen.MAGICAL_FOREST_RED_MUSHROOMS_PLACED));
         BiomeDefaultFeatures.addDefaultMushrooms(generation);
         BiomeDefaultFeatures.addDefaultExtraVegetation(generation);
         generation.addFeature(GenerationStep.Decoration.VEGETAL_DECORATION,
@@ -116,7 +121,7 @@ public final class ModBiomes {
         spawns.addSpawn(MobCategory.MONSTER, new MobSpawnSettings.SpawnerData(ModEntities.WISP.get(), 3, 1, 1));
         spawns.addSpawn(MobCategory.MONSTER,
                 new MobSpawnSettings.SpawnerData(ModEntities.ELDRITCH_GUARDIAN.get(), 1, 1, 1));
-        return land(0.5F, 0.5F, 0x404840, 0x404840, 0x222299, 0x2E535F, spawns, generation, null);
+        return land(0.5F, 0.5F, 0x404840, 0x405340, 0x222299, 0x2E535F, spawns, generation, null);
     }
 
     private static Biome taintedLand(HolderGetter<PlacedFeature> placed,

@@ -2,7 +2,6 @@ package me.moonscenty.alchemia.wand.spell;
 
 import me.moonscenty.alchemia.registry.ModEntities;
 import net.minecraft.core.particles.ParticleOptions;
-import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.entity.EntityType;
@@ -43,7 +42,12 @@ public class FireOrb extends Bolt {
 
     @Override
     protected ParticleOptions trail() {
-        return ParticleTypes.FLAME;
+        return null;
+    }
+
+    @Override
+    protected void clientTrail() {
+        me.moonscenty.alchemia.client.ProjectileEffects.fireballSmoke(this);
     }
 
     @Override

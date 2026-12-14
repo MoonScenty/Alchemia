@@ -2,7 +2,6 @@ package me.moonscenty.alchemia.entity;
 
 import me.moonscenty.alchemia.registry.ModEntities;
 import me.moonscenty.alchemia.registry.ModItems;
-import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.item.Item;
@@ -35,19 +34,8 @@ public class ThrownAlumentum extends ThrowableItemProjectile {
     public void tick() {
         super.tick();
         if (level().isClientSide) {
-            for (int a = 0; a < 3; a++) {
-                level().addParticle(ParticleTypes.SMOKE, getX() + spread(0.3), getY() + spread(0.3),
-                        getZ() + spread(0.3), 0.0, 0.0, 0.0);
-                level().addParticle(ParticleTypes.SMOKE, (getX() + xo) / 2.0 + spread(0.3),
-                        (getY() + yo) / 2.0 + spread(0.3), (getZ() + zo) / 2.0 + spread(0.3), 0.0, 0.0, 0.0);
-                level().addParticle(ParticleTypes.END_ROD, getX() + spread(0.1), getY() + spread(0.1),
-                        getZ() + spread(0.1), 0.0, 0.0, 0.0);
-            }
+            me.moonscenty.alchemia.client.ProjectileEffects.alumentum(this);
         }
-    }
-
-    private double spread(double by) {
-        return (random.nextFloat() - random.nextFloat()) * by;
     }
 
     @Override

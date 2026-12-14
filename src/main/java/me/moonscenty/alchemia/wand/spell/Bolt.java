@@ -22,7 +22,15 @@ public abstract class Bolt extends ThrowableProjectile {
         super(type, thrower, level);
     }
 
+    @javax.annotation.Nullable
     protected abstract ParticleOptions trail();
+
+    protected void clientTrail() {
+        ParticleOptions trail = trail();
+        if (trail != null) {
+            level().addParticle(trail, getX(), getY(), getZ(), 0.0, 0.0, 0.0);
+        }
+    }
 
     protected abstract int lives();
 
@@ -41,7 +49,7 @@ public abstract class Bolt extends ThrowableProjectile {
     public void tick() {
         super.tick();
         if (level().isClientSide) {
-            level().addParticle(trail(), getX(), getY(), getZ(), 0.0, 0.0, 0.0);
+            clientTrail();
         } else if (tickCount > lives()) {
             discard();
         }

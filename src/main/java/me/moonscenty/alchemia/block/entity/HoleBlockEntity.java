@@ -40,6 +40,9 @@ public class HoleBlockEntity extends BlockEntity {
         }
         hole.open++;
         if (hole.open >= hole.closesIn) {
+            if (level instanceof net.minecraft.server.level.ServerLevel served) {
+                me.moonscenty.alchemia.network.BlockSparkle.send(served, pos, 0x400040, 1);
+            }
             hole.fillIn(level, pos);
         }
     }

@@ -41,7 +41,13 @@ public class FocalManipulatorBlock extends BaseEntityBlock {
     @Override
     public <T extends BlockEntity> BlockEntityTicker<T> getTicker(Level level, BlockState state,
             BlockEntityType<T> type) {
-        return level.isClientSide ? null
+        return level.isClientSide
+                ? createTickerHelper(type, ModBlockEntities.FOCAL_MANIPULATOR.get(),
+                        (at, pos, here, bench) -> {
+                            if (bench.working() != null) {
+                                me.moonscenty.alchemia.client.DeviceEffects.focalWork(at, pos);
+                            }
+                        })
                 : createTickerHelper(type, ModBlockEntities.FOCAL_MANIPULATOR.get(),
                         FocalManipulatorBlockEntity::serverTick);
     }

@@ -88,6 +88,17 @@ public class ModWorldgen {
     public static final ResourceKey<ConfiguredFeature<?, ?>> MAGICAL_FOREST_MUSHROOMS =
             configured("magical_forest_mushrooms");
     public static final ResourceKey<PlacedFeature> MAGICAL_FOREST_MUSHROOMS_PLACED = placed("magical_forest_mushrooms");
+    public static final ResourceKey<ConfiguredFeature<?, ?>> MAGICAL_FOREST_FLOWERS = configured("magical_forest_flowers");
+    public static final ResourceKey<PlacedFeature> MAGICAL_FOREST_FLOWERS_PLACED = placed("magical_forest_flowers");
+    public static final ResourceKey<ConfiguredFeature<?, ?>> MAGICAL_FOREST_GRASS = configured("magical_forest_grass");
+    public static final ResourceKey<PlacedFeature> MAGICAL_FOREST_GRASS_PLACED = placed("magical_forest_grass");
+    public static final ResourceKey<PlacedFeature> MAGICAL_FOREST_LILIES_PLACED = placed("magical_forest_lilies");
+    public static final ResourceKey<ConfiguredFeature<?, ?>> FEW_BROWN_MUSHROOMS = configured("few_brown_mushrooms");
+    public static final ResourceKey<PlacedFeature> MAGICAL_FOREST_BROWN_MUSHROOMS_PLACED =
+            placed("magical_forest_brown_mushrooms");
+    public static final ResourceKey<ConfiguredFeature<?, ?>> FEW_RED_MUSHROOMS = configured("few_red_mushrooms");
+    public static final ResourceKey<PlacedFeature> MAGICAL_FOREST_RED_MUSHROOMS_PLACED =
+            placed("magical_forest_red_mushrooms");
     public static final ResourceKey<ConfiguredFeature<?, ?>> VISHROOMS_BY_TREES = configured("vishrooms_by_trees");
     public static final ResourceKey<ConfiguredFeature<?, ?>> TAINTED_LAND_TREES = configured("tainted_land_trees");
     public static final ResourceKey<PlacedFeature> TAINTED_LAND_TREES_PLACED = placed("tainted_land_trees");
@@ -177,6 +188,24 @@ public class ModWorldgen {
                                 TreeFeatures.HUGE_BROWN_MUSHROOM)),
                         PlacementUtils.inlinePlaced(features.getOrThrow(
                                 TreeFeatures.HUGE_RED_MUSHROOM)))));
+        // original BiomeGenMagicalForest: only the nine red_flower kinds, 64 tries a patch
+        var flowers = net.minecraft.util.random.SimpleWeightedRandomList.<net.minecraft.world.level.block.state.BlockState>builder();
+        for (Block flower : new Block[] {Blocks.POPPY, Blocks.BLUE_ORCHID, Blocks.ALLIUM, Blocks.AZURE_BLUET,
+                Blocks.RED_TULIP, Blocks.ORANGE_TULIP, Blocks.WHITE_TULIP, Blocks.PINK_TULIP, Blocks.OXEYE_DAISY}) {
+            flowers.add(flower.defaultBlockState(), 1);
+        }
+        context.register(MAGICAL_FOREST_FLOWERS, new ConfiguredFeature<>(Feature.FLOWER, patch(64,
+                new net.minecraft.world.level.levelgen.feature.stateproviders.WeightedStateProvider(flowers))));
+        // original WorldGenTallGrass: 128 tries, a fern patch one time in four
+        context.register(MAGICAL_FOREST_GRASS, new ConfiguredFeature<>(Feature.RANDOM_SELECTOR,
+                new RandomFeatureConfiguration(List.of(new WeightedPlacedFeature(PlacementUtils.inlinePlaced(
+                        Feature.RANDOM_PATCH, patch(128, BlockStateProvider.simple(Blocks.FERN))), 0.25F)),
+                        PlacementUtils.inlinePlaced(Feature.RANDOM_PATCH,
+                                patch(128, BlockStateProvider.simple(Blocks.SHORT_GRASS))))));
+        context.register(FEW_BROWN_MUSHROOMS, new ConfiguredFeature<>(Feature.RANDOM_PATCH,
+                patch(64, BlockStateProvider.simple(Blocks.BROWN_MUSHROOM))));
+        context.register(FEW_RED_MUSHROOMS, new ConfiguredFeature<>(Feature.RANDOM_PATCH,
+                patch(64, BlockStateProvider.simple(Blocks.RED_MUSHROOM))));
         context.register(VISHROOMS_BY_TREES, new ConfiguredFeature<>(ModFeatures.VISHROOMS_BY_TREES.get(),
                 NoneFeatureConfiguration.INSTANCE));
 
@@ -274,6 +303,27 @@ public class ModWorldgen {
         context.register(MAGICAL_FOREST_MUSHROOMS_PLACED, new PlacedFeature(configured.getOrThrow(
                 MAGICAL_FOREST_MUSHROOMS), List.of(CountPlacement.of(16), RarityFilter.onAverageOnceEvery(40),
                         InSquarePlacement.spread(), PlacementUtils.HEIGHTMAP, BiomeFilter.biome())));
+        // 1.7's decorator drew a height under twice the ground's (flowers: under it plus 32), so most
+        // patches missed the ground; grass fell down to it, but only from above, about half the time
+        context.register(MAGICAL_FOREST_FLOWERS_PLACED, new PlacedFeature(configured.getOrThrow(MAGICAL_FOREST_FLOWERS),
+                List.of(CountPlacement.of(10), InSquarePlacement.spread(), PlacementUtils.HEIGHTMAP,
+                        anyHeight(31), BiomeFilter.biome())));
+        context.register(MAGICAL_FOREST_GRASS_PLACED, new PlacedFeature(configured.getOrThrow(MAGICAL_FOREST_GRASS),
+                List.of(CountPlacement.of(12), RarityFilter.onAverageOnceEvery(2), InSquarePlacement.spread(),
+                        net.minecraft.world.level.levelgen.placement.HeightmapPlacement.onHeightmap(
+                                net.minecraft.world.level.levelgen.Heightmap.Types.MOTION_BLOCKING_NO_LEAVES),
+                        BiomeFilter.biome())));
+        context.register(MAGICAL_FOREST_LILIES_PLACED, new PlacedFeature(configured.getOrThrow(
+                net.minecraft.data.worldgen.features.VegetationFeatures.PATCH_WATERLILY),
+                List.of(CountPlacement.of(6), InSquarePlacement.spread(), PlacementUtils.HEIGHTMAP_WORLD_SURFACE,
+                        anyHeight(63), BiomeFilter.biome())));
+        // original mushroomsPerChunk 6: brown one in four at the ground, red one in eight at any height
+        context.register(MAGICAL_FOREST_BROWN_MUSHROOMS_PLACED, new PlacedFeature(configured.getOrThrow(
+                FEW_BROWN_MUSHROOMS), List.of(CountPlacement.of(6), RarityFilter.onAverageOnceEvery(4),
+                        InSquarePlacement.spread(), PlacementUtils.HEIGHTMAP, BiomeFilter.biome())));
+        context.register(MAGICAL_FOREST_RED_MUSHROOMS_PLACED, new PlacedFeature(configured.getOrThrow(
+                FEW_RED_MUSHROOMS), List.of(CountPlacement.of(6), RarityFilter.onAverageOnceEvery(8),
+                        InSquarePlacement.spread(), PlacementUtils.HEIGHTMAP, anyHeight(63), BiomeFilter.biome())));
         context.register(VISHROOMS_BY_TREES_PLACED, new PlacedFeature(configured.getOrThrow(VISHROOMS_BY_TREES),
                 List.of(BiomeFilter.biome())));
 
@@ -355,6 +405,18 @@ public class ModWorldgen {
 
     private static ResourceKey<PlacedFeature> placed(String name) {
         return ResourceKey.create(Registries.PLACED_FEATURE, Alchemia.id(name));
+    }
+
+    // original WorldGenFlowers and its kin: tries spread seven across and three up or down
+    private static net.minecraft.world.level.levelgen.feature.configurations.RandomPatchConfiguration patch(int tries,
+            BlockStateProvider block) {
+        return new net.minecraft.world.level.levelgen.feature.configurations.RandomPatchConfiguration(tries, 7, 3,
+                PlacementUtils.onlyWhenEmpty(Feature.SIMPLE_BLOCK, new SimpleBlockConfiguration(block)));
+    }
+
+    // from the ground's height down to the bottom of the old world, or up by the given amount
+    private static PlacementModifier anyHeight(int above) {
+        return new AroundHeightPlacement(64, above);
     }
 
     private static ResourceKey<BiomeModifier> biomeModifier(String name) {

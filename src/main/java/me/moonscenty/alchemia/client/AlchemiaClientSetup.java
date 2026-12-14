@@ -405,6 +405,7 @@ public class AlchemiaClientSetup {
         event.registerBlockEntityRenderer(ModBlockEntities.ELDRITCH_LOCK.get(), EldritchLockRenderer::new);
         event.registerBlockEntityRenderer(ModBlockEntities.CRAB_SPAWNER.get(), CrabSpawnerRenderer::new);
         event.registerBlockEntityRenderer(ModBlockEntities.ELDRITCH_NOTHING.get(), EldritchNothingRenderer::new);
+        event.registerBlockEntityRenderer(ModBlockEntities.HOLE.get(), HoleRenderer::new);
         event.registerEntityRenderer(ModEntities.ASPECT_ORB.get(), AspectOrbRenderer::new);
         event.registerEntityRenderer(ModEntities.FOLLOWING_ITEM.get(), SpecialItemRenderer::new);
         event.registerEntityRenderer(ModEntities.SPECIAL_ITEM.get(), SpecialItemRenderer::new);

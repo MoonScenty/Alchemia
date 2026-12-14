@@ -38,7 +38,9 @@ public class HoleBlock extends BaseEntityBlock {
     @Override
     public <T extends BlockEntity> BlockEntityTicker<T> getTicker(Level level, BlockState state,
             BlockEntityType<T> type) {
-        return level.isClientSide ? null
+        return level.isClientSide
+                ? createTickerHelper(type, ModBlockEntities.HOLE.get(),
+                        (at, pos, here, hole) -> me.moonscenty.alchemia.client.HoleEffects.edges(at, pos))
                 : createTickerHelper(type, ModBlockEntities.HOLE.get(), HoleBlockEntity::serverTick);
     }
 

@@ -21,6 +21,8 @@ import net.minecraft.world.phys.AABB;
 
 public class EldritchObeliskRenderer implements BlockEntityRenderer<EldritchObeliskBlockEntity> {
     private static final ResourceLocation SIDE = Alchemia.id("textures/entity/obelisk_side.png");
+    // original: the Outer Lands' obelisks wear the second pictures
+    private static final ResourceLocation SIDE_OUTER = Alchemia.id("textures/entity/obelisk_side_2.png");
     private static final float HEIGHT = 3.0F;
 
     public EldritchObeliskRenderer(BlockEntityRendererProvider.Context context) {
@@ -42,7 +44,9 @@ public class EldritchObeliskRenderer implements BlockEntityRenderer<EldritchObel
         plane(stars, matrix, 0.99F, 0.01F, 0.99F, 0.99F);
         pose.popPose();
 
-        VertexConsumer sides = buffers.getBuffer(RenderType.entityTranslucent(SIDE));
+        boolean outer = EldritchCapRenderer.outer(obelisk.getLevel());
+        ResourceLocation cap = outer ? EldritchCapRenderer.CAP_OUTER : EldritchCapRenderer.CAP;
+        VertexConsumer sides = buffers.getBuffer(RenderType.entityTranslucent(outer ? SIDE_OUTER : SIDE));
         for (int i = 0; i < 4; i++) {
             pose.pushPose();
             pose.translate(0.5F, 1.0F + bob, 0.5F);
@@ -55,12 +59,12 @@ public class EldritchObeliskRenderer implements BlockEntityRenderer<EldritchObel
         pose.pushPose();
         pose.translate(0.5F, 1.0F + bob, 0.5F);
         pose.mulPose(Axis.XP.rotationDegrees(90.0F));
-        EldritchCapRenderer.drawCap(pose, buffers, EldritchCapRenderer.CAP, light, overlay);
+        EldritchCapRenderer.drawCap(pose, buffers, cap, light, overlay);
         pose.popPose();
         pose.pushPose();
         pose.translate(0.5F, 1.0F + HEIGHT + bob, 0.5F);
         pose.mulPose(Axis.XN.rotationDegrees(90.0F));
-        EldritchCapRenderer.drawCap(pose, buffers, EldritchCapRenderer.CAP, light, overlay);
+        EldritchCapRenderer.drawCap(pose, buffers, cap, light, overlay);
         pose.popPose();
     }
 

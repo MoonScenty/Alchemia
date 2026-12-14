@@ -3,7 +3,6 @@ package me.moonscenty.alchemia.wand.spell;
 import me.moonscenty.alchemia.registry.ModEntities;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.ParticleOptions;
-import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.network.syncher.EntityDataAccessor;
 import net.minecraft.network.syncher.EntityDataSerializers;
 import net.minecraft.network.syncher.SynchedEntityData;
@@ -52,9 +51,10 @@ public class Ember extends Bolt {
         return 0.0;
     }
 
+    // original: the ember is its own picture and leaves nothing behind
     @Override
     protected ParticleOptions trail() {
-        return ParticleTypes.FLAME;
+        return null;
     }
 
     @Override
@@ -88,7 +88,6 @@ public class Ember extends Bolt {
 
     @Override
     protected void land(ServerLevel level, HitResult where) {
-        level.sendParticles(ParticleTypes.LARGE_SMOKE, getX(), getY(), getZ(), 3, 0.1, 0.1, 0.1, 0.01);
         if (where instanceof EntityHitResult struck) {
             Entity hit = struck.getEntity();
             if (!hit.fireImmune() && hit.hurt(fireball(), hurts)) {

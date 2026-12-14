@@ -57,6 +57,21 @@ public final class TaintEffects {
         }
     }
 
+    // original taintLandFX, ten at a time
+    public static void landing(net.minecraft.world.level.Level world, double x, double y, double z) {
+        if (!(world instanceof ClientLevel level)) {
+            return;
+        }
+        RandomSource random = level.random;
+        for (int i = 0; i < 10; i++) {
+            float angle = random.nextFloat() * Mth.TWO_PI;
+            float out = random.nextFloat() * 0.5F + 0.5F;
+            Minecraft.getInstance().particleEngine.add(new CrumbParticle(level, x + Mth.sin(angle) * out, y,
+                    z + Mth.cos(angle) * out, new ItemStack(Items.SLIME_BALL), 0.1F, 0.0F, 0.1F, 0.4F,
+                    (int) (66.0F / (random.nextFloat() * 0.9F + 0.1F))));
+        }
+    }
+
     public static void sploosh(Entity creature) {
         sploosh(creature, 10);
     }

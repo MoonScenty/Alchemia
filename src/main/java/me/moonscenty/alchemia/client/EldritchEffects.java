@@ -165,19 +165,6 @@ public final class EldritchEffects {
         }
     }
 
-    public static void arrowGlow(net.minecraft.world.level.Level world, double x, double y, double z, int colour) {
-        if (!(world instanceof ClientLevel level)) {
-            return;
-        }
-        Minecraft.getInstance().particleEngine.add(new GenericParticle(level, x, y, z, 0.0, 0.0, 0.0,
-                LegacySheet.GLOW, 16)
-                .lasts(2)
-                .colour(ClientColours.red(colour), ClientColours.green(colour), ClientColours.blue(colour))
-                .opacity(0.9F, 0.6F)
-                .cells(WISP_CELLS, WISP_FRAMES, 1)
-                .size(0.25F, 0.25F));
-    }
-
     private static void spark(ClientLevel level, double x, double y, double z, float r, float g, float b) {
         Minecraft.getInstance().particleEngine.add(new GenericParticle(level, x, y, z, 0.0, 0.0, 0.0,
                 LegacySheet.GLOW, 16)

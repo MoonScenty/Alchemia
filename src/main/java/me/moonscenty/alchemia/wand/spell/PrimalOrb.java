@@ -9,7 +9,6 @@ import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.Vec3;
 import net.minecraft.util.Mth;
 import net.minecraft.core.particles.ParticleOptions;
-import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
@@ -111,7 +110,23 @@ public class PrimalOrb extends Bolt {
 
     @Override
     protected ParticleOptions trail() {
-        return ParticleTypes.WITCH;
+        return null;
+    }
+
+    private static final byte BURSTS = 17;
+
+    @Override
+    protected void clientTrail() {
+        me.moonscenty.alchemia.client.ProjectileEffects.primalTrail(this);
+    }
+
+    @Override
+    public void handleEntityEvent(byte id) {
+        if (id == BURSTS) {
+            me.moonscenty.alchemia.client.ProjectileEffects.primalBurst(this);
+        } else {
+            super.handleEntityEvent(id);
+        }
     }
 
     @Override
@@ -121,6 +136,7 @@ public class PrimalOrb extends Bolt {
 
     @Override
     protected void land(ServerLevel level, HitResult where) {
+        level.broadcastEntityEvent(this, BURSTS);
         boolean portal = where.getType() == HitResult.Type.BLOCK && inPortal();
         level.explode(getOwner(), getX(), getY(), getZ(), portal ? PORTAL_BLAST : BLAST,
                 Level.ExplosionInteraction.TNT);

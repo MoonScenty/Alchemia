@@ -40,6 +40,7 @@ public class ResearchPageScreen extends Screen {
     private static final float BOOK_SCALE = 1.3F;
     private static final int SIDE_STEP = 152;
     private static final int TEXT_W = 139;
+    private static final java.util.regex.Pattern PICTURE = java.util.regex.Pattern.compile("<IMG>([^<]*)</IMG>");
     private static final int LINE = 9;
     private static final int ICON = 16;
     private static final int CYCLE_TICKS = 20;
@@ -174,13 +175,49 @@ public class ResearchPageScreen extends Screen {
 
     private void drawText(GuiGraphics graphics, ResearchPage.Text page, int x, int y) {
         int floor = paneY() + 180;
-        for (FormattedCharSequence line : font.split(Component.translatable(page.key()), TEXT_W)) {
-            if (y > floor) {
-                break;
+        String text = Component.translatable(page.key()).getString();
+        java.util.regex.Matcher picture = PICTURE.matcher(text);
+        int from = 0;
+        while (true) {
+            boolean found = picture.find();
+            String part = text.substring(from, found ? picture.start() : text.length());
+            if (from > 0 && part.startsWith("\n")) {
+                part = part.substring(1);
             }
-            graphics.drawString(font, line, x, y, TEXT_COLOUR, false);
-            y += LINE;
+            if (found && part.endsWith("\n")) {
+                part = part.substring(0, part.length() - 1);
+            }
+            if (!part.isEmpty()) {
+                for (FormattedCharSequence line : font.split(Component.literal(part), TEXT_W)) {
+                    if (y > floor) {
+                        return;
+                    }
+                    graphics.drawString(font, line, x, y, TEXT_COLOUR, false);
+                    y += LINE;
+                }
+            }
+            if (!found) {
+                return;
+            }
+            y = drawPicture(graphics, picture.group(1).split(":"), x, y);
+            from = picture.end();
         }
+    }
+
+    // original TCFontRenderer <IMG>: texture:u:v:width:height:scale out of a 256 sheet, centred on its own line
+    private static int drawPicture(GuiGraphics graphics, String[] spec, int x, int y) {
+        ResourceLocation sheet = ResourceLocation.fromNamespaceAndPath(spec[0], spec[1]);
+        int u = Integer.parseInt(spec[2]);
+        int v = Integer.parseInt(spec[3]);
+        int wide = Integer.parseInt(spec[4]);
+        int tall = Integer.parseInt(spec[5]);
+        float scale = Float.parseFloat(spec[6]);
+        graphics.pose().pushPose();
+        graphics.pose().translate(x - 3 + TEXT_W / 2.0F - wide / 2 * scale, y, 0.0F);
+        graphics.pose().scale(scale, scale, 1.0F);
+        graphics.blit(sheet, 0, 0, u, v, wide, tall, 256, 256);
+        graphics.pose().popPose();
+        return y + Math.round(tall * scale);
     }
 
     private void drawRecipe(GuiGraphics graphics, ResearchPage.Recipe page, int x, int y) {

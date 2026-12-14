@@ -1,7 +1,7 @@
 {
     "targets": [ "swap" ],
     "passes": [
-        { "name": "alchemia:sun_scorned", "intarget": "minecraft:main", "outtarget": "swap" },
-        { "name": "blit", "intarget": "swap", "outtarget": "minecraft:main" }
+        { "name": "alchemia:sun_scorned_colour", "intarget": "minecraft:main", "outtarget": "swap" },
+        { "name": "alchemia:sun_scorned_bloom", "intarget": "swap", "outtarget": "minecraft:main" }
     ]
 }

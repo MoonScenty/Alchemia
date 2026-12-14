@@ -198,6 +198,11 @@ public final class LegacyAssets {
         all.add(item("discovery_overlay", "discoveryoverlay"));
         all.add(item("scribing_tools", "inkwell"));
         all.add(LegacyAsset.of("textures/misc/script.png").four("textures/misc/script.png"));
+        // original pictures set into research text
+        for (String picture : new String[] {"research1", "research2", "research3", "research4", "research5",
+                "eldritchajor1", "eldritchajor2"}) {
+            all.add(LegacyAsset.of("textures/misc/" + picture + ".png").four("textures/misc/" + picture + ".png"));
+        }
 
         String[] branches = {"basics", "thaumaturgy", "alchemy", "artifice", "golemancy", "eldritch"};
         for (String branch : branches) {
@@ -349,6 +354,7 @@ public final class LegacyAssets {
         all.add(LegacyAsset.of("textures/gui/hover_harness.png").four("textures/gui/guihoverharness.png"));
         all.add(LegacyAsset.of("textures/misc/mirror_tunnel.png").four("textures/misc/tunnel.png"));
         all.add(LegacyAsset.of("textures/misc/mirror_field.png").four("textures/misc/particlefield.png"));
+        all.add(LegacyAsset.of("textures/misc/far_field.png").four("textures/misc/particlefield32.png"));
         all.add(LegacyAsset.of("textures/entity/bore.png").four("textures/models/Bore.png").forModel(BORE));
         all.add(LegacyAsset.of("textures/entity/jar.png").four("textures/models/jar.png").forModel(JAR));
         all.add(LegacyAsset.of("textures/entity/label.png").four("textures/models/label.png"));
@@ -377,6 +383,7 @@ public final class LegacyAssets {
         all.add(LegacyAsset.of(ALEMBIC_MESH).four("textures/models/alembic.obj"));
         all.add(LegacyAsset.of(ORB_MESH).four("textures/models/orb.obj"));
         all.add(LegacyAsset.of("textures/entity/frost_shard.png").four("textures/blocks/frostshard.png"));
+        all.add(block("frost_shard", "frostshard"));
         all.add(LegacyAsset.of("textures/entity/alembic.png").four("textures/models/alembic.png"));
         all.add(LegacyAsset.of("textures/item/legacy/alembic.png").four("textures/models/alembic.png"));
 
@@ -440,7 +447,7 @@ public final class LegacyAssets {
         all.add(LegacyAsset.of("textures/entity/arcane_pillar.png").four("textures/models/pillar.png"));
 
         all.add(LegacyAsset.of(OBELISK_CAP_MESH).four("textures/models/obelisk_cap.obj"));
-        for (String picture : List.of("obelisk_cap", "obelisk_cap_2", "obelisk_side", "obelisk_side_2")) {
+        for (String picture : List.of("obelisk_cap", "obelisk_cap_2", "obelisk_cap_altar", "obelisk_side", "obelisk_side_2")) {
             all.add(LegacyAsset.of("textures/entity/" + picture + ".png").four("textures/models/" + picture + ".png"));
         }
         all.add(LegacyAsset.of("textures/entity/eldritch_portal.png").four("textures/misc/eldritch_portal.png"));
@@ -850,7 +857,7 @@ public final class LegacyAssets {
     // no Thaumcraft 4 original yet: datagen may point at these, and the game shows them missing
     private static void withoutFour(List<LegacyAsset> all) {
         String[] textures = {
-            "block/legacy/void_metal", "block/nitor_core",
+            "block/legacy/void_metal",
             "item/thaumometer"};
         String[] models = {
             "block/brain_jar_item"};

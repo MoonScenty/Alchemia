@@ -29,24 +29,65 @@ public class EldritchNothingRenderer implements BlockEntityRenderer<EldritchNoth
         }
         BlockPos at = nothing.getBlockPos();
         Matrix4f matrix = pose.last().pose();
-        VertexConsumer buffer = buffers.getBuffer(LegacyRenderTypes.mirrorPortal());
-        if (open(level, at, Direction.SOUTH)) {
-            face(buffer, matrix, 0, 1, 0, 1, 1, 1, 1, 1);
+        boolean near = near(at);
+        VertexConsumer buffer = buffers.getBuffer(near ? LegacyRenderTypes.mirrorPortal() : farType());
+        for (Direction side : Direction.values()) {
+            if (open(level, at, side)) {
+                if (near) {
+                    face(buffer, matrix, side);
+                } else {
+                    farFace(buffer, pose, side);
+                }
+            }
         }
-        if (open(level, at, Direction.NORTH)) {
-            face(buffer, matrix, 0, 1, 1, 0, 0, 0, 0, 0);
+    }
+
+    // original: within 512 distance squared the layered field, beyond it one flat picture
+    static boolean near(BlockPos at) {
+        return net.minecraft.client.Minecraft.getInstance().gameRenderer.getMainCamera().getPosition()
+                .distanceToSqr(at.getX() + 0.5, at.getY() + 0.5, at.getZ() + 0.5) < 512.0;
+    }
+
+    static net.minecraft.client.renderer.RenderType farType() {
+        return net.minecraft.client.renderer.RenderType.entitySolid(FAR);
+    }
+
+    private static final net.minecraft.resources.ResourceLocation FAR =
+            me.moonscenty.alchemia.Alchemia.id("textures/misc/far_field.png");
+    // original brightness 180: block light 11, no sky
+    private static final int FAR_LIGHT = net.minecraft.client.renderer.LightTexture.pack(11, 0);
+
+    static void farFace(VertexConsumer buffer, PoseStack pose, Direction side) {
+        PoseStack.Pose last = pose.last();
+        float[][] corners = corners(side);
+        float[][] uv = {{0, 0}, {1, 0}, {1, 1}, {0, 1}};
+        for (int i = 0; i < 4; i++) {
+            buffer.addVertex(last, corners[i][0], corners[i][1], corners[i][2]).setColor(0xFFFFFFFF)
+                    .setUv(uv[i][0], uv[i][1]).setOverlay(net.minecraft.client.renderer.texture.OverlayTexture.NO_OVERLAY)
+                    .setLight(FAR_LIGHT).setNormal(last, side.getStepX(), side.getStepY(), side.getStepZ());
         }
-        if (open(level, at, Direction.EAST)) {
-            face(buffer, matrix, 1, 1, 1, 0, 0, 1, 1, 0);
-        }
-        if (open(level, at, Direction.WEST)) {
-            face(buffer, matrix, 0, 0, 0, 1, 0, 1, 1, 0);
-        }
-        if (open(level, at, Direction.DOWN)) {
-            face(buffer, matrix, 0, 1, 0, 0, 0, 0, 1, 1);
-        }
-        if (open(level, at, Direction.UP)) {
-            face(buffer, matrix, 0, 1, 1, 1, 1, 1, 0, 0);
+    }
+
+    private static float[][] corners(Direction side) {
+        return switch (side) {
+            case SOUTH -> new float[][] {{0, 0, 1}, {1, 0, 1}, {1, 1, 1}, {0, 1, 1}};
+            case NORTH -> new float[][] {{0, 1, 0}, {1, 1, 0}, {1, 0, 0}, {0, 0, 0}};
+            case EAST -> new float[][] {{1, 1, 0}, {1, 1, 1}, {1, 0, 1}, {1, 0, 0}};
+            case WEST -> new float[][] {{0, 0, 0}, {0, 0, 1}, {0, 1, 1}, {0, 1, 0}};
+            case DOWN -> new float[][] {{0, 0, 0}, {1, 0, 0}, {1, 0, 1}, {0, 0, 1}};
+            case UP -> new float[][] {{0, 1, 1}, {1, 1, 1}, {1, 1, 0}, {0, 1, 0}};
+        };
+    }
+
+    // the block's face on that side, seen from outside it
+    static void face(VertexConsumer buffer, Matrix4f matrix, Direction side) {
+        switch (side) {
+            case SOUTH -> face(buffer, matrix, 0, 1, 0, 1, 1, 1, 1, 1);
+            case NORTH -> face(buffer, matrix, 0, 1, 1, 0, 0, 0, 0, 0);
+            case EAST -> face(buffer, matrix, 1, 1, 1, 0, 0, 1, 1, 0);
+            case WEST -> face(buffer, matrix, 0, 0, 0, 1, 0, 1, 1, 0);
+            case DOWN -> face(buffer, matrix, 0, 1, 0, 0, 0, 0, 1, 1);
+            case UP -> face(buffer, matrix, 0, 1, 1, 1, 1, 1, 0, 0);
         }
     }
 

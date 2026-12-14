@@ -38,6 +38,9 @@ public class ModFeatures {
     public static final DeferredHolder<net.minecraft.world.level.levelgen.placement.PlacementModifierType<?>,
             net.minecraft.world.level.levelgen.placement.PlacementModifierType<me.moonscenty.alchemia.worldgen.WorldgenSwitch>> WORLDGEN_SWITCH =
             PLACEMENTS.register("worldgen_switch", () -> () -> me.moonscenty.alchemia.worldgen.WorldgenSwitch.CODEC);
+    public static final DeferredHolder<net.minecraft.world.level.levelgen.placement.PlacementModifierType<?>,
+            net.minecraft.world.level.levelgen.placement.PlacementModifierType<me.moonscenty.alchemia.worldgen.AroundHeightPlacement>> AROUND_HEIGHT =
+            PLACEMENTS.register("around_height", () -> () -> me.moonscenty.alchemia.worldgen.AroundHeightPlacement.CODEC);
 
     public static final DeferredRegister<TreeDecoratorType<?>> TREE_DECORATORS = DeferredRegister.create(Registries.TREE_DECORATOR_TYPE, Alchemia.MODID);
     public static final DeferredHolder<TreeDecoratorType<?>, TreeDecoratorType<UndergrowthDecorator>> UNDERGROWTH = TREE_DECORATORS.register("undergrowth",

@@ -100,7 +100,7 @@ public class ModEntities {
     public static final DeferredHolder<EntityType<?>, EntityType<PrimalOrb>> PRIMAL_ORB =
             ENTITIES.register("primal_orb", () -> EntityType.Builder
                     .<PrimalOrb>of(PrimalOrb::new, MobCategory.MISC)
-                    .sized(0.5F, 0.5F)
+                    .sized(0.25F, 0.25F)
                     .clientTrackingRange(8)
                     .updateInterval(4)
                     .noSummon()
@@ -109,7 +109,7 @@ public class ModEntities {
     public static final DeferredHolder<EntityType<?>, EntityType<FireOrb>> FIRE_ORB =
             ENTITIES.register("fire_orb", () -> EntityType.Builder
                     .<FireOrb>of(FireOrb::new, MobCategory.MISC)
-                    .sized(0.5F, 0.5F)
+                    .sized(0.25F, 0.25F)
                     .clientTrackingRange(8)
                     .updateInterval(4)
                     .noSummon()

@@ -35,7 +35,7 @@ TC4(1.7.10-4.2.3.5) 원본 코드와 우리 코드를 일곱 갈래로 나눠 �
 대조하다 `PORTING_PLAN.md`가 TC5 값을 원본 값처럼 적은 곳이 나왔다. 해당 작업을 할 때 함께 고친다.
 
 - 보스·교단 체력과 드롭(엔티티 갈래 참고).
-- Magical Forest 가중치 3(TC4 5), ~~미로 크기 15~29와 방 확률(TC4 11~21)~~(2026-12-14 고침), Eerie 잎 색 0x404840(TC4 0x405340), End에도 광석·노드를 놓는다고 한 것(TC4는 놓지 않음).
+- Magical Forest 가중치 3(TC4 5), ~~미로 크기 15~29와 방 확률(TC4 11~21)~~(2026-12-14 고침), ~~Eerie 잎 색 0x404840(TC4 0x405340)~~(2026-12-15 고침), End에도 광석·노드를 놓는다고 한 것(TC4는 놓지 않음).
 - 셉터 조립값 ×10을 "원본대로"라고 한 것(TC4 ×1.5).
 - Levitator를 "TC4 그림 없음"이라 한 것(jar에 `liftertop`·`lifterside`가 있다).
 - Flux Flu를 "TC5 이름"이라 한 것(TC4 4.2.3.5도 Flux Flu·Flux Phage·Deadly Gaze를 쓴다).
@@ -64,7 +64,7 @@ TC4(1.7.10-4.2.3.5) 원본 코드와 우리 코드를 일곱 갈래로 나눠 �
 ~~14. **아이템·엔티티 동작**: Wand 툴팁, Research Notes 툴팁, Phial·Ethereal Essence·Crystallized Essence 이름·툴팁, Eldritch Eye, Boots of the Traveller, Excavation Enlarge 비용, Primal 구슬 흔들림, Frost Shard, Orb of Primal Energy, Following Item 벽 뚫기, Magic Item·PermanentItem, Runic Shielding 충전·HUD, Runed Stone 아이템·상, Thaumonomicon Cheat Sheet, Eldritch Obelisk Placer, Thaumometer 끊기·`cameraticks`. 우리만 있는 `scan`·`poof` 소리와 ScanHintOverlay는 걷어낼지 먼저 묻는다.~~ (2026-12-15 끝)
 ~~15. **월드 생성**: Mound, Eldritch Ring과 미로 연동, Key Room 수호자, Big Magic Tree 잎, Silverwood 묘목 나무·둘레 Vishroom, End 노드, Eldritch 바이옴 사전 갈래, Hilltop Stones·Totem·Wizard Tower·Banker Home 배치 제약, 월드 생성 설정. 우리만 있는 Passage Room은 걷어낼지 먼저 묻는다.~~ (2026-12-15 끝, 남은 부분은 각 항목에 적음)
 ~~16. **체계·설정**: 상 값(Charged Creeper, 플레이어 스캔, 재료 유도의 보너스), 제작 뒤틀림(Primal Staff 막대 태그, Thaumatorium), 명령어 구조, Config 옵션.~~ (2026-12-15 끝)
-17. **그림과 효과**: Focal Manipulator 작업 입자, Paving Stone of Warding 룬 입자, Empty Space 터널 면, Eldritch Obelisk Outer Lands 그림, Ancient Locking Mechanism 반짝이, Eldritch Nothing 16겹 렌더, Alumentum·Ember·Explosive Fireball·Pech Blast·Primal Arrow 그림, Tainted Crust 착지 효과·수명, Magical Forest 꽃·풀·Eerie 잎 색, 효과 색 여섯·셰이더 둘, 연구 글 속 그림(`<IMG>`), Nitor 아이템 그림.
+~~17. **그림과 효과**: Focal Manipulator 작업 입자, Paving Stone of Warding 룬 입자, Empty Space 터널 면, Eldritch Obelisk Outer Lands 그림, Ancient Locking Mechanism 반짝이, Eldritch Nothing 16겹 렌더, Alumentum·Ember·Explosive Fireball·Pech Blast·Primal Arrow 그림, Tainted Crust 착지 효과·수명, Magical Forest 꽃·풀·Eerie 잎 색, 효과 색 여섯·셰이더 둘, 연구 글 속 그림(`<IMG>`), Nitor 아이템 그림.~~ (2026-12-15 끝)
 
 ---
 
@@ -322,7 +322,7 @@ Advanced Alchemical Furnace(+nozzle), Alchemical Centrifuge, Essentia Reservoir,
 - `block/mnemonic_matrix`가 `withoutFour`에 있어 빠진 모델로 보인다. TC4는 `brainbox` 상자(3~13)에 바라보는 쪽 막대를 붙여 그린다(BlockMetalDeviceRenderer:162-190). 그림 `brain_box`는 매핑돼 있다.
 - 크기 작음 — 문서 기록 있음.
 
-**Focal Manipulator**(TileFocalManipulator, blockStoneDevice 13) — 그림 다름(일부 고침)
+~~**Focal Manipulator**(TileFocalManipulator, blockStoneDevice 13)~~ — 고침(2026-12-15): 작업 중이면 클라이언트가 매 틱 +1.25 높이에 112번 칸 9프레임 입자를 낸다(`client/DeviceEffects.java`). 옛 설명: 그림 다름(일부 고침)
 - 고침(2026-12-14): `ModelArcaneWorkbench`에 `wandtable.png`를 입혀 그리고, 위에서 포커스가 돈다. 남은 것: 작업 중 입자. 옛 설명: 블록 엔티티 렌더러가 없고(AlchemiaClientSetup에 등록 없음), `block/focal_manipulator`는 `withoutFour`에 있다. TC4는 `ModelArcaneWorkbench`에 `wandtable.png`(매핑 없음)를 입혀 그리고, 위에서 포커스가 돈다(TileFocalManipulatorRenderer:26-44). 작업 중 +1.25 높이의 입자도 우리에게 없다.
 - 화면(192×233, 칸 88,60)과 동작(5틱마다 최대 100, 레벨 = 단계×8)은 같다.
 - 크기 중간 — 문서 기록 일부(모양만 있음).
@@ -372,7 +372,7 @@ Advanced Alchemical Furnace(+nozzle), Alchemical Centrifuge, Essentia Reservoir,
 - 우리는 여섯 방향이다. 클릭으로 범위 4/8/16/32를 고르고, 옆으로 밀 때 띄워 주며, 공기 반짝이를 낸다(LevitatorBlockEntity.java:25, 125). 모델은 `withoutFour`에 있는 TC5 `levitator_on/off` JSON이다.
 - 크기 큼 — 문서 기록 틀림. 1563은 "TC4 그림이 없는 것: Levitator"라고 적었지만, jar에 `liftertop`·`lifterside`가 있다.
 
-**Paving Stone of Warding**(TileWardingStone, blockCosmeticSolid 3; 우리 `barrier_stone`) — 그림 다름
+~~**Paving Stone of Warding**(TileWardingStone, blockCosmeticSolid 3; 우리 `barrier_stone`)~~ — 고침(2026-12-15): 입자를 `blockRunes`로 바꿨다. 힘을 받으면 파랑 둘, 위가 막히면 빨강 셋, 위에 선 생물(플레이어 제외)이 있으면 보라 하나다. 옛 설명: 그림 다름
 - TC4는 여섯 면 모두 `paving_stone_warding`인 꽉 찬 블록이고(BlockCosmeticSolid.java:57, 145), 입자는 FX `blockRunes`다(:285-330). 모양은 고침(2026-12-14). 남은 것: 입자.
 - ~~우리는 높이 15/16의 farmland 모양에 옆면이 `arcane_stone_bricks`이다.~~ 입자는 아직 바닐라 Dust다(`BarrierStoneBlock`). 밀어내기 5틱·0.2·3칸과 100틱마다 Warding Aura를 세우는 것은 같다.
 - 크기 작음 — 문서 기록 없음.
@@ -398,7 +398,7 @@ Advanced Alchemical Furnace(+nozzle), Alchemical Centrifuge, Essentia Reservoir,
 - TC4는 Magical Forest 나무에 매달려 자라는 꼬투리와 Mana Bean이 있다(WorldGenManaPods, TileManaPodRenderer, `manapod_*` 그림). 우리에게는 블록·아이템·월드 생성이 모두 없다.
 - 크기 중간 — 문서 기록 일부(1551 "Mana Pod가 없어").
 
-**Empty Space**(TileHole, blockHole) — 그림 다름
+~~**Empty Space**(TileHole, blockHole)~~ — 고침(2026-12-15): `HoleRenderer`가 불투명한 이웃 면 안쪽에 터널 면을 그리고(512 거리² 밖은 `particlefield32` 한 장), 열린 면과 막힌 면이 만나는 모서리에 반짝이(2번 색)를 내며, 닫힐 때 `blockSparkle` 0x400040 하나를 보낸다. 옛 설명: 그림 다름
 - 동작(3×3, 앞으로 뚫기, 시간 뒤 되돌리기)은 같다. TC4는 막힌 이웃 면에 `tunnel.png`·`particlefield.png`로 엔드포털 같은 면을 그린다(TileHoleRenderer.java:20-60). 가장자리 반짝이(TileHole.java:41, 112)를 내고 닫힐 때 `blockSparkle`을 낸다. 우리는 공기 모델이고 렌더러도 입자도 없다(blockstates/hole.json).
 - 크기 중간 — 문서 기록 없음.
 
@@ -414,12 +414,12 @@ Advanced Alchemical Furnace(+nozzle), Alchemical Centrifuge, Essentia Reservoir,
 - 눈 끼우기·소환(80틱 뒤 40틱마다, 사제 넷→기사, 수호자)·NBT는 TC4 그대로다(EldritchAltarBlockEntity.java:68-153). 미로를 동기로 만드는 것(`ensureMaze`)은 1.21 적응이다.
 - 크기 중간 — 문서 기록 없음(935는 500을 원본 값처럼 적었다. TC5 `WandTriggers.createOculus` 값이다).
 
-**Eldritch Obelisk / Eldritch Capstone**(TileEldritchObelisk·TileEldritchCap, blockEldritch 1/3) — 그림 다름
+~~**Eldritch Obelisk / Eldritch Capstone**(TileEldritchObelisk·TileEldritchCap, blockEldritch 1/3)~~ — 고침(2026-12-15): Outer Lands에서는 `obelisk_side_2`·`obelisk_cap_2`로 그린다. 제단 위 Capstone은 TC4처럼 `obelisk_cap_altar`다(ClientProxy:480; 우리는 늘 `obelisk_cap`이었다). 옛 설명: 그림 다름
 - TC4 렌더러는 Outer Lands 차원에서 `obelisk_side_2`·`obelisk_cap_2`로 바꿔 그린다(TileEldritchObeliskRenderer.java:69-72, TileEldritchCapRenderer.java:44-46). 우리는 이 그림을 가져오기만 하고(LegacyAssets.java:395) 렌더러는 늘 `obelisk_side`·`obelisk_cap`을 쓴다(EldritchObeliskRenderer.java:23, EldritchCapRenderer.java:25). 바깥 땅 보스 방의 Capstone이 여기에 해당한다.
 - 오벨리스크 동작(매 틱 6칸, 힘·재생 40틱, wispFX4)은 같다.
 - 크기 작음 — 문서 기록 없음.
 
-**Ancient Locking Mechanism**(TileEldritchLock, blockEldritch 8) — 동작 다름
+~~**Ancient Locking Mechanism**(TileEldritchLock, blockEldritch 8)~~ — 고침(2026-12-15): 문을 지울 때 `PacketFXBlockSparkle`(0x400040)을 보낸다. 옛 설명: 동작 다름
 - ~~보스 알림 문구가 나오지 않는다.~~ 고침(2026-12-14): 네 키와, 같이 빠져 있던 `entity.alchemia.boss.enraged`에 우리 문구를 넣었다. 옛 설명: 우리는 `boss.alchemia.golem/warden/crimson/taint` 키를 보낸다(BossRooms.java:80). 이 키는 lang(`en_us.json`)에 없어 키 문자열이 그대로 뜬다. TC4는 `tc.boss.*` 문구를 300 거리² 안의 플레이어에게 보낸다(TileEldritchLock.java:218-222).
 - 문을 지울 때 TC4는 `PacketFXBlockSparkle`(0x400040)이다(:110-124). 우리는 바닐라 보라 Dust다(BossRooms.java:83-89). 서판 끼우기·5틱 pump·100틱 뒤 ice와 보스 고르기는 같다.
 - 크기 작음 — 문서 기록 없음.
@@ -429,7 +429,7 @@ Advanced Alchemical Furnace(+nozzle), Alchemical Centrifuge, Essentia Reservoir,
 - 우리에게는 블록이 없고, 미로 장식 칸은 벽으로 둔다.
 - 크기 중간 — 문서 기록 있음(1547).
 
-~~**Eldritch Nothing**(TileEldritchNothing, blockEldritchNothing)~~ — 고침(2026-12-14): 블록 추가(`eldritch_nothing`, 아이템 없음): 부서지지 않음(저항 3600000), 빛 3, 양털 소리, 겨눌 수 없음, 1/8 들인 충돌 상자, 20틱 넘게 산 엔티티(크리에이티브 제외)에 outOfWorld 8, 스폰 불가, 드롭·픽블록 없음. 옆면이 하나라도 불투명하지 않으면 `exposed`가 되어 그때만 블록 엔티티를 두고, 렌더러가 열린 면에 `tunnel`·`particlefield`를 끝 차원문 셰이더로 그린다. Ancient Bedrock·Deadly Void는 걷어냈다. 남은 것: TC4 렌더러는 16겹을 직접 쌓고 512 거리² 밖에서는 한 겹만 그리는데, 우리는 바닐라 끝 차원문 셰이더 한 가지다. TC4는 생성 때 드러난 면을 차원문 방 귀퉁이에만 알렸는데(나머지는 이웃이 바뀔 때까지 보이지 않음), 우리는 생성이 끝날 때 그 청크 안의 드러난 것을 모두 연다. 옛 설명(아래 줄까지): TC5 대체물
+~~**Eldritch Nothing**(TileEldritchNothing, blockEldritchNothing)~~ — 고침(2026-12-14): 블록 추가(`eldritch_nothing`, 아이템 없음): 부서지지 않음(저항 3600000), 빛 3, 양털 소리, 겨눌 수 없음, 1/8 들인 충돌 상자, 20틱 넘게 산 엔티티(크리에이티브 제외)에 outOfWorld 8, 스폰 불가, 드롭·픽블록 없음. 옆면이 하나라도 불투명하지 않으면 `exposed`가 되어 그때만 블록 엔티티를 두고, 렌더러가 열린 면에 `tunnel`·`particlefield`를 끝 차원문 셰이더로 그린다. Ancient Bedrock·Deadly Void는 걷어냈다. 16겹은 바닐라 끝 차원문 셰이더가 같은 방식(터널 한 겹 + 입자장 열다섯 겹)으로 그린다. 512 거리² 밖에서 `particlefield32` 한 장만 그리는 것도 고침(2026-12-15). TC4는 생성 때 드러난 면을 차원문 방 귀퉁이에만 알렸는데(나머지는 이웃이 바뀔 때까지 보이지 않음), 우리는 생성이 끝날 때 그 청크 안의 드러난 것을 모두 연다. 옛 설명(아래 줄까지): TC5 대체물
 - TC4 미로 경계는 blockEldritchNothing이다(GenCommon). 부서지지 않고 빛 0.2다. 충돌 상자는 1/8 들여 있고, 20틱 넘게 산 엔티티(크리에이티브 제외)에 outOfWorld 피해 8을 준다. 드롭·픽블록이 없다. 드러나면 메타 1이 되어 TileEldritchNothingRenderer가 `tunnel`·`particlefield` 우주 면을 그린다(BlockEldritchNothing.java 전체).
 - 우리는 TC5 `BlockStoneTC`·`BlockVacuum`을 옮긴 Ancient Bedrock + Deadly Void(`vacuum`)를 쓴다. 드러나면 보이지 않는 공기 같은 공허가 12칸까지 번지고, 엔티티를 빨아들이며, 피해 10/1을 준다(AncientBedrockBlock.java:20-38, VacuumBlock.java:24-183). 둘 다 TC4 lang에 없는 이름이다.
 - 크기 중간 — 문서 기록 없음(953은 `BlockVacuum`·`BlockStoneTC`를 원본 출처로 적었다).
@@ -514,7 +514,7 @@ Alumentum, Thaumium Ingot, Quicksilver, Magic Tallow, Amber, Enchanted Fabric, V
 
 **Tin/Silver/Lead Nugget·Native Cluster, Iron Nugget** (`ItemNugget` 0·2~4·18~20) — 1.21 적응 — TC4는 광석 사전에 그 금속이 있을 때만 보이고, Iron Nugget(메타 0)도 따로 있다. 우리는 Iron Nugget을 바닐라 것으로 쓰고, 주석·은·납은 바닐라에 없어 넣지 않았다. — 크기 작음 — 문서 기록 있음(722·1137줄).
 
-**Nitor** (`ItemResource` 메타 1) — 1.21 적응 / 그림 다름 — TC4는 아이템이고, 쓰면 `blockAiry` 1을 놓는다. 우리는 블록 아이템이다(`block/NitorBlock`). 아이템 모델이 `layer1 block/nitor_core`를 쓰는데, 이 그림은 `withoutFour`에 있어 빠진 그림으로 보인다(`datagen/ModBlockStateProvider.java:92-95`, `client/legacy/LegacyAssets.java:783`). — 크기 작음 — 문서 기록 있음(`withoutFour` 일괄 기록).
+~~**Nitor** (`ItemResource` 메타 1)~~ — 고침(2026-12-15): 아이템 모델은 TC4 `items/nitor.png` 그대로 한 겹이다. 블록 아이템인 것은 1.21 적응으로 남는다. 옛 설명: 1.21 적응 / 그림 다름 — TC4는 아이템이고, 쓰면 `blockAiry` 1을 놓는다. 우리는 블록 아이템이다(`block/NitorBlock`). 아이템 모델이 `layer1 block/nitor_core`를 쓰는데, 이 그림은 `withoutFour`에 있어 빠진 그림으로 보인다(`datagen/ModBlockStateProvider.java:92-95`, `client/legacy/LegacyAssets.java:783`). — 크기 작음 — 문서 기록 있음(`withoutFour` 일괄 기록).
 
 **Spawn Egg** (`ItemSpawnerEgg`) — 1.21 적응 — 몹마다 알을 나눈 것은 적응이다. 다만 색이 TC4 `addMapping`과 다르다. 예: Firebat 두 번째 색은 TC4 0xC00000, 우리 0xF00000. 오염 몹·Thaumic Slime의 첫 색은 TC4 0xFFC0FF, 우리 0xA206A2. Mind Spider는 TC4 0xAAAAAA/0x404040, 우리 0x4C3E30/0x444444. Eldritch Guardian은 TC4 0x222222/0x404040, 우리 0x808080/0x000000. Cultist는 TC4 첫 색 0xFF5555, 우리 0x900608. 또 엔티티는 있는데 알이 없는 것이 있다: Eldritch Warden, Eldritch Golem, Cultist Leader, Cultist Portal, Taintacle Tiny/Giant(`registry/ModItems.java:131-185`, `registry/ModEntities.java`). — 크기 작음 — 문서 기록 없음.
 
@@ -610,7 +610,7 @@ Alumentum, Thaumium Ingot, Quicksilver, Magic Tallow, Amber, Enchanted Fabric, V
 
 ~~**오염 독 사망 변환**(EventHandlerEntity.livingTick, 엔티티 출처)~~ — 고침(2026-12-14): 여섯 종 말고는 골렘도 모두 Thaumic Slime이 되고 Crawler로 터지지 않음. 몸은 떨굼이 나온 뒤 사라지고 경험치는 없다. 플레이어는 슬라임을 남기고 보통처럼 죽는다(1.21에서 `setDead`는 쓸 수 없음). 옛 설명: 상태 TC5 대체물 — TC4는 크리퍼·양·소·돼지·닭·주민 말고는 모두 Thaumic Slime이 된다(EventHandlerEntity.java:541-565). 우리는 그 밖의 동물과 절지동물이 √(체력+2)마리의 Tainted Crawler로 터진다(TaintConversion.java:37-46, TC5 동작). 골렘(AbstractGolem)은 TC4와 달리 제외한다(:31). 우리 플레이어는 슬라임을 남기고 보통처럼 죽는다(TC4는 `setDead`) — 크기 중간 — 문서 기록 없음(11D가 TC5 동작을 적어 둠)
 
-**Tainted Crust**(EntityFallingTaint) — 상태 1.21 적응 — (2026-12-14: 깊이 4 이상 Flux Goo에서 멈춤과 통나무 곁에서 버티기는 고침, 이웃 조건 없이 떨어짐. 착지 입자·600틱 수명은 남음) 우리는 바닐라 `FallingBlockEntity`로 떨어뜨린다(TaintGroundBlock.java:114-123). TC4 전용 엔티티와 다른 점: 깊이 4 이상인 Flux Goo 위에서 멈추는 처리, 착지 `taintLandFX` 입자, 600틱 수명(EntityFallingTaint.java:77-118). 착지 `gore` 소리는 같다 — 크기 작음 — 문서 기록 없음
+~~**Tainted Crust**(EntityFallingTaint)~~ — 고침(2026-12-15): 떠날 때와 닿을 때 `taintLandFX`(검보라 점액 조각 10개)를 보낸다. 600틱 수명은 바닐라 `FallingBlockEntity`도 600틱이고 `dropItem`이 꺼져 있어 TC4처럼 그냥 사라진다. 옛 설명: 상태 1.21 적응 — (2026-12-14: 깊이 4 이상 Flux Goo에서 멈춤과 통나무 곁에서 버티기는 고침, 이웃 조건 없이 떨어짐. 착지 입자·600틱 수명은 남음) 우리는 바닐라 `FallingBlockEntity`로 떨어뜨린다(TaintGroundBlock.java:114-123). TC4 전용 엔티티와 다른 점: 깊이 4 이상인 Flux Goo 위에서 멈추는 처리, 착지 `taintLandFX` 입자, 600틱 수명(EntityFallingTaint.java:77-118). 착지 `gore` 소리는 같다 — 크기 작음 — 문서 기록 없음
 
 ~~**Bottled Taint**(EntityBottleTaint)~~ — 고침(2026-12-14): ±5 폭, 칠한 칸에 Taint Fibres. 깨짐 효과(`taintsplosionFX`)만 남음. 옛 설명: 상태 동작 다름 — 깨질 때 TC4는 칠한 칸에 Taint Fibres(메타 0)를 놓는다(EntityBottleTaint.java:63-72). 우리는 Flux Goo를 놓고(TC5식), 퍼지는 폭도 ±5가 아니라 ±4다(ThrownTaintBottle.java:68-90). 효과도 TC4 `taintsplosionFX`·`bottleTaintBreak`가 아니라 아이템 조각이다. 독 5칸 100틱, 중력 0.05, 속도 0.5·−20°, 바이옴 칠, 그림(던진 아이템)은 같다 — 크기 작음 — 문서 기록 없음
 
@@ -677,15 +677,15 @@ Alumentum, Thaumium Ingot, Quicksilver, Magic Tallow, Amber, Enchanted Fabric, V
 
 참고(전체 공통): **그림은 고침(2026-12-14)** — `client/FocusBoltRenderers.java`가 TC4 렌더러 다섯을 따른다(Ember 수명과 Frost Shard 피해는 클라이언트로 보낸다). 아래 각 항목의 "그림" 외 차이는 남았다. 옛 설명: 우리 포커스 발사체(Ember·Explosive Fireball·Frost Shard·Shocking Orb·Orb of Primal Energy)는 모두 `NoopRenderer`로 그림이 없고(AlchemiaClientSetup.java:409-413) 바닐라 파티클 자취만 남긴다. TC4는 각자 렌더러가 있다(ClientProxy.java:419-431). 문서 541줄에 "넷 다 그릴 것이 없다"로 적혀 있으나 TC5 대조 때의 기록이다. 또 우리 `Bolt`는 던진 이를 끝까지 맞히지 않는데(Bolt.java:65), TC4 `EntityThrowable`은 처음 5틱만 던진 이를 비켜 간다.
 
-**Alumentum**(EntityAlumentum) — 상태 [그림 다름] — 속도 0.75, 폭발 1.66, mobGriefing에 따른 블록 파괴, 디스펜서 모두 같다. TC4는 `wispFX2` 두 줄과 `sparkle`을 자취로 남기는데(EntityAlumentum.java:31-55), 우리는 바닐라 SMOKE·END_ROD를 쓴다(ThrownAlumentum.java:40-48). 렌더러는 양쪽 다 그리지 않는다. — 크기 [작음] — 문서 기록 [없음]
+~~**Alumentum**(EntityAlumentum)~~ — 고침(2026-12-15): 자취를 `wispFX2` 두 줄과 sparkle로 바꿨다(`client/ProjectileEffects.java`). 옛 설명: 상태 [그림 다름] — 속도 0.75, 폭발 1.66, mobGriefing에 따른 블록 파괴, 디스펜서 모두 같다. TC4는 `wispFX2` 두 줄과 `sparkle`을 자취로 남기는데(EntityAlumentum.java:31-55), 우리는 바닐라 SMOKE·END_ROD를 쓴다(ThrownAlumentum.java:40-48). 렌더러는 양쪽 다 그리지 않는다. — 크기 [작음] — 문서 기록 [없음]
 
 **Golemancy 엔티티 전부**(golems/EntityGolemBase·EntityTravelingTrunk·EntityGolemBobber, projectile/EntityDart) — 상태 [없음] — Golem·Traveling Trunk·Golem Fishing Bobber·Golem Dart가 하나도 없다. TC5 Golem 체계를 지울 때 함께 빠졌고 ModEntities에도 없다(TC4 ConfigEntities.java:84,93-94,154). 렌더러(`RenderGolemBase`·`RenderTravelingTrunk`·`RenderGolemBobber`·`RenderDart`)도 없다. 코어·업그레이드와 함께 따로 새로 짓는다 — 크기 [큼] — 문서 기록 [있음](PORTING_PLAN "TC5에만 있는 기능 걷어내기"의 Golem 체계 줄: "2단계에서 새로 짓는다")
 
-**Ember**(EntityEmber, lang 이름 없음) — 상태 [그림 다름] — 피해 2+효력(빔이면 (+0.5)×1.5), 30틱, 감속 0.95/0.975/0.66, 불 붙이기는 TC4와 같다(ItemFocusFire.java:102-110 ↔ Thrown.java:58-69). TC4 `RenderEmber`는 `particles.png` 7~15칸을 수명에 맞춰 커지며 그린다. 우리는 그림이 없고(`NoopRenderer`) 바닐라 FLAME 자취를 남기며, 닿을 때 TC4에 없는 LARGE_SMOKE를 낸다(Ember.java:57,92). 우리 엔티티 lang 이름도 없다. — 크기 [작음] — 문서 기록 [있음](541줄, TC5 대조 때)
+~~**Ember**(EntityEmber, lang 이름 없음)~~ — 고침(2026-12-15): 자취와 닿을 때 LARGE_SMOKE를 뺐다(TC4는 렌더러만 그린다). lang 이름은 TC4에도 없다. 옛 설명: 상태 [그림 다름] — 피해 2+효력(빔이면 (+0.5)×1.5), 30틱, 감속 0.95/0.975/0.66, 불 붙이기는 TC4와 같다(ItemFocusFire.java:102-110 ↔ Thrown.java:58-69). TC4 `RenderEmber`는 `particles.png` 7~15칸을 수명에 맞춰 커지며 그린다. 우리는 그림이 없고(`NoopRenderer`) 바닐라 FLAME 자취를 남기며, 닿을 때 TC4에 없는 LARGE_SMOKE를 낸다(Ember.java:57,92). 우리 엔티티 lang 이름도 없다. — 크기 [작음] — 문서 기록 [있음](541줄, TC5 대조 때)
 
-**Explosive Fireball**(EntityExplosiveOrb) — 상태 [그림 다름] — 우리 `fire_orb`(wand/spell/FireOrb)가 이것이다. 세기 1+효력×0.4, 직격 ×1.5, 블록을 부수지 않는 폭발, Alchemist's Fire면 불, 중력 0.01, 500틱은 같다. 다른 점은 셋이다. 첫째, 이름: 레지스트리 이름은 `fire_orb`이고 lang 이름이 없다(TC4 "ExplosiveOrb" = Explosive Fireball). 둘째, 크기: 우리 0.5(ModEntities.java:88), TC4는 `EntityThrowable` 기본값 0.25. 셋째, 그림: TC4 `RenderExplosiveOrb`는 `particles2.png` 4프레임 빌보드에 `drawGenericParticles` 151번 연기를 쓰고, 우리는 그림 없이 FLAME만 낸다. 맞으면 튕겨 나는 TC4 `attackEntityFrom`(EntityExplosiveOrb.java:83)은 `canBeCollidedWith`가 false라 사실상 죽은 코드다. — 크기 [작음] — 문서 기록 [있음](541줄 그림 없음; 이름·크기는 없음)
+~~**Explosive Fireball**(EntityExplosiveOrb)~~ — 고침(2026-12-15): lang 이름 Explosive Fireball, 크기 0.25, 자취는 FLAME 대신 151번 연기다. 레지스트리 이름 `fire_orb`는 그대로다. 옛 설명: 상태 [그림 다름] — 우리 `fire_orb`(wand/spell/FireOrb)가 이것이다. 세기 1+효력×0.4, 직격 ×1.5, 블록을 부수지 않는 폭발, Alchemist's Fire면 불, 중력 0.01, 500틱은 같다. 다른 점은 셋이다. 첫째, 이름: 레지스트리 이름은 `fire_orb`이고 lang 이름이 없다(TC4 "ExplosiveOrb" = Explosive Fireball). 둘째, 크기: 우리 0.5(ModEntities.java:88), TC4는 `EntityThrowable` 기본값 0.25. 셋째, 그림: TC4 `RenderExplosiveOrb`는 `particles2.png` 4프레임 빌보드에 `drawGenericParticles` 151번 연기를 쓰고, 우리는 그림 없이 FLAME만 낸다. 맞으면 튕겨 나는 TC4 `attackEntityFrom`(EntityExplosiveOrb.java:83)은 `canBeCollidedWith`가 false라 사실상 죽은 코드다. — 크기 [작음] — 문서 기록 [있음](541줄 그림 없음; 이름·크기는 없음)
 
-~~**Frost Shard**(EntityFrostShard)~~ — 고침(2026-12-15): 몸에 맞으면 ×0.66, 수명 제한 없음(튕김으로만 사라짐), 히트박스 0.15+피해×0.15, 산탄 조각은 맞힌 뒤 무적 시간 0. 그림·파티클·lang 이름은 17번 묶음에 남음. 옛 설명: 상태 [동작 다름] — 다른 점은 넷이다.
+~~**Frost Shard**(EntityFrostShard)~~ — 고침(2026-12-15): 몸에 맞으면 ×0.66, 수명 제한 없음(튕김으로만 사라짐), 히트박스 0.15+피해×0.15, 산탄 조각은 맞힌 뒤 무적 시간 0. 그림·파티클·lang 이름도 고침(2026-12-15): 자취 sparkle(6번 색, 서리 단계마다), 맞을 때 피해만큼·마지막에 8×피해만큼 `frostshard` 조각, 이름 Frost Shard. 옛 설명: 상태 [동작 다름] — 다른 점은 넷이다.
 - 몸에 맞고 튀는 속도: TC4 ×0.66 뒤 ×bounce(EntityFrostShard.java:70-72), 우리 ×0.15(FrostShard.java:34).
 - 수명: 우리만 100틱에 사라진다(FrostShard.java:29). TC4는 튕김 횟수로만 사라진다.
 - 히트박스: TC4는 피해에 따라 `0.15+피해×0.15`로 자란다(242줄). 우리는 0.25로 고정이다.
@@ -693,16 +693,16 @@ Alumentum, Thaumium Ingot, Quicksilver, Magic Tallow, Amber, Enchanted Fabric, V
 
 그림: TC4 `RenderFrostShard`는 `models/orb.obj`에 `blocks/frostshard.png`를 피해 크기로 그린다. 우리는 그림이 없고, 파티클도 TC4 `blockcrack`·sparkle 대신 바닐라 SNOWFLAKE와 얼음 조각을 쓴다. lang 이름도 없다. — 크기 [중간] — 문서 기록 [있음](541줄 그림 없음만; 동작 차이는 없음)
 
-~~**Shocking Orb**(EntityShockOrb)~~ — 고침(2026-12-14): 맞으면 `burst(3.0)`, 보이는 엔티티 모두 때림, 크기 0.25. 그림(`particles.png` 6프레임)과 lang 이름만 남음. 옛 설명: 상태 [그림 다름] — 범위 4+확대×2, 피해 5+효력×1.33(정수), 중력 0.05, 500틱, 둘레 20번 전격 블록 깔기, `shock` 소리는 같다. TC4 `RenderElectricOrb`는 `particles.png` 맨 아래 줄 6프레임에 크기 맥동이 있고 맞으면 `burst(3.0)`을 낸다. 우리는 그림 없이 ELECTRIC_SPARK만 쓴다(ShockOrb.java:49,66). 더 작은 차이: TC4는 모든 엔티티(아이템 등)를 때리지만 우리는 LivingEntity만 때린다(ShockOrb.java:60 ↔ EntityShockOrb.java:33). 크기는 우리 0.5, TC4 0.25. lang 이름이 없다. — 크기 [작음] — 문서 기록 [있음](541줄, TC5 대조 때)
+~~**Shocking Orb**(EntityShockOrb)~~ — 고침(2026-12-14): 맞으면 `burst(3.0)`, 보이는 엔티티 모두 때림, 크기 0.25. 그림과 lang 이름도 고침(2026-12-15): TC4에 없는 ELECTRIC_SPARK 자취를 뺐고 이름은 Shocking Orb다. 옛 설명: 상태 [그림 다름] — 범위 4+확대×2, 피해 5+효력×1.33(정수), 중력 0.05, 500틱, 둘레 20번 전격 블록 깔기, `shock` 소리는 같다. TC4 `RenderElectricOrb`는 `particles.png` 맨 아래 줄 6프레임에 크기 맥동이 있고 맞으면 `burst(3.0)`을 낸다. 우리는 그림 없이 ELECTRIC_SPARK만 쓴다(ShockOrb.java:49,66). 더 작은 차이: TC4는 모든 엔티티(아이템 등)를 때리지만 우리는 LivingEntity만 때린다(ShockOrb.java:60 ↔ EntityShockOrb.java:33). 크기는 우리 0.5, TC4 0.25. lang 이름이 없다. — 크기 [작음] — 문서 기록 [있음](541줄, TC5 대조 때)
 
-~~**Orb of Primal Energy**(EntityPrimalOrb)~~ — 고침(2026-12-15): 이동(위 Primal 구슬 궤적)과 잘못될 때(반반으로 최대 10기둥 오염 폭발 또는 무작위 노드)는 TC4대로. 그림과 크기·lang 이름은 17번 묶음에 남음. 옛 설명: 상태 [동작 다름] — 이동, 잘못될 때, 그림이 모두 다르다.
+~~**Orb of Primal Energy**(EntityPrimalOrb)~~ — 고침(2026-12-15): 이동(위 Primal 구슬 궤적)과 잘못될 때(반반으로 최대 10기둥 오염 폭발 또는 무작위 노드)는 TC4대로. 크기·lang 이름·파티클도 고침(2026-12-15): 크기 0.25, 이름 Orb of Primal Energy, 매 틱 `wispFX2` 하나, 터질 때 `wispFX3` 36개. TC4 `wispFX4` 6개는 좌표를 원점 근처로 주는 원본 버그라 보이지 않으므로 옮기지 않았다. 옛 설명: 상태 [동작 다름] — 이동, 잘못될 때, 그림이 모두 다르다.
 - 이동: TC4는 속도 0.5에 중력 0.001이다(EntityPrimalOrb.java:47-51). 20틱 뒤 보통 구슬은 무작위로 흔들리고(92-94줄), Seeker는 ±0.2로 속도를 잘라 조향한다(123-125줄). 우리는 속도 1.5, 중력 0이다(Thrown.java:17, PrimalOrb.java:59). 보통 구슬은 곧게 날고, Seeker는 0틱부터 자르지 않고 조향한다(PrimalOrb.java:71).
 - 잘못될 때: TC4는 반반으로 오염 폭발(최대 10기둥의 바이옴을 오염 땅으로 바꾸고 표면에 섬유, 184-197줄) 또는 무작위 노드 생성(174줄)이다. 우리는 ±6 안에 섬유만 15번 깐다(PrimalOrb.java:100-113). 바이옴 변경과 노드 생성이 없다.
 - 그림: TC4 `RenderPrimalOrb`는 상 색 광선 12줄과 `particles.png` 빌보드, `wispFX4` 6개다. 우리는 그림 없이 WITCH 파티클만 낸다. 크기는 우리 0.5, TC4 0.25. lang 이름이 없다. — 크기 [중간] — 문서 기록 [있음](PrimalOrb.java:66 주석과 541줄; 노드·바이옴 갈래 누락은 없음)
 
-**Pech Blast**(EntityPechBlast, lang 이름 없음) — 상태 [그림 다름] — 피해 2+세기, 100+40×연장 틱, 셋 중 하나/Nightshade면 셋, 범위 2, 중력 0.025, 속도 1.5, 500틱은 같다. TC4는 `wispFX2`·sparkle 자취와 터질 때 `wispFX3` 27개를 내고 소리가 없다. 우리는 바닐라 WITCH 파티클을 낸다(TC4에 없던 소리는 2026-12-15에 뺐다). 렌더러는 양쪽 다 그리지 않는다. — 크기 [작음] — 문서 기록 [있음](535줄 "파티클 자취만")
+~~**Pech Blast**(EntityPechBlast, lang 이름 없음)~~ — 고침(2026-12-15): 자취는 `wispFX2`·sparkle, 터질 때 `wispFX3` 27개다. 옛 설명: 상태 [그림 다름] — 피해 2+세기, 100+40×연장 틱, 셋 중 하나/Nightshade면 셋, 범위 2, 중력 0.025, 속도 1.5, 500틱은 같다. TC4는 `wispFX2`·sparkle 자취와 터질 때 `wispFX3` 27개를 내고 소리가 없다. 우리는 바닐라 WITCH 파티클을 낸다(TC4에 없던 소리는 2026-12-15에 뺐다). 렌더러는 양쪽 다 그리지 않는다. — 크기 [작음] — 문서 기록 [있음](535줄 "파티클 자취만")
 
-**Primal Arrow**(EntityPrimalArrow) — 상태 [그림 다름] — 피해 2.1(흙 ×1.5, 질서·엔트로피 ×0.8), 갈래별 효과(물 굼뜸 4, 질서 나약 4, 엔트로피 시듦, 불 +5초), 흙 넉백 +1, 땅에서 100틱, 크기 0.5는 같다.
+~~**Primal Arrow**(EntityPrimalArrow)~~ — 고침(2026-12-15): `PrimalArrowRenderer`가 가산 합성 화살대와 조각 색 `wisp.png` 빛(엔트로피는 덮어 그림)을 그리고, 땅에서 100틱에 걸쳐 흐려진다. 상 색 파티클은 뺐다. 옛 설명: 상태 [그림 다름] — 피해 2.1(흙 ×1.5, 질서·엔트로피 ×0.8), 갈래별 효과(물 굼뜸 4, 질서 나약 4, 엔트로피 시듦, 불 +5초), 흙 넉백 +1, 땅에서 100틱, 크기 0.5는 같다.
 - 빛 색: TC4 `RenderPrimalArrow`는 `BlockCustomOreItem.colors`(조각 색)로 `wisp.png` 빛을 화살에 붙여 그린다. 우리는 상 색을 2틱짜리 파티클로 뿌린다(PrimalArrow.java:69-72, EldritchEffects.java:153). 불·물·흙·질서·엔트로피는 색이 다르다.
 - 화살대: TC4는 가산 합성이고, 땅에 박힌 동안 100틱에 걸쳐 흐려진다. 우리는 바닐라 `ArrowRenderer`다(PrimalArrowRenderer.java).
 - 발사(1.21 적응): TC4는 `ArrowLooseEvent`로 인벤토리 어디든 원시 화살이 있으면 어느 활이든 그것을 먼저 쏜다(EventHandlerEntity.java:604-640). 우리는 바닐라 화살 아이템 규칙을 따른다. — 크기 [작음] — 문서 기록 [없음]
@@ -777,11 +777,11 @@ Cinnabar ore(청크당 18, Y 0~50, 한 블록씩, 맨 돌), Amber ore(청크당 
 
 ~~**Tainted Land의 Silverwood**~~ — 고침(2026-12-14): `has_silverwood`에서 Tainted Land를 뺌. 옛 설명: 동작 다름 — TC4는 Magical Forest와 Tainted Land를 빼고 MAGICAL 바이옴과 숲 언덕에만 놓는다(`ThaumcraftWorldGenerator.java:609-614`). 우리 `has_silverwood`는 `c:is_magical`에서 Magical Forest만 빼므로 Tainted Land에도 난다(`datagen/ModBiomeTagsProvider.java:33-36`). — 크기 작음 — 문서 기록 없음.
 
-**Magical Forest 꽃·풀·수련·버섯**(`BiomeGenMagicalForest` 생성자) — 그림 다름 — TC4는 꽃 목록을 비우고 `red_flower` 9종을 무게 10으로 넣는다. 꽃 10, 풀 12(1/4은 고사리), 수련 6, 작은 버섯 6이다(`biomes/BiomeGenMagicalForest.java:50-64,72-74`). 우리는 바닐라 숲 꽃과 기본 꽃(민들레·은방울꽃·라일락 등), 숲 풀, 늪 수련, 기본 버섯을 쓴다(`worldgen/ModBiomes.java:67-79`). — 크기 작음 — 문서 기록 없음.
+~~**Magical Forest 꽃·풀·수련·버섯**(`BiomeGenMagicalForest` 생성자)~~ — 고침(2026-12-15): 꽃 9종 무게 같게 10번, 풀 12번(1/4 고사리), 수련 6번, 작은 버섯 6번이다. 1.7 꾸미기의 무작위 높이는 `around_height` 배치로 흉내 낸다. 옛 설명: 그림 다름 — TC4는 꽃 목록을 비우고 `red_flower` 9종을 무게 10으로 넣는다. 꽃 10, 풀 12(1/4은 고사리), 수련 6, 작은 버섯 6이다(`biomes/BiomeGenMagicalForest.java:50-64,72-74`). 우리는 바닐라 숲 꽃과 기본 꽃(민들레·은방울꽃·라일락 등), 숲 풀, 늪 수련, 기본 버섯을 쓴다(`worldgen/ModBiomes.java:67-79`). — 크기 작음 — 문서 기록 없음.
 
 ~~**Magical Forest Pech 무리 크기**~~ — 고침(2026-12-14): 1~2. 옛 설명: 동작 다름 — TC4 바이옴 목록의 Pech는 (10, 1~2)이다(`biomes/BiomeGenMagicalForest.java:44`). 우리는 (10, 1~1)이다(`worldgen/ModBiomes.java:94`). 전역 추가분(10, 1)은 둘 다 같다. — 크기 작음 — 문서 기록 있음(1275행. 단 무리 크기는 언급이 없다).
 
-**Eerie 잎 색**(`BiomeGenEerie.getBiomeFoliageColor`) — 그림 다름 — TC4 잎 색은 4215616 = 0x405340이다(`biomes/BiomeGenEerie.java:51`). 우리는 풀 색과 같은 0x404840을 쓴다(`worldgen/ModBiomes.java:117`). — 크기 작음 — 문서 기록 없음(888행에 "풀과 잎 0x404840"으로 잘못 적혀 있다).
+~~**Eerie 잎 색**(`BiomeGenEerie.getBiomeFoliageColor`)~~ — 고침(2026-12-15): 잎 색 0x405340. 옛 설명: 그림 다름 — TC4 잎 색은 4215616 = 0x405340이다(`biomes/BiomeGenEerie.java:51`). 우리는 풀 색과 같은 0x404840을 쓴다(`worldgen/ModBiomes.java:117`). — 크기 작음 — 문서 기록 없음(888행에 "풀과 잎 0x404840"으로 잘못 적혀 있다).
 
 ~~**End의 광석·노드**~~ — 고침(2026-12-15): `has_ores`·`has_nodes`에서 End를 뺐다. 옛 설명: 동작 다름 — TC4 `worldGeneration`은 dim −1이면 네더, dim 1이면 아무것도 하지 않는다(`ThaumcraftWorldGenerator.java:98-101`). 우리 `has_ores`·`has_nodes`에는 `#minecraft:is_end`가 들어 있어 End에 들판 노드가 생긴다. 광석은 돌이 없어 사실상 생기지 않는다(`datagen/ModBiomeTagsProvider.java:38-44`). — 크기 작음 — 문서 기록 없음(1271행이 "오버월드·엔드"를 원본으로 적었다).
 
@@ -858,7 +858,7 @@ Cinnabar ore(청크당 18, Y 0~50, 한 블록씩, 맨 돌), Amber ore(청크당 
 
 #### 공통(연구 시스템)
 
-- ~~**연구 페이지 전반**~~ — 고침(2026-12-14): TC4 `setPages` 순서를 연구마다 옮겼다(글 여러 장, `gate`가 걸린 글, 사이사이 레시피, 여러 레시피를 1초마다 바꿔 보이는 페이지). 글 51개 연구 141장을 우리 말로 다시 썼고, 한 장을 넘던 긴 글 넷은 줄였다. 남은 것: TC4 글 속 그림(`<IMG>`)은 그리지 않는다. Runic Augmentation과 Sceptre는 TC4가 여러 레시피를 돌려 보였지만 우리는 레시피가 하나라 한 장이다. 옛 설명: 페이지 다름 — 우리 `pages()`는 늘 글 1장 → 조립 도면 → 레시피 순서로만 만들고 `gate`를 내보내지 않는다(MRsP `pages()`, ~L640). TC4의 여러 장짜리 글은 한 장으로 줄었다. 예: RESEARCH 12장, PLANTS 6장, VISPOWER 5장, WARDEDARCANA 4장, ASPECTS·NODES·WARP 3장, PECH·ENCHANT·ELDRITCHMAJOR·PRIMPEARL 2장 등(CRs 전반). — 크기 큼 — 문서 기록 없음
+- ~~**연구 페이지 전반**~~ — 고침(2026-12-14): TC4 `setPages` 순서를 연구마다 옮겼다(글 여러 장, `gate`가 걸린 글, 사이사이 레시피, 여러 레시피를 1초마다 바꿔 보이는 페이지). 글 51개 연구 141장을 우리 말로 다시 썼고, 한 장을 넘던 긴 글 넷은 줄였다. TC4 글 속 그림(`<IMG>`)도 고침(2026-12-15): 같은 쪽 같은 자리에 같은 그림을 그리고, 넘치는 글은 줄였다. Golemancy 코어 쪽 8장은 Golemancy와 함께 한다. Runic Augmentation과 Sceptre는 TC4가 여러 레시피를 돌려 보였지만 우리는 레시피가 하나라 한 장이다. 옛 설명: 페이지 다름 — 우리 `pages()`는 늘 글 1장 → 조립 도면 → 레시피 순서로만 만들고 `gate`를 내보내지 않는다(MRsP `pages()`, ~L640). TC4의 여러 장짜리 글은 한 장으로 줄었다. 예: RESEARCH 12장, PLANTS 6장, VISPOWER 5장, WARDEDARCANA 4장, ASPECTS·NODES·WARP 3장, PECH·ENCHANT·ELDRITCHMAJOR·PRIMPEARL 2장 등(CRs 전반). — 크기 큼 — 문서 기록 없음
 - **stub 플래그** — 1.21 적응 — `ResearchEntry.Flags`에 stub이 없다. 대신 요구 상이 비면 노트를 받지 않게 했다(`research/NoteRequests.java:46`). TC4의 setStub 26개는 모두 상이 빈 연구라 동작은 같다(TC4 `ResearchManager.java:161`). — 크기 작음 — 문서 기록 없음
 
 #### 기초 (BASICS)
@@ -1087,7 +1087,7 @@ TC4 연구 글에는 있는데 우리 코드에는 없는 동작이다. 글에�
    - 우리: 캐시에 bonus를 적용한 값을 넣고 그것을 재료값으로 다시 쓴다(`aspect/Aspects.java:66`).
    - 또 splash 물약은 늘 Entropy 2를 받는다(TC4와 사소한 차이).
    - 크기: 작음. 문서 기록: 없음.
-7. **효과 색 6개** — 값 다름. TC4 Config 282–348 대 우리 `player/effect/ModEffects.java`. 크기: 작음. 문서 기록: 없음.
+7. ~~**효과 색 6개** — 값 다름~~ 고침(2026-12-15): 여섯 다 TC4 값이다. 옛 설명: TC4 Config 282–348 대 우리 `player/effect/ModEffects.java`. 크기: 작음. 문서 기록: 없음.
 
    | 효과 | TC4 | 우리 |
    |---|---|---|
@@ -1102,7 +1102,7 @@ TC4 연구 글에는 있는데 우리 코드에는 없는 동작이다. 글에�
    - TC4: `DamageSourceThaumcraft.taint`(방어 무시, 마법). 사망 문구는 "was corrupted by Taint"이다.
    - 우리: vanilla magic 피해를 쓴다(`player/effect/TaintPoisonEffect.java`). 그래서 사망 문구가 다르다.
    - 크기: 작음. 문서 기록: 없음.
-9. **Unnatural Hunger, Sun Scorned 셰이더** — 동작 다름
+9. ~~**Unnatural Hunger, Sun Scorned 셰이더** — 동작 다름~~ 고침(2026-12-15): Unnatural Hunger는 알파를 지키는 자체 패스, Sun Scorned는 HSL 색 패스와 bloom 패스 둘이다. 셰이더는 TC4 계산을 따라 GLSL 150으로 새로 썼다.
    - TC4: Unnatural Hunger는 자체 `color_convolve2`를 쓰고, Sun Scorned는 `bloomColor`와 `bloom2` 두 패스를 쓴다.
    - 우리: Unnatural Hunger는 vanilla `color_convolve`를 쓰고, Sun Scorned는 자체 패스 하나다(`assets/alchemia/shaders/post`).
    - 크기: 작음. 문서 기록: 없음.

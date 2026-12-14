@@ -1,7 +1,6 @@
 {
   "parent": "minecraft:item/generated",
   "textures": {
-    "layer0": "alchemia:block/nitor",
-    "layer1": "alchemia:block/nitor_core"
+    "layer0": "alchemia:block/nitor"
   }
 }

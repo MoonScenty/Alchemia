@@ -28,26 +28,26 @@ public class ModEffects {
             () -> new WarpEffect(MobEffectCategory.HARMFUL, 0x665577, 40, ModEffects::spread));
 
     public static final DeferredHolder<MobEffect, MobEffect> UNNATURAL_HUNGER = EFFECTS.register("unnatural_hunger",
-            () -> new WarpEffect(MobEffectCategory.HARMFUL, 0x6A3A1A, 1, (entity, amplifier) -> {
+            () -> new WarpEffect(MobEffectCategory.HARMFUL, 0x446633, 1, (entity, amplifier) -> {
                 if (entity instanceof Player player) {
                     player.causeFoodExhaustion(0.025F * (amplifier + 1));
                 }
             }));
 
     public static final DeferredHolder<MobEffect, MobEffect> SUN_SCORNED = EFFECTS.register("sun_scorned",
-            () -> new WarpEffect(MobEffectCategory.HARMFUL, 0xE0A020, 40, ModEffects::scorch));
+            () -> new WarpEffect(MobEffectCategory.HARMFUL, 0xF8D86A, 40, ModEffects::scorch));
 
     public static final DeferredHolder<MobEffect, MobEffect> BLURRED_VISION = EFFECTS.register("blurred_vision",
-            () -> WarpEffect.inert(MobEffectCategory.HARMFUL, 0x505060));
+            () -> WarpEffect.inert(MobEffectCategory.HARMFUL, 0x808080));
 
     public static final DeferredHolder<MobEffect, MobEffect> DEADLY_GAZE = EFFECTS.register("deadly_gaze",
-            () -> WarpEffect.inert(MobEffectCategory.HARMFUL, 0x901020));
+            () -> WarpEffect.inert(MobEffectCategory.HARMFUL, 0x664433));
 
     public static final DeferredHolder<MobEffect, MobEffect> THAUMARHIA = EFFECTS.register("thaumarhia",
-            () -> new WarpEffect(MobEffectCategory.HARMFUL, 0x7030A0, 20, ModEffects::seep));
+            () -> new WarpEffect(MobEffectCategory.HARMFUL, 0x664477, 20, ModEffects::seep));
 
     public static final DeferredHolder<MobEffect, MobEffect> WARP_WARD = EFFECTS.register("warp_ward",
-            () -> WarpEffect.inert(MobEffectCategory.BENEFICIAL, 0xFFD700));
+            () -> WarpEffect.inert(MobEffectCategory.BENEFICIAL, 0xE0F2F7));
 
     public static List<DeferredHolder<MobEffect, MobEffect>> ailments() {
         return List.of(FLUX_FLU, FLUX_PHAGE, UNNATURAL_HUNGER, SUN_SCORNED, BLURRED_VISION, DEADLY_GAZE, THAUMARHIA);

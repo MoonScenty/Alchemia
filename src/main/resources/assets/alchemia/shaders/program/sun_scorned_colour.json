@@ -1,7 +1,7 @@
 {
     "blend": { "func": "add", "srcrgb": "one", "dstrgb": "zero" },
     "vertex": "sobel",
-    "fragment": "alchemia:sun_scorned",
+    "fragment": "alchemia:sun_scorned_colour",
     "attributes": [ "Position" ],
     "samplers": [ { "name": "DiffuseSampler" } ],
     "uniforms": [

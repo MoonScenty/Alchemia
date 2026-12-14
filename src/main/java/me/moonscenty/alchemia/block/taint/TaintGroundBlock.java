@@ -137,6 +137,9 @@ public class TaintGroundBlock extends Block implements Tainted, Fallable {
     public void onLand(Level level, BlockPos pos, BlockState state, BlockState replaced, FallingBlockEntity falling) {
         level.playSound(null, pos, ModSounds.GORE.get(), SoundSource.BLOCKS, 0.5F,
                 ((level.random.nextFloat() - level.random.nextFloat()) * 0.2F + 1.0F) * 0.8F);
+        if (level instanceof ServerLevel served) {
+            me.moonscenty.alchemia.network.TaintLanding.send(served, falling);
+        }
     }
 
     // anything but taint holding it up keeps it in place
@@ -148,7 +151,9 @@ public class TaintGroundBlock extends Block implements Tainted, Fallable {
         if (!over.equals(pos)) {
             level.removeBlock(pos, false);
         }
-        FallingBlockEntity.fall(level, over, state).dropItem = false;
+        FallingBlockEntity falling = FallingBlockEntity.fall(level, over, state);
+        falling.dropItem = false;
+        me.moonscenty.alchemia.network.TaintLanding.send(level, falling);
         return true;
     }
 
