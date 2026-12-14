@@ -69,6 +69,7 @@ public class ModRecipeProvider extends RecipeProvider {
         cook(output, "quicksilver_from_raw_cinnabar", Ingredient.of(ModItems.RAW_CINNABAR), has(ModItems.RAW_CINNABAR), new ItemStack(ModItems.QUICKSILVER.get()));
 
         compress(output, ModItems.THAUMIUM_NUGGET, ModTags.Items.NUGGETS_THAUMIUM, ModItems.THAUMIUM_INGOT, ModTags.Items.INGOTS_THAUMIUM);
+        compress(output, ModItems.COPPER_NUGGET, ModTags.Items.NUGGETS_COPPER, Items.COPPER_INGOT, Tags.Items.INGOTS_COPPER);
         compress(output, ModItems.THAUMIUM_INGOT, ModTags.Items.INGOTS_THAUMIUM, ModBlocks.THAUMIUM_BLOCK, ModTags.Items.STORAGE_BLOCKS_THAUMIUM);
         compress(output, ModItems.QUICKSILVER_DROP, ModTags.Items.NUGGETS_QUICKSILVER, ModItems.QUICKSILVER, ModTags.Items.GEMS_QUICKSILVER);
         ShapedRecipeBuilder.shaped(RecipeCategory.MISC, Items.GOLD_INGOT)
@@ -291,6 +292,9 @@ public class ModRecipeProvider extends RecipeProvider {
     }
 
     private void arcane(RecipeOutput output) {
+        arcane(output, "wand_cap_copper", "cap_copper", new ItemStack(ModItems.WAND_CAPS.get("copper").get()),
+                AspectList.of(ModAspects.ORDER, 2).add(ModAspects.FIRE, 2).add(ModAspects.AIR, 2),
+                Map.of('N', Ingredient.of(ModTags.Items.NUGGETS_COPPER)), "NNN", "N N");
         arcane(output, "wand_cap_gold", "cap_gold", new ItemStack(ModItems.WAND_CAPS.get("gold").get()),
                 AspectList.of(ModAspects.ORDER, 3).add(ModAspects.FIRE, 3).add(ModAspects.AIR, 3),
                 Map.of('N', Ingredient.of(Tags.Items.NUGGETS_GOLD)), "NNN", "N N");
@@ -1147,6 +1151,9 @@ public class ModRecipeProvider extends RecipeProvider {
                 new ItemStack(Items.IRON_NUGGET, 3), "trans_iron");
         crucible(output, "gold_nugget_transmutation", Ingredient.of(Tags.Items.NUGGETS_GOLD), AspectList.of(ModAspects.METAL, 2).add(ModAspects.GREED, 1),
                 new ItemStack(Items.GOLD_NUGGET, 3), "trans_gold");
+        crucible(output, "copper_nugget_transmutation", Ingredient.of(ModTags.Items.NUGGETS_COPPER),
+                AspectList.of(ModAspects.METAL, 2).add(ModAspects.EXCHANGE, 1),
+                new ItemStack(ModItems.COPPER_NUGGET.get(), 3), "trans_copper");
         crucible(output, "ethereal_bloom", Ingredient.of(ModBlocks.SHIMMERLEAF),
                 AspectList.of(ModAspects.MAGIC, 16).add(ModAspects.PLANT, 16).add(ModAspects.HEAL, 16)
                         .add(ModAspects.TAINT, 8),

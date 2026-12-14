@@ -17,7 +17,11 @@ import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.RenderType;
 import net.minecraft.client.renderer.blockentity.BlockEntityRenderer;
 import net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider;
+import net.minecraft.client.renderer.LevelRenderer;
+import net.minecraft.client.renderer.texture.TextureAtlasSprite;
+import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.world.inventory.InventoryMenu;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.Mth;
 import net.minecraft.world.item.ItemDisplayContext;
@@ -25,7 +29,16 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.phys.AABB;
 
 public class EldritchLockRenderer implements BlockEntityRenderer<EldritchLockBlockEntity> {
-    private static final ResourceLocation LOCK = Alchemia.id("textures/entity/eldritch_lock.png");
+    private static final ResourceLocation FRONT = Alchemia.id("block/eldritch_lock");
+    private static final ResourceLocation SIDE = Alchemia.id("block/ancient_doorway");
+    // corners of each face as seen from outside: top left, top right, bottom right, bottom left
+    private static final float[][][] FACES = {
+        {{0, 0, 1}, {1, 0, 1}, {1, 0, 0}, {0, 0, 0}},
+        {{0, 1, 0}, {1, 1, 0}, {1, 1, 1}, {0, 1, 1}},
+        {{1, 1, 0}, {0, 1, 0}, {0, 0, 0}, {1, 0, 0}},
+        {{0, 1, 1}, {1, 1, 1}, {1, 0, 1}, {0, 0, 1}},
+        {{0, 1, 0}, {0, 1, 1}, {0, 0, 1}, {0, 0, 0}},
+        {{1, 1, 1}, {1, 1, 0}, {1, 0, 0}, {1, 0, 1}}};
     private static final ResourceLocation ARM = Alchemia.id("textures/entity/eldritch_cube.png");
     private static final double STARS_IN_RANGE = 512.0;
 
@@ -41,17 +54,11 @@ public class EldritchLockRenderer implements BlockEntityRenderer<EldritchLockBlo
         Direction facing = lock.facing();
         Minecraft minecraft = Minecraft.getInstance();
         float time = (minecraft.player == null ? 0 : minecraft.player.tickCount) + partial;
+        block(lock, pose, buffers.getBuffer(RenderType.solid()), facing);
         ModelPart cube = CUBE.get();
         if (cube != null) {
             pose.pushPose();
             pose.translate(0.5F, 0.5F, 0.5F);
-            pose.pushPose();
-            pose.mulPose(Axis.ZP.rotationDegrees(180.0F));
-            pose.mulPose(Axis.YP.rotationDegrees(180.0F + facing.get2DDataValue() * 90.0F));
-            pose.scale(1.0F, 1.0F, 1.0F);
-            pose.translate(-0.5F, -0.5F, -0.5F);
-            cube.render(pose, buffers.getBuffer(RenderType.entityCutoutNoCull(LOCK)), light, overlay);
-            pose.popPose();
 
             VertexConsumer arms = buffers.getBuffer(RenderType.entityCutoutNoCull(ARM));
             for (int i = 0; i < 4; i++) {
@@ -97,6 +104,33 @@ public class EldritchLockRenderer implements BlockEntityRenderer<EldritchLockBlo
         if (minecraft.getCameraEntity() != null
                 && minecraft.getCameraEntity().distanceToSqr(lock.getBlockPos().getCenter()) < STARS_IN_RANGE) {
             stars(pose, buffers.getBuffer(RenderType.endPortal()), facing);
+        }
+    }
+
+    // original BlockEldritch meta 8: deco_2 on the face it looks out of, deco_3 on the rest
+    private static void block(EldritchLockBlockEntity lock, PoseStack pose, VertexConsumer buffer, Direction facing) {
+        if (lock.getLevel() == null) {
+            return;
+        }
+        var atlas = Minecraft.getInstance().getTextureAtlas(InventoryMenu.BLOCK_ATLAS);
+        PoseStack.Pose last = pose.last();
+        for (Direction side : Direction.values()) {
+            BlockPos out = lock.getBlockPos().relative(side);
+            if (lock.getLevel().getBlockState(out).isSolidRender(lock.getLevel(), out)) {
+                continue;
+            }
+            TextureAtlasSprite sprite = atlas.apply(side == facing ? FRONT : SIDE);
+            int light = LevelRenderer.getLightColor(lock.getLevel(), out);
+            int shade = (int) (lock.getLevel().getShade(side, true) * 255.0F);
+            float[][] corners = FACES[side.get3DDataValue()];
+            float[][] uv = {{0, 0}, {1, 0}, {1, 1}, {0, 1}};
+            for (int i = 0; i < 4; i++) {
+                buffer.addVertex(last, corners[i][0], corners[i][1], corners[i][2])
+                        .setColor(shade, shade, shade, 255)
+                        .setUv(sprite.getU(uv[i][0]), sprite.getV(uv[i][1]))
+                        .setLight(light)
+                        .setNormal(last, side.getStepX(), side.getStepY(), side.getStepZ());
+            }
         }
     }
 

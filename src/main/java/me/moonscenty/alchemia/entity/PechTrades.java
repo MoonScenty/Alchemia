@@ -30,6 +30,9 @@ public final class PechTrades {
     public record Lot(int worth, Function<Level, ItemStack> makes) {
     }
 
+    private static final CrystalType[] PRIMALS = {CrystalType.AIR, CrystalType.FIRE, CrystalType.WATER,
+            CrystalType.EARTH, CrystalType.ORDER, CrystalType.ENTROPY};
+
     private static final List<List<Lot>> LISTS = List.of(forager(), mage(), stalker());
 
     private PechTrades() {
@@ -80,6 +83,7 @@ public final class PechTrades {
         return LISTS.get(Math.floorMod(kind, LISTS.size()));
     }
 
+    // original EntityPech tradeInventory; Mana Bean lots are left out until Mana Pods exist
     private static List<Lot> forager() {
         List<Lot> lots = new ArrayList<>();
         lots.add(item(1, ModItems.IRON_CLUSTER.get()));
@@ -91,40 +95,37 @@ public final class PechTrades {
         lots.add(potion(2, Potions.STRENGTH));
         lots.add(potion(2, Potions.SWIFTNESS));
         lots.add(item(3, Items.EXPERIENCE_BOTTLE));
-        lots.add(item(3, Items.EXPERIENCE_BOTTLE));
         lots.add(item(3, ModItems.KNOWLEDGE_FRAGMENT.get()));
         lots.add(item(3, Items.GOLDEN_APPLE));
         lots.add(potion(3, Potions.LONG_STRENGTH));
         lots.add(potion(3, Potions.LONG_NIGHT_VISION));
-        lots.add(item(4, ModItems.METAL_TOOLS.get("thaumium_pickaxe").get()));
-        lots.add(item(4, ModItems.METAL_TOOLS.get("thaumium_axe").get()));
-        lots.add(item(4, ModItems.METAL_TOOLS.get("thaumium_hoe").get()));
         lots.add(item(5, Items.ENCHANTED_GOLDEN_APPLE));
+        lots.add(item(4, ModItems.METAL_TOOLS.get("thaumium_pickaxe").get()));
+        lots.add(item(5, ModBlocks.SILVERWOOD.sapling().get().asItem()));
         lots.add(item(5, ModBlocks.SILVERWOOD.sapling().get().asItem()));
         return List.copyOf(lots);
     }
 
     private static List<Lot> mage() {
         List<Lot> lots = new ArrayList<>();
-        for (CrystalType type : new CrystalType[] {CrystalType.AIR, CrystalType.FIRE, CrystalType.WATER,
-                CrystalType.EARTH, CrystalType.ORDER, CrystalType.ENTROPY}) {
+        for (CrystalType type : PRIMALS) {
             lots.add(item(1, ModItems.SHARDS.get(type).get()));
         }
         lots.add(item(1, ModItems.KNOWLEDGE_FRAGMENT.get()));
         lots.add(item(2, ModItems.KNOWLEDGE_FRAGMENT.get()));
         lots.add(potion(2, Potions.REGENERATION));
         lots.add(potion(2, Potions.HEALING));
-        lots.add(item(3, Items.EXPERIENCE_BOTTLE));
-        lots.add(item(3, Items.EXPERIENCE_BOTTLE));
         lots.add(book(3, me.moonscenty.alchemia.enchantment.ModEnchantments.HASTE));
         lots.add(item(3, Items.GOLDEN_APPLE));
         lots.add(potion(3, Potions.STRONG_REGENERATION));
         lots.add(potion(3, Potions.STRONG_HEALING));
-        lots.add(item(4, ModItems.ROBES.get("cloth_boots").get()));
-        lots.add(item(4, ModItems.ROBES.get("cloth_chest").get()));
-        lots.add(item(4, ModItems.ROBES.get("cloth_legs").get()));
+        for (CrystalType type : PRIMALS) {
+            lots.add(item(4, ModBlocks.CRYSTALS.get(type).get().asItem()));
+        }
+        lots.add(item(4, ModBlocks.MIXED_CRYSTAL.get().asItem()));
         lots.add(item(5, Items.ENCHANTED_GOLDEN_APPLE));
         lots.add(book(5, me.moonscenty.alchemia.enchantment.ModEnchantments.REPAIR));
+        lots.add(item(5, ModItems.FOCUS_POUCH.get()));
         lots.add(item(5, ModItems.FOCI.get("pech").get()));
         lots.add(item(5, ModItems.VIS_STONE.get()));
         return List.copyOf(lots);
@@ -134,27 +135,23 @@ public final class PechTrades {
         List<Lot> lots = new ArrayList<>();
         for (net.minecraft.world.item.DyeColor colour : net.minecraft.world.item.DyeColor.values()) {
             if (colour != net.minecraft.world.item.DyeColor.BLACK) {
-                lots.add(item(1, me.moonscenty.alchemia.registry.ModBlocks.TALLOW_CANDLES.get(colour).get().asItem()));
+                lots.add(item(1, ModBlocks.TALLOW_CANDLES.get(colour).get().asItem()));
             }
-        }
-        for (var arrow : ModItems.PRIMAL_ARROWS.values()) {
-            lots.add(new Lot(2, level -> new ItemStack(arrow.get(), 8)));
         }
         lots.add(item(2, Items.GHAST_TEAR));
         lots.add(potion(2, Potions.SWIFTNESS));
         lots.add(potion(2, Potions.STRENGTH));
         lots.add(book(2, Enchantments.POWER));
         lots.add(item(3, Items.EXPERIENCE_BOTTLE));
-        lots.add(item(3, Items.EXPERIENCE_BOTTLE));
         lots.add(item(3, ModItems.KNOWLEDGE_FRAGMENT.get()));
-        lots.add(item(4, ModItems.BONE_BOW.get()));
         lots.add(potion(3, Potions.LONG_INVISIBILITY));
         lots.add(potion(3, Potions.STRONG_REGENERATION));
         lots.add(item(3, Items.GOLDEN_APPLE));
         lots.add(item(5, Items.ENCHANTED_GOLDEN_APPLE));
+        lots.add(item(4, ModItems.METAL_ARMOUR.get("thaumium_boots").get()));
+        lots.add(item(5, ModItems.PROTECTION_RING.get()));
         lots.add(book(5, Enchantments.FLAME));
         lots.add(book(5, Enchantments.INFINITY));
-        lots.add(item(5, ModItems.PROTECTION_RING.get()));
         return List.copyOf(lots);
     }
 

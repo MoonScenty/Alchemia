@@ -54,6 +54,15 @@ public class AlchemiaClientSetup {
         ModBlocks.WARDED_GLASS.get().getStateDefinition().getPossibleStates().forEach(state -> event.getModels()
                 .computeIfPresent(BlockModelShaper.stateToModelLocation(state),
                         (location, ours) -> new WardedGlassModel(ours)));
+        String[] ancient = {"block/ancient_stone", "block/ancient_stone_2", "block/ancient_stone_3",
+            "block/ancient_stone_4"};
+        picked(event, ModBlocks.ANCIENT_STONE.block().get(), PickedFaceModel.scattered(0), ancient);
+        // original BlockCosmeticStairs asks with side + 100
+        picked(event, ModBlocks.ANCIENT_STONE.stairs().get(), PickedFaceModel.scattered(100), ancient);
+        picked(event, ModBlocks.ANCIENT_ROCK.get(), PickedFaceModel.tiled(), "block/ancient_rock_1",
+                "block/ancient_rock_2", "block/ancient_rock_3", "block/ancient_rock_4");
+        picked(event, ModBlocks.ELDRITCH_STONE.get(), PickedFaceModel.scattered(0), "block/eldritch_stone",
+                "block/eldritch_stone_2", "block/eldritch_stone_3", "block/eldritch_stone_4");
         Stream.of(ModBlocks.TUBE, ModBlocks.TUBE_VALVE, ModBlocks.TUBE_ONEWAY, ModBlocks.TUBE_RESTRICT,
                 ModBlocks.TUBE_FILTER, ModBlocks.TUBE_BUFFER).forEach(tube -> tube.get().getStateDefinition()
                 .getPossibleStates().forEach(state -> event.getModels().computeIfPresent(
@@ -142,6 +151,13 @@ public class AlchemiaClientSetup {
                 net.minecraft.client.renderer.RenderType.translucent());
     }
 
+    private static void picked(ModelEvent.ModifyBakingResult event, net.minecraft.world.level.block.Block block,
+            PickedFaceModel.Picker picker, String... pictures) {
+        block.getStateDefinition().getPossibleStates().forEach(state -> event.getModels().computeIfPresent(
+                BlockModelShaper.stateToModelLocation(state),
+                (location, ours) -> new PickedFaceModel(ours, picker, pictures)));
+    }
+
     @SubscribeEvent
     public static void registerItemColours(RegisterColorHandlersEvent.Item event) {
         ModBlocks.TALLOW_CANDLES.forEach((dye, candle) -> event.register((stack, tint) ->
@@ -168,6 +184,9 @@ public class AlchemiaClientSetup {
                 ModBlocks.VOID_JAR.get().asItem());
         ModBlocks.INFUSED_STONES.forEach((type, stone) -> event.register(
                 (stack, tint) -> tint == 0 ? FastColor.ARGB32.opaque(type.colour()) : PLAIN, stone.get().asItem()));
+        // original BlockMagicalLeaves.getRenderColor
+        event.register((stack, tint) -> FastColor.ARGB32.opaque(net.minecraft.world.level.FoliageColor.getDefaultColor()),
+                ModBlocks.GREATWOOD.leaves().get());
         ModItems.ROBES.values().forEach(robe -> event.register(
                 (stack, tint) -> tint == 0 ? FastColor.ARGB32.opaque(RobeItem.dyed(stack)) : PLAIN, robe.get()));
     }
@@ -223,6 +242,11 @@ public class AlchemiaClientSetup {
 
         ModBlocks.INFUSED_STONES.forEach((type, stone) -> event.register(
                 (state, level, pos, tint) -> tint == 0 ? type.colour() : -1, stone.get()));
+        // original BlockMagicalLeaves.colorMultiplier: the biome's foliage
+        event.register((state, level, pos, tint) -> level == null || pos == null
+                ? net.minecraft.world.level.FoliageColor.getDefaultColor()
+                : net.minecraft.client.renderer.BiomeColors.getAverageFoliageColor(level, pos),
+                ModBlocks.GREATWOOD.leaves().get());
     }
 
     @SubscribeEvent

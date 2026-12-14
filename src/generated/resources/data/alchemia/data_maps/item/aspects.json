@@ -269,6 +269,9 @@
       "alchemia:permutatio": 2,
       "alchemia:terra": 1
     },
+    "alchemia:copper_nugget": {
+      "alchemia:metallum": 1
+    },
     "alchemia:crimson_banner": {
       "alchemia:alienis": 1,
       "alchemia:arbor": 2,

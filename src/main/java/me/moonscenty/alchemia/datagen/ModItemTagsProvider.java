@@ -83,9 +83,10 @@ public class ModItemTagsProvider extends ItemTagsProvider {
         tag(Tags.Items.INGOTS).addTag(ModTags.Items.INGOTS_THAUMIUM)
                 .addTag(ModTags.Items.INGOTS_VOID);
         tag(ModTags.Items.NUGGETS_THAUMIUM).add(ModItems.THAUMIUM_NUGGET.get());
+        tag(ModTags.Items.NUGGETS_COPPER).add(ModItems.COPPER_NUGGET.get());
         tag(ModTags.Items.NUGGETS_VOID).add(ModItems.VOID_NUGGET.get());
         tag(ModTags.Items.NUGGETS_QUICKSILVER).add(ModItems.QUICKSILVER_DROP.get());
-        tag(Tags.Items.NUGGETS).addTag(ModTags.Items.NUGGETS_THAUMIUM).addTag(ModTags.Items.NUGGETS_QUICKSILVER)
+        tag(Tags.Items.NUGGETS).addTag(ModTags.Items.NUGGETS_THAUMIUM).addTag(ModTags.Items.NUGGETS_COPPER).addTag(ModTags.Items.NUGGETS_QUICKSILVER)
                 .addTag(ModTags.Items.NUGGETS_VOID);
         tag(ItemTags.BEACON_PAYMENT_ITEMS).add(ModItems.THAUMIUM_INGOT.get());
 

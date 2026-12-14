@@ -67,7 +67,8 @@ public class ModBlockStateProvider extends BlockStateProvider {
 
         ModBlocks.STONE_SETS.forEach(this::stoneSet);
         runedStone(ModBlocks.ARCANE_STONE.get(), "arcane_stone");
-        runedStone(ModBlocks.ELDRITCH_STONE.get(), "eldritch_stone");
+        // faces are picked per block in PickedFaceModel
+        simpleBlockWithItem(ModBlocks.ELDRITCH_STONE.get(), models().cubeAll("eldritch_stone", modLoc("block/eldritch_stone")));
         simpleBlockWithItem(ModBlocks.AMBER_BLOCK.get(), models().cubeBottomTop("amber_block",
                 modLoc("block/amber_block"), modLoc("block/amber_block_top"), modLoc("block/amber_block_top"))
                 .renderType("translucent"));
@@ -523,23 +524,13 @@ public class ModBlockStateProvider extends BlockStateProvider {
         }
     }
 
+    // original: es_1 everywhere; block and stairs faces are picked per block in PickedFaceModel
     private void ancientStone(StoneSet set) {
-        ResourceLocation tile = modLoc("block/ancient_tile");
-        ModelFile block = models().cube("ancient_stone", modLoc("block/ancient_stone"), tile,
-                modLoc("block/ancient_stone_4"), modLoc("block/ancient_stone_5"), modLoc("block/ancient_stone_2"),
-                modLoc("block/ancient_stone_3")).texture("particle", tile);
-        java.util.List<ConfiguredModel> turns = new java.util.ArrayList<>();
-        for (int x : new int[] {0, 90, 180, 270}) {
-            for (int y : new int[] {0, 90, 180, 270}) {
-                turns.add(ConfiguredModel.builder().modelFile(block).rotationX(x).rotationY(y).buildLast());
-            }
-        }
-        getVariantBuilder(set.block().get()).partialState().setModels(turns.toArray(ConfiguredModel[]::new));
-        simpleBlockItem(set.block().get(), block);
-        stairsBlock(set.stairs().get(), modLoc("block/ancient_stone_2"), modLoc("block/ancient_stone"), tile);
+        ResourceLocation stone = modLoc("block/ancient_stone");
+        simpleBlockWithItem(set.block().get(), models().cubeAll("ancient_stone", stone));
+        stairsBlock(set.stairs().get(), stone);
         simpleBlockItem(set.stairs().get(), models().getExistingFile(set.stairs().getId().withPrefix("block/")));
-        slabBlock(set.slab().get(), modLoc("block/ancient_stone"), modLoc("block/ancient_stone_2"),
-                modLoc("block/ancient_stone"), tile);
+        slabBlock(set.slab().get(), stone, stone);
         simpleBlockItem(set.slab().get(), models().getExistingFile(set.slab().getId().withPrefix("block/")));
     }
 
@@ -558,14 +549,11 @@ public class ModBlockStateProvider extends BlockStateProvider {
                     .getBuilder(unseen.getId().getPath()).texture("particle", modLoc("block/eldritch_stone"))));
         }
         simpleBlock(ModBlocks.CRAB_SPAWNER.get(), models().cubeAll("crab_spawner", modLoc("block/crusted_stone")));
-        java.util.List<ConfiguredModel> rock = new java.util.ArrayList<>();
-        for (int i = 1; i <= 4; i++) {
-            rock.add(ConfiguredModel.builder().modelFile(models().cubeAll("ancient_rock_" + i,
-                    modLoc("block/ancient_rock_" + i))).buildLast());
-        }
-        getVariantBuilder(ModBlocks.ANCIENT_ROCK.get()).partialState().setModels(rock.toArray(ConfiguredModel[]::new));
-        simpleBlockItem(ModBlocks.ANCIENT_ROCK.get(), models().getExistingFile(modLoc("block/ancient_rock_1")));
-        simpleBlockWithItem(ModBlocks.ANCIENT_TILE);
+        // faces are picked per block in PickedFaceModel
+        simpleBlockWithItem(ModBlocks.ANCIENT_ROCK.get(), models().cubeAll("ancient_rock", modLoc("block/ancient_rock_1")));
+        // original BlockCosmeticSolid meta 15: es_1 above and below, es_p round the sides
+        simpleBlockWithItem(ModBlocks.ANCIENT_TILE.get(), models().cubeColumn("ancient_tile",
+                modLoc("block/ancient_tile"), modLoc("block/ancient_stone")));
         simpleBlockWithItem(ModBlocks.GLYPHED_STONE);
         simpleBlockWithItem(ModBlocks.ANCIENT_DOORWAY);
         simpleBlockWithItem(ModBlocks.CRUSTED_STONE);

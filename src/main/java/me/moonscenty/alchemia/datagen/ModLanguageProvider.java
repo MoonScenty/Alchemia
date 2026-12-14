@@ -284,6 +284,7 @@ public abstract class ModLanguageProvider extends LanguageProvider {
         addBlock(ModBlocks.THAUMIUM_BLOCK, pick("Block of Thaumium", "타우미움 블록"));
         addItem(ModItems.THAUMIUM_INGOT, pick("Thaumium Ingot", "타우미움 주괴"));
         addItem(ModItems.THAUMIUM_NUGGET, pick("Thaumium Nugget", "타우미움 조각"));
+        addItem(ModItems.COPPER_NUGGET, pick("Copper Nugget", "구리 조각"));
         addItem(ModItems.QUICKSILVER_DROP, pick("Quicksilver Drop", "수은 방울"));
         addItem(ModItems.SALIS_MUNDUS, pick("Salis Mundus", "살리스 문두스"));
         addItem(ModItems.ALUMENTUM, pick("Alumentum", "알루멘툼"));
@@ -427,7 +428,7 @@ public abstract class ModLanguageProvider extends LanguageProvider {
         addBlock(ModBlocks.ANCIENT_STONE.slab(), pick("Ancient Stone Slab", "고대 돌 반 블록"));
         addBlock(ModBlocks.ELDRITCH_STONE, pick("Eldritch Stone", "엘드리치 돌"));
         addBlock(ModBlocks.ANCIENT_ROCK, pick("Ancient Rock", "고대 암석"));
-        addBlock(ModBlocks.ANCIENT_TILE, pick("Ancient Stone Tile", "고대 돌 타일"));
+        addBlock(ModBlocks.ANCIENT_TILE, pick("Ancient Stone Pedestal", "고대 돌 받침대"));
         addBlock(ModBlocks.GLYPHED_STONE, pick("Glyphed Stone", "문자 새긴 돌"));
         addBlock(ModBlocks.ANCIENT_DOORWAY, pick("Ancient Doorway", "고대 문간"));
         addBlock(ModBlocks.CRUSTED_STONE, pick("Crusted Stone", "딱지 앉은 돌"));
@@ -535,6 +536,7 @@ public abstract class ModLanguageProvider extends LanguageProvider {
         add("item.alchemia.sceptre.named", pick("%s Capped %s Sceptre", "%s 씌운 %s 셉터"));
         add("item.alchemia.wand.vis", pick("%s %s / %s", "%s %s / %s"));
         add("item.alchemia.wand.discount", pick("Spends %s%% more", "%s%% 더 씀"));
+        add("item.alchemia.wand.discount_for", pick("%s: spends %s%% more", "%s: %s%% 더 씀"));
         add("item.alchemia.wand.focus", pick("Focus: %s", "포커스: %s"));
         add("item.alchemia.wand.focus_fitted", pick("Fitted %s", "%s 끼움"));
         add("item.alchemia.wand.focus_removed", pick("Took off %s", "%s 뺌"));
@@ -560,6 +562,7 @@ public abstract class ModLanguageProvider extends LanguageProvider {
                     pick(staff[1] + " Staff Core", staff[2] + " 지팡이 심"));
         }
         addWandCap("iron", "Iron", "철");
+        addWandCap("copper", "Copper", "구리");
         addWandCap("gold", "Gold", "금");
         addWandCap("thaumium", "Thaumium", "타우미움");
         addWandCap("void", "Void", "공허");
@@ -776,6 +779,9 @@ public abstract class ModLanguageProvider extends LanguageProvider {
                 {"bottle_taint", "Bottled Taint", "병에 든 오염",
                  "Why would you want this? Cleaning taint is one thing, but spreading it? A phial of flux steeped in more flux and water concentrates the essence of taint into a bottle that need only be thrown. Where it breaks, everything living nearby is poisoned by the taint, and the ground about it goes over to tainted land with flux goo lying in it. Why you would want to do this is up to you.",
                  "이걸 왜 원하겠는가? 오염을 치우는 것과 퍼뜨리는 것은 다른 일이다. 플럭스 약병을 플럭스와 물에 더 우려내면 오염의 정수가 병 하나에 모이고, 던지기만 하면 된다. 깨진 자리 가까이의 산 것은 모두 오염에 중독되고, 그 주변 땅은 오염된 땅으로 바뀌며 플럭스 끈적이가 고인다. 왜 그러고 싶은지는 당신이 정할 일이다."},
+                {"cap_copper", "Copper Caps", "구리 캡",
+                 "Copper wastes vis as freely as iron does, a tenth of every working, except where the working is order or entropy. Those two it carries as cleanly as gold.",
+                 "구리는 철만큼 비스를 흘려 일할 때마다 열에 하나를 잃는다. 다만 질서와 엔트로피만은 금처럼 깔끔하게 옮긴다."},
                 {"cap_gold", "Gold Caps", "금 캡",
                  "Iron grips vis badly and lets a tenth of every working slip. Gold does not. It is softer and dearer and worth both, for the first cap that does not charge for the privilege.",
                  "철은 비스를 어설프게 붙들어 일할 때마다 열에 하나를 흘린다. 금은 그러지 않는다. 무르고 비싸지만 둘 다 값한다. 값을 더 받지 않는 첫 캡이다."},
@@ -1133,6 +1139,9 @@ public abstract class ModLanguageProvider extends LanguageProvider {
                 {"thaumonomicon", "Thaumonomicon", "타우모노미콘",
                  "Strike a bookshelf with a wand and it gives up this book. It keeps everything you have learned and shows where there is more to find.",
                  "책장을 완드로 치면 이 책이 나온다. 배운 것을 모두 담아 두고, 더 알아낼 것이 어디 있는지 보여 준다."},
+                {"trans_copper", "Copper Transmutation", "구리 변환",
+                 "Copper nuggets multiply too, steeped in metal with a touch of exchange.",
+                 "구리 조각도 금속에 교환을 조금 섞어 담그면 불어난다."},
                 {"trans_gold", "Gold Transmutation", "금 변환",
                  "Gold nuggets can be multiplied as iron ones are, steeped in metal and a little greed.",
                  "금 조각도 철 조각처럼 금속과 탐욕을 조금 넣어 불릴 수 있다."},
@@ -1199,6 +1208,7 @@ public abstract class ModLanguageProvider extends LanguageProvider {
                 {"bone_bow", "Quick and quiet", "빠르고 조용하게"},
                 {"boots_traveller", "Fleet of foot", "가벼운 발걸음"},
                 {"bottle_taint", "Corruption, stoppered", "마개 막은 부패"},
+                {"cap_copper", "Better than iron, sometimes", "가끔은 철보다 낫다"},
                 {"cap_gold", "Caps of gold", "금 캡"},
                 {"cap_thaumium", "Caps of magic metal", "마법 금속 캡"},
                 {"cap_void", "Power from beyond", "저 너머의 힘"},
@@ -1318,6 +1328,7 @@ public abstract class ModLanguageProvider extends LanguageProvider {
                 {"thaumium", "Where metal meets magic", "금속과 마법이 만나는 곳"},
                 {"thaumometer", "Measuring magic", "마법을 재는 일"},
                 {"thaumonomicon", "A record of all you know", "아는 모든 것의 기록"},
+                {"trans_copper", "More copper", "더 많은 구리"},
                 {"trans_gold", "More gold", "더 많은 금"},
                 {"trans_iron", "One metal into another", "금속을 다른 금속으로"},
                 {"tube_filter", "Sending it the right way", "제 길로 보내기"},

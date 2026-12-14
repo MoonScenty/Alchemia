@@ -145,7 +145,7 @@ public class WandItem extends Item implements VisHolder {
     }
 
     private static float rate(ItemStack stack, Player player, Spending why, Holder<Aspect> aspect) {
-        float rate = VisDiscount.rate(cap(stack).discount(), player, aspect);
+        float rate = VisDiscount.rate(cap(stack).discount(aspect), player, aspect);
         if (isSceptre(stack)) {
             rate -= THRIFT;
         }
@@ -468,6 +468,16 @@ public class WandItem extends Item implements VisHolder {
             lines.add(Component.translatable("item.alchemia.wand.discount",
                             Math.round((cap(stack).discount() - 1.0F) * 100))
                     .withStyle(cap(stack).discount() < 1.0F ? ChatFormatting.GREEN : ChatFormatting.RED));
+        }
+        WandCap cap = cap(stack);
+        if (!cap.special().isEmpty() && cap.specialDiscount() != cap.discount()) {
+            Component named = cap.special().stream()
+                    .map(key -> ModAspects.REGISTRY.getHolder(key).map(aspect -> aspect.value().displayName())
+                            .orElse(Component.literal(key.location().getPath())))
+                    .reduce((a, b) -> a.copy().append(", ").append(b)).orElse(Component.empty());
+            lines.add(Component.translatable("item.alchemia.wand.discount_for", named,
+                            Math.round((cap.specialDiscount() - 1.0F) * 100))
+                    .withStyle(cap.specialDiscount() < 1.0F ? ChatFormatting.GREEN : ChatFormatting.GRAY));
         }
     }
 

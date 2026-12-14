@@ -63,6 +63,10 @@ public class ModWandParts {
 
     public static final DeferredHolder<WandCap, WandCap> IRON =
             CAP_ENTRIES.register("iron", () -> new WandCap(1.1F, 1));
+    // original: Order and Entropy at full price
+    public static final DeferredHolder<WandCap, WandCap> COPPER =
+            CAP_ENTRIES.register("copper", () -> new WandCap(1.1F, 2,
+                    java.util.List.of(ModAspects.ORDER.getKey(), ModAspects.ENTROPY.getKey()), 1.0F));
     public static final DeferredHolder<WandCap, WandCap> GOLD =
             CAP_ENTRIES.register("gold", () -> new WandCap(1.0F, 3));
     public static final DeferredHolder<WandCap, WandCap> THAUMIUM =

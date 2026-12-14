@@ -1,0 +1,15 @@
+{
+  "type": "alchemia:crucible",
+  "aspects": {
+    "alchemia:metallum": 2,
+    "alchemia:permutatio": 1
+  },
+  "catalyst": {
+    "tag": "c:nuggets/copper"
+  },
+  "research": "alchemia:trans_copper",
+  "result": {
+    "count": 3,
+    "id": "alchemia:copper_nugget"
+  }
+}

@@ -9,9 +9,8 @@ import me.moonscenty.alchemia.wand.FocusUpgrade;
 
 public final class LegacyAssets {
     // ColorizerFoliage.getFoliageColorBasic()
-    private static final int FOLIAGE = 0x48B518;
     // BlockMagicalLeaves.colorMultiplier
-    private static final int SILVERWOOD = 0x889AAA;
+    private static final int SILVERWOOD = 0x8899AA;
     // BlockCustomOreItem.colors
     private static final int AIR_SHARD = 0xFFFF7E;
     private static final int FIRE_SHARD = 0xFF3C01;
@@ -275,7 +274,7 @@ public final class LegacyAssets {
 
     // ours: plain is the loose part, _mat the picture laid on the wand
     private static void wands(List<LegacyAsset> all) {
-        String[][] caps = {{"iron", "iron"}, {"gold", "gold"}, {"thaumium", "thaumium"},
+        String[][] caps = {{"iron", "iron"}, {"copper", "copper"}, {"gold", "gold"}, {"thaumium", "thaumium"},
                 {"void", "void"}};
         for (String[] cap : caps) {
             all.add(wandPart("cap_" + cap[0], "items/wand_cap_" + cap[1]));
@@ -410,10 +409,9 @@ public final class LegacyAssets {
         all.add(item("loot_bag_uncommon", "lootbagunc"));
         all.add(item("loot_bag_rare", "lootbagrare"));
 
-        String[] ancientStones = {"es_1", "es_2", "es_3", "es_4", "es_1"};
-        all.add(block("ancient_stone", ancientStones[0]));
-        for (int i = 2; i <= 5; i++) {
-            all.add(block("ancient_stone_" + i, ancientStones[i - 1]));
+        all.add(block("ancient_stone", "es_1"));
+        for (int i = 2; i <= 4; i++) {
+            all.add(block("ancient_stone_" + i, "es_" + i));
         }
         all.add(block("ancient_tile", "es_p"));
         all.add(LegacyAsset.of("textures/block/legacy/ancient_tile.png").four("textures/blocks/es_p.png"));
@@ -423,6 +421,8 @@ public final class LegacyAssets {
         all.add(block("eldritch_stone", "es_5"));
         all.add(block("eldritch_stone_2", "es_6"));
         all.add(block("eldritch_stone_3", "es_7"));
+        all.add(block("eldritch_stone_4", "es_8"));
+        all.add(block("eldritch_lock", "deco_2"));
         all.add(block("glyphed_stone", "es_i_2"));
         all.add(block("ancient_doorway", "deco_3"));
         all.add(block("crusted_stone", "crust"));
@@ -738,13 +738,14 @@ public final class LegacyAssets {
         all.add(block("advanced_alchemical_construct", "alchemyblockadv"));
         all.add(item("thaumium_ingot", "thaumiumingot"));
         all.add(item("thaumium_nugget", "nuggetthaumium"));
+        all.add(item("copper_nugget", "nuggetcopper"));
         all.add(item("salis_mundus", "dust"));
 
         all.add(block("greatwood_log", "greatwoodside"));
         all.add(block("greatwood_log_top", "greatwoodtop"));
         all.add(block("greatwood_planks", "planks_greatwood"));
         all.add(block("greatwood_sapling", "greatwoodsapling"));
-        all.add(block("greatwood_leaves", "greatwoodleaves").tinted(FOLIAGE));
+        all.add(block("greatwood_leaves", "greatwoodleaves"));
         all.add(block("silverwood_log", "silverwoodside"));
         all.add(block("silverwood_log_top", "silverwoodtop"));
         all.add(block("silverwood_knot", "silverwoodknotside"));

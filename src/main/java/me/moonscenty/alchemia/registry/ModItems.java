@@ -309,6 +309,7 @@ public class ModItems {
 
     public static final DeferredItem<Item> THAUMIUM_INGOT = ITEMS.registerSimpleItem("thaumium_ingot");
     public static final DeferredItem<Item> THAUMIUM_NUGGET = ITEMS.registerSimpleItem("thaumium_nugget");
+    public static final DeferredItem<Item> COPPER_NUGGET = ITEMS.registerSimpleItem("copper_nugget");
     public static final DeferredItem<Item> QUICKSILVER_DROP = ITEMS.registerSimpleItem("quicksilver_drop");
     public static final DeferredItem<Item> SALIS_MUNDUS = ITEMS.registerSimpleItem("salis_mundus");
     public static final DeferredItem<me.moonscenty.alchemia.item.SanitySoapItem> SANITY_SOAP = ITEMS.register(
@@ -472,7 +473,7 @@ public class ModItems {
 
     private static Map<String, DeferredItem<Item>> registerWandCaps() {
         Map<String, DeferredItem<Item>> caps = new java.util.LinkedHashMap<>();
-        for (String metal : new String[] {"iron", "gold", "thaumium", "void"}) {
+        for (String metal : new String[] {"iron", "copper", "gold", "thaumium", "void"}) {
             caps.put(metal, ITEMS.registerSimpleItem("wand_cap_" + metal));
         }
         return caps;

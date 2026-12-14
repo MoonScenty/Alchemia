@@ -88,6 +88,7 @@ public class ModItemModelProvider extends ItemModelProvider {
 
         basicItem(ModItems.THAUMIUM_INGOT.get());
         basicItem(ModItems.THAUMIUM_NUGGET.get());
+        basicItem(ModItems.COPPER_NUGGET.get());
         basicItem(ModItems.QUICKSILVER_DROP.get());
         basicItem(ModItems.ZOMBIE_BRAIN.get());
         ModItems.CRIMSON.values().forEach(piece -> basicItem(piece.get()));

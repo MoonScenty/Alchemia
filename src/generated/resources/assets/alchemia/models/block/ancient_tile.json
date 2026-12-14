@@ -1,6 +1,7 @@
 {
-  "parent": "minecraft:block/cube_all",
+  "parent": "minecraft:block/cube_column",
   "textures": {
-    "all": "alchemia:block/ancient_tile"
+    "end": "alchemia:block/ancient_stone",
+    "side": "alchemia:block/ancient_tile"
   }
 }

@@ -82,6 +82,7 @@ public class ModTags {
         public static final TagKey<Item> STORAGE_BLOCKS_THAUMIUM = common("storage_blocks/thaumium");
         public static final TagKey<Item> INGOTS_THAUMIUM = common("ingots/thaumium");
         public static final TagKey<Item> NUGGETS_THAUMIUM = common("nuggets/thaumium");
+        public static final TagKey<Item> NUGGETS_COPPER = common("nuggets/copper");
         public static final TagKey<Item> NUGGETS_QUICKSILVER = common("nuggets/quicksilver");
         public static final TagKey<Item> INGOTS_VOID = common("ingots/void");
         public static final TagKey<Item> NUGGETS_VOID = common("nuggets/void");

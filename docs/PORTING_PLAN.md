@@ -1134,7 +1134,7 @@ python tools/remap_tiny.py legacymappings/mappings tc4/decompiled/thaumcraft tc4
     - **금속 변환**(금속 공학 다음): 철·금 조각 → 셋.
     - **결정 농사**(기초, 주입 다음): 원시·플럭스 조각마다 주입(씨앗·살리스 문두스, 그 상 8·결정 8·속박 4, 플럭스만 불안정 4)으로 심을 수 있는 결정.
     - 에테르 꽃의 부모를 원본대로 '연금 제조'로 옮겼다.
-    - **원본과 다른 점**: 원본은 주석·은·납이 있는 모드팩에서만 그 덩어리·조각 레시피를 넣었는데, 이 판에는 그 금속이 없다. 구리 조각은 바닐라에 없어 금속 변환에서 빠졌다. 원본은 연구가 보조(secondary)였다(숨김은 숨겨진 연구와 함께 원본대로 됐다). 결정을 완드로 눌러 조각 하나를 따는 것(결정 농사 글)은 아직 없다.
+    - **원본과 다른 점**: 원본은 주석·은·납이 있는 모드팩에서만 그 덩어리·조각 레시피를 넣었는데, 이 판에는 그 금속이 없다. ~~구리 조각은 바닐라에 없어 금속 변환에서 빠졌다~~ → 2026-12-14 Copper Nugget을 넣어 원본대로 됐다. 원본은 연구가 보조(secondary)였다(숨김은 숨겨진 연구와 함께 원본대로 됐다). 결정을 완드로 눌러 조각 하나를 따는 것(결정 농사 글)은 아직 없다.
   - [x] **숨겨진 연구와 단서** (2026-10-20). 원본 `ResearchItem.setHidden`·`GuiResearchBrowser.isVisible/canUnlockResearch`·`ScanningManager`의 `!` 키·`WarpEvents`의 `@BATHSALTS`를 읽어 옮겼다.
     - 연구에 **단서**(`clues`)를 붙인다. 상의 이름이면 그 상을 알 때, `clue/...`면 그 단서를 찾았을 때 채워진다. 단서는 부모 연구처럼 연구를 시작하는 조건이 된다.
     - **숨겨진 연구**는 부모 연구와 단서가 모두 갖춰질 때까지 책에 없다. 부모도 단서도 없는 것(진홍 교단·엘드리치 깨달음·계시·바깥 땅 들어가기)은 전처럼 사건으로만 얻는다.
@@ -1427,7 +1427,7 @@ python tools/remap_tiny.py legacymappings/mappings tc4/decompiled/thaumcraft tc4
   - [x] TC5 오염: Taint Cloud와 플럭스 비, Flux Lightning, Degraded Taint Dust·Swollen Taint·Taint Geyser·Taintwood Log·Tainted Rock·Ambient Grass, Flux Crystal·Flux Shard, Tainted Rabbit. 굶은 Taint Soil은 TC4대로 흙, Taint Crust는 Flux Goo가 된다.
   - [x] 그 밖의 TC5 것: Fancy Amulet/Belt/Ring, Verdant Heart Band, 포커스 Builder·Grappler·Vis Shard와 그 발사체·업그레이드(Persistent, Sticky), Morphic Resonator, Mutton/Rabbit Nugget, Lesser Crimson Portal(월드 생성·뒤틀림 사건·Outer Lands 방), 결정 재배(Crystal Farmer).
   - 남긴 것 중 TC5 재료를 쓰던 레시피는 TC4 재료로 바꿨다: Focal Manipulator, Levitator, Arcane Ear, Spa, Essentia Smelter, Arcane Bore와 받침, Centrifuge, Crystallizer, Alembic, Void Robes, Fortress Ring, Thaumostatic Harness, Sanity Checker, Goggles, Arcane Pedestal, Mnemonic Matrix(Zombie Brain). Mundane Amulet/Ring/Belt는 TC4 재료(금)로 둔다. ~~상 비용은 아직 TC5 값이다.~~ → 아래 "레시피 상 비용을 TC4로".
-  - 걷어내며 빈 TC4 자리(2단계에서 채운다): Focus of Warding, 구리·은 완드 마개, Shard 여섯으로 Crystal Cluster 만드는 레시피(연구 ORE), ~~Advanced Alchemical Furnace(연구 ADVALCHEMYFURNACE — 그때까지 Advanced Alchemical Construct는 레시피가 없다)~~ → 2026-12-13 넣음, Node in a Jar(연구 NODEPRESERVE — 그때까지 Node Stabilizer는 부모가 없다), ~~뒤틀림 사건 81~84의 연구 주기~~ → 2026-12-13 넣음, Outer Lands 미로(지금은 TC5식 방 배치에서 TC5 것만 뺐다).
+  - 걷어내며 빈 TC4 자리(2단계에서 채운다): Focus of Warding, ~~구리~~(2026-12-14 넣음)·은 완드 마개, ~~Shard 여섯으로 Crystal Cluster 만드는 레시피(연구 ORE)~~ → 2026-12-13 넣음, ~~Advanced Alchemical Furnace(연구 ADVALCHEMYFURNACE — 그때까지 Advanced Alchemical Construct는 레시피가 없다)~~ → 2026-12-13 넣음, Node in a Jar(연구 NODEPRESERVE — 그때까지 Node Stabilizer는 부모가 없다), ~~뒤틀림 사건 81~84의 연구 주기~~ → 2026-12-13 넣음, Outer Lands 미로(지금은 TC5식 방 배치에서 TC5 것만 뺐다).
   - ~~TC4에 있지만 TC5 방식으로 짜여 있어 지우지 않고 TC4 방식으로 바꿀 체계(2단계): 청크 오라의 비스·플럭스.~~ → "청크 오라 걷어내기"로 지웠다.
   - 원본 둘 다에 없는 1.21용 적응은 그대로 두고 따로 정한다: 심층암 광석, Raw Cinnabar, Node Placer.
 - [x] **상 목록을 TC4로** (2026-12-13)
@@ -1460,7 +1460,7 @@ python tools/remap_tiny.py legacymappings/mappings tc4/decompiled/thaumcraft tc4
   - 찾기는 TC4 `createClue`대로다: 스캔할 때 아이템·블록·엔티티·상 조건이 맞는 숨은 연구 가운데 하나를 골라 "찾음"으로 표시한다. 뒤틀림(목욕 소금), Primal Charm(원시 포커스)도 같은 표시를 준다. TC5식 단서 묶음(Clues 상수)과 TC5 받침대의 추가 게이트는 지웠다.
   - 연구 그림은 TC4처럼 `r_*` 그림을 쓰는 항목이 있다(`research_icon/<id>`, TC4 jar에서 읽음).
   - 연금 복제·제조·엔트로피 처리 레시피를 TC4 Alt 레시피로 바꿨다(화약·슬라임·점토·발광석·먹물 / 거미줄·이끼 낀 조약돌·얼음 / 금 간 석재 벽돌·뼛가루). TC4에 없는 것은 지웠다.
-  - 빠진 항목(기능이 아직 없음): ~~`focus_warding`~~, `cap_copper`, `cap_silver`, ~~`wand_ped_foc`~~, ~~`node_stabilizer_adv`~~, ~~`grate`~~, ~~`flux_scrub`~~, ~~`warded_arcana`~~, `pure_tin/silver/lead`, `trans_copper/tin/silver/lead`, ~~`node_jar`~~, ~~`deconstructor`~~·~~`research_dupe`~~(연구 방식과 함께 넣었다), `prim_node`, `adv_alchemy_furnace`, `essentia_reservoir`, 골렘학의 나머지. 가상 항목 `cap_iron`·`rod_wood`는 처음부터 쓰므로 두지 않는다.
+  - 빠진 항목(기능이 아직 없음): ~~`focus_warding`~~, ~~`cap_copper`~~, `cap_silver`, ~~`wand_ped_foc`~~, ~~`node_stabilizer_adv`~~, ~~`grate`~~, ~~`flux_scrub`~~, ~~`warded_arcana`~~, `pure_tin/silver/lead`, ~~`trans_copper`~~·`trans_tin/silver/lead`, ~~`node_jar`~~, ~~`deconstructor`~~·~~`research_dupe`~~(연구 방식과 함께 넣었다), `prim_node`, `adv_alchemy_furnace`, `essentia_reservoir`, 골렘학의 나머지. 가상 항목 `cap_iron`·`rod_wood`는 처음부터 쓰므로 두지 않는다.
   - 없는 부모를 뺀 곳: 없음(`focal_manipulation`의 `VISPOWER`는 비스 망과 함께 되돌렸다).
   - ~~아직 TC5인 연구 방식~~ → 아래 "연구 방식을 TC4로"와 "연구 쪽 마무리".
 - [x] **비스 망을 TC4로** (2026-12-13)
@@ -1534,7 +1534,7 @@ python tools/remap_tiny.py legacymappings/mappings tc4/decompiled/thaumcraft tc4
   - Advanced Alchemical Furnace(`adv_alchemy_furnace`, 엘드리치 −2,6): Advanced Alchemical Construct 레시피(비전, 공허 주괴 넷·구조체 넷·Primordial Pearl, Aqua 10·Ordo 30·Terra 10, 넷). TC4 연구 글은 진주가 남는다고 하지만 코드는 소모하므로 소모한다. 가운데 Essentia Smelter, 아래층 둘레 고급 구조체 여덟, 위층 모서리 가운데 구조체·꼭짓점 Arcane Alembic을 놓고 어느 구조체든 지팡이로 치면(Ignis·Aqua·Ordo 50) 화로가 된다. 비스 망에서 5틱마다 Ignis·Perditio·Aqua를 50(센티비스)씩 끌어 열(매번 1 식음)과 두 힘을 500까지 채운다. 위로 떨어진 아이템은 크기 ×2 열과 크기만큼의 두 힘을 내고 녹으며, 다음까지 5+(1−열/500)×100틱 쉰다. 최대 500. 에센시아는 아래층 변 가운데 넷(노즐)에서 바깥쪽으로 관이 뽑는다. 한 칸을 부수면 나머지가 원래 블록으로 돌아가고 부순 칸은 원래 아이템이 된다. 노즐 비교기는 TC4의 연산 순서대로 무엇이 있으면 1. 그림은 `adv_alch_furnace.obj`·`alch_furnace(_on)`·`alch_furnace_tank(_on)`, 거품은 TC4 `FXSlimyBubble`을 옮겼다.
 - [x] **작은 정리 둘** (2026-12-13)
   - 뒤틀림 사건의 연구 점수(TC4 `WarpEvents.grantResearch`): 굴림 1~4는 1점, 81~84는 1~뒤틀림/10점, 한 점마다 무작위 원초 상. 엘드리치 소·대 연구가 열릴 때도 1~10점·1~20점을 준다. 5~8과 85~88은 아무 일도 없다. 1~8에 남아 있던 TC5식 소리(크리퍼·폭발)는 지웠다.
-  - 연구 상 값 대조: 우리 연구 전부의 상·복잡도·뒤틀림을 TC4 `ConfigResearch`와 맞춰 보니 이미 같았다. 없는 것은 Copper·Silver Cap, 순수·변환 금속, 골렘 연구뿐이다.
+  - 연구 상 값 대조: 우리 연구 전부의 상·복잡도·뒤틀림을 TC4 `ConfigResearch`와 맞춰 보니 이미 같았다. 없는 것은 Copper·Silver Cap, 순수·변환 금속, 골렘 연구뿐이다(Copper Cap과 구리 변환은 2026-12-14에 넣었다).
   - ~~Crystal Cluster 레시피는 넣지 않았다.~~ → 바로 아래 "결정 체계를 TC4로"에서 체계째 옮겼다.
 - [x] **결정 체계를 TC4로** (2026-12-13). TC4 `BlockCustomOre`·`BlockCustomOreRenderer`·`BlockCrystal`·`BlockCrystalItem`·`BlockCrystalRenderer`·`TileCrystal`·`TileCrystalRenderer`·`ModelCrystal`·`TileEldritchCrystalRenderer`·`FXSpark`·`FXSparkle`·`ThaumcraftWorldGenerator`(광석)·`GenCommon`·`GenNestRoom`·`TileResearchTable.recalculateBonus`·`ConfigRecipes`(Clusters, VisAmulet)·`ConfigAspects`를 읽어 옮겼다.
   - **Infused Stone 광석 여섯**(`<상>_infused_stone`): 돌 그림 위에 상 색으로 물든 광석 그림을 덧그리고, 덧그림은 빛 10 아래로 어두워지지 않는다. 캐면 그 상의 조각 1~(2+행운)개와 경험치 0~3, 섬세한 손길이면 블록. 아무 곡괭이나 된다. 경도 1.5·폭발 저항 3. 때리면 상 색 반짝이(`FXSparkle` 색 종류)가 튄다. 상 값은 땅 1 + 그 상 3 + 결정 2.
@@ -1546,14 +1546,24 @@ python tools/remap_tiny.py legacymappings/mappings tc4/decompiled/thaumcraft tc4
   - Vis Amulet 주입 재료를 원본대로 Primal Charm 둘 + Mixed Crystal Cluster 넷으로 되돌렸다(그동안 조각 넷으로 대신하고 있었다).
   - 미로 장식(`GenCommon`): 장식 칸의 2/3은 **Glowing Crusted Stone**(그동안 Eldritch Stone이었다)이고 그중 1/12은 빈 옆면에 Strange Crystals를 붙인다. 1/3·7/8은 Glyphed Stone. 나머지는 원본의 룬 돌 함정(`TileEldritchTrap`)인데 아직 없어서 벽을 그대로 둔다(그동안 색 결정을 놓았다). 둥지 방 천장은 반은 딱지, 나머지의 반은 빈자리면 Strange Crystals가 매달린다.
   - 지운 것: TC5식 결정 성장 단계(`AGE`)·물 잠김·`CrystalClustersFeature`·`crystal_growable` 태그·`LegacyCrystalModel`. 기존 월드에 생겨 있던 결정은 블록 엔티티가 없어 보이지 않을 수 있다(부수면 조각 여섯).
-  - 남은 것: Pech 마법사 거래 목록이 아직 TC5다(TC4는 4단계에 결정 덩이 일곱, 5단계에 Focus Pouch·Vis Amulet).
+  - ~~남은 것: Pech 마법사 거래 목록이 아직 TC5다.~~ → 바로 아래 "작은 TC4 맞춤"에서 고쳤다.
+- [x] **작은 TC4 맞춤** (2026-12-14). TC4 `EntityPech`·`ContainerPech`·`BlockCosmeticSolid`·`BlockCosmeticStairs`·`BlockCosmeticStoneSlab`·`BlockEldritch`·`BlockEldritchRenderer`·`TileEldritchLockRenderer`·`BlockMagicalLeaves`·`WandCap`·`ItemWandCasting.getConsumptionModifier`·`ConfigItems`·`ConfigRecipes`·`ConfigResearch`·`Config`(구리 조각)를 읽어 옮겼다.
+  - **Pech 거래 목록**: 세 Pech 모두 `tradeInventory` 그대로다. 마법사는 4단계에 Crystal Cluster 여섯과 Mixed Crystal Cluster, 5단계에 Focus Pouch·Pech Focus·Vis Stone을 판다(그동안 천 로브). 상인은 Thaumium Pickaxe만(도끼·괭이 없음), Silverwood 묘목은 두 몫. 추적자는 4단계에 Thaumium Boots(그동안 Bone Bow), Primal Arrow는 팔지 않는다. 경험치 병은 한 몫씩. Mana Bean 몫은 Mana Pod가 없어 아직 뺐다.
+  - **Ancient Stone**: 면마다 `es_1~es_4` 가운데 하나를 원본 식(좌표 문자열 해시로 씨앗, `nextInt(12345 + 면) % 4`)으로 고른다. 계단은 원본처럼 면+100으로, 반 블록과 아이템은 `es_1`만. 그동안 한 면에 받침대 그림(`es_p`)이 섞여 있었다.
+  - **Ancient Rock**: 원본대로 좌표의 홀짝으로 `er_1~er_4`를 2×2로 깐다. **Eldritch Stone**(`es_5~es_8`)도 Ancient Stone과 같은 식으로 넷 중 하나를 고른다. 아랫면은 원본처럼 +z 쪽으로 그림을 놓는다. 위치를 읽는 일은 `PickedFaceModel`이 한다.
+  - **Ancient Stone Pedestal**(`ancient_tile`, 그동안 이름이 Ancient Stone Tile): 원본 meta 15대로 위아래 `es_1`, 옆 `es_p`.
+  - **Eldritch Lock**: 블록을 원본처럼 내다보는 면 `deco_2`, 나머지 `deco_3`으로 그린다. 그동안 렌더러가 가져오지 않은 그림(`entity/eldritch_lock.png`)으로 상자를 그리고 있었다. 팔·서판·별은 그대로.
+  - **잎 색**: Greatwood 잎은 바이옴 잎 색(아이템은 기본 잎 색), Silverwood 잎은 원본 `0x8899AA`(그동안 `0x889AAA`).
+  - **Copper Wand Cap**: 비용 1.1배, 질서·엔트로피만 1.0배, 만드는 값 2. 연구 `cap_copper`(마법학 2,0, 기초 마법학 다음, 금속·교환·도구 3), 아케인 작업대에서 Copper Nugget `NNN/N N`, 질서·불·공기 2. 완드 설명에 따로 값을 받는 상을 적는다.
+  - **Copper Nugget**: 원본 `itemNugget` 1. 구리 주괴 하나 ↔ 조각 아홉. 구리 변환 `trans_copper`(연금술 2,5, 금속 변환 다음, 숨김·보조): 구리 조각 + 금속 2·교환 1 → 셋.
+  - 함께 본 것: Eldritch Ring 바닥은 원본이 흑요석 1/4·Obsidian Tile 3/4이고 Obsidian Tile이 이 판에 없다. 지금은 TC5식으로 흑요석과 Eldritch Stone을 섞는다.
 - [ ] **2단계: 빈 것 채우기**
   - TC5 JSON 블록 모양을 쓰던 블록(Research Table, Arcane Workbench, Crucible, 받침대, 양초, 램프, Arcane Ear, Focal Manipulator, Infernal Furnace, Mnemonic Matrix, 탁자 등): TC4 렌더러·블록 그림(`lamp_side/top`, `arcaneear*`, `crucible1~6`, `pipe_*`, `pedestal_*`, `metalbase` …)을 보고 우리 JSON을 새로 짓는다.
   - TC4가 코드로 그리던 것: 밸브 고리(밸브 그림을 두께 있게, 지금은 막대만 그린다), Research Table 몸체(TC4는 두 칸짜리라 지금은 잉크병·두루마리만), 완드·지팡이·관·결정 메시.
   - TC4 그림이 없는 것: Levitator·Recharge Pedestal, 깃발 아이템, 오염 성장, Eldritch Lock, 번개 고리. 게임플레이를 TC4로 옮기며 맞춘다.
   - 배치가 TC5와 다른 시트: Research Table 화면(`guiresearchtable2`), 연구 목록(`gui_research`), `hud`, 주입 행렬. 화면에서 보고 좌표를 맞춘다.
   - ~~`nodes.png` 7줄(ASTRAL)은 TC4에 없다.~~ → 노드를 TC4로 옮기며 시트를 통째로 쓴다.
-  - 동작 차이: Ancient Rock은 TC4가 위치로 2×2를 깐다(지금은 무작위). Greatwood 잎은 TC4가 바이옴 잎 색을 섞는다(지금은 기본 잎 색). Runed Stone은 `es_5~es_8` 넷 중 하나(지금은 셋). Eldritch Lock은 앞면 `deco_2`·나머지 `deco_3`. 결정은 파편과 같은 `BlockCustomOreItem.colors`를 쓴다.
+  - ~~동작 차이: Ancient Rock은 TC4가 위치로 2×2를 깐다(지금은 무작위). Greatwood 잎은 TC4가 바이옴 잎 색을 섞는다(지금은 기본 잎 색). Runed Stone은 `es_5~es_8` 넷 중 하나(지금은 셋). Eldritch Lock은 앞면 `deco_2`·나머지 `deco_3`.~~ → 2026-12-14 "작은 TC4 맞춤"에서 고쳤다. 결정은 파편과 같은 `BlockCustomOreItem.colors`를 쓴다.
 
 ## 미결 사항
 

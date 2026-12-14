@@ -111,6 +111,8 @@ public class ModResearchProvider {
                 ModAspects.ELDRITCH, 6, ModAspects.AIR, 3).concealed().parents("focus_trade", "infusion").in(c);
         r("focus_pouch", at, ModItems.FOCUS_POUCH.get(), 4, -1, 1, ModAspects.VOID, 6, ModAspects.MAGIC, 3,
                 ModAspects.TOOL, 3).secondary().parents("focus_fire").recipes("focus_pouch").in(c);
+        r("cap_copper", at, ModItems.WAND_CAPS.get("copper").get(), 2, 0, 1, ModAspects.METAL, 3,
+                ModAspects.EXCHANGE, 3, ModAspects.TOOL, 3).parents("basic_thaumaturgy").recipes("wand_cap_copper").in(c);
         r("cap_gold", at, ModItems.WAND_CAPS.get("gold").get(), 3, 2, 1, ModAspects.METAL, 3, ModAspects.GREED, 3,
                 ModAspects.TOOL, 3).parents("basic_thaumaturgy").recipes("wand_cap_gold").in(c);
         r("cap_thaumium", at, ModItems.WAND_CAPS.get("thaumium").get(), 5, 4, 2, ModAspects.METAL, 6,
@@ -347,6 +349,8 @@ public class ModResearchProvider {
                 .parents("thaumium").recipes("iron_nugget_transmutation").in(c);
         r("trans_gold", at, Items.GOLD_NUGGET, 2, 3, 1, ModAspects.METAL, 3, ModAspects.EXCHANGE, 3).concealed()
                 .secondary().parents("trans_iron").recipes("gold_nugget_transmutation").in(c);
+        r("trans_copper", at, ModItems.COPPER_NUGGET.get(), 2, 5, 1, ModAspects.METAL, 3, ModAspects.EXCHANGE, 3)
+                .concealed().secondary().parents("trans_iron").recipes("copper_nugget_transmutation").in(c);
         r("tallow", at, ModItems.TALLOW.get(), -2, 0, 1, ModAspects.FLESH, 3, ModAspects.MAGIC, 1).parents("crucible")
                 .recipes("tallow", "tallow_candle").in(c);
         r("ethereal_bloom", at, ModBlocks.ETHEREAL_BLOOM.get(), -2, -3, 2, ModAspects.MAGIC, 1, ModAspects.PLANT, 6,

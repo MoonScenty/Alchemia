@@ -299,6 +299,7 @@ public class ModDataMapProvider extends DataMapProvider {
         item(ModItems.CINNABAR_CLUSTER, a(ORDER, 1).add(METAL, 4).add(EARTH, 1).add(EXCHANGE, 4).add(POISON, 2));
         item(ModItems.QUICKSILVER_DROP, a(METAL, 1));
         item(ModItems.THAUMIUM_NUGGET, a(METAL, 1));
+        item(ModItems.COPPER_NUGGET, a(METAL, 1));
 
         item(ModBlocks.WOODEN_TABLE, a(TOOL, 1));
         item(ModBlocks.ARCANE_WORKBENCH, a(TOOL, 1).add(CRAFT, 4));
