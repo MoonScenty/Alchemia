@@ -83,13 +83,13 @@ Air/Fire/Water/Earth/Order/Entropy Infused Stone, Crystal Cluster(6색), Mixed C
 - ~~**Thaumium Block**(blockCosmeticSolid 4)~~ — 고침(2026-12-14): 경도 4·저항 20, 돌 소리, 이름 Thaumium Block. 옛 설명: 동작 다름 — TC4 경도 4·저항 20, 돌 소리(`BlockCosmeticSolid.java:183,209`, 생성자 41). 우리 `ModBlocks.java:411`은 4/6, 철 블록 복사라 금속 소리. 이름 "Block of Thaumium" — 크기 작음 — 문서 기록 없음.
 - ~~**Tallow Block**(blockCosmeticSolid 5)~~ — 고침(2026-12-14): 블록 추가(`tallow_block`): 경도 2·저항 6(TC4 setResistance 10), 돌 소리, 곡괭이, 신호기 기반, 그림 `tallowblock`·`tallowblock_top`. 옛 설명: 없음 — 옆 `tallowblock`, 위아래 `tallowblock_top`, Tallow 9 ↔ 블록(`ConfigRecipes.java:3904,3907`). Tallow 아이템은 있다(`ModItems.java:348`) — 크기 작음 — 문서 기록 없음.
 - ~~**Arcane Stone Block**(blockCosmeticSolid 6)~~ — 고침(2026-12-14): 경도 4·저항 20(Arcane Stone Bricks 블록도 같고 계단·반 블록은 2/6), 아무 곡괭이, 이름 Arcane Stone Block. 옛 설명: 동작 다름 — TC4 경도 4·저항 20(`BlockCosmeticSolid.java:183,209`). 우리 `ModBlocks.java:528`은 `stone()` 2/6, 돌 곡괭이 이상 필요(TC4는 아무 곡괭이). 이름 "Arcane Stone". 그림 `pedestal_top`은 같다 — 크기 작음 — 문서 기록 없음(1194는 TC5 값 "저항 6").
-- **Arcane Stone Bricks**(blockCosmeticSolid 7) — 동작 다름 — 위와 같이 4/20 대신 2/6(`ModBlocks.java:530`). 그림 `arcane_stone` 같음 — 크기 작음 — 문서 기록 없음.
+- ~~**Arcane Stone Bricks**(blockCosmeticSolid 7)~~ — 고침(2026-12-14): 블록은 4/20, 계단·반 블록은 2/6. 옛 설명: 동작 다름 — 위와 같이 4/20 대신 2/6(`ModBlocks.java:530`). 그림 `arcane_stone` 같음 — 크기 작음 — 문서 기록 없음.
 - **Golem Fetter / Active Golem Fetter**(blockCosmeticSolid 9·10) — 없음 — 레드스톤에 따라 9↔10, 윗면 `golem_stone_top(_active)`, 옆 `golem_stone_side`, 아래 `arcane_stone`(`BlockCosmeticSolid.java:94-97,353-363`) — 크기 중간 — 문서 기록 없음(골렘 2단계만 1422).
 - ~~**Ancient Rock**(blockCosmeticSolid 12)~~ — 고침(2026-12-14): 경도 2·저항 6, 스폰 허용. 옛 설명: 동작 다름 — TC4 경도 2·저항 6, 스폰 허용. 우리 `ModBlocks.java:536`은 6/20, 스폰 불가. 그림(2×2 `er_1~4`)은 같다 — 크기 작음 — 문서 기록 없음.
 - ~~**Ancient Stone (스폰 불가판)**(blockCosmeticSolid 13)~~ — 고침(2026-12-14): 블록 추가(`ancient_stone_no_spawn`, 이름 "Ancient Stone", 그림은 Ancient Stone과 같음, 스폰 불가, 자기 드롭). 미로의 형 19가 이것을 놓는다. 크리에이티브 목록에서도 뺐다(2026-12-14). 옛 설명: 없음 — TC4 미로가 이 메타를 쓴다(`dim/GenCommon.java` 바이트코드 30e `bipush 13`), 스폰 불가(`BlockCosmeticSolid.java:154`). 우리 미로는 스폰 가능한 Ancient Stone 하나로 깐다(`outer/MazeBuilder.java:133`) — 크기 작음 — 문서 기록 없음.
 - ~~**Crusted Stone**(blockCosmeticSolid 14)~~ — 고침(2026-12-14): 경도 2·저항 6, 빛 4. 옛 설명: 동작 다름 — TC4 경도 2·저항 6, 빛 4(`BlockCosmeticSolid.java:196`). 우리 `ModBlocks.java:545`는 1/5, 빛 0 — 크기 작음 — 문서 기록 없음.
 - ~~**Ancient Stone Pedestal**(blockCosmeticSolid 15)~~ — 고침(2026-12-14): 스폰 허용. 옛 설명: 동작 다름 — TC4는 스폰 허용, 우리 `ModBlocks.java:538`은 스폰 불가. 그림·경도 같음 — 크기 작음 — 문서 기록 없음.
-- **신호기 기반 태그**(blockCosmeticSolid 전체; 여러 블록에 걸친 공통 사항이라 개수에 넣지 않음) — 동작 다름 — TC4는 blockCosmeticSolid 모든 메타만 신호기 기반(`BlockCosmeticSolid.java:349`). 우리는 Amber Block/Bricks, Alchemical Construct 둘, Eldritch Stone, Glyphed/Glowing Crusted Stone, Ancient Doorway, Ancient Bedrock까지 넣고 두 Paving Stone은 뺐다(`datagen/ModBlockTagsProvider.java:35,117-118`) — 크기 작음 — 문서 기록 없음(87은 TC5 기준 "호박 신호기 기반").
+- ~~**신호기 기반 태그**(blockCosmeticSolid 전체; 여러 블록에 걸친 공통 사항이라 개수에 넣지 않음)~~ — 고침(2026-12-14): BlockCosmeticSolid 메타만 넣었다(두 Paving Stone 포함, Amber·Construct·Eldritch 블록 뺌). 옛 설명: 동작 다름 — TC4는 blockCosmeticSolid 모든 메타만 신호기 기반(`BlockCosmeticSolid.java:349`). 우리는 Amber Block/Bricks, Alchemical Construct 둘, Eldritch Stone, Glyphed/Glowing Crusted Stone, Ancient Doorway, Ancient Bedrock까지 넣고 두 Paving Stone은 뺐다(`datagen/ModBlockTagsProvider.java:35,117-118`) — 크기 작음 — 문서 기록 없음(87은 TC5 기준 "호박 신호기 기반").
 
 #### blockCosmeticOpaque
 
@@ -109,8 +109,8 @@ Air/Fire/Water/Earth/Order/Entropy Infused Stone, Crystal Cluster(6색), Mixed C
 - ~~**Greatwood Leaves**(blockMagicalLeaves 0)~~ — 고침(2026-12-14): 손으로 부수면 아무것도 없고, 가위는 잎을 준다. 썩어 사라질 때(거리 7, 손으로 놓지 않은 잎)만 1/200로 묘목. 옛 설명: 동작 다름 — TC4는 썩는 표시가 있을 때만 1/200로 묘목, 손으로 부수면 아무것도 없다(`BlockMagicalLeaves.java:225-249`). 우리는 부술 때마다 1/44(행운 1/28)(`datagen/ModBlockLootProvider.java:73-74,237-241`) — 크기 작음 — 문서 기록 있음(77, TC5 값으로).
 - ~~**Silverwood Leaves**(blockMagicalLeaves 1)~~ — 고침(2026-12-14): 빛 7, 1/500 반짝이(`block/MagicalLeavesBlock.java`), 썩어 사라질 때만 1/250 묘목, Quicksilver 드롭을 걷어냈다. 옛 설명: 동작 다름 — TC4 빛 7(`:100-101`), 1/500 반짝이(`:207-218`), 썩을 때만 1/250 묘목. 우리는 빛 0(`ModBlocks.java:701` 어두운 참나무 잎 복사), 반짝이 없음, 1/200 묘목 + Quicksilver 1/300(TC5)(`ModBlockLootProvider.java:227-234`) — 크기 중간 — 문서 기록 있음(77, TC5 값으로).
 - ~~**Greatwood Planks / Silverwood Planks**(blockWoodenDevice 6·7)~~ — 고침(2026-12-14): 판자 경도 2.5·저항 6, 계단은 판자를 따르고 반 블록은 2/3. 계단·반 블록은 불에 타지 않는다. 옛 설명: 동작 다름 — TC4 경도 2.5·저항 6(`BlockWoodenDevice.java:53-54`). 우리 `ModBlocks.java:696`은 참나무 판자 복사 2/3. 불 5/20은 같다 — 크기 작음 — 문서 기록 없음.
-- **Greatwood Stairs / Silverwood Stairs** — 동작 다름 — TC4 계단은 원 블록 값을 받아 2.5/6이고 불에 타지 않는다(TC4에 `setFireInfo` 없음). 우리는 2/3, 불 5/20(`Alchemia.java:86`) — 크기 작음 — 문서 기록 없음.
-- **Greatwood Slab / Silverwood Slab** — 동작 다름 — 수치(2/3)·그림은 같고, 우리만 불에 탄다(`Alchemia.java:87`) — 크기 작음 — 문서 기록 없음.
+- ~~**Greatwood Stairs / Silverwood Stairs**~~ — 고침(2026-12-14): 계단은 판자 값 2.5/6을 받고 불에 타지 않는다. 옛 설명: 동작 다름 — TC4 계단은 원 블록 값을 받아 2.5/6이고 불에 타지 않는다(TC4에 `setFireInfo` 없음). 우리는 2/3, 불 5/20(`Alchemia.java:86`) — 크기 작음 — 문서 기록 없음.
+- ~~**Greatwood Slab / Silverwood Slab**~~ — 고침(2026-12-14): 불에 타지 않는다. 옛 설명: 동작 다름 — 수치(2/3)·그림은 같고, 우리만 불에 탄다(`Alchemia.java:87`) — 크기 작음 — 문서 기록 없음.
 - ~~**Arcane Stone Stairs / Arcane Stone Slab**~~ — 고침(2026-12-14): 이름 Arcane Stone Stairs/Slab, 아무 곡괭이. 옛 설명: 동작 다름 — TC4 이름 "Arcane Stone Stairs/Slab"(lang 295,301), 우리 "Arcane Stone Bricks Stairs/Slab". 수치·그림은 같다. 돌 곡괭이 이상 필요(TC4는 아무 곡괭이) — 크기 작음 — 문서 기록 없음.
 
 #### blockCustomPlant
@@ -364,8 +364,8 @@ Advanced Alchemical Furnace(+nozzle), Alchemical Centrifuge, Essentia Reservoir,
 - 크기 큼 — 문서 기록 틀림. 1563은 "TC4 그림이 없는 것: Levitator"라고 적었지만, jar에 `liftertop`·`lifterside`가 있다.
 
 **Paving Stone of Warding**(TileWardingStone, blockCosmeticSolid 3; 우리 `barrier_stone`) — 그림 다름
-- TC4는 여섯 면 모두 `paving_stone_warding`인 꽉 찬 블록이고(BlockCosmeticSolid.java:57, 145), 입자는 FX `blockRunes`다(:285-330).
-- 우리는 높이 15/16의 farmland 모양에 옆면이 `arcane_stone_bricks`이고(BarrierStoneBlock.java:35), 입자는 바닐라 Dust다(:114-131). 밀어내기 5틱·0.2·3칸과 100틱마다 Warding Aura를 세우는 것은 같다.
+- TC4는 여섯 면 모두 `paving_stone_warding`인 꽉 찬 블록이고(BlockCosmeticSolid.java:57, 145), 입자는 FX `blockRunes`다(:285-330). 모양은 고침(2026-12-14). 남은 것: 입자.
+- ~~우리는 높이 15/16의 farmland 모양에 옆면이 `arcane_stone_bricks`이다.~~ 입자는 아직 바닐라 Dust다(`BarrierStoneBlock`). 밀어내기 5틱·0.2·3칸과 100틱마다 Warding Aura를 세우는 것은 같다.
 - 크기 작음 — 문서 기록 없음.
 
 **Arcane Spa**(TileSpa, blockStoneDevice 12) — 그림 다름
@@ -1145,7 +1145,7 @@ TC4 연구 글에는 있는데 우리 코드에는 없는 동작이다. 글에�
     - 우리 `client/ScanHintOverlay.java`는 조준한 대상 아래에 "읽을 것 있음/없음" 문구와 진행 막대를 그린다.
     - TC4: 유효한 대상에 rune 입자만 띄운다.
     - 크기: 작음. 문서 기록: 없음.
-24. **Thaumometer 시간과 소리** — 동작 다름
+24. ~~**Thaumometer 시간과 소리** — 동작 다름~~ 고침(2026-12-14): 20틱에 스캔한다. 남은 것: 대상이 바뀌면 끊기는 것과 `cameraticks`.
     - TC4: 사용 25, count ≤ 5에서 완료(약 20틱), 대상이 바뀌면 끊긴다.
     - 우리: `SCAN_TICKS = 30`(`item/ThaumometerItem.java:18`), 성공하면 `learn` 소리.
     - 크기: 작음. 문서 기록: 없음.
