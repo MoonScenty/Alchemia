@@ -1,5 +1,7 @@
 package me.moonscenty.alchemia.block.entity;
 
+import me.moonscenty.alchemia.essentia.EssentiaTransport;
+
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
@@ -47,7 +49,7 @@ import net.neoforged.neoforge.items.IItemHandler;
 import net.neoforged.neoforge.items.ItemHandlerHelper;
 
 // both halves have one; the upper hands everything to the lower, which does the work
-public class ThaumatoriumBlockEntity extends SyncedBlockEntity implements EssentiaHolder, WorldlyContainer, MenuProvider {
+public class ThaumatoriumBlockEntity extends SyncedBlockEntity implements EssentiaHolder, EssentiaTransport, WorldlyContainer, MenuProvider {
     private static final int LOOKS_ROUND_EVERY = 40;
     private static final int WORKS_EVERY = 5;
     public static final int VENTS = 0;
@@ -207,9 +209,17 @@ public class ThaumatoriumBlockEntity extends SyncedBlockEntity implements Essent
                 if (side == front() || side == Direction.DOWN || (layer == 0 && side == Direction.UP)) {
                     continue;
                 }
-                if (EssentiaHolder.drawFrom(level, pos.above(layer), side, drawing)) {
-                    accept(drawing);
-                    return;
+                // original fill: suction 128 for the aspect the recipe still lacks
+                EssentiaTransport other = EssentiaTransport.beside(level, pos.above(layer), side);
+                Direction back = side.getOpposite();
+                if (other != null && other.essentiaAmount(back) > 0
+                        && other.suctionAmount(back) < suctionAmount(null)
+                        && suctionAmount(null) >= other.minimumSuction()) {
+                    int got = other.takeEssentia(drawing, 1, back);
+                    if (got > 0) {
+                        accept(drawing);
+                        return;
+                    }
                 }
             }
         }
@@ -297,13 +307,58 @@ public class ThaumatoriumBlockEntity extends SyncedBlockEntity implements Essent
     }
 
     @Override
-    public boolean reachableFrom(Direction side) {
-        return side != front();
+    public boolean connectable(Direction face) {
+        return face != front();
     }
 
     @Override
-    public boolean givesTo(Direction side) {
+    public boolean canInputFrom(Direction face) {
+        return face != front();
+    }
+
+    @Override
+    public boolean canOutputTo(Direction face) {
         return false;
+    }
+
+    @Nullable
+    @Override
+    public Holder<Aspect> suctionType(@Nullable Direction face) {
+        ThaumatoriumBlockEntity main = main();
+        return main == null ? null : main.drawing;
+    }
+
+    @Override
+    public int suctionAmount(@Nullable Direction face) {
+        return suctionType(face) != null ? 128 : 0;
+    }
+
+    @Nullable
+    @Override
+    public Holder<Aspect> essentiaType(@Nullable Direction face) {
+        return null;
+    }
+
+    @Override
+    public int essentiaAmount(@Nullable Direction face) {
+        return 0;
+    }
+
+    @Override
+    public int takeEssentia(Holder<Aspect> aspect, int amount, @Nullable Direction face) {
+        return 0;
+    }
+
+    @Override
+    public int addEssentia(Holder<Aspect> aspect, int offered, @Nullable Direction face) {
+        if (face == null || !canInputFrom(face)) {
+            return 0;
+        }
+        int done = 0;
+        while (done < offered && accept(aspect)) {
+            done++;
+        }
+        return done;
     }
 
     public NonNullList<ItemStack> contents() {

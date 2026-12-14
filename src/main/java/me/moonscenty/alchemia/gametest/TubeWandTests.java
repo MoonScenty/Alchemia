@@ -48,12 +48,8 @@ public class TubeWandTests {
         return found;
     }
 
-    private static void run(GameTestHelper helper, BlockPos at, int times) {
-        BlockPos where = helper.absolutePos(at);
-        TubeBlockEntity tube = entity(helper, at);
-        for (int tick = 0; tick < times; tick++) {
-            TubeBlockEntity.tick(helper.getLevel(), where, helper.getLevel().getBlockState(where), tube);
-        }
+    private static void run(GameTestHelper helper, BlockPos at, int ticks) {
+        Ticking.run(helper, ticks);
     }
 
     private static void wandOn(GameTestHelper helper, Player player, BlockPos at, Direction arm) {
@@ -82,7 +78,9 @@ public class TubeWandTests {
         helper.assertTrue(!isShut(helper, START.east(2), Direction.WEST), "a second click opens it again");
         run(helper, START.east(2), 60);
         helper.assertTrue(to.amount() > 0, "and then it carries");
-        helper.assertValueEqual(from.amount() + to.amount(), 6, "nothing was made or lost");
+        int carried = helper.<TubeBlockEntity>getBlockEntity(START.east()).essentiaAmount(null)
+                + helper.<TubeBlockEntity>getBlockEntity(START.east(2)).essentiaAmount(null);
+        helper.assertValueEqual(from.amount() + carried + to.amount(), 6, "nothing was made or lost");
         helper.succeed();
     }
 
@@ -136,14 +134,20 @@ public class TubeWandTests {
                 .setValue(BellowsBlock.FACING, Direction.SOUTH));
         BufferTubeBlockEntity buffer = entity(helper, START.east());
 
-        run(helper, START.east(), 11);
-        helper.assertValueEqual(buffer.held().total(), 2, "one for the turn and one for the bellows");
+        // original TileTubeBuffer: bellows only raise the pull, 32 each, on sides not choked
+        run(helper, START.east(), 1);
+        helper.assertValueEqual(buffer.suctionAmount(Direction.WEST), 32, "one bellows pulls at 32");
 
         Player player = helper.makeMockPlayer(GameType.SURVIVAL);
         player.setShiftKeyDown(true);
         wandOn(helper, player, START.east(), Direction.WEST);
+        helper.assertValueEqual(buffer.suctionAmount(Direction.WEST), 1, "choked, back to 1");
+        helper.assertValueEqual(buffer.suctionAmount(Direction.EAST), 32, "the other sides keep it");
+        wandOn(helper, player, START.east(), Direction.WEST);
+        helper.assertValueEqual(buffer.suctionAmount(Direction.WEST), 0, "shut, nothing");
+        int held = buffer.held().total();
         run(helper, START.east(), 11);
-        helper.assertValueEqual(buffer.held().total(), 3, "choked, only the one");
+        helper.assertValueEqual(buffer.held().total(), held, "and nothing comes in that way");
         helper.succeed();
     }
 }

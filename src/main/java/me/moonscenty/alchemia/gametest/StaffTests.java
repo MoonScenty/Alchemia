@@ -102,7 +102,7 @@ public class StaffTests {
     }
 
     @GameTest(template = TEMPLATE)
-    public static void aStaffWillNotMakeAWorkbench(GameTestHelper helper) {
+    public static void aStaffMakesAWorkbenchButStaysInHand(GameTestHelper helper) {
         Player bearer = helper.makeMockPlayer(GameType.SURVIVAL);
         BlockPos at = new BlockPos(2, 2, 2);
         helper.setBlock(at, ModBlocks.WOODEN_TABLE.get());
@@ -111,7 +111,9 @@ public class StaffTests {
                 helper.absolutePos(at), false);
         helper.getBlockState(at).useItemOn(bearer.getMainHandItem(), helper.getLevel(), bearer,
                 InteractionHand.MAIN_HAND, hit);
-        helper.assertBlockPresent(ModBlocks.WOODEN_TABLE.get(), at);
+        // original BlockTable.onWandRightClick: a staff is never set in the workbench
+        helper.assertBlockPresent(ModBlocks.ARCANE_WORKBENCH.get(), at);
+        helper.assertFalse(bearer.getMainHandItem().isEmpty(), "the staff stays in hand");
         helper.succeed();
     }
 

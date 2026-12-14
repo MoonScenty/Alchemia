@@ -11,7 +11,7 @@
       "entries": [
         {
           "type": "minecraft:item",
-          "name": "alchemia:research_table"
+          "name": "alchemia:wooden_table"
         }
       ],
       "rolls": 1.0

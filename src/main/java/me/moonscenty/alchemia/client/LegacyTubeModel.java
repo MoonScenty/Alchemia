@@ -18,7 +18,7 @@ import me.moonscenty.alchemia.block.TubeBlock;
 import me.moonscenty.alchemia.block.ValveTubeBlock;
 import me.moonscenty.alchemia.block.entity.TubeBlockEntity;
 import me.moonscenty.alchemia.client.legacy.model.LegacyQuads;
-import me.moonscenty.alchemia.essentia.EssentiaHolder;
+import me.moonscenty.alchemia.essentia.EssentiaTransport;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.RenderType;
 import net.minecraft.client.renderer.block.model.BakedQuad;
@@ -55,7 +55,7 @@ public class LegacyTubeModel extends BakedModelWrapper<BakedModel> {
     public ModelData getModelData(BlockAndTintGetter level, BlockPos pos, BlockState state, ModelData data) {
         int reach = 0;
         for (Direction side : Direction.values()) {
-            if (level.getBlockEntity(pos.relative(side)) instanceof EssentiaHolder holder && holder.longTube()) {
+            if (level.getBlockEntity(pos.relative(side)) instanceof EssentiaTransport other && other.extendedTube()) {
                 reach |= 1 << side.ordinal();
             }
         }

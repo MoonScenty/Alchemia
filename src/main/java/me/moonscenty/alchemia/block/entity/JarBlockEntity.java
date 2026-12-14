@@ -1,5 +1,11 @@
 package me.moonscenty.alchemia.block.entity;
 
+import javax.annotation.Nullable;
+
+import net.minecraft.world.level.Level;
+
+import me.moonscenty.alchemia.essentia.EssentiaTransport;
+
 import java.util.Optional;
 
 import me.moonscenty.alchemia.aspect.Aspect;
@@ -18,10 +24,90 @@ import net.minecraft.nbt.CompoundTag;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
 
-public class JarBlockEntity extends SyncedBlockEntity implements EssentiaHolder {
+public class JarBlockEntity extends SyncedBlockEntity implements EssentiaHolder, EssentiaTransport {
+    private int count;
+
+    // original TileJarFillable: draws from the tube on top every five ticks, a void jar even when full
+    public static void tick(Level level, BlockPos pos, BlockState state, JarBlockEntity jar) {
+        if (++jar.count % 5 == 0 && (jar.voids() || jar.amount < CAPACITY)) {
+            EssentiaTransport.fill(level, pos, jar, Direction.UP,
+                    jar.label != null ? jar.label : jar.amount > 0 ? jar.holding : null);
+        }
+    }
+
     @Override
-    public boolean longTube() {
+    public boolean extendedTube() {
         return true;
+    }
+
+    @Override
+    public boolean connectable(Direction face) {
+        return face == Direction.UP;
+    }
+
+    @Override
+    public boolean canInputFrom(Direction face) {
+        return face == Direction.UP;
+    }
+
+    @Override
+    public boolean canOutputTo(Direction face) {
+        return face == Direction.UP;
+    }
+
+    // original: a labelled jar pulls harder, 64 (a void jar 48); a plain one 32
+    @Override
+    public int minimumSuction() {
+        return label != null ? (voids() ? 48 : 64) : 32;
+    }
+
+    @Override
+    public int suctionAmount(@Nullable Direction face) {
+        if (voids()) {
+            return label != null && amount < CAPACITY ? 48 : 32;
+        }
+        return amount < CAPACITY ? (label != null ? 64 : 32) : 0;
+    }
+
+    @Nullable
+    @Override
+    public Holder<Aspect> suctionType(@Nullable Direction face) {
+        return label != null ? label : amount > 0 ? holding : null;
+    }
+
+    @Nullable
+    @Override
+    public Holder<Aspect> essentiaType(@Nullable Direction face) {
+        return amount > 0 ? holding : null;
+    }
+
+    @Override
+    public int essentiaAmount(@Nullable Direction face) {
+        return amount;
+    }
+
+    @Override
+    public int takeEssentia(Holder<Aspect> aspect, int wanted, @Nullable Direction face) {
+        if (face == null || !canOutputTo(face) || holding == null || holding.value() != aspect.value()
+                || amount < wanted) {
+            return 0;
+        }
+        for (int done = 0; done < wanted; done++) {
+            release(aspect);
+        }
+        return wanted;
+    }
+
+    @Override
+    public int addEssentia(Holder<Aspect> aspect, int offered, @Nullable Direction face) {
+        if (face == null || !canInputFrom(face)) {
+            return 0;
+        }
+        int done = 0;
+        while (done < offered && accept(aspect)) {
+            done++;
+        }
+        return done;
     }
 
     public static final int CAPACITY = 64;
@@ -109,11 +195,6 @@ public class JarBlockEntity extends SyncedBlockEntity implements EssentiaHolder 
         }
         changed();
         return true;
-    }
-
-    @Override
-    public boolean reachableFrom(Direction side) {
-        return side == Direction.UP;
     }
 
     @Override

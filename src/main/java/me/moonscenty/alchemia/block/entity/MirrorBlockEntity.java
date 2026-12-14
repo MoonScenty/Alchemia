@@ -302,11 +302,6 @@ public class MirrorBlockEntity extends SyncedBlockEntity implements EssentiaHold
     }
 
     @Override
-    public boolean reachableFrom(Direction side) {
-        return false;
-    }
-
-    @Override
     protected void applyImplicitComponents(DataComponentInput input) {
         super.applyImplicitComponents(input);
         GlobalPos remembered = input.get(ModDataComponents.MIRROR_LINK.get());

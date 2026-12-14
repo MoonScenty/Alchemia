@@ -1,5 +1,7 @@
 package me.moonscenty.alchemia.block;
 
+import me.moonscenty.alchemia.essentia.EssentiaTransport;
+
 import com.mojang.serialization.MapCodec;
 
 import net.minecraft.core.BlockPos;
@@ -49,8 +51,25 @@ public class ValveTubeBlock extends TubeBlock {
     }
 
     @Override
-    public boolean passes(BlockState state, Direction in, Direction out) {
-        return state.getValue(OPEN);
+    protected boolean turns() {
+        return true;
+    }
+
+    // original: the handle moves on to the next side with nothing joined to it
+    @Override
+    protected void turn(Level level, BlockPos pos, BlockState state) {
+        int a = state.getValue(FACING).ordinal();
+        while (++a < 20) {
+            Direction handle = Direction.from3DDataValue(a % 6);
+            if (!(level.getBlockEntity(pos.relative(handle)) instanceof EssentiaTransport)) {
+                BlockState turned = state.setValue(FACING, handle);
+                for (Direction side : Direction.values()) {
+                    turned = turned.setValue(SIDES.get(side), linkTo(level, pos, side, turned));
+                }
+                level.setBlock(pos, turned, Block.UPDATE_ALL);
+                return;
+            }
+        }
     }
 
     @Override
@@ -62,7 +81,7 @@ public class ValveTubeBlock extends TubeBlock {
     public BlockState getStateForPlacement(BlockPlaceContext context) {
         boolean powered = context.getLevel().hasNeighborSignal(context.getClickedPos());
         BlockState stood = defaultBlockState()
-                .setValue(FACING, context.getNearestLookingDirection().getOpposite())
+                .setValue(FACING, context.getClickedFace())
                 .setValue(POWERED, powered)
                 .setValue(OPEN, !powered);
         for (Direction side : Direction.values()) {

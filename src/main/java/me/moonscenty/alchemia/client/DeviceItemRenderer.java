@@ -35,6 +35,8 @@ public class DeviceItemRenderer extends BlockEntityWithoutLevelRenderer {
             pose.translate(-0.5F, -0.5F, -0.5F);
             CrystalRenderer.drawCluster(pose, buffers, crystal.getType(), Direction.UP, 0, (int) clientTicks());
             pose.popPose();
+        } else if (stack.is(ModBlocks.WOODEN_TABLE.get().asItem())) {
+            TableRenderer.draw(pose, buffers, false, light, overlay);
         } else if (stack.is(ModBlocks.DECONSTRUCTION_TABLE.get().asItem())) {
             DeconstructionTableRenderer.drawTable(pose, buffers, light, overlay);
         } else if (stack.is(ModBlocks.CENTRIFUGE.get().asItem())) {

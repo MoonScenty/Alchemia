@@ -2,21 +2,18 @@ package me.moonscenty.alchemia.block;
 
 import java.util.EnumMap;
 import java.util.Map;
-import java.util.Optional;
 
 import javax.annotation.Nullable;
 
 import com.mojang.serialization.MapCodec;
 
-import me.moonscenty.alchemia.aspect.Aspect;
 import me.moonscenty.alchemia.block.entity.BufferTubeBlockEntity;
 import me.moonscenty.alchemia.block.entity.TubeBlockEntity;
-import me.moonscenty.alchemia.essentia.EssentiaHolder;
+import me.moonscenty.alchemia.essentia.EssentiaTransport;
 import me.moonscenty.alchemia.item.WandItem;
 import me.moonscenty.alchemia.registry.ModSounds;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
-import net.minecraft.core.Holder;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.util.StringRepresentable;
 import net.minecraft.world.InteractionHand;
@@ -159,9 +156,20 @@ public class TubeBlock extends BaseEntityBlock {
     protected ItemInteractionResult useItemOn(ItemStack stack, BlockState state, Level level, BlockPos pos,
             Player player, InteractionHand hand, BlockHitResult hit) {
         Direction arm = armAt(state, pos, hit.getLocation());
-        if (!(stack.getItem() instanceof WandItem) || arm == null
+        if (!(stack.getItem() instanceof WandItem)
                 || !(level.getBlockEntity(pos) instanceof TubeBlockEntity tube)) {
             return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
+        }
+        if (arm == null) {
+            if (!turns()) {
+                return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
+            }
+            if (!level.isClientSide) {
+                turn(level, pos, state);
+                level.playSound(null, pos, ModSounds.TOOL.get(), SoundSource.BLOCKS, 0.5F,
+                        0.9F + level.random.nextFloat() * 0.2F);
+            }
+            return ItemInteractionResult.sidedSuccess(level.isClientSide);
         }
         if (!level.isClientSide) {
             if (player.isSecondaryUseActive() && tube instanceof BufferTubeBlockEntity buffer) {
@@ -196,16 +204,12 @@ public class TubeBlock extends BaseEntityBlock {
         return state.getValue(SIDES.get(arm)) == Link.NONE ? null : arm;
     }
 
-    public boolean passes(BlockState state, Direction in, Direction out) {
-        return true;
+    // original onWandRightClick on the centre: only the valve and the directional tube turn
+    protected boolean turns() {
+        return false;
     }
 
-    public Optional<Holder<Aspect>> insistsOn(BlockGetter level, BlockPos pos) {
-        return Optional.empty();
-    }
-
-    public int holdsUp() {
-        return 0;
+    protected void turn(Level level, BlockPos pos, BlockState state) {
     }
 
     public boolean spare(BlockState state, Direction side) {
@@ -221,17 +225,14 @@ public class TubeBlock extends BaseEntityBlock {
         if (beside.getBlock() instanceof TubeBlock other) {
             return other.spare(beside, side.getOpposite()) ? Link.TUBE : Link.NONE;
         }
-        return level.getBlockEntity(pos.relative(side)) instanceof EssentiaHolder holder
-                && holder.reachableFrom(side.getOpposite()) ? Link.BLOCK : Link.NONE;
+        return level.getBlockEntity(pos.relative(side)) instanceof EssentiaTransport other
+                && other.connectable(side.getOpposite()) ? Link.BLOCK : Link.NONE;
     }
 
     // not createTickerHelper: it matches a single block entity type, and every tube subtype needs this ticker
     @Override
     public <T extends BlockEntity> BlockEntityTicker<T> getTicker(Level level, BlockState state,
             BlockEntityType<T> type) {
-        if (level.isClientSide) {
-            return null;
-        }
         return (world, pos, at, entity) -> {
             if (entity instanceof TubeBlockEntity tube) {
                 TubeBlockEntity.tick(world, pos, at, tube);

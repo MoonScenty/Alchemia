@@ -1,5 +1,9 @@
 package me.moonscenty.alchemia.block.entity;
 
+import javax.annotation.Nullable;
+
+import me.moonscenty.alchemia.essentia.EssentiaTransport;
+
 import java.util.Optional;
 
 import me.moonscenty.alchemia.aspect.Aspect;
@@ -16,9 +20,9 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
 
-public class AlembicBlockEntity extends SyncedBlockEntity implements EssentiaHolder, Spills {
+public class AlembicBlockEntity extends SyncedBlockEntity implements EssentiaHolder, EssentiaTransport, Spills {
     @Override
-    public boolean longTube() {
+    public boolean extendedTube() {
         return true;
     }
 
@@ -73,32 +77,68 @@ public class AlembicBlockEntity extends SyncedBlockEntity implements EssentiaHol
         changed();
     }
 
-    // original: tubes may only draw from it, never through the label or the bottom
+    // original TileAlembic: tubes may only draw from it, never through the label or the bottom
     @Override
-    public boolean reachableFrom(Direction side) {
-        return side != labelFace && side != Direction.DOWN;
+    public boolean connectable(Direction face) {
+        return face != labelFace && face != Direction.DOWN;
     }
 
     @Override
-    public boolean takesFrom(Direction side) {
+    public boolean canInputFrom(Direction face) {
         return false;
     }
 
-    // original: a side shows a nozzle when what is there draws from the alembic
+    @Override
+    public boolean canOutputTo(Direction face) {
+        return connectable(face);
+    }
+
+    @Nullable
+    @Override
+    public Holder<Aspect> suctionType(@Nullable Direction face) {
+        return null;
+    }
+
+    @Override
+    public int suctionAmount(@Nullable Direction face) {
+        return 0;
+    }
+
+    @Nullable
+    @Override
+    public Holder<Aspect> essentiaType(@Nullable Direction face) {
+        return holding;
+    }
+
+    @Override
+    public int essentiaAmount(@Nullable Direction face) {
+        return amount;
+    }
+
+    @Override
+    public int takeEssentia(Holder<Aspect> aspect, int wanted, @Nullable Direction face) {
+        if (face == null || !canOutputTo(face) || holding == null || holding.value() != aspect.value()
+                || amount < wanted) {
+            return 0;
+        }
+        for (int done = 0; done < wanted; done++) {
+            release(aspect);
+        }
+        return wanted;
+    }
+
+    @Override
+    public int addEssentia(Holder<Aspect> aspect, int offered, @Nullable Direction face) {
+        return 0;
+    }
+
+    // original TileAlembicRenderer: a nozzle toward anything joined there but a plain tube
     public boolean feeds(Direction side) {
-        if (level == null || side.getAxis() == Direction.Axis.Y || !reachableFrom(side)) {
+        if (level == null || side.getAxis() == Direction.Axis.Y || !canOutputTo(side)) {
             return false;
         }
-        BlockPos beside = worldPosition.relative(side);
-        BlockState there = level.getBlockState(beside);
-        Direction back = side.getOpposite();
-        if (there.getBlock() instanceof me.moonscenty.alchemia.block.TubeBlock) {
-            return there.getValue(me.moonscenty.alchemia.block.TubeBlock.SIDES.get(back))
-                    == me.moonscenty.alchemia.block.TubeBlock.Link.BLOCK
-                    && !(level.getBlockEntity(beside) instanceof TubeBlockEntity tube && tube.shut(back));
-        }
-        return level.getBlockEntity(beside) instanceof EssentiaHolder holder && holder.reachableFrom(back)
-                && holder.takesFrom(back);
+        EssentiaTransport there = EssentiaTransport.beside(level, worldPosition, side);
+        return there != null && (!(there instanceof TubeBlockEntity) || there instanceof BufferTubeBlockEntity);
     }
 
     @Override

@@ -14,8 +14,4 @@ public class RestrictTubeBlock extends TubeBlock {
         return CODEC;
     }
 
-    @Override
-    public int holdsUp() {
-        return 1;
-    }
 }

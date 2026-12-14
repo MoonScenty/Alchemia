@@ -90,13 +90,15 @@ public class DeviceRulesTests {
 
     @GameTest(template = TEMPLATE)
     public static void anAlembicShowsANozzleWhereATubeDrawsFromIt(GameTestHelper helper) {
-        helper.setBlock(WHERE.east(), ModBlocks.TUBE.get());
+        helper.setBlock(WHERE.east(), ModBlocks.TUBE_BUFFER.get());
         helper.setBlock(WHERE.west(), ModBlocks.JAR.get());
-        helper.setBlock(WHERE.south(), ModBlocks.TUBE.get());
+        helper.setBlock(WHERE.south(), ModBlocks.TUBE_BUFFER.get());
+        helper.setBlock(WHERE.north(), ModBlocks.TUBE.get());
         AlembicBlockEntity alembic = alembic(helper, 0);
-        helper.assertTrue(alembic.feeds(Direction.EAST), "the tube draws from it");
+        helper.assertTrue(alembic.feeds(Direction.EAST), "a buffer gets a nozzle");
         helper.assertFalse(alembic.feeds(Direction.WEST), "a jar only fills from above");
-        helper.assertFalse(alembic.feeds(Direction.NORTH), "nothing is there");
+        // original TileAlembicRenderer: a plain tube stretches to it instead
+        helper.assertFalse(alembic.feeds(Direction.NORTH), "a plain tube gets none");
 
         alembic.label(ModAspects.FIRE, Direction.SOUTH);
         helper.assertFalse(alembic.feeds(Direction.SOUTH), "nothing draws through the label");
@@ -192,9 +194,9 @@ public class DeviceRulesTests {
     @GameTest(template = TEMPLATE)
     public static void anAlembicOnlyGives(GameTestHelper helper) {
         AlembicBlockEntity alembic = alembic(helper, 4);
-        helper.assertFalse(alembic.takesFrom(Direction.NORTH), "no tube fills it");
-        helper.assertFalse(alembic.reachableFrom(Direction.DOWN), "nothing reaches it from below");
-        helper.assertTrue(alembic.reachableFrom(Direction.NORTH), "the sides are open");
+        helper.assertFalse(alembic.canInputFrom(Direction.NORTH), "no tube fills it");
+        helper.assertFalse(alembic.connectable(Direction.DOWN), "nothing reaches it from below");
+        helper.assertTrue(alembic.canOutputTo(Direction.NORTH), "the sides are open");
         helper.assertValueEqual(signal(helper), 1 + 4 * 14 / 32, "a comparator reads it");
         helper.succeed();
     }
@@ -213,7 +215,7 @@ public class DeviceRulesTests {
         helper.assertTrue(alembic.filter().isPresent(), "a side does");
         helper.assertFalse(alembic.wants(ModAspects.WATER), "it refuses anything else");
         helper.assertTrue(alembic.wants(ModAspects.FIRE), "and takes what it says");
-        helper.assertFalse(alembic.reachableFrom(Direction.EAST), "the labelled side is closed");
+        helper.assertFalse(alembic.connectable(Direction.EAST), "the labelled side is closed");
 
         player.setItemInHand(InteractionHand.MAIN_HAND, ItemStack.EMPTY);
         player.setShiftKeyDown(true);

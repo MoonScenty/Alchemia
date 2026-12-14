@@ -14,6 +14,15 @@ public class ValveTubeBlockEntity extends TubeBlockEntity {
         super(ModBlockEntities.TUBE_VALVE.get(), pos, state);
     }
 
+    // original: a shut valve takes on no suction
+    @Override
+    public void setSuction(@javax.annotation.Nullable net.minecraft.core.Holder<me.moonscenty.alchemia.aspect.Aspect> aspect,
+            int amount) {
+        if (getBlockState().getValue(me.moonscenty.alchemia.block.ValveTubeBlock.OPEN)) {
+            super.setSuction(aspect, amount);
+        }
+    }
+
     public long worked() {
         return worked;
     }

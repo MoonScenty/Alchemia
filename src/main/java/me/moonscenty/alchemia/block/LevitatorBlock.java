@@ -1,19 +1,12 @@
 package me.moonscenty.alchemia.block;
 
-import java.util.EnumMap;
-import java.util.Map;
-
 import com.mojang.serialization.MapCodec;
 
 import me.moonscenty.alchemia.block.entity.LevitatorBlockEntity;
 import me.moonscenty.alchemia.registry.ModBlockEntities;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
-import net.minecraft.world.InteractionHand;
-import net.minecraft.world.InteractionResult;
-import net.minecraft.world.ItemInteractionResult;
-import net.minecraft.world.entity.player.Player;
-import net.minecraft.world.item.ItemStack;
+import net.minecraft.util.RandomSource;
 import net.minecraft.world.item.context.BlockPlaceContext;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Level;
@@ -27,45 +20,15 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.block.state.properties.BooleanProperty;
-import net.minecraft.world.level.block.state.properties.DirectionProperty;
-import net.minecraft.world.phys.BlockHitResult;
-import net.minecraft.world.phys.shapes.CollisionContext;
-import net.minecraft.world.phys.shapes.Shapes;
-import net.minecraft.world.phys.shapes.VoxelShape;
 
+// original BlockLifter
 public class LevitatorBlock extends BaseEntityBlock {
     public static final MapCodec<LevitatorBlock> CODEC = simpleCodec(LevitatorBlock::new);
-    public static final DirectionProperty FACING = BlockStateProperties.FACING;
     public static final BooleanProperty ENABLED = BlockStateProperties.ENABLED;
-    private static final Map<Direction, VoxelShape> SHAPES = new EnumMap<>(Direction.class);
-
-    static {
-        for (Direction facing : Direction.values()) {
-            double f = 2.0;
-            VoxelShape body = Block.box(
-                    facing.getStepX() > 0 ? f : 0, facing.getStepY() > 0 ? f : 0, facing.getStepZ() > 0 ? f : 0,
-                    16 - (facing.getStepX() < 0 ? f : 0), 16 - (facing.getStepY() < 0 ? f : 0),
-                    16 - (facing.getStepZ() < 0 ? f : 0));
-            SHAPES.put(facing, Shapes.or(body, toggle(facing)));
-        }
-    }
 
     public LevitatorBlock(Properties properties) {
         super(properties);
-        registerDefaultState(stateDefinition.any().setValue(FACING, Direction.UP).setValue(ENABLED, true));
-    }
-
-    private static VoxelShape toggle(Direction facing) {
-        double low = 6.0;
-        double high = 10.0;
-        return switch (facing) {
-            case DOWN -> Block.box(low, 14.0, low, high, 15.0, high);
-            case UP -> Block.box(low, 1.0, low, high, 2.0, high);
-            case NORTH -> Block.box(low, low, 14.0, high, high, 15.0);
-            case SOUTH -> Block.box(low, low, 1.0, high, high, 2.0);
-            case WEST -> Block.box(14.0, low, low, 15.0, high, high);
-            case EAST -> Block.box(1.0, low, low, 2.0, high, high);
-        };
+        registerDefaultState(stateDefinition.any().setValue(ENABLED, true));
     }
 
     @Override
@@ -75,58 +38,55 @@ public class LevitatorBlock extends BaseEntityBlock {
 
     @Override
     protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
-        builder.add(FACING, ENABLED);
+        builder.add(ENABLED);
     }
 
     @Override
     public BlockState getStateForPlacement(BlockPlaceContext context) {
-        Direction facing = context.getNearestLookingDirection().getOpposite();
-        boolean crouching = context.getPlayer() != null && context.getPlayer().isShiftKeyDown();
-        return defaultBlockState()
-                .setValue(FACING, crouching ? facing.getOpposite() : facing)
-                .setValue(ENABLED, !context.getLevel().hasNeighborSignal(context.getClickedPos()));
+        return defaultBlockState().setValue(ENABLED,
+                !LevitatorBlockEntity.powered(context.getLevel(), context.getClickedPos()));
+    }
+
+    @Override
+    protected void onPlace(BlockState state, Level level, BlockPos pos, BlockState old, boolean moving) {
+        LevitatorBlockEntity.recountBelow(level, pos);
+        super.onPlace(state, level, pos, old, moving);
+    }
+
+    @Override
+    protected void onRemove(BlockState state, Level level, BlockPos pos, BlockState now, boolean moving) {
+        if (!state.is(now.getBlock())) {
+            LevitatorBlockEntity.recountBelow(level, pos);
+        }
+        super.onRemove(state, level, pos, now, moving);
     }
 
     @Override
     protected void neighborChanged(BlockState state, Level level, BlockPos pos, Block from, BlockPos fromPos,
             boolean moving) {
-        boolean enabled = !level.hasNeighborSignal(pos);
+        boolean enabled = !LevitatorBlockEntity.powered(level, pos);
         if (enabled != state.getValue(ENABLED)) {
             level.setBlock(pos, state.setValue(ENABLED, enabled), Block.UPDATE_ALL);
+            LevitatorBlockEntity.recountBelow(level, pos);
         }
         super.neighborChanged(state, level, pos, from, fromPos, moving);
     }
 
+    // original: redstone joins only at the sides
     @Override
-    protected ItemInteractionResult useItemOn(ItemStack stack, BlockState state, Level level, BlockPos pos,
-            Player player, InteractionHand hand, BlockHitResult hit) {
-        return stack.isEmpty() ? ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION
-                : ItemInteractionResult.SKIP_DEFAULT_BLOCK_INTERACTION;
+    public boolean canConnectRedstone(BlockState state, BlockGetter level, BlockPos pos,
+            @org.jetbrains.annotations.Nullable Direction direction) {
+        return direction != null && direction.getAxis().isHorizontal();
     }
 
-    // any face steps the range (original required clicking the small toggle at the back)
     @Override
-    protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player,
-            BlockHitResult hit) {
-        if (!level.isClientSide && level.getBlockEntity(pos) instanceof LevitatorBlockEntity levitator) {
-            levitator.stepRange();
-            player.displayClientMessage(net.minecraft.network.chat.Component.translatable(
-                    "block.alchemia.levitator.range", levitator.range()), true);
-            level.playSound(null, pos, me.moonscenty.alchemia.registry.ModSounds.KEY.get(),
-                    net.minecraft.sounds.SoundSource.BLOCKS, 0.5F, 1.0F);
+    public void animateTick(BlockState state, Level level, BlockPos pos, RandomSource random) {
+        if (state.getValue(ENABLED) && level.getBlockEntity(pos) instanceof LevitatorBlockEntity levitator
+                && levitator.reach() > 0) {
+            me.moonscenty.alchemia.client.CrystalSparks.sparkle((net.minecraft.client.multiplayer.ClientLevel) level,
+                    pos.getX() + 0.2 + random.nextFloat() * 0.6, pos.getY() + 1,
+                    pos.getZ() + 0.2 + random.nextFloat() * 0.6, 1.0F, 3, -0.3F);
         }
-        return InteractionResult.sidedSuccess(level.isClientSide);
-    }
-
-    @Override
-    protected VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {
-        return SHAPES.get(state.getValue(FACING));
-    }
-
-    @Override
-    protected VoxelShape getCollisionShape(BlockState state, BlockGetter level, BlockPos pos,
-            CollisionContext context) {
-        return Shapes.block();
     }
 
     @Override

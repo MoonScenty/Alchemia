@@ -51,6 +51,7 @@ public final class LegacyAssets {
     public static final String CRYSTAL = "crystal";
 
     public static final String RESEARCH_TABLE = "research_table";
+    public static final String TABLE = "table";
     public static final String WORKBENCH = "workbench";
 
     public static final String PILLAR_MESH = "models/legacy/pillar.obj";
@@ -126,6 +127,7 @@ public final class LegacyAssets {
             model(BELLOWS, "ModelBellows", "()V"),
             model(CRYSTAL, "ModelCrystal", "()V"),
             model(RESEARCH_TABLE, "ModelResearchTable", "()V"),
+            model(TABLE, "ModelTable", "()V"),
             model(WORKBENCH, "ModelArcaneWorkbench", "()V"),
             model(INFUSER, "ModelCube", "(I)V", 0),
             model(INFUSER_GLOW, "ModelCube", "(I)V", 32));
@@ -210,6 +212,8 @@ public final class LegacyAssets {
         all.add(LegacyAsset.of("textures/entity/research_table_scroll.png").four("textures/models/restable2.png")
                 .forModel(RESEARCH_TABLE));
         all.add(block("research_table_quill", "tablequill"));
+        all.add(LegacyAsset.of("textures/entity/research_table_parchment.png").four("textures/misc/parchment.png"));
+        all.add(LegacyAsset.of("textures/entity/table.png").four("textures/models/table.png").forModel(TABLE));
         all.add(LegacyAsset.of("textures/entity/deconstruction_table.png").four("textures/models/decontable.png")
                 .forModel(WORKBENCH));
         all.add(LegacyAsset.of("textures/gui/deconstruction_table.png").four("textures/gui/gui_decontable.png"));
@@ -378,6 +382,9 @@ public final class LegacyAssets {
             all.add(block("legacy/" + pipe, pipe));
         }
         all.add(block("smelter_front", "al_furnace_front_off"));
+        for (String lifter : List.of("liftertop", "lifterside", "arcaneearbottom")) {
+            all.add(block("legacy/" + lifter, lifter));
+        }
         all.add(block("smelter_front_on", "al_furnace_front_on"));
         all.add(block("smelter_side", "al_furnace_side"));
         all.add(block("smelter_top", "al_furnace_top"));
@@ -828,9 +835,8 @@ public final class LegacyAssets {
         String[] models = {
             "block/arcane_ear_off", "block/arcane_ear_on", "block/arcane_workbench", "block/brain_jar_item",
             "block/candle", "block/crucible", "block/focal_manipulator", "block/infernal_furnace",
-            "block/legacy/lamp", "block/legacy/lamp_stand", "block/legacy/recharge_pedestal", "block/levitator_off",
-            "block/levitator_on", "block/mnemonic_matrix", "block/pedestal", "block/research_table",
-            "block/table_wood"};
+            "block/legacy/lamp", "block/legacy/lamp_stand", "block/legacy/recharge_pedestal",
+            "block/mnemonic_matrix", "block/pedestal"};
         for (String texture : textures) {
             all.add(LegacyAsset.of("textures/" + texture + ".png"));
         }

@@ -1,39 +1,7 @@
 {
-  "multipart": [
-    {
-      "apply": {
-        "model": "alchemia:block/research_table"
-      },
-      "when": {
-        "facing": "north"
-      }
-    },
-    {
-      "apply": {
-        "model": "alchemia:block/research_table",
-        "y": 90
-      },
-      "when": {
-        "facing": "east"
-      }
-    },
-    {
-      "apply": {
-        "model": "alchemia:block/research_table",
-        "y": 180
-      },
-      "when": {
-        "facing": "south"
-      }
-    },
-    {
-      "apply": {
-        "model": "alchemia:block/research_table",
-        "y": 270
-      },
-      "when": {
-        "facing": "west"
-      }
+  "variants": {
+    "": {
+      "model": "alchemia:block/research_table"
     }
-  ]
+  }
 }

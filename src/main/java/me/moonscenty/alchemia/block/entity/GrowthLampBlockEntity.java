@@ -1,5 +1,9 @@
 package me.moonscenty.alchemia.block.entity;
 
+import javax.annotation.Nullable;
+
+import me.moonscenty.alchemia.essentia.EssentiaTransport;
+
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
@@ -24,13 +28,14 @@ import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 
-public class GrowthLampBlockEntity extends BlockEntity implements EssentiaHolder {
+public class GrowthLampBlockEntity extends BlockEntity implements EssentiaHolder, EssentiaTransport {
     // original's values
     private static final int NUDGES = 100;
     private static final int REACHES = 6;
 
     private int charges;
     private boolean reserve;
+    private int drawDelay;
     private final List<BlockPos> columns = new ArrayList<>();
 
     public GrowthLampBlockEntity(BlockPos pos, BlockState state) {
@@ -38,9 +43,18 @@ public class GrowthLampBlockEntity extends BlockEntity implements EssentiaHolder
     }
 
     public static void tick(Level level, BlockPos pos, BlockState state, GrowthLampBlockEntity lamp) {
-        if (lamp.charges <= 0 && lamp.reserve) {
-            lamp.charges = NUDGES;
-            lamp.reserve = false;
+        if (lamp.charges <= 0) {
+            if (lamp.reserve) {
+                lamp.charges = NUDGES;
+                lamp.reserve = false;
+                lamp.setChanged();
+            } else if (lamp.draw(level, pos)) {
+                lamp.charges = NUDGES;
+                lamp.setChanged();
+            }
+        }
+        if (!lamp.reserve && lamp.draw(level, pos)) {
+            lamp.reserve = true;
             lamp.setChanged();
         }
         boolean powered = level.hasNeighborSignal(pos);
@@ -116,9 +130,60 @@ public class GrowthLampBlockEntity extends BlockEntity implements EssentiaHolder
         return true;
     }
 
+    private Direction facing() {
+        return getBlockState().getValue(LampBlock.FACING);
+    }
+
+    // original: every fifth try
+    private boolean draw(Level level, BlockPos pos) {
+        return ++drawDelay % 5 == 0 && EssentiaTransport.draw(level, pos, this, facing(), ModAspects.PLANT);
+    }
+
     @Override
-    public boolean reachableFrom(Direction side) {
-        return side == getBlockState().getValue(LampBlock.FACING);
+    public boolean connectable(Direction face) {
+        return face == facing();
+    }
+
+    @Override
+    public boolean canInputFrom(Direction face) {
+        return face == facing();
+    }
+
+    @Override
+    public Holder<Aspect> suctionType(@Nullable Direction face) {
+        return ModAspects.PLANT;
+    }
+
+    // original: no pull while a full reserve waits behind live charges
+    @Override
+    public int suctionAmount(@Nullable Direction face) {
+        return face == facing() && !(reserve && charges > 0) ? 128 : 0;
+    }
+
+    @Override
+    public boolean canOutputTo(Direction face) {
+        return false;
+    }
+
+    @Override
+    public int takeEssentia(Holder<Aspect> aspect, int amount, @Nullable Direction face) {
+        return 0;
+    }
+
+    @Override
+    public int addEssentia(Holder<Aspect> aspect, int amount, @Nullable Direction face) {
+        return 0;
+    }
+
+    @Nullable
+    @Override
+    public Holder<Aspect> essentiaType(@Nullable Direction face) {
+        return null;
+    }
+
+    @Override
+    public int essentiaAmount(@Nullable Direction face) {
+        return 0;
     }
 
     public int charges() {

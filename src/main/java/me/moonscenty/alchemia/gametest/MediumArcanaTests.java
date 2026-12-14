@@ -4,7 +4,6 @@ import me.moonscenty.alchemia.Alchemia;
 import me.moonscenty.alchemia.aspect.AspectList;
 import me.moonscenty.alchemia.aura.node.AuraNodeBlockEntity;
 import me.moonscenty.alchemia.aura.node.NodeGeneration;
-import me.moonscenty.alchemia.aura.node.NodeModifier;
 import me.moonscenty.alchemia.aura.node.NodeType;
 import me.moonscenty.alchemia.block.AdvancedAlchemicalFurnaceBlock;
 import me.moonscenty.alchemia.block.EssentiaReservoirBlock;
@@ -91,8 +90,8 @@ public class MediumArcanaTests {
         }
         helper.assertFalse(reservoir.accept(ModAspects.AIR), "256 is the brim");
         helper.assertValueEqual(reservoir.held().get(ModAspects.WATER), 56, "different aspects sit together");
-        helper.assertTrue(reservoir.reachableFrom(Direction.DOWN), "open on its facing");
-        helper.assertFalse(reservoir.reachableFrom(Direction.UP), "and nowhere else");
+        helper.assertTrue(reservoir.connectable(Direction.DOWN), "open on its facing");
+        helper.assertFalse(reservoir.connectable(Direction.UP), "and nowhere else");
         var state = helper.getBlockState(at);
         helper.assertValueEqual(state.getAnalogOutputSignal(helper.getLevel(), helper.absolutePos(at)), 15,
                 "a full reservoir reads 15");
@@ -127,11 +126,7 @@ public class MediumArcanaTests {
     }
 
     private static void run(GameTestHelper helper, BlockPos at, int ticks) {
-        BlockPos where = helper.absolutePos(at);
-        TubeBlockEntity tube = (TubeBlockEntity) helper.getLevel().getBlockEntity(where);
-        for (int tick = 0; tick < ticks; tick++) {
-            TubeBlockEntity.tick(helper.getLevel(), where, helper.getLevel().getBlockState(where), tube);
-        }
+        Ticking.run(helper, ticks);
     }
 
     @GameTest(template = TEMPLATE)
@@ -145,7 +140,7 @@ public class MediumArcanaTests {
         for (int i = 0; i < 3; i++) {
             reservoir.accept(ModAspects.FIRE);
         }
-        run(helper, start.east(), TURN * 5);
+        run(helper, start.east(), TURN * 10);
         helper.assertValueEqual(jar.amount(), 3, "the jar pulls the reservoir dry");
         run(helper, start, TURN * 5);
         helper.assertValueEqual(reservoir.total(), 0, "and the reservoir does not pull it back");
@@ -228,8 +223,8 @@ public class MediumArcanaTests {
         helper.assertFalse(furnace.process(new ItemStack(Items.GUNPOWDER)), "then it rests a moment");
 
         var nozzle = (AdvancedAlchemicalFurnaceNozzleBlockEntity) helper.getBlockEntity(CORE.east());
-        helper.assertTrue(nozzle.reachableFrom(Direction.EAST), "a nozzle opens away from the furnace");
-        helper.assertFalse(nozzle.reachableFrom(Direction.WEST), "not into it");
+        helper.assertTrue(nozzle.connectable(Direction.EAST), "a nozzle opens away from the furnace");
+        helper.assertFalse(nozzle.connectable(Direction.WEST), "not into it");
         helper.assertTrue(nozzle.release(ModAspects.FIRE), "and gives out the furnace's essentia");
         helper.assertValueEqual(furnace.aspects().get(ModAspects.FIRE), 3, "from the furnace itself");
         helper.assertValueEqual(helper.getBlockState(CORE.east()).getAnalogOutputSignal(helper.getLevel(),

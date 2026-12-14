@@ -1,5 +1,9 @@
 package me.moonscenty.alchemia.block.entity;
 
+import javax.annotation.Nullable;
+
+import me.moonscenty.alchemia.essentia.EssentiaTransport;
+
 import me.moonscenty.alchemia.aspect.Aspect;
 import me.moonscenty.alchemia.aspect.AspectList;
 import me.moonscenty.alchemia.block.EssentiaReservoirBlock;
@@ -16,7 +20,7 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.BlockState;
 
 // original TileEssentiaReservoir: 256 of anything, reached through one face only
-public class EssentiaReservoirBlockEntity extends SyncedBlockEntity implements EssentiaHolder {
+public class EssentiaReservoirBlockEntity extends SyncedBlockEntity implements EssentiaHolder, EssentiaTransport {
     public static final int CAPACITY = 256;
     private static final int COLOUR_EVERY = 20;
 
@@ -90,9 +94,79 @@ public class EssentiaReservoirBlockEntity extends SyncedBlockEntity implements E
         return true;
     }
 
+    private int fills;
+
+    // original TileEssentiaReservoir: draws from its face every five ticks, with suction 24
+    public static void serverTick(Level level, BlockPos pos, BlockState state, EssentiaReservoirBlockEntity reservoir) {
+        if (++reservoir.fills % 5 == 0 && reservoir.essentia.total() < CAPACITY) {
+            EssentiaTransport.fill(level, pos, reservoir, reservoir.facing(), null);
+        }
+    }
+
     @Override
-    public boolean reachableFrom(Direction side) {
-        return side == facing();
+    public boolean connectable(Direction face) {
+        return face == facing();
+    }
+
+    @Override
+    public boolean canInputFrom(Direction face) {
+        return face == facing();
+    }
+
+    @Override
+    public boolean canOutputTo(Direction face) {
+        return face == facing();
+    }
+
+    @Override
+    public int minimumSuction() {
+        return 24;
+    }
+
+    @Nullable
+    @Override
+    public Holder<Aspect> suctionType(@Nullable Direction face) {
+        return null;
+    }
+
+    @Override
+    public int suctionAmount(@Nullable Direction face) {
+        return essentia.total() < CAPACITY ? 24 : 0;
+    }
+
+    // original: only an unsided ask learns what is inside
+    @Nullable
+    @Override
+    public Holder<Aspect> essentiaType(@Nullable Direction face) {
+        var aspects = essentia.sortedByAmount();
+        return face == null && !aspects.isEmpty() ? aspects.get(0) : null;
+    }
+
+    @Override
+    public int essentiaAmount(@Nullable Direction face) {
+        return essentia.total();
+    }
+
+    @Override
+    public int takeEssentia(Holder<Aspect> aspect, int wanted, @Nullable Direction face) {
+        if (face == null || !canOutputTo(face) || essentia.get(aspect) < wanted) {
+            return 0;
+        }
+        essentia = essentia.reduce(aspect, wanted);
+        changed();
+        return wanted;
+    }
+
+    @Override
+    public int addEssentia(Holder<Aspect> aspect, int offered, @Nullable Direction face) {
+        if (face == null || !canInputFrom(face)) {
+            return 0;
+        }
+        int done = 0;
+        while (done < offered && accept(aspect)) {
+            done++;
+        }
+        return done;
     }
 
     public static void clientTick(Level level, BlockPos pos, BlockState state, EssentiaReservoirBlockEntity reservoir) {

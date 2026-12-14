@@ -18,6 +18,11 @@ public class FilterTubeBlockEntity extends TubeBlockEntity {
         super(ModBlockEntities.TUBE_FILTER.get(), pos, state);
     }
 
+    @Override
+    protected Holder<Aspect> filter() {
+        return only;
+    }
+
     public Optional<Holder<Aspect>> only() {
         return Optional.ofNullable(only);
     }

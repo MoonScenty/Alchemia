@@ -4,7 +4,6 @@ import java.util.List;
 
 import me.moonscenty.alchemia.Alchemia;
 import me.moonscenty.alchemia.block.entity.JarBlockEntity;
-import me.moonscenty.alchemia.block.entity.TubeBlockEntity;
 import me.moonscenty.alchemia.item.EssentiaResonatorItem;
 import me.moonscenty.alchemia.registry.ModAspects;
 import me.moonscenty.alchemia.registry.ModBlocks;
@@ -48,18 +47,13 @@ public class InstrumentTests {
 
         List<Component> lines = EssentiaResonatorItem.report(helper.getLevel(), helper.absolutePos(HERE),
                 Direction.UP);
-        helper.assertValueEqual(lines.size(), 2, "one line for what it holds and one for what it draws");
+        helper.assertValueEqual(lines.size(), 2, "one line for what it holds and one for its suction");
         helper.assertValueEqual(key(lines.get(0)), "item.alchemia.essentia_resonator.contains", "the first line");
         helper.assertValueEqual(argument(lines.get(0), 0), 3, "it holds three");
-        Component draws = (Component) argument(lines.get(1), 0);
-        helper.assertTrue(draws.getString().equals(ModAspects.FIRE.value().displayName().getString()),
-                "a jar with fire in it draws fire and nothing else, not " + draws.getString());
-
-        List<Component> side = EssentiaResonatorItem.report(helper.getLevel(), helper.absolutePos(HERE),
-                Direction.NORTH);
-        helper.assertValueEqual(side.size(), 2, "through the glass it still shows what it holds");
-        helper.assertValueEqual(key((Component) argument(side.get(1), 0)),
-                "item.alchemia.essentia_resonator.nothing", "but draws nothing");
+        helper.assertValueEqual(argument(lines.get(1), 0), 32, "an unlabelled jar pulls at 32");
+        Component type = (Component) argument(lines.get(1), 1);
+        helper.assertTrue(type.getString().equals(ModAspects.FIRE.value().displayName().getString()),
+                "a jar with fire in it pulls for fire, not " + type.getString());
 
         helper.setBlock(HERE.east(2), ModBlocks.ESSENTIA_SMELTER.get());
         helper.assertTrue(EssentiaResonatorItem.report(helper.getLevel(), helper.absolutePos(HERE.east(2)),
@@ -70,15 +64,11 @@ public class InstrumentTests {
     @GameTest(template = TEMPLATE)
     public static void theResonatorReadsATube(GameTestHelper helper) {
         helper.setBlock(HERE, ModBlocks.TUBE.get());
-        BlockPos at = helper.absolutePos(HERE);
-        List<Component> open = EssentiaResonatorItem.report(helper.getLevel(), at, Direction.EAST);
-        helper.assertValueEqual(key((Component) argument(open.get(0), 0)),
-                "item.alchemia.essentia_resonator.anything", "an open tube draws anything");
-
-        ((TubeBlockEntity) helper.getBlockEntity(HERE)).shut(Direction.EAST, true);
-        List<Component> shut = EssentiaResonatorItem.report(helper.getLevel(), at, Direction.EAST);
-        helper.assertValueEqual(key((Component) argument(shut.get(0), 0)),
-                "item.alchemia.essentia_resonator.nothing", "a shut side draws nothing");
+        List<Component> lines = EssentiaResonatorItem.report(helper.getLevel(), helper.absolutePos(HERE),
+                Direction.EAST);
+        helper.assertValueEqual(lines.size(), 1, "an empty tube only tells its suction");
+        helper.assertValueEqual(key((Component) argument(lines.get(0), 1)),
+                "item.alchemia.essentia_resonator.untyped", "a lone tube pulls for nothing in particular");
 
         helper.setBlock(HERE.above(), Blocks.STONE);
         helper.assertTrue(EssentiaResonatorItem.report(helper.getLevel(), helper.absolutePos(HERE.above()),

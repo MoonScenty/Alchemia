@@ -167,6 +167,8 @@ public class AlchemiaClientSetup {
         ModBlocks.TALLOW_CANDLES.forEach((dye, candle) -> event.register((stack, tint) ->
                 tint == 0 ? FastColor.ARGB32.opaque(dye.getMapColor().col) : -1, candle.get()));
         event.register((stack, tint) -> tint == 0 ? named(stack) : PLAIN, ModItems.PHIAL.get());
+        event.register((stack, tint) -> tint == 0 ? FastColor.ARGB32.opaque(0x00A000)
+                : tint == 1 ? FastColor.ARGB32.opaque(0xDD11FF) : -1, ModBlocks.LEVITATOR.get());
         ModItems.APPRENTICE_RINGS.values().forEach(ring -> event.register((stack, tint) ->
                 FastColor.ARGB32.opaque(ring.get().primal().value().color()), ring.get()));
         event.register((stack, tint) -> {
@@ -259,6 +261,9 @@ public class AlchemiaClientSetup {
                                      : jar.colour())
                         : 0xFFFFFF, ModBlocks.JAR.get(), ModBlocks.VOID_JAR.get());
 
+        // original BlockLifterRenderer: a green glow on top, violet at the sides
+        event.register((state, level, pos, tint) -> tint == 0 ? 0x00A000 : tint == 1 ? 0xDD11FF : -1,
+                ModBlocks.LEVITATOR.get());
         ModBlocks.INFUSED_STONES.forEach((type, stone) -> event.register(
                 (state, level, pos, tint) -> tint == 0 ? type.colour() : -1, stone.get()));
         // original BlockMagicalLeaves.colorMultiplier: the biome's foliage
@@ -283,7 +288,8 @@ public class AlchemiaClientSetup {
         }, ModBlocks.CENTRIFUGE.get().asItem(), ModBlocks.CRYSTALLIZER.get().asItem(),
                 ModBlocks.ARCANE_BORE.get().asItem(), ModBlocks.ARCANE_BORE_BASE.get().asItem(),
                 ModBlocks.VIS_RELAY.get().asItem(), ModBlocks.WORKBENCH_CHARGER.get().asItem(),
-                ModBlocks.NODE_TRANSDUCER.get().asItem(), ModBlocks.DECONSTRUCTION_TABLE.get().asItem());
+                ModBlocks.NODE_TRANSDUCER.get().asItem(), ModBlocks.DECONSTRUCTION_TABLE.get().asItem(),
+                ModBlocks.WOODEN_TABLE.get().asItem());
         event.registerItem(new net.neoforged.neoforge.client.extensions.common.IClientItemExtensions() {
             @Override
             public net.minecraft.client.renderer.BlockEntityWithoutLevelRenderer getCustomRenderer() {
@@ -378,6 +384,7 @@ public class AlchemiaClientSetup {
     @SubscribeEvent
     public static void registerRenderers(EntityRenderersEvent.RegisterRenderers event) {
         event.registerBlockEntityRenderer(ModBlockEntities.RESEARCH_TABLE.get(), ResearchTableRenderer::new);
+        event.registerBlockEntityRenderer(ModBlockEntities.TABLE.get(), TableRenderer::new);
         event.registerBlockEntityRenderer(ModBlockEntities.ELDRITCH_ALTAR.get(), EldritchCapRenderer::new);
         event.registerBlockEntityRenderer(ModBlockEntities.MANA_POD.get(), ManaPodRenderer::new);
         event.registerBlockEntityRenderer(ModBlockEntities.ELDRITCH_CAP.get(), EldritchCapRenderer::new);

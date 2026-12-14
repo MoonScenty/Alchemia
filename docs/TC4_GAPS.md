@@ -214,7 +214,7 @@ Advanced Alchemical Furnace(+nozzle), Alchemical Centrifuge, Essentia Reservoir,
 - 불꽃·연기가 TC4는 네 면, 우리는 앞면에서만 나온다. TC4에 없는 crackle 소리가 있다(EssentiaSmelterBlock.java:133-150).
 - 크기 작음 — 문서 기록 없음.
 
-**Essentia Tube 계열 동작**(TileTube·TileTubeValve·TileTubeFilter·TileTubeBuffer·TileTubeRestrict·TileTubeOneway, blockTube 0/1/3/4/5/6) — 동작 다름
+~~**Essentia Tube 계열 동작**(TileTube·TileTubeValve·TileTubeFilter·TileTubeBuffer·TileTubeRestrict·TileTubeOneway, blockTube 0/1/3/4/5/6)~~ — 고침(2026-12-14): TC4 흡입 체계대로 옮겼다(`EssentiaTransport`). 관은 1점을 쥐고 2틱마다 이웃 흡입 −1(Restricted ÷2)을 받으며, 5틱마다 한 칸 옮긴다. 다른 상의 흡입이 부딪치면 fizz 소리와 상 색 vent 입자를 내고 40틱 쉰다. Jar 32·라벨 64, Void Jar 32·라벨 48, Buffer 1·Bellows마다 32·조임, Centrifuge·Crystallizer·Thaumatorium 128/64, Reservoir 24, 램프·Arcane Bore Base 128 등 장치 값도 TC4대로다. Essentia Resonator도 TC4처럼 담긴 양과 흡입 세기·상을 알려 준다. 옛 설명: 동작 다름
 - TC4의 흡입 수치 모델이 없다. TC4 관은 1점을 쥐고 2틱마다 흡입을 계산한다(이웃 −1, Restricted ÷2). 5틱마다 한 칸 옮기고, 흡입이 부딪치면 fizz 소리와 vent 입자가 난다.
 - 우리는 받는 쪽이 10틱마다 96칸을 훑어 1점을 바로 끌어온다(TubeBlockEntity.java:7-8). 그래서 라벨 단지 64 대 32 우선순위, venting, Buffer·Bellows 값, Restricted 동작이 TC4와 다르다.
 - 크기 큼 — 문서 기록 있음(PORTING_PLAN 326, 338, 1173, 1216).
@@ -224,11 +224,11 @@ Advanced Alchemical Furnace(+nozzle), Alchemical Centrifuge, Essentia Reservoir,
 - TC4는 BlockTubeRenderer가 jar에 있는 `pipe_*` 그림 아홉 장으로 상자를 그린다(BlockTube.java:67-75).
 - 크기 큼 — 문서 기록 있음(2단계 "관 메시").
 
-**Directional Essentia Tube**(TileTubeOneway, blockTube 6) — 동작 다름
+~~**Directional Essentia Tube**(TileTubeOneway, blockTube 6)~~ — 고침(2026-12-14): 가운데를 지팡이로 치면 다음 연결 면으로 돌고, 놓을 때는 댄 블록 쪽으로 흐른다(BlockTubeItem). Valve도 가운데를 치면 손잡이가 빈 면으로 옮겨 가고, 놓을 때 누른 면이 손잡이 쪽이다. 옛 설명: 동작 다름
 - 방향은 놓을 때만 정해진다. TC4는 가운데를 지팡이로 누르면 다음 연결 면으로 돈다. 우리는 가운데를 눌러도 아무 일도 없다(TubeBlock.java:161-163).
 - 크기 작음 — 문서 기록 없음.
 
-**Filtered Essentia Tube**(TileTubeFilter, blockTube 3) — 동작 다름
+~~**Filtered Essentia Tube**(TileTubeFilter, blockTube 3)~~ — 고침(2026-12-14): 상이 적힌 Jar Label만 받고(라벨은 쓰인다), 웅크려 쓰면 빈 라벨로 돌려준다. 옛 기록의 "Phial만 받는다"는 틀렸다. TC4는 `itemResource` 13(라벨)을 받는다(BlockTube.java:295-338). 옛 설명: 동작 다름
 - 우리는 Phial 말고 원시 Shard로도 필터를 건다(FilterTubeBlock.java:56, 94). TC4는 Phial만 받는다.
 - 크기 작음 — 문서 기록 있음(PORTING_PLAN 335).
 
@@ -262,16 +262,16 @@ Advanced Alchemical Furnace(+nozzle), Alchemical Centrifuge, Essentia Reservoir,
 - 몸체가 보이지 않는다. TC4는 `ModelArcaneWorkbench`에 `worktable.png`를 입혀 그린다(TileArcaneWorkbenchRenderer:23). 우리 `block/arcane_workbench`는 `withoutFour`에 있다(LegacyAssets.java:789). `worktable.png`는 매핑조차 없고, 렌더러는 완드만 그린다.
 - 완드 위치가 다르다: TC4 (0.65, 1.0625, 0.25), 우리 (0.55, 1.0625, 0.2)(ArcaneWorkbenchRenderer.java:18-20). 바닐라 아이템 변환을 보정한 값인지는 확인 못 함.
 - 우리는 열 때 바닐라 양털 소리를 낸다(ArcaneWorkbenchBlock.java:48). TC4는 소리가 없다.
-- TC4는 지팡이로도 Table을 작업대로 바꾼다(BlockTable.java:282-287). 우리는 지팡이면 바꾸지 않는다(WoodenTableBlock.java:29).
+- ~~TC4는 지팡이로도 Table을 작업대로 바꾼다(BlockTable.java:282-287). 우리는 지팡이면 바꾸지 않는다(WoodenTableBlock.java:29).~~ 고침(2026-12-14): 지팡이로도 바뀌고, 지팡이만 작업대에 들어가지 않는다.
 - 크기 중간 — 문서 기록 있음(몸체만, 2단계). 완드 위치·소리·지팡이는 기록 없음.
 
-**Research Table**(TileResearchTable, blockTable 2~13) — 동작 다름(+그림 다름)
+~~**Research Table**(TileResearchTable, blockTable 2~13)~~ — 고침(2026-12-14): Table 둘을 붙여 놓고 Scribing Tools로 쳐야 두 칸 탁자가 된다. 연구 탁자 아이템은 없고 부수면 Table이 나오며, 짝이 사라지면 Table로 돌아간다. 어느 칸이든 늘 화면을 연다. 몸체는 `ModelResearchTable`, 깃펜·잉크병·양피지 여섯 장을 TC4 렌더러대로 그린다. 남은 것: 노트 색 리본은 늘 회색(0x999999)이고, 아이템이 없어져 데이터 맵의 Research Table 상(Mind 4)이 쓰이지 않는다. 옛 설명: 동작 다름(+그림 다름)
 - TC4는 Table 두 개를 붙여 놓고 Scribing Tools로 쳐야 두 칸짜리 탁자가 된다(ItemInkwell.java:44-59). 우리는 Table 하나로 한 칸짜리가 된다(WoodenTableBlock.java:35-39).
 - TC4는 부수면 Table이 나오고, 연구 탁자 아이템이 따로 없다(BlockTable.java:100-107). 우리에게는 `research_table` 아이템이 있고 부수면 그것이 나온다.
 - 우리는 우클릭으로 도구·노트를 바로 꽂고 `BOOK_PUT`·`BOOK_PAGE_TURN` 소리를 낸다(ResearchTableBlock.java:114, 129). TC4는 늘 화면을 연다. 몸체(`restable.png`, ModelResearchTable)도 그리지 않는다.
 - 크기 큼 — 문서 기록: 몸체 두 칸 문제만 2단계에 있다. 만들기·드롭·소리는 기록 없음.
 
-**Table**(TileTable, blockTable 0/1) — 그림 다름
+~~**Table**(TileTable, blockTable 0/1)~~ — 고침(2026-12-14): `ModelTable`·`table.png`로 그리고, X축으로 놓으면 90° 돈다. 경도 2.5. 아이템도 같은 모델이다. 옛 설명: 그림 다름
 - TC4는 `table.png` 모델을 렌더러로 그리고, 놓는 방향에 따라 메타 0/1로 90° 돌린다(TileTableRenderer:23-27, BlockTable.java:75-81). 우리 `block/table_wood`는 `withoutFour`에 있어 빠진 모델이고, 방향이 없으며, `table.png` 매핑도 없다.
 - 경도가 우리 2.0, TC4 2.5다.
 - 크기 중간 — 문서 기록 있음(모양만). 방향·경도는 기록 없음.
@@ -358,7 +358,7 @@ Advanced Alchemical Furnace(+nozzle), Alchemical Centrifuge, Essentia Reservoir,
 - 우리는 여섯 방향 FACING이고(ArcaneEarBlock.java:37, 64), 모델은 `withoutFour`에 있는 TC5 `arcane_ear_on/off` JSON이다. 64칸·10틱 신호·음 25단은 같다. 소리 종류를 블록 `instrument()`로 읽는 것은 1.21 적응이다.
 - 크기 중간 — 문서 기록 있음(모양만, 1561). 방향 차이는 기록 없음.
 
-**Arcane Levitator**(TileLifter, blockLifter) — TC5 대체물
+~~**Arcane Levitator**(TileLifter, blockLifter)~~ — 고침(2026-12-14): TileLifter대로 위로만 민다. 범위 10, 아래에 쌓인 신호 없는 Levitator마다 +10, 100틱마다 다시 재고, 자신이나 위 칸에 신호가 있으면 멈춘다. 웅크리면 천천히 내려온다. 블록은 `liftertop`·`lifterside`·`arcaneearbottom` 상자에 `animatedglow`를 안쪽에 덧그리고(위 초록, 옆 보라), 위에 반짝이를 낸다. 경도 2.5. 옛 설명: TC5 대체물
 - TC4는 위로만 민다. 범위는 기본 10이고, 아래에 신호 없는 Levitator가 하나 쌓일 때마다 +10이다. 100틱마다 다시 재고, 자신이나 위 칸에 신호가 있으면 멈춘다(TileLifter.java:22-40). 블록은 `liftertop`·`lifterside`·`arcaneearbottom`에 `animatedglow`를 덧그린 꽉 찬 상자다(BlockLifter.java:36-39).
 - 우리는 여섯 방향이다. 클릭으로 범위 4/8/16/32를 고르고, 옆으로 밀 때 띄워 주며, 공기 반짝이를 낸다(LevitatorBlockEntity.java:25, 125). 모델은 `withoutFour`에 있는 TC5 `levitator_on/off` JSON이다.
 - 크기 큼 — 문서 기록 틀림. 1563은 "TC4 그림이 없는 것: Levitator"라고 적었지만, jar에 `liftertop`·`lifterside`가 있다.
@@ -855,7 +855,7 @@ Cinnabar ore(청크당 18, Y 0~50, 한 블록씩, 맨 돌), Amber ore(청크당 
 #### 기초 (BASICS)
 
 - **CAP_iron, ROD_wood** — 없음 — TC4는 가상(virtual)·자동 연구로 두어 목록에 그리지 않는다(CRs 기초 블록, `ResearchCategories.java:42`). 우리는 항목이 없고 철 캡·나무 막대가 처음부터 열려 있다. 보이는 차이는 없다. — 크기 작음 — 문서 기록 없음
-- **RESTABLE 조립 도면** — 페이지 다름 — TC4는 1×2×2 [빈칸, 잉크병, 탁자, 탁자]로 두 칸 탁자다(CRs 782 근처). 우리는 1×2×1 [Scribing Tools, 탁자]다(MRsP:672). — 크기 작음 — 문서 기록 있음(PORTING_PLAN 2단계 "Research Table 몸체 두 칸짜리")
+- ~~**RESTABLE 조립 도면**~~ — 고침(2026-12-14): [빈칸, Scribing Tools, Table, Table] 1×2×2로 맞췄다. 옛 설명: 페이지 다름 — TC4는 1×2×2 [빈칸, 잉크병, 탁자, 탁자]로 두 칸 탁자다(CRs 782 근처). 우리는 1×2×1 [Scribing Tools, 탁자]다(MRsP:672). — 크기 작음 — 문서 기록 있음(PORTING_PLAN 2단계 "Research Table 몸체 두 칸짜리")
 
 #### 마법학 (THAUMATURGY)
 
@@ -928,7 +928,7 @@ TC4 연구 글에는 있는데 우리 코드에는 없는 동작이다. 글에�
 - Crucible: 웅크리고 완드로 치면 비운다.
 - Advanced Alchemical Furnace: 원시 진주가 조립 뒤에도 남는다. 알렘빅은 다섯까지 쌓는다.
 - Bellows: Infernal Furnace의 플럭스를 줄인다.
-- 관의 흡입·막힘·밸브 완드 돌리기와 Research Table 두 칸은 8번 묶음에서 다룬다. 고친 뒤 그 연구 글도 바꿔야 한다.
+- ~~관의 흡입·막힘·밸브 완드 돌리기와 Research Table 두 칸은 8번 묶음에서 다룬다. 고친 뒤 그 연구 글도 바꿔야 한다.~~ 고침(2026-12-14): 묶음 8에서 고치고 관·Buffer·Filter·Research Table·Table·Levitator 글을 새로 썼다.
 
 ### 확인 못 함
 

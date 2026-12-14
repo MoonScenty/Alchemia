@@ -1,5 +1,7 @@
 package me.moonscenty.alchemia.block.entity;
 
+import me.moonscenty.alchemia.essentia.EssentiaTransport;
+
 import javax.annotation.Nullable;
 
 import me.moonscenty.alchemia.aspect.Aspect;
@@ -13,7 +15,7 @@ import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 
 // original TileAlchemyFurnaceAdvancedNozzle: lets tubes draw from the furnace, on the side facing away from it
-public class AdvancedAlchemicalFurnaceNozzleBlockEntity extends BlockEntity implements EssentiaHolder {
+public class AdvancedAlchemicalFurnaceNozzleBlockEntity extends BlockEntity implements EssentiaHolder, EssentiaTransport {
     public AdvancedAlchemicalFurnaceNozzleBlockEntity(BlockPos pos, BlockState state) {
         super(ModBlockEntities.ADVANCED_ALCHEMICAL_FURNACE_NOZZLE.get(), pos, state);
     }
@@ -51,13 +53,58 @@ public class AdvancedAlchemicalFurnaceNozzleBlockEntity extends BlockEntity impl
     }
 
     @Override
-    public boolean reachableFrom(Direction side) {
+    public boolean connectable(Direction face) {
         Direction towards = towardsFurnace();
-        return towards != null && side == towards.getOpposite();
+        return towards != null && face == towards.getOpposite();
     }
 
     @Override
-    public boolean takesFrom(Direction side) {
+    public boolean canOutputTo(Direction face) {
+        return connectable(face);
+    }
+
+    @Override
+    public boolean canInputFrom(Direction face) {
         return false;
+    }
+
+    @Nullable
+    @Override
+    public Holder<Aspect> suctionType(@Nullable Direction face) {
+        return null;
+    }
+
+    @Override
+    public int suctionAmount(@Nullable Direction face) {
+        return 0;
+    }
+
+    @Override
+    public int addEssentia(Holder<Aspect> aspect, int amount, @Nullable Direction face) {
+        return 0;
+    }
+
+    @Nullable
+    @Override
+    public Holder<Aspect> essentiaType(@Nullable Direction face) {
+        var aspects = held().sortedByAmount();
+        return aspects.isEmpty() ? null : aspects.get(0);
+    }
+
+    @Override
+    public int essentiaAmount(@Nullable Direction face) {
+        Holder<Aspect> first = essentiaType(face);
+        return first == null ? 0 : held().get(first);
+    }
+
+    @Override
+    public int takeEssentia(Holder<Aspect> aspect, int amount, @Nullable Direction face) {
+        if (face == null || !canOutputTo(face) || held().get(aspect) < amount) {
+            return 0;
+        }
+        for (int done = 0; done < amount; done++) {
+            release(aspect);
+        }
+        return amount;
     }
 }

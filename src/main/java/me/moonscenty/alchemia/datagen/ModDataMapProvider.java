@@ -303,7 +303,6 @@ public class ModDataMapProvider extends DataMapProvider {
 
         complex(ModBlocks.WOODEN_TABLE, a(TOOL, 1));
         like(ModBlocks.ARCANE_WORKBENCH, ModBlocks.WOODEN_TABLE, a(CRAFT, 4), AspectList.EMPTY);
-        like(ModBlocks.RESEARCH_TABLE, ModBlocks.WOODEN_TABLE, a(MIND, 4), AspectList.EMPTY);
         item(ModBlocks.TAINT_CRUST, a(TREE, 1).add(TAINT, 3));
         item(ModBlocks.TAINT_SOIL, a(EARTH, 1).add(TAINT, 3));
         item(ModBlocks.TAINT_FIBRE, a(LIFE, 1).add(TAINT, 2));

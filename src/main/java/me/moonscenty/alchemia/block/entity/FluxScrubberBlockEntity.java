@@ -1,5 +1,9 @@
 package me.moonscenty.alchemia.block.entity;
 
+import javax.annotation.Nullable;
+
+import me.moonscenty.alchemia.essentia.EssentiaTransport;
+
 import me.moonscenty.alchemia.aspect.Aspect;
 import me.moonscenty.alchemia.aspect.AspectList;
 import me.moonscenty.alchemia.aura.visnet.VisNet;
@@ -23,7 +27,7 @@ import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
 
 // original TileFluxScrubber
-public class FluxScrubberBlockEntity extends SyncedBlockEntity implements EssentiaHolder {
+public class FluxScrubberBlockEntity extends SyncedBlockEntity implements EssentiaHolder, EssentiaTransport {
     private static final int REACH = 16;
     private static final int LOOKS_PER_TICK = 16;
     private static final int POWER_PER_CLEAN = 5;
@@ -121,18 +125,55 @@ public class FluxScrubberBlockEntity extends SyncedBlockEntity implements Essent
     }
 
     @Override
-    public boolean reachableFrom(Direction side) {
-        return side == facing();
+    public boolean connectable(Direction face) {
+        return face == facing();
     }
 
     @Override
-    public boolean takesFrom(Direction side) {
+    public boolean canOutputTo(Direction face) {
+        return face == facing();
+    }
+
+    @Override
+    public boolean canInputFrom(Direction face) {
         return false;
     }
 
+    @Nullable
     @Override
-    public boolean givesTo(Direction side) {
-        return side == facing();
+    public Holder<Aspect> suctionType(@Nullable Direction face) {
+        return null;
+    }
+
+    @Override
+    public int suctionAmount(@Nullable Direction face) {
+        return 0;
+    }
+
+    @Override
+    public int addEssentia(Holder<Aspect> aspect, int amount, @Nullable Direction face) {
+        return 0;
+    }
+
+    @Override
+    public Holder<Aspect> essentiaType(@Nullable Direction face) {
+        return ModAspects.MAGIC;
+    }
+
+    @Override
+    public int essentiaAmount(@Nullable Direction face) {
+        return essentia;
+    }
+
+    @Override
+    public int takeEssentia(Holder<Aspect> aspect, int amount, @Nullable Direction face) {
+        if (face == null || !canOutputTo(face) || !aspect.is(ModAspects.MAGIC.getKey())) {
+            return 0;
+        }
+        int giving = Math.min(amount, essentia);
+        essentia -= giving;
+        setChanged();
+        return giving;
     }
 
     @Override

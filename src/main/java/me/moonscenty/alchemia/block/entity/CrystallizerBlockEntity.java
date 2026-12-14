@@ -1,5 +1,7 @@
 package me.moonscenty.alchemia.block.entity;
 
+import me.moonscenty.alchemia.essentia.EssentiaTransport;
+
 import javax.annotation.Nullable;
 
 import me.moonscenty.alchemia.aspect.Aspect;
@@ -24,7 +26,7 @@ import net.neoforged.neoforge.capabilities.Capabilities;
 import net.neoforged.neoforge.items.IItemHandler;
 import net.neoforged.neoforge.items.ItemHandlerHelper;
 
-public class CrystallizerBlockEntity extends SyncedBlockEntity implements EssentiaHolder, Spills {
+public class CrystallizerBlockEntity extends SyncedBlockEntity implements EssentiaHolder, EssentiaTransport, Spills {
     private static final int WORKS_EVERY = 5;
     private static final int WORK = 200;
     public static final int VENTS = 0;
@@ -118,10 +120,7 @@ public class CrystallizerBlockEntity extends SyncedBlockEntity implements Essent
     }
 
     private void drawFromBehind(Level level, BlockPos pos) {
-        Holder<Aspect> drawn = EssentiaHolder.drawFrom(level, pos, facing(), held -> true);
-        if (drawn != null) {
-            accept(drawn);
-        }
+        EssentiaTransport.fill(level, pos, this, facing(), null);
     }
 
     private void eject(Level level, BlockPos pos) {
@@ -184,13 +183,54 @@ public class CrystallizerBlockEntity extends SyncedBlockEntity implements Essent
     }
 
     @Override
-    public boolean reachableFrom(Direction side) {
-        return side == facing();
+    public boolean connectable(Direction face) {
+        return face == facing();
     }
 
     @Override
-    public boolean givesTo(Direction side) {
+    public boolean canInputFrom(Direction face) {
+        return face == facing();
+    }
+
+    @Override
+    public boolean canOutputTo(Direction face) {
         return false;
+    }
+
+    @Nullable
+    @Override
+    public Holder<Aspect> suctionType(@Nullable Direction face) {
+        return null;
+    }
+
+    // original: 128 at its face while empty, else 64; nothing when powered
+    @Override
+    public int suctionAmount(@Nullable Direction face) {
+        if (level == null || level.hasNeighborSignal(worldPosition)) {
+            return 0;
+        }
+        return face == facing() && aspect == null ? 128 : 64;
+    }
+
+    @Nullable
+    @Override
+    public Holder<Aspect> essentiaType(@Nullable Direction face) {
+        return aspect;
+    }
+
+    @Override
+    public int essentiaAmount(@Nullable Direction face) {
+        return aspect == null ? 0 : 1;
+    }
+
+    @Override
+    public int takeEssentia(Holder<Aspect> wanted, int amount, @Nullable Direction face) {
+        return 0;
+    }
+
+    @Override
+    public int addEssentia(Holder<Aspect> offered, int amount, @Nullable Direction face) {
+        return face != null && canInputFrom(face) && amount > 0 && accept(offered) ? 1 : 0;
     }
 
     @Override

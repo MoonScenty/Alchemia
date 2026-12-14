@@ -50,6 +50,26 @@ public final class CrystalSparks {
         }
     }
 
+    // original ClientProxy.sparkle(x, y, z, size, type, gravity): one FXSparkle that passes through blocks
+    public static void sparkle(ClientLevel level, double x, double y, double z, float size, int type, float gravity) {
+        RandomSource random = level.random;
+        if (random.nextInt(6) >= ParticleBudget.scale(2)) {
+            return;
+        }
+        int every = 6;
+        float scale = (random.nextFloat() * 0.5F + 0.5F) * 2.0F * size;
+        float[] rgb = colour(random, type);
+        Minecraft.getInstance().particleEngine.add(new GenericParticle(level, x, y, z, 0.0, 0.0, 0.0,
+                LegacySheet.GLOW, 16)
+                .lasts(3 * every)
+                .colour(rgb[0], rgb[1], rgb[2])
+                .cells(64, 4, every)
+                .loops()
+                .slows(0.908)
+                .falls(gravity)
+                .size(scale, scale / (3 * every)));
+    }
+
     // original FXSparkle colour types
     private static float[] colour(RandomSource random, int type) {
         return switch (type) {

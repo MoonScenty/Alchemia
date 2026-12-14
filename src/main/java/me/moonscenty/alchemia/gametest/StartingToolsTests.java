@@ -43,7 +43,16 @@ public class StartingToolsTests {
         helper.setBlock(bench, ModBlocks.WOODEN_TABLE.get());
 
         use(helper, player, desk, new ItemStack(ModItems.SCRIBING_TOOLS.get()));
+        helper.assertBlockPresent(ModBlocks.WOODEN_TABLE.get(), desk);
+        helper.assertTrue(player.getMainHandItem().is(ModItems.SCRIBING_TOOLS.get()),
+                "one table alone is no desk, and keeps the tools in hand");
+
+        BlockPos far = desk.south();
+        helper.setBlock(far, ModBlocks.WOODEN_TABLE.get());
+        use(helper, player, desk, new ItemStack(ModItems.SCRIBING_TOOLS.get()));
         helper.assertBlockPresent(ModBlocks.RESEARCH_TABLE.get(), desk);
+        helper.assertTrue(helper.getBlockState(far).getValue(me.moonscenty.alchemia.block.WoodenTableBlock.JOINED),
+                "the table beside it is its other half");
         if (!(helper.getBlockEntity(desk) instanceof ResearchTableBlockEntity table)
                 || !table.get(ResearchTableBlockEntity.SLOT_TOOLS).is(ModItems.SCRIBING_TOOLS.get())) {
             throw new net.minecraft.gametest.framework.GameTestAssertException("the tools should be on the desk");
@@ -56,6 +65,9 @@ public class StartingToolsTests {
                 || !workbench.getItem(ArcaneWorkbenchBlockEntity.SLOT_WAND).is(ModItems.WAND.get())) {
             throw new net.minecraft.gametest.framework.GameTestAssertException("the wand should be in its slot");
         }
+
+        helper.setBlock(far, net.minecraft.world.level.block.Blocks.AIR);
+        helper.assertBlockPresent(ModBlocks.WOODEN_TABLE.get(), desk);
         helper.succeed();
     }
 

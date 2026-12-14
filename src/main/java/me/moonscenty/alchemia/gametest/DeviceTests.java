@@ -144,8 +144,9 @@ public class DeviceTests {
         helper.setBlock(at, ModBlocks.GROWTH_LAMP.get().defaultBlockState()
                 .setValue(me.moonscenty.alchemia.block.LampBlock.FACING, Direction.DOWN));
         var lamp = (me.moonscenty.alchemia.block.entity.GrowthLampBlockEntity) helper.getBlockEntity(at);
-        helper.assertTrue(lamp.reachableFrom(Direction.DOWN), "fed from the face it hangs from");
-        helper.assertFalse(lamp.reachableFrom(Direction.UP), "and from nowhere else");
+        helper.assertTrue(lamp.connectable(Direction.DOWN), "fed from the face it hangs from");
+        helper.assertFalse(lamp.connectable(Direction.UP), "and from nowhere else");
+        helper.assertValueEqual(lamp.suctionAmount(Direction.DOWN), 128, "pulling hard");
         helper.assertFalse(lamp.wants(me.moonscenty.alchemia.registry.ModAspects.FIRE), "and only herba");
         helper.assertTrue(lamp.accept(me.moonscenty.alchemia.registry.ModAspects.PLANT), "takes a point");
         helper.assertFalse(lamp.wants(me.moonscenty.alchemia.registry.ModAspects.PLANT), "but only one in hand");
@@ -205,8 +206,7 @@ public class DeviceTests {
     @GameTest(template = TEMPLATE, timeoutTicks = 100)
     public static void aLevitatorLiftsWhatIsOverIt(GameTestHelper helper) {
         BlockPos at = new BlockPos(3, 2, 3);
-        helper.setBlock(at, ModBlocks.LEVITATOR.get().defaultBlockState()
-                .setValue(me.moonscenty.alchemia.block.LevitatorBlock.FACING, Direction.UP));
+        helper.setBlock(at, ModBlocks.LEVITATOR.get());
         var item = helper.spawnItem(net.minecraft.world.item.Items.FEATHER, 3.5F, 3.2F, 3.5F);
         double from = item.getY();
         helper.runAfterDelay(30, () -> {
@@ -218,17 +218,31 @@ public class DeviceTests {
     @GameTest(template = TEMPLATE, timeoutTicks = 100)
     public static void aLevitatorStopsShortOfASolidBlock(GameTestHelper helper) {
         BlockPos at = new BlockPos(3, 2, 3);
-        helper.setBlock(at, ModBlocks.LEVITATOR.get().defaultBlockState()
-                .setValue(me.moonscenty.alchemia.block.LevitatorBlock.FACING, Direction.UP));
+        helper.setBlock(at, ModBlocks.LEVITATOR.get());
         helper.setBlock(at.above(3), Blocks.STONE);
         var levitator = (me.moonscenty.alchemia.block.entity.LevitatorBlockEntity) helper.getBlockEntity(at);
-        helper.assertValueEqual(levitator.range(), 8, "eight blocks to begin with");
-        levitator.stepRange();
-        levitator.stepRange();
-        levitator.stepRange();
-        helper.assertValueEqual(levitator.range(), 4, "and round through sixteen and thirty-two to four");
-        helper.runAfterDelay(20, () -> {
+        helper.runAfterDelay(5, () -> {
             helper.assertValueEqual(levitator.reach(), 2, "it reaches the two blocks below the stone");
+            helper.succeed();
+        });
+    }
+
+    @GameTest(template = TEMPLATE, timeoutTicks = 100)
+    public static void stackedLevitatorsReachFurther(GameTestHelper helper) {
+        BlockPos low = new BlockPos(3, 1, 3);
+        helper.setBlock(low, ModBlocks.LEVITATOR.get());
+        helper.setBlock(low.above(), ModBlocks.LEVITATOR.get());
+        var top = (me.moonscenty.alchemia.block.entity.LevitatorBlockEntity) helper.getBlockEntity(low.above());
+        helper.runAfterDelay(5, () -> {
+            // original: ten, and ten for the lifter under it; the test space stops it first
+            int open = 0;
+            BlockPos over = helper.absolutePos(low.above(2));
+            while (open < 20 && !helper.getLevel().getBlockState(over.above(open)).isSolidRender(helper.getLevel(),
+                    over.above(open))) {
+                open++;
+            }
+            helper.assertValueEqual(top.reach(), Math.min(20, open), "the lifter under it adds ten");
+            helper.assertTrue(top.reach() > 10 || open <= 10, "more than one alone");
             helper.succeed();
         });
     }

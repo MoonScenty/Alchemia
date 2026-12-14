@@ -86,6 +86,13 @@ public class JarBlock extends BaseEntityBlock {
     }
 
     @Override
+    public <T extends BlockEntity> net.minecraft.world.level.block.entity.BlockEntityTicker<T> getTicker(Level level,
+            BlockState state, net.minecraft.world.level.block.entity.BlockEntityType<T> type) {
+        return level.isClientSide ? null : createTickerHelper(type,
+                me.moonscenty.alchemia.registry.ModBlockEntities.JAR.get(), JarBlockEntity::tick);
+    }
+
+    @Override
     public BlockEntity newBlockEntity(BlockPos pos, BlockState state) {
         return new JarBlockEntity(pos, state);
     }

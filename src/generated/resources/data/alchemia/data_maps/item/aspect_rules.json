@@ -64,12 +64,6 @@
       },
       "derive": true
     },
-    "alchemia:research_table": {
-      "add": {
-        "alchemia:cognitio": 4
-      },
-      "like": "alchemia:wooden_table"
-    },
     "alchemia:thaumonomicon": {
       "add": {
         "alchemia:praecantatio": 2

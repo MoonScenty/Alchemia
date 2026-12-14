@@ -274,7 +274,7 @@ public class ModItemModelProvider extends ItemModelProvider {
                 .end();
         java.util.List<String> devices = new java.util.ArrayList<>(java.util.List.of("centrifuge", "crystallizer",
                 "arcane_bore", "arcane_bore_base", "vis_relay", "workbench_charger", "node_transducer",
-                "deconstruction_table", "node_jar", "mixed_crystal"));
+                "deconstruction_table", "node_jar", "mixed_crystal", "wooden_table"));
         ModBlocks.CRYSTALS.values().forEach(crystal -> devices.add(crystal.getId().getPath()));
         for (String device : devices) {
             getBuilder(device).parent(new net.neoforged.neoforge.client.model.generators.ModelFile

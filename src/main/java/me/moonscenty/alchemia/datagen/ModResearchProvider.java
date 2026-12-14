@@ -183,7 +183,7 @@ public class ModResearchProvider {
         r("grate", at, ModBlocks.ITEM_GRATE.get(), 2, -1, 0).auto().round().recipes("item_grate").in(c);
         r("table", at, ModBlocks.WOODEN_TABLE.get(), 0, -1, 0).auto().round().recipes("wooden_table").in(c);
         r("arc_table", at, ModBlocks.ARCANE_WORKBENCH.get(), -1, -3, 0).auto().round().parents("table").in(c);
-        r("res_table", at, ModBlocks.RESEARCH_TABLE.get(), 1, -3, 0).auto().round().parents("table").in(c);
+        r("res_table", at, ModBlocks.WOODEN_TABLE.get(), 1, -3, 0).auto().round().parents("table").in(c);
         r("thaumometer", at, ModItems.THAUMOMETER.get(), 2, 1, 0).auto().round().recipes("thaumometer").in(c);
         r("pave_travel", at, ModBlocks.TRAVEL_STONE.get(), 4, -4, 1, ModAspects.TRAVEL, 3, ModAspects.EARTH, 3,
                 ModAspects.FLIGHT, 3).secondary().parents("arcane_stone").recipes("travel_stone").in(c);
@@ -681,8 +681,9 @@ public class ModResearchProvider {
                         glass, glass, glass, glass, ModBlocks.AURA_NODE.get(), glass, glass, glass, glass,
                         glass, glass, glass, glass, glass, glass, glass, glass, glass)),
                 "thaumonomicon", List.of(construct(AspectList.EMPTY, 1, 2, 1, ModItems.WAND.get(), Blocks.BOOKSHELF)),
-                "res_table", List.of(construct(AspectList.EMPTY, 1, 2, 1, ModItems.SCRIBING_TOOLS.get(),
-                        ModBlocks.WOODEN_TABLE.get())),
+                // original RESTABLE: two tables, the inkwell set on one
+                "res_table", List.of(construct(AspectList.EMPTY, 1, 2, 2, air, ModItems.SCRIBING_TOOLS.get(),
+                        ModBlocks.WOODEN_TABLE.get(), ModBlocks.WOODEN_TABLE.get())),
                 "arc_table", List.of(construct(AspectList.EMPTY, 1, 2, 1, ModItems.WAND.get(),
                         ModBlocks.WOODEN_TABLE.get())),
                 "crucible", List.of(construct(AspectList.EMPTY, 1, 2, 1, ModItems.WAND.get(), Blocks.CAULDRON)),

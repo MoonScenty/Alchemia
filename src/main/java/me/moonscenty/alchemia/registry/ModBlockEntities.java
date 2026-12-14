@@ -31,6 +31,12 @@ public class ModBlockEntities {
                     .build(null));
 
     public static final DeferredHolder<BlockEntityType<?>,
+            BlockEntityType<me.moonscenty.alchemia.block.entity.TableBlockEntity>> TABLE =
+            BLOCK_ENTITIES.register("table", () -> BlockEntityType.Builder
+                    .of(me.moonscenty.alchemia.block.entity.TableBlockEntity::new, ModBlocks.WOODEN_TABLE.get())
+                    .build(null));
+
+    public static final DeferredHolder<BlockEntityType<?>,
             BlockEntityType<me.moonscenty.alchemia.block.entity.FocalManipulatorBlockEntity>> FOCAL_MANIPULATOR =
             BLOCK_ENTITIES.register("focal_manipulator", () -> BlockEntityType.Builder
                     .of(me.moonscenty.alchemia.block.entity.FocalManipulatorBlockEntity::new,

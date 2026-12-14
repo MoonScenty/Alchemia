@@ -78,16 +78,17 @@ public class ModBlocks {
             () -> new DropExperienceBlock(ConstantInt.of(0), BlockBehaviour.Properties.ofFullCopy(Blocks.DEEPSLATE_IRON_ORE)
                     .strength(3.5F, 3.0F)));
 
-    public static final DeferredBlock<ResearchTableBlock> RESEARCH_TABLE = register("research_table",
+    // original BlockTable: hardness 2.5, made only by joining two tables
+    public static final DeferredBlock<ResearchTableBlock> RESEARCH_TABLE = registerBlockOnly("research_table",
             () -> new ResearchTableBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.OAK_PLANKS)
                     .mapColor(MapColor.COLOR_BROWN)
-                    .strength(2.0F, 12.0F)
+                    .strength(2.5F)
                     .noOcclusion()));
 
     public static final DeferredBlock<ArcaneWorkbenchBlock> ARCANE_WORKBENCH = register("arcane_workbench",
             () -> new ArcaneWorkbenchBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.CRAFTING_TABLE)
                     .mapColor(MapColor.COLOR_BROWN)
-                    .strength(2.0F, 12.0F)
+                    .strength(2.5F)
                     .noOcclusion()));
 
     public static final DeferredBlock<CrucibleBlock> CRUCIBLE = register("crucible",
@@ -243,8 +244,7 @@ public class ModBlocks {
     public static final DeferredBlock<me.moonscenty.alchemia.block.LevitatorBlock> LEVITATOR = register("levitator",
             () -> new me.moonscenty.alchemia.block.LevitatorBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.OAK_PLANKS)
                     .mapColor(MapColor.WOOD)
-                    .strength(2.0F, 12.0F)
-                    .noOcclusion()));
+                    .strength(2.5F, 9.0F)));
 
 
     public static final DeferredBlock<me.moonscenty.alchemia.block.BarrierStoneBlock> BARRIER_STONE = register("barrier_stone",
@@ -476,12 +476,12 @@ public class ModBlocks {
     public static final DeferredBlock<me.moonscenty.alchemia.block.DeconstructionTableBlock> DECONSTRUCTION_TABLE =
             register("deconstruction_table", () -> new me.moonscenty.alchemia.block.DeconstructionTableBlock(
                     BlockBehaviour.Properties.of().mapColor(MapColor.WOOD)
-                            .sound(net.minecraft.world.level.block.SoundType.WOOD).strength(2.0F).noOcclusion()
+                            .sound(net.minecraft.world.level.block.SoundType.WOOD).strength(2.5F).noOcclusion()
                             .ignitedByLava()));
     public static final DeferredBlock<me.moonscenty.alchemia.block.WoodenTableBlock> WOODEN_TABLE = register("wooden_table",
             () -> new me.moonscenty.alchemia.block.WoodenTableBlock(BlockBehaviour.Properties.of()
                     .mapColor(MapColor.WOOD).sound(net.minecraft.world.level.block.SoundType.WOOD)
-                    .strength(2.0F).noOcclusion().ignitedByLava()));
+                    .strength(2.5F).noOcclusion().ignitedByLava()));
 
     public static final WoodSet GREATWOOD = registerWood("greatwood", Blocks.DARK_OAK_LOG, MapColor.COLOR_BROWN, 0, ModWorldgen.GREATWOOD_TREE);
     public static final WoodSet SILVERWOOD = registerWood("silverwood", Blocks.BIRCH_LOG, MapColor.SAND, 6, ModWorldgen.SILVERWOOD_TREE);

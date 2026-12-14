@@ -113,7 +113,7 @@ public class EssentiaReservoirBlock extends BaseEntityBlock {
     @Override
     public <T extends BlockEntity> BlockEntityTicker<T> getTicker(Level level, BlockState state,
             BlockEntityType<T> type) {
-        return level.isClientSide ? createTickerHelper(type, ModBlockEntities.ESSENTIA_RESERVOIR.get(),
-                EssentiaReservoirBlockEntity::clientTick) : null;
+        return createTickerHelper(type, ModBlockEntities.ESSENTIA_RESERVOIR.get(), level.isClientSide
+                ? EssentiaReservoirBlockEntity::clientTick : EssentiaReservoirBlockEntity::serverTick);
     }
 }

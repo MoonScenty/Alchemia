@@ -1,5 +1,9 @@
 package me.moonscenty.alchemia.block.entity;
 
+import javax.annotation.Nullable;
+
+import me.moonscenty.alchemia.essentia.EssentiaTransport;
+
 import java.util.List;
 
 import me.moonscenty.alchemia.aspect.Aspect;
@@ -20,7 +24,7 @@ import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.AABB;
 
-public class FertilityLampBlockEntity extends BlockEntity implements EssentiaHolder {
+public class FertilityLampBlockEntity extends BlockEntity implements EssentiaHolder, EssentiaTransport {
     // original's values
     private static final int HOLDS = 4;
     private static final int EVERY = 300;
@@ -30,12 +34,18 @@ public class FertilityLampBlockEntity extends BlockEntity implements EssentiaHol
 
     private int charges;
     private int count;
+    private int drawDelay;
 
     public FertilityLampBlockEntity(BlockPos pos, BlockState state) {
         super(ModBlockEntities.FERTILITY_LAMP.get(), pos, state);
     }
 
     public static void tick(Level level, BlockPos pos, BlockState state, FertilityLampBlockEntity lamp) {
+        if (lamp.charges < HOLDS && ++lamp.drawDelay % 5 == 0
+                && EssentiaTransport.draw(level, pos, lamp, lamp.facing(), ModAspects.LIFE)) {
+            lamp.charges++;
+            lamp.setChanged();
+        }
         boolean powered = level.hasNeighborSignal(pos);
         boolean lit = lamp.charges > 1 && !powered;
         if (lit != state.getValue(LampBlock.ENABLED)) {
@@ -98,9 +108,55 @@ public class FertilityLampBlockEntity extends BlockEntity implements EssentiaHol
         return true;
     }
 
+    private Direction facing() {
+        return getBlockState().getValue(LampBlock.FACING);
+    }
+
     @Override
-    public boolean reachableFrom(Direction side) {
-        return side == getBlockState().getValue(LampBlock.FACING);
+    public boolean connectable(Direction face) {
+        return face == facing();
+    }
+
+    @Override
+    public boolean canInputFrom(Direction face) {
+        return face == facing();
+    }
+
+    @Override
+    public Holder<Aspect> suctionType(@Nullable Direction face) {
+        return ModAspects.LIFE;
+    }
+
+    // original: pulls less the more it holds
+    @Override
+    public int suctionAmount(@Nullable Direction face) {
+        return face == facing() ? 128 - charges * 10 : 0;
+    }
+
+    @Override
+    public boolean canOutputTo(Direction face) {
+        return false;
+    }
+
+    @Override
+    public int takeEssentia(Holder<Aspect> aspect, int amount, @Nullable Direction face) {
+        return 0;
+    }
+
+    @Override
+    public int addEssentia(Holder<Aspect> aspect, int amount, @Nullable Direction face) {
+        return 0;
+    }
+
+    @Nullable
+    @Override
+    public Holder<Aspect> essentiaType(@Nullable Direction face) {
+        return null;
+    }
+
+    @Override
+    public int essentiaAmount(@Nullable Direction face) {
+        return 0;
     }
 
     public int charges() {

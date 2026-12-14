@@ -25,7 +25,7 @@ public class BlockPropertyTests {
     public static void blocksHaveTheOriginalProperties(GameTestHelper helper) {
         check(helper, ModBlocks.TUBE.get(), 0.5F, 3.0F);
         check(helper, ModBlocks.CRUCIBLE.get(), 2.0F, 12.0F);
-        check(helper, ModBlocks.RESEARCH_TABLE.get(), 2.0F, 12.0F);
+        check(helper, ModBlocks.RESEARCH_TABLE.get(), 2.5F, 2.5F);
         check(helper, ModBlocks.INFUSION_MATRIX.get(), 2.0F, 12.0F);
         check(helper, ModBlocks.BELLOWS.get(), 1.0F, 12.0F);
         check(helper, ModBlocks.ARCANE_STONE.get(), 2.0F, 6.0F);

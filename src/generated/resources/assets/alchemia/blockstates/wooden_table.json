@@ -1,7 +1,7 @@
 {
   "variants": {
     "": {
-      "model": "alchemia:block/table_wood"
+      "model": "alchemia:block/wooden_table"
     }
   }
 }

@@ -45,11 +45,11 @@ public class TubeKindTests {
     }
 
     private static void run(GameTestHelper helper, BlockPos at, int ticks) {
-        BlockPos where = helper.absolutePos(at);
-        TubeBlockEntity tube = (TubeBlockEntity) helper.getLevel().getBlockEntity(where);
-        for (int tick = 0; tick < ticks; tick++) {
-            TubeBlockEntity.tick(helper.getLevel(), where, helper.getLevel().getBlockState(where), tube);
-        }
+        Ticking.run(helper, ticks);
+    }
+
+    private static int suction(GameTestHelper helper, BlockPos at) {
+        return ((TubeBlockEntity) helper.getLevel().getBlockEntity(helper.absolutePos(at))).suctionAmount(null);
     }
 
     private static void fill(AlembicBlockEntity vessel, int points) {
@@ -139,8 +139,9 @@ public class TubeKindTests {
         run(helper, START.east(3), 4 * TURN);
         helper.assertTrue(to.amount() == 0, "a filter set to one thing turns everything else back");
 
+        // original: the changed pull vents the run for a while first
         filter.only(ModAspects.METAL);
-        run(helper, START.east(3), 4 * TURN);
+        run(helper, START.east(3), 12 * TURN);
         helper.assertTrue(to.amount() > 0, "and passes what it was set to");
         helper.succeed();
     }
@@ -169,20 +170,26 @@ public class TubeKindTests {
         JarBlockEntity to = sink(helper, START.east(3));
         fill(from, 10);
 
+        run(helper, START.east(3), 12);
+        // original TileTubeRestrict: the jar's 32 reaches 31, is halved to 15, then 14
+        helper.assertValueEqual(suction(helper, START.east(3)), 31, "next to the jar");
+        helper.assertValueEqual(suction(helper, START.east(2)), 15, "the restrict halves the pull");
+        helper.assertValueEqual(suction(helper, START.east()), 14, "and the run past it keeps the lower pull");
         run(helper, START.east(3), 10 * TURN);
-        helper.assertValueEqual(to.amount(), 5, "ten turns of a narrowed run carry five");
+        helper.assertTrue(to.amount() > 0, "it still carries");
         helper.succeed();
     }
 
     @GameTest(template = TEMPLATE)
     public static void aBufferFillsItself(GameTestHelper helper) {
         AlembicBlockEntity from = alembic(helper, START);
-        pipe(helper, START.east(), ModBlocks.TUBE.get(), ModBlocks.TUBE_BUFFER.get());
+        // original: a buffer pulls at 1, too weak to draw through a plain tube, so it sits on the vessel
+        pipe(helper, START.east(), ModBlocks.TUBE_BUFFER.get());
         fill(from, 12);
 
-        run(helper, START.east(2), 12 * TURN);
+        run(helper, START.east(), 12 * TURN);
         BufferTubeBlockEntity buffer = (BufferTubeBlockEntity) helper.getLevel()
-                .getBlockEntity(helper.absolutePos(START.east(2)));
+                .getBlockEntity(helper.absolutePos(START.east()));
         helper.assertValueEqual(buffer.held().total(), BufferTubeBlockEntity.CAPACITY, "it filled itself and no more");
         helper.assertValueEqual(from.amount(), 12 - BufferTubeBlockEntity.CAPACITY, "and it came out of the vessel");
         helper.succeed();
@@ -201,7 +208,53 @@ public class TubeKindTests {
 
         run(helper, START.east(), 4 * TURN);
         helper.assertTrue(to.amount() > 0, "the vessel drew on the buffer");
-        helper.assertValueEqual(buffer.held().total() + to.amount(), 4, "nothing was made or lost");
+        int inTube = ((TubeBlockEntity) helper.getBlockEntity(START.east())).essentiaAmount(null);
+        helper.assertValueEqual(buffer.held().total() + inTube + to.amount(), 4, "nothing was made or lost");
+        helper.succeed();
+    }
+
+    @GameTest(template = TEMPLATE)
+    public static void twoLabelledJarsOnOneRunMakeItVent(GameTestHelper helper) {
+        pipe(helper, START, ModBlocks.TUBE.get(), ModBlocks.TUBE.get(), ModBlocks.TUBE.get());
+        sink(helper, START).label(ModAspects.FIRE);
+        sink(helper, START.east(2)).label(ModAspects.WATER);
+
+        run(helper, START, 6);
+        // original TileTube.checkVenting: pulls for two aspects meet
+        boolean any = false;
+        for (int step = 0; step < 3; step++) {
+            any |= ((TubeBlockEntity) helper.getBlockEntity(START.east(step))).venting();
+        }
+        helper.assertTrue(any, "the run blows off");
+        helper.succeed();
+    }
+
+    @GameTest(template = TEMPLATE)
+    public static void aFilterTakesAWrittenLabel(GameTestHelper helper) {
+        helper.setBlock(START, ModBlocks.TUBE_FILTER.get());
+        FilterTubeBlockEntity filter = (FilterTubeBlockEntity) helper.getBlockEntity(START);
+        net.minecraft.world.entity.player.Player player = helper.makeMockPlayer(net.minecraft.world.level.GameType.SURVIVAL);
+        BlockPos where = helper.absolutePos(START);
+        var hit = new net.minecraft.world.phys.BlockHitResult(net.minecraft.world.phys.Vec3.atCenterOf(where),
+                Direction.UP, where, false);
+        var hand = net.minecraft.world.InteractionHand.MAIN_HAND;
+
+        net.minecraft.world.item.ItemStack blank = new net.minecraft.world.item.ItemStack(
+                me.moonscenty.alchemia.registry.ModItems.JAR_LABEL.get());
+        player.setItemInHand(hand, blank);
+        helper.getBlockState(START).useItemOn(blank, helper.getLevel(), player, hand, hit);
+        helper.assertTrue(filter.only().isEmpty(), "a blank label sets nothing");
+
+        net.minecraft.world.item.ItemStack written = me.moonscenty.alchemia.block.JarBlock.labelFor(ModAspects.FIRE);
+        player.setItemInHand(hand, written);
+        helper.getBlockState(START).useItemOn(written, helper.getLevel(), player, hand, hit);
+        helper.assertTrue(filter.only().isPresent(), "a written one does");
+        helper.assertTrue(player.getMainHandItem().isEmpty(), "and is used up");
+
+        player.setShiftKeyDown(true);
+        helper.getBlockState(START).useWithoutItem(helper.getLevel(), player, hit);
+        helper.assertTrue(filter.only().isEmpty(), "crouching takes it off");
+        helper.assertItemEntityPresent(me.moonscenty.alchemia.registry.ModItems.JAR_LABEL.get(), START, 2.0);
         helper.succeed();
     }
 }

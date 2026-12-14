@@ -379,9 +379,8 @@ public abstract class ModLanguageProvider extends LanguageProvider {
         addItem(ModItems.THAUMOMETER, pick("Thaumometer", "타우모미터"));
         addItem(ModItems.ESSENTIA_RESONATOR, pick("Essentia Resonator", "에센시아 공명기"));
         add("item.alchemia.essentia_resonator.contains", pick("Holds %s %s", "%2$s %1$s 담김"));
-        add("item.alchemia.essentia_resonator.draws", pick("Draws %s", "당기는 것: %s"));
-        add("item.alchemia.essentia_resonator.anything", pick("any essentia", "모든 에센시아"));
-        add("item.alchemia.essentia_resonator.nothing", pick("nothing", "없음"));
+        add("item.alchemia.essentia_resonator.suction", pick("Suction %s, %s", "흡입 %s, %s"));
+        add("item.alchemia.essentia_resonator.untyped", pick("any kind", "종류 없음"));
         addItem(ModItems.SANITY_CHECKER, pick("Sanity Checker", "정신 검사기"));
         add("item.alchemia.creative_only", pick("Creative only", "크리에이티브 전용"));
         addBlock(ModBlocks.RESEARCH_TABLE, pick("Research Table", "연구 탁자"));
@@ -390,12 +389,10 @@ public abstract class ModLanguageProvider extends LanguageProvider {
         addBlock(ModBlocks.ALEMBIC, pick("Arcane Alembic", "비전 증류기"));
         addBlock(ModBlocks.TUBE, pick("Essentia Tube", "에센시아 관"));
         addBlock(ModBlocks.TUBE_VALVE, pick("Essentia Valve", "에센시아 밸브"));
-        addBlock(ModBlocks.TUBE_ONEWAY, pick("One-way Essentia Tube", "역류방지 에센시아 관"));
+        addBlock(ModBlocks.TUBE_ONEWAY, pick("Directional Essentia Tube", "방향 에센시아 관"));
         addBlock(ModBlocks.TUBE_RESTRICT, pick("Restricted Essentia Tube", "제한 에센시아 관"));
-        addBlock(ModBlocks.TUBE_FILTER, pick("Essentia Filter Tube", "여과 에센시아 관"));
+        addBlock(ModBlocks.TUBE_FILTER, pick("Filtered Essentia Tube", "여과 에센시아 관"));
         addBlock(ModBlocks.TUBE_BUFFER, pick("Essentia Buffer", "에센시아 완충기"));
-        add("block.alchemia.tube_filter.open", pick("Lets anything by", "아무것이나 지나간다"));
-        add("block.alchemia.tube_filter.only", pick("Lets only %s by", "%s만 지나간다"));
         add("block.alchemia.tube_buffer.empty", pick("Empty", "비어 있다"));
         add("block.alchemia.tube_buffer.holding", pick("%s — %s / %s", "%s — %s / %s"));
         addBlock(ModBlocks.JAR, pick("Warded Jar", "봉인된 단지"));
@@ -950,8 +947,8 @@ public abstract class ModLanguageProvider extends LanguageProvider {
                  "An arcane lamp worked on with gold and bone meal. It burns herba, piped in through the face it hangs from, and every point is a hundred nudges to whatever is still growing within six blocks -- each nudge one more turn of growing, taken or not as the plant would take it anyway. It goes dark when it runs out.",
                  "비전 램프에 금과 뼛가루를 먹인 것이다. 매달린 면으로 관을 대어 식물 에센시아를 태우고, 한 점마다 여섯 칸 안에서 아직 자라는 것에 백 번 손을 댄다. 한 번 손댈 때마다 한 번 더 자랄 기회가 생기고, 자라고 말고는 원래 그 식물이 하던 대로다. 다 떨어지면 꺼진다."},
                 {"levitator", "Arcane Levitator", "비전 부양기",
-                 "Not flight, but the next best thing. A levitator lifts whatever is in front of it, things dropped, animals or you, up to eight blocks, or as far as the first solid block. Crouch over one to be let down slowly. Laid on its side it pushes along instead, holding up what it pushes. It faces the way you look as you place it, or the other way if you crouch. An empty hand on it steps its range through four, eight, sixteen and thirty-two blocks. A redstone signal stops it.",
-                 "나는 것은 아니지만 그 다음쯤은 된다. 부양기는 앞에 있는 것 — 떨어진 물건, 동물, 당신 — 을 여덟 칸까지, 아니면 처음 막히는 블록까지 들어 올린다. 그 위에서 웅크리면 천천히 내려온다. 옆으로 눕히면 대신 밀어 보내고, 미는 동안 떠받친다. 바라보는 쪽을 향해 놓이고, 웅크리고 놓으면 반대로 놓인다. 빈손으로 누르면 범위가 넷, 여덟, 열여섯, 서른둘로 바뀐다. 레드스톤 신호가 들어오면 멈춘다."},
+                 "Not flight, but the next best thing. A levitator lifts whatever is over it, things dropped, animals or you, up to ten blocks, or as far as the first solid block. Stack more levitators beneath it and each adds another ten blocks to the one on top. Crouch over one to be let down slowly instead. A redstone signal at the levitator, or at the block over it, stops it, and a stopped levitator adds nothing to the stack. It takes a few seconds to notice that the space over it has changed.",
+                 "나는 것은 아니지만 그 다음쯤은 된다. 부양기는 위에 있는 것 — 떨어진 물건, 동물, 당신 — 을 열 칸까지, 아니면 처음 막히는 블록까지 들어 올린다. 아래에 부양기를 더 쌓으면 하나마다 맨 위 부양기의 범위가 열 칸씩 늘어난다. 그 위에서 웅크리면 대신 천천히 내려온다. 부양기나 그 바로 위 칸에 레드스톤 신호가 들어오면 멈추고, 멈춘 부양기는 쌓아도 범위를 보태지 않는다. 위쪽 공간이 바뀐 것을 알아채는 데는 몇 초가 걸린다."},
                 {"liquid_death", "Liquid Death", "액체 죽음",
                  "For external use only. Death, crystal and entropy steeped together in a crucible and caught in a bucket make a liquid so toxic that almost nothing keeps it from dissolving flesh, bone and harder things. Nothing alive, or with any semblance of life, survives it. What essentia a creature held as it dissolved is said to settle out as crystals.",
                  "외용으로만 쓸 것. 죽음·결정·엔트로피를 도가니에서 함께 우려 양동이에 받으면, 살과 뼈와 그보다 단단한 것까지 녹여 버리는 지독한 액체가 된다. 살아 있는 것, 살아 있는 척이라도 하는 것은 아무것도 견디지 못한다. 녹아 버린 것이 지녔던 에센시아는 결정으로 가라앉는다고 한다."},
@@ -1049,8 +1046,8 @@ public abstract class ModLanguageProvider extends LanguageProvider {
                  "Native clusters are rare concentrations of metal in its purest form. You have found a way to purify and concentrate ordinary ore into one; smelted, a cluster gives twice the ingots.",
                  "자연 덩어리는 가장 순수한 금속이 드물게 모인 것이다. 평범한 광석을 정제하고 모아 덩어리로 만드는 법을 찾았다. 녹이면 주괴가 두 배로 나온다."},
                 {"res_table", "Research Table", "연구 탁자",
-                 "Scribing tools set down on a wooden table make it a research table, where research notes are worked out with ink and paper.",
-                 "나무 탁자에 필기구를 내려놓으면 연구 탁자가 된다. 그 위에서 잉크와 종이로 연구 노트를 풀어낸다."},
+                 "Push two wooden tables side by side and set scribing tools on one of them, and the pair becomes a research table: one long desk, opened from either end. Research notes are worked out there with ink and paper. Take either table away and the desk is two plain tables again, dropping whatever was left on it.",
+                 "나무 탁자 둘을 나란히 붙이고 한쪽에 필기구를 내려놓으면, 둘이 연구 탁자가 된다. 어느 끝에서든 열 수 있는 기다란 책상 하나다. 그 위에서 잉크와 종이로 연구 노트를 풀어낸다. 어느 탁자든 치우면 책상은 다시 평범한 탁자 둘이 되고, 위에 남은 것은 떨어진다."},
                 {"research", "Research", "연구",
                  "Most of what this book describes cannot be made until you have worked out how, and that takes three steps. First, examine blocks, items and creatures with a thaumometer to gather research points. Second, spend the points at a research table, combining known aspects into the compounds they make. Third, use what you know at that table to work out the entries of this book. The pages that follow take each in turn.",
                  "이 책에 적힌 것은 대부분 만드는 법을 먼저 알아내야 만들 수 있고, 알아내는 일은 세 단계로 이루어진다. 첫째, 세상에 나가 블록과 물건과 생물을 타우모미터로 살피며 연구 점수를 모은다. 둘째, 그 점수를 연구 탁자로 가져가 알고 있는 상들을 섞어 그것들이 이루는 상을 얻고, 상에 대한 앎을 넓힌다. 셋째, 같은 탁자에서 그 앎을 부려 이 책의 항목을 하나씩 풀어 가며 장치와 제조법과 기예를 익힌다. 이어지는 쪽에서 단계마다 차례로 다룬다."},
@@ -1148,8 +1145,8 @@ public abstract class ModLanguageProvider extends LanguageProvider {
                  "Studying the rite of the opening eye, you found that the place where the eye opens gives off a distinct energy even while it is shut. Flint infused with the right things lights up whenever it is pointed towards such a place, through stone and all. Its reach is limited, but the ritual stones are hard enough to find that it is worth carrying.",
                  "눈이 열리는 의식을 연구하다가, 눈이 열리는 자리는 닫혀 있을 때도 뚜렷한 기운을 낸다는 것을 알아냈다. 알맞은 것을 주입한 부싯돌은 그런 자리를 향하면 돌벽 너머라도 빛난다. 닿는 거리에는 한계가 있지만, 의식의 돌을 찾기가 워낙 어려워 들고 다닐 만하다."},
                 {"table", "Table", "탁자",
-                 "A plain wooden table. Set scribing tools on it and it becomes a research table; lay a wand on it and it becomes an arcane workbench.",
-                 "평범한 나무 탁자다. 필기구를 올려 두면 연구 탁자가 되고, 완드를 눕혀 두면 비전 작업대가 된다."},
+                 "A plain wooden table. Set scribing tools on one that stands beside another and the two become a research table; touch one with a wand and it becomes an arcane workbench.",
+                 "평범한 나무 탁자다. 다른 탁자 옆에 놓인 탁자에 필기구를 올려 두면 둘이 연구 탁자가 되고, 완드로 건드리면 비전 작업대가 된다."},
                 {"tallow", "Magic Tallow", "마법 수지",
                  "Rotten flesh stewed in a crucible with a little fire renders down to a clean, waxy tallow, which holds an arcane charge well. It is what control seals are made with, and a wick of string set in two of it makes three candles, which a dye colours and bone meal bleaches again.",
                  "썩은 살점을 불을 조금 넣은 도가니에서 고면 깨끗한 밀랍 같은 수지가 된다. 비전의 기운을 잘 붙든다. 제어 봉인을 만드는 데 쓰고, 실 심지를 수지 둘에 박으면 양초 셋이 된다. 염료로 물들이고 뼛가루로 다시 하얗게 한다."},
@@ -1175,8 +1172,8 @@ public abstract class ModLanguageProvider extends LanguageProvider {
                  "You have found a way to multiply metals by steeping nuggets of them in metallum and other aspects.",
                  "금속 조각을 메탈룸과 다른 상에 담가 금속을 불리는 법을 찾았다."},
                 {"tube_filter", "Sorting the Flow", "흐름 가려 쓰기",
-                 "Plain tubes carry whatever is asked of them, and sometimes you want a length of pipe to be choosier. A filtered essentia tube works as any other tube does until you mark it. Touch it with a filled phial, or with the shard of one of the primals, and from then on only that aspect may pass through it. Two filters set to different aspects on one run shut it off entirely. Crouch and use it with an empty hand to clear the mark.",
-                 "보통 관은 요구받는 것이면 무엇이든 나르는데, 때로는 관이 좀 더 가려 주었으면 싶다. 여과 에센시아 관은 표시하기 전까지는 다른 관과 똑같이 일한다. 에센시아가 든 유리병이나 원초 상 하나의 조각을 대면, 그때부터는 그 상만 지나갈 수 있다. 한 줄에 서로 다른 상으로 맞춘 여과관이 둘 있으면 그 줄은 아예 막힌다. 웅크리고 빈손으로 쓰면 표시가 지워진다."},
+                 "Plain tubes carry whatever is asked of them, and sometimes you want a length of pipe to be choosier. A filtered essentia tube works as any other tube does until you mark it. Press a jar label with an aspect written on it against the tube, and from then on it carries only the pull for that aspect. Two filters set to different aspects on one run shut it off entirely. Crouch and use it to peel the label off; it comes back blank.",
+                 "보통 관은 요구받는 것이면 무엇이든 나르는데, 때로는 관이 좀 더 가려 주었으면 싶다. 여과 에센시아 관은 표시하기 전까지는 다른 관과 똑같이 일한다. 상이 적힌 단지 라벨을 관에 붙이면, 그때부터는 그 상을 당기는 힘만 실어 나른다. 한 줄에 서로 다른 상으로 맞춘 여과관이 둘 있으면 그 줄은 아예 막힌다. 웅크리고 쓰면 라벨이 떨어지는데, 돌아올 때는 빈 라벨이다."},
                 {"tubes", "Essentia Tubes", "에센시아 관",
                  "Jars and phials will move essentia a little at a time, but nothing like the amounts serious alchemy calls for. Glass is enough for ordinary liquids, yet some kinds of essentia eat through it or slip straight out. Sheathe a glass pipe in iron and treat it with quicksilver, though, and it will hold even the most restless kinds; gold at the joints finishes the work. That is the essentia tube.",
                  "단지와 유리병으로도 에센시아를 옮길 수는 있지만, 조금씩일 뿐 제대로 된 연금술이 바라는 양에는 한참 못 미친다. 흔한 액체라면 유리로 충분하나, 어떤 에센시아는 유리를 녹이거나 그대로 빠져나간다. 그러나 유리관을 쇠로 감싸고 수은으로 다스리면 가장 사나운 것까지 붙들어 두고, 이음매에 금을 대면 마무리된다. 그것이 에센시아 관이다."},
@@ -1224,8 +1221,8 @@ public abstract class ModLanguageProvider extends LanguageProvider {
                  "The first time an aspect turns up in something you examine, you gain two points of it more than the thing alone would give. Each kind of block, item or creature can be examined only once; looking a second time teaches nothing. Once you hold a hundred points of an aspect, further readings bring in far fewer of it. Now and then an examination turns up a clue to research you never knew existed, which then appears in this book for you to pursue. The next step needs scribing tools, whose making follows.",
                  "어떤 상이 살피던 것에서 처음 나오면, 그것만으로 얻을 점수보다 두 점을 더 얻는다. 블록이든 물건이든 생물이든 한 종류는 한 번만 살필 수 있고, 다시 들여다봐도 배울 것이 없다. 한 상의 점수가 백 점에 이르면, 그 뒤로 읽어 들이는 점수는 훨씬 적어진다. 이따금 살피다가 그 이상의 것이 나오기도 한다. 있는 줄도 몰랐던 연구의 실마리로, 그러면 그 연구가 이 책에 나타나 파고들 수 있게 된다. 다음 단계에는 필기구가 필요하며, 만드는 법이 뒤따른다."},
                 {"research", "5",
-                 "(2) Combining Aspects\nWith some points in hand you can begin combining aspects at a research table. To make one, use a set of scribing tools on a wooden table; the tools stay in the table from then on, and its ink is theirs. The wooden table is made as described elsewhere in this book. Open the research table and you will find the aspects you know set out in a list, each with the number of points you hold in it.",
-                 "(2) 상 섞기\n점수가 어느 정도 모이면 연구 탁자에서 상을 섞기 시작할 수 있다. 연구 탁자는 나무 탁자에 필기구를 대고 사용하면 만들어진다. 필기구는 그때부터 탁자 안에 남고, 탁자의 잉크는 곧 필기구의 잉크다. 나무 탁자를 만드는 법은 이 책의 다른 곳에 있다. 연구 탁자를 열면 알고 있는 상들이 목록으로 늘어서 있고, 상마다 가진 점수가 적혀 있다."},
+                 "(2) Combining Aspects\nWith some points in hand you can begin combining aspects at a research table. To make one, set two wooden tables side by side and use a set of scribing tools on one of them; the tools stay in that table from then on, and its ink is theirs. The wooden table is made as described elsewhere in this book. Open the research table and you will find the aspects you know set out in a list, each with the number of points you hold in it.",
+                 "(2) 상 섞기\n점수가 어느 정도 모이면 연구 탁자에서 상을 섞기 시작할 수 있다. 연구 탁자는 나무 탁자 둘을 나란히 놓고 한쪽에 필기구를 대고 사용하면 만들어진다. 필기구는 그때부터 탁자 안에 남고, 탁자의 잉크는 곧 필기구의 잉크다. 나무 탁자를 만드는 법은 이 책의 다른 곳에 있다. 연구 탁자를 열면 알고 있는 상들이 목록으로 늘어서 있고, 상마다 가진 점수가 적혀 있다."},
                 {"research", "6",
                  "Every thaumaturge starts out knowing the six primals, but without a single point in any of them; points come only from examining things. If you have explored already, the list may be long, with compounds among the primals.\nThe table also draws on the room it stands in. Now and then its surroundings lend it a free point: water or fire close by, crystals, a high place, a dark room at night, shelves of books. It holds at most one lent point of each aspect, spent only when you have none of your own.",
                  "마법사라면 누구나 여섯 원초 상을 알고 시작하지만, 어느 것에도 점수는 한 점도 없다. 점수는 무언가를 살펴야만 생긴다. 이미 얼마간 돌아다녔다면 목록이 길 것이고, 원초 상 사이에 합성 상도 섞여 있을 것이다.\n탁자는 놓인 자리에서도 무언가를 얻는다. 둘레의 것들이 이따금 어떤 상의 점수를 한 점 공짜로 빌려준다. 가까운 물이나 불, 결정, 높은 곳, 밤의 어두운 방, 책장 같은 것들이다. 빌린 점수는 상마다 하나까지만 쌓이고, 내 점수가 하나도 없을 때에만 쓰인다."},
@@ -1263,11 +1260,11 @@ public abstract class ModLanguageProvider extends LanguageProvider {
                  "Once loosed, a primal arrow cannot be picked up again, and Infinity spares one only a time in three. A bow reaches for primal arrows before any other kind in your pack, so carry them only when you mean to use them.",
                  "원시 화살은 한 번 쏘면 다시 주울 수 없고, 무한은 세 번에 한 번만 아껴 준다. 활은 지닌 화살 가운데 원시 화살부터 집으니, 쓸 생각이 있을 때만 지니고 다니는 것이 좋다."},
                 {"centrifuge", "2",
-                 "The essentia buffer is a small store set into a run of tubes. It holds eight points in all, made up of any mix of aspects, and it fills itself before letting anything pass on to its neighbours. Tubes may join it on every side, and whatever draws on it can take any of the aspects it holds. That makes it the thing to fit above a centrifuge, which may put out any of several aspects. Each bellows blowing on a buffer gives it one more pull. Two buffers never feed one another.",
-                 "에센시아 완충기는 관 줄기 사이에 끼워 넣는 작은 저장소다. 어떤 상이 섞여 있든 모두 합쳐 여덟 점을 담고, 이웃에게 넘기기 전에 먼저 제 속부터 채운다. 모든 면에 관을 이을 수 있고, 거기서 끌어가는 것은 안에 든 어떤 상이든 가져갈 수 있다. 그래서 여러 상 가운데 무엇이 나올지 모르는 원심분리기 위에 다는 데 제격이다. 완충기에 부는 풀무 하나마다 한 번씩 더 끌어당긴다. 완충기끼리는 서로 채워 주지 않는다."},
+                 "The essentia buffer is a small store set into a run of tubes. It holds eight points of any mix of aspects. Its own pull is the faintest there is, so it fills only from things that do not pull at all, such as an alembic or the top of a centrifuge, and whatever draws on it may take any aspect it holds. So it is the thing to fit above a centrifuge, which may put out any of several aspects. Bellows blowing on it make it pull far harder. It holds back from one side while another pulls harder.",
+                 "에센시아 완충기는 관 줄기 사이에 끼워 넣는 작은 저장소다. 어떤 상이 섞여 있든 모두 합쳐 여덟 점을 담는다. 제 당기는 힘은 가장 약해서, 증류기나 원심분리기 윗면처럼 아예 당기지 않는 것에서만 채워지고, 거기서 끌어가는 것은 안에 든 어떤 상이든 가져갈 수 있다. 그래서 여러 상 가운데 무엇이 나올지 모르는 원심분리기 위에 다는 데 제격이다. 풀무가 불어 주면 훨씬 세게 당기고, 풀무가 늘수록 더 세진다. 다른 면이 더 세게 당기고 있으면 그쪽을 위해 이 면에는 내주지 않는다."},
                 {"centrifuge", "3",
-                 "Each side of a buffer can be shut or opened with a wand, as with any tube. Sneak while using the wand on a side, though, and it steps through three settings instead: open; then choked, so that the side still draws but no bellows pull comes through it; then shut, and back to open again. A few chokes in the right places let essentia be steered in ways that plain tubes cannot manage.",
-                 "완충기의 면은 여느 관처럼 완드로 닫거나 열 수 있다. 그런데 웅크린 채 완드를 면에 대면 세 가지 상태를 차례로 오간다. 열림, 그다음 조임으로, 이때 그 면은 여전히 끌어오지만 풀무의 힘은 그리로 지나가지 않는다. 그다음 닫힘, 그리고 다시 열림이다. 알맞은 자리에 조임을 몇 개 두면 보통 관으로는 할 수 없는 방식으로 에센시아의 길을 잡을 수 있다."},
+                 "Each side of a buffer can be shut or opened with a wand, as with any tube. Sneak while using the wand on a side, though, and it steps through three settings instead: open; then choked, so that the side still pulls but only faintly, whatever the bellows do; then shut, so that it does not pull at all, and back to open again. A few chokes in the right places let essentia be steered in ways that plain tubes cannot manage.",
+                 "완충기의 면은 여느 관처럼 완드로 닫거나 열 수 있다. 그런데 웅크린 채 완드를 면에 대면 세 가지 상태를 차례로 오간다. 열림, 그다음 조임으로, 이때 그 면은 풀무가 어떻든 약하게만 당긴다. 그다음 닫힘으로, 아예 당기지 않는다. 그리고 다시 열림이다. 알맞은 자리에 조임을 몇 개 두면 보통 관으로는 할 수 없는 방식으로 에센시아의 길을 잡을 수 있다."},
                 {"nodes", "2",
                  "A thaumaturge can tap a node for his own ends, and the simplest way is with a wand. Hold it up to the node and keep using it, and the wand fills with whatever of the node's aspects it has room for. Energy drawn off in this way is called vis.\nNodes are faint and easy to miss. Hold a thaumometer and look toward one and it shows plainly, even through stone; goggles of revealing show every node in sight. Either will tell you what a node holds and what kind of node it is.\nTake care when draining one, however.",
                  "마법사는 제 쓰임을 위해 노드에서 힘을 길어 올 수 있고, 가장 쉬운 길은 완드다. 완드를 노드에 대고 계속 사용하면, 노드가 지닌 상 가운데 완드에 자리가 남은 것이 채워진다. 이렇게 길어 온 기운을 비스라 한다.\n노드는 희미해서 놓치기 쉽다. 타우모미터를 들고 그쪽을 보면 돌 너머로도 또렷이 보이고, 발견의 고글을 쓰면 눈에 드는 노드가 모두 보인다. 어느 쪽으로든 노드가 무엇을 담았는지, 어떤 노드인지 알 수 있다.\n다만 노드를 비울 때는 조심해야 한다."},
@@ -1335,11 +1332,11 @@ public abstract class ModLanguageProvider extends LanguageProvider {
                  "Salis mundus is what a balanced shard becomes when the heat is more than it can stand and it bursts into a fine powder. The name means the salt of the world. It is a binder above all else: it holds together aspects that would otherwise have nothing to do with one another, and a great many of the formulae in this book ask for a pinch of it.",
                  "살리스 문두스는 균형 조각이 견딜 수 없는 열을 받아 고운 가루로 터져 나온 것이다. 이름은 '세상의 소금'이라는 뜻이다. 무엇보다 묶는 재료여서, 그대로라면 서로 아무 상관도 없을 상들을 한데 붙들어 맨다. 이 책에 실린 수많은 제법이 그것을 한 줌씩 요구한다."},
                 {"tubes", "2",
-                 "Tubes join onto jars, alembics and most other things that hold essentia. Nothing is pushed along them. It is the receiving end that pulls, and only while it has room and wants what is on offer. A jar that already holds an aspect, or wears a label, draws only its own kind; an empty one takes whatever comes. So a long run fills whatever still has space rather than whatever it reached first, and the essentia sorts itself along the line without much help.",
-                 "관은 단지와 증류기를 비롯해 에센시아를 담는 것이라면 대개 이어진다. 관을 따라 무언가를 밀어 보내는 것은 없다. 당기는 쪽은 받는 끝이고, 그마저 자리가 남아 있고 건너오는 것을 원할 때뿐이다. 이미 한 가지 상을 담았거나 라벨을 붙인 단지는 제 것만 끌어오고, 빈 단지는 오는 대로 받는다. 그래서 긴 줄기는 먼저 닿은 곳이 아니라 아직 자리가 남은 곳을 채우고, 에센시아는 별 도움 없이도 줄을 따라 제자리를 찾아간다."},
+                 "Tubes join onto jars, alembics and most other things that hold essentia. Nothing is pushed along them. Whatever wants essentia pulls on the tube beside it: a jar with room pulls steadily, a labelled one twice as hard, devices harder still. Each tube takes on the strongest pull beside it, a little weakened, and passes it on, and essentia moves one point at a time toward the stronger pull. Where pulls for two different aspects meet in one tube, it hisses and blows off steam, and carries nothing for a while.",
+                 "관은 단지와 증류기를 비롯해 에센시아를 담는 것이라면 대개 이어진다. 관을 따라 무언가를 밀어 보내는 것은 없다. 에센시아를 바라는 것이 옆의 관을 당긴다. 비었거나 덜 찬 단지는 꾸준히 당기고, 라벨을 붙인 단지는 두 배로, 배고픈 장치는 그보다 더 세게 당긴다. 관은 저마다 곁에서 가장 센 당김을 조금 약하게 받아 다음으로 넘기고, 에센시아는 한 점씩 더 센 쪽으로 옮겨 간다. 서로 다른 상을 당기는 힘이 한 관에서 맞부딪히면, 관이 쉭 하고 김을 뿜으며 한동안 아무것도 나르지 않는다."},
                 {"tubes", "3",
-                 "The essentia valve is a length of tube with a handle on it. Turn the handle by hand and nothing passes until it is turned back; a redstone signal shuts it for as long as the signal lasts. The essentia resonator is for finding out why a network is not doing what you meant it to. Held to a vessel or a tube, it tells you what is inside and which aspects are being drawn through the side you touched.",
-                 "에센시아 밸브는 손잡이가 달린 관 한 토막이다. 손으로 손잡이를 돌리면 되돌릴 때까지 아무것도 지나가지 못하고, 레드스톤 신호가 들어오면 신호가 이어지는 동안 닫힌다. 에센시아 공명기는 관 그물이 뜻대로 움직이지 않을 때 그 까닭을 찾는 도구다. 그릇이나 관에 대면 안에 무엇이 들었는지, 맞댄 면으로 어떤 상을 당기고 있는지 알려 준다."},
+                 "The essentia valve is a length of tube with a handle on it. Turn the handle by hand and nothing passes until it is turned back; a redstone signal shuts it for as long as the signal lasts. Strike its middle with a wand to move the handle to another free side. The essentia resonator is for finding out why a network is not doing what you meant it to. Held to a vessel or a tube, it tells you what is inside, and how hard and for which aspect the side you touched is pulling.",
+                 "에센시아 밸브는 손잡이가 달린 관 한 토막이다. 손으로 손잡이를 돌리면 되돌릴 때까지 아무것도 지나가지 못하고, 레드스톤 신호가 들어오면 신호가 이어지는 동안 닫힌다. 가운데를 완드로 치면 손잡이가 비어 있는 다른 면으로 옮겨 간다. 에센시아 공명기는 관 그물이 뜻대로 움직이지 않을 때 그 까닭을 찾는 도구다. 그릇이나 관에 대면 안에 무엇이 들었는지, 그리고 맞댄 면이 어떤 상을 얼마나 세게 당기는지 알려 준다."},
                 {"tubes", "4",
                  "A tube links itself to whatever it is set beside. To part two neighbours, strike the arm between them with a wand; strike it again to join them. The cut is made on both sides at once, so a single blow is enough to keep two runs that happen to touch from mixing.",
                  "관은 옆에 놓인 것과 저절로 이어진다. 이웃한 둘을 떼어 놓으려면 그 사이의 팔을 완드로 치고, 다시 치면 이어진다. 끊는 일은 양쪽에서 한꺼번에 이루어지니, 우연히 맞닿은 두 줄기가 섞이지 않게 하는 데는 한 번이면 충분하다."},
@@ -1473,8 +1470,8 @@ public abstract class ModLanguageProvider extends LanguageProvider {
                  "The pieces were made to be worn together: the more of the three you wear, the less any one blow gets through. Falling does not wear the plate at all; whatever the ground does to the wearer, it does nothing to the steel. A mask worked onto the helm does more than look. The grinning devil keeps the worst of warp at bay, the angry ghost withers what strikes its wearer, and the sipping fiend drinks a little life from whatever its wearer strikes.",
                  "세 점은 함께 입도록 만들어졌다. 많이 갖춰 입을수록 한 대가 덜 들어온다. 떨어지는 것으로는 조금도 닳지 않는다. 땅이 입은 사람에게 무슨 짓을 하든 판금에는 아무 짓도 하지 않는다. 투구에 씌운 가면은 모양만이 아니다. 웃는 악귀는 뒤틀림의 해를 덜어 주고, 성난 망령은 쓴 사람을 친 것을 시들게 하며, 들이켜는 마귀는 쓴 사람이 친 것에게서 생명을 조금 마신다."},
                 {"tube_filter", "2",
-                 "A restricted essentia tube passes essentia as any tube would, but holds each point up on the way, so what comes through it comes half as fast. A one-way essentia tube lets essentia through in one direction only: away from you, the way you faced as you placed it, and its markings show which way that is. Last, an essentia buffer keeps a little in hand, up to eight points, and gives it out first whenever the works beyond it want some.",
-                 "제한 에센시아 관은 여느 관처럼 에센시아를 나르지만, 한 점마다 길에서 붙잡아 두어서 지나는 것이 절반 빠르기로 온다. 역류방지 에센시아 관은 한쪽으로만 흘려보낸다. 놓을 때 바라본 쪽, 곧 내게서 멀어지는 쪽이고, 겉의 무늬가 어느 쪽인지 보여 준다. 끝으로 에센시아 완충기는 여덟 점까지 조금 쥐고 있다가, 그 너머의 장치가 찾을 때마다 먼저 내준다."},
+                 "A restricted essentia tube passes essentia as any tube would, but halves whatever pull goes through it, so a run past one loses out to any rival that pulls harder. A directional essentia tube lets essentia through in one direction only: into the block you set it against, and its markings show which way that is. Strike its middle with a wand to turn it toward the next thing it can feed. Last, an essentia buffer keeps a little in hand, up to eight points, and gives it out whenever the works beyond it want some.",
+                 "제한 에센시아 관은 여느 관처럼 에센시아를 나르지만, 지나가는 당김을 절반으로 줄인다. 그래서 그 너머의 줄기는 더 세게 당기는 쪽에 밀린다. 방향 에센시아 관은 한쪽으로만 흘려보낸다. 놓을 때 댄 블록 쪽으로 흐르고, 겉의 무늬가 어느 쪽인지 보여 준다. 가운데를 완드로 치면 먹일 수 있는 다음 것으로 방향을 돌린다. 끝으로 에센시아 완충기는 여덟 점까지 조금 쥐고 있다가, 그 너머의 장치가 찾을 때마다 내준다."},
                 {"node_jar", "2",
                  "Inside the jar the node is frozen as it was caught. It neither regrows nor gives vis, and nothing can draw on it while it is held there; whatever it had already lost, it will never get back. To let it go, set the jar down where you want the node and use a wand on it. The jar breaks, and the node stays where it stood, free again.",
                  "병 안의 노드는 잡힌 그대로 멈춘다. 다시 차오르지도 비스를 내주지도 않고, 갇혀 있는 동안에는 무엇도 그것을 끌어 쓰지 못한다. 이미 잃은 것은 끝내 되찾지 못한다. 풀어 주려면 노드를 둘 곳에 병을 내려놓고 완드를 쓴다. 병은 깨지고, 노드는 그 자리에 다시 풀려나 남는다."},
@@ -1862,7 +1859,6 @@ public abstract class ModLanguageProvider extends LanguageProvider {
         add("block.alchemia.mnemonic_matrix", pick("Mnemonic Matrix", "기억 행렬"));
         add("block.alchemia.crystallizer", pick("Essentia Crystallizer", "에센시아 결정화기"));
         add("block.alchemia.levitator", pick("Arcane Levitator", "비전 부양기"));
-        add("block.alchemia.levitator.range", pick("Range set to %s blocks", "범위를 %s칸으로 맞췄다"));
         add("block.alchemia.arcane_ear", pick("Arcane Ear", "비전 귀"));
         add("block.alchemia.flux_scrubber", pick("Flux Scrubber", "플럭스 정화기"));
         add("block.alchemia.compound_recharge_focus", pick("Compound Recharge Focus", "복합 재충전 집속기"));

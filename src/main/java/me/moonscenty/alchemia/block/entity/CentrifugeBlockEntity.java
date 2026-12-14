@@ -1,5 +1,7 @@
 package me.moonscenty.alchemia.block.entity;
 
+import me.moonscenty.alchemia.essentia.EssentiaTransport;
+
 import java.util.List;
 
 import javax.annotation.Nullable;
@@ -20,7 +22,7 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.BlockState;
 
 // never pushes its output; something above has to draw it off
-public class CentrifugeBlockEntity extends SyncedBlockEntity implements EssentiaHolder, Spills {
+public class CentrifugeBlockEntity extends SyncedBlockEntity implements EssentiaHolder, EssentiaTransport, Spills {
     private static final int SPINS_FOR = 39;
     private static final int LOOKS_EVERY = 5;
     private static final float SPINS_UP = 2.0F;
@@ -77,10 +79,22 @@ public class CentrifugeBlockEntity extends SyncedBlockEntity implements Essentia
         }
     }
 
+    // original drawEssentia: a compound from the tube below, when this pulls harder
     private void drawFromBelow(Level level, BlockPos pos) {
-        Holder<Aspect> drawn = EssentiaHolder.drawFrom(level, pos, Direction.DOWN, this::wants);
-        if (drawn != null) {
-            accept(drawn);
+        EssentiaTransport below = EssentiaTransport.beside(level, pos, Direction.DOWN);
+        if (below == null || !below.canOutputTo(Direction.UP)) {
+            return;
+        }
+        int mine = suctionAmount(Direction.DOWN);
+        if (below.essentiaAmount(Direction.UP) <= 0 || below.suctionAmount(Direction.UP) >= mine
+                || mine < below.minimumSuction()) {
+            return;
+        }
+        Holder<Aspect> offered = below.essentiaType(Direction.UP);
+        if (offered != null && !offered.value().isPrimal() && below.takeEssentia(offered, 1, Direction.UP) == 1) {
+            in = offered;
+            spinning = SPINS_FOR;
+            changed();
         }
     }
 
@@ -121,18 +135,60 @@ public class CentrifugeBlockEntity extends SyncedBlockEntity implements Essentia
     }
 
     @Override
-    public boolean reachableFrom(Direction side) {
-        return side.getAxis() == Direction.Axis.Y;
+    public boolean connectable(Direction face) {
+        return face.getAxis() == Direction.Axis.Y;
     }
 
     @Override
-    public boolean takesFrom(Direction side) {
-        return side == Direction.DOWN;
+    public boolean canInputFrom(Direction face) {
+        return face == Direction.DOWN;
     }
 
     @Override
-    public boolean givesTo(Direction side) {
-        return side == Direction.UP;
+    public boolean canOutputTo(Direction face) {
+        return face == Direction.UP;
+    }
+
+    @Nullable
+    @Override
+    public Holder<Aspect> suctionType(@Nullable Direction face) {
+        return null;
+    }
+
+    // original: 128 while empty, 64 while spinning, nothing when powered
+    @Override
+    public int suctionAmount(@Nullable Direction face) {
+        if (face != Direction.DOWN || level == null || level.hasNeighborSignal(worldPosition)) {
+            return 0;
+        }
+        return in == null ? 128 : 64;
+    }
+
+    @Nullable
+    @Override
+    public Holder<Aspect> essentiaType(@Nullable Direction face) {
+        return out;
+    }
+
+    @Override
+    public int essentiaAmount(@Nullable Direction face) {
+        return out != null ? 1 : 0;
+    }
+
+    @Override
+    public int takeEssentia(Holder<Aspect> aspect, int wanted, @Nullable Direction face) {
+        return face != null && canOutputTo(face) && wanted == 1 && release(aspect) ? 1 : 0;
+    }
+
+    @Override
+    public int addEssentia(Holder<Aspect> aspect, int offered, @Nullable Direction face) {
+        if (in != null || aspect.value().isPrimal()) {
+            return 0;
+        }
+        in = aspect;
+        spinning = SPINS_FOR;
+        changed();
+        return 1;
     }
 
     // the point still spinning is lost, not spilled

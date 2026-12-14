@@ -3,7 +3,7 @@
   "category": "alchemia:artifice",
   "column": 1,
   "complexity": 0,
-  "icon": "alchemia:research_table",
+  "icon": "alchemia:wooden_table",
   "pages": [
     {
       "type": "text",
@@ -12,10 +12,12 @@
     {
       "type": "construct",
       "blocks": [
+        "minecraft:air",
         "alchemia:scribing_tools",
+        "alchemia:wooden_table",
         "alchemia:wooden_table"
       ],
-      "deep": 1,
+      "deep": 2,
       "tall": 2,
       "wide": 1
     }

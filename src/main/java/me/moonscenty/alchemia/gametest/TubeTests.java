@@ -37,12 +37,8 @@ public class TubeTests {
         }
     }
 
-    private static void run(GameTestHelper helper, BlockPos at, int times) {
-        BlockPos where = helper.absolutePos(at);
-        TubeBlockEntity tube = (TubeBlockEntity) helper.getLevel().getBlockEntity(where);
-        for (int tick = 0; tick < times; tick++) {
-            TubeBlockEntity.tick(helper.getLevel(), where, helper.getLevel().getBlockState(where), tube);
-        }
+    private static void run(GameTestHelper helper, BlockPos at, int ticks) {
+        Ticking.run(helper, ticks);
     }
 
     @GameTest(template = TEMPLATE)
@@ -82,7 +78,11 @@ public class TubeTests {
         helper.assertTrue(to.amount() > 0, "something reached the far end");
         helper.assertValueEqual(to.holding().orElseThrow().value(), ModAspects.METAL.value(),
                 "and it is what set off");
-        helper.assertValueEqual(from.amount() + to.amount(), 6, "nothing was made or lost on the way");
+        int carried = 0;
+        for (int step = 1; step <= 4; step++) {
+            carried += ((TubeBlockEntity) helper.getBlockEntity(START.east(step))).essentiaAmount(null);
+        }
+        helper.assertValueEqual(from.amount() + carried + to.amount(), 6, "nothing was made or lost on the way");
         helper.succeed();
     }
 

@@ -1,5 +1,10 @@
 package me.moonscenty.alchemia.block;
 
+import me.moonscenty.alchemia.essentia.EssentiaTransport;
+import me.moonscenty.alchemia.block.entity.TubeBlockEntity;
+import net.minecraft.world.level.Level;
+import net.minecraft.core.BlockPos;
+
 import com.mojang.serialization.MapCodec;
 
 import net.minecraft.core.Direction;
@@ -32,12 +37,27 @@ public class OnewayTubeBlock extends TubeBlock {
     }
 
     @Override
-    public boolean passes(BlockState state, Direction in, Direction out) {
-        return state.getValue(FACING) == out;
+    protected boolean turns() {
+        return true;
+    }
+
+    // original: on to the next side, by the original's order, that has something to let out into
+    @Override
+    protected void turn(Level level, BlockPos pos, BlockState state) {
+        int a = state.getValue(FACING).getOpposite().ordinal();
+        while (++a < 20) {
+            Direction out = Direction.from3DDataValue(a % 6).getOpposite();
+            if (level.getBlockEntity(pos.relative(out)) instanceof EssentiaTransport
+                    && level.getBlockEntity(pos) instanceof TubeBlockEntity tube && tube.connectable(out)) {
+                level.setBlock(pos, state.setValue(FACING, out), Block.UPDATE_ALL);
+                return;
+            }
+        }
     }
 
     @Override
     public BlockState getStateForPlacement(BlockPlaceContext context) {
-        return super.getStateForPlacement(context).setValue(FACING, context.getNearestLookingDirection());
+        // original BlockTubeItem: it lets out into the block it was placed against
+        return super.getStateForPlacement(context).setValue(FACING, context.getClickedFace().getOpposite());
     }
 }

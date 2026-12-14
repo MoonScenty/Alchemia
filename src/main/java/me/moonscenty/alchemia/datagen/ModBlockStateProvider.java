@@ -4,7 +4,6 @@ import java.util.Arrays;
 import java.util.List;
 
 import me.moonscenty.alchemia.Alchemia;
-import me.moonscenty.alchemia.block.ResearchTableBlock;
 import me.moonscenty.alchemia.block.taint.FluxGooBlock;
 import me.moonscenty.alchemia.block.EssentiaSmelterBlock;
 import me.moonscenty.alchemia.block.JarBlock;
@@ -359,8 +358,7 @@ public class ModBlockStateProvider extends BlockStateProvider {
     }
 
     private void signalDevices() {
-        facingSix(ModBlocks.LEVITATOR.get(), me.moonscenty.alchemia.block.LevitatorBlock.FACING,
-                me.moonscenty.alchemia.block.LevitatorBlock.ENABLED, "levitator");
+        levitator();
         facingSix(ModBlocks.ARCANE_EAR.get(), me.moonscenty.alchemia.block.ArcaneEarBlock.FACING,
                 me.moonscenty.alchemia.block.ArcaneEarBlock.ENABLED, "arcane_ear");
     }
@@ -379,6 +377,49 @@ public class ModBlockStateProvider extends BlockStateProvider {
     private void auraDevices() {
         simpleBlock(ModBlocks.RECHARGE_PEDESTAL.get(), new net.neoforged.neoforge.client.model.generators.ModelFile
                 .UncheckedModelFile(modLoc("block/legacy/recharge_pedestal")));
+    }
+
+    // original BlockLifterRenderer: the box, then the glow just inside it, bright while unpowered
+    private void levitator() {
+        var on = levitatorModel("levitator_on", true);
+        var off = levitatorModel("levitator_off", false);
+        getVariantBuilder(ModBlocks.LEVITATOR.get()).forAllStates(state -> net.neoforged.neoforge.client.model
+                .generators.ConfiguredModel.builder()
+                .modelFile(state.getValue(me.moonscenty.alchemia.block.LevitatorBlock.ENABLED) ? on : off).build());
+    }
+
+    private net.neoforged.neoforge.client.model.generators.BlockModelBuilder levitatorModel(String name,
+            boolean bright) {
+        var model = models().withExistingParent(name, mcLoc("block/block"))
+                .texture("particle", modLoc("block/legacy/lifterside"))
+                .texture("top", modLoc("block/legacy/liftertop"))
+                .texture("side", modLoc("block/legacy/lifterside"))
+                .texture("bottom", modLoc("block/legacy/arcaneearbottom"))
+                .texture("glow", modLoc("block/legacy/animatedglow"))
+                .renderType("cutout");
+        model.element().from(0, 0, 0).to(16, 16, 16).allFaces((side, face) -> face
+                .texture(side == Direction.UP ? "#top" : side == Direction.DOWN ? "#bottom" : "#side")
+                .cullface(side)).end();
+        float in = 0.16F;
+        for (Direction side : Direction.values()) {
+            if (side == Direction.DOWN) {
+                continue;
+            }
+            float[] from = {0, 0, 0};
+            float[] to = {16, 16, 16};
+            int axis = side.getAxis().ordinal();
+            float at = side.getAxisDirection() == Direction.AxisDirection.POSITIVE ? 16 - in : in;
+            from[axis] = at;
+            to[axis] = at;
+            var face = model.element().from(from[0], from[1], from[2]).to(to[0], to[1], to[2]).shade(false)
+                    .face(side).texture("#glow").uvs(0, 0, 16, 16).cullface(side)
+                    .tintindex(side == Direction.UP ? 0 : 1);
+            if (bright) {
+                face.emissivity(11, 0);
+            }
+            face.end().end();
+        }
+        return model;
     }
 
     private void facingSix(net.minecraft.world.level.block.Block block,
@@ -412,7 +453,7 @@ public class ModBlockStateProvider extends BlockStateProvider {
             getVariantBuilder(mirror.get()).partialState().setModels(new ConfiguredModel(
                     models().getBuilder(mirror.getId().getPath()).texture("particle", modLoc(frame))));
         }
-        simpleBlockWithItem(ModBlocks.WOODEN_TABLE.get(), models().getExistingFile(modLoc("block/table_wood")));
+        drawnElsewhere(ModBlocks.WOODEN_TABLE, "block/legacy/woodplain");
         getVariantBuilder(ModBlocks.FLUX_SCRUBBER.get()).forAllStates(state -> ConfiguredModel.builder()
                 .modelFile(models().getBuilder("flux_scrubber").texture("particle", modLoc("item/legacy/flux_scrubber")))
                 .build());
@@ -494,16 +535,7 @@ public class ModBlockStateProvider extends BlockStateProvider {
     }
 
     private void researchTable() {
-        ResearchTableBlock block = ModBlocks.RESEARCH_TABLE.get();
-        ModelFile desk = models().getExistingFile(modLoc("block/research_table"));
-
-        var builder = getMultipartBuilder(block);
-        for (Direction facing : Direction.Plane.HORIZONTAL) {
-            // the model faces north (yaw 180), so take that back out
-            int turn = ((int) facing.toYRot() + 180) % 360;
-            builder.part().modelFile(desk).rotationY(turn).addModel()
-                    .condition(ResearchTableBlock.FACING, facing).end();
-        }
+        drawnElsewhere(ModBlocks.RESEARCH_TABLE, "block/legacy/woodplain");
     }
 
     private void stoneSet(StoneSet set) {

@@ -2,35 +2,32 @@ package me.moonscenty.alchemia.block.entity;
 
 import java.util.List;
 
-import org.joml.Vector3f;
-
 import me.moonscenty.alchemia.block.LevitatorBlock;
-import me.moonscenty.alchemia.particle.SparkleOptions;
-import me.moonscenty.alchemia.registry.ModAspects;
 import me.moonscenty.alchemia.registry.ModBlockEntities;
+import me.moonscenty.alchemia.registry.ModBlocks;
 import net.minecraft.core.BlockPos;
-import net.minecraft.core.Direction;
-import net.minecraft.core.HolderLookup;
-import net.minecraft.nbt.CompoundTag;
 import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.animal.horse.AbstractHorse;
 import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 
-public class LevitatorBlockEntity extends SyncedBlockEntity {
-    // TC4's lifter takes no vis
-    private static final int[] RANGES = {4, 8, 16, 32};
+// original TileLifter
+public class LevitatorBlockEntity extends BlockEntity {
+    private static final int EACH = 10;
+    private static final int RECOUNT = 100;
     private static final double PUSH = 0.1;
     private static final double MOST = 0.35;
-    private static final double HOLD_UP = 0.08;
     private static final double SLOWED = 0.9;
 
-    private int range = 1;
+    private int counter;
     private int reach;
-    private int feeling;
+    private boolean recount = true;
 
     public LevitatorBlockEntity(BlockPos pos, BlockState state) {
         super(ModBlockEntities.LEVITATOR.get(), pos, state);
@@ -38,113 +35,85 @@ public class LevitatorBlockEntity extends SyncedBlockEntity {
 
     // ticks on both sides: each client moves its own player
     public static void tick(Level level, BlockPos pos, BlockState state, LevitatorBlockEntity levitator) {
-        Direction facing = state.getValue(LevitatorBlock.FACING);
-        levitator.feel(level, facing);
-        if (levitator.reach > 0 && state.getValue(LevitatorBlock.ENABLED)) {
-            levitator.lift(level, facing);
+        boolean powered = powered(level, pos);
+        if (!level.isClientSide && powered == state.getValue(LevitatorBlock.ENABLED)) {
+            level.setBlock(pos, state.setValue(LevitatorBlock.ENABLED, !powered), Block.UPDATE_CLIENTS);
+        }
+        if (levitator.recount || ++levitator.counter % RECOUNT == 0) {
+            levitator.recount = false;
+            levitator.reach = reach(level, pos);
+        }
+        if (levitator.reach > 0 && !powered) {
+            levitator.lift(level);
         }
     }
 
-    private void feel(Level level, Direction facing) {
-        int most = RANGES[range];
-        if (reach > most) {
-            reach = 0;
+    // original: 10, and 10 more for each unpowered lifter stacked under it; up to the first opaque block
+    private static int reach(Level level, BlockPos pos) {
+        int most = EACH;
+        for (BlockPos below = pos.below(); level.getBlockState(below).is(ModBlocks.LEVITATOR.get())
+                && !level.hasNeighborSignal(below); below = below.below()) {
+            most += EACH;
         }
-        int along = 1 + feeling % most;
-        BlockPos at = worldPosition.relative(facing, along);
-        if (level.getBlockState(at).isSolidRender(level, at)) {
-            if (along < reach) {
-                reach = along;
+        int reach = 0;
+        while (reach < most) {
+            BlockPos at = pos.above(1 + reach);
+            if (level.getBlockState(at).isSolidRender(level, at)) {
+                break;
             }
-            feeling = 0;
-        } else {
-            if (along > reach) {
-                reach = along;
-            }
-            feeling++;
+            reach++;
         }
+        return reach;
     }
 
-    private void lift(Level level, Direction facing) {
-        AABB within = new AABB(worldPosition).expandTowards(
-                facing.getStepX() * reach, facing.getStepY() * reach, facing.getStepZ() * reach);
+    public static boolean powered(Level level, BlockPos pos) {
+        return level.hasNeighborSignal(pos) || level.hasNeighborSignal(pos.above());
+    }
+
+    private void lift(Level level) {
+        AABB within = new AABB(worldPosition.getX(), worldPosition.getY() + 1, worldPosition.getZ(),
+                worldPosition.getX() + 1, worldPosition.getY() + 1 + reach, worldPosition.getZ() + 1);
         List<Entity> found = level.getEntitiesOfClass(Entity.class, within,
-                entity -> entity instanceof ItemEntity || entity.isPushable());
+                entity -> entity instanceof ItemEntity || entity.isPushable() || entity instanceof AbstractHorse);
         for (Entity entity : found) {
             if (level.isClientSide) {
                 if (entity.isControlledByLocalInstance()) {
-                    push(entity, facing);
+                    push(entity);
                 }
                 continue;
             }
             if (!(entity instanceof Player) && !(entity.getControllingPassenger() instanceof Player)) {
-                push(entity, facing);
+                push(entity);
                 entity.hasImpulse = true;
             }
             entity.resetFallDistance();
         }
-        if (level.isClientSide && level.random.nextFloat() < 0.2F) {
-            drift(level, facing);
-        }
     }
 
-    private static void push(Entity entity, Direction facing) {
+    // original: crouching only slows a fall
+    private static void push(Entity entity) {
         Vec3 moving = entity.getDeltaMovement();
-        if (entity.isShiftKeyDown() && facing == Direction.UP) {
+        if (entity.isShiftKeyDown()) {
             if (moving.y < 0) {
                 entity.setDeltaMovement(moving.x, moving.y * SLOWED, moving.z);
             }
-            return;
+        } else if (moving.y < MOST) {
+            entity.setDeltaMovement(moving.x, moving.y + PUSH, moving.z);
         }
-        double x = moving.x + PUSH * facing.getStepX();
-        double y = moving.y + PUSH * facing.getStepY();
-        double z = moving.z + PUSH * facing.getStepZ();
-        if (facing.getAxis() != Direction.Axis.Y && !entity.onGround()) {
-            if (y < 0) {
-                y *= SLOWED;
+        entity.resetFallDistance();
+    }
+
+    // original updateLifterStack marks the lifters under a changed one
+    public static void recountBelow(Level level, BlockPos pos) {
+        for (BlockPos below = pos.below(); level.getBlockState(below).is(ModBlocks.LEVITATOR.get());
+                below = below.below()) {
+            if (level.getBlockEntity(below) instanceof LevitatorBlockEntity levitator) {
+                levitator.recount = true;
             }
-            y += HOLD_UP;
         }
-        entity.setDeltaMovement(clamp(x), clamp(y), clamp(z));
-    }
-
-    private static double clamp(double speed) {
-        return Math.max(-MOST, Math.min(MOST, speed));
-    }
-
-    private void drift(Level level, Direction facing) {
-        BlockPos front = worldPosition.relative(facing);
-        double x = front.getX() + (facing.getStepX() != 0 ? 0.5 - facing.getStepX() * 0.5 : 0.25 + level.random.nextFloat() * 0.5);
-        double y = front.getY() + (facing.getStepY() != 0 ? 0.5 - facing.getStepY() * 0.5 : 0.25 + level.random.nextFloat() * 0.5);
-        double z = front.getZ() + (facing.getStepZ() != 0 ? 0.5 - facing.getStepZ() * 0.5 : 0.25 + level.random.nextFloat() * 0.5);
-        Vector3f to = new Vector3f((float) (x + facing.getStepX() * 2), (float) (y + facing.getStepY() * 2),
-                (float) (z + facing.getStepZ() * 2));
-        level.addParticle(new SparkleOptions(ModAspects.AIR.value().color(), to), x, y, z, 0, 0, 0);
-    }
-
-    public void stepRange() {
-        range = (range + 1) % RANGES.length;
-        reach = 0;
-        changed();
-    }
-
-    public int range() {
-        return RANGES[range];
     }
 
     public int reach() {
         return reach;
-    }
-
-    @Override
-    protected void loadAdditional(CompoundTag tag, HolderLookup.Provider registries) {
-        super.loadAdditional(tag, registries);
-        range = Math.floorMod(tag.getByte("range"), RANGES.length);
-    }
-
-    @Override
-    protected void saveAdditional(CompoundTag tag, HolderLookup.Provider registries) {
-        super.saveAdditional(tag, registries);
-        tag.putByte("range", (byte) range);
     }
 }

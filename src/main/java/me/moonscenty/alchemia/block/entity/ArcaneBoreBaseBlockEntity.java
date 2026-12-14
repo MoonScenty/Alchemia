@@ -1,5 +1,7 @@
 package me.moonscenty.alchemia.block.entity;
 
+import me.moonscenty.alchemia.essentia.EssentiaTransport;
+
 import javax.annotation.Nullable;
 
 import me.moonscenty.alchemia.aspect.Aspect;
@@ -14,9 +16,9 @@ import net.minecraft.core.Holder;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 
-public class ArcaneBoreBaseBlockEntity extends BlockEntity implements EssentiaHolder {
+public class ArcaneBoreBaseBlockEntity extends BlockEntity implements EssentiaHolder, EssentiaTransport {
     @Override
-    public boolean longTube() {
+    public boolean extendedTube() {
         return true;
     }
 
@@ -61,21 +63,58 @@ public class ArcaneBoreBaseBlockEntity extends BlockEntity implements EssentiaHo
     }
 
     @Override
-    public boolean reachableFrom(Direction side) {
-        return side.getAxis().isHorizontal() && side != nozzle();
+    public boolean connectable(Direction face) {
+        return true;
     }
 
     @Override
-    public boolean givesTo(Direction side) {
+    public boolean canInputFrom(Direction face) {
+        return true;
+    }
+
+    @Override
+    public Holder<Aspect> suctionType(@Nullable Direction face) {
+        return ModAspects.ENTROPY;
+    }
+
+    @Override
+    public int suctionAmount(@Nullable Direction face) {
+        return face != nozzle() ? 128 : 0;
+    }
+
+    @Override
+    public boolean canOutputTo(Direction face) {
         return false;
     }
 
+    @Override
+    public int takeEssentia(Holder<Aspect> aspect, int amount, @Nullable Direction face) {
+        return 0;
+    }
+
+    @Override
+    public int addEssentia(Holder<Aspect> aspect, int amount, @Nullable Direction face) {
+        return 0;
+    }
+
+    @Nullable
+    @Override
+    public Holder<Aspect> essentiaType(@Nullable Direction face) {
+        return null;
+    }
+
+    @Override
+    public int essentiaAmount(@Nullable Direction face) {
+        return 0;
+    }
+
+    // original TileArcaneBoreBase.drawEssentia
     void drawFromBeside(ArcaneBoreBlockEntity bore) {
         if (level == null) {
             return;
         }
-        for (Direction side : Direction.Plane.HORIZONTAL) {
-            if (reachableFrom(side) && EssentiaHolder.drawFrom(level, worldPosition, side, ModAspects.ENTROPY)) {
+        for (Direction side : Direction.values()) {
+            if (EssentiaTransport.draw(level, worldPosition, this, side, ModAspects.ENTROPY)) {
                 bore.fuel();
                 return;
             }
