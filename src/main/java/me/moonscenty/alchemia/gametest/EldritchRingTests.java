@@ -55,6 +55,13 @@ public class EldritchRingTests {
                 && node.type() == me.moonscenty.alchemia.aura.node.NodeType.DARK, "a sinister node over the altar");
         helper.assertBlockPresent(ModBlocks.ELDRITCH_OBELISK.get(), new BlockPos(12, 8, 12));
         helper.assertBlockPresent(ModBlocks.ELDRITCH_CAP.get(), new BlockPos(15, 6, 13));
+        // original: a tile under the altar on a slab of tile and obsidian, its corners left as they were
+        helper.assertBlockPresent(ModBlocks.OBSIDIAN_TILE.get(), new BlockPos(12, 5, 12));
+        for (BlockPos floor : new BlockPos[] {new BlockPos(9, 5, 12), new BlockPos(12, 1, 14), new BlockPos(14, 3, 15)}) {
+            net.minecraft.world.level.block.state.BlockState there = helper.getBlockState(floor);
+            helper.assertTrue(there.is(ModBlocks.OBSIDIAN_TILE.get()) || there.is(Blocks.OBSIDIAN), "a slab of tile");
+        }
+        helper.assertBlockPresent(Blocks.STONE, new BlockPos(9, 5, 9));
         helper.succeed();
     }
 

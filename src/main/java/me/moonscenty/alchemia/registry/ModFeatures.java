@@ -69,6 +69,15 @@ public class ModFeatures {
     public static final DeferredHolder<Feature<?>, NodeFeature> AURA_NODE = FEATURES.register("aura_node",
             () -> new NodeFeature(NoneFeatureConfiguration.CODEC));
 
+    public static final DeferredHolder<Feature<?>, me.moonscenty.alchemia.worldgen.ManaPodFeature> MANA_POD =
+            FEATURES.register("mana_pod",
+                    () -> new me.moonscenty.alchemia.worldgen.ManaPodFeature(NoneFeatureConfiguration.CODEC));
+    public static final DeferredHolder<Feature<?>, me.moonscenty.alchemia.worldgen.HilltopStonesFeature>
+            HILLTOP_STONES = FEATURES.register("hilltop_stones",
+                    () -> new me.moonscenty.alchemia.worldgen.HilltopStonesFeature(NoneFeatureConfiguration.CODEC));
+    public static final DeferredHolder<Feature<?>, me.moonscenty.alchemia.worldgen.ObsidianTotemFeature>
+            OBSIDIAN_TOTEM = FEATURES.register("obsidian_totem",
+                    () -> new me.moonscenty.alchemia.worldgen.ObsidianTotemFeature(NoneFeatureConfiguration.CODEC));
     public static final DeferredHolder<Feature<?>, me.moonscenty.alchemia.worldgen.TaintedLandFloorFeature>
             TAINTED_LAND_FIBRES = FEATURES.register("tainted_land_fibres",
                     () -> new me.moonscenty.alchemia.worldgen.TaintedLandFloorFeature(NoneFeatureConfiguration.CODEC));

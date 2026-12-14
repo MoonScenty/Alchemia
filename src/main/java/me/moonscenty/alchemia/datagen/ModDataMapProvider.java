@@ -359,6 +359,7 @@ public class ModDataMapProvider extends DataMapProvider {
         item(ModItems.PRIMORDIAL_PEARL, AspectList.eachPrimal(16));
         AspectList eldritch = a(VOID, 8).add(ELDRITCH, 8).add(SENSES, 4);
         item(ModBlocks.ELDRITCH_STONE, eldritch);
+        item(ModBlocks.OBSIDIAN_TOTEM, a(EARTH, 4).add(DARKNESS, 2).add(ELDRITCH, 2));
         item(ModBlocks.ANCIENT_DOORWAY, eldritch);
         item(ModBlocks.GLOWING_CRUSTED_STONE, a(LIGHT, 1).add(EARTH, 1).add(ELDRITCH, 1));
         item(ModBlocks.GLYPHED_STONE, a(MIND, 2).add(EARTH, 1).add(ELDRITCH, 1));

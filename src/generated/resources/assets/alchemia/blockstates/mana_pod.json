@@ -1,0 +1,28 @@
+{
+  "variants": {
+    "age=0": {
+      "model": "alchemia:block/mana_pod_stem_0"
+    },
+    "age=1": {
+      "model": "alchemia:block/mana_pod_stem_1"
+    },
+    "age=2": {
+      "model": "alchemia:block/mana_pod_stem_2"
+    },
+    "age=3": {
+      "model": "alchemia:block/mana_pod_stem_2"
+    },
+    "age=4": {
+      "model": "alchemia:block/mana_pod_stem_2"
+    },
+    "age=5": {
+      "model": "alchemia:block/mana_pod_stem_2"
+    },
+    "age=6": {
+      "model": "alchemia:block/mana_pod_stem_2"
+    },
+    "age=7": {
+      "model": "alchemia:block/mana_pod_stem_2"
+    }
+  }
+}

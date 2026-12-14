@@ -125,6 +125,10 @@ public class ModBlockTagsProvider extends BlockTagsProvider {
         tag(BlockTags.MINEABLE_WITH_AXE).add(ModBlocks.BANNER.get());
 
         tag(BlockTags.MINEABLE_WITH_PICKAXE).add(ModBlocks.ARCANE_STONE.get(), ModBlocks.ELDRITCH_STONE.get());
+        tag(BlockTags.MINEABLE_WITH_PICKAXE).add(ModBlocks.OBSIDIAN_TILE.get(), ModBlocks.OBSIDIAN_TOTEM.get(),
+                ModBlocks.CHARGED_OBSIDIAN_TOTEM.get());
+        tag(BlockTags.BEACON_BASE_BLOCKS).add(ModBlocks.OBSIDIAN_TILE.get(), ModBlocks.OBSIDIAN_TOTEM.get(),
+                ModBlocks.CHARGED_OBSIDIAN_TOTEM.get());
         tag(BlockTags.NEEDS_STONE_TOOL).add(ModBlocks.ARCANE_STONE.get(), ModBlocks.ELDRITCH_STONE.get());
         for (StoneSet set : ModBlocks.STONE_SETS) {
             tag(BlockTags.MINEABLE_WITH_PICKAXE).add(set.block().get(), set.stairs().get(), set.slab().get());

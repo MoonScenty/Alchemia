@@ -15,6 +15,9 @@
     "alchemia:glyphed_stone",
     "alchemia:crusted_stone",
     "alchemia:glowing_crusted_stone",
-    "alchemia:ancient_bedrock"
+    "alchemia:ancient_bedrock",
+    "alchemia:obsidian_tile",
+    "alchemia:obsidian_totem",
+    "alchemia:charged_obsidian_totem"
   ]
 }

@@ -247,6 +247,10 @@ public abstract class ModLanguageProvider extends LanguageProvider {
         add("item.alchemia.thaumic_slime_spawn_egg", pick("Thaumic Slime Spawn Egg", "타우믹 슬라임 생성 알"));
         add("item.alchemia.wisp_spawn_egg", pick("Wisp Spawn Egg", "위습 생성 알"));
         add("item.alchemia.wispy_essence", pick("Ethereal Essence", "에테르 정수"));
+        add("item.alchemia.mana_bean", pick("Mana Bean", "마나 콩"));
+        add("entity.minecraft.villager.alchemia.wizard", pick("Wizard", "마법사"));
+        add("entity.minecraft.villager.alchemia.banker", pick("Banker", "은행원"));
+        addBlock(ModBlocks.MANA_POD, pick("Mana Pod", "마나 꼬투리"));
         add("item.alchemia.wispy_essence.holding", pick("Two points of %s", "%s 두 점"));
         add("item.alchemia.zombie_brain", pick("Zombie Brain", "좀비 뇌"));
     }
@@ -432,6 +436,9 @@ public abstract class ModLanguageProvider extends LanguageProvider {
         addBlock(ModBlocks.ANCIENT_STONE.stairs(), pick("Ancient Stone Stairs", "고대 돌 계단"));
         addBlock(ModBlocks.ANCIENT_STONE.slab(), pick("Ancient Stone Slab", "고대 돌 반 블록"));
         addBlock(ModBlocks.ELDRITCH_STONE, pick("Eldritch Stone", "엘드리치 돌"));
+        addBlock(ModBlocks.OBSIDIAN_TILE, pick("Obsidian Tile", "흑요석 타일"));
+        addBlock(ModBlocks.OBSIDIAN_TOTEM, pick("Obsidian Totem", "흑요석 토템"));
+        addBlock(ModBlocks.CHARGED_OBSIDIAN_TOTEM, pick("Charged Obsidian Totem", "충전된 흑요석 토템"));
         addBlock(ModBlocks.ANCIENT_ROCK, pick("Ancient Rock", "고대 암석"));
         addBlock(ModBlocks.ANCIENT_TILE, pick("Ancient Stone Pedestal", "고대 돌 받침대"));
         addBlock(ModBlocks.GLYPHED_STONE, pick("Glyphed Stone", "문자 새긴 돌"));

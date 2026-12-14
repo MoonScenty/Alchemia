@@ -49,7 +49,7 @@ TC4(1.7.10-4.2.3.5) 원본 코드와 우리 코드를 일곱 갈래로 나눠 �
 ~~2. **비스 값 체계**: 막대 용량과 자연 충전, 포커스 비용(센티비스), 완드 조립값(마개 × 막대)과 셉터 ×1.5, 지팡이 할인 −0.1, Apprentice's Ring 1%, 구조물 깨우는 값(주입 제단 25, Thaumatorium, Oculus), Infernal Furnace 비스 소모, 뒤틀림 감소의 장비 규칙.~~ (2026-12-14 끝)
 ~~3. **몹 값**: 보스·교단 체력과 드롭, Champion, Taint 계열 수치, Wisp·Pech 동작.~~ (2026-12-14 끝, 남은 부분은 각 항목에 적음)
 ~~4. **오염 체계**: Taint Spore·Spore Swarmer, Tainted Crawler·Thaumic Slime의 TC4 구현, Crusted Taint·Tainted Soil 값, Fibrous Taint의 TC4 형태(Tainted Grass·Plant·Spore Stalk), Tainted Land 자연 생성.~~ (2026-12-14 끝, 남은 부분은 각 항목에 적음)
-5. **월드 구조물과 블록**: Obsidian Tile·Totem·Charged Totem, Eldritch Ring 바닥, Hilltop Stones, Totem 생성, Mana Pod·Mana Bean, 마을 Wizard Tower·Banker Home과 두 주민.
+~~5. **월드 구조물과 블록**: Obsidian Tile·Totem·Charged Totem, Eldritch Ring 바닥, Hilltop Stones, Totem 생성, Mana Pod·Mana Bean, 마을 Wizard Tower·Banker Home과 두 주민.~~ (2026-12-14 끝, 남은 부분은 각 항목에 적음)
 6. **Outer Lands**: Eldritch Nothing·Impassable 등 블록, 빈 공기 지형과 미로 크기, TC4 방 배치, Runed Stone 함정, Eldritch Stone 정리.
 7. **레시피와 연구 페이지**: TC5 레시피(Infusion Matrix, Arcane Pedestal, Alchemical Construct, Primal Charm), 연구 페이지 구성과 순서.
 8. **장치 동작과 모양**: Essentia Tube 흡입 체계, Research Table 두 칸 구조, Levitator, 2단계 블록 모양.
@@ -76,8 +76,8 @@ Air/Fire/Water/Earth/Order/Entropy Infused Stone, Crystal Cluster(6색), Mixed C
 
 #### blockCosmeticSolid
 
-- **Obsidian Totem / Charged Obsidian Totem**(blockCosmeticSolid 0·8) — 없음 — TC4는 경도 30·저항 999, 쌓이면 옆면이 `obsidiantotem1~4`/`totembase`/`totembaseshaded`로 바뀌고(`BlockCosmeticSolid.java:110-121`), 8번은 TileNode를 품는다(부수면 Ethereal Essence, 드롭은 1번). 우리는 블록이 없고, 이를 쓰는 TC4 세계 생성(`ThaumcraftWorldGenerator.generateTotem` 112-180, `WorldGenHilltopStones`)도 우리 `worldgen/`에 없다 — 크기 큼 — 문서 기록 없음.
-- **Obsidian Tile**(blockCosmeticSolid 1) — 없음 — 경도 30·저항 999, 그림 `obsidiantile`. TC4 Eldritch Ring 바닥과 Hilltop Stones에 쓰인다. 우리 `worldgen/EldritchRingFeature.java:44,53`은 Obsidian과 Eldritch Stone을 섞어 대신한다 — 크기 중간 — 문서 기록 있음(1559).
+- ~~**Obsidian Totem / Charged Obsidian Totem**(blockCosmeticSolid 0·8)~~ — 고침(2026-12-14): 두 블록 추가. 경도 30·저항 999(1.21 값 599.4), 곡괭이, 신호기 받침. 옆면은 블록 상태 `form`으로 위가 토템이면 `obsidiantotembaseshaded`, 아래가 토템이면 좌표로 고른 `obsidiantotem1~4`, 아니면 `obsidiantotembase`. Charged는 노드를 품고, 부수면 `burst`·`craftfail`과 Ethereal Essence, 드롭은 Obsidian Tile. 남은 것: TC4는 창작 탭에 8번 아이템도 두는데 우리는 Silverwood Knot처럼 블록만 있다. 옛 설명: 없음 — TC4는 경도 30·저항 999, 쌓이면 옆면이 `obsidiantotem1~4`/`totembase`/`totembaseshaded`로 바뀌고(`BlockCosmeticSolid.java:110-121`), 8번은 TileNode를 품는다(부수면 Ethereal Essence, 드롭은 1번). 우리는 블록이 없고, 이를 쓰는 TC4 세계 생성(`ThaumcraftWorldGenerator.generateTotem` 112-180, `WorldGenHilltopStones`)도 우리 `worldgen/`에 없다 — 크기 큼 — 문서 기록 없음.
+- ~~**Obsidian Tile**(blockCosmeticSolid 1)~~ — 고침(2026-12-14): 블록 추가(경도 30·저항 999, `obsidiantile`), 흑요석 2×2 → 4. Eldritch Ring 바닥과 Hilltop Stones에 쓴다. 옛 설명: 없음 — 경도 30·저항 999, 그림 `obsidiantile`. TC4 Eldritch Ring 바닥과 Hilltop Stones에 쓰인다. 우리 `worldgen/EldritchRingFeature.java:44,53`은 Obsidian과 Eldritch Stone을 섞어 대신한다 — 크기 중간 — 문서 기록 있음(1559).
 - **Paving Stone of Travel**(blockCosmeticSolid 2) — 동작 다름 — TC4 빛 9, 경도 2·저항 6, 꽉 찬 상자, 몹 스폰 불가, 곡괭이 필요, 신호기 기반(`BlockCosmeticSolid.java:154,188-196,349`). 우리 `ModBlocks.java:255`는 2.5/2.5, 빛 0, 높이 15/16(`TravelStoneBlock.java:18`), 스폰 가능, 맨손 드롭, 신호기 태그 없음. 효과(신속 II·점프 I 40틱)는 같다 — 크기 작음 — 문서 기록 없음.
 - **Paving Stone of Warding**(blockCosmeticSolid 3) — 동작 다름 — 이름이 "Barrier Stone"(TC4 lang 136). 경도 2.5(TC4 2/6), 높이 15/16(`BarrierStoneBlock.java:35`), 스폰 가능, 맨손 드롭, 신호기 기반 아님. 밀어내기·Warding Aura 세우기는 `TileWardingStone`과 같다 — 크기 작음 — 문서 기록 없음.
 - **Thaumium Block**(blockCosmeticSolid 4) — 동작 다름 — TC4 경도 4·저항 20, 돌 소리(`BlockCosmeticSolid.java:183,209`, 생성자 41). 우리 `ModBlocks.java:411`은 4/6, 철 블록 복사라 금속 소리. 이름 "Block of Thaumium" — 크기 작음 — 문서 기록 없음.
@@ -124,7 +124,7 @@ Air/Fire/Water/Earth/Order/Entropy Infused Stone, Crystal Cluster(6색), Mixed C
 
 #### blockManaPod
 
-- **Mana Pod**(blockManaPod) — 없음 — 마법 바이옴의 원목 아래에 매달려 자라고 Mana Bean을 떨군다(`BlockManaPod.java:110-170`). Mana Bean도 없다 — 크기 중간 — 문서 기록 있음(1551).
+- ~~**Mana Pod**(blockManaPod)~~ — 고침(2026-12-14): 블록 추가. 마법 바이옴의 바닐라 원목·Greatwood·Silverwood 원목 밑에만 붙고, 아니면 떨어진다. 성장 0~7(1/30), 빛 = 단계, 경도 0.5/(8−단계), 3단계에 이웃 꼬투리 상과 그 조합(두 배)에서 고름, 상이 없으면 1/8 Plant·아니면 원초. 2단계부터 Mana Bean 1개(7단계는 0.67로 2개). 줄기는 `manapod_stem_0~2` 교차 모양, 꼬투리는 TC4 `ModelManaPod`·`manapod_0/2`로 그린다. 옛 설명: 없음 — 마법 바이옴의 원목 아래에 매달려 자라고 Mana Bean을 떨군다(`BlockManaPod.java:110-170`). Mana Bean도 없다 — 크기 중간 — 문서 기록 있음(1551).
 
 #### blockTaint / blockTaintFibres / Flux
 
@@ -293,7 +293,7 @@ Advanced Alchemical Furnace(+nozzle), Alchemical Centrifuge, Essentia Reservoir,
 - 블록 모델 `block/legacy/recharge_pedestal`이 `withoutFour`에 있다(ModBlockStateProvider.java:350). TC4 jar에는 `wandpedestal_side/top`이 있고 상자 셋으로 그린다(BlockStoneDevice.java:69-70, BlockStoneDeviceRenderer:279-288). 이 그림은 매핑되지 않았다. 동작은 같다.
 - 크기 작음 — 문서 기록 틀림. 2단계는 "TC4 그림이 없는 것: Recharge Pedestal"이라고 적었다.
 
-**Charged Obsidian Totem**(TileNode, blockCosmeticSolid 8) — 없음
+~~**Charged Obsidian Totem**(TileNode, blockCosmeticSolid 8)~~ — 고침(2026-12-14): 블록 추가(노드를 품음, `burst`·`craftfail`, Ethereal Essence, 드롭 Obsidian Tile), Obsidian Totem 생성에서 Dark 노드와 함께 생긴다. 아래는 옛 설명.
 - 우리에게 블록이 없다. Obsidian Totem 기둥 속에 노드를 품고 생기는 월드젠도 없다(ThaumcraftWorldGenerator.java:153-176). TC4는 부술 때 `burst` 효과와 `craftfail` 소리를 내고 Ethereal Essence를 떨군다(BlockCosmeticSolid.java:255-275).
 - 크기 중간 — 문서 기록 없음.
 
@@ -385,7 +385,7 @@ Advanced Alchemical Furnace(+nozzle), Alchemical Centrifuge, Essentia Reservoir,
 - 우리는 TC5식으로 돌며 기우는 선 양쪽 7칸을 훑는다. 어떤 바이옴이든 되돌리고, 오염 블록을 죽이며, 300번 못 찾으면 잔다(EtherealBloomBlockEntity.java:20, 110, 114).
 - 크기 중간 — 문서 기록 없음(1124는 이것을 원본 동작으로 적었다).
 
-**Mana Bean pod**(TileManaPod, blockManaPod) — 없음
+~~**Mana Bean pod**(TileManaPod, blockManaPod)~~ — 고침(2026-12-14): 블록·블록 엔티티·렌더러·Mana Bean·Magical Forest 생성 추가. 아래는 옛 설명.
 - TC4는 Magical Forest 나무에 매달려 자라는 꼬투리와 Mana Bean이 있다(WorldGenManaPods, TileManaPodRenderer, `manapod_*` 그림). 우리에게는 블록·아이템·월드 생성이 모두 없다.
 - 크기 중간 — 문서 기록 일부(1551 "Mana Pod가 없어").
 
@@ -501,7 +501,7 @@ Alumentum, Thaumium Ingot, Quicksilver, Magic Tallow, Amber, Enchanted Fabric, V
 
 **Sinister Lodestone** (`ItemCompassStone`) — 동작 다름 — TC4는 클라이언트가 최근 10초 안에 본 **Sinister(DARK) 노드**를 가리키고, 그 노드는 50틱마다 제 위치를 알린다(`common/tiles/TileNode.java:126`, `ItemCompassStone.java:21-44`, 시야 0.66·256칸). 우리는 **엘드리치 차원문**을 가리킨다(`item/SinisterStoneItem.java`, `block/eldritch/EldritchPortalBlockEntity.java:26`). — 크기 중간 — 문서 기록 없음.
 
-**Mana Bean** (`ItemManaBean`) — 없음 — Mana Pod 블록과 함께 없다. — 크기 중간 — 문서 기록 있음(1551줄, Pech 거래).
+~~**Mana Bean** (`ItemManaBean`)~~ — 고침(2026-12-14): 아이템 추가. 음식 1·포만 0.5, 늘 먹을 수 있음, 10틱. 먹으면 무작위 효과(즉시 효과는 세기 2, 아니면 160~239틱)와 1/4로 그 상 1점. 상 하나를 품고(색도 그 상, 없으면 0.5초마다 돈다), 상이 없으면 가방에서 무작위 상을 받는다. 마법 바이옴 원목 아랫면에 쓰면 Mana Pod를 단다. Pech 드롭·값 1·세 거래 목록에도 들어감. 옛 설명: 없음 — Mana Pod 블록과 함께 없다. — 크기 중간 — 문서 기록 있음(1551줄, Pech 거래).
 
 **Tin/Silver/Lead Nugget·Native Cluster, Iron Nugget** (`ItemNugget` 0·2~4·18~20) — 1.21 적응 — TC4는 광석 사전에 그 금속이 있을 때만 보이고, Iron Nugget(메타 0)도 따로 있다. 우리는 Iron Nugget을 바닐라 것으로 쓰고, 주석·은·납은 바닐라에 없어 넣지 않았다. — 크기 작음 — 문서 기록 있음(722·1137줄).
 
@@ -644,7 +644,7 @@ Alumentum, Thaumium Ingot, Quicksilver, Magic Tallow, Amber, Enchanted Fabric, V
 
 ~~**Wisp.fromFlux**(없음)~~ — 고침(2026-12-14): 지움. 옛 설명: TC4에 없음(우리만 있음) — 플럭스에서 Wisp(1/3 Taint 상)를 내는 TC5 잔재(`Wisp.java:315-325`). 게임 코드에서는 쓰지 않고 `gametest/WispAndPechTests.java:66`만 부른다. TC4에서 Wisp를 만드는 곳은 스폰 목록뿐. — 크기 작음 — 문서 기록 없음
 
-~~**Pech 죽을 때 드롭**(EntityPech.dropFewItems)~~ — 고침(2026-12-14): 짐 칸마다 88%, 금화 (1+약탈)/10, 조각은 `dropRareDrop`. Mana Bean은 아이템이 없어 묶음 5에 남음. 옛 설명: TC5 대체물 — TC4: 짐 칸마다 88%로 그 물건, Mana Bean(원초 상 하나)을 (1+약탈)번 반반, Gold Coin 하나를 (1+약탈)/10, Knowledge Fragment는 `dropRareDrop`(최근 맞음 + 2.5%)(`EntityPech.java:324-350`). 우리: 짐 칸마다 33%로 물건, 아니면 67%로 칸마다 Gold Coin(빈 칸도), Mana Bean 대신 Wispy Essence, Knowledge Fragment는 (1+약탈)/50로 늘(`entity/Pech.java:536-555`). Mana Bean이 없어서 Pech가 값 1로 쳐 주는 Mana Bean(`EntityPech.java:744`)도 빠졌다. — 크기 중간 — 문서 기록 없음(거래 쪽 Mana Bean만 `PORTING_PLAN.md:1551`에)
+~~**Pech 죽을 때 드롭**(EntityPech.dropFewItems)~~ — 고침(2026-12-14): 짐 칸마다 88%, 금화 (1+약탈)/10, 조각은 `dropRareDrop`. Mana Bean은 묶음 5에서 고침((1+약탈)번 반반, 원초 상 하나). 옛 설명: TC5 대체물 — TC4: 짐 칸마다 88%로 그 물건, Mana Bean(원초 상 하나)을 (1+약탈)번 반반, Gold Coin 하나를 (1+약탈)/10, Knowledge Fragment는 `dropRareDrop`(최근 맞음 + 2.5%)(`EntityPech.java:324-350`). 우리: 짐 칸마다 33%로 물건, 아니면 67%로 칸마다 Gold Coin(빈 칸도), Mana Bean 대신 Wispy Essence, Knowledge Fragment는 (1+약탈)/50로 늘(`entity/Pech.java:536-555`). Mana Bean이 없어서 Pech가 값 1로 쳐 주는 Mana Bean(`EntityPech.java:744`)도 빠졌다. — 크기 중간 — 문서 기록 없음(거래 쪽 Mana Bean만 `PORTING_PLAN.md:1551`에)
 
 **Firebat 악마 체력**(EntityFireBat) — 동작 다름 — TC4는 `applyEntityAttributes`가 악마인지 알기 전에 돌아 악마도 체력 5(`EntityFireBat.java:75`). 우리는 15로 둔다(`entity/FireBat.java:48-49,161-165`). — 크기 작음 — 문서 기록 있음(`PORTING_PLAN.md:602`, 의도된 차이)
 
@@ -725,22 +725,22 @@ Cinnabar ore(청크당 18, Y 0~50, 한 블록씩, 맨 돌), Amber ore(청크당 
 
 ### 3. 차이 목록
 
-**Mana Pods**(`WorldGenManaPods`, `BiomeGenMagicalForest.decorate`) — 없음 — TC4는 Magical Forest 청크마다 10번, Y 64부터 위로 올라가며 빈 칸을 찾고, 위가 원목(바닐라 원목 또는 magical log)인 마법 바이옴 칸에 Mana Pod(성장 2~6)를 단다(`biomes/BiomeGenMagicalForest.java:114`, `WorldGenManaPods.java:10`). 우리는 블록도 생성도 없다(`ManaPod`/`mana_pod` 검색 결과 0). — 크기 중간 — 문서 기록 없음.
+~~**Mana Pods**(`WorldGenManaPods`, `BiomeGenMagicalForest.decorate`)~~ — 고침(2026-12-14): `worldgen/ManaPodFeature`. Magical Forest 청크마다 10번, Y 64부터 min(128, 높이)까지 올라가며 막히면 옆으로 ±3 옮기고, 아래위가 빈 칸에서 달 수 있으면 성장 2~6에 한 번 더 키워 단다. 옛 설명: 없음 — TC4는 Magical Forest 청크마다 10번, Y 64부터 위로 올라가며 빈 칸을 찾고, 위가 원목(바닐라 원목 또는 magical log)인 마법 바이옴 칸에 Mana Pod(성장 2~6)를 단다(`biomes/BiomeGenMagicalForest.java:114`, `WorldGenManaPods.java:10`). 우리는 블록도 생성도 없다(`ManaPod`/`mana_pod` 검색 결과 0). — 크기 중간 — 문서 기록 없음.
 
-**Hilltop Stones**(`WorldGenHilltopStones`) — 없음 — TC4는 오버월드 청크에서 Mound(1/150)와 Ring(1/66)이 둘 다 안 나왔을 때 1/40로 놓는다. 생김새는 Obsidian Tile·흑요석으로 깐 7×7 판(귀퉁이 넷 제외), 테두리의 Obsidian Totem 기둥과 덩굴, 가운데의 던전 상자(두 번 채움), 그 밑의 Wisp 스포너이고, +5칸에 Dark 노드를 둔다(`ThaumcraftWorldGenerator.java:477`, `WorldGenHilltopStones.java:60-125`). 우리에게는 Feature도 블록(Obsidian Totem·Obsidian Tile)도 없다. — 크기 중간 — 문서 기록 없음.
+~~**Hilltop Stones**(`WorldGenHilltopStones`)~~ — 고침(2026-12-14): `worldgen/HilltopStonesFeature`. 높이 85 이상, 다섯 점의 땅 조건, 7×7 판(타일·흑요석 반반), 밑 네 칸 메우기, 가운데 타일·던전 상자 두 번 채움·Wisp 스포너, 테두리 토템 기둥(2칸부터 1/2로 멈춤)과 덩굴(눈 바이옴 제외), +5칸 Dark 노드. 남은 것: TC4는 Mound·Ring과 겹치지 않게 한 줄로 고르지만 우리는 1/40 따로 놓인다. 밑을 메우는 블록은 TC4가 바이옴 겉흙, 우리는 가운데 밑 땅 블록. 옛 설명: 없음 — TC4는 오버월드 청크에서 Mound(1/150)와 Ring(1/66)이 둘 다 안 나왔을 때 1/40로 놓는다. 생김새는 Obsidian Tile·흑요석으로 깐 7×7 판(귀퉁이 넷 제외), 테두리의 Obsidian Totem 기둥과 덩굴, 가운데의 던전 상자(두 번 채움), 그 밑의 Wisp 스포너이고, +5칸에 Dark 노드를 둔다(`ThaumcraftWorldGenerator.java:477`, `WorldGenHilltopStones.java:60-125`). 우리에게는 Feature도 블록(Obsidian Totem·Obsidian Tile)도 없다. — 크기 중간 — 문서 기록 없음.
 
-**Obsidian Totem 생성**(`TWG.generateTotem`) — 없음 — TC4는 앞의 구조물과 노드가 하나도 나지 않은 오버월드 청크에서 1/(nodeRarity×10)=1/360로 놓는다. Obsidian Tile 받침 위에 Obsidian Totem을 최대 4칸 세우고, 높이 2부터는 1/4로 Charged Obsidian Totem을 넣는다. 그 안에 Dark 노드가 있다(`ThaumcraftWorldGenerator.java:111-170`, `:487`). 우리에게는 없다. — 크기 작음 — 문서 기록 없음.
+~~**Obsidian Totem 생성**(`TWG.generateTotem`)~~ — 고침(2026-12-14): `worldgen/ObsidianTotemFeature`. 오버월드 1/360, 잎을 지나 풀까지 내려가고 눈·풀 한 칸 무시, 풀·모래·흙·돌·네더랙 위 두 칸이 비어야 함, 타일 받침 위 토템 최대 4칸, 2칸부터 1/4로 Charged와 Dark 노드, 없으면 +5칸이 Charged. 남은 것: 다른 구조물·노드가 난 청크를 빼는 조건은 지키지 못한다. 옛 설명: 없음 — TC4는 앞의 구조물과 노드가 하나도 나지 않은 오버월드 청크에서 1/(nodeRarity×10)=1/360로 놓는다. Obsidian Tile 받침 위에 Obsidian Totem을 최대 4칸 세우고, 높이 2부터는 1/4로 Charged Obsidian Totem을 넣는다. 그 안에 Dark 노드가 있다(`ThaumcraftWorldGenerator.java:111-170`, `:487`). 우리에게는 없다. — 크기 작음 — 문서 기록 없음.
 
-**Wizard Tower**(`ComponentWizardTower`, `VillageWizardManager`) — 없음 — TC4는 마을 조각으로 무게 15, 마을마다 0~1개를 짓고 Wizard 주민과 그 거래를 둔다(`VillageWizardManager.java:47`, `Thaumcraft.java:138,160`). 우리에게는 마을 구조물(jigsaw·template pool)도 직업도 없다. — 크기 중간 — 문서 기록 없음.
+~~**Wizard Tower**(`ComponentWizardTower`, `VillageWizardManager`)~~ — 고침(2026-12-14): TC4 조각을 그대로 옮긴 구조물 틀(`data/alchemia/structure/village/<마을>/wizard_tower.nbt`, datagen `ModVillageHouseProvider`)을 다섯 마을 집 풀에 무게 3으로 넣는다(`village/VillageHouses`). 사막은 TC4처럼 조약돌·원목 → 사암, 판자 → 깎은 사암, 돌 계단 → 사암 계단. 상자는 `towerChestContents`(4~9번 뽑기), Wizard 직업(일터 없음)과 15가지 거래, `wizard.png` 겉모습. 남은 것: 마을마다 0~1개 제한은 풀로 지킬 수 없다. TC4 주민은 탑 밖 (7,1,1)에 나오지만 우리는 1층 안에 둔다. 밑기둥 채우기(`fillColumnDown`) 없음. 옛 설명: 없음 — TC4는 마을 조각으로 무게 15, 마을마다 0~1개를 짓고 Wizard 주민과 그 거래를 둔다(`VillageWizardManager.java:47`, `Thaumcraft.java:138,160`). 우리에게는 마을 구조물(jigsaw·template pool)도 직업도 없다. — 크기 중간 — 문서 기록 없음.
 
-**Banker Home**(`ComponentBankerHome`, `VillageBankerManager`) — 없음 — TC4는 마을에 Banker 집과 동전 거래 주민을 둔다(`Thaumcraft.java:139,161`). 우리에게는 없다. 주민이 죽을 때 동전을 떨구는 것만 있다(`entity/VillagerCoins.java`). — 크기 중간 — 문서 기록 없음.
+~~**Banker Home**(`ComponentBankerHome`, `VillageBankerManager`)~~ — 고침(2026-12-14): TC4 조각(높은·낮은 지붕 × 탁자 없음·1·2 여섯 가지)을 각 무게 1로 다섯 마을에 넣는다. Banker 직업과 동전 12가지 거래, `moneychanger.png` 겉모습. 남은 것: Wizard Tower와 같다. 옛 설명: 없음 — TC4는 마을에 Banker 집과 동전 거래 주민을 둔다(`Thaumcraft.java:139,161`). 우리에게는 없다. 주민이 죽을 때 동전을 떨구는 것만 있다(`entity/VillagerCoins.java`). — 크기 중간 — 문서 기록 없음.
 
 ~~**Tainted Land 자연 생성과 장식**(`TWG.initialize`, `BiomeGenTaint`)~~ — 고침(2026-12-14): TerraBlender 지역(무게 설정 `taintedLandWeight`, 기본 1)에서 들판 자리에 생성. 장식은 나무 2(1/8 Big Magic Tree, 나머지 1/10 큰 참나무), 풀 2, Crusted Taint 덩이 0~2, 섬유 10+8번. 둘레 칸 칠하기는 하지 않는다. 옛 설명: 없음 — TC4는 Tainted Land를 무게 2로 WARM·COOL 양쪽에 넣어 지형으로 생성한다(`ThaumcraftWorldGenerator.java:68-69`). 장식은 나무 2(1/8은 Big Magic Tree), 풀 2, 꽃·갈대 없음, Crusted Taint 덩이 0~2, Fibrous Taint 10+8번이고, 둘레 칸을 Tainted Land로 칠한다(`biomes/BiomeGenTaint.java:24-84`). 우리 Tainted Land는 노드·오염이 칠할 때만 생기고, 생성 설정은 공통 지하 장식뿐이다(`worldgen/ModBiomes.java:25,120-127`). — 크기 큼 — 문서 기록 없음(ModBiomes 주석에 "칠해서만 생긴다"고만 있다).
 
 **Mound**(`WorldGenMound`) — 동작 다름 — 놓는 규칙·전리품·스포너·노드(+9,+8,+9의 Dark)는 TC4와 같다(`WorldGenMound.java:2508-2544` ↔ `worldgen/MoundFeature.java:56-95`). 그러나 배치를 TC5 jar의 `thaumcraft/common/lib/world/objects/WorldGenMound`에서 `setBlockState` 바이트코드로 읽는다(`worldgen/MoundLayout.java:38,42,127`). TC4 jar의 클래스는 `thaumcraft/common/lib/world/WorldGenMound`이고 호출 형태도 1.7.10의 `setBlock`이라, TC4 jar만 있으면 Mound가 생성되지 않는다. — 크기 큼 — 문서 기록 없음(문서 948행은 아직 "TC5 jar에서 읽는다").
   - **고침(2026-12-14)**: TC4 jar의 `func_76484_a`·`generate2`에서 `setBlock` 두 꼴을 읽는다(블록 2441개).
 
-**Eldritch Ring 바닥**(`WorldGenEldritchRing.generate`) — 그림 다름 — TC4는 7×7 판(귀퉁이 넷 제외)을 j−4~j의 다섯 겹으로 채운다. 재료는 흑요석 1/4, Obsidian Tile 3/4이고, 그 위 네 겹을 비운다(`WorldGenEldritchRing.java:67-83`). 우리는 반지름 √15의 반구 그릇(dy −3~0)을 Eldritch Stone 1/3, 흑요석 2/3으로 채우고, 귀퉁이를 포함한 7×7을 비운다(`worldgen/EldritchRingFeature.java:38-52`). — 크기 작음 — 문서 기록 있음(재료만, 1559행. 모양 차이는 기록 없음).
+~~**Eldritch Ring 바닥**(`WorldGenEldritchRing.generate`)~~ — 고침(2026-12-14): 7×7(귀퉁이 넷 제외) 다섯 겹, 흑요석 1/4·Obsidian Tile 3/4, 위 네 겹 비움, 가운데 타일. 옛 설명: 그림 다름 — TC4는 7×7 판(귀퉁이 넷 제외)을 j−4~j의 다섯 겹으로 채운다. 재료는 흑요석 1/4, Obsidian Tile 3/4이고, 그 위 네 겹을 비운다(`WorldGenEldritchRing.java:67-83`). 우리는 반지름 √15의 반구 그릇(dy −3~0)을 Eldritch Stone 1/3, 흑요석 2/3으로 채우고, 귀퉁이를 포함한 7×7을 비운다(`worldgen/EldritchRingFeature.java:38-52`). — 크기 작음 — 문서 기록 있음(재료만, 1559행. 모양 차이는 기록 없음).
 
 **Eldritch Ring 깃발 방향** — 동작 다름(의도적 수정) — TC4는 북(0,−3)=8, 남(0,+3)=0, 동(+3,0)=12, 서(−3,0)=4이다(`WorldGenEldritchRing.java:96-117`). 우리는 0·8·4·12로 모두 제단을 향한다(`worldgen/EldritchRingFeature.java:60-63`). — 크기 작음 — 문서 기록 있음(13B. 다만 문서에는 "동·서만"이라고 적혀 있다).
 
@@ -912,7 +912,7 @@ Cinnabar ore(청크당 18, Y 0~50, 한 블록씩, 맨 돌), Amber ore(청크당 
   - 블록 2×2 → 벽돌 4
 
   우리는 3×3 → 블록, 블록 → 9, 벽돌 2×2 → 블록 4다(MRP:151–153). — 크기 작음 — 문서 기록 있음(PORTING_PLAN:87, "서로 2×2"라고만 적혀 있음)
-- **Obsidian Tile** — 없음 — 흑요석 2×2 → 4가 없다(CRc:3948). 블록도 없다. — 크기 작음 — 문서 기록 있음(PORTING_PLAN 작은 TC4 맞춤 끝 줄)
+- ~~**Obsidian Tile**~~ — 고침(2026-12-14): 흑요석 2×2 → 4. 옛 설명: 없음 — 흑요석 2×2 → 4가 없다(CRc:3948). 블록도 없다. — 크기 작음 — 문서 기록 있음(PORTING_PLAN 작은 TC4 맞춤 끝 줄)
 - **rotten_flesh_from_block, gold_ingot_from_coins** — TC4에 없음(우리만 있음) — TC4에는 Block of Flesh와 Gold Coin의 되돌리기 레시피가 없다(CRc:3895). 우리만 있다(MRP:79, 1214). — 크기 작음 — 문서 기록 없음
 - **석재 절단기 5개(arcane_stone_bricks·계단·반 블록, ancient_stone 계단·반 블록)** — TC4에 없음(우리만 있음) — TC4는 blockStairsEldritch를 등록하지만 레시피가 없다(`ConfigBlocks.java:285`). 석재 절단기는 1.21 기능이다. — 크기 작음 — 문서 기록 없음
 - **용광로 8개(군집·광석·Salis Mundus 등)** — TC4에 없음(우리만 있음) — 1.21 바닐라 관례를 따른다. 결과는 화로와 같다. — 크기 작음 — 문서 기록 없음
@@ -942,7 +942,7 @@ Cinnabar ore(청크당 18, Y 0~50, 한 블록씩, 맨 돌), Amber ore(청크당 
 
 가장 큰 차이는 두 가지다.
 - ConfigAspects의 complex tag(레시피에서 얻은 값 + 적어 둔 값)를 우리는 적어 둔 값만으로 처리한다.
-- Wizard·Banker 주민과 그 거래가 통째로 없다.
+- ~~Wizard·Banker 주민과 그 거래가 통째로 없다.~~ (2026-12-14 묶음 5에서 고침)
 
 ### 같은 것
 
@@ -1137,7 +1137,7 @@ Cinnabar ore(청크당 18, Y 0~50, 한 블록씩, 맨 돌), Amber ore(청크당 
     - TC4: 사용 25, count ≤ 5에서 완료(약 20틱), 대상이 바뀌면 끊긴다.
     - 우리: `SCAN_TICKS = 30`(`item/ThaumometerItem.java:18`), 성공하면 `learn` 소리.
     - 크기: 작음. 문서 기록: 없음.
-25. **Wizard·Banker 주민, 거래, Wizard Tower·Banker Home 구조물** — 없음
+25. ~~**Wizard·Banker 주민, 거래, Wizard Tower·Banker Home 구조물** — 없음~~ 고침(2026-12-14): 두 직업(`village/ModProfessions`, 일터 없음, 제자리에서 다시 채움), 거래(`village/VillageTrades`, 레벨마다 목록 전체, 7회), 두 구조물. TC4는 새 거래를 목록 전체에서 하나씩 뽑으므로 레벨마다 같은 목록을 둔다. 번식·알로 난 주민이 무작위로 이 직업이 되는 TC4 동작(`VillagerRegistry.applyRandomTrade`)은 1.21 일터 체계와 맞지 않아 없다. 아래는 옛 설명.
     - TC4 VillageWizardManager: 동전 20–22 → 에메랄드, Knowledge Fragment, Thaumium, Amber, 너깃, 파편, Mana Bean, Bath Salts, Runic Ring, Vis Stone, Apprentice Ring 등.
     - TC4 VillageBankerManager: 동전 ↔ 화살, 양털, 종이, 책, 경험치 병, 발광석, 석탄, 다이아몬드, 철, Thaumium, 안장.
     - TC4 등록: Thaumcraft.java:138–159.

@@ -42,6 +42,9 @@ public final class PechTrades {
         if (stack.isEmpty()) {
             return 0;
         }
+        if (stack.is(ModItems.MANA_BEAN.get())) {
+            return 1;
+        }
         if (stack.is(Items.GOLD_INGOT) || stack.is(Items.GOLDEN_APPLE) || stack.is(Items.ENCHANTED_GOLDEN_APPLE)) {
             return 2;
         }
@@ -83,9 +86,10 @@ public final class PechTrades {
         return LISTS.get(Math.floorMod(kind, LISTS.size()));
     }
 
-    // original EntityPech tradeInventory; Mana Bean lots are left out until Mana Pods exist
+    // original EntityPech tradeInventory
     private static List<Lot> forager() {
         List<Lot> lots = new ArrayList<>();
+        lots.add(item(1, ModItems.MANA_BEAN.get()));
         lots.add(item(1, ModItems.IRON_CLUSTER.get()));
         lots.add(item(1, ModItems.GOLD_CLUSTER.get()));
         lots.add(item(1, ModItems.CINNABAR_CLUSTER.get()));
@@ -108,6 +112,7 @@ public final class PechTrades {
 
     private static List<Lot> mage() {
         List<Lot> lots = new ArrayList<>();
+        lots.add(item(1, ModItems.MANA_BEAN.get()));
         for (CrystalType type : PRIMALS) {
             lots.add(item(1, ModItems.SHARDS.get(type).get()));
         }
@@ -133,6 +138,7 @@ public final class PechTrades {
 
     private static List<Lot> stalker() {
         List<Lot> lots = new ArrayList<>();
+        lots.add(item(1, ModItems.MANA_BEAN.get()));
         for (net.minecraft.world.item.DyeColor colour : net.minecraft.world.item.DyeColor.values()) {
             if (colour != net.minecraft.world.item.DyeColor.BLACK) {
                 lots.add(item(1, ModBlocks.TALLOW_CANDLES.get(colour).get().asItem()));

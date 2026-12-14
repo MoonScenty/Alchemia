@@ -435,6 +435,11 @@
       "alchemia:lux": 2,
       "alchemia:praecantatio": 1
     },
+    "alchemia:obsidian_totem": {
+      "alchemia:alienis": 2,
+      "alchemia:tenebrae": 2,
+      "alchemia:terra": 4
+    },
     "alchemia:orange_tallow_candle": {
       "alchemia:corpus": 1,
       "alchemia:lux": 2,

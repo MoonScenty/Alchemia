@@ -75,6 +75,12 @@ public class ModBlockLootProvider extends BlockLootSubProvider {
 
         dropSelf(ModBlocks.ARCANE_STONE.get());
         dropSelf(ModBlocks.ELDRITCH_STONE.get());
+        dropSelf(ModBlocks.OBSIDIAN_TILE.get());
+        // ManaPodBlock.getDrops gives the beans with the pod's aspect
+        add(ModBlocks.MANA_POD.get(), noDrop());
+        dropSelf(ModBlocks.OBSIDIAN_TOTEM.get());
+        // original damageDropped: the charged totem leaves a tile
+        dropOther(ModBlocks.CHARGED_OBSIDIAN_TOTEM.get(), ModBlocks.OBSIDIAN_TILE.get());
         for (StoneSet set : ModBlocks.STONE_SETS) {
             dropSelf(set.block().get());
             dropSelf(set.stairs().get());

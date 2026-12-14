@@ -193,6 +193,11 @@ public class ModItems {
                     () -> new me.moonscenty.alchemia.item.KnowledgeFragmentItem(new Item.Properties()));
     public static final DeferredItem<me.moonscenty.alchemia.item.WispyEssenceItem> WISPY_ESSENCE = ITEMS.register(
             "wispy_essence", () -> new me.moonscenty.alchemia.item.WispyEssenceItem(new Item.Properties()));
+    // original ItemManaBean: food 1, saturation 0.5, always edible
+    public static final DeferredItem<me.moonscenty.alchemia.item.ManaBeanItem> MANA_BEAN = ITEMS.register(
+            "mana_bean", () -> new me.moonscenty.alchemia.item.ManaBeanItem(new Item.Properties()
+                    .food(new net.minecraft.world.food.FoodProperties.Builder().nutrition(1).saturationModifier(0.5F)
+                            .alwaysEdible().build())));
     public static final Map<String, DeferredItem<me.moonscenty.alchemia.item.CultistArmorItem>> CRIMSON =
             registerCrimson();
     public static final DeferredItem<me.moonscenty.alchemia.item.CrimsonBladeItem> CRIMSON_BLADE =

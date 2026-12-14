@@ -1,0 +1,67 @@
+{
+  "variants": {
+    "form=0": {
+      "model": "alchemia:block/obsidian_totem_base"
+    },
+    "form=1": {
+      "model": "alchemia:block/obsidian_totem_shaded"
+    },
+    "form=10": {
+      "model": "alchemia:block/obsidian_totem_carved_8"
+    },
+    "form=11": {
+      "model": "alchemia:block/obsidian_totem_carved_9"
+    },
+    "form=12": {
+      "model": "alchemia:block/obsidian_totem_carved_10"
+    },
+    "form=13": {
+      "model": "alchemia:block/obsidian_totem_carved_11"
+    },
+    "form=14": {
+      "model": "alchemia:block/obsidian_totem_carved_12"
+    },
+    "form=15": {
+      "model": "alchemia:block/obsidian_totem_carved_13"
+    },
+    "form=16": {
+      "model": "alchemia:block/obsidian_totem_carved_14"
+    },
+    "form=17": {
+      "model": "alchemia:block/obsidian_totem_carved_15"
+    },
+    "form=18": {
+      "model": "alchemia:block/obsidian_totem_carved_16"
+    },
+    "form=19": {
+      "model": "alchemia:block/obsidian_totem_carved_17"
+    },
+    "form=2": {
+      "model": "alchemia:block/obsidian_totem_carved_0"
+    },
+    "form=20": {
+      "model": "alchemia:block/obsidian_totem_carved_18"
+    },
+    "form=3": {
+      "model": "alchemia:block/obsidian_totem_carved_1"
+    },
+    "form=4": {
+      "model": "alchemia:block/obsidian_totem_carved_2"
+    },
+    "form=5": {
+      "model": "alchemia:block/obsidian_totem_carved_3"
+    },
+    "form=6": {
+      "model": "alchemia:block/obsidian_totem_carved_4"
+    },
+    "form=7": {
+      "model": "alchemia:block/obsidian_totem_carved_5"
+    },
+    "form=8": {
+      "model": "alchemia:block/obsidian_totem_carved_6"
+    },
+    "form=9": {
+      "model": "alchemia:block/obsidian_totem_carved_7"
+    }
+  }
+}

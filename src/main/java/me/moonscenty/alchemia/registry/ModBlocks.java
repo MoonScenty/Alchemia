@@ -489,6 +489,13 @@ public class ModBlocks {
     public static final DeferredBlock<me.moonscenty.alchemia.aura.node.SilverwoodKnotBlock> SILVERWOOD_KNOT =
             registerBlockOnly("silverwood_knot", () -> new me.moonscenty.alchemia.aura.node.SilverwoodKnotBlock(
                     BlockBehaviour.Properties.ofFullCopy(SILVERWOOD.log().get())));
+    // original BlockManaPod: plants material, hardness 0.5, light by stage
+    public static final DeferredBlock<me.moonscenty.alchemia.block.manapod.ManaPodBlock> MANA_POD =
+            registerBlockOnly("mana_pod", () -> new me.moonscenty.alchemia.block.manapod.ManaPodBlock(
+                    BlockBehaviour.Properties.of().mapColor(MapColor.PLANT).strength(0.5F).randomTicks()
+                            .noOcclusion().pushReaction(net.minecraft.world.level.material.PushReaction.DESTROY)
+                            .lightLevel(state -> state.getValue(
+                                    me.moonscenty.alchemia.block.manapod.ManaPodBlock.AGE))));
     // --- vis network ---
 
     public static final DeferredBlock<me.moonscenty.alchemia.aura.visnet.VisRelayBlock> VIS_RELAY =
@@ -535,6 +542,15 @@ public class ModBlocks {
     public static final DeferredBlock<Block> ELDRITCH_STONE = register("eldritch_stone",
             () -> new Block(stone(MapColor.COLOR_BLACK).strength(15.0F, 1000.0F)));
     public static final List<StoneSet> STONE_SETS = List.of(ARCANE_STONE_BRICKS, ANCIENT_STONE);
+    // original BlockCosmeticSolid 0, 1 and 8: hardness 30, resistance 999
+    public static final DeferredBlock<Block> OBSIDIAN_TILE = register("obsidian_tile",
+            () -> new Block(obsidianWork()));
+    public static final DeferredBlock<me.moonscenty.alchemia.block.totem.ObsidianTotemBlock> OBSIDIAN_TOTEM =
+            register("obsidian_totem", () -> new me.moonscenty.alchemia.block.totem.ObsidianTotemBlock(
+                    obsidianWork()));
+    public static final DeferredBlock<me.moonscenty.alchemia.block.totem.ChargedObsidianTotemBlock>
+            CHARGED_OBSIDIAN_TOTEM = registerBlockOnly("charged_obsidian_totem",
+                    () -> new me.moonscenty.alchemia.block.totem.ChargedObsidianTotemBlock(obsidianWork()));
 
     public static final DeferredBlock<Block> ANCIENT_ROCK = register("ancient_rock",
             () -> new Block(stone(MapColor.COLOR_GRAY).strength(6.0F, 20.0F).isValidSpawn(ModBlocks::never)));
@@ -659,6 +675,10 @@ public class ModBlocks {
         return new StoneSet(base,
                 register(name + "_stairs", () -> new StairBlock(base.get().defaultBlockState(), properties.get())),
                 register(name + "_slab", () -> new SlabBlock(properties.get())));
+    }
+
+    private static BlockBehaviour.Properties obsidianWork() {
+        return stone(MapColor.COLOR_BLACK).strength(30.0F, 599.4F);
     }
 
     private static BlockBehaviour.Properties stone(MapColor color) {

@@ -1,0 +1,12 @@
+{
+  "parent": "minecraft:block/cube",
+  "textures": {
+    "down": "alchemia:block/obsidian_tile",
+    "east": "alchemia:block/obsidian_totem_2",
+    "north": "alchemia:block/obsidian_totem_3",
+    "particle": "alchemia:block/obsidian_tile",
+    "south": "alchemia:block/obsidian_totem_2",
+    "up": "alchemia:block/obsidian_tile",
+    "west": "alchemia:block/obsidian_totem_1"
+  }
+}

@@ -534,11 +534,17 @@ public class Pech extends Monster implements RangedAttackMob, OwnAspects {
     @Override
     protected void dropCustomDeathLoot(ServerLevel level, DamageSource source, boolean recentlyHit) {
         int looting = Looting.of(source);
-        // original EntityPech.dropFewItems; its Mana Beans wait on the Mana Bean itself
+        // original EntityPech.dropFewItems
         for (int slot = 0; slot < PACK; slot++) {
             ItemStack held = pack.get(slot);
             if (!held.isEmpty() && level.random.nextFloat() < 0.88F) {
                 spawnAtLocation(held.copy(), 1.5F);
+            }
+        }
+        for (int bean = 0; bean < 1 + looting; bean++) {
+            if (random.nextBoolean()) {
+                spawnAtLocation(me.moonscenty.alchemia.item.ManaBeanItem.of(
+                        me.moonscenty.alchemia.registry.ModAspects.randomPrimal(random)), 1.5F);
             }
         }
         if (level.random.nextInt(10) < 1 + looting) {

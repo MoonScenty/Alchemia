@@ -79,6 +79,14 @@ public class ModWorldgen {
     public static final ResourceKey<PlacedFeature> MOUND_PLACED = placed("mound");
     public static final ResourceKey<BiomeModifier> ADD_MOUND = biomeModifier("add_mound");
     public static final ResourceKey<PlacedFeature> AURA_NODE_PLACED = placed("aura_node");
+    public static final ResourceKey<ConfiguredFeature<?, ?>> MANA_PODS = configured("mana_pods");
+    public static final ResourceKey<PlacedFeature> MANA_PODS_PLACED = placed("mana_pods");
+    public static final ResourceKey<ConfiguredFeature<?, ?>> HILLTOP_STONES = configured("hilltop_stones");
+    public static final ResourceKey<PlacedFeature> HILLTOP_STONES_PLACED = placed("hilltop_stones");
+    public static final ResourceKey<BiomeModifier> ADD_HILLTOP_STONES = biomeModifier("add_hilltop_stones");
+    public static final ResourceKey<ConfiguredFeature<?, ?>> OBSIDIAN_TOTEM = configured("obsidian_totem");
+    public static final ResourceKey<PlacedFeature> OBSIDIAN_TOTEM_PLACED = placed("obsidian_totem");
+    public static final ResourceKey<BiomeModifier> ADD_OBSIDIAN_TOTEM = biomeModifier("add_obsidian_totem");
     public static final ResourceKey<PlacedFeature> ORE_AMBER_PLACED = placed("ore_amber");
     public static final ResourceKey<PlacedFeature> ORE_CINNABAR_PLACED = placed("ore_cinnabar");
     public static final ResourceKey<PlacedFeature> ORE_INFUSED_STONE_PLACED = placed("ore_infused_stone");
@@ -148,6 +156,12 @@ public class ModWorldgen {
         context.register(ELDRITCH_RING, new ConfiguredFeature<>(ModFeatures.ELDRITCH_RING.get(),
                 NoneFeatureConfiguration.INSTANCE));
         context.register(MOUND, new ConfiguredFeature<>(ModFeatures.MOUND.get(), NoneFeatureConfiguration.INSTANCE));
+        context.register(MANA_PODS, new ConfiguredFeature<>(ModFeatures.MANA_POD.get(),
+                NoneFeatureConfiguration.INSTANCE));
+        context.register(HILLTOP_STONES, new ConfiguredFeature<>(ModFeatures.HILLTOP_STONES.get(),
+                NoneFeatureConfiguration.INSTANCE));
+        context.register(OBSIDIAN_TOTEM, new ConfiguredFeature<>(ModFeatures.OBSIDIAN_TOTEM.get(),
+                NoneFeatureConfiguration.INSTANCE));
 
         // mostly big magic trees; 1 in 10 of the rest greatwood, 1 in 14 overall silverwood
         HolderGetter<ConfiguredFeature<?, ?>> features = context.lookup(Registries.CONFIGURED_FEATURE);
@@ -261,6 +275,22 @@ public class ModWorldgen {
                         BiomeFilter.biome())));
 
         context.register(AURA_NODE_PLACED, new PlacedFeature(configured.getOrThrow(AURA_NODE), List.of()));
+        // original BiomeGenMagicalForest.decorate: ten tries a chunk
+        context.register(MANA_PODS_PLACED, new PlacedFeature(configured.getOrThrow(MANA_PODS),
+                List.of(net.minecraft.world.level.levelgen.placement.CountPlacement.of(10),
+                        InSquarePlacement.spread(), BiomeFilter.biome())));
+        // original: hilltop stones 1 in 40 chunks, a totem 1 in node rarity times ten
+        context.register(HILLTOP_STONES_PLACED, new PlacedFeature(configured.getOrThrow(HILLTOP_STONES),
+                List.of(RarityFilter.onAverageOnceEvery(40), InSquarePlacement.spread(),
+                        net.minecraft.world.level.levelgen.placement.HeightmapPlacement.onHeightmap(
+                                net.minecraft.world.level.levelgen.Heightmap.Types.WORLD_SURFACE_WG),
+                        BiomeFilter.biome())));
+        context.register(OBSIDIAN_TOTEM_PLACED, new PlacedFeature(configured.getOrThrow(OBSIDIAN_TOTEM),
+                List.of(RarityFilter.onAverageOnceEvery(
+                        me.moonscenty.alchemia.aura.node.NodeGeneration.NODE_RARITY * 10),
+                        InSquarePlacement.spread(), net.minecraft.world.level.levelgen.placement.HeightmapPlacement
+                                .onHeightmap(net.minecraft.world.level.levelgen.Heightmap.Types.WORLD_SURFACE_WG),
+                        BiomeFilter.biome())));
 
         // original's density
         context.register(MAGICAL_FOREST_TREES_PLACED, new PlacedFeature(configured.getOrThrow(MAGICAL_FOREST_TREES),
@@ -319,6 +349,12 @@ public class ModWorldgen {
 
         context.register(ADD_MOUND, new BiomeModifiers.AddFeaturesBiomeModifier(overworld,
                 HolderSet.direct(placed.getOrThrow(MOUND_PLACED)), GenerationStep.Decoration.SURFACE_STRUCTURES));
+        context.register(ADD_HILLTOP_STONES, new BiomeModifiers.AddFeaturesBiomeModifier(overworld,
+                HolderSet.direct(placed.getOrThrow(HILLTOP_STONES_PLACED)),
+                GenerationStep.Decoration.SURFACE_STRUCTURES));
+        context.register(ADD_OBSIDIAN_TOTEM, new BiomeModifiers.AddFeaturesBiomeModifier(overworld,
+                HolderSet.direct(placed.getOrThrow(OBSIDIAN_TOTEM_PLACED)),
+                GenerationStep.Decoration.SURFACE_STRUCTURES));
 
         context.register(ADD_NODES, new BiomeModifiers.AddFeaturesBiomeModifier(biomes.getOrThrow(ModTags.Biomes.HAS_NODES),
                 HolderSet.direct(placed.getOrThrow(AURA_NODE_PLACED)), GenerationStep.Decoration.TOP_LAYER_MODIFICATION));

@@ -39,6 +39,12 @@ public final class ItemTooltips {
                 lines.add(Component.translatable("item.alchemia.warping", warp).withStyle(ChatFormatting.DARK_PURPLE));
             }
         }
+        if (stack.getItem() instanceof me.moonscenty.alchemia.item.ManaBeanItem && player != null) {
+            var knowledge = me.moonscenty.alchemia.player.PlayerKnowledge.of(player);
+            me.moonscenty.alchemia.item.ManaBeanItem.inside(stack).ifPresent(aspect -> lines.add(
+                    knowledge.knows(aspect) ? Component.translatable("item.alchemia.thaumostatic_harness.holds",
+                            aspect.value().displayName(), 1) : Component.translatable("item.alchemia.unknown_aspect")));
+        }
         if (stack.getItem() instanceof me.moonscenty.alchemia.item.ThaumostaticHarnessItem && player != null) {
             harnessJar(lines, stack, player);
         }

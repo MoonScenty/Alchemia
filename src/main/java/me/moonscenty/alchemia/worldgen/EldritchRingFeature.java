@@ -34,23 +34,24 @@ public class EldritchRingFeature extends Feature<NoneFeatureConfiguration> {
                 return false;
             }
         }
+        // original: a slab five deep, a quarter obsidian, the rest tile, cleared four above; corners left
         for (int dx = -3; dx <= 3; dx++) {
             for (int dz = -3; dz <= 3; dz++) {
-                for (int dy = -3; dy <= 4; dy++) {
+                if (Math.abs(dx) == 3 && Math.abs(dz) == 3) {
+                    continue;
+                }
+                for (int dy = -4; dy <= 4; dy++) {
                     BlockPos at = o.offset(dx, dy, dz);
                     if (dy <= 0) {
-                        if (dx * dx + dy * dy + dz * dz < 15) {
-                            set(level, at, random.nextInt(3) == 0
-                                    ? ModBlocks.ELDRITCH_STONE.get().defaultBlockState()
-                                    : Blocks.OBSIDIAN.defaultBlockState());
-                        }
+                        set(level, at, random.nextInt(4) == 0 ? Blocks.OBSIDIAN.defaultBlockState()
+                                : ModBlocks.OBSIDIAN_TILE.get().defaultBlockState());
                     } else {
                         set(level, at, Blocks.AIR.defaultBlockState());
                     }
                 }
             }
         }
-        set(level, o, ModBlocks.ELDRITCH_STONE.get().defaultBlockState());
+        set(level, o, ModBlocks.OBSIDIAN_TILE.get().defaultBlockState());
         set(level, o.above(), ModBlocks.ELDRITCH_ALTAR.get().defaultBlockState());
         OuterBlocks.obelisk(o.above(3), (at, state) -> set(level, at, state));
         int kind = random.nextInt(10);

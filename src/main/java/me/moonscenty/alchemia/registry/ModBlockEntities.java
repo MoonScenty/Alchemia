@@ -165,7 +165,7 @@ public class ModBlockEntities {
             BlockEntityType<me.moonscenty.alchemia.aura.node.AuraNodeBlockEntity>> AURA_NODE =
             BLOCK_ENTITIES.register("aura_node", () -> BlockEntityType.Builder
                     .of(me.moonscenty.alchemia.aura.node.AuraNodeBlockEntity::new, ModBlocks.AURA_NODE.get(),
-                            ModBlocks.SILVERWOOD_KNOT.get())
+                            ModBlocks.SILVERWOOD_KNOT.get(), ModBlocks.CHARGED_OBSIDIAN_TOTEM.get())
                     .build(null));
 
     public static final DeferredHolder<BlockEntityType<?>,
@@ -341,6 +341,12 @@ public class ModBlockEntities {
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<me.moonscenty.alchemia.block.BannerBlockEntity>>
             BANNER = BLOCK_ENTITIES.register("banner", () -> BlockEntityType.Builder
                     .of(me.moonscenty.alchemia.block.BannerBlockEntity::new, ModBlocks.BANNER.get()).build(null));
+
+    public static final DeferredHolder<BlockEntityType<?>,
+            BlockEntityType<me.moonscenty.alchemia.block.manapod.ManaPodBlockEntity>> MANA_POD = BLOCK_ENTITIES
+                    .register("mana_pod", () -> BlockEntityType.Builder.of(
+                            me.moonscenty.alchemia.block.manapod.ManaPodBlockEntity::new, ModBlocks.MANA_POD.get())
+                            .build(null));
 
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<ArcanePedestalBlockEntity>>
             ARCANE_PEDESTAL = BLOCK_ENTITIES.register("arcane_pedestal", () -> BlockEntityType.Builder

@@ -66,10 +66,57 @@ public class ModBlockStateProvider extends BlockStateProvider {
         runedStone(ModBlocks.ARCANE_STONE.get(), "arcane_stone");
         // faces are picked per block in PickedFaceModel
         simpleBlockWithItem(ModBlocks.ELDRITCH_STONE.get(), models().cubeAll("eldritch_stone", modLoc("block/eldritch_stone")));
+        obsidianTotems();
+        manaPod();
         simpleBlockWithItem(ModBlocks.AMBER_BLOCK.get(), models().cubeBottomTop("amber_block",
                 modLoc("block/amber_block"), modLoc("block/amber_block_top"), modLoc("block/amber_block_top"))
                 .renderType("translucent"));
         translucentBlock(ModBlocks.AMBER_BRICKS);
+    }
+
+    // original BlockCosmeticSolid.getIcon: tile top and bottom, the sides by what stands above and below
+    private void obsidianTotems() {
+        ModelFile tile = models().cubeAll("obsidian_tile", modLoc("block/obsidian_tile"));
+        simpleBlockWithItem(ModBlocks.OBSIDIAN_TILE.get(), tile);
+        int forms = me.moonscenty.alchemia.block.totem.ObsidianTotemBlock.CARVED
+                + me.moonscenty.alchemia.block.totem.ObsidianTotemBlock.CARVINGS;
+        ModelFile[] models = new ModelFile[forms];
+        models[me.moonscenty.alchemia.block.totem.ObsidianTotemBlock.BASE] = models().cubeBottomTop(
+                "obsidian_totem_base", modLoc("block/obsidian_totem_base"), modLoc("block/obsidian_tile"),
+                modLoc("block/obsidian_tile"));
+        models[me.moonscenty.alchemia.block.totem.ObsidianTotemBlock.SHADED] = models().cubeBottomTop(
+                "obsidian_totem_shaded", modLoc("block/obsidian_totem_shaded"), modLoc("block/obsidian_tile"),
+                modLoc("block/obsidian_tile"));
+        for (int form = me.moonscenty.alchemia.block.totem.ObsidianTotemBlock.CARVED; form < forms; form++) {
+            int carving = form - me.moonscenty.alchemia.block.totem.ObsidianTotemBlock.CARVED - 9;
+            models[form] = models().cube("obsidian_totem_carved_" + (form - 2),
+                    modLoc("block/obsidian_tile"), modLoc("block/obsidian_tile"), carved(carving, Direction.NORTH),
+                    carved(carving, Direction.SOUTH), carved(carving, Direction.EAST), carved(carving, Direction.WEST))
+                    .texture("particle", modLoc("block/obsidian_tile"));
+        }
+        for (Block totem : List.of(ModBlocks.OBSIDIAN_TOTEM.get(), ModBlocks.CHARGED_OBSIDIAN_TOTEM.get())) {
+            getVariantBuilder(totem).forAllStates(state -> ConfiguredModel.builder()
+                    .modelFile(models[state.getValue(me.moonscenty.alchemia.block.totem.ObsidianTotemBlock.FORM)])
+                    .build());
+        }
+        simpleBlockItem(ModBlocks.OBSIDIAN_TOTEM.get(), tile);
+    }
+
+    // original render type 1: a crossed stem, the pod itself drawn by ManaPodRenderer
+    private void manaPod() {
+        ModelFile[] stems = new ModelFile[3];
+        for (int stem = 0; stem < 3; stem++) {
+            stems[stem] = models().cross("mana_pod_stem_" + stem, modLoc("block/mana_pod_stem_" + stem))
+                    .renderType("cutout");
+        }
+        getVariantBuilder(ModBlocks.MANA_POD.get()).forAllStates(state -> ConfiguredModel.builder()
+                .modelFile(stems[Math.min(2, state.getValue(me.moonscenty.alchemia.block.manapod.ManaPodBlock.AGE))])
+                .build());
+    }
+
+    private ResourceLocation carved(int carving, Direction side) {
+        return modLoc("block/obsidian_totem_" + (me.moonscenty.alchemia.block.totem.ObsidianTotemBlock.face(carving,
+                side) + 1));
     }
 
     private void simpleBlockWithItem(DeferredBlock<?> block) {

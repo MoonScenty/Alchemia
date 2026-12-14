@@ -182,6 +182,16 @@ public class AlchemiaClientSetup {
         }, ModItems.BANNER.get());
         event.register((stack, tint) -> tint == 0 ? named(stack) : PLAIN, ModItems.CRYSTALLIZED_ESSENCE.get());
         event.register((stack, tint) -> tint == 0 ? named(stack) : PLAIN, ModItems.WISPY_ESSENCE.get());
+        // original ItemManaBean.getColorFromItemStack: a bean with no aspect cycles through them all
+        event.register((stack, tint) -> {
+            Holder<me.moonscenty.alchemia.aspect.Aspect> aspect = stack.get(ModDataComponents.ESSENTIA.get());
+            if (aspect != null) {
+                return FastColor.ARGB32.opaque(aspect.value().color());
+            }
+            var all = me.moonscenty.alchemia.registry.ModAspects.REGISTRY.stream().toList();
+            return all.isEmpty() ? PLAIN
+                    : FastColor.ARGB32.opaque(all.get((int) (System.currentTimeMillis() / 500L % all.size())).color());
+        }, ModItems.MANA_BEAN.get());
         event.register((stack, tint) -> tint == 1 ? named(stack) : PLAIN, ModItems.JAR_LABEL.get());
         event.register((stack, tint) -> tint == 0 ? inside(stack) : PLAIN, ModBlocks.JAR.get().asItem(),
                 ModBlocks.VOID_JAR.get().asItem());
@@ -368,6 +378,7 @@ public class AlchemiaClientSetup {
     public static void registerRenderers(EntityRenderersEvent.RegisterRenderers event) {
         event.registerBlockEntityRenderer(ModBlockEntities.RESEARCH_TABLE.get(), ResearchTableRenderer::new);
         event.registerBlockEntityRenderer(ModBlockEntities.ELDRITCH_ALTAR.get(), EldritchCapRenderer::new);
+        event.registerBlockEntityRenderer(ModBlockEntities.MANA_POD.get(), ManaPodRenderer::new);
         event.registerBlockEntityRenderer(ModBlockEntities.ELDRITCH_CAP.get(), EldritchCapRenderer::new);
         event.registerBlockEntityRenderer(ModBlockEntities.ELDRITCH_OBELISK.get(), EldritchObeliskRenderer::new);
         event.registerBlockEntityRenderer(ModBlockEntities.ELDRITCH_PORTAL.get(), EldritchPortalRenderer::new);

@@ -137,6 +137,7 @@ public class ModRecipeProvider extends RecipeProvider {
         enchantments(output);
 
         quadrupleFrom(output, ModBlocks.ARCANE_STONE_BRICKS.block(), ModBlocks.ARCANE_STONE);
+        quadrupleFrom(output, ModBlocks.OBSIDIAN_TILE, net.minecraft.world.item.Items.OBSIDIAN);
         for (StoneSet set : ModBlocks.STONE_SETS) {
             stairBuilder(set.stairs(), Ingredient.of(set.block())).unlockedBy("has_input", has(set.block())).save(output);
             slab(output, RecipeCategory.BUILDING_BLOCKS, set.slab(), set.block());

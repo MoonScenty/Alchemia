@@ -84,6 +84,7 @@ public final class LegacyAssets {
     public static final String TAINTACLE_TINY = "taintacle_tiny";
     public static final String TAINT_SPORE = "taint_spore";
     public static final String TAINT_SPORE_SWARMER = "taint_spore_swarmer";
+    public static final String MANA_POD = "mana_pod";
 
     public static final String SCANNER_MESH = "models/legacy/scanner.obj";
 
@@ -115,6 +116,7 @@ public final class LegacyAssets {
             model(TAINTACLE_TINY, "entities/ModelTaintacle", "(I)V", 6),
             model(TAINT_SPORE, "entities/ModelTaintSpore", "()V"),
             model(TAINT_SPORE_SWARMER, "entities/ModelTaintSporeSwarmer", "()V"),
+            model(MANA_POD, "ModelManaPod", "()V"),
             model(CENTRIFUGE, "ModelCentrifuge", "()V"),
             model(BORE, "ModelBore", "()V"),
             model(BORE_EMITTER, "ModelBoreEmit", "()V"),
@@ -267,6 +269,12 @@ public final class LegacyAssets {
         all.add(LegacyAsset.of("textures/misc/nodes.png").four("textures/misc/nodes.png"));
         all.add(LegacyAsset.of("textures/entity/node_bubble.png").four("textures/misc/node_bubble.png"));
 
+        all.add(block("obsidian_tile", "obsidiantile"));
+        all.add(block("obsidian_totem_base", "obsidiantotembase"));
+        all.add(block("obsidian_totem_shaded", "obsidiantotembaseshaded"));
+        for (int carved = 1; carved <= 4; carved++) {
+            all.add(block("obsidian_totem_" + carved, "obsidiantotem" + carved));
+        }
         all.add(block("taint_crust", "taint_crust"));
         all.add(block("taint_soil", "taint_soil"));
         all.add(LegacyAsset.of("textures/block/legacy/taint_fibres.png").four("textures/blocks/taint_fibres.png"));
@@ -531,6 +539,21 @@ public final class LegacyAssets {
                 .forModel(TAINTACLE));
         all.add(LegacyAsset.of("textures/entity/taint_spore.png").four("textures/models/taint_spore.png")
                 .forModel(TAINT_SPORE));
+        all.add(LegacyAsset.of("textures/entity/mana_pod_glow.png").four("textures/models/manapod_0.png")
+                .forModel(MANA_POD));
+        all.add(LegacyAsset.of("textures/entity/mana_pod.png").four("textures/models/manapod_2.png")
+                .forModel(MANA_POD));
+        for (int stem = 0; stem < 3; stem++) {
+            all.add(block("mana_pod_stem_" + stem, "manapod_stem_" + stem));
+        }
+        all.add(item("mana_bean", "mana_bean"));
+        // the original's villager skins, laid over the villager as its profession
+        for (String[] skin : new String[][] {{"wizard", "wizard"}, {"banker", "moneychanger"}}) {
+            for (String villager : new String[] {"villager", "zombie_villager"}) {
+                all.add(LegacyAsset.of("textures/entity/" + villager + "/profession/" + skin[0] + ".png")
+                        .four("textures/models/" + skin[1] + ".png"));
+            }
+        }
         all.add(LegacyAsset.of("textures/item/legacy/tainted_goo.png").four("textures/items/taint_slime.png"));
         for (String[] animal : new String[][] {{"tainted_cow", "cow"}, {"tainted_pig", "pig"},
                 {"tainted_chicken", "chicken"}, {"tainted_sheep", "sheep"}, {"tainted_sheep_fur", "sheep_fur"},
