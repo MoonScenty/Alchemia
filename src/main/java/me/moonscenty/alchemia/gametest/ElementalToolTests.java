@@ -192,8 +192,6 @@ public class ElementalToolTests {
 
         WarpData warp = WarpData.NONE.add(WarpData.Kind.PERMANENT, 10).withCounter(100);
         helper.assertTrue(WarpHandler.severityOf(warp, 2) > WarpHandler.severityOf(warp, 0), "and it hurts more");
-        helper.assertTrue(WarpHandler.afterEvent(warp, 2).counter() > WarpHandler.afterEvent(warp, 0).counter(),
-                "and it lets go slower");
         helper.succeed();
     }
 

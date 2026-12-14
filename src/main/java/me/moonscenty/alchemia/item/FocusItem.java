@@ -36,12 +36,12 @@ public class FocusItem extends Item {
     // rerolled every 200 ms from a time-seeded generator so client and server agree; original's draw
     public static AspectList primalCost(long millis) {
         java.util.Random draw = new java.util.Random(millis / 200L);
-        return AspectList.of(me.moonscenty.alchemia.registry.ModAspects.WATER, 10 + draw.nextInt(5) * 2)
-                .add(me.moonscenty.alchemia.registry.ModAspects.AIR, 10 + draw.nextInt(5) * 2)
-                .add(me.moonscenty.alchemia.registry.ModAspects.EARTH, 10 + draw.nextInt(5) * 2)
-                .add(me.moonscenty.alchemia.registry.ModAspects.FIRE, 10 + draw.nextInt(5) * 2)
-                .add(me.moonscenty.alchemia.registry.ModAspects.ORDER, 10 + draw.nextInt(5) * 2)
-                .add(me.moonscenty.alchemia.registry.ModAspects.ENTROPY, 10 + draw.nextInt(5) * 2);
+        return AspectList.of(me.moonscenty.alchemia.registry.ModAspects.WATER, 50 + draw.nextInt(5) * 50)
+                .add(me.moonscenty.alchemia.registry.ModAspects.AIR, 50 + draw.nextInt(5) * 50)
+                .add(me.moonscenty.alchemia.registry.ModAspects.EARTH, 50 + draw.nextInt(5) * 50)
+                .add(me.moonscenty.alchemia.registry.ModAspects.FIRE, 50 + draw.nextInt(5) * 50)
+                .add(me.moonscenty.alchemia.registry.ModAspects.ORDER, 50 + draw.nextInt(5) * 50)
+                .add(me.moonscenty.alchemia.registry.ModAspects.ENTROPY, 50 + draw.nextInt(5) * 50);
     }
 
     public Focus base() {
@@ -59,8 +59,9 @@ public class FocusItem extends Item {
                     .withStyle(ChatFormatting.GRAY));
             for (Holder<Aspect> aspect : cost.sortedByName()) {
                 Aspect named = aspect.value();
-                lines.add(Component.translatable("item.alchemia.focus.cost_line",
-                                named.displayName(), cost.get(aspect))
+                // original: hundredths shown as vis
+                lines.add(Component.translatable("item.alchemia.focus.cost_line", named.displayName(),
+                                new java.text.DecimalFormat("#####.##").format(cost.get(aspect) / 100.0))
                         .withStyle(style -> style.withColor(named.color())));
             }
         }

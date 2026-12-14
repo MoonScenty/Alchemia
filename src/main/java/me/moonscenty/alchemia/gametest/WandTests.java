@@ -53,17 +53,17 @@ public class WandTests {
     @GameTest(template = TEMPLATE)
     public static void theRodSaysHowMuchItHolds(GameTestHelper helper) {
         helper.assertValueEqual(WandItem.capacity(WandItem.of(ModWandParts.WOOD, ModWandParts.IRON)),
-                100, "a stick holds a hundred");
+                25, "a stick holds twenty-five");
         helper.assertValueEqual(WandItem.capacity(WandItem.of(ModWandParts.SILVERWOOD, ModWandParts.IRON)),
-                500, "silverwood holds five hundred");
+                100, "silverwood holds a hundred");
         helper.succeed();
     }
 
     @GameTest(template = TEMPLATE)
     public static void theCapChangesWhatItCosts(GameTestHelper helper) {
-        AspectList price = AspectList.of(ModAspects.FIRE, 100);
-        ItemStack iron = wand(ModWandParts.WOOD, ModWandParts.IRON, 100);
-        ItemStack thaumium = wand(ModWandParts.WOOD, ModWandParts.THAUMIUM, 100);
+        AspectList price = AspectList.of(ModAspects.FIRE, 50 * WandItem.FINE);
+        ItemStack iron = wand(ModWandParts.GREATWOOD, ModWandParts.IRON, 50);
+        ItemStack thaumium = wand(ModWandParts.GREATWOOD, ModWandParts.THAUMIUM, 50);
 
         helper.assertFalse(iron.getItem() instanceof WandItem item && item.holds(iron, price, null, me.moonscenty.alchemia.item.VisHolder.Spending.WORKING),
                 "an iron cap asks for more than a full stick holds");
@@ -72,7 +72,7 @@ public class WandTests {
 
         ((WandItem) thaumium.getItem()).take(thaumium, price, null, me.moonscenty.alchemia.item.VisHolder.Spending.WORKING);
         helper.assertValueEqual(((WandItem) thaumium.getItem()).held(thaumium, ModAspects.FIRE),
-                10, "the tenth it saved is still in the wand");
+                5, "the tenth it saved is still in the wand");
         helper.succeed();
     }
 
@@ -103,11 +103,12 @@ public class WandTests {
     @GameTest(template = TEMPLATE)
     public static void theFociKeptTheirNumbers(GameTestHelper helper) {
         Focus fire = ModItems.FOCI.get("fire").get().base();
-        helper.assertValueEqual(fire.cost().get(ModAspects.FIRE), 2, "fire asks two fire");
+        helper.assertValueEqual(fire.cost().get(ModAspects.FIRE), 10, "fire asks a tenth of fire");
         helper.assertTrue(fire.perTick(), "fire is charged by the tick");
 
         Focus hole = ModItems.FOCI.get("hole").get().base();
-        helper.assertValueEqual(hole.cost().get(ModAspects.EARTH), 25, "a hole asks twenty-five earth");
+        helper.assertValueEqual(hole.cost().get(ModAspects.ENTROPY), 10, "a hole asks a tenth of entropy a block");
+        helper.assertValueEqual(hole.cost().get(ModAspects.EARTH), 0, "and no earth");
         helper.assertTrue(!hole.perTick(), "a hole is charged once");
 
         Focus primal = ModItems.FOCI.get("primal").get().base();
@@ -288,15 +289,15 @@ public class WandTests {
     @GameTest(template = TEMPLATE)
     public static void aWandNeverSpendsLessThanATenth(GameTestHelper helper) {
         Player player = helper.makeMockPlayer(GameType.SURVIVAL);
-        AspectList price = AspectList.of(ModAspects.FIRE, 10);
+        AspectList price = AspectList.of(ModAspects.FIRE, 10 * WandItem.FINE);
 
-        helper.assertValueEqual(spent(wand(ModWandParts.WOOD, ModWandParts.GOLD, 100), price, player),
+        helper.assertValueEqual(spent(wand(ModWandParts.GREATWOOD, ModWandParts.GOLD, 50), price, player),
                 10, "bare, a gold cap pays the asking price");
 
         player.setItemSlot(EquipmentSlot.HEAD, new ItemStack(ModItems.ROBES.get("void_robe_helm").get()));
         player.setItemSlot(EquipmentSlot.CHEST, new ItemStack(ModItems.ROBES.get("void_robe_chest").get()));
         player.setItemSlot(EquipmentSlot.LEGS, new ItemStack(ModItems.ROBES.get("void_robe_legs").get()));
-        helper.assertValueEqual(spent(wand(ModWandParts.WOOD, ModWandParts.GOLD, 100), price, player),
+        helper.assertValueEqual(spent(wand(ModWandParts.GREATWOOD, ModWandParts.GOLD, 50), price, player),
                 9, "in a void robe it pays fifteen parts less");
 
         helper.assertValueEqual(Math.round(VisDiscount.rate(1.0F, player) * 100), 85, "fifteen off, as worn");

@@ -64,6 +64,13 @@ public class InfernalFurnaceBlockEntity extends BlockEntity implements WorldlyCo
             furnace.cookTime--;
             cooking = true;
         }
+        // original: the speed lasts a tick of cooking per hundredth of fire
+        if (cooking && furnace.speedy > 0) {
+            furnace.speedy--;
+        }
+        if (furnace.speedy <= 0) {
+            furnace.speedy = me.moonscenty.alchemia.aura.visnet.VisNet.drainVis(level, pos, ModAspects.FIRE, DRAWS);
+        }
         if (furnace.cookFor == 0) {
             furnace.cookFor = furnace.cookingTime(level);
         }
@@ -77,19 +84,12 @@ public class InfernalFurnaceBlockEntity extends BlockEntity implements WorldlyCo
                 if (input.isEmpty() || recipe.isEmpty()) {
                     continue;
                 }
-                if (furnace.speedy > 0) {
-                    furnace.speedy--;
-                }
                 furnace.eject((ServerLevel) level, pos, recipe.get(), input);
                 level.blockEvent(pos, state.getBlock(), SMELTED, 0);
                 input.shrink(1);
                 furnace.setChanged();
                 break;
             }
-        }
-        if (furnace.speedy <= 0) {
-            // original: hundredths of fire from the vis net, each speeding one smelt
-            furnace.speedy = me.moonscenty.alchemia.aura.visnet.VisNet.drainVis(level, pos, ModAspects.FIRE, DRAWS);
         }
         if (furnace.cookTime == 0 && !cooking) {
             for (int slot = 0; slot < SIZE; slot++) {

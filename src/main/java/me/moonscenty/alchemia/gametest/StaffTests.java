@@ -47,9 +47,27 @@ public class StaffTests {
         ItemStack made = ArcaneWandRecipe.INSTANCE.assemble(bench, helper.getLevel().registryAccess());
 
         helper.assertTrue(WandItem.isStaff(made), "what comes out should be a staff");
-        helper.assertValueEqual(WandItem.capacity(made), 375, "holding what a greatwood staff holds");
+        helper.assertValueEqual(WandItem.capacity(made), 125, "holding what a greatwood staff holds");
         helper.assertValueEqual(((TranslatableContents) made.getHoverName().getContents()).getKey(),
                 "item.alchemia.staff.named", "and called a staff");
+        helper.succeed();
+    }
+
+    @GameTest(template = TEMPLATE)
+    public static void theBenchPricesAWandByItsParts(GameTestHelper helper) {
+        ItemStack gold = new ItemStack(ModItems.WAND_CAPS.get("gold").get());
+        CraftingInput greatwood = CraftingInput.of(3, 3, List.of(ItemStack.EMPTY, ItemStack.EMPTY, gold,
+                ItemStack.EMPTY, new ItemStack(ModItems.WAND_RODS.get("greatwood").get()), ItemStack.EMPTY,
+                gold, ItemStack.EMPTY, ItemStack.EMPTY));
+        helper.assertValueEqual(ArcaneWandRecipe.INSTANCE.cost(greatwood).get(ModAspects.ORDER), 9,
+                "gold on greatwood asks three times three");
+
+        ItemStack iron = new ItemStack(ModItems.WAND_CAPS.get("iron").get());
+        CraftingInput plain = CraftingInput.of(3, 3, List.of(ItemStack.EMPTY, ItemStack.EMPTY, iron,
+                ItemStack.EMPTY, new ItemStack(net.minecraft.world.item.Items.STICK), ItemStack.EMPTY,
+                iron, ItemStack.EMPTY, ItemStack.EMPTY));
+        helper.assertFalse(ArcaneWandRecipe.INSTANCE.matches(plain, helper.getLevel()),
+                "the iron-capped stick is the crafting table's");
         helper.succeed();
     }
 
@@ -69,21 +87,17 @@ public class StaffTests {
     }
 
     @GameTest(template = TEMPLATE)
-    public static void aStaffWorksItsFocusCheaper(GameTestHelper helper) {
+    public static void aStaffPaysWhatAWandPays(GameTestHelper helper) {
         Player bearer = helper.makeMockPlayer(GameType.SURVIVAL);
-        AspectList price = AspectList.of(ModAspects.FIRE, 10);
+        AspectList price = AspectList.of(ModAspects.FIRE, 10 * WandItem.FINE);
         ItemStack wand = WandItem.brimming(WandItem.of(ModWandParts.GREATWOOD, ModWandParts.GOLD));
         ItemStack staff = WandItem.brimming(staff());
         WandItem item = (WandItem) ModItems.WAND.get();
         item.take(wand, price, bearer, VisHolder.Spending.WORKING);
         item.take(staff, price, bearer, VisHolder.Spending.WORKING);
 
-        helper.assertValueEqual(250 - item.held(wand, ModAspects.FIRE), 10, "the wand pays ten");
-        helper.assertValueEqual(375 - item.held(staff, ModAspects.FIRE), 9, "the staff pays nine");
-
-        ItemStack fresh = WandItem.brimming(staff());
-        item.take(fresh, price, bearer, VisHolder.Spending.CRAFTING);
-        helper.assertValueEqual(375 - item.held(fresh, ModAspects.FIRE), 10, "but full price at a bench");
+        helper.assertValueEqual(50 - item.held(wand, ModAspects.FIRE), 10, "the wand pays ten");
+        helper.assertValueEqual(125 - item.held(staff, ModAspects.FIRE), 10, "and so does the staff");
         helper.succeed();
     }
 

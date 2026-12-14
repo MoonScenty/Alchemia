@@ -44,13 +44,15 @@ import net.minecraft.world.level.block.Blocks;
 public class WandItem extends Item implements VisHolder {
     // vis is stored in hundredths so fractional cap discounts are not rounded away
     public static final int FINE = 100;
-    private static final int DRAWS_EVERY = 5;
-    // per rank of frugal, and for sceptre/staff; original's value
+    // original WandRodPrimalOnUpdate: one vis per this many ticks, only below a tenth of capacity
+    private static final int TRICKLE_EVERY = 200;
+    private static final int PRIMAL_TRICKLE_EVERY = 50;
+    private static final int TRICKLES_BELOW = 10;
+    // per rank of frugal, and for a sceptre; original's value
     private static final float THRIFT = 0.1F;
     // original's value
     private static final double STAFF_HITS = 6.0;
 
-    private static final float TRICKLES_TO = 0.5F;
     private static final int HELD_FOREVER = 72000;
 
     public WandItem(Properties properties) {
@@ -122,8 +124,7 @@ public class WandItem extends Item implements VisHolder {
     public void take(ItemStack stack, AspectList cost, Player player, Spending why) {
         AspectList left = fine(stack);
         for (Holder<Aspect> aspect : cost.sortedByName()) {
-            int asked = Math.round(cost.get(aspect) * FINE * rate(stack, player, why, aspect));
-            left = left.withAmount(aspect, Math.max(0, left.get(aspect) - asked));
+            left = left.withAmount(aspect, Math.max(0, left.get(aspect) - asked(stack, cost, player, why, aspect)));
         }
         stack.set(ModDataComponents.VIS.get(), left);
     }
@@ -132,11 +133,17 @@ public class WandItem extends Item implements VisHolder {
     public boolean holds(ItemStack stack, AspectList cost, Player player, Spending why) {
         AspectList have = fine(stack);
         for (Holder<Aspect> aspect : cost.sortedByName()) {
-            if (have.get(aspect) < Math.round(cost.get(aspect) * FINE * rate(stack, player, why, aspect))) {
+            if (have.get(aspect) < asked(stack, cost, player, why, aspect)) {
                 return false;
             }
         }
         return true;
+    }
+
+    // original: crafting prices are whole vis (consumeAllVisCrafting), focus prices already hundredths
+    private static int asked(ItemStack stack, AspectList cost, Player player, Spending why, Holder<Aspect> aspect) {
+        int base = cost.get(aspect) * (why == Spending.CRAFTING ? FINE : 1);
+        return (int) (base * rate(stack, player, why, aspect));
     }
 
     @Override
@@ -151,9 +158,6 @@ public class WandItem extends Item implements VisHolder {
         }
         if (why == Spending.WORKING) {
             rate -= FocusUpgrades.level(focus(stack), FocusUpgrade.FRUGAL) * THRIFT;
-            if (rod(stack).staff()) {
-                rate -= THRIFT;
-            }
         }
         return Math.max(VisDiscount.LEAST, rate);
     }
@@ -229,15 +233,20 @@ public class WandItem extends Item implements VisHolder {
 
     @Override
     public void inventoryTick(ItemStack stack, Level level, Entity holder, int slot, boolean selected) {
-        if (level.isClientSide || !(holder instanceof Player player) || player.tickCount % DRAWS_EVERY != 0) {
+        if (level.isClientSide || !(holder instanceof Player player)) {
             return;
         }
         trickle(stack, player);
     }
 
     private static void trickle(ItemStack stack, Player player) {
-        java.util.List<Holder<Aspect>> low = rod(stack).trickles().stream()
-                .filter(aspect -> fine(stack).get(aspect) < capacity(stack) * FINE * TRICKLES_TO).toList();
+        java.util.List<Holder<Aspect>> trickles = rod(stack).trickles();
+        if (trickles.isEmpty()
+                || player.tickCount % (trickles.size() > 1 ? PRIMAL_TRICKLE_EVERY : TRICKLE_EVERY) != 0) {
+            return;
+        }
+        java.util.List<Holder<Aspect>> low = trickles.stream()
+                .filter(aspect -> fine(stack).get(aspect) < capacity(stack) * FINE / TRICKLES_BELOW).toList();
         if (!low.isEmpty()) {
             put(stack, low.get(player.getRandom().nextInt(low.size())), FINE);
         }

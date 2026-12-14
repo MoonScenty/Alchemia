@@ -18,46 +18,46 @@ public class ModWandParts {
     public static final Registry<WandRod> RODS = ROD_ENTRIES.makeRegistry(builder -> builder.sync(true));
     public static final Registry<WandCap> CAPS = CAP_ENTRIES.makeRegistry(builder -> builder.sync(true));
 
-    // --- rods ---
+    // --- rods --- original capacities, in whole vis
 
     public static final DeferredHolder<WandRod, WandRod> WOOD =
-            ROD_ENTRIES.register("wood", () -> WandRod.plain(100, 1));
+            ROD_ENTRIES.register("wood", () -> WandRod.plain(25, 1));
     public static final DeferredHolder<WandRod, WandRod> GREATWOOD =
-            ROD_ENTRIES.register("greatwood", () -> WandRod.plain(250, 3));
+            ROD_ENTRIES.register("greatwood", () -> WandRod.plain(50, 3));
     public static final DeferredHolder<WandRod, WandRod> SILVERWOOD =
-            ROD_ENTRIES.register("silverwood", () -> WandRod.plain(500, 9));
+            ROD_ENTRIES.register("silverwood", () -> WandRod.plain(100, 9));
 
     public static final DeferredHolder<WandRod, WandRod> REED =
-            ROD_ENTRIES.register("reed", () -> WandRod.trickling(375, 6, ModAspects.AIR));
+            ROD_ENTRIES.register("reed", () -> WandRod.trickling(75, 6, ModAspects.AIR));
     public static final DeferredHolder<WandRod, WandRod> OBSIDIAN =
-            ROD_ENTRIES.register("obsidian", () -> WandRod.trickling(375, 6, ModAspects.EARTH));
+            ROD_ENTRIES.register("obsidian", () -> WandRod.trickling(75, 6, ModAspects.EARTH));
     public static final DeferredHolder<WandRod, WandRod> BLAZE =
-            ROD_ENTRIES.register("blaze", () -> WandRod.trickling(375, 6, ModAspects.FIRE));
+            ROD_ENTRIES.register("blaze", () -> WandRod.trickling(75, 6, ModAspects.FIRE));
     public static final DeferredHolder<WandRod, WandRod> ICE =
-            ROD_ENTRIES.register("ice", () -> WandRod.trickling(375, 6, ModAspects.WATER));
+            ROD_ENTRIES.register("ice", () -> WandRod.trickling(75, 6, ModAspects.WATER));
     public static final DeferredHolder<WandRod, WandRod> QUARTZ =
-            ROD_ENTRIES.register("quartz", () -> WandRod.trickling(375, 6, ModAspects.ORDER));
+            ROD_ENTRIES.register("quartz", () -> WandRod.trickling(75, 6, ModAspects.ORDER));
     public static final DeferredHolder<WandRod, WandRod> BONE =
-            ROD_ENTRIES.register("bone", () -> WandRod.trickling(375, 6, ModAspects.ENTROPY));
+            ROD_ENTRIES.register("bone", () -> WandRod.trickling(75, 6, ModAspects.ENTROPY));
 
     public static final DeferredHolder<WandRod, WandRod> GREATWOOD_STAFF =
-            ROD_ENTRIES.register("greatwood_staff", () -> WandRod.staff("greatwood", 375, 8));
+            ROD_ENTRIES.register("greatwood_staff", () -> WandRod.staff("greatwood", 125, 8));
     public static final DeferredHolder<WandRod, WandRod> SILVERWOOD_STAFF =
-            ROD_ENTRIES.register("silverwood_staff", () -> WandRod.staff("silverwood", 750, 24));
+            ROD_ENTRIES.register("silverwood_staff", () -> WandRod.staff("silverwood", 250, 24));
     public static final DeferredHolder<WandRod, WandRod> REED_STAFF = ROD_ENTRIES.register("reed_staff",
-            () -> WandRod.tricklingStaff("reed", 500, 14, ModAspects.AIR));
+            () -> WandRod.tricklingStaff("reed", 175, 14, ModAspects.AIR));
     public static final DeferredHolder<WandRod, WandRod> OBSIDIAN_STAFF = ROD_ENTRIES.register("obsidian_staff",
-            () -> WandRod.tricklingStaff("obsidian", 500, 14, ModAspects.EARTH));
+            () -> WandRod.tricklingStaff("obsidian", 175, 14, ModAspects.EARTH));
     public static final DeferredHolder<WandRod, WandRod> BLAZE_STAFF = ROD_ENTRIES.register("blaze_staff",
-            () -> WandRod.tricklingStaff("blaze", 500, 14, ModAspects.FIRE));
+            () -> WandRod.tricklingStaff("blaze", 175, 14, ModAspects.FIRE));
     public static final DeferredHolder<WandRod, WandRod> ICE_STAFF = ROD_ENTRIES.register("ice_staff",
-            () -> WandRod.tricklingStaff("ice", 500, 14, ModAspects.WATER));
+            () -> WandRod.tricklingStaff("ice", 175, 14, ModAspects.WATER));
     public static final DeferredHolder<WandRod, WandRod> QUARTZ_STAFF = ROD_ENTRIES.register("quartz_staff",
-            () -> WandRod.tricklingStaff("quartz", 500, 14, ModAspects.ORDER));
+            () -> WandRod.tricklingStaff("quartz", 175, 14, ModAspects.ORDER));
     public static final DeferredHolder<WandRod, WandRod> BONE_STAFF = ROD_ENTRIES.register("bone_staff",
-            () -> WandRod.tricklingStaff("bone", 500, 14, ModAspects.ENTROPY));
+            () -> WandRod.tricklingStaff("bone", 175, 14, ModAspects.ENTROPY));
     public static final DeferredHolder<WandRod, WandRod> PRIMAL_STAFF =
-            ROD_ENTRIES.register("primal_staff", () -> WandRod.primalStaff(750, 28));
+            ROD_ENTRIES.register("primal_staff", () -> WandRod.primalStaff(250, 32));
 
     // --- caps ---
 

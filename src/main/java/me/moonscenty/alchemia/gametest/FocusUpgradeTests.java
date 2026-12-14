@@ -121,26 +121,27 @@ public class FocusUpgradeTests {
         Focus thrown = FocusUpgrades.tuned(focus);
         helper.assertFalse(thrown.perTick(), "a fireball is charged when it is thrown");
         helper.assertValueEqual(thrown.cooldown(), 1000, "and waits a second afterwards");
-        helper.assertValueEqual(thrown.cost().get(ModAspects.FIRE), 8, "and costs eight fire");
-        helper.assertValueEqual(thrown.cost().get(ModAspects.ENTROPY), 8, "and eight entropy");
+        helper.assertValueEqual(thrown.cost().get(ModAspects.FIRE), 66, "and costs two thirds of a fire");
+        helper.assertValueEqual(thrown.cost().get(ModAspects.ENTROPY), 33, "and a third of an entropy");
         helper.succeed();
     }
 
     @GameTest(template = TEMPLATE)
     public static void excavationPaysForWhatIsAskedOfIt(GameTestHelper helper) {
         ItemStack focus = focus("excavation");
-        helper.assertValueEqual(FocusUpgrades.tuned(focus).cost().get(ModAspects.EARTH), 1, "a penny a block");
+        helper.assertValueEqual(FocusUpgrades.tuned(focus).cost().get(ModAspects.EARTH), 15, "fifteen hundredths a block");
 
         FocusUpgrades.apply(focus, FocusUpgrade.POTENCY);
         FocusUpgrades.apply(focus, FocusUpgrade.ENLARGE);
-        helper.assertValueEqual(FocusUpgrades.tuned(focus).cost().get(ModAspects.EARTH), 2, "wider costs more");
+        helper.assertValueEqual(FocusUpgrades.tuned(focus).cost().get(ModAspects.EARTH), 15,
+                "wider asks the same, each extra block paying again");
 
         FocusUpgrades.apply(focus, FocusUpgrade.TREASURE);
         FocusUpgrades.apply(focus, FocusUpgrade.ENLARGE);
         FocusUpgrades.apply(focus, FocusUpgrade.SILK_TOUCH);
         AspectList whole = FocusUpgrades.tuned(focus).cost();
-        helper.assertValueEqual(whole.get(ModAspects.EARTH), 3, "wider again");
-        helper.assertValueEqual(whole.get(ModAspects.ORDER), 1, "and one of each of the other five besides");
+        helper.assertValueEqual(whole.get(ModAspects.EARTH), 16, "silk adds one to earth");
+        helper.assertValueEqual(whole.get(ModAspects.ORDER), 1, "and one of each of the others");
         helper.succeed();
     }
 
@@ -162,7 +163,7 @@ public class FocusUpgradeTests {
 
         AspectList price = AspectList.of(ModAspects.AIR, 10);
         int before = item.held(wand, ModAspects.AIR);
-        item.take(wand, price, holder, VisHolder.Spending.WORKING);
+        item.take(wand, price.scale(WandItem.FINE), holder, VisHolder.Spending.WORKING);
         int working = before - item.held(wand, ModAspects.AIR);
 
         wand.set(ModDataComponents.VIS.get(), filled);

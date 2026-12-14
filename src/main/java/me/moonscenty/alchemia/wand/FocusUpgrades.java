@@ -210,10 +210,10 @@ public final class FocusUpgrades {
             case "excavation" -> excavation(base, focus);
             case "hellbat" -> hellbat(base, focus);
             case "pech" -> has(focus, NIGHTSHADE)
-                    ? base.costing(AspectList.eachPrimal(1))
+                    ? base.costing(AspectList.eachPrimal(10))
                     : base;
             case "trade" -> has(focus, SILK_TOUCH)
-                    ? base.costing(base.cost().add(allButEntropy()))
+                    ? base.costing(base.cost().add(AspectList.eachPrimal(1)))
                     : base;
             default -> base;
         };
@@ -221,24 +221,24 @@ public final class FocusUpgrades {
 
     private static Focus fire(Focus base, ItemStack focus) {
         if (has(focus, FIREBALL)) {
-            return base.costing(AspectList.of(ModAspects.FIRE, 8).add(ModAspects.ENTROPY, 8))
+            return base.costing(AspectList.of(ModAspects.FIRE, 66).add(ModAspects.ENTROPY, 33))
                     .letGo().cooldown(1000);
         }
         if (has(focus, FIREBEAM)) {
-            return base.costing(AspectList.of(ModAspects.FIRE, 2).add(ModAspects.ORDER, 2));
+            return base.costing(AspectList.of(ModAspects.FIRE, 10).add(ModAspects.ORDER, 3));
         }
         return base;
     }
 
     private static Focus frost(Focus base, ItemStack focus) {
         if (has(focus, SCATTERSHOT)) {
-            return base.costing(AspectList.of(ModAspects.WATER, 2).add(ModAspects.FIRE, 1)
-                            .add(ModAspects.ENTROPY, 1).add(ModAspects.AIR, 2))
+            return base.costing(AspectList.of(ModAspects.WATER, 20).add(ModAspects.FIRE, 2)
+                            .add(ModAspects.ENTROPY, 2).add(ModAspects.AIR, 5))
                     .cooldown(500);
         }
         if (has(focus, ICE_BOULDER)) {
-            return base.costing(AspectList.of(ModAspects.WATER, 2).add(ModAspects.FIRE, 1)
-                            .add(ModAspects.ENTROPY, 1).add(ModAspects.EARTH, 2))
+            return base.costing(AspectList.of(ModAspects.WATER, 20).add(ModAspects.FIRE, 2)
+                            .add(ModAspects.ENTROPY, 2).add(ModAspects.EARTH, 5))
                     .cooldown(500);
         }
         return base;
@@ -246,44 +246,36 @@ public final class FocusUpgrades {
 
     private static Focus shock(Focus base, ItemStack focus) {
         if (has(focus, CHAIN_LIGHTNING)) {
-            return base.costing(AspectList.of(ModAspects.AIR, 8).add(ModAspects.WATER, 8)).cooldown(500);
+            return base.costing(AspectList.of(ModAspects.AIR, 40).add(ModAspects.WATER, 10)).cooldown(500);
         }
         if (has(focus, EARTH_SHOCK)) {
-            return base.costing(AspectList.of(ModAspects.AIR, 8).add(ModAspects.EARTH, 8))
+            return base.costing(AspectList.of(ModAspects.AIR, 75).add(ModAspects.EARTH, 25))
                     .cooldown(1000);
         }
         return base;
     }
 
     private static Focus excavation(Focus base, ItemStack focus) {
-        AspectList cost = base.cost().add(ModAspects.EARTH, level(focus, ENLARGE));
+        // original: enlarge costs nothing more here; each extra block broken pays again
         if (has(focus, SILK_TOUCH)) {
-            return base.costing(cost.add(allButEarth()));
+            return base.costing(base.cost().add(AspectList.eachPrimal(1)));
         }
         if (has(focus, DOWSING)) {
-            return base.costing(cost.add(ModAspects.FIRE, 1).add(ModAspects.ORDER, 1));
-        }
-        return base.costing(cost);
-    }
-
-    private static Focus hellbat(Focus base, ItemStack focus) {
-        if (has(focus, BAT_BOMBS)) {
-            return base.costing(AspectList.of(ModAspects.FIRE, 5).add(ModAspects.ENTROPY, 10)
-                    .add(ModAspects.AIR, 5));
-        }
-        if (has(focus, DEVIL_BATS)) {
-            return base.costing(AspectList.of(ModAspects.FIRE, 5).add(ModAspects.ENTROPY, 5)
-                    .add(ModAspects.AIR, 5).add(ModAspects.EARTH, 5));
+            return base.costing(base.cost().add(ModAspects.FIRE, 2).add(ModAspects.ORDER, 2));
         }
         return base;
     }
 
-    private static AspectList allButEntropy() {
-        return AspectList.eachPrimal(1).remove(ModAspects.ENTROPY);
-    }
-
-    private static AspectList allButEarth() {
-        return AspectList.eachPrimal(1).remove(ModAspects.EARTH);
+    private static Focus hellbat(Focus base, ItemStack focus) {
+        if (has(focus, BAT_BOMBS)) {
+            return base.costing(AspectList.of(ModAspects.FIRE, 100).add(ModAspects.ENTROPY, 200)
+                    .add(ModAspects.AIR, 100));
+        }
+        if (has(focus, DEVIL_BATS)) {
+            return base.costing(AspectList.of(ModAspects.FIRE, 100).add(ModAspects.ENTROPY, 100)
+                    .add(ModAspects.AIR, 100).add(ModAspects.EARTH, 100));
+        }
+        return base;
     }
 
     private static String kind(ItemStack focus) {

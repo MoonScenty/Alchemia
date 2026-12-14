@@ -119,7 +119,7 @@ public class WarpHandler {
         int gear = me.moonscenty.alchemia.item.WarpingGear.carried(player);
         RandomSource random = player.getRandom();
         if (triggers(warp, gear, random)) {
-            player.setData(ModAttachments.WARP, afterEvent(warp, gear));
+            player.setData(ModAttachments.WARP, afterEvent(warp));
             hear(player, ModSounds.HEARTBEAT, player.getX(), player.getY(), player.getZ(), 1.0F, 1.0F);
             if (!(player instanceof net.neoforged.neoforge.common.util.FakePlayer)) {
                 net.neoforged.neoforge.network.PacketDistributor.sendToPlayer(player,
@@ -196,13 +196,9 @@ public class WarpHandler {
         return Math.min(MAX_SEVERITY, ((warp.total() + gear) * 2 + warp.counter()) / 3);
     }
 
+    // original WarpEvents: gear raises the severity only, never the unwind
     public static WarpData afterEvent(WarpData warp) {
-        return afterEvent(warp, 0);
-    }
-
-    // gear slows the unwind by 2 per point carried, but never below the 5 any event takes
-    public static WarpData afterEvent(WarpData warp, int gear) {
-        int spent = (int) Math.max(5, Math.sqrt(warp.counter()) * 2 - gear * 2);
+        int spent = (int) Math.max(5, Math.sqrt(warp.counter()) * 2);
         return warp.withCounter(warp.counter() - spent);
     }
 

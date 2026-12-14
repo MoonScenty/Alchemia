@@ -34,7 +34,7 @@ public class FillInTests {
         for (var primal : java.util.List.of(ModAspects.AIR, ModAspects.EARTH, ModAspects.FIRE, ModAspects.WATER,
                 ModAspects.ORDER, ModAspects.ENTROPY)) {
             int asked = first.get(primal);
-            helper.assertTrue(asked >= 10 && asked <= 18 && asked % 2 == 0, "ten to eighteen, even: " + asked);
+            helper.assertTrue(asked >= 50 && asked <= 250 && asked % 50 == 0, "half a vis to two and a half: " + asked);
         }
         helper.succeed();
     }

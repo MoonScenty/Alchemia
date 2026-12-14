@@ -10,7 +10,8 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 
 public class ApprenticeRingItem extends BaubleItem implements VisDiscount {
-    public static final int OFF = 5;
+    // original ItemBaubleBlanks.getVisDiscount
+    public static final int OFF = 1;
     private final Supplier<Holder<Aspect>> primal;
 
     public ApprenticeRingItem(Properties properties, Supplier<Holder<Aspect>> primal) {

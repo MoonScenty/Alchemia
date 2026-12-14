@@ -84,11 +84,17 @@ public final class Excavation {
         if (caster instanceof ServerPlayer watcher) {
             level.destroyBlockProgress(watcher.getId(), at, -1);
         }
-        if (take(level, caster, wand, at, block)) {
+        // original: paid per block broken, the enlarged extras each paying again
+        var cost = me.moonscenty.alchemia.wand.Casting.fitted(wand).cost();
+        if (me.moonscenty.alchemia.wand.Casting.pay(caster, wand, cost) && take(level, caster, wand, at, block)) {
             int wider = me.moonscenty.alchemia.wand.Casting.worked(wand,
                     me.moonscenty.alchemia.wand.FocusUpgrade.ENLARGE);
+            var holder = me.moonscenty.alchemia.item.VisHolder.of(wand);
             for (int more = 0; more < wider; more++) {
-                takeNeighbour(level, caster, wand, at, block);
+                if (holder.holds(wand, cost, caster, me.moonscenty.alchemia.item.VisHolder.Spending.WORKING)
+                        && takeNeighbour(level, caster, wand, at, block)) {
+                    holder.take(wand, cost, caster, me.moonscenty.alchemia.item.VisHolder.Spending.WORKING);
+                }
             }
         }
         return true;
@@ -127,7 +133,7 @@ public final class Excavation {
         return found;
     }
 
-    private static void takeNeighbour(ServerLevel level, Player caster, ItemStack wand, BlockPos at,
+    private static boolean takeNeighbour(ServerLevel level, Player caster, ItemStack wand, BlockPos at,
             BlockState block) {
         java.util.List<net.minecraft.core.Direction> sides =
                 new java.util.ArrayList<>(java.util.List.of(net.minecraft.core.Direction.values()));
@@ -135,9 +141,10 @@ public final class Excavation {
         for (net.minecraft.core.Direction side : sides) {
             BlockPos beside = at.relative(side);
             if (level.getBlockState(beside) == block && take(level, caster, wand, beside, block)) {
-                return;
+                return true;
             }
         }
+        return false;
     }
 
     // diamond so every block counts as properly mined

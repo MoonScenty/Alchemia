@@ -29,8 +29,8 @@ public class ArcaneSceptreRecipe extends UnitArcaneRecipe {
     private static final int ROD = 4;
     private static final int SIDE_CAP = 5;
     private static final int LOW_CAP = 6;
-    // original's value
-    private static final int PRICE = 10;
+    // original: half again a wand's price
+    private static final float PRICE = 1.5F;
 
     @Override
     public boolean matches(CraftingInput input, Level level) {
@@ -50,7 +50,7 @@ public class ArcaneSceptreRecipe extends UnitArcaneRecipe {
     }
 
     public static AspectList price(WandCap cap, WandRod rod) {
-        return AspectList.eachPrimal(cap.craftCost() * rod.craftCost() * PRICE);
+        return AspectList.eachPrimal((int) (cap.craftCost() * rod.craftCost() * PRICE));
     }
 
     private record Parts(Holder<WandRod> rod, Holder<WandCap> cap) {

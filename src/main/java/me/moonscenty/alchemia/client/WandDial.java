@@ -32,6 +32,7 @@ import net.minecraft.core.Holder;
 public final class WandDial {
     private static final ResourceLocation HUD = Alchemia.id("textures/gui/hud.png");
     private static final DecimalFormat TENTHS = new DecimalFormat("#######.#");
+    private static final DecimalFormat HUNDREDTHS = new DecimalFormat("#####.##");
     private static final Map<Integer, AspectList> BEFORE = new HashMap<>();
     private static long nextLook;
     private static ItemStack counted = ItemStack.EMPTY;
@@ -117,7 +118,8 @@ public final class WandDial {
                 graphics.drawString(client.font, String.valueOf(amount), -32, -4, 0xFFFFFF);
                 if (costs) {
                     float rate = wand.priceRate(stack, player, VisHolder.Spending.WORKING, primal);
-                    graphics.drawString(client.font, TENTHS.format(focus.cost().get(primal) * rate), 8, -4, 0xFFFFFF);
+                    graphics.drawString(client.font, HUNDREDTHS.format(focus.cost().get(primal) * rate / WandItem.FINE), 8, -4,
+                            0xFFFFFF);
                 }
                 pose.popPose();
             }

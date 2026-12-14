@@ -51,10 +51,13 @@ public final class Hole {
         int holds = STAYS_OPEN + me.moonscenty.alchemia.wand.Casting.worked(wand,
                 me.moonscenty.alchemia.wand.FocusUpgrade.EXTEND) * LONGER;
         int thick = thickness(level, face, in, looks);
-        if (thick > 0) {
+        // original: the price is paid once per block the hole goes through
+        var focus = me.moonscenty.alchemia.wand.Casting.fitted(wand);
+        if (thick > 0 && focus != null && me.moonscenty.alchemia.wand.Casting.pay(caster, wand,
+                focus.cost().scale(thick))) {
             HoleBlockEntity.bore(level, face, holds, thick, in);
+            level.playSound(null, face, SoundEvents.ENDERMAN_TELEPORT, SoundSource.PLAYERS, 1.0F, 1.0F);
         }
-        level.playSound(null, face, SoundEvents.ENDERMAN_TELEPORT, SoundSource.PLAYERS, 1.0F, 1.0F);
         return true;
     }
 

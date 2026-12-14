@@ -15,7 +15,8 @@ import net.minecraft.world.level.Level;
 
 public final class Oculus {
     public static final ResourceLocation RESEARCH = Alchemia.id("oculus");
-    private static final int EACH = 500;
+    // original WandManager.createOculus
+    private static final int EACH = 100;
 
     private Oculus() {
     }
@@ -23,7 +24,9 @@ public final class Oculus {
     public static boolean open(Level level, BlockPos pos, Player player, ItemStack wand) {
         if (!(level.getBlockEntity(pos) instanceof EldritchAltarBlockEntity altar)
                 || altar.eyes() < EldritchAltarBlockEntity.MOST_EYES || altar.isOpen()
-                || !PlayerKnowledge.of(player).hasResearch(RESEARCH)) {
+                || !PlayerKnowledge.of(player).hasResearch(RESEARCH)
+                || !(level.getBlockEntity(pos.above()) instanceof me.moonscenty.alchemia.aura.node.AuraNodeBlockEntity node)
+                || node.type() != me.moonscenty.alchemia.aura.node.NodeType.DARK) {
             return false;
         }
         if (!VisHolder.pay(wand, AspectList.eachPrimal(EACH), player, VisHolder.Spending.CRAFTING)) {
@@ -34,7 +37,7 @@ public final class Oculus {
         }
         if (!level.isClientSide) {
             altar.setOpen(true);
-            // original: whatever floats over the altar, the ring's node included, gives way to the portal
+            // the sinister node over the altar gives way to the portal
             level.setBlockAndUpdate(pos.above(), ModBlocks.ELDRITCH_PORTAL.get().defaultBlockState());
             if (level.getBlockEntity(pos.above()) instanceof EldritchPortalBlockEntity portal) {
                 portal.open();

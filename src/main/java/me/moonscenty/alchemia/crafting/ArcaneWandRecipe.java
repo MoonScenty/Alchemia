@@ -15,7 +15,8 @@ import net.minecraft.world.level.Level;
 import me.moonscenty.alchemia.wand.WandCap;
 import me.moonscenty.alchemia.wand.WandRod;
 
-// free on purpose: the bench takes its price from a wand, and this makes the first one
+// original ArcaneWandRecipe: cap price times rod price of each primal; the iron-capped
+// wooden wand is left to the crafting table
 public class ArcaneWandRecipe extends UnitArcaneRecipe {
     public static final ArcaneWandRecipe INSTANCE = new ArcaneWandRecipe();
 
@@ -43,7 +44,9 @@ public class ArcaneWandRecipe extends UnitArcaneRecipe {
         Holder<WandCap> lower = WandParts.capOf(input.getItem(LOWER_CAP));
         Holder<WandCap> upper = WandParts.capOf(input.getItem(UPPER_CAP));
         Holder<WandRod> rod = WandParts.rodOf(input.getItem(ROD));
-        if (lower == null || upper == null || rod == null || !lower.equals(upper)) {
+        if (lower == null || upper == null || rod == null || !lower.equals(upper)
+                || rod.is(me.moonscenty.alchemia.registry.ModWandParts.WOOD.getKey())
+                && lower.is(me.moonscenty.alchemia.registry.ModWandParts.IRON.getKey())) {
             return null;
         }
         return WandItem.of(rod, lower);
@@ -51,13 +54,24 @@ public class ArcaneWandRecipe extends UnitArcaneRecipe {
 
     @Override
     public ItemStack getResultItem(HolderLookup.Provider registries) {
-        return WandItem.of(me.moonscenty.alchemia.registry.ModWandParts.WOOD,
-                me.moonscenty.alchemia.registry.ModWandParts.IRON);
+        return WandItem.of(me.moonscenty.alchemia.registry.ModWandParts.GREATWOOD,
+                me.moonscenty.alchemia.registry.ModWandParts.GOLD);
+    }
+
+    @Override
+    public AspectList cost(CraftingInput input) {
+        ItemStack made = assembled(input);
+        return made == null ? AspectList.EMPTY : price(WandItem.cap(made), WandItem.rod(made));
+    }
+
+    public static AspectList price(me.moonscenty.alchemia.wand.WandCap cap, me.moonscenty.alchemia.wand.WandRod rod) {
+        return AspectList.eachPrimal(cap.craftCost() * rod.craftCost());
     }
 
     @Override
     public AspectList cost() {
-        return AspectList.EMPTY;
+        return price(me.moonscenty.alchemia.registry.ModWandParts.GOLD.get(),
+                me.moonscenty.alchemia.registry.ModWandParts.GREATWOOD.get());
     }
 
     @Override

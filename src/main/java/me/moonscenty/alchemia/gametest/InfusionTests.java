@@ -160,8 +160,8 @@ public class InfusionTests {
         me.moonscenty.alchemia.item.WandItem holder = (me.moonscenty.alchemia.item.WandItem) full.getItem();
         int before = holder.held(full, ModAspects.FIRE);
         helper.assertValueEqual(matrix.wake(scholar(helper), full), InfusionMatrixBlockEntity.Woken.WOKEN, "woken");
-        helper.assertTrue(before - holder.held(full, ModAspects.FIRE) >= 60,
-                "and it cost the wand about 75 fire, less the cap's discount");
+        helper.assertTrue(before - holder.held(full, ModAspects.FIRE) >= 20,
+                "and it cost the wand about 25 fire, less the cap's discount");
         helper.succeed();
     }
 

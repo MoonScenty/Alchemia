@@ -74,7 +74,7 @@ public class BaubleTests {
     public static void anApprenticesRingKnowsItsPrimal(GameTestHelper helper) {
         Player player = helper.makeMockPlayer(GameType.SURVIVAL);
         wear(player, "ring", new ItemStack(ModItems.APPRENTICE_RINGS.get("fire").get()));
-        helper.assertValueEqual(VisDiscount.worn(player, ModAspects.FIRE), 5, "five off fire");
+        helper.assertValueEqual(VisDiscount.worn(player, ModAspects.FIRE), 1, "one off fire");
         helper.assertValueEqual(VisDiscount.worn(player, ModAspects.WATER), 0, "nothing off water");
         helper.assertValueEqual(VisDiscount.worn(player), 0, "nothing off in general");
         helper.succeed();

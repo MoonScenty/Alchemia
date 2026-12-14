@@ -2,6 +2,7 @@ package me.moonscenty.alchemia.wand;
 
 import java.util.function.Predicate;
 
+import me.moonscenty.alchemia.aspect.AspectList;
 import me.moonscenty.alchemia.item.FocusItem;
 import me.moonscenty.alchemia.item.VisHolder;
 import me.moonscenty.alchemia.item.WandItem;
@@ -70,7 +71,7 @@ public final class Casting {
         }
 
         VisHolder holder = VisHolder.of(wand);
-        if (holder != null) {
+        if (holder != null && !focus.paysItself()) {
             holder.take(wand, focus.cost(), caster, VisHolder.Spending.WORKING);
         }
         waitAfter(caster, wand, focus);
@@ -110,6 +111,16 @@ public final class Casting {
 
     private static boolean catchable(Entity entity) {
         return !entity.isSpectator() && entity.isAlive() && entity.isPickable();
+    }
+
+    // for spells that pay as they go; false when the wand cannot afford it
+    public static boolean pay(Player caster, ItemStack wand, AspectList cost) {
+        VisHolder holder = VisHolder.of(wand);
+        if (holder == null || !holder.holds(wand, cost, caster, VisHolder.Spending.WORKING)) {
+            return false;
+        }
+        holder.take(wand, cost, caster, VisHolder.Spending.WORKING);
+        return true;
     }
 
     public static ServerLevel served(Level level) {

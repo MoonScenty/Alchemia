@@ -251,9 +251,9 @@ public class InfusionMatrixBlockEntity extends SyncedBlockEntity {
         }
     }
 
-    // original: forming takes the infusion research and 75 of each primal from the wand
+    // original WandManager.createInfusionAltar: 25 of each primal
     public static AspectList formingCost() {
-        return AspectList.eachPrimal(75);
+        return AspectList.eachPrimal(25);
     }
 
     public Woken wake(Player player, ItemStack wand) {

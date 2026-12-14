@@ -41,8 +41,8 @@ public class ThaumatoriumBlock extends BaseEntityBlock {
     public static final MapCodec<ThaumatoriumBlock> CODEC = simpleCodec(ThaumatoriumBlock::new);
     public static final DirectionProperty FACING = BlockStateProperties.HORIZONTAL_FACING;
     public static final BooleanProperty TOP = BooleanProperty.create("top");
-    public static final java.util.function.Supplier<AspectList> COSTS = () -> AspectList.of(ModAspects.FIRE, 50)
-            .add(ModAspects.ORDER, 100).add(ModAspects.WATER, 100);
+    public static final java.util.function.Supplier<AspectList> COSTS = () -> AspectList.of(ModAspects.FIRE, 15)
+            .add(ModAspects.ORDER, 30).add(ModAspects.WATER, 30);
 
     public ThaumatoriumBlock(Properties properties) {
         super(properties);

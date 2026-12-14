@@ -284,7 +284,7 @@ public class ModItems {
         primals.put("order", () -> ModAspects.ORDER);
         primals.put("entropy", () -> ModAspects.ENTROPY);
         primals.forEach((name, primal) -> made.put(name, ITEMS.register("apprentice_ring_" + name,
-                () -> new me.moonscenty.alchemia.item.bauble.ApprenticeRingItem(new Item.Properties().rarity(Rarity.UNCOMMON), primal))));
+                () -> new me.moonscenty.alchemia.item.bauble.ApprenticeRingItem(new Item.Properties(), primal))));
         // unmodifiableMap, not Map.copyOf: copyOf's iteration order varies per run and shuffles datagen output
         return Collections.unmodifiableMap(made);
     }
@@ -356,37 +356,36 @@ public class ModItems {
         for (String stuff : stuffs) {
             rods.put(stuff + "_staff", ITEMS.registerSimpleItem("wand_rod_" + stuff + "_staff"));
         }
-        rods.put("primal_staff", ITEMS.registerSimpleItem("wand_rod_primal_staff",
-                new Item.Properties().rarity(Rarity.UNCOMMON)));
+        rods.put("primal_staff", ITEMS.registerSimpleItem("wand_rod_primal_staff"));
         return rods;
     }
 
     // suppliers: aspect holders are not registered yet when this class loads
+    // costs are the original's, in hundredths of vis
     private static Map<String, DeferredItem<FocusItem>> registerFoci() {
         Map<String, Supplier<Focus>> kinds = new java.util.LinkedHashMap<>();
-        kinds.put("fire", () -> Focus.of(0xE55104, AspectList.of(ModAspects.FIRE, 2))
+        kinds.put("fire", () -> Focus.of(0xE55104, AspectList.of(ModAspects.FIRE, 10))
                 .heldDown().casts(Thrown::fire));
-        kinds.put("frost", () -> Focus.of(0x4F69CC, AspectList.of(ModAspects.WATER, 2)
-                .add(ModAspects.FIRE, 1).add(ModAspects.ENTROPY, 2))
+        kinds.put("frost", () -> Focus.of(0x4F69CC, AspectList.of(ModAspects.WATER, 5)
+                .add(ModAspects.FIRE, 2).add(ModAspects.ENTROPY, 2))
                 .cooldown(200).casts(Thrown::frost));
-        kinds.put("shock", () -> Focus.of(0x9FB3BF, AspectList.of(ModAspects.AIR, 8))
+        kinds.put("shock", () -> Focus.of(0x9FB3BF, AspectList.of(ModAspects.AIR, 25))
                 .cooldown(250).casts(Shock::cast));
-        kinds.put("excavation", () -> Focus.of(0x064006, AspectList.of(ModAspects.EARTH, 1))
-                .heldDown().reaching(10.0, true).casts(Excavation::cast));
-        kinds.put("hellbat", () -> Focus.of(0xDC3602, AspectList.of(ModAspects.FIRE, 10)
-                .add(ModAspects.ENTROPY, 5).add(ModAspects.AIR, 5)).cooldown(1000).casts(Hellbat::cast));
-        kinds.put("pech", () -> Focus.of(0x229944, AspectList.of(ModAspects.EARTH, 2)
-                .add(ModAspects.ENTROPY, 2).add(ModAspects.WATER, 2))
+        kinds.put("excavation", () -> Focus.of(0x064006, AspectList.of(ModAspects.EARTH, 15))
+                .heldDown().reaching(10.0, true).paidBySpell().casts(Excavation::cast));
+        kinds.put("hellbat", () -> Focus.of(0xDC3602, AspectList.of(ModAspects.FIRE, 200)
+                .add(ModAspects.ENTROPY, 100).add(ModAspects.AIR, 100)).cooldown(1000).casts(Hellbat::cast));
+        kinds.put("pech", () -> Focus.of(0x229944, AspectList.of(ModAspects.EARTH, 10)
+                .add(ModAspects.ENTROPY, 10).add(ModAspects.WATER, 10))
                 .cooldown(250).casts(Thrown::pech));
-        kinds.put("hole", () -> Focus.of(0x091429, AspectList.of(ModAspects.ENTROPY, 25)
-                .add(ModAspects.AIR, 25).add(ModAspects.EARTH, 25)).reaching(Casting.HAND, true).casts(Hole::cast));
+        kinds.put("hole", () -> Focus.of(0x091429, AspectList.of(ModAspects.ENTROPY, 10)
+                .add(ModAspects.AIR, 10)).reaching(Casting.HAND, true).paidBySpell().casts(Hole::cast));
         kinds.put("primal", () -> Focus.of(0xA5A1C1, primalCost())
                 .cooldown(500).casts(Thrown::primal));
-        kinds.put("trade", () -> Focus.of(0x857B93, AspectList.of(ModAspects.ENTROPY, 1)
-                .add(ModAspects.EARTH, 1).add(ModAspects.ORDER, 1)).reaching(Casting.HAND, true).casts(Swapping::trade));
-        // original cost is a quarter vis of earth and order and a tenth of water; ours counts whole vis
-        kinds.put("warding", () -> Focus.of(0xFFE7CF, AspectList.of(ModAspects.EARTH, 1)
-                .add(ModAspects.ORDER, 1).add(ModAspects.WATER, 1)).reaching(Casting.HAND, true)
+        kinds.put("trade", () -> Focus.of(0x857B93, AspectList.of(ModAspects.ENTROPY, 5)
+                .add(ModAspects.EARTH, 5).add(ModAspects.ORDER, 5)).reaching(Casting.HAND, true).casts(Swapping::trade));
+        kinds.put("warding", () -> Focus.of(0xFFE7CF, AspectList.of(ModAspects.EARTH, 25)
+                .add(ModAspects.ORDER, 25).add(ModAspects.WATER, 10)).reaching(Casting.HAND, true)
                 .casts(me.moonscenty.alchemia.wand.spell.Wards::cast));
 
         Map<String, DeferredItem<FocusItem>> made = new java.util.LinkedHashMap<>();
@@ -397,7 +396,7 @@ public class ModItems {
 
     // the original's random surcharge is added in FocusItem.primalCost
     private static AspectList primalCost() {
-        return AspectList.eachPrimal(10);
+        return AspectList.eachPrimal(50);
     }
 
     private static Map<String, DeferredItem<me.moonscenty.alchemia.item.MeatChunkItem>> registerMeatChunks() {

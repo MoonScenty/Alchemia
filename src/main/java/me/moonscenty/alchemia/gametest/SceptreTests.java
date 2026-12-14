@@ -45,8 +45,8 @@ public class SceptreTests {
         helper.assertTrue(WandItem.isSceptre(made), "what comes out should be a sceptre");
         helper.assertValueEqual(((TranslatableContents) made.getHoverName().getContents()).getKey(),
                 "item.alchemia.sceptre.named", "and called one");
-        helper.assertValueEqual(WandItem.capacity(made), 375, "holding half as much again as a greatwood wand");
-        helper.assertValueEqual(recipe.cost(grid).get(ModAspects.FIRE), 3 * 3 * 10, "at ninety of every primal");
+        helper.assertValueEqual(WandItem.capacity(made), 75, "holding half as much again as a greatwood wand");
+        helper.assertValueEqual(recipe.cost(grid).get(ModAspects.FIRE), 13, "at half again a wand's nine");
 
         CraftingInput staff = bench(gold, new ItemStack(ModItems.WAND_RODS.get("greatwood_staff").get()));
         helper.assertFalse(recipe.matches(staff, helper.getLevel()), "a staff core takes no crossbar");
@@ -65,7 +65,7 @@ public class SceptreTests {
         AspectList price = AspectList.of(ModAspects.ORDER, 10);
         ItemStack sceptre = WandItem.brimming(WandItem.sceptre(ModWandParts.GREATWOOD, ModWandParts.GOLD));
         item.take(sceptre, price, bearer, VisHolder.Spending.CRAFTING);
-        helper.assertValueEqual(375 - item.held(sceptre, ModAspects.ORDER), 9, "nine at the bench, not ten");
+        helper.assertValueEqual(75 - item.held(sceptre, ModAspects.ORDER), 9, "nine at the bench, not ten");
         helper.succeed();
     }
 

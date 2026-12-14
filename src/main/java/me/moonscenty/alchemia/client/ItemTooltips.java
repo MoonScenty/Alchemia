@@ -22,6 +22,7 @@ import net.neoforged.neoforge.event.entity.player.ItemTooltipEvent;
 @EventBusSubscriber(modid = Alchemia.MODID, value = Dist.CLIENT)
 public final class ItemTooltips {
     private static final java.text.DecimalFormat TENTHS = new java.text.DecimalFormat("#######.#");
+    private static final java.text.DecimalFormat HUNDREDTHS = new java.text.DecimalFormat("#####.##");
     private static final int CHARM_LINES = 5;
 
     private ItemTooltips() {
@@ -115,7 +116,7 @@ public final class ItemTooltips {
                 if (focus != null && focus.cost().get(primal) > 0) {
                     line = Component.empty().append(line).append(Component.translatable(focus.perTick()
                                     ? "item.alchemia.wand.focus_cost_tick" : "item.alchemia.wand.focus_cost",
-                            TENTHS.format(focus.cost().get(primal) * rate)));
+                            HUNDREDTHS.format(focus.cost().get(primal) * rate / WandItem.FINE)));
                 }
                 lines.add(Component.empty().append(line).withStyle(ChatFormatting.GRAY));
             }

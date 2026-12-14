@@ -46,7 +46,7 @@ TC4(1.7.10-4.2.3.5) 원본 코드와 우리 코드를 일곱 갈래로 나눠 �
 갈래를 가로질러 함께 고치는 것이 나은 것끼리 묶었다. 자세한 내용은 아래 갈래별 목록에 있다.
 
 1. ~~**보이지 않거나 깨진 것**~~ (2026-12-14 끝, 남은 부분은 각 항목에 적음): Essentia Tube 모델(`tube.obj`가 TC4 jar에 없음), Jar 유리 몸체가 그려지지 않음, 포커스 발사체 다섯이 보이지 않음, Fibrous Taint 모델 없음, Mound가 생성되지 않음, 보스 알림 lang 키 없음, 데이터 맵에 값이 있으면 레시피 유도를 하지 않아 Sandstone 등에 상이 없음.
-2. **비스 값 체계**: 막대 용량과 자연 충전, 포커스 비용(센티비스), 완드 조립값(마개 × 막대)과 셉터 ×1.5, 지팡이 할인 −0.1, Apprentice's Ring 1%, 구조물 깨우는 값(주입 제단 25, Thaumatorium, Oculus), Infernal Furnace 비스 소모, 뒤틀림 감소의 장비 규칙.
+~~2. **비스 값 체계**: 막대 용량과 자연 충전, 포커스 비용(센티비스), 완드 조립값(마개 × 막대)과 셉터 ×1.5, 지팡이 할인 −0.1, Apprentice's Ring 1%, 구조물 깨우는 값(주입 제단 25, Thaumatorium, Oculus), Infernal Furnace 비스 소모, 뒤틀림 감소의 장비 규칙.~~ (2026-12-14 끝)
 3. **몹 값**: 보스·교단 체력과 드롭, Champion, Taint 계열 수치, Wisp·Pech 동작.
 4. **오염 체계**: Taint Spore·Spore Swarmer, Tainted Crawler·Thaumic Slime의 TC4 구현, Crusted Taint·Tainted Soil 값, Fibrous Taint의 TC4 형태(Tainted Grass·Plant·Spore Stalk), Tainted Land 자연 생성.
 5. **월드 구조물과 블록**: Obsidian Tile·Totem·Charged Totem, Eldritch Ring 바닥, Hilltop Stones, Totem 생성, Mana Pod·Mana Bean, 마을 Wizard Tower·Banker Home과 두 주민.
@@ -320,9 +320,9 @@ Advanced Alchemical Furnace(+nozzle), Alchemical Centrifuge, Essentia Reservoir,
 
 #### 기계·잡다
 
-**Infernal Furnace**(TileArcaneFurnace) — 동작 다름
-- TC4는 굽는 동안 매 틱 speedyTime을 1씩 줄이고, 0이 되면 Ignis 5센티비스를 다시 끈다(TileArcaneFurnace.java:126-131). 5센티비스로 5틱 동안 빨라진다.
-- 우리는 한 번 구울 때마다 1씩 줄인다(InfernalFurnaceBlockEntity.java:80-92). 그래서 5센티비스로 다섯 번을 빠르게 굽고, 비스가 수십 배 적게 든다.
+~~**Infernal Furnace**(TileArcaneFurnace) — 동작 다름~~ 고침(2026-12-14).
+- ~~TC4는 굽는 동안 매 틱 speedyTime을 1씩 줄이고, 0이 되면 Ignis 5센티비스를 다시 끈다(TileArcaneFurnace.java:126-131). 5센티비스로 5틱 동안 빨라진다.~~
+- ~~우리는 한 번 구울 때마다 1씩 줄인다(InfernalFurnaceBlockEntity.java:80-92). 그래서 5센티비스로 다섯 번을 빠르게 굽고, 비스가 수십 배 적게 든다.~~ 고침(2026-12-14): 굽는 틱마다 줄이고 0이면 다시 끈다.
 - 크기 중간 — 문서 기록 없음(1478의 "한 점이 한 번 빠르게"는 우리 식을 적은 것이다).
 
 **Infernal Furnace Nozzle**(TileArcaneFurnaceNozzle, blockArcaneFurnace 2·4·5·6·8) — 없음
@@ -400,8 +400,8 @@ Advanced Alchemical Furnace(+nozzle), Alchemical Centrifuge, Essentia Reservoir,
 #### 엘드리치
 
 **Eldritch Altar**(TileEldritchAltar, blockEldritch 0) — 동작 다름
-- TC4는 제단 바로 위의 노드가 DARK(Sinister)일 때만 Oculus가 열린다(WandManager.java:528-536). 값은 원초마다 100 비스다(`consumeAllVisCrafting` ×100, :538-547).
-- 우리는 위 노드를 보지 않고 무엇이 있든 차원문으로 바꾼다(Oculus.java:24-38). 값은 원초마다 500 비스다(Oculus.java:18, 29).
+- ~~TC4는 제단 바로 위의 노드가 DARK(Sinister)일 때만 Oculus가 열린다(WandManager.java:528-536). 값은 원초마다 100 비스다(`consumeAllVisCrafting` ×100, :538-547).~~
+- ~~우리는 위 노드를 보지 않고 무엇이 있든 차원문으로 바꾼다(Oculus.java:24-38). 값은 원초마다 500 비스다(Oculus.java:18, 29).~~ 고침(2026-12-14): 위 노드가 Sinister가 아니면 열리지 않고, 값은 100이다.
 - 눈 끼우기·소환(80틱 뒤 40틱마다, 사제 넷→기사, 수호자)·NBT는 TC4 그대로다(EldritchAltarBlockEntity.java:68-153). 미로를 동기로 만드는 것(`ensureMaze`)은 1.21 적응이다.
 - 크기 중간 — 문서 기록 없음(935는 500을 원본 값처럼 적었다. TC5 `WandTriggers.createOculus` 값이다).
 
@@ -442,25 +442,26 @@ Alumentum, Thaumium Ingot, Quicksilver, Magic Tallow, Amber, Enchanted Fabric, V
 
 #### 완드·지팡이·셉터
 
-**Wand / Staff (막대 용량)** (`ItemWandCasting`, `WandRod`) — 동작 다름 — TC4 용량은 나무 25, Greatwood 50, 원소 막대 75, Silverwood 100 비스이다. 지팡이는 125·175·250, Primal은 250이다(`common/config/ConfigItems.java:291-309`, `getMaxVis` = 용량×100 센티비스, `ItemWandCasting.java:82`). 우리는 나무 100, Greatwood 250, 원소 375, Silverwood 500이고, 지팡이는 375·500·750, Primal 750이다(`registry/ModWandParts.java:23-59`). 막대마다 3~5배 크다. — 크기 큼 — 문서 기록 없음.
+~~**Wand / Staff (막대 용량)** (`ItemWandCasting`, `WandRod`) — 동작 다름 — TC4 용량은 나무 25, Greatwood 50, 원소 막대 75, Silverwood 100 비스이다. 지팡이는 125·175·250, Primal은 250이다(`common/config/ConfigItems.java:291-309`, `getMaxVis` = 용량×100 센티비스, `ItemWandCasting.java:82`). 우리는 나무 100, Greatwood 250, 원소 375, Silverwood 500이고, 지팡이는 375·500·750, Primal 750이다(`registry/ModWandParts.java:23-59`). 막대마다 3~5배 크다. — 크기 큼 — 문서 기록 없음.~~ 고침(2026-12-14).
 
-**원소 막대·Primal Staff 자연 충전** (`WandRodPrimalOnUpdate`) — 동작 다름 — TC4 원소 막대는 200틱마다 1비스를 채우고, 그 상이 최대의 1/10 아래일 때만 채운다. Primal Staff는 50틱마다 1/10 아래인 상 하나를 채운다(`common/items/wands/WandRodPrimalOnUpdate.java:25,30`). 우리는 모든 원소 막대와 Primal이 5틱마다 1비스씩, 최대의 50%까지 채운다(`item/WandItem.java:47,53,240`). 원소 막대는 40배, Primal은 10배 빠르고, 차는 한도도 5배 높다. — 크기 중간 — 문서 기록 없음("막대의 느린 충전은 남음"만 있음).
+~~**원소 막대·Primal Staff 자연 충전** (`WandRodPrimalOnUpdate`) — 동작 다름 — TC4 원소 막대는 200틱마다 1비스를 채우고, 그 상이 최대의 1/10 아래일 때만 채운다. Primal Staff는 50틱마다 1/10 아래인 상 하나를 채운다(`common/items/wands/WandRodPrimalOnUpdate.java:25,30`). 우리는 모든 원소 막대와 Primal이 5틱마다 1비스씩, 최대의 50%까지 채운다(`item/WandItem.java:47,53,240`). 원소 막대는 40배, Primal은 10배 빠르고, 차는 한도도 5배 높다. — 크기 중간 — 문서 기록 없음("막대의 느린 충전은 남음"만 있음).~~ 고침(2026-12-14).
 
-**Staff 비스 할인** (`ItemWandCasting.getConsumptionModifier`) — TC4에 없음(우리만 있음) — TC4는 셉터에만 −0.1이 있고 지팡이 할인은 없다(`ItemWandCasting.java:254-274`). 우리는 포커스를 쓸 때 지팡이에 −0.1을 더 빼 준다(`item/WandItem.java:154`). TC5에서 남은 것으로 보인다. — 크기 작음 — 문서 기록 없음.
+~~**Staff 비스 할인** (`ItemWandCasting.getConsumptionModifier`) — TC4에 없음(우리만 있음) — TC4는 셉터에만 −0.1이 있고 지팡이 할인은 없다(`ItemWandCasting.java:254-274`). 우리는 포커스를 쓸 때 지팡이에 −0.1을 더 빼 준다(`item/WandItem.java:154`). TC5에서 남은 것으로 보인다. — 크기 작음 — 문서 기록 없음.~~ 고침(2026-12-14).
 
-**Arcane Workbench 완드 조립 값** (`ArcaneWandRecipe`) — 동작 다름 — TC4는 원시 상마다 마개 값×막대 값을 받는다(예: Gold+Greatwood 9, Thaumium+Silverwood 54, Void+Primal 288; `common/lib/crafting/ArcaneWandRecipe.java:55,98`). 첫 완드는 일반 작업대에서 만든다(`ConfigRecipes.java:3857` WandBasic). 우리 `ArcaneWandRecipe`는 `cost()`가 EMPTY이고 `cost(input)`을 덮어쓰지 않아 공짜다(`crafting/ArcaneWandRecipe.java:58-60`, 주석에 "free on purpose"). — 크기 큼 — 문서 기록 없음.
+~~**Arcane Workbench 완드 조립 값** (`ArcaneWandRecipe`) — 동작 다름 — TC4는 원시 상마다 마개 값×막대 값을 받는다(예: Gold+Greatwood 9, Thaumium+Silverwood 54, Void+Primal 288; `common/lib/crafting/ArcaneWandRecipe.java:55,98`). 첫 완드는 일반 작업대에서 만든다(`ConfigRecipes.java:3857` WandBasic). 우리 `ArcaneWandRecipe`는 `cost()`가 EMPTY이고 `cost(input)`을 덮어쓰지 않아 공짜다(`crafting/ArcaneWandRecipe.java:58-60`, 주석에 "free on purpose"). — 크기 큼 — 문서 기록 없음.~~ 고침(2026-12-14).
+- 남은 것: TC4는 완드·셉터를 조립할 때 그 마개와 막대의 연구도 마쳤는지 본다(`ArcaneWandRecipe.java:137,144`, `ArcaneSceptreRecipe.java:164,171`). 우리는 레시피 하나의 연구만 본다 — 크기 중간.
 
-**Sceptre 조립 값** (`ArcaneSceptreRecipe`) — 동작 다름 — TC4는 마개×막대×1.5이다(`common/lib/crafting/ArcaneSceptreRecipe.java:63`). 우리는 ×10이다(`crafting/ArcaneSceptreRecipe.java:33,53`). 용량 1.5배와 −10%는 같다. — 크기 중간 — 문서 기록 없음.
+~~**Sceptre 조립 값** (`ArcaneSceptreRecipe`) — 동작 다름 — TC4는 마개×막대×1.5이다(`common/lib/crafting/ArcaneSceptreRecipe.java:63`). 우리는 ×10이다(`crafting/ArcaneSceptreRecipe.java:33,53`). 용량 1.5배와 −10%는 같다. — 크기 중간 — 문서 기록 없음.~~ 고침(2026-12-14).
 
 **Wand 툴팁** — 동작 다름 — TC4는 금색 "Capacity: N" 줄을 둔다. 그 아래에 상별 양을 `a | b | …`로 잇고 평균 소모율(%)을 붙이며, Shift를 누르면 상마다 소모율과 포커스 1회 값을 보인다. 포커스 이름은 굵은 초록이다(`ItemWandCasting.java:134-205`). 우리는 "상 have/room" 줄과 마개 할인 줄만 보이고 Shift 정보가 없다(`item/WandItem.java` `appendHoverText`). — 크기 작음 — 문서 기록 없음.
 
-**Primal Staff Core** (`itemWandRod` 메타 100, `STAFF_ROD_PRIMAL`) — 동작 다름 — TC4의 만드는 값은 32이고 희귀도는 일반이다(`ConfigItems.java:309`). 우리는 만드는 값이 28이고(`registry/ModWandParts.java:59-60`) 아이템 희귀도가 UNCOMMON이다(`registry/ModItems.java:359`). 만드는 값은 완드 상 값(`aspect/AspectBonuses.java:126`)과 셉터 값에 들어간다. — 크기 작음 — 문서 기록 없음(문서 1509줄은 "원초 32"로 적어 코드와 어긋남).
+~~**Primal Staff Core** (`itemWandRod` 메타 100, `STAFF_ROD_PRIMAL`) — 동작 다름 — TC4의 만드는 값은 32이고 희귀도는 일반이다(`ConfigItems.java:309`). 우리는 만드는 값이 28이고(`registry/ModWandParts.java:59-60`) 아이템 희귀도가 UNCOMMON이다(`registry/ModItems.java:359`). 만드는 값은 완드 상 값(`aspect/AspectBonuses.java:126`)과 셉터 값에 들어간다. — 크기 작음 — 문서 기록 없음(문서 1509줄은 "원초 32"로 적어 코드와 어긋남).~~ 고침(2026-12-14).
 
 **Silver Wand Cap / Silver Cap (inert)** (`itemWandCap` 메타 4·5, `WAND_CAP_SILVER` 1.0·원소 4종 0.95·만드는 값 4) — 없음 — TC4 `ConfigItems.java:320`에 있다. 우리에게는 마개·아이템·연구 `cap_silver`가 없다. — 크기 작음 — 문서 기록 있음(1430·1463줄).
 
 #### 포커스
 
-**포커스 비스 값 전부** (`ItemFocusFire/Frost/Shock/Excavation/Hellbat/Pech/PortableHole/Primal/Trade/Warding`) — 동작 다름 — TC4 값은 센티비스이다. Fire 0.1, Frost 0.05/0.02/0.02, Shock 0.25, Excavation 0.15(부순 블록마다), Hellbat 2/1/1, Pech 0.1×3, Portable Hole 엔트로피·공기 0.1(흙 없음), Primal 상마다 0.5~2.5, Trade 0.05×3, Warding 0.25/0.25/0.1이다(각 `foci/ItemFocus*.java` `cost` 필드). 우리는 정수 비스로 Fire 2, Frost 2/1/2, Shock 8, Excavation 1, Hellbat 10/5/5, Pech 2×3, Hole 엔트로피·공기·흙 25씩, Primal 10~18, Trade 1×3, Warding 1×3이다(`registry/ModItems.java:367-391`, `item/FocusItem.java` `primalCost`). 업그레이드 변종 값도 같은 비율로 크다(`wand/FocusUpgrades.java` fire/frost/shock/hellbat). 대개 10~200배 비싸고, Hole은 TC4에 없는 흙 값이 붙는다. 쿨다운과 업그레이드 표는 TC4와 같다. — 크기 큼 — 문서 기록 있음(Warding만, 1529줄). 나머지는 없음.
+~~**포커스 비스 값 전부** (`ItemFocusFire/Frost/Shock/Excavation/Hellbat/Pech/PortableHole/Primal/Trade/Warding`) — 동작 다름 — TC4 값은 센티비스이다. Fire 0.1, Frost 0.05/0.02/0.02, Shock 0.25, Excavation 0.15(부순 블록마다), Hellbat 2/1/1, Pech 0.1×3, Portable Hole 엔트로피·공기 0.1(흙 없음), Primal 상마다 0.5~2.5, Trade 0.05×3, Warding 0.25/0.25/0.1이다(각 `foci/ItemFocus*.java` `cost` 필드). 우리는 정수 비스로 Fire 2, Frost 2/1/2, Shock 8, Excavation 1, Hellbat 10/5/5, Pech 2×3, Hole 엔트로피·공기·흙 25씩, Primal 10~18, Trade 1×3, Warding 1×3이다(`registry/ModItems.java:367-391`, `item/FocusItem.java` `primalCost`). 업그레이드 변종 값도 같은 비율로 크다(`wand/FocusUpgrades.java` fire/frost/shock/hellbat). 대개 10~200배 비싸고, Hole은 TC4에 없는 흙 값이 붙는다. 쿨다운과 업그레이드 표는 TC4와 같다. — 크기 큼 — 문서 기록 있음(Warding만, 1529줄). 나머지는 없음.~~ 고침(2026-12-14).
 
 **Wand Focus: Excavation의 Enlarge 추가 값** — TC4에 없음(우리만 있음) — TC4 `getVisCost`에는 Enlarge가 없다. 대신 Enlarge 단계만큼 이웃 블록을 더 부수며, 부술 때마다 기본값을 다시 받는다(`ItemFocusExcavation.java:70-98,196-204`). 우리는 기본값에 Enlarge 단계만큼 흙을 얹는다(`wand/FocusUpgrades.java:259`). — 크기 작음 — 문서 기록 없음.
 
@@ -526,7 +527,7 @@ Alumentum, Thaumium Ingot, Quicksilver, Magic Tallow, Amber, Enchanted Fabric, V
 
 **Void Robe 셋** (`ItemVoidRobeArmor`) — 동작 다름 — TC4 희귀도는 EPIC이다(`ItemVoidRobeArmor.java:66-67`). 우리 `RobeItem`은 모든 로브를 UNCOMMON으로 묶는다(`item/RobeItem.java:23`). 할인 5%, 뒤틀림 2, 자가 수리, 마법 피해 /35, 투구의 꿰뚫어 보기는 같다. — 크기 작음 — 문서 기록 없음.
 
-**Apprentice's Ring 여섯** (`ItemBaubleBlanks` 3~8) — TC5 대체물 — TC4는 그 원시에 1% 할인이고 희귀도는 일반이다(`ItemBaubleBlanks.java` `getVisDiscount` = 1, 툴팁 "…: 1%"). 우리는 5%이고 UNCOMMON이다(`item/bauble/ApprenticeRingItem.java:13`, `registry/ModItems.java` `registerApprenticeRings`). — 크기 중간 — 문서 기록 있음(986줄에 "5% 할인"이 TC5 값으로 적혀 있음).
+~~**Apprentice's Ring 여섯** (`ItemBaubleBlanks` 3~8) — TC5 대체물 — TC4는 그 원시에 1% 할인이고 희귀도는 일반이다(`ItemBaubleBlanks.java` `getVisDiscount` = 1, 툴팁 "…: 1%"). 우리는 5%이고 UNCOMMON이다(`item/bauble/ApprenticeRingItem.java:13`, `registry/ModItems.java` `registerApprenticeRings`). — 크기 중간 — 문서 기록 있음(986줄에 "5% 할인"이 TC5 값으로 적혀 있음).~~ 고침(2026-12-14).
 
 **Runic Shielding(룬 보호막 전체)** (`EventHandlerRunic`) — 동작 다름 — TC4는 제 충전 수치(`runicCharge`)를 따로 두고 HUD 막대로 보인다(`PacketRunicCharge`, `EventHandlerRunic.java:208-266`). 우리는 바닐라 흡수 체력(노란 하트)으로 구현했다(`item/bauble/RunicShield.java:99`). 값, 쿨다운 400/400/1200틱, 공기·흙 각 0.5는 같다. — 크기 중간 — 문서 기록 있음(987·995줄).
 
@@ -542,7 +543,7 @@ Alumentum, Thaumium Ingot, Quicksilver, Magic Tallow, Amber, Enchanted Fabric, V
 
 **Raw Cinnabar** — 1.21 적응 — TC4에 없다(`registry/ModItems.java` RAW_CINNABAR). — 크기 작음 — 문서 기록 있음(1432줄).
 
-그 밖에 ModItems에 TC5에서만 오는 아이템은 남아 있지 않다. TC5 흔적은 위의 값들(지팡이 할인, 막대 용량, Apprentice 5%, Excavation 추가 값)에만 남아 있다.
+그 밖에 ModItems에 TC5에서만 오는 아이템은 남아 있지 않다. TC5 흔적은 위의 값들(지팡이 할인, 막대 용량, Apprentice 5%, Excavation 추가 값)에만 남아 있다. (이 값들은 2026-12-14에 모두 TC4대로 고쳤다.)
 
 ### 참고 (확인 못 함)
 
@@ -859,8 +860,8 @@ Cinnabar ore(청크당 18, Y 0~50, 한 블록씩, 맨 돌), Amber ore(청크당 
 #### 마법학 (THAUMATURGY)
 
 - **SCEPTRE 아이콘** — 값 다름 — TC4 아이콘은 `sceptre3`(타우미움 캡·은빛나무 셉터)다(CRs:466). 우리는 Primal Charm이다(MRsP 마법학 블록 SCEPTRE 줄). — 크기 작음 — 문서 기록 없음
-- **완드 조립 비스 값** — 값 다름 — TC4는 원초 상마다 cc×cr를 받는다(`ArcaneWandRecipe.java:97`). 우리는 0이다(`crafting/ArcaneWandRecipe.java` `cost()` = EMPTY). — 크기 중간 — 문서 기록 있음(PORTING_PLAN:1235)
-- **셉터 조립 비스 값** — 값 다름 — TC4는 원초 상마다 (cc×cr)×1.5다(`ArcaneSceptreRecipe.java:63,114`). 우리는 ×10이라(`crafting/ArcaneSceptreRecipe.java:33,53`) 약 6.7배 비싸다. — 크기 중간 — 문서 기록 있음(PORTING_PLAN:1238). 다만 문서는 TC5 값인 ×10을 "원본대로"라고 적었다.
+- ~~**완드 조립 비스 값** — 값 다름 — TC4는 원초 상마다 cc×cr를 받는다(`ArcaneWandRecipe.java:97`). 우리는 0이다(`crafting/ArcaneWandRecipe.java` `cost()` = EMPTY). — 크기 중간 — 문서 기록 있음(PORTING_PLAN:1235)~~ 고침(2026-12-14).
+- ~~**셉터 조립 비스 값** — 값 다름 — TC4는 원초 상마다 (cc×cr)×1.5다(`ArcaneSceptreRecipe.java:63,114`). 우리는 ×10이라(`crafting/ArcaneSceptreRecipe.java:33,53`) 약 6.7배 비싸다. — 크기 중간 — 문서 기록 있음(PORTING_PLAN:1238). 다만 문서는 TC5 값인 ×10을 "원본대로"라고 적었다.~~ 고침(2026-12-14).
 - **CAP_silver (Silver Wand Cap)** — 없음 — TC4는 은 주괴가 광석 사전에 있을 때만 넣는다. 1.21 바닐라에는 은이 없다. — 크기 작음 — 문서 기록 있음(PORTING_PLAN:1430, 1522)
 - **WandRodPrimalStaff 주입 고리 순서** — 값 다름(표시만) — 고리 재료 순서가 CRc:2785와 다르다(MRP:765). 재료와 상은 같다. — 크기 작음 — 문서 기록 없음
 
@@ -871,7 +872,7 @@ Cinnabar ore(청크당 18, Y 0~50, 한 블록씩, 맨 돌), Amber ore(청크당 
 - **INFUSION 페이지** — 페이지 다름 — TC4 순서는 T, R(행렬), R(받침대), T, C(제단), T, T, T다(CRs:929 근처). 우리는 T, C, R, R이다. — 크기 작음 — 문서 기록 없음
 - **InfusionMatrix 레시피** — TC5 대체물 — TC4는 S = Arcane Stone(cosmeticSolid 6), 가운데 Ender Pearl이다(CRc:1253). 우리는 S = arcane_stone_bricks, 가운데 Nitor다(MRP:699). — 크기 중간 — 문서 기록 없음
 - **ArcanePedestal 레시피** — TC5 대체물 — TC4는 `SSS / S / SSS`(가운데 줄은 가운데 한 칸), 모두 Arcane Stone, 결과 ×2다(CRc:1271). 우리는 반 블록·돌 모양에 결과 ×1이다(MRP:721). — 크기 중간 — 문서 기록 없음
-- **주입 제단 만드는 비용** — 값 다름 — TC4는 원초마다 25다(WM:135). 우리는 75다(`InfusionMatrixBlockEntity.java` `formingCost()` ~L255). — 크기 중간 — 문서 기록 없음
+- ~~**주입 제단 만드는 비용** — 값 다름 — TC4는 원초마다 25다(WM:135). 우리는 75다(`InfusionMatrixBlockEntity.java` `formingCost()` ~L255). — 크기 중간 — 문서 기록 없음~~ 고침(2026-12-14).
 - **주입 제단 배치** — 값 다름 — TC4 `fitInfusionAltar`는 모서리 기둥 두 층에 cosmeticSolid 6(Arcane Stone)과 7(Arcane Stone Bricks)을 따로 본다(WM:161–163). 우리는 두 층 모두 ARCANE_STONE이다(`InfusionMatrixBlockEntity.java:126`). — 크기 중간 — 문서 기록 없음
 - **PrimalCharm 레시피** — 값 다름 — TC4는 유형 `123 / ISI / 456`에 금 주괴 둘이다(CRc:775). 우리는 무형에 금 주괴 하나다(MRP:364). — 크기 중간 — 문서 기록 없음
 - **Levitator 레시피** — 값 다름 — TC4는 Greatwood Planks 전용이다(CRc:1159). 우리는 `#planks` 아무것이다(MRP:428). — 크기 작음 — 문서 기록 없음
@@ -884,7 +885,7 @@ Cinnabar ore(청크당 18, Y 0~50, 한 블록씩, 맨 돌), Amber ore(청크당 
 - **CRUCIBLE 페이지** — 페이지 다름 — 마지막 장인 화로 페이지(균형 조각 → Salis Mundus)가 없다(CRs:1550 근처). — 크기 작음 — 문서 기록 없음
 - **JARLABEL 페이지** — 페이지 다름 — TC4에는 JarLabel 제작대 페이지, 상마다 라벨을 쓰는 페이지(JarLabel0..n), JarLabelNull 페이지가 있다(CRc:3836–3855). 우리 페이지는 Warded Jar 레시피 하나뿐이다(MRsP:369). 레시피 자체는 `jar_label` 특수 레시피로 있다. — 크기 작음 — 문서 기록 없음
 - **AlchemicalConstruct 레시피** — TC5 대체물 — TC4는 `VTF / TWT / FTV`(밸브·관·필터·Greatwood Planks)다(CRc:2240). 우리는 `IVI / TWT / IVI`에 철 주괴를 쓴다(MRP:585). — 크기 중간 — 문서 기록 없음
-- **Thaumatorium 만드는 비용** — 값 다름 — TC4는 Ignis 15·Ordo 30·Aqua 30이다(WM:280). 우리는 50·100·100이다(`block/ThaumatoriumBlock.java` COSTS). — 크기 중간 — 문서 기록 없음
+- ~~**Thaumatorium 만드는 비용** — 값 다름 — TC4는 Ignis 15·Ordo 30·Aqua 30이다(WM:280). 우리는 50·100·100이다(`block/ThaumatoriumBlock.java` COSTS). — 크기 중간 — 문서 기록 없음~~ 고침(2026-12-14).
 - **SaneSoap 촉매** — 값 다름 — TC4 촉매는 Tallow Block(cosmeticSolid 5)이다(CRc:742). 우리는 Block of Flesh다(MRP:1215). — 크기 작음 — 문서 기록 없음
 - **Tallow Block 레시피 둘** — 없음 — 수지 9 → 블록, 블록 → 수지 9가 없다(CRc:3904, 3907). 블록 자체가 레지스트리에 없다. — 크기 작음 — 문서 기록 없음
 - **Infernal Furnace 구리 보너스** — 없음 — TC4는 oreCopper와 구리 군집에 구리 조각을 보너스로 준다(CRc:4068, 4075). 우리 `bonus()`에는 구리 줄이 없다(`InfernalFurnaceBlockEntity.java:183`). — 크기 작음 — 문서 기록 없음
@@ -900,7 +901,7 @@ Cinnabar ore(청크당 18, Y 0~50, 한 블록씩, 맨 돌), Amber ore(청크당 
 #### 엘드리치 (ELDRITCH)
 
 - **ADVALCHEMYFURNACE 페이지** — 페이지 다름 — TC4는 T, R, T, C다(CRs:2923 근처). 우리는 T, C, R이다. — 크기 작음 — 문서 기록 없음
-- **Oculus(Outer Lands 열쇠 구조) 비용** — 값 다름 — TC4는 원초마다 100이다(WM:539). 우리는 500이다(`block/eldritch/Oculus.java` `EACH`). — 크기 중간 — 문서 기록 없음
+- ~~**Oculus(Outer Lands 열쇠 구조) 비용** — 값 다름 — TC4는 원초마다 100이다(WM:539). 우리는 500이다(`block/eldritch/Oculus.java` `EACH`). — 크기 중간 — 문서 기록 없음~~ 고침(2026-12-14).
 
 #### 제작대·장식 (분류 밖)
 
@@ -1084,7 +1085,7 @@ Cinnabar ore(청크당 18, Y 0~50, 한 블록씩, 맨 돌), Amber ore(청크당 
    - TC4: Unnatural Hunger는 자체 `color_convolve2`를 쓰고, Sun Scorned는 `bloomColor`와 `bloom2` 두 패스를 쓴다.
    - 우리: Unnatural Hunger는 vanilla `color_convolve`를 쓰고, Sun Scorned는 자체 패스 하나다(`assets/alchemia/shaders/post`).
    - 크기: 작음. 문서 기록: 없음.
-10. **Warp counter 감소에서 장비를 뺌** — 동작 다름
+10. ~~**Warp counter 감소에서 장비를 뺌** — 동작 다름~~ 고침(2026-12-14).
     - TC4 WarpEvents.java:48: 감소량은 `max(5, √counter·2)`이고 장비를 쓰지 않는다.
     - 우리 `player/WarpHandler.java:204-206`: `max(5, √counter·2 − gear·2)`이므로 장비가 있으면 사건이 더 자주 난다.
     - 크기: 중간. 문서 기록: 없음.
@@ -1108,7 +1109,7 @@ Cinnabar ore(청크당 18, Y 0~50, 한 블록씩, 맨 돌), Amber ore(청크당 
     - TC4: Thaumatorium도 crafting 이벤트를 발생시켜 sticky warp를 준다.
     - 우리: `ThaumatoriumBlockEntity`가 CraftWarp를 부르지 않는다.
     - 크기: 작음. 문서 기록: 없음.
-16. **Apprentice Ring 할인** — 값 다름
+16. ~~**Apprentice Ring 할인** — 값 다름~~ 고침(2026-12-14).
     - TC4 ItemBaubleBlanks: 1%.
     - 우리 `item/bauble/ApprenticeRingItem.java:13`: `OFF = 5`, 곧 5%.
     - 크기: 중간. 문서 기록: 없음.
