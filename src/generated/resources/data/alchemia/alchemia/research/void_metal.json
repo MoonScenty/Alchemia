@@ -13,6 +13,10 @@
       "recipe": "alchemia:void_ingot"
     },
     {
+      "type": "text",
+      "key": "research.alchemia.void_metal.page.2"
+    },
+    {
       "type": "recipe",
       "recipe": "alchemia:void_axe"
     },

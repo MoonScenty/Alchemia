@@ -13,6 +13,10 @@
       "recipe": "alchemia:arcane_door"
     },
     {
+      "type": "text",
+      "key": "research.alchemia.warded_arcana.page.2"
+    },
+    {
       "type": "recipe",
       "recipe": "alchemia:iron_arcane_key"
     },
@@ -21,8 +25,16 @@
       "recipe": "alchemia:gold_arcane_key"
     },
     {
+      "type": "text",
+      "key": "research.alchemia.warded_arcana.page.3"
+    },
+    {
       "type": "recipe",
       "recipe": "alchemia:arcane_pressure_plate"
+    },
+    {
+      "type": "text",
+      "key": "research.alchemia.warded_arcana.page.4"
     },
     {
       "type": "recipe",

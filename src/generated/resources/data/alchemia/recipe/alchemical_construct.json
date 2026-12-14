@@ -1,8 +1,8 @@
 {
   "type": "alchemia:arcane_shaped",
   "key": {
-    "I": {
-      "tag": "c:ingots/iron"
+    "F": {
+      "item": "alchemia:filter"
     },
     "T": {
       "item": "alchemia:tube"
@@ -15,9 +15,9 @@
     }
   },
   "pattern": [
-    "IVI",
+    "VTF",
     "TWT",
-    "IVI"
+    "FTV"
   ],
   "research": "alchemia:distil_essentia",
   "result": {

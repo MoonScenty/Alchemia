@@ -38,14 +38,24 @@ public interface ResearchPage {
         }
     }
 
-    record Recipe(ResourceLocation recipe, Optional<ResourceLocation> gate) implements ResearchPage {
+    // original: a page given several recipes shows them in turn, a second each
+    record Recipe(java.util.List<ResourceLocation> recipes, Optional<ResourceLocation> gate) implements ResearchPage {
+        private static final Codec<java.util.List<ResourceLocation>> ONE_OR_MORE = Codec
+                .either(ResourceLocation.CODEC, ResourceLocation.CODEC.listOf())
+                .xmap(either -> either.map(java.util.List::of, many -> many),
+                        list -> list.size() == 1 ? com.mojang.datafixers.util.Either.left(list.getFirst())
+                                : com.mojang.datafixers.util.Either.right(list));
         public static final MapCodec<Recipe> CODEC = RecordCodecBuilder.mapCodec(instance -> instance.group(
-                ResourceLocation.CODEC.fieldOf("recipe").forGetter(Recipe::recipe),
+                ONE_OR_MORE.fieldOf("recipe").forGetter(Recipe::recipes),
                 ResourceLocation.CODEC.optionalFieldOf("gate").forGetter(Recipe::gate))
                 .apply(instance, Recipe::new));
 
         public Recipe(ResourceLocation recipe) {
-            this(recipe, Optional.empty());
+            this(java.util.List.of(recipe), Optional.empty());
+        }
+
+        public ResourceLocation showing(long millis) {
+            return recipes.get((int) (millis / 1000L % recipes.size()));
         }
 
         @Override

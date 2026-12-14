@@ -66,7 +66,7 @@ public class InfusionTests {
         helper.setBlock(MATRIX, ModBlocks.INFUSION_MATRIX.get());
         for (int east = -1; east <= 1; east += 2) {
             for (int south = -1; south <= 1; south += 2) {
-                helper.setBlock(MATRIX.offset(east, -2, south), ModBlocks.ARCANE_STONE.get());
+                helper.setBlock(MATRIX.offset(east, -2, south), ModBlocks.ARCANE_STONE_BRICKS.block().get());
                 helper.setBlock(MATRIX.offset(east, -1, south), ModBlocks.ARCANE_STONE.get());
             }
         }
@@ -124,7 +124,7 @@ public class InfusionTests {
 
         run(helper, matrix, 2);
         helper.assertTrue(!matrix.awake(), "the altar went back to sleep");
-        helper.assertBlockPresent(ModBlocks.ARCANE_STONE.get(), MATRIX.offset(-1, -2, -1));
+        helper.assertBlockPresent(ModBlocks.ARCANE_STONE_BRICKS.block().get(), MATRIX.offset(-1, -2, -1));
         helper.assertBlockPresent(ModBlocks.ARCANE_STONE.get(), MATRIX.offset(-1, -1, -1));
         helper.succeed();
     }
@@ -178,7 +178,7 @@ public class InfusionTests {
         helper.assertTrue(!matrix.awake(), "the stones went back to sleep");
         helper.assertTrue(matrix.busy(), "but the working only halted, as in the original");
 
-        helper.setBlock(MATRIX.offset(-1, -2, 1), ModBlocks.ARCANE_STONE.get());
+        helper.setBlock(MATRIX.offset(-1, -2, 1), ModBlocks.ARCANE_STONE_BRICKS.block().get());
         helper.assertValueEqual(matrix.wake(player, wand()), InfusionMatrixBlockEntity.Woken.WOKEN,
                 "forming the altar again");
         helper.assertTrue(matrix.busy(), "picks the working up where it stopped");

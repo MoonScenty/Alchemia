@@ -16,6 +16,14 @@
     {
       "type": "recipe",
       "recipe": "alchemia:arcane_stone_bricks_from_arcane_stone"
+    },
+    {
+      "type": "recipe",
+      "recipe": "alchemia:arcane_stone_bricks_stairs"
+    },
+    {
+      "type": "recipe",
+      "recipe": "alchemia:arcane_stone_bricks_slab"
     }
   ],
   "round": true,

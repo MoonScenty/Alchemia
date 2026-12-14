@@ -162,7 +162,18 @@ public class ModBlockLootProvider extends BlockLootSubProvider {
         dropOther(ModBlocks.SILVERWOOD_KNOT.get(), ModBlocks.SILVERWOOD.log().get());
         dropSelf(ModBlocks.ARCANE_PEDESTAL.get());
         dropSelf(ModBlocks.INFUSION_MATRIX.get());
-        dropOther(ModBlocks.ARCANE_PILLAR.get(), ModBlocks.ARCANE_STONE.get());
+        // original BlockStoneDevice 3 and 4 gave back bricks and stone
+        add(ModBlocks.ARCANE_PILLAR.get(), block -> LootTable.lootTable()
+                .withPool(applyExplosionCondition(block, LootPool.lootPool().setRolls(ConstantValue.exactly(1))
+                        .add(LootItem.lootTableItem(ModBlocks.ARCANE_STONE.get())
+                                .when(LootItemBlockStatePropertyCondition.hasBlockStateProperties(block)
+                                        .setProperties(StatePropertiesPredicate.Builder.properties()
+                                                .hasProperty(me.moonscenty.alchemia.block.ArcanePillarBlock.TOP, true))))))
+                .withPool(applyExplosionCondition(block, LootPool.lootPool().setRolls(ConstantValue.exactly(1))
+                        .add(LootItem.lootTableItem(ModBlocks.ARCANE_STONE_BRICKS.block().get())
+                                .when(LootItemBlockStatePropertyCondition.hasBlockStateProperties(block)
+                                        .setProperties(StatePropertiesPredicate.Builder.properties()
+                                                .hasProperty(me.moonscenty.alchemia.block.ArcanePillarBlock.TOP, false)))))));
         for (var stone : java.util.List.of(ModBlocks.ANCIENT_ROCK, ModBlocks.ANCIENT_TILE, ModBlocks.GLYPHED_STONE,
                 ModBlocks.ANCIENT_STONE_NO_SPAWN,
                 ModBlocks.CRUSTED_STONE, ModBlocks.GLOWING_CRUSTED_STONE)) {
@@ -178,6 +189,7 @@ public class ModBlockLootProvider extends BlockLootSubProvider {
         add(ModBlocks.FLUX_GOO.get(), noDrop());
         add(ModBlocks.FLUX_GAS.get(), noDrop());
         dropSelf(ModBlocks.AMBER_BLOCK.get());
+        dropSelf(ModBlocks.TALLOW_BLOCK.get());
         dropSelf(ModBlocks.AMBER_BRICKS.get());
 
         ModBlocks.PLANTS.forEach(plant -> dropSelf(plant.get()));

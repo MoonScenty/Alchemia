@@ -13,6 +13,10 @@
       "key": "research.alchemia.runic_armor.page"
     },
     {
+      "type": "text",
+      "key": "research.alchemia.runic_armor.page.2"
+    },
+    {
       "type": "recipe",
       "recipe": "alchemia:runic_ring"
     },

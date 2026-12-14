@@ -1,11 +1,11 @@
 {
   "parent": "minecraft:recipes/root",
   "criteria": {
-    "has_input": {
+    "has_bricks": {
       "conditions": {
         "items": [
           {
-            "items": "alchemia:ancient_stone"
+            "items": "alchemia:amber_bricks"
           }
         ]
       },
@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "alchemia:ancient_stone_slab_from_ancient_stone_stonecutting"
+        "recipe": "alchemia:amber_from_bricks"
       },
       "trigger": "minecraft:recipe_unlocked"
     }
@@ -21,12 +21,12 @@
   "requirements": [
     [
       "has_the_recipe",
-      "has_input"
+      "has_bricks"
     ]
   ],
   "rewards": {
     "recipes": [
-      "alchemia:ancient_stone_slab_from_ancient_stone_stonecutting"
+      "alchemia:amber_from_bricks"
     ]
   }
 }

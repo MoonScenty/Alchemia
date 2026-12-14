@@ -8,6 +8,14 @@
       "key": "research.alchemia.adv_alchemy_furnace.page"
     },
     {
+      "type": "recipe",
+      "recipe": "alchemia:advanced_alchemical_construct"
+    },
+    {
+      "type": "text",
+      "key": "research.alchemia.adv_alchemy_furnace.page.2"
+    },
+    {
       "type": "construct",
       "blocks": [
         "alchemia:alembic",
@@ -37,10 +45,6 @@
       "deep": 3,
       "tall": 2,
       "wide": 3
-    },
-    {
-      "type": "recipe",
-      "recipe": "alchemia:advanced_alchemical_construct"
     }
   ],
   "parents": [

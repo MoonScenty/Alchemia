@@ -10,8 +10,16 @@
       "key": "research.alchemia.mirror.page"
     },
     {
+      "type": "text",
+      "key": "research.alchemia.mirror.page.2"
+    },
+    {
       "type": "recipe",
       "recipe": "alchemia:mirror"
+    },
+    {
+      "type": "text",
+      "key": "research.alchemia.mirror.page.3"
     }
   ],
   "parents": [

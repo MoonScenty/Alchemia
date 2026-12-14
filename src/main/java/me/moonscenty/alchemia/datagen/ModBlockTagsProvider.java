@@ -117,8 +117,9 @@ public class ModBlockTagsProvider extends BlockTagsProvider {
         tag(BlockTags.BEACON_BASE_BLOCKS).add(ModBlocks.ARCANE_STONE.get(), ModBlocks.ARCANE_STONE_BRICKS.block().get(),
                 ModBlocks.ANCIENT_STONE.block().get(), ModBlocks.ANCIENT_STONE_NO_SPAWN.get(), ModBlocks.ANCIENT_ROCK.get(),
                 ModBlocks.ANCIENT_TILE.get(), ModBlocks.ANCIENT_DOORWAY.get(), ModBlocks.GLYPHED_STONE.get(),
-                ModBlocks.CRUSTED_STONE.get(), ModBlocks.GLOWING_CRUSTED_STONE.get());
-        tag(BlockTags.MINEABLE_WITH_PICKAXE).add(ModBlocks.AMBER_BLOCK.get(), ModBlocks.AMBER_BRICKS.get());
+                ModBlocks.CRUSTED_STONE.get(), ModBlocks.GLOWING_CRUSTED_STONE.get(), ModBlocks.TALLOW_BLOCK.get());
+        tag(BlockTags.MINEABLE_WITH_PICKAXE).add(ModBlocks.AMBER_BLOCK.get(), ModBlocks.AMBER_BRICKS.get(),
+                ModBlocks.TALLOW_BLOCK.get());
 
         tag(ModTags.Blocks.ELDRITCH_STONEWORK).add(ModBlocks.ELDRITCH_ALTAR.get(), ModBlocks.ELDRITCH_CAP.get(),
                 ModBlocks.ELDRITCH_OBELISK.get(), ModBlocks.ELDRITCH_OBELISK_BODY.get(), ModBlocks.ELDRITCH_PORTAL.get());

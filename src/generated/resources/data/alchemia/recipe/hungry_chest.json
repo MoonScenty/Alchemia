@@ -5,7 +5,7 @@
       "tag": "minecraft:wooden_trapdoors"
     },
     "W": {
-      "item": "alchemia:greatwood_planks"
+      "tag": "minecraft:planks"
     }
   },
   "pattern": [

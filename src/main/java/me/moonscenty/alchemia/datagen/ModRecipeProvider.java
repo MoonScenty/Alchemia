@@ -31,7 +31,6 @@ import net.minecraft.data.recipes.RecipeProvider;
 import net.minecraft.data.recipes.ShapedRecipeBuilder;
 import net.minecraft.data.recipes.ShapelessRecipeBuilder;
 import net.minecraft.data.recipes.SpecialRecipeBuilder;
-import net.minecraft.data.recipes.SingleItemRecipeBuilder;
 import net.minecraft.data.recipes.SimpleCookingRecipeBuilder;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.tags.ItemTags;
@@ -72,11 +71,6 @@ public class ModRecipeProvider extends RecipeProvider {
         compress(output, ModItems.COPPER_NUGGET, ModTags.Items.NUGGETS_COPPER, Items.COPPER_INGOT, Tags.Items.INGOTS_COPPER);
         compress(output, ModItems.THAUMIUM_INGOT, ModTags.Items.INGOTS_THAUMIUM, ModBlocks.THAUMIUM_BLOCK, ModTags.Items.STORAGE_BLOCKS_THAUMIUM);
         compress(output, ModItems.QUICKSILVER_DROP, ModTags.Items.NUGGETS_QUICKSILVER, ModItems.QUICKSILVER, ModTags.Items.GEMS_QUICKSILVER);
-        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, Items.GOLD_INGOT)
-                .pattern("###").pattern("###").pattern("###")
-                .define('#', ModItems.COIN)
-                .unlockedBy("has_coin", has(ModItems.COIN))
-                .save(output, Alchemia.id("gold_ingot_from_coins"));
         ItemStack unknown = new ItemStack(ModItems.RESEARCH_NOTES.get());
         unknown.set(me.moonscenty.alchemia.registry.ModDataComponents.UNKNOWN_NOTE.get(), net.minecraft.util.Unit.INSTANCE);
         ShapedRecipeBuilder.shaped(RecipeCategory.MISC, unknown)
@@ -138,20 +132,32 @@ public class ModRecipeProvider extends RecipeProvider {
 
         quadrupleFrom(output, ModBlocks.ARCANE_STONE_BRICKS.block(), ModBlocks.ARCANE_STONE);
         quadrupleFrom(output, ModBlocks.OBSIDIAN_TILE, net.minecraft.world.item.Items.OBSIDIAN);
-        for (StoneSet set : ModBlocks.STONE_SETS) {
-            stairBuilder(set.stairs(), Ingredient.of(set.block())).unlockedBy("has_input", has(set.block())).save(output);
-            slab(output, RecipeCategory.BUILDING_BLOCKS, set.slab(), set.block());
-            stonecutting(output, set.stairs(), set.block(), 1);
-            stonecutting(output, set.slab(), set.block(), 2);
-        }
-        stonecutting(output, ModBlocks.ARCANE_STONE_BRICKS.block(), ModBlocks.ARCANE_STONE, 1);
+        // original ArcaneStone3-4; the ancient stairs and slab have no recipe
+        StoneSet bricks = ModBlocks.ARCANE_STONE_BRICKS;
+        stairBuilder(bricks.stairs(), Ingredient.of(bricks.block())).unlockedBy("has_input", has(bricks.block())).save(output);
+        slab(output, RecipeCategory.BUILDING_BLOCKS, bricks.slab(), bricks.block());
 
         nodeStabilizer(output);
         visNet(output);
 
-        compress(output, ModItems.AMBER, ModTags.Items.GEMS_AMBER, ModBlocks.AMBER_BLOCK, ModTags.Items.STORAGE_BLOCKS_AMBER);
+        // original: four amber make a block, a block or bricks give four back, four blocks make four bricks
+        ShapedRecipeBuilder.shaped(RecipeCategory.BUILDING_BLOCKS, ModBlocks.AMBER_BLOCK.get())
+                .pattern("##").pattern("##").define('#', ModTags.Items.GEMS_AMBER)
+                .unlockedBy("has_amber", has(ModTags.Items.GEMS_AMBER)).save(output);
+        ShapelessRecipeBuilder.shapeless(RecipeCategory.MISC, ModItems.AMBER.get(), 4)
+                .requires(ModBlocks.AMBER_BLOCK.get())
+                .unlockedBy("has_block", has(ModBlocks.AMBER_BLOCK.get())).save(output, Alchemia.id("amber_from_block"));
+        ShapelessRecipeBuilder.shapeless(RecipeCategory.MISC, ModItems.AMBER.get(), 4)
+                .requires(ModBlocks.AMBER_BRICKS.get())
+                .unlockedBy("has_bricks", has(ModBlocks.AMBER_BRICKS.get())).save(output, Alchemia.id("amber_from_bricks"));
         quadrupleFrom(output, ModBlocks.AMBER_BRICKS, ModBlocks.AMBER_BLOCK);
-        quadrupleFrom(output, ModBlocks.AMBER_BLOCK, ModBlocks.AMBER_BRICKS);
+        // original BlockTallow
+        ShapedRecipeBuilder.shaped(RecipeCategory.BUILDING_BLOCKS, ModBlocks.TALLOW_BLOCK.get())
+                .pattern("###").pattern("###").pattern("###").define('#', ModItems.TALLOW)
+                .unlockedBy("has_tallow", has(ModItems.TALLOW)).save(output);
+        ShapelessRecipeBuilder.shapeless(RecipeCategory.MISC, ModItems.TALLOW.get(), 9)
+                .requires(ModBlocks.TALLOW_BLOCK.get())
+                .unlockedBy("has_block", has(ModBlocks.TALLOW_BLOCK.get())).save(output, Alchemia.id("tallow_from_block"));
 
         distill(output, ModBlocks.SHIMMERLEAF, ModItems.QUICKSILVER);
         distill(output, ModBlocks.CINDERPEARL, Items.BLAZE_POWDER);
@@ -167,13 +173,6 @@ public class ModRecipeProvider extends RecipeProvider {
         cluster(output, "gold_ingot", ModItems.GOLD_CLUSTER, Items.GOLD_INGOT);
         cluster(output, "copper_ingot", ModItems.COPPER_CLUSTER, Items.COPPER_INGOT);
         cluster(output, "quicksilver", ModItems.CINNABAR_CLUSTER, ModItems.QUICKSILVER);
-    }
-
-    // the vanilla helper saves under the minecraft namespace, so spell the id out
-    private static void stonecutting(RecipeOutput output, ItemLike result, ItemLike material, int count) {
-        SingleItemRecipeBuilder.stonecutting(Ingredient.of(material), RecipeCategory.BUILDING_BLOCKS, result, count)
-                .unlockedBy("has_input", has(material))
-                .save(output, Alchemia.id(getConversionRecipeName(result, material) + "_stonecutting"));
     }
 
     private static void quadrupleFrom(RecipeOutput output, ItemLike result, ItemLike input) {
@@ -263,9 +262,6 @@ public class ModRecipeProvider extends RecipeProvider {
         SimpleCookingRecipeBuilder.smelting(input, RecipeCategory.MISC, result, 1.0F, 200)
                 .unlockedBy("has_input", unlockedBy)
                 .save(output, Alchemia.id(name + "_smelting"));
-        SimpleCookingRecipeBuilder.blasting(input, RecipeCategory.MISC, result, 1.0F, 100)
-                .unlockedBy("has_input", unlockedBy)
-                .save(output, Alchemia.id(name + "_blasting"));
     }
 
     // no components: the result must stack with a wooden/iron wand built at the arcane workbench
@@ -362,15 +358,13 @@ public class ModRecipeProvider extends RecipeProvider {
                         'P', Ingredient.of(ModItems.PRIMAL_CHARM)),
                 "IQI", "SPS", "GTG");
 
-        shapeless(output, "primal_charm", "basic_artiface", new ItemStack(ModItems.PRIMAL_CHARM.get()),
+        arcane(output, "primal_charm", "basic_artiface", new ItemStack(ModItems.PRIMAL_CHARM.get()),
                 AspectList.of(ModAspects.EARTH, 25).add(ModAspects.FIRE, 25).add(ModAspects.AIR, 25)
                         .add(ModAspects.WATER, 25).add(ModAspects.ORDER, 25).add(ModAspects.ENTROPY, 25),
-                Ingredient.of(Items.GOLD_INGOT), Ingredient.of(ModItems.BALANCED_SHARD),
-                Ingredient.of(ModItems.SHARDS.get(CrystalType.AIR)), Ingredient.of(ModItems.SHARDS.get(CrystalType.FIRE)),
-                Ingredient.of(ModItems.SHARDS.get(CrystalType.WATER)),
-                Ingredient.of(ModItems.SHARDS.get(CrystalType.EARTH)),
-                Ingredient.of(ModItems.SHARDS.get(CrystalType.ORDER)),
-                Ingredient.of(ModItems.SHARDS.get(CrystalType.ENTROPY)));
+                Map.of('1', shard(CrystalType.AIR), '2', shard(CrystalType.FIRE), '3', shard(CrystalType.WATER),
+                        '4', shard(CrystalType.EARTH), '5', shard(CrystalType.ORDER), '6', shard(CrystalType.ENTROPY),
+                        'I', Ingredient.of(Items.GOLD_INGOT), 'S', Ingredient.of(ModItems.BALANCED_SHARD)),
+                "123", "ISI", "456");
         shapeless(output, "mirrored_glass", "basic_artiface", new ItemStack(ModItems.MIRRORED_GLASS.get()),
                 AspectList.of(ModAspects.FIRE, 10).add(ModAspects.EARTH, 10),
                 Ingredient.of(ModItems.QUICKSILVER), Ingredient.of(net.neoforged.neoforge.common.Tags.Items.GLASS_PANES));
@@ -383,7 +377,7 @@ public class ModRecipeProvider extends RecipeProvider {
                 " S ", "IAI", " N ");
         arcane(output, "hungry_chest", "hungry_chest", new ItemStack(ModBlocks.HUNGRY_CHEST.get()),
                 AspectList.of(ModAspects.AIR, 5).add(ModAspects.ORDER, 3).add(ModAspects.ENTROPY, 3),
-                Map.of('W', Ingredient.of(ModBlocks.GREATWOOD.planks()),
+                Map.of('W', Ingredient.of(net.minecraft.tags.ItemTags.PLANKS),
                         'T', Ingredient.of(net.minecraft.tags.ItemTags.WOODEN_TRAPDOORS)),
                 "WTW", "W W", "WWW");
 
@@ -428,7 +422,7 @@ public class ModRecipeProvider extends RecipeProvider {
                 " B ", "TDT");
         arcane(output, "levitator", "levitator", new ItemStack(ModBlocks.LEVITATOR.get()),
                 AspectList.of(ModAspects.AIR, 10).add(ModAspects.EARTH, 5),
-                Map.of('W', Ingredient.of(net.minecraft.tags.ItemTags.PLANKS),
+                Map.of('W', Ingredient.of(ModBlocks.GREATWOOD.planks()),
                         'E', Ingredient.of(ModItems.SHARDS.get(CrystalType.EARTH)),
                         'B', Ingredient.of(Items.IRON_INGOT),
                         'N', Ingredient.of(ModTags.Items.NITOR),
@@ -585,9 +579,9 @@ public class ModRecipeProvider extends RecipeProvider {
                 "VAV", "APA", "VAV");
         arcane(output, "alchemical_construct", "distil_essentia", new ItemStack(ModBlocks.ALCHEMICAL_CONSTRUCT.get()),
                 AspectList.of(ModAspects.WATER, 5).add(ModAspects.ORDER, 5),
-                Map.of('I', Ingredient.of(Tags.Items.INGOTS_IRON), 'V', Ingredient.of(ModBlocks.TUBE_VALVE),
+                Map.of('F', Ingredient.of(ModItems.FILTER), 'V', Ingredient.of(ModBlocks.TUBE_VALVE),
                         'T', Ingredient.of(ModBlocks.TUBE), 'W', Ingredient.of(ModBlocks.GREATWOOD.planks())),
-                "IVI", "TWT", "IVI");
+                "VTF", "TWT", "FTV");
         arcane(output, "arcane_bore_base", "arcane_bore", new ItemStack(ModBlocks.ARCANE_BORE_BASE.get()),
                 AspectList.of(ModAspects.AIR, 10).add(ModAspects.ORDER, 10),
                 Map.of('W', Ingredient.of(ModBlocks.GREATWOOD.planks()),
@@ -650,7 +644,8 @@ public class ModRecipeProvider extends RecipeProvider {
                 .unlockedBy("has_paper", has(Items.PAPER))
                 .save(output);
 
-        SpecialRecipeBuilder.special(LabelRecipe::new).save(output, Alchemia.id("jar_label_writing").toString());
+        SpecialRecipeBuilder.special(LabelRecipe::writing).save(output, Alchemia.id("jar_label_writing").toString());
+        SpecialRecipeBuilder.special(LabelRecipe::wiping).save(output, Alchemia.id("jar_label_wiping").toString());
 
         tubes(output);
     }
@@ -699,10 +694,10 @@ public class ModRecipeProvider extends RecipeProvider {
     private void infusion(RecipeOutput output) {
         arcane(output, "infusion_matrix", "infusion", new ItemStack(ModBlocks.INFUSION_MATRIX.get()),
                 AspectList.of(ModAspects.ORDER, 40),
-                Map.of('S', Ingredient.of(ModBlocks.ARCANE_STONE_BRICKS.block()),
+                Map.of('S', Ingredient.of(ModBlocks.ARCANE_STONE),
                         'B', Ingredient.of(ModTags.Items.SHARDS),
-                        'N', Ingredient.of(ModTags.Items.NITOR)),
-                "SBS", "BNB", "SBS");
+                        'E', Ingredient.of(Items.ENDER_PEARL)),
+                "SBS", "BEB", "SBS");
 
         for (net.minecraft.world.item.DyeColor dye : net.minecraft.world.item.DyeColor.values()) {
             arcane(output, "banner_" + dye.getName(), "banners",
@@ -719,11 +714,10 @@ public class ModRecipeProvider extends RecipeProvider {
                 new ItemStack(ModItems.ELDRITCH_EYE.get()),
                 AspectList.of(ModAspects.ELDRITCH, 64).add(ModAspects.VOID, 16).add(ModAspects.DARKNESS, 16)
                         .add(ModAspects.TRAVEL, 16), 5, "oculus");
-        arcane(output, "arcane_pedestal", "infusion", new ItemStack(ModBlocks.ARCANE_PEDESTAL.get()),
+        arcane(output, "arcane_pedestal", "infusion", new ItemStack(ModBlocks.ARCANE_PEDESTAL.get(), 2),
                 AspectList.of(ModAspects.AIR, 5),
-                Map.of('S', Ingredient.of(ModBlocks.ARCANE_STONE_BRICKS.slab()),
-                        'B', Ingredient.of(ModBlocks.ARCANE_STONE)),
-                "SSS", " B ", "SSS");
+                Map.of('S', Ingredient.of(ModBlocks.ARCANE_STONE)),
+                "SSS", " S ", "SSS");
 
         rod(output, "obsidian", Ingredient.of(Items.OBSIDIAN), 3,
                 AspectList.of(ModAspects.EARTH, 12).add(ModAspects.MAGIC, 6).add(ModAspects.DARKNESS, 6),
@@ -760,9 +754,9 @@ public class ModRecipeProvider extends RecipeProvider {
         }
         infusion(output, "wand_rod_primal_staff", Ingredient.of(ModItems.WAND_RODS.get("silverwood")),
                 List.of(Ingredient.of(ModItems.PRIMAL_CHARM), Ingredient.of(ModItems.WAND_RODS.get("obsidian")),
-                        Ingredient.of(ModItems.WAND_RODS.get("blaze")), Ingredient.of(ModItems.WAND_RODS.get("ice")),
-                        Ingredient.of(ModItems.PRIMAL_CHARM), Ingredient.of(ModItems.WAND_RODS.get("quartz")),
-                        Ingredient.of(ModItems.WAND_RODS.get("bone")), Ingredient.of(ModItems.WAND_RODS.get("reed"))),
+                        Ingredient.of(ModItems.WAND_RODS.get("ice")), Ingredient.of(ModItems.WAND_RODS.get("quartz")),
+                        Ingredient.of(ModItems.PRIMAL_CHARM), Ingredient.of(ModItems.WAND_RODS.get("reed")),
+                        Ingredient.of(ModItems.WAND_RODS.get("blaze")), Ingredient.of(ModItems.WAND_RODS.get("bone"))),
                 new ItemStack(ModItems.WAND_RODS.get("primal_staff").get()),
                 eachPrimal.add(ModAspects.MAGIC, 64), 8, "rod_primal_staff");
 
@@ -935,7 +929,7 @@ public class ModRecipeProvider extends RecipeProvider {
             AspectList essentia) {
         infusion(output, made, Ingredient.of(ModItems.METAL_TOOLS.get(from)),
                 List.of(Ingredient.of(ModItems.SHARDS.get(one)), Ingredient.of(ModItems.SHARDS.get(two)),
-                        Ingredient.of(Items.DIAMOND), Ingredient.of(ModBlocks.GREATWOOD.planks())),
+                        Ingredient.of(Items.DIAMOND), Ingredient.of(ModBlocks.GREATWOOD.log())),
                 new ItemStack(ModItems.ELEMENTAL_TOOLS.get(made).get()), essentia, ELEMENTAL_UNSTABLE,
                 made.replace("pickaxe", "pick"));
     }
@@ -1054,10 +1048,8 @@ public class ModRecipeProvider extends RecipeProvider {
 
     private void mask(RecipeOutput output, String name, HelmFitting face, List<Ingredient> own,
             AspectList essentia) {
-        List<Ingredient> ring = new java.util.ArrayList<>(own);
-        ring.add(Ingredient.of(Items.IRON_INGOT));
-        ring.add(Ingredient.of(Items.IRON_INGOT));
-        ring.add(Ingredient.of(Items.LEATHER));
+        List<Ingredient> ring = List.of(own.get(0), Ingredient.of(Items.IRON_INGOT), Ingredient.of(Items.LEATHER),
+                own.get(1), own.get(2), Ingredient.of(Items.IRON_INGOT));
         helmFitting(output, name, face, ring, essentia, MASK_UNSTABLE);
     }
 
@@ -1209,11 +1201,7 @@ public class ModRecipeProvider extends RecipeProvider {
         ShapedRecipeBuilder.shaped(RecipeCategory.BUILDING_BLOCKS, ModBlocks.FLESH_BLOCK.get())
                 .define('F', Items.ROTTEN_FLESH).pattern("FFF").pattern("FFF").pattern("FFF")
                 .unlockedBy("has_flesh", has(Items.ROTTEN_FLESH)).save(output, Alchemia.id("flesh_block"));
-        ShapelessRecipeBuilder.shapeless(RecipeCategory.MISC, Items.ROTTEN_FLESH, 9)
-                .requires(ModBlocks.FLESH_BLOCK.get())
-                .unlockedBy("has_flesh_block", has(ModBlocks.FLESH_BLOCK.get()))
-                .save(output, Alchemia.id("rotten_flesh_from_block"));
-        crucible(output, "sanity_soap", Ingredient.of(ModBlocks.FLESH_BLOCK.get()),
+        crucible(output, "sanity_soap", Ingredient.of(ModBlocks.TALLOW_BLOCK.get()),
                 AspectList.of(ModAspects.MIND, 16).add(ModAspects.ELDRITCH, 16).add(ModAspects.ORDER, 16)
                         .add(ModAspects.HEAL, 16),
                 new ItemStack(ModItems.SANITY_SOAP.get()), "sane_soap");

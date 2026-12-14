@@ -16,6 +16,12 @@
       "item": "minecraft:bone_meal"
     },
     {
+      "item": "minecraft:iron_ingot"
+    },
+    {
+      "item": "minecraft:leather"
+    },
+    {
       "item": "minecraft:poisonous_potato"
     },
     {
@@ -23,12 +29,6 @@
     },
     {
       "item": "minecraft:iron_ingot"
-    },
-    {
-      "item": "minecraft:iron_ingot"
-    },
-    {
-      "item": "minecraft:leather"
     }
   ]
 }

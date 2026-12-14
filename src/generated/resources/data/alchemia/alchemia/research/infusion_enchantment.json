@@ -10,6 +10,14 @@
       "key": "research.alchemia.infusion_enchantment.page"
     },
     {
+      "type": "text",
+      "key": "research.alchemia.infusion_enchantment.page.2"
+    },
+    {
+      "type": "text",
+      "key": "research.alchemia.infusion_enchantment.page.3"
+    },
+    {
       "type": "recipe",
       "recipe": "alchemia:infusion_enchantment_repair"
     },

@@ -8,6 +8,10 @@
     {
       "type": "text",
       "key": "research.alchemia.eldritch_major.page"
+    },
+    {
+      "type": "text",
+      "key": "research.alchemia.eldritch_major.page.2"
     }
   ],
   "round": true,

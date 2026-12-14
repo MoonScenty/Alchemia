@@ -70,6 +70,8 @@ public class ModBlockStateProvider extends BlockStateProvider {
                 modLoc("block/ancient_stone")));
         obsidianTotems();
         manaPod();
+        simpleBlockWithItem(ModBlocks.TALLOW_BLOCK.get(), models().cubeColumn("tallow_block",
+                modLoc("block/tallow_block"), modLoc("block/tallow_block_top")));
         simpleBlockWithItem(ModBlocks.AMBER_BLOCK.get(), models().cubeBottomTop("amber_block",
                 modLoc("block/amber_block"), modLoc("block/amber_block_top"), modLoc("block/amber_block_top"))
                 .renderType("translucent"));

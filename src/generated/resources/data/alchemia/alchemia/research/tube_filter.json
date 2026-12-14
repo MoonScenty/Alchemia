@@ -14,6 +14,10 @@
       "recipe": "alchemia:tube_filter"
     },
     {
+      "type": "text",
+      "key": "research.alchemia.tube_filter.page.2"
+    },
+    {
       "type": "recipe",
       "recipe": "alchemia:tube_restrict"
     },

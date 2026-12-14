@@ -13,12 +13,24 @@
       "recipe": "alchemia:tube"
     },
     {
+      "type": "text",
+      "key": "research.alchemia.tubes.page.2"
+    },
+    {
       "type": "recipe",
       "recipe": "alchemia:tube_valve"
     },
     {
+      "type": "text",
+      "key": "research.alchemia.tubes.page.3"
+    },
+    {
       "type": "recipe",
       "recipe": "alchemia:essentia_resonator"
+    },
+    {
+      "type": "text",
+      "key": "research.alchemia.tubes.page.4"
     }
   ],
   "parents": [

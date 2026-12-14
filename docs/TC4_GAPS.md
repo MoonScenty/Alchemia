@@ -51,7 +51,7 @@ TC4(1.7.10-4.2.3.5) 원본 코드와 우리 코드를 일곱 갈래로 나눠 �
 ~~4. **오염 체계**: Taint Spore·Spore Swarmer, Tainted Crawler·Thaumic Slime의 TC4 구현, Crusted Taint·Tainted Soil 값, Fibrous Taint의 TC4 형태(Tainted Grass·Plant·Spore Stalk), Tainted Land 자연 생성.~~ (2026-12-14 끝, 남은 부분은 각 항목에 적음)
 ~~5. **월드 구조물과 블록**: Obsidian Tile·Totem·Charged Totem, Eldritch Ring 바닥, Hilltop Stones, Totem 생성, Mana Pod·Mana Bean, 마을 Wizard Tower·Banker Home과 두 주민.~~ (2026-12-14 끝, 남은 부분은 각 항목에 적음)
 6. ~~**Outer Lands**: Eldritch Nothing·Impassable 등 블록, 빈 공기 지형과 미로 크기, TC4 방 배치, Runed Stone 함정, Eldritch Stone 정리.~~ (2026-12-14 끝, 남은 부분은 각 항목에 적음)
-7. **레시피와 연구 페이지**: TC5 레시피(Infusion Matrix, Arcane Pedestal, Alchemical Construct, Primal Charm), 연구 페이지 구성과 순서.
+7. ~~**레시피와 연구 페이지**: TC5 레시피(Infusion Matrix, Arcane Pedestal, Alchemical Construct, Primal Charm), 연구 페이지 구성과 순서.~~ (2026-12-14 끝, 남은 부분은 각 항목에 적음)
 8. **장치 동작과 모양**: Essentia Tube 흡입 체계, Research Table 두 칸 구조, Levitator, 2단계 블록 모양.
 9. **블록·아이템 값**: 경도·빛·드롭·이름 차이, Thaumium 도구 값, 수리 재료, Sinister Lodestone, Traveling Trunk.
 10. **Golemancy**: 따로 큰 작업.
@@ -81,7 +81,7 @@ Air/Fire/Water/Earth/Order/Entropy Infused Stone, Crystal Cluster(6색), Mixed C
 - **Paving Stone of Travel**(blockCosmeticSolid 2) — 동작 다름 — TC4 빛 9, 경도 2·저항 6, 꽉 찬 상자, 몹 스폰 불가, 곡괭이 필요, 신호기 기반(`BlockCosmeticSolid.java:154,188-196,349`). 우리 `ModBlocks.java:255`는 2.5/2.5, 빛 0, 높이 15/16(`TravelStoneBlock.java:18`), 스폰 가능, 맨손 드롭, 신호기 태그 없음. 효과(신속 II·점프 I 40틱)는 같다 — 크기 작음 — 문서 기록 없음.
 - **Paving Stone of Warding**(blockCosmeticSolid 3) — 동작 다름 — 이름이 "Barrier Stone"(TC4 lang 136). 경도 2.5(TC4 2/6), 높이 15/16(`BarrierStoneBlock.java:35`), 스폰 가능, 맨손 드롭, 신호기 기반 아님. 밀어내기·Warding Aura 세우기는 `TileWardingStone`과 같다 — 크기 작음 — 문서 기록 없음.
 - **Thaumium Block**(blockCosmeticSolid 4) — 동작 다름 — TC4 경도 4·저항 20, 돌 소리(`BlockCosmeticSolid.java:183,209`, 생성자 41). 우리 `ModBlocks.java:411`은 4/6, 철 블록 복사라 금속 소리. 이름 "Block of Thaumium" — 크기 작음 — 문서 기록 없음.
-- **Tallow Block**(blockCosmeticSolid 5) — 없음 — 옆 `tallowblock`, 위아래 `tallowblock_top`, Tallow 9 ↔ 블록(`ConfigRecipes.java:3904,3907`). Tallow 아이템은 있다(`ModItems.java:348`) — 크기 작음 — 문서 기록 없음.
+- ~~**Tallow Block**(blockCosmeticSolid 5)~~ — 고침(2026-12-14): 블록 추가(`tallow_block`): 경도 2·저항 6(TC4 setResistance 10), 돌 소리, 곡괭이, 신호기 기반, 그림 `tallowblock`·`tallowblock_top`. 옛 설명: 없음 — 옆 `tallowblock`, 위아래 `tallowblock_top`, Tallow 9 ↔ 블록(`ConfigRecipes.java:3904,3907`). Tallow 아이템은 있다(`ModItems.java:348`) — 크기 작음 — 문서 기록 없음.
 - **Arcane Stone Block**(blockCosmeticSolid 6) — 동작 다름 — TC4 경도 4·저항 20(`BlockCosmeticSolid.java:183,209`). 우리 `ModBlocks.java:528`은 `stone()` 2/6, 돌 곡괭이 이상 필요(TC4는 아무 곡괭이). 이름 "Arcane Stone". 그림 `pedestal_top`은 같다 — 크기 작음 — 문서 기록 없음(1194는 TC5 값 "저항 6").
 - **Arcane Stone Bricks**(blockCosmeticSolid 7) — 동작 다름 — 위와 같이 4/20 대신 2/6(`ModBlocks.java:530`). 그림 `arcane_stone` 같음 — 크기 작음 — 문서 기록 없음.
 - **Golem Fetter / Active Golem Fetter**(blockCosmeticSolid 9·10) — 없음 — 레드스톤에 따라 9↔10, 윗면 `golem_stone_top(_active)`, 옆 `golem_stone_side`, 아래 `arcane_stone`(`BlockCosmeticSolid.java:94-97,353-363`) — 크기 중간 — 문서 기록 없음(골렘 2단계만 1422).
@@ -849,7 +849,7 @@ Cinnabar ore(청크당 18, Y 0~50, 한 블록씩, 맨 돌), Amber ore(청크당 
 
 #### 공통(연구 시스템)
 
-- **연구 페이지 전반** — 페이지 다름 — 우리 `pages()`는 늘 글 1장 → 조립 도면 → 레시피 순서로만 만들고 `gate`를 내보내지 않는다(MRsP `pages()`, ~L640). TC4의 여러 장짜리 글은 한 장으로 줄었다. 예: RESEARCH 12장, PLANTS 6장, VISPOWER 5장, WARDEDARCANA 4장, ASPECTS·NODES·WARP 3장, PECH·ENCHANT·ELDRITCHMAJOR·PRIMPEARL 2장 등(CRs 전반). — 크기 큼 — 문서 기록 없음
+- ~~**연구 페이지 전반**~~ — 고침(2026-12-14): TC4 `setPages` 순서를 연구마다 옮겼다(글 여러 장, `gate`가 걸린 글, 사이사이 레시피, 여러 레시피를 1초마다 바꿔 보이는 페이지). 글 51개 연구 141장을 우리 말로 다시 썼고, 한 장을 넘던 긴 글 넷은 줄였다. 남은 것: TC4 글 속 그림(`<IMG>`)은 그리지 않는다. Runic Augmentation과 Sceptre는 TC4가 여러 레시피를 돌려 보였지만 우리는 레시피가 하나라 한 장이다. 옛 설명: 페이지 다름 — 우리 `pages()`는 늘 글 1장 → 조립 도면 → 레시피 순서로만 만들고 `gate`를 내보내지 않는다(MRsP `pages()`, ~L640). TC4의 여러 장짜리 글은 한 장으로 줄었다. 예: RESEARCH 12장, PLANTS 6장, VISPOWER 5장, WARDEDARCANA 4장, ASPECTS·NODES·WARP 3장, PECH·ENCHANT·ELDRITCHMAJOR·PRIMPEARL 2장 등(CRs 전반). — 크기 큼 — 문서 기록 없음
 - **stub 플래그** — 1.21 적응 — `ResearchEntry.Flags`에 stub이 없다. 대신 요구 상이 비면 노트를 받지 않게 했다(`research/NoteRequests.java:46`). TC4의 setStub 26개는 모두 상이 빈 연구라 동작은 같다(TC4 `ResearchManager.java:161`). — 크기 작음 — 문서 기록 없음
 
 #### 기초 (BASICS)
@@ -859,53 +859,53 @@ Cinnabar ore(청크당 18, Y 0~50, 한 블록씩, 맨 돌), Amber ore(청크당 
 
 #### 마법학 (THAUMATURGY)
 
-- **SCEPTRE 아이콘** — 값 다름 — TC4 아이콘은 `sceptre3`(타우미움 캡·은빛나무 셉터)다(CRs:466). 우리는 Primal Charm이다(MRsP 마법학 블록 SCEPTRE 줄). — 크기 작음 — 문서 기록 없음
+- ~~**SCEPTRE 아이콘**~~ — 고침(2026-12-14): Thaumium 마개·Silverwood 막대 셉터로 바꿨다(연구 아이콘이 아이템 구성 요소를 담는다). 옛 설명: 값 다름 — TC4 아이콘은 `sceptre3`(타우미움 캡·은빛나무 셉터)다(CRs:466). 우리는 Primal Charm이다(MRsP 마법학 블록 SCEPTRE 줄). — 크기 작음 — 문서 기록 없음
 - ~~**완드 조립 비스 값** — 값 다름 — TC4는 원초 상마다 cc×cr를 받는다(`ArcaneWandRecipe.java:97`). 우리는 0이다(`crafting/ArcaneWandRecipe.java` `cost()` = EMPTY). — 크기 중간 — 문서 기록 있음(PORTING_PLAN:1235)~~ 고침(2026-12-14).
 - ~~**셉터 조립 비스 값** — 값 다름 — TC4는 원초 상마다 (cc×cr)×1.5다(`ArcaneSceptreRecipe.java:63,114`). 우리는 ×10이라(`crafting/ArcaneSceptreRecipe.java:33,53`) 약 6.7배 비싸다. — 크기 중간 — 문서 기록 있음(PORTING_PLAN:1238). 다만 문서는 TC5 값인 ×10을 "원본대로"라고 적었다.~~ 고침(2026-12-14).
 - **CAP_silver (Silver Wand Cap)** — 없음 — TC4는 은 주괴가 광석 사전에 있을 때만 넣는다. 1.21 바닐라에는 은이 없다. — 크기 작음 — 문서 기록 있음(PORTING_PLAN:1430, 1522)
-- **WandRodPrimalStaff 주입 고리 순서** — 값 다름(표시만) — 고리 재료 순서가 CRc:2785와 다르다(MRP:765). 재료와 상은 같다. — 크기 작음 — 문서 기록 없음
+- ~~**WandRodPrimalStaff 주입 고리 순서**~~ — 고침(2026-12-14): TC4 순서(원시 부적, 흑요석, 얼음, 석영, 원시 부적, 갈대, 블레이즈, 뼈)로 맞췄다. 옛 설명: 값 다름(표시만) — 고리 재료 순서가 CRc:2785와 다르다(MRP:765). 재료와 상은 같다. — 크기 작음 — 문서 기록 없음
 
 #### 공예 (ARTIFICE)
 
-- **ARCANESTONE 페이지** — 페이지 다름 — TC4의 ArcaneStone3(계단)·ArcaneStone4(반 블록) 레시피 페이지가 없다(CRc:1068,1076). — 크기 작음 — 문서 기록 없음
-- **ARCANELAMP 페이지** — 페이지 다름 — ARCANEBORE를 끝내야 보이는 셋째 장이 없다(CRs:1208 근처). — 크기 작음 — 문서 기록 없음
-- **INFUSION 페이지** — 페이지 다름 — TC4 순서는 T, R(행렬), R(받침대), T, C(제단), T, T, T다(CRs:929 근처). 우리는 T, C, R, R이다. — 크기 작음 — 문서 기록 없음
-- **InfusionMatrix 레시피** — TC5 대체물 — TC4는 S = Arcane Stone(cosmeticSolid 6), 가운데 Ender Pearl이다(CRc:1253). 우리는 S = arcane_stone_bricks, 가운데 Nitor다(MRP:699). — 크기 중간 — 문서 기록 없음
-- **ArcanePedestal 레시피** — TC5 대체물 — TC4는 `SSS / S / SSS`(가운데 줄은 가운데 한 칸), 모두 Arcane Stone, 결과 ×2다(CRc:1271). 우리는 반 블록·돌 모양에 결과 ×1이다(MRP:721). — 크기 중간 — 문서 기록 없음
+- ~~**ARCANESTONE 페이지**~~ — 고침(2026-12-14): 계단·반 블록 레시피 페이지를 더했다. 옛 설명: 페이지 다름 — TC4의 ArcaneStone3(계단)·ArcaneStone4(반 블록) 레시피 페이지가 없다(CRc:1068,1076). — 크기 작음 — 문서 기록 없음
+- ~~**ARCANELAMP 페이지**~~ — 고침(2026-12-14): Arcane Bore를 알아야 보이는 셋째 장을 더했다. 옛 설명: 페이지 다름 — ARCANEBORE를 끝내야 보이는 셋째 장이 없다(CRs:1208 근처). — 크기 작음 — 문서 기록 없음
+- ~~**INFUSION 페이지**~~ — 고침(2026-12-14): T, R, R, T, C, T, T, T로 맞췄다. 옛 설명: 페이지 다름 — TC4 순서는 T, R(행렬), R(받침대), T, C(제단), T, T, T다(CRs:929 근처). 우리는 T, C, R, R이다. — 크기 작음 — 문서 기록 없음
+- ~~**InfusionMatrix 레시피**~~ — 고침(2026-12-14): Arcane Stone 모서리, 가운데 Ender Pearl로 맞췄다. 옛 설명: TC5 대체물 — TC4는 S = Arcane Stone(cosmeticSolid 6), 가운데 Ender Pearl이다(CRc:1253). 우리는 S = arcane_stone_bricks, 가운데 Nitor다(MRP:699). — 크기 중간 — 문서 기록 없음
+- ~~**ArcanePedestal 레시피**~~ — 고침(2026-12-14): `SSS / S / SSS` Arcane Stone, 결과 ×2로 맞췄다. 옛 설명: TC5 대체물 — TC4는 `SSS / S / SSS`(가운데 줄은 가운데 한 칸), 모두 Arcane Stone, 결과 ×2다(CRc:1271). 우리는 반 블록·돌 모양에 결과 ×1이다(MRP:721). — 크기 중간 — 문서 기록 없음
 - ~~**주입 제단 만드는 비용** — 값 다름 — TC4는 원초마다 25다(WM:135). 우리는 75다(`InfusionMatrixBlockEntity.java` `formingCost()` ~L255). — 크기 중간 — 문서 기록 없음~~ 고침(2026-12-14).
-- **주입 제단 배치** — 값 다름 — TC4 `fitInfusionAltar`는 모서리 기둥 두 층에 cosmeticSolid 6(Arcane Stone)과 7(Arcane Stone Bricks)을 따로 본다(WM:161–163). 우리는 두 층 모두 ARCANE_STONE이다(`InfusionMatrixBlockEntity.java:126`). — 크기 중간 — 문서 기록 없음
-- **PrimalCharm 레시피** — 값 다름 — TC4는 유형 `123 / ISI / 456`에 금 주괴 둘이다(CRc:775). 우리는 무형에 금 주괴 하나다(MRP:364). — 크기 중간 — 문서 기록 없음
-- **Levitator 레시피** — 값 다름 — TC4는 Greatwood Planks 전용이다(CRc:1159). 우리는 `#planks` 아무것이다(MRP:428). — 크기 작음 — 문서 기록 없음
-- **Elemental 도구 다섯** — 값 다름 — TC4 주입 고리 마지막 재료는 Greatwood Log다(CRc:3229, 3246 등). 우리는 greatwood_planks다(MRP:902–910). — 크기 작음 — 문서 기록 없음
-- **가면 셋 (MaskGrinningDevil/AngryGhost/SippingFiend)** — 값 다름(표시만) — 고리 순서가 다르다(CRc:3638–3676). 재료와 상은 같다. — 크기 작음 — 문서 기록 없음
-- **JARBRAIN 아이템 트리거** — 값 다름 — TC4는 itemResource:3(Quicksilver)이다(CRs:1399 근처, TC4 쪽 실수일 가능성). 우리는 Zombie Brain이다. — 크기 작음 — 문서 기록 없음
+- ~~**주입 제단 배치**~~ — 고침(2026-12-14): 모서리 기둥 아래층은 Arcane Stone Bricks, 위층은 Arcane Stone으로 본다. 기둥이 서면 각 층이 따로 기억되어 부수거나 무너질 때 TC4처럼 Bricks와 Stone을 따로 돌려준다. 조립 도면도 바꿨다. 옛 설명: 값 다름 — TC4 `fitInfusionAltar`는 모서리 기둥 두 층에 cosmeticSolid 6(Arcane Stone)과 7(Arcane Stone Bricks)을 따로 본다(WM:161–163). 우리는 두 층 모두 ARCANE_STONE이다(`InfusionMatrixBlockEntity.java:126`). — 크기 중간 — 문서 기록 없음
+- ~~**PrimalCharm 레시피**~~ — 고침(2026-12-14): 유형 `123 / ISI / 456`, 금 주괴 둘로 맞췄다. 옛 설명: 값 다름 — TC4는 유형 `123 / ISI / 456`에 금 주괴 둘이다(CRc:775). 우리는 무형에 금 주괴 하나다(MRP:364). — 크기 중간 — 문서 기록 없음
+- ~~**Levitator 레시피**~~ — 고침(2026-12-14): Greatwood Planks 전용으로 맞췄다. 옛 설명: 값 다름 — TC4는 Greatwood Planks 전용이다(CRc:1159). 우리는 `#planks` 아무것이다(MRP:428). — 크기 작음 — 문서 기록 없음
+- ~~**Elemental 도구 다섯**~~ — 고침(2026-12-14): 고리 마지막 재료를 Greatwood Log로 맞췄다. 옛 설명: 값 다름 — TC4 주입 고리 마지막 재료는 Greatwood Log다(CRc:3229, 3246 등). 우리는 greatwood_planks다(MRP:902–910). — 크기 작음 — 문서 기록 없음
+- ~~**가면 셋 (MaskGrinningDevil/AngryGhost/SippingFiend)**~~ — 고침(2026-12-14): TC4 고리 순서(염료, 철, 가죽, 재료 둘, 철)로 맞췄다. 옛 설명: 값 다름(표시만) — 고리 순서가 다르다(CRc:3638–3676). 재료와 상은 같다. — 크기 작음 — 문서 기록 없음
+- ~~**JARBRAIN 아이템 트리거**~~ — 고침(2026-12-14): TC4대로 Quicksilver로 바꿨다. 옛 설명: 값 다름 — TC4는 itemResource:3(Quicksilver)이다(CRs:1399 근처, TC4 쪽 실수일 가능성). 우리는 Zombie Brain이다. — 크기 작음 — 문서 기록 없음
 
 #### 연금술 (ALCHEMY)
 
-- **CRUCIBLE 페이지** — 페이지 다름 — 마지막 장인 화로 페이지(균형 조각 → Salis Mundus)가 없다(CRs:1550 근처). — 크기 작음 — 문서 기록 없음
-- **JARLABEL 페이지** — 페이지 다름 — TC4에는 JarLabel 제작대 페이지, 상마다 라벨을 쓰는 페이지(JarLabel0..n), JarLabelNull 페이지가 있다(CRc:3836–3855). 우리 페이지는 Warded Jar 레시피 하나뿐이다(MRsP:369). 레시피 자체는 `jar_label` 특수 레시피로 있다. — 크기 작음 — 문서 기록 없음
-- **AlchemicalConstruct 레시피** — TC5 대체물 — TC4는 `VTF / TWT / FTV`(밸브·관·필터·Greatwood Planks)다(CRc:2240). 우리는 `IVI / TWT / IVI`에 철 주괴를 쓴다(MRP:585). — 크기 중간 — 문서 기록 없음
+- ~~**CRUCIBLE 페이지**~~ — 고침(2026-12-14): 화로 페이지(균형 조각 → Salis Mundus)를 더했다. 옛 설명: 페이지 다름 — 마지막 장인 화로 페이지(균형 조각 → Salis Mundus)가 없다(CRs:1550 근처). — 크기 작음 — 문서 기록 없음
+- ~~**JARLABEL 페이지**~~ — 고침(2026-12-14): TC4 순서로 Warded Jar, Jar Label, 상마다 라벨 쓰기(1초마다 상을 바꿔 보인다), 라벨 지우기 페이지를 놓았다. 라벨 특수 레시피를 TC4처럼 쓰기와 지우기 둘로 나눴다. 옛 설명: 페이지 다름 — TC4에는 JarLabel 제작대 페이지, 상마다 라벨을 쓰는 페이지(JarLabel0..n), JarLabelNull 페이지가 있다(CRc:3836–3855). 우리 페이지는 Warded Jar 레시피 하나뿐이다(MRsP:369). 레시피 자체는 `jar_label` 특수 레시피로 있다. — 크기 작음 — 문서 기록 없음
+- ~~**AlchemicalConstruct 레시피**~~ — 고침(2026-12-14): `VTF / TWT / FTV`(밸브·관·필터·Greatwood Planks)로 맞췄다. 옛 설명: TC5 대체물 — TC4는 `VTF / TWT / FTV`(밸브·관·필터·Greatwood Planks)다(CRc:2240). 우리는 `IVI / TWT / IVI`에 철 주괴를 쓴다(MRP:585). — 크기 중간 — 문서 기록 없음
 - ~~**Thaumatorium 만드는 비용** — 값 다름 — TC4는 Ignis 15·Ordo 30·Aqua 30이다(WM:280). 우리는 50·100·100이다(`block/ThaumatoriumBlock.java` COSTS). — 크기 중간 — 문서 기록 없음~~ 고침(2026-12-14).
-- **SaneSoap 촉매** — 값 다름 — TC4 촉매는 Tallow Block(cosmeticSolid 5)이다(CRc:742). 우리는 Block of Flesh다(MRP:1215). — 크기 작음 — 문서 기록 없음
-- **Tallow Block 레시피 둘** — 없음 — 수지 9 → 블록, 블록 → 수지 9가 없다(CRc:3904, 3907). 블록 자체가 레지스트리에 없다. — 크기 작음 — 문서 기록 없음
-- **Infernal Furnace 구리 보너스** — 없음 — TC4는 oreCopper와 구리 군집에 구리 조각을 보너스로 준다(CRc:4068, 4075). 우리 `bonus()`에는 구리 줄이 없다(`InfernalFurnaceBlockEntity.java:183`). — 크기 작음 — 문서 기록 없음
-- **자연 군집 광석별 배수** — 값 다름 — TC4는 확률에 광석별 배수를 곱한다. 철·구리 1.0, 금·진사 0.9다(`Config.java:658,876–878`, `Utils.findSpecialMiningResult:159`). 우리는 모두 1.0이다(`item/Clusters.java`, `item/tool/NativeClusters.java:21`). — 크기 작음 — 문서 기록 없음
+- ~~**SaneSoap 촉매**~~ — 고침(2026-12-14): Tallow Block으로 맞췄다. 옛 설명: 값 다름 — TC4 촉매는 Tallow Block(cosmeticSolid 5)이다(CRc:742). 우리는 Block of Flesh다(MRP:1215). — 크기 작음 — 문서 기록 없음
+- ~~**Tallow Block 레시피 둘**~~ — 고침(2026-12-14): 블록을 더하고 수지 9 ↔ 블록 레시피를 넣었다. 옛 설명: 없음 — 수지 9 → 블록, 블록 → 수지 9가 없다(CRc:3904, 3907). 블록 자체가 레지스트리에 없다. — 크기 작음 — 문서 기록 없음
+- ~~**Infernal Furnace 구리 보너스**~~ — 고침(2026-12-14): 구리 광석과 구리 군집에 구리 조각 보너스를 넣었다. 옛 설명: 없음 — TC4는 oreCopper와 구리 군집에 구리 조각을 보너스로 준다(CRc:4068, 4075). 우리 `bonus()`에는 구리 줄이 없다(`InfernalFurnaceBlockEntity.java:183`). — 크기 작음 — 문서 기록 없음
+- ~~**자연 군집 광석별 배수**~~ — 고침(2026-12-14): 금·진사 0.9, 철·구리 1.0을 확률에 곱한다(원소 곡괭이, Primal Crusher, Arcane Bore, 굴착 포커스가 함께 쓴다). 옛 설명: 값 다름 — TC4는 확률에 광석별 배수를 곱한다. 철·구리 1.0, 금·진사 0.9다(`Config.java:658,876–878`, `Utils.findSpecialMiningResult:159`). 우리는 모두 1.0이다(`item/Clusters.java`, `item/tool/NativeClusters.java:21`). — 크기 작음 — 문서 기록 없음
 - **PURE/TRANS 주석·은·납 (6)** — 1.21 적응 — TC4도 광석 사전에 있을 때만 넣는다(`Config.java:650–780`). 바닐라 1.21에는 그 금속이 없다. — 크기 작음 — 문서 기록 있음(PORTING_PLAN:1522)
 - **Phial·Nitor·Thaumium 재료 태그** — 1.21 적응 — Phial은 일반 유리 대신 `#c:glass_blocks`, Nitor는 dustGlowstone 대신 glowstone_dust 아이템, Thaumium은 철 주괴 아이템 대신 `#c:ingots/iron`을 쓴다(CRc:3961, 도가니 블록). — 크기 작음 — 문서 기록 없음
 
 #### 골렘학 (GOLEMANCY)
 
 - **골렘학 연구 38개와 그 레시피** — 없음 — HUNGRYCHEST만 있다(CRs:2055–2610). 골렘 몸체·코어·강화·Golem Bell·Travel Trunk 등의 비전·도가니·주입 레시피도 모두 없다. — 크기 큼 — 문서 기록 있음(PORTING_PLAN:1522)
-- **HungryChest 레시피** — 값 다름 — TC4는 아무 판자다(CRc:1798). 우리는 greatwood_planks다(MRP:383). — 크기 작음 — 문서 기록 없음
+- ~~**HungryChest 레시피**~~ — 고침(2026-12-14): 아무 판자로 맞췄다. 옛 설명: 값 다름 — TC4는 아무 판자다(CRc:1798). 우리는 greatwood_planks다(MRP:383). — 크기 작음 — 문서 기록 없음
 
 #### 엘드리치 (ELDRITCH)
 
-- **ADVALCHEMYFURNACE 페이지** — 페이지 다름 — TC4는 T, R, T, C다(CRs:2923 근처). 우리는 T, C, R이다. — 크기 작음 — 문서 기록 없음
+- ~~**ADVALCHEMYFURNACE 페이지**~~ — 고침(2026-12-14): T, R, T, C로 맞췄다. 옛 설명: 페이지 다름 — TC4는 T, R, T, C다(CRs:2923 근처). 우리는 T, C, R이다. — 크기 작음 — 문서 기록 없음
 - ~~**Oculus(Outer Lands 열쇠 구조) 비용** — 값 다름 — TC4는 원초마다 100이다(WM:539). 우리는 500이다(`block/eldritch/Oculus.java` `EACH`). — 크기 중간 — 문서 기록 없음~~ 고침(2026-12-14).
 
 #### 제작대·장식 (분류 밖)
 
-- **Amber 레시피** — 값 다름 — TC4는 다음과 같다(CRc:3938–3950):
+- ~~**Amber 레시피**~~ — 고침(2026-12-14): TC4 넷(2×2 → 블록, 블록 → 4, 벽돌 → 4, 블록 2×2 → 벽돌 4)으로 맞췄다. 옛 설명: 값 다름 — TC4는 다음과 같다(CRc:3938–3950):
   - Amber 2×2 → 블록 1
   - 블록 → Amber 4
   - 벽돌 → Amber 4
@@ -913,10 +913,22 @@ Cinnabar ore(청크당 18, Y 0~50, 한 블록씩, 맨 돌), Amber ore(청크당 
 
   우리는 3×3 → 블록, 블록 → 9, 벽돌 2×2 → 블록 4다(MRP:151–153). — 크기 작음 — 문서 기록 있음(PORTING_PLAN:87, "서로 2×2"라고만 적혀 있음)
 - ~~**Obsidian Tile**~~ — 고침(2026-12-14): 흑요석 2×2 → 4. 옛 설명: 없음 — 흑요석 2×2 → 4가 없다(CRc:3948). 블록도 없다. — 크기 작음 — 문서 기록 있음(PORTING_PLAN 작은 TC4 맞춤 끝 줄)
-- **rotten_flesh_from_block, gold_ingot_from_coins** — TC4에 없음(우리만 있음) — TC4에는 Block of Flesh와 Gold Coin의 되돌리기 레시피가 없다(CRc:3895). 우리만 있다(MRP:79, 1214). — 크기 작음 — 문서 기록 없음
-- **석재 절단기 5개(arcane_stone_bricks·계단·반 블록, ancient_stone 계단·반 블록)** — TC4에 없음(우리만 있음) — TC4는 blockStairsEldritch를 등록하지만 레시피가 없다(`ConfigBlocks.java:285`). 석재 절단기는 1.21 기능이다. — 크기 작음 — 문서 기록 없음
-- **용광로 8개(군집·광석·Salis Mundus 등)** — TC4에 없음(우리만 있음) — 1.21 바닐라 관례를 따른다. 결과는 화로와 같다. — 크기 작음 — 문서 기록 없음
+- ~~**rotten_flesh_from_block, gold_ingot_from_coins**~~ — 고침(2026-12-14): 둘 다 걷어냈다. 옛 설명: TC4에 없음(우리만 있음) — TC4에는 Block of Flesh와 Gold Coin의 되돌리기 레시피가 없다(CRc:3895). 우리만 있다(MRP:79, 1214). — 크기 작음 — 문서 기록 없음
+- ~~**석재 절단기 5개(arcane_stone_bricks·계단·반 블록, ancient_stone 계단·반 블록)**~~ — 고침(2026-12-14): 걷어냈다. Ancient Stone 계단·반 블록의 제작대 레시피도 TC4에 없어 걷어냈다. 옛 설명: TC4에 없음(우리만 있음) — TC4는 blockStairsEldritch를 등록하지만 레시피가 없다(`ConfigBlocks.java:285`). 석재 절단기는 1.21 기능이다. — 크기 작음 — 문서 기록 없음
+- ~~**용광로 8개(군집·광석·Salis Mundus 등)**~~ — 고침(2026-12-14): 걷어냈다. 옛 설명: TC4에 없음(우리만 있음) — 1.21 바닐라 관례를 따른다. 결과는 화로와 같다. — 크기 작음 — 문서 기록 없음
 - **quicksilver_from_raw_cinnabar_*** — TC4에 없음(우리만 있음) — 원석 아이템이 1.21에 맞춰 새로 생긴 것이라 그 제련·되돌리기도 우리에게만 있다. — 크기 작음 — 문서 기록 없음
+
+#### 묶음 7에서 글을 쓰며 찾은 것 (TC4 글 기준, TC4 코드로는 아직 확인 못 함)
+
+TC4 연구 글에는 있는데 우리 코드에는 없는 동작이다. 글에는 우리 코드대로 적었다. 고치기 전에 TC4 코드에서 확인해야 한다.
+- Research: 처음 시작할 때 원초 연구 점수를 조금 받는다. 섞어서 아무것도 안 되는 조합도 두 상을 쓴다(우리는 받지 않고 점수도 안 든다).
+- Essentia Mirror: 불안정이 쌓이면 아이템이 늦게 나온다(우리는 불안정을 세기만 하고 쓰지 않는다).
+- Infernal Furnace: Ignis 에센시아로도 빨라진다(우리는 비스 중계기의 불 비스만).
+- Pickaxe of the Core: 웅크리면 힘이 꺼진다.
+- Crucible: 웅크리고 완드로 치면 비운다.
+- Advanced Alchemical Furnace: 원시 진주가 조립 뒤에도 남는다. 알렘빅은 다섯까지 쌓는다.
+- Bellows: Infernal Furnace의 플럭스를 줄인다.
+- 관의 흡입·막힘·밸브 완드 돌리기와 Research Table 두 칸은 8번 묶음에서 다룬다. 고친 뒤 그 연구 글도 바꿔야 한다.
 
 ### 확인 못 함
 

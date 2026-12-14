@@ -3,11 +3,11 @@
   "category": "misc",
   "ingredients": [
     {
-      "tag": "c:storage_blocks/amber"
+      "item": "alchemia:tallow_block"
     }
   ],
   "result": {
     "count": 9,
-    "id": "alchemia:amber"
+    "id": "alchemia:tallow"
   }
 }

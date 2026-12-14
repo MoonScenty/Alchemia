@@ -14,6 +14,14 @@
       "recipe": "alchemia:centrifuge"
     },
     {
+      "type": "text",
+      "key": "research.alchemia.centrifuge.page.2"
+    },
+    {
+      "type": "text",
+      "key": "research.alchemia.centrifuge.page.3"
+    },
+    {
       "type": "recipe",
       "recipe": "alchemia:tube_buffer"
     }

@@ -1,18 +1,17 @@
 {
   "type": "minecraft:crafting_shaped",
-  "category": "misc",
+  "category": "building",
   "key": {
     "#": {
-      "item": "alchemia:coin"
+      "tag": "c:gems/amber"
     }
   },
   "pattern": [
-    "###",
-    "###",
-    "###"
+    "##",
+    "##"
   ],
   "result": {
     "count": 1,
-    "id": "minecraft:gold_ingot"
+    "id": "alchemia:amber_block"
   }
 }

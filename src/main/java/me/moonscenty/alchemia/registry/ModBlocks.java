@@ -664,6 +664,9 @@ public class ModBlocks {
     }
 
 
+    // original BlockCosmeticSolid 5
+    public static final DeferredBlock<Block> TALLOW_BLOCK = register("tallow_block",
+            () -> new Block(stone(MapColor.TERRACOTTA_WHITE)));
     public static final DeferredBlock<HalfTransparentBlock> AMBER_BLOCK = register("amber_block", () -> new HalfTransparentBlock(amber()));
     public static final DeferredBlock<HalfTransparentBlock> AMBER_BRICKS = register("amber_bricks", () -> new HalfTransparentBlock(amber()));
 

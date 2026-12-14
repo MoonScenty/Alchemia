@@ -9,6 +9,8 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.RenderShape;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.block.state.StateDefinition;
+import net.minecraft.world.level.block.state.properties.BooleanProperty;
 
 public class ArcanePillarBlock extends Block {
     public static final MapCodec<ArcanePillarBlock> CODEC = simpleCodec(ArcanePillarBlock::new);
@@ -18,8 +20,17 @@ public class ArcanePillarBlock extends Block {
             new Vec3i(1, 2, 1), new Vec3i(1, 2, -1), new Vec3i(-1, 2, 1), new Vec3i(-1, 2, -1),
             new Vec3i(1, 1, 1), new Vec3i(1, 1, -1), new Vec3i(-1, 1, 1), new Vec3i(-1, 1, -1)};
 
+    // original: the lower half was arcane stone bricks, the upper half arcane stone
+    public static final BooleanProperty TOP = BooleanProperty.create("top");
+
     public ArcanePillarBlock(Properties properties) {
         super(properties);
+        registerDefaultState(stateDefinition.any().setValue(TOP, false));
+    }
+
+    @Override
+    protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
+        builder.add(TOP);
     }
 
     @Override

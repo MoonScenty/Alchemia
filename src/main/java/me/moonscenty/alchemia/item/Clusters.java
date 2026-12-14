@@ -20,7 +20,12 @@ public final class Clusters {
 
     public static ItemStack maybe(ItemStack drop, float chance, RandomSource random) {
         ItemStack cluster = of(drop);
-        return cluster.isEmpty() || random.nextFloat() > chance ? drop : cluster;
+        return cluster.isEmpty() || random.nextFloat() > chance * weight(cluster) ? drop : cluster;
+    }
+
+    // original Config: gold and cinnabar come up at 0.9 of the chance
+    private static float weight(ItemStack cluster) {
+        return cluster.is(ModItems.GOLD_CLUSTER.get()) || cluster.is(ModItems.CINNABAR_CLUSTER.get()) ? 0.9F : 1.0F;
     }
 
     private static Item clusterFor(ItemStack drop) {

@@ -10,6 +10,14 @@
       "key": "research.alchemia.crucible.page"
     },
     {
+      "type": "text",
+      "key": "research.alchemia.crucible.page.2"
+    },
+    {
+      "type": "text",
+      "key": "research.alchemia.crucible.page.3"
+    },
+    {
       "type": "construct",
       "blocks": [
         "alchemia:wand",
@@ -20,28 +28,27 @@
       "wide": 1
     },
     {
-      "type": "recipe",
-      "recipe": "alchemia:balanced_shard_from_air"
+      "type": "text",
+      "key": "research.alchemia.crucible.page.4"
     },
     {
       "type": "recipe",
-      "recipe": "alchemia:balanced_shard_from_fire"
+      "recipe": [
+        "alchemia:balanced_shard_from_air",
+        "alchemia:balanced_shard_from_fire",
+        "alchemia:balanced_shard_from_water",
+        "alchemia:balanced_shard_from_earth",
+        "alchemia:balanced_shard_from_order",
+        "alchemia:balanced_shard_from_entropy"
+      ]
+    },
+    {
+      "type": "text",
+      "key": "research.alchemia.crucible.page.5"
     },
     {
       "type": "recipe",
-      "recipe": "alchemia:balanced_shard_from_water"
-    },
-    {
-      "type": "recipe",
-      "recipe": "alchemia:balanced_shard_from_earth"
-    },
-    {
-      "type": "recipe",
-      "recipe": "alchemia:balanced_shard_from_order"
-    },
-    {
-      "type": "recipe",
-      "recipe": "alchemia:balanced_shard_from_entropy"
+      "recipe": "alchemia:salis_mundus_smelting"
     }
   ],
   "row": 0

@@ -12,6 +12,10 @@
     {
       "type": "recipe",
       "recipe": "alchemia:mirror_essentia"
+    },
+    {
+      "type": "text",
+      "key": "research.alchemia.mirror_essentia.page.2"
     }
   ],
   "parents": [

@@ -131,9 +131,11 @@ public class ModResearchProvider {
         r("rod_silverwood", at, ModItems.WAND_RODS.get("silverwood").get(), -2, 5, 3, ModAspects.TOOL, 6,
                 ModAspects.TREE, 6, ModAspects.MAGIC, 9).parents("rod_greatwood", "infusion")
                 .recipes("wand_rod_silverwood").in(c);
-        r("sceptre", at, ModItems.PRIMAL_CHARM.get(), 0, 4, 3, ModAspects.TOOL, 6, ModAspects.CRAFT, 6,
+        r("sceptre", at, ModItems.WAND.get(), 0, 4, 3, ModAspects.TOOL, 6, ModAspects.CRAFT, 6,
                 ModAspects.TREE, 6, ModAspects.MAGIC, 9).concealed().parents("rod_silverwood")
-                .recipes("arcane_sceptre").in(c);
+                .recipes("arcane_sceptre")
+                .icon(me.moonscenty.alchemia.item.WandItem.sceptre(me.moonscenty.alchemia.registry.ModWandParts.SILVERWOOD,
+                        me.moonscenty.alchemia.registry.ModWandParts.THAUMIUM)).in(c);
         r("rod_greatwood_staff", at, ModItems.WAND_RODS.get("greatwood_staff").get(), -1, 7, 1, ModAspects.TOOL, 3,
                 ModAspects.TREE, 6, ModAspects.MAGIC, 3).parents("rod_silverwood")
                 .recipes("wand_rod_greatwood_staff").in(c);
@@ -275,7 +277,7 @@ public class ModResearchProvider {
         elemental(c, "shovel", "elemental_shovel", -7, 6, ModAspects.TOOL, 3, ModAspects.EARTH, 3, ModAspects.CRAFT, 3);
         elemental(c, "hoe", "elemental_hoe", -7, 7, ModAspects.TOOL, 3, ModAspects.LIFE, 3, ModAspects.CROP, 3);
         r("jar_brain", at, ModBlocks.BRAIN_JAR.get(), -5, 9, 2, ModAspects.HUNGER, 3, ModAspects.MIND, 3,
-                ModAspects.UNDEAD, 3, ModAspects.GREED, 3).hidden().items(ModItems.ZOMBIE_BRAIN.get())
+                ModAspects.UNDEAD, 3, ModAspects.GREED, 3).hidden().items(ModItems.QUICKSILVER.get())
                 .entities(ModEntities.ANGRY_ZOMBIE.get(), ModEntities.FURIOUS_ZOMBIE.get()).parents("infusion")
                 .warp(3).recipes("brain_jar").in(c);
         R enchanting = r("infusion_enchantment", at, null, -6, 11, 3, ModAspects.MAGIC, 6, ModAspects.MIND, 3,
@@ -494,6 +496,7 @@ public class ModResearchProvider {
         private final String name;
         private ResourceKey<ResearchCategory> category;
         private final ItemLike icon;
+        private net.minecraft.world.item.ItemStack iconStack;
         private final int column;
         private final int row;
         private final int complexity;
@@ -534,6 +537,11 @@ public class ModResearchProvider {
 
         R picture() {
             picture = true;
+            return this;
+        }
+
+        R icon(net.minecraft.world.item.ItemStack stack) {
+            iconStack = stack;
             return this;
         }
 
@@ -627,7 +635,10 @@ public class ModResearchProvider {
         void in(BootstrapContext<ResearchEntry> context) {
             context.register(ResourceKey.create(ModResearch.ENTRY_KEY, Alchemia.id(name)), new ResearchEntry(
                     category, requirements, column, row,
-                    BuiltInRegistries.ITEM.wrapAsHolder(icon == null ? Items.AIR : icon.asItem()),
+                    iconStack != null ? iconStack.getItemHolder()
+                            : BuiltInRegistries.ITEM.wrapAsHolder(icon == null ? Items.AIR : icon.asItem()),
+                    iconStack != null ? iconStack.getComponentsPatch()
+                            : net.minecraft.core.component.DataComponentPatch.EMPTY,
                     picture ? Optional.of(Alchemia.id("textures/gui/research_icon/" + name + ".png"))
                             : Optional.empty(),
                     ids(parents), ids(hiddenParents), ids(siblings), pages(name, recipes), complexity, warp,
@@ -660,6 +671,7 @@ public class ModResearchProvider {
         ItemLike brick = Blocks.NETHER_BRICKS;
         ItemLike rock = Blocks.OBSIDIAN;
         ItemLike stone = ModBlocks.ARCANE_STONE.get();
+        ItemLike bricks = ModBlocks.ARCANE_STONE_BRICKS.block().get();
         ItemLike slab = Blocks.OAK_SLAB;
         ItemLike glass = Blocks.GLASS;
         return Map.of(
@@ -679,10 +691,10 @@ public class ModResearchProvider {
                         brick, rock, brick, rock, air, rock, brick, rock, brick,
                         brick, rock, brick, rock, Items.LAVA_BUCKET, Blocks.IRON_BARS, brick, rock, brick,
                         brick, rock, brick, rock, rock, rock, brick, rock, brick)),
-                "infusion", List.of(construct(AspectList.eachPrimal(75), 3, 3, 3,
+                "infusion", List.of(construct(me.moonscenty.alchemia.block.entity.InfusionMatrixBlockEntity.formingCost(), 3, 3, 3,
                         air, air, air, air, ModBlocks.INFUSION_MATRIX.get(), air, air, air, air,
                         stone, air, stone, air, air, air, stone, air, stone,
-                        stone, air, stone, air, ModBlocks.ARCANE_PEDESTAL.get(), air, stone, air, stone)),
+                        bricks, air, bricks, air, ModBlocks.ARCANE_PEDESTAL.get(), air, bricks, air, bricks)),
                 "adv_alchemy_furnace", List.of(construct(
                         me.moonscenty.alchemia.block.AdvancedAlchemicalFurnaceBlock.COSTS.get(), 3, 2, 3,
                         ModBlocks.ALEMBIC.get(), ModBlocks.ALCHEMICAL_CONSTRUCT.get(), ModBlocks.ALEMBIC.get(),
@@ -698,13 +710,98 @@ public class ModResearchProvider {
                         ModBlocks.ALCHEMICAL_CONSTRUCT.get(), ModBlocks.CRUCIBLE.get())));
     }
 
+    // original page order where it is more than one text and the recipes after it;
+    // T is the next text page, T@x shows only once x is known, R:a|b shows recipes in turn, C is the construct
+    private static final Map<String, String> LAYOUTS = Map.ofEntries(
+            Map.entry("basic_thaumaturgy", "T T R:wand_cap_iron R:wand"),
+            Map.entry("focus_fire", "T T R:focus_fire"),
+            Map.entry("rod_greatwood_staff", "T T R:wand_rod_greatwood_staff"),
+            Map.entry("vis_amulet", "T R:vis_amulet T"),
+            Map.entry("node_stabilizer", "T R:node_stabilizer T"),
+            Map.entry("vis_power", "T R:node_transducer T T R:vis_relay T T"),
+            Map.entry("focal_manipulation", "T R:focal_manipulator T"),
+            Map.entry("arcane_stone", "T R:arcane_stone R:arcane_stone_bricks_from_arcane_stone R:arcane_stone_bricks_stairs R:arcane_stone_bricks_slab"),
+            Map.entry("pave_ward", "T R:barrier_stone T"),
+            Map.entry("infernal_furnace", "T C T"),
+            Map.entry("bellows", "T R:bellows T"),
+            Map.entry("ench_fabric", "T R:enchanted_fabric T R:cloth_chest R:cloth_legs R:cloth_boots"),
+            Map.entry("infusion", "T R:infusion_matrix R:arcane_pedestal T C T T T"),
+            Map.entry("runic_armor", "T T R:runic_ring R:runic_amulet R:runic_girdle"),
+            Map.entry("banners", "T R:banner_white|banner_orange|banner_magenta|banner_light_blue|banner_yellow|banner_lime|banner_pink|banner_gray|banner_light_gray|banner_cyan|banner_purple|banner_blue|banner_brown|banner_green|banner_red|banner_black"),
+            Map.entry("runic_augmentation", "T R:runic_augmentation T"),
+            Map.entry("hover_harness", "T R:thaumostatic_harness T"),
+            Map.entry("mirror", "T T R:mirror T"),
+            Map.entry("mirror_essentia", "T R:mirror_essentia T"),
+            Map.entry("arcane_bore", "T R:arcane_bore T R:arcane_bore_base T"),
+            Map.entry("arcane_lamp", "T R:arcane_lamp T@arcane_bore"),
+            Map.entry("primal_arrow", "T R:primal_arrow_air|primal_arrow_fire|primal_arrow_water|primal_arrow_earth|primal_arrow_order|primal_arrow_entropy T T"),
+            Map.entry("elemental_axe", "T R:elemental_axe T"),
+            Map.entry("elemental_pick", "T R:elemental_pickaxe T"),
+            Map.entry("elemental_shovel", "T R:elemental_shovel T"),
+            Map.entry("warded_arcana", "T R:arcane_door T R:iron_arcane_key R:gold_arcane_key T R:arcane_pressure_plate T R:warded_glass"),
+            Map.entry("armor_fortress", "T T R:fortress_helm R:fortress_chest R:fortress_legs"),
+            Map.entry("crucible", "T T T C T R:balanced_shard_from_air|balanced_shard_from_fire|balanced_shard_from_water|balanced_shard_from_earth|balanced_shard_from_order|balanced_shard_from_entropy T R:salis_mundus_smelting"),
+            Map.entry("ethereal_bloom", "T R:ethereal_bloom T"),
+            Map.entry("distil_essentia", "T R:essentia_smelter T R:filter R:alembic R:alchemical_construct"),
+            Map.entry("jar_label", "T R:jar T R:jar_label T R:jar_label_writing R:jar_label_wiping"),
+            Map.entry("tubes", "T R:tube T R:tube_valve T R:essentia_resonator T"),
+            Map.entry("tube_filter", "T R:tube_filter T R:tube_restrict R:tube_oneway"),
+            Map.entry("centrifuge", "T R:centrifuge T T R:tube_buffer"),
+            Map.entry("thaumatorium", "T C T T R:mnemonic_matrix"),
+            Map.entry("aspects", "T T T"),
+            Map.entry("pech", "T T"),
+            Map.entry("nodes", "T T T"),
+            Map.entry("warp", "T T T"),
+            Map.entry("research", "T T R:thaumometer T T R:scribing_tools R:scribing_tools_from_bottle R:scribing_tools_refill T T T T T T T T"),
+            Map.entry("ore", "T T R:air_crystal|fire_crystal|water_crystal|earth_crystal|order_crystal|entropy_crystal|mixed_crystal T T"),
+            Map.entry("plants", "T R:greatwood_planks T R:silverwood_planks T T T T"),
+            Map.entry("enchant", "T T"),
+            Map.entry("node_jar", "T C T"),
+            Map.entry("deconstructor", "T R:deconstruction_table T"),
+            Map.entry("eldritch_major", "T T"),
+            Map.entry("oculus", "T R:eldritch_eye T"),
+            Map.entry("prim_pearl", "T T"),
+            Map.entry("adv_alchemy_furnace", "T R:advanced_alchemical_construct T C"),
+            Map.entry("primal_crusher", "T R:primal_crusher T"),
+            Map.entry("void_metal", "T R:void_ingot T R:void_axe R:void_sword R:void_pickaxe R:void_shovel R:void_hoe R:void_helmet R:void_chestplate R:void_leggings R:void_boots"),
+            Map.entry("essentia_reservoir", "T R:essentia_reservoir T"),
+            Map.entry("infusion_enchantment", "T T T R:infusion_enchantment_repair R:infusion_enchantment_haste R:infusion_enchantment_protection R:infusion_enchantment_fire_protection R:infusion_enchantment_blast_protection R:infusion_enchantment_projectile_protection R:infusion_enchantment_feather_falling R:infusion_enchantment_respiration R:infusion_enchantment_aqua_affinity R:infusion_enchantment_thorns R:infusion_enchantment_sharpness R:infusion_enchantment_smite R:infusion_enchantment_bane_of_arthropods R:infusion_enchantment_knockback R:infusion_enchantment_fire_aspect R:infusion_enchantment_looting R:infusion_enchantment_efficiency R:infusion_enchantment_silk_touch R:infusion_enchantment_unbreaking R:infusion_enchantment_fortune R:infusion_enchantment_power R:infusion_enchantment_punch R:infusion_enchantment_flame R:infusion_enchantment_infinity"));
+
     private static List<ResearchPage> pages(String name, List<String> recipes) {
+        String layout = LAYOUTS.get(name);
+        if (layout == null) {
+            List<ResearchPage> pages = new ArrayList<>();
+            pages.add(new ResearchPage.Text(textKey(name, 1)));
+            pages.addAll(constructs().getOrDefault(name, List.of()));
+            for (String recipe : recipes) {
+                pages.add(new ResearchPage.Recipe(Alchemia.id(recipe)));
+            }
+            return List.copyOf(pages);
+        }
         List<ResearchPage> pages = new ArrayList<>();
-        pages.add(new ResearchPage.Text("research." + Alchemia.MODID + "." + name + ".page"));
-        pages.addAll(constructs().getOrDefault(name, List.of()));
-        for (String recipe : recipes) {
-            pages.add(new ResearchPage.Recipe(Alchemia.id(recipe)));
+        int text = 0;
+        for (String token : layout.split(" ")) {
+            if (token.startsWith("T")) {
+                Optional<net.minecraft.resources.ResourceLocation> gate = token.startsWith("T@")
+                        ? Optional.of(Alchemia.id(token.substring(2))) : Optional.empty();
+                pages.add(new ResearchPage.Text(textKey(name, ++text), gate));
+            } else if (token.equals("C")) {
+                pages.addAll(constructs().get(name));
+            } else {
+                pages.add(new ResearchPage.Recipe(Arrays.stream(token.substring(2).split("\\|")).map(Alchemia::id)
+                        .toList(), Optional.empty()));
+            }
         }
         return List.copyOf(pages);
+    }
+
+    public static String textKey(String name, int page) {
+        return "research." + Alchemia.MODID + "." + name + ".page" + (page == 1 ? "" : "." + page);
+    }
+
+    // how many text pages each research has
+    public static int textPages(String name) {
+        String layout = LAYOUTS.get(name);
+        return layout == null ? 1 : (int) Arrays.stream(layout.split(" ")).filter(token -> token.startsWith("T")).count();
     }
 }

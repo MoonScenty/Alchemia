@@ -17,6 +17,10 @@
     {
       "type": "recipe",
       "recipe": "alchemia:primal_crusher"
+    },
+    {
+      "type": "text",
+      "key": "research.alchemia.primal_crusher.page.2"
     }
   ],
   "parents": [

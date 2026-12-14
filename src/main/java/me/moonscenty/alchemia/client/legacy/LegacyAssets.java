@@ -804,6 +804,8 @@ public final class LegacyAssets {
         all.add(block("cinderpearl", "cinderpearl"));
         all.add(block("vishroom", "manashroom"));
 
+        all.add(block("tallow_block", "tallowblock"));
+        all.add(block("tallow_block_top", "tallowblock_top"));
         all.add(block("amber_block", "amberblock"));
         all.add(block("amber_block_top", "amberblock_top"));
         all.add(block("amber_bricks", "amberbrick"));

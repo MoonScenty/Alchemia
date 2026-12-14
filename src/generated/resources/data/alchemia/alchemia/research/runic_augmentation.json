@@ -11,6 +11,10 @@
     {
       "type": "recipe",
       "recipe": "alchemia:runic_augmentation"
+    },
+    {
+      "type": "text",
+      "key": "research.alchemia.runic_augmentation.page.2"
     }
   ],
   "parents": [

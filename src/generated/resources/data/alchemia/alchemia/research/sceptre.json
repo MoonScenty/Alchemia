@@ -3,7 +3,12 @@
   "column": 0,
   "complexity": 3,
   "concealed": true,
-  "icon": "alchemia:primal_charm",
+  "icon": "alchemia:wand",
+  "icon_components": {
+    "alchemia:sceptre": {},
+    "alchemia:wand_cap": "alchemia:thaumium",
+    "alchemia:wand_rod": "alchemia:silverwood"
+  },
   "pages": [
     {
       "type": "text",

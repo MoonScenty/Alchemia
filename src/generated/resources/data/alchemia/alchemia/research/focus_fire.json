@@ -8,6 +8,10 @@
       "key": "research.alchemia.focus_fire.page"
     },
     {
+      "type": "text",
+      "key": "research.alchemia.focus_fire.page.2"
+    },
+    {
       "type": "recipe",
       "recipe": "alchemia:focus_fire"
     }

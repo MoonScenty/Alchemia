@@ -11,6 +11,10 @@
     {
       "type": "recipe",
       "recipe": "alchemia:bellows"
+    },
+    {
+      "type": "text",
+      "key": "research.alchemia.bellows.page.2"
     }
   ],
   "parents": [

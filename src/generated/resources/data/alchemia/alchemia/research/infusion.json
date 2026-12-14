@@ -10,6 +10,18 @@
       "key": "research.alchemia.infusion.page"
     },
     {
+      "type": "recipe",
+      "recipe": "alchemia:infusion_matrix"
+    },
+    {
+      "type": "recipe",
+      "recipe": "alchemia:arcane_pedestal"
+    },
+    {
+      "type": "text",
+      "key": "research.alchemia.infusion.page.2"
+    },
+    {
       "type": "construct",
       "blocks": [
         "minecraft:air",
@@ -30,35 +42,39 @@
         "alchemia:arcane_stone",
         "minecraft:air",
         "alchemia:arcane_stone",
-        "alchemia:arcane_stone",
+        "alchemia:arcane_stone_bricks",
         "minecraft:air",
-        "alchemia:arcane_stone",
+        "alchemia:arcane_stone_bricks",
         "minecraft:air",
         "alchemia:arcane_pedestal",
         "minecraft:air",
-        "alchemia:arcane_stone",
+        "alchemia:arcane_stone_bricks",
         "minecraft:air",
-        "alchemia:arcane_stone"
+        "alchemia:arcane_stone_bricks"
       ],
       "cost": {
-        "alchemia:aer": 75,
-        "alchemia:aqua": 75,
-        "alchemia:ignis": 75,
-        "alchemia:ordo": 75,
-        "alchemia:perditio": 75,
-        "alchemia:terra": 75
+        "alchemia:aer": 25,
+        "alchemia:aqua": 25,
+        "alchemia:ignis": 25,
+        "alchemia:ordo": 25,
+        "alchemia:perditio": 25,
+        "alchemia:terra": 25
       },
       "deep": 3,
       "tall": 3,
       "wide": 3
     },
     {
-      "type": "recipe",
-      "recipe": "alchemia:infusion_matrix"
+      "type": "text",
+      "key": "research.alchemia.infusion.page.3"
     },
     {
-      "type": "recipe",
-      "recipe": "alchemia:arcane_pedestal"
+      "type": "text",
+      "key": "research.alchemia.infusion.page.4"
+    },
+    {
+      "type": "text",
+      "key": "research.alchemia.infusion.page.5"
     }
   ],
   "parents": [

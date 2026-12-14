@@ -60,6 +60,10 @@
       "deep": 3,
       "tall": 4,
       "wide": 3
+    },
+    {
+      "type": "text",
+      "key": "research.alchemia.node_jar.page.2"
     }
   ],
   "parents": [

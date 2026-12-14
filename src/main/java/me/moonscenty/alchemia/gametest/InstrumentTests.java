@@ -94,7 +94,8 @@ public class InstrumentTests {
         ItemStack ingot = recipes.getRecipeFor(RecipeType.CRAFTING, nine, helper.getLevel())
                 .map(recipe -> recipe.value().assemble(nine, helper.getLevel().registryAccess()))
                 .orElse(ItemStack.EMPTY);
-        helper.assertTrue(ingot.is(Items.GOLD_INGOT), "nine coins should make a gold ingot, not " + ingot);
+        // original: coins only melt down
+        helper.assertTrue(ingot.isEmpty(), "nine coins are no recipe, not " + ingot);
 
         SingleRecipeInput one = new SingleRecipeInput(coin);
         ItemStack nugget = recipes.getRecipeFor(RecipeType.SMELTING, one, helper.getLevel())

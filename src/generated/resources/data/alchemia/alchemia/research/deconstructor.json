@@ -10,6 +10,10 @@
     {
       "type": "recipe",
       "recipe": "alchemia:deconstruction_table"
+    },
+    {
+      "type": "text",
+      "key": "research.alchemia.deconstructor.page.2"
     }
   ],
   "parents": [

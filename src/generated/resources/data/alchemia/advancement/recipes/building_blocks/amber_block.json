@@ -1,11 +1,11 @@
 {
   "parent": "minecraft:recipes/root",
   "criteria": {
-    "has_input": {
+    "has_amber": {
       "conditions": {
         "items": [
           {
-            "items": "#c:ores/cinnabar"
+            "items": "#c:gems/amber"
           }
         ]
       },
@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "alchemia:quicksilver_from_ore_blasting"
+        "recipe": "alchemia:amber_block"
       },
       "trigger": "minecraft:recipe_unlocked"
     }
@@ -21,12 +21,12 @@
   "requirements": [
     [
       "has_the_recipe",
-      "has_input"
+      "has_amber"
     ]
   ],
   "rewards": {
     "recipes": [
-      "alchemia:quicksilver_from_ore_blasting"
+      "alchemia:amber_block"
     ]
   }
 }

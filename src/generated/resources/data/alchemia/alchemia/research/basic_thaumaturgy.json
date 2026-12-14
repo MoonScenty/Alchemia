@@ -10,6 +10,10 @@
       "key": "research.alchemia.basic_thaumaturgy.page"
     },
     {
+      "type": "text",
+      "key": "research.alchemia.basic_thaumaturgy.page.2"
+    },
+    {
       "type": "recipe",
       "recipe": "alchemia:wand_cap_iron"
     },

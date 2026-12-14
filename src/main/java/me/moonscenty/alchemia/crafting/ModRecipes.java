@@ -29,7 +29,9 @@ public class ModRecipes {
             SERIALIZERS.register("arcane_sceptre", () -> new UnitSerializer<>(ArcaneSceptreRecipe.INSTANCE));
 
     public static final DeferredHolder<RecipeSerializer<?>, SimpleCraftingRecipeSerializer<LabelRecipe>> JAR_LABEL =
-            SERIALIZERS.register("jar_label", () -> new SimpleCraftingRecipeSerializer<>(LabelRecipe::new));
+            SERIALIZERS.register("jar_label", () -> new SimpleCraftingRecipeSerializer<>(LabelRecipe::writing));
+    public static final DeferredHolder<RecipeSerializer<?>, SimpleCraftingRecipeSerializer<LabelRecipe>> JAR_LABEL_WIPE =
+            SERIALIZERS.register("jar_label_wipe", () -> new SimpleCraftingRecipeSerializer<>(LabelRecipe::wiping));
     public static final DeferredHolder<RecipeSerializer<?>, SimpleCraftingRecipeSerializer<TripleMeatTreatRecipe>>
             TRIPLE_MEAT_TREAT = SERIALIZERS.register("triple_meat_treat",
                     () -> new SimpleCraftingRecipeSerializer<>(TripleMeatTreatRecipe::new));

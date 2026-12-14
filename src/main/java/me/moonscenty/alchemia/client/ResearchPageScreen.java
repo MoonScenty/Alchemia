@@ -26,6 +26,7 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.crafting.AbstractCookingRecipe;
 import net.minecraft.world.item.crafting.Ingredient;
 import net.minecraft.world.item.crafting.Recipe;
+import net.minecraft.Util;
 import net.minecraft.world.item.crafting.RecipeHolder;
 import net.minecraft.world.item.crafting.ShapedRecipe;
 
@@ -183,7 +184,7 @@ public class ResearchPageScreen extends Screen {
     }
 
     private void drawRecipe(GuiGraphics graphics, ResearchPage.Recipe page, int x, int y) {
-        Optional<RecipeHolder<?>> found = minecraft.level.getRecipeManager().byKey(page.recipe());
+        Optional<RecipeHolder<?>> found = minecraft.level.getRecipeManager().byKey(page.showing(Util.getMillis()));
         if (found.isEmpty()) {
             graphics.drawString(font, Component.translatable("research.alchemia.recipe_missing"), x, y, 0xFF8A3020,
                     false);
@@ -199,6 +200,8 @@ public class ResearchPageScreen extends Screen {
             drawInfusion(graphics, infusion, result, x, y);
         } else if (recipe instanceof ArcaneRecipe arcane) {
             drawArcane(graphics, recipe, arcane, result, x, y);
+        } else if (recipe instanceof me.moonscenty.alchemia.crafting.LabelRecipe label) {
+            drawLabelling(graphics, label, x, y);
         } else {
             drawCrafting(graphics, recipe, result, x, y);
         }
@@ -221,6 +224,27 @@ public class ResearchPageScreen extends Screen {
         plate(graphics, x + 40, y + 24, 40, 6, 32, 32);
         drawStack(graphics, result, x + 48, y + 32);
         drawGrid(graphics, recipe, x + 16, y + 76);
+    }
+
+    // original JarLabel0..n go through every aspect in turn; JarLabelNull wipes a label of aqua
+    private void drawLabelling(GuiGraphics graphics, me.moonscenty.alchemia.crafting.LabelRecipe label, int x, int y) {
+        heading(graphics, "research.alchemia.crafting", x, y);
+        plate(graphics, x + 4, y + 64, 120, 30, 104, 104);
+        plate(graphics, x + 40, y + 24, 40, 6, 32, 32);
+        ItemStack blank = new ItemStack(me.moonscenty.alchemia.registry.ModItems.JAR_LABEL.get());
+        if (label.wipes()) {
+            drawStack(graphics, blank, x + 48, y + 32);
+            drawStack(graphics, me.moonscenty.alchemia.block.JarBlock.labelFor(
+                    me.moonscenty.alchemia.registry.ModAspects.WATER), x + 16, y + 76);
+            return;
+        }
+        List<Holder<Aspect>> all = me.moonscenty.alchemia.registry.ModAspects.REGISTRY.holders()
+                .map(holder -> (Holder<Aspect>) holder).toList();
+        Holder<Aspect> one = all.get((int) (Util.getMillis() / 1000L % all.size()));
+        drawStack(graphics, me.moonscenty.alchemia.block.JarBlock.labelFor(one), x + 48, y + 32);
+        drawStack(graphics, blank, x + 16, y + 76);
+        drawStack(graphics, me.moonscenty.alchemia.item.PhialItem.filled(
+                new ItemStack(me.moonscenty.alchemia.registry.ModItems.PHIAL.get()), one), x + 48, y + 76);
     }
 
     private void drawArcane(GuiGraphics graphics, Recipe<?> recipe, ArcaneRecipe arcane, ItemStack result, int x,

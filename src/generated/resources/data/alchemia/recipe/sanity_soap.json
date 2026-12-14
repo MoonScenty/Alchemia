@@ -7,7 +7,7 @@
     "alchemia:sano": 16
   },
   "catalyst": {
-    "item": "alchemia:flesh_block"
+    "item": "alchemia:tallow_block"
   },
   "research": "alchemia:sane_soap",
   "result": {

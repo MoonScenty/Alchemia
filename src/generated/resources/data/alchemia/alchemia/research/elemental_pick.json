@@ -12,6 +12,10 @@
     {
       "type": "recipe",
       "recipe": "alchemia:elemental_pickaxe"
+    },
+    {
+      "type": "text",
+      "key": "research.alchemia.elemental_pick.page.2"
     }
   ],
   "parents": [

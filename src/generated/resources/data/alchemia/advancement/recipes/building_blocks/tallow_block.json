@@ -1,11 +1,11 @@
 {
   "parent": "minecraft:recipes/root",
   "criteria": {
-    "has_input": {
+    "has_tallow": {
       "conditions": {
         "items": [
           {
-            "items": "#c:gems/amber"
+            "items": "alchemia:tallow"
           }
         ]
       },
@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "alchemia:amber_block_from_amber"
+        "recipe": "alchemia:tallow_block"
       },
       "trigger": "minecraft:recipe_unlocked"
     }
@@ -21,12 +21,12 @@
   "requirements": [
     [
       "has_the_recipe",
-      "has_input"
+      "has_tallow"
     ]
   ],
   "rewards": {
     "recipes": [
-      "alchemia:amber_block_from_amber"
+      "alchemia:tallow_block"
     ]
   }
 }

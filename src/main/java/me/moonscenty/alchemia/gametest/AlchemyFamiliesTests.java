@@ -33,9 +33,27 @@ public class AlchemyFamiliesTests {
     @GameTest(template = TEMPLATE)
     public static void theMatrixHasTheOriginalCentre(GameTestHelper helper) {
         var recipes = helper.getLevel().getRecipeManager();
-        var nitor = new net.minecraft.world.item.ItemStack(me.moonscenty.alchemia.registry.ModBlocks.NITOR.get());
-        helper.assertTrue(recipes.byKey(Alchemia.id("infusion_matrix")).orElseThrow().value().getIngredients().get(4)
-                .test(nitor), "the matrix is built round nitor");
+        var ingredients = recipes.byKey(Alchemia.id("infusion_matrix")).orElseThrow().value().getIngredients();
+        helper.assertTrue(ingredients.get(4).test(new net.minecraft.world.item.ItemStack(
+                net.minecraft.world.item.Items.ENDER_PEARL)), "the matrix is built round an ender pearl");
+        helper.assertTrue(ingredients.get(0).test(new net.minecraft.world.item.ItemStack(
+                me.moonscenty.alchemia.registry.ModBlocks.ARCANE_STONE.get())), "in arcane stone");
+        var pedestal = recipes.byKey(Alchemia.id("arcane_pedestal")).orElseThrow().value();
+        helper.assertValueEqual(pedestal.getResultItem(helper.getLevel().registryAccess()).getCount(), 2,
+                "and pedestals come in pairs");
+        helper.succeed();
+    }
+
+    @GameTest(template = TEMPLATE)
+    public static void soapIsBoiledFromTallow(GameTestHelper helper) {
+        var recipes = helper.getLevel().getRecipeManager();
+        var soap = (me.moonscenty.alchemia.crafting.CrucibleRecipe) recipes.byKey(Alchemia.id("sanity_soap"))
+                .orElseThrow().value();
+        helper.assertTrue(soap.catalyst().test(new net.minecraft.world.item.ItemStack(
+                me.moonscenty.alchemia.registry.ModBlocks.TALLOW_BLOCK.get())), "the soap starts from a tallow block");
+        helper.assertTrue(me.moonscenty.alchemia.block.entity.InfernalFurnaceBlockEntity.bonus(
+                new net.minecraft.world.item.ItemStack(net.minecraft.world.item.Items.COPPER_ORE))
+                .is(me.moonscenty.alchemia.registry.ModItems.COPPER_NUGGET.get()), "and copper ore smelts with a nugget over");
         helper.succeed();
     }
 }

@@ -31,6 +31,7 @@ public record ResearchEntry(
         int column,
         int row,
         Holder<Item> icon,
+        net.minecraft.core.component.DataComponentPatch iconComponents,
         Optional<ResourceLocation> texture,
         List<ResourceLocation> parents,
         List<ResourceLocation> hiddenParents,
@@ -47,6 +48,8 @@ public record ResearchEntry(
             Codec.INT.fieldOf("column").forGetter(ResearchEntry::column),
             Codec.INT.fieldOf("row").forGetter(ResearchEntry::row),
             BuiltInRegistries.ITEM.holderByNameCodec().fieldOf("icon").forGetter(ResearchEntry::icon),
+            net.minecraft.core.component.DataComponentPatch.CODEC.optionalFieldOf("icon_components",
+                    net.minecraft.core.component.DataComponentPatch.EMPTY).forGetter(ResearchEntry::iconComponents),
             ResourceLocation.CODEC.optionalFieldOf("texture").forGetter(ResearchEntry::texture),
             ResourceLocation.CODEC.listOf().optionalFieldOf("parents", List.of()).forGetter(ResearchEntry::parents),
             ResourceLocation.CODEC.listOf().optionalFieldOf("hidden_parents", List.of())
@@ -112,7 +115,7 @@ public record ResearchEntry(
     }
 
     public ItemStack iconStack() {
-        return new ItemStack(icon);
+        return new ItemStack(icon, 1, iconComponents);
     }
 
     public static Component displayName(ResourceLocation id) {

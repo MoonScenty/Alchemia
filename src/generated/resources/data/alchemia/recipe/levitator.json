@@ -14,7 +14,7 @@
       "tag": "alchemia:nitor"
     },
     "W": {
-      "tag": "minecraft:planks"
+      "item": "alchemia:greatwood_planks"
     }
   },
   "pattern": [

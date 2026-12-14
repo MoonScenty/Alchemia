@@ -12,6 +12,10 @@
     {
       "type": "recipe",
       "recipe": "alchemia:elemental_axe"
+    },
+    {
+      "type": "text",
+      "key": "research.alchemia.elemental_axe.page.2"
     }
   ],
   "parents": [

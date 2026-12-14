@@ -188,6 +188,8 @@ public class InfernalFurnaceBlockEntity extends BlockEntity implements WorldlyCo
             nugget = Items.GOLD_NUGGET;
         } else if (input.is(ModTags.Items.ORES_CINNABAR) || input.is(ModItems.CINNABAR_CLUSTER.get())) {
             nugget = ModItems.QUICKSILVER_DROP.get();
+        } else if (input.is(Tags.Items.ORES_COPPER) || input.is(ModItems.COPPER_CLUSTER.get())) {
+            nugget = ModItems.COPPER_NUGGET.get();
         } else if (input.is(Items.BEEF)) {
             nugget = ModItems.MEAT_CHUNKS.get("beef").get();
         } else if (input.is(Items.CHICKEN)) {

@@ -10,67 +10,24 @@
     },
     {
       "type": "recipe",
-      "recipe": "alchemia:banner_white"
-    },
-    {
-      "type": "recipe",
-      "recipe": "alchemia:banner_orange"
-    },
-    {
-      "type": "recipe",
-      "recipe": "alchemia:banner_magenta"
-    },
-    {
-      "type": "recipe",
-      "recipe": "alchemia:banner_light_blue"
-    },
-    {
-      "type": "recipe",
-      "recipe": "alchemia:banner_yellow"
-    },
-    {
-      "type": "recipe",
-      "recipe": "alchemia:banner_lime"
-    },
-    {
-      "type": "recipe",
-      "recipe": "alchemia:banner_pink"
-    },
-    {
-      "type": "recipe",
-      "recipe": "alchemia:banner_gray"
-    },
-    {
-      "type": "recipe",
-      "recipe": "alchemia:banner_light_gray"
-    },
-    {
-      "type": "recipe",
-      "recipe": "alchemia:banner_cyan"
-    },
-    {
-      "type": "recipe",
-      "recipe": "alchemia:banner_purple"
-    },
-    {
-      "type": "recipe",
-      "recipe": "alchemia:banner_blue"
-    },
-    {
-      "type": "recipe",
-      "recipe": "alchemia:banner_brown"
-    },
-    {
-      "type": "recipe",
-      "recipe": "alchemia:banner_green"
-    },
-    {
-      "type": "recipe",
-      "recipe": "alchemia:banner_red"
-    },
-    {
-      "type": "recipe",
-      "recipe": "alchemia:banner_black"
+      "recipe": [
+        "alchemia:banner_white",
+        "alchemia:banner_orange",
+        "alchemia:banner_magenta",
+        "alchemia:banner_light_blue",
+        "alchemia:banner_yellow",
+        "alchemia:banner_lime",
+        "alchemia:banner_pink",
+        "alchemia:banner_gray",
+        "alchemia:banner_light_gray",
+        "alchemia:banner_cyan",
+        "alchemia:banner_purple",
+        "alchemia:banner_blue",
+        "alchemia:banner_brown",
+        "alchemia:banner_green",
+        "alchemia:banner_red",
+        "alchemia:banner_black"
+      ]
     }
   ],
   "requirements": {

@@ -15,6 +15,10 @@
     {
       "type": "recipe",
       "recipe": "alchemia:focal_manipulator"
+    },
+    {
+      "type": "text",
+      "key": "research.alchemia.focal_manipulation.page.2"
     }
   ],
   "parents": [

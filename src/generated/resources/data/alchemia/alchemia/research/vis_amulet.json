@@ -12,6 +12,10 @@
     {
       "type": "recipe",
       "recipe": "alchemia:vis_amulet"
+    },
+    {
+      "type": "text",
+      "key": "research.alchemia.vis_amulet.page.2"
     }
   ],
   "parents": [

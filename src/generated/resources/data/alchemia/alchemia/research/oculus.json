@@ -11,6 +11,10 @@
     {
       "type": "recipe",
       "recipe": "alchemia:eldritch_eye"
+    },
+    {
+      "type": "text",
+      "key": "research.alchemia.oculus.page.2"
     }
   ],
   "parents": [

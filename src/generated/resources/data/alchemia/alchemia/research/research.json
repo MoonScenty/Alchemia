@@ -10,8 +10,20 @@
       "key": "research.alchemia.research.page"
     },
     {
+      "type": "text",
+      "key": "research.alchemia.research.page.2"
+    },
+    {
       "type": "recipe",
       "recipe": "alchemia:thaumometer"
+    },
+    {
+      "type": "text",
+      "key": "research.alchemia.research.page.3"
+    },
+    {
+      "type": "text",
+      "key": "research.alchemia.research.page.4"
     },
     {
       "type": "recipe",
@@ -24,6 +36,38 @@
     {
       "type": "recipe",
       "recipe": "alchemia:scribing_tools_refill"
+    },
+    {
+      "type": "text",
+      "key": "research.alchemia.research.page.5"
+    },
+    {
+      "type": "text",
+      "key": "research.alchemia.research.page.6"
+    },
+    {
+      "type": "text",
+      "key": "research.alchemia.research.page.7"
+    },
+    {
+      "type": "text",
+      "key": "research.alchemia.research.page.8"
+    },
+    {
+      "type": "text",
+      "key": "research.alchemia.research.page.9"
+    },
+    {
+      "type": "text",
+      "key": "research.alchemia.research.page.10"
+    },
+    {
+      "type": "text",
+      "key": "research.alchemia.research.page.11"
+    },
+    {
+      "type": "text",
+      "key": "research.alchemia.research.page.12"
     }
   ],
   "round": true,

@@ -11,27 +11,22 @@
     },
     {
       "type": "recipe",
-      "recipe": "alchemia:primal_arrow_air"
+      "recipe": [
+        "alchemia:primal_arrow_air",
+        "alchemia:primal_arrow_fire",
+        "alchemia:primal_arrow_water",
+        "alchemia:primal_arrow_earth",
+        "alchemia:primal_arrow_order",
+        "alchemia:primal_arrow_entropy"
+      ]
     },
     {
-      "type": "recipe",
-      "recipe": "alchemia:primal_arrow_fire"
+      "type": "text",
+      "key": "research.alchemia.primal_arrow.page.2"
     },
     {
-      "type": "recipe",
-      "recipe": "alchemia:primal_arrow_water"
-    },
-    {
-      "type": "recipe",
-      "recipe": "alchemia:primal_arrow_earth"
-    },
-    {
-      "type": "recipe",
-      "recipe": "alchemia:primal_arrow_order"
-    },
-    {
-      "type": "recipe",
-      "recipe": "alchemia:primal_arrow_entropy"
+      "type": "text",
+      "key": "research.alchemia.primal_arrow.page.3"
     }
   ],
   "parents": [

@@ -161,7 +161,7 @@ public class DistilleryTests {
 
     @GameTest(template = TEMPLATE)
     public static void aLabelIsWrittenFromAPhial(GameTestHelper helper) {
-        LabelRecipe recipe = new LabelRecipe(CraftingBookCategory.MISC);
+        LabelRecipe recipe = LabelRecipe.writing(CraftingBookCategory.MISC);
         CraftingInput bench = CraftingInput.of(2, 1,
                 List.of(new ItemStack(ModItems.JAR_LABEL.get()), phialOf(ModAspects.FIRE)));
 
@@ -179,7 +179,7 @@ public class DistilleryTests {
 
     @GameTest(template = TEMPLATE)
     public static void aLabelIsRubbedOut(GameTestHelper helper) {
-        LabelRecipe recipe = new LabelRecipe(CraftingBookCategory.MISC);
+        LabelRecipe recipe = LabelRecipe.wiping(CraftingBookCategory.MISC);
         CraftingInput bench = CraftingInput.of(1, 1, List.of(JarBlock.labelFor(ModAspects.FIRE)));
 
         helper.assertTrue(recipe.matches(bench, helper.getLevel()), "a written label on its own is a recipe");
@@ -188,6 +188,9 @@ public class DistilleryTests {
 
         CraftingInput blank = CraftingInput.of(1, 1, List.of(new ItemStack(ModItems.JAR_LABEL.get())));
         helper.assertTrue(!recipe.matches(blank, helper.getLevel()), "a blank one is nothing to work on");
+        CraftingInput writing = CraftingInput.of(2, 1,
+                List.of(new ItemStack(ModItems.JAR_LABEL.get()), phialOf(ModAspects.FIRE)));
+        helper.assertTrue(!recipe.matches(writing, helper.getLevel()), "and writing is the other recipe's work");
         helper.succeed();
     }
 

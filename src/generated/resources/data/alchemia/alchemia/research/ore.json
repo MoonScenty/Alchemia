@@ -10,32 +10,28 @@
       "key": "research.alchemia.ore.page"
     },
     {
-      "type": "recipe",
-      "recipe": "alchemia:air_crystal"
+      "type": "text",
+      "key": "research.alchemia.ore.page.2"
     },
     {
       "type": "recipe",
-      "recipe": "alchemia:fire_crystal"
+      "recipe": [
+        "alchemia:air_crystal",
+        "alchemia:fire_crystal",
+        "alchemia:water_crystal",
+        "alchemia:earth_crystal",
+        "alchemia:order_crystal",
+        "alchemia:entropy_crystal",
+        "alchemia:mixed_crystal"
+      ]
     },
     {
-      "type": "recipe",
-      "recipe": "alchemia:water_crystal"
+      "type": "text",
+      "key": "research.alchemia.ore.page.3"
     },
     {
-      "type": "recipe",
-      "recipe": "alchemia:earth_crystal"
-    },
-    {
-      "type": "recipe",
-      "recipe": "alchemia:order_crystal"
-    },
-    {
-      "type": "recipe",
-      "recipe": "alchemia:entropy_crystal"
-    },
-    {
-      "type": "recipe",
-      "recipe": "alchemia:mixed_crystal"
+      "type": "text",
+      "key": "research.alchemia.ore.page.4"
     }
   ],
   "round": true,

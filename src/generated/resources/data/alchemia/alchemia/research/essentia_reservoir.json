@@ -11,6 +11,10 @@
     {
       "type": "recipe",
       "recipe": "alchemia:essentia_reservoir"
+    },
+    {
+      "type": "text",
+      "key": "research.alchemia.essentia_reservoir.page.2"
     }
   ],
   "parents": [

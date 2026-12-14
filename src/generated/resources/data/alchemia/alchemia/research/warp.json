@@ -8,6 +8,14 @@
     {
       "type": "text",
       "key": "research.alchemia.warp.page"
+    },
+    {
+      "type": "text",
+      "key": "research.alchemia.warp.page.2"
+    },
+    {
+      "type": "text",
+      "key": "research.alchemia.warp.page.3"
     }
   ],
   "round": true,

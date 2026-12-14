@@ -1,5 +1,7 @@
 package me.moonscenty.alchemia.block.entity;
 
+import me.moonscenty.alchemia.block.ArcanePillarBlock;
+
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
@@ -123,7 +125,8 @@ public class InfusionMatrixBlockEntity extends SyncedBlockEntity {
             new Vec3i(-1, -2, -1));
 
     public boolean built(Level level) {
-        return standing(level, ModBlocks.ARCANE_STONE.get()) || standing(level, ModBlocks.ARCANE_PILLAR.get());
+        return standing(level, ModBlocks.ARCANE_STONE_BRICKS.block().get(), ModBlocks.ARCANE_STONE.get())
+                || standing(level, ModBlocks.ARCANE_PILLAR.get(), ModBlocks.ARCANE_PILLAR.get());
     }
 
     // original: the cells between the corners are empty, bar the pedestal
@@ -142,12 +145,13 @@ public class InfusionMatrixBlockEntity extends SyncedBlockEntity {
         return true;
     }
 
-    private boolean standing(Level level, Block corner) {
+    private boolean standing(Level level, Block foot, Block head) {
         if (!(level.getBlockEntity(worldPosition.below(UNDER)) instanceof ArcanePedestalBlockEntity)) {
             return false;
         }
-        for (BlockPos at : columns()) {
-            if (!level.getBlockState(at).is(corner)) {
+        for (Vec3i corner : CORNERS) {
+            BlockPos at = worldPosition.offset(corner);
+            if (!level.getBlockState(at).is(foot) || !level.getBlockState(at.above()).is(head)) {
                 return false;
             }
         }
@@ -223,30 +227,28 @@ public class InfusionMatrixBlockEntity extends SyncedBlockEntity {
         return tenths;
     }
 
-    private List<BlockPos> columns() {
-        List<BlockPos> all = new ArrayList<>();
-        for (Vec3i corner : CORNERS) {
-            BlockPos foot = worldPosition.offset(corner);
-            all.add(foot);
-            all.add(foot.above());
-        }
-        return all;
-    }
-
     private void raise(Level level) {
         if (!built(level)) {
             return;
         }
-        for (BlockPos at : columns()) {
-            level.setBlock(at, ModBlocks.ARCANE_PILLAR.get().defaultBlockState(), Block.UPDATE_ALL);
+        BlockState pillar = ModBlocks.ARCANE_PILLAR.get().defaultBlockState();
+        for (Vec3i corner : CORNERS) {
+            BlockPos foot = worldPosition.offset(corner);
+            level.setBlock(foot, pillar.setValue(ArcanePillarBlock.TOP, false), Block.UPDATE_ALL);
+            level.setBlock(foot.above(), pillar.setValue(ArcanePillarBlock.TOP, true), Block.UPDATE_ALL);
         }
     }
 
     private void lower(Level level) {
-        for (BlockPos at : columns()) {
-            BlockState there = level.getBlockState(at);
-            if (there.is(ModBlocks.ARCANE_PILLAR.get())) {
-                level.setBlock(at, ModBlocks.ARCANE_STONE.get().defaultBlockState(), Block.UPDATE_ALL);
+        for (Vec3i corner : CORNERS) {
+            BlockPos foot = worldPosition.offset(corner);
+            for (BlockPos at : List.of(foot, foot.above())) {
+                BlockState there = level.getBlockState(at);
+                if (there.is(ModBlocks.ARCANE_PILLAR.get())) {
+                    Block back = there.getValue(ArcanePillarBlock.TOP) ? ModBlocks.ARCANE_STONE.get()
+                            : ModBlocks.ARCANE_STONE_BRICKS.block().get();
+                    level.setBlock(at, back.defaultBlockState(), Block.UPDATE_ALL);
+                }
             }
         }
     }

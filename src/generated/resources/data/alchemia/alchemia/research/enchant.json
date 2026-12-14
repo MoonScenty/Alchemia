@@ -8,6 +8,10 @@
     {
       "type": "text",
       "key": "research.alchemia.enchant.page"
+    },
+    {
+      "type": "text",
+      "key": "research.alchemia.enchant.page.2"
     }
   ],
   "round": true,

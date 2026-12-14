@@ -12,6 +12,10 @@
       "recipe": "alchemia:essentia_smelter"
     },
     {
+      "type": "text",
+      "key": "research.alchemia.distil_essentia.page.2"
+    },
+    {
       "type": "recipe",
       "recipe": "alchemia:filter"
     },

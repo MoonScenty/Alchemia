@@ -14,9 +14,25 @@ import net.minecraft.world.item.crafting.RecipeSerializer;
 import net.minecraft.world.level.Level;
 
 // The phial's essentia isn't spent: a label records a name, not an amount. A written label on its own is wiped.
+// original: writing (JarLabel0..n) and wiping (JarLabelNull) are separate recipes
 public class LabelRecipe extends CustomRecipe {
-    public LabelRecipe(CraftingBookCategory category) {
+    private final boolean wipe;
+
+    private LabelRecipe(CraftingBookCategory category, boolean wipe) {
         super(category);
+        this.wipe = wipe;
+    }
+
+    public static LabelRecipe writing(CraftingBookCategory category) {
+        return new LabelRecipe(category, false);
+    }
+
+    public static LabelRecipe wiping(CraftingBookCategory category) {
+        return new LabelRecipe(category, true);
+    }
+
+    public boolean wipes() {
+        return wipe;
     }
 
     @Override
@@ -29,7 +45,7 @@ public class LabelRecipe extends CustomRecipe {
         return assembled(input);
     }
 
-    private static ItemStack assembled(CraftingInput input) {
+    private ItemStack assembled(CraftingInput input) {
         ItemStack label = ItemStack.EMPTY;
         ItemStack phial = ItemStack.EMPTY;
         for (int square = 0; square < input.size(); square++) {
@@ -50,9 +66,9 @@ public class LabelRecipe extends CustomRecipe {
         }
         boolean written = label.has(ModDataComponents.ESSENTIA.get());
         if (phial.isEmpty()) {
-            return written ? new ItemStack(ModItems.JAR_LABEL.get()) : ItemStack.EMPTY;
+            return wipe && written ? new ItemStack(ModItems.JAR_LABEL.get()) : ItemStack.EMPTY;
         }
-        return written ? ItemStack.EMPTY
+        return wipe || written ? ItemStack.EMPTY
                 : PhialItem.inside(phial).map(JarBlock::labelFor).orElse(ItemStack.EMPTY);
     }
 
@@ -75,6 +91,6 @@ public class LabelRecipe extends CustomRecipe {
 
     @Override
     public RecipeSerializer<?> getSerializer() {
-        return ModRecipes.JAR_LABEL.get();
+        return wipe ? ModRecipes.JAR_LABEL_WIPE.get() : ModRecipes.JAR_LABEL.get();
     }
 }

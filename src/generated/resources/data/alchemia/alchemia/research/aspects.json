@@ -8,6 +8,14 @@
     {
       "type": "text",
       "key": "research.alchemia.aspects.page"
+    },
+    {
+      "type": "text",
+      "key": "research.alchemia.aspects.page.2"
+    },
+    {
+      "type": "text",
+      "key": "research.alchemia.aspects.page.3"
     }
   ],
   "round": true,

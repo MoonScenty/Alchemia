@@ -4,16 +4,16 @@
     "B": {
       "tag": "alchemia:shards"
     },
-    "N": {
-      "tag": "alchemia:nitor"
+    "E": {
+      "item": "minecraft:ender_pearl"
     },
     "S": {
-      "item": "alchemia:arcane_stone_bricks"
+      "item": "alchemia:arcane_stone"
     }
   },
   "pattern": [
     "SBS",
-    "BNB",
+    "BEB",
     "SBS"
   ],
   "research": "alchemia:infusion",

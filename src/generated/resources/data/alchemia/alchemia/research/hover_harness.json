@@ -12,6 +12,10 @@
     {
       "type": "recipe",
       "recipe": "alchemia:thaumostatic_harness"
+    },
+    {
+      "type": "text",
+      "key": "research.alchemia.hover_harness.page.2"
     }
   ],
   "parents": [

@@ -12,6 +12,10 @@
       "recipe": "alchemia:enchanted_fabric"
     },
     {
+      "type": "text",
+      "key": "research.alchemia.ench_fabric.page.2"
+    },
+    {
       "type": "recipe",
       "recipe": "alchemia:cloth_chest"
     },

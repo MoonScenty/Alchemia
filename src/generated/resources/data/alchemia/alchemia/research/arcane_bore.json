@@ -14,8 +14,16 @@
       "recipe": "alchemia:arcane_bore"
     },
     {
+      "type": "text",
+      "key": "research.alchemia.arcane_bore.page.2"
+    },
+    {
       "type": "recipe",
       "recipe": "alchemia:arcane_bore_base"
+    },
+    {
+      "type": "text",
+      "key": "research.alchemia.arcane_bore.page.3"
     }
   ],
   "parents": [

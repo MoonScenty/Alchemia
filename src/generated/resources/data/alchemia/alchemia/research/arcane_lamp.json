@@ -10,6 +10,11 @@
     {
       "type": "recipe",
       "recipe": "alchemia:arcane_lamp"
+    },
+    {
+      "type": "text",
+      "gate": "alchemia:arcane_bore",
+      "key": "research.alchemia.arcane_lamp.page.2"
     }
   ],
   "parents": [

@@ -3,11 +3,11 @@
   "category": "misc",
   "ingredients": [
     {
-      "item": "alchemia:flesh_block"
+      "item": "alchemia:amber_block"
     }
   ],
   "result": {
-    "count": 9,
-    "id": "minecraft:rotten_flesh"
+    "count": 4,
+    "id": "alchemia:amber"
   }
 }

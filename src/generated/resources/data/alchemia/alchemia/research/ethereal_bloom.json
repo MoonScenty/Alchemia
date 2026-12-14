@@ -13,6 +13,10 @@
     {
       "type": "recipe",
       "recipe": "alchemia:ethereal_bloom"
+    },
+    {
+      "type": "text",
+      "key": "research.alchemia.ethereal_bloom.page.2"
     }
   ],
   "parents": [

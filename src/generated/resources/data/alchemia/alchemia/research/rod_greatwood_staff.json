@@ -8,6 +8,10 @@
       "key": "research.alchemia.rod_greatwood_staff.page"
     },
     {
+      "type": "text",
+      "key": "research.alchemia.rod_greatwood_staff.page.2"
+    },
+    {
       "type": "recipe",
       "recipe": "alchemia:wand_rod_greatwood_staff"
     }

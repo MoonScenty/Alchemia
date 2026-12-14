@@ -7,6 +7,10 @@
     {
       "type": "text",
       "key": "research.alchemia.prim_pearl.page"
+    },
+    {
+      "type": "text",
+      "key": "research.alchemia.prim_pearl.page.2"
     }
   ],
   "parents": [

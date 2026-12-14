@@ -8,6 +8,10 @@
     {
       "type": "text",
       "key": "research.alchemia.pech.page"
+    },
+    {
+      "type": "text",
+      "key": "research.alchemia.pech.page.2"
     }
   ],
   "round": true,

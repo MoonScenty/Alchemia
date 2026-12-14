@@ -11,6 +11,26 @@
     {
       "type": "recipe",
       "recipe": "alchemia:jar"
+    },
+    {
+      "type": "text",
+      "key": "research.alchemia.jar_label.page.2"
+    },
+    {
+      "type": "recipe",
+      "recipe": "alchemia:jar_label"
+    },
+    {
+      "type": "text",
+      "key": "research.alchemia.jar_label.page.3"
+    },
+    {
+      "type": "recipe",
+      "recipe": "alchemia:jar_label_writing"
+    },
+    {
+      "type": "recipe",
+      "recipe": "alchemia:jar_label_wiping"
     }
   ],
   "parents": [

@@ -26,22 +26,22 @@
       "item": "alchemia:wand_rod_obsidian"
     },
     {
-      "item": "alchemia:wand_rod_blaze"
-    },
-    {
       "item": "alchemia:wand_rod_ice"
-    },
-    {
-      "item": "alchemia:primal_charm"
     },
     {
       "item": "alchemia:wand_rod_quartz"
     },
     {
-      "item": "alchemia:wand_rod_bone"
+      "item": "alchemia:primal_charm"
     },
     {
       "item": "alchemia:wand_rod_reed"
+    },
+    {
+      "item": "alchemia:wand_rod_blaze"
+    },
+    {
+      "item": "alchemia:wand_rod_bone"
     }
   ]
 }

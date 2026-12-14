@@ -10,6 +10,10 @@
       "key": "research.alchemia.armor_fortress.page"
     },
     {
+      "type": "text",
+      "key": "research.alchemia.armor_fortress.page.2"
+    },
+    {
       "type": "recipe",
       "recipe": "alchemia:fortress_helm"
     },

@@ -1,9 +1,9 @@
 {
   "type": "minecraft:crafting_shaped",
-  "category": "misc",
+  "category": "building",
   "key": {
     "#": {
-      "tag": "c:gems/amber"
+      "item": "alchemia:tallow"
     }
   },
   "pattern": [
@@ -13,6 +13,6 @@
   ],
   "result": {
     "count": 1,
-    "id": "alchemia:amber_block"
+    "id": "alchemia:tallow_block"
   }
 }

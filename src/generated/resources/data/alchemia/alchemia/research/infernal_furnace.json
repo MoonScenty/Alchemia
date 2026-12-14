@@ -47,6 +47,10 @@
       "deep": 3,
       "tall": 3,
       "wide": 3
+    },
+    {
+      "type": "text",
+      "key": "research.alchemia.infernal_furnace.page.2"
     }
   ],
   "parents": [
