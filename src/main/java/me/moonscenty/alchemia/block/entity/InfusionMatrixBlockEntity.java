@@ -82,7 +82,9 @@ public class InfusionMatrixBlockEntity extends SyncedBlockEntity {
     private int cost = FULL_COST;
     private int counter;
     // a timestamp, not a counter, so the client can animate without per-tick sync
-    private long woken;
+    // original startUp and craftCount: client side, for drawing only
+    private float startUp;
+    private int craftCount;
     private int watch;
     private int humming = -1;
 
@@ -110,8 +112,12 @@ public class InfusionMatrixBlockEntity extends SyncedBlockEntity {
         return cost;
     }
 
-    public long wokenAt() {
-        return woken;
+    public float startUp() {
+        return startUp;
+    }
+
+    public int craftCount() {
+        return craftCount;
     }
 
     public AspectList owed() {
@@ -253,7 +259,6 @@ public class InfusionMatrixBlockEntity extends SyncedBlockEntity {
         // original: a formed altar that fell asleep wakes again for nothing
         if (!awake && formed(level)) {
             awake = true;
-            woken = level.getGameTime();
             watch = 0;
             changed();
             return Woken.WOKEN;
@@ -270,7 +275,6 @@ public class InfusionMatrixBlockEntity extends SyncedBlockEntity {
             raise(level);
             level.blockEvent(worldPosition, getBlockState().getBlock(), FORMED, 0);
             awake = true;
-            woken = level.getGameTime();
             watch = 0;
             changed();
             return Woken.WOKEN;
@@ -361,6 +365,7 @@ public class InfusionMatrixBlockEntity extends SyncedBlockEntity {
     }
 
     public static void clientTick(Level level, BlockPos pos, BlockState state, InfusionMatrixBlockEntity matrix) {
+        matrix.windUp();
         if (!matrix.busy() || !matrix.awake) {
             matrix.humming = -1;
             return;
@@ -373,6 +378,26 @@ public class InfusionMatrixBlockEntity extends SyncedBlockEntity {
             level.playLocalSound(x, y, z, ModSounds.INFUSER_START.get(), SoundSource.BLOCKS, 0.5F, 1.0F, false);
         } else if (matrix.humming % HUMS_EVERY == 0) {
             level.playLocalSound(x, y, z, ModSounds.INFUSER.get(), SoundSource.BLOCKS, 0.5F, 1.0F, false);
+        }
+    }
+
+    // original doEffects: craftCount runs free while crafting, then falls back from 50
+    private void windUp() {
+        if (busy() && awake) {
+            craftCount++;
+        } else if (craftCount > 0) {
+            craftCount = Math.min(50, Math.max(0, craftCount - 2));
+        }
+        if (awake && startUp < 1.0F) {
+            startUp += Math.max(startUp / 10.0F, 0.001F);
+            if (startUp > 0.999F) {
+                startUp = 1.0F;
+            }
+        } else if (!awake && startUp > 0.0F) {
+            startUp -= startUp / 10.0F;
+            if (startUp < 0.001F) {
+                startUp = 0.0F;
+            }
         }
     }
 
@@ -539,7 +564,6 @@ public class InfusionMatrixBlockEntity extends SyncedBlockEntity {
     public void sleep(Level level) {
         awake = false;
         watch = 0;
-        woken = 0;
         changed();
     }
 
@@ -627,7 +651,6 @@ public class InfusionMatrixBlockEntity extends SyncedBlockEntity {
         asked = List.copyOf(wanted);
         cycle = tag.contains("cycle") ? tag.getInt("cycle") : CYCLE;
         cost = tag.contains("cost") ? tag.getInt("cost") : FULL_COST;
-        woken = tag.getLong("woken");
         List<BlockPos> stands = new ArrayList<>();
         for (long packed : tag.getLongArray("ring")) {
             stands.add(BlockPos.of(packed));
@@ -662,7 +685,6 @@ public class InfusionMatrixBlockEntity extends SyncedBlockEntity {
         tag.put("asked", names);
         tag.putInt("cycle", cycle);
         tag.putInt("cost", cost);
-        tag.putLong("woken", woken);
         tag.putLongArray("ring", ring.stream().mapToLong(BlockPos::asLong).toArray());
     }
 }

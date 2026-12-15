@@ -5,16 +5,20 @@ import java.util.HashMap;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
-import java.util.Objects;
 import java.util.Optional;
 import java.util.Set;
 
 import com.mojang.blaze3d.platform.GlStateManager;
 import com.mojang.blaze3d.systems.RenderSystem;
-import com.mojang.math.Axis;
+import com.mojang.blaze3d.vertex.BufferBuilder;
+import com.mojang.blaze3d.vertex.BufferUploader;
+import com.mojang.blaze3d.vertex.DefaultVertexFormat;
+import com.mojang.blaze3d.vertex.Tesselator;
+import com.mojang.blaze3d.vertex.VertexFormat;
 
 import me.moonscenty.alchemia.Alchemia;
 import me.moonscenty.alchemia.aspect.Aspect;
+import me.moonscenty.alchemia.aspect.AspectList;
 import me.moonscenty.alchemia.menu.ResearchTableMenu;
 import me.moonscenty.alchemia.network.MixAspects;
 import me.moonscenty.alchemia.network.PlaceAspect;
@@ -27,93 +31,42 @@ import me.moonscenty.alchemia.research.ResearchNote;
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
+import net.minecraft.client.renderer.GameRenderer;
 import net.minecraft.core.Holder;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
-import net.minecraft.world.item.ItemStack;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.util.Mth;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.entity.player.Inventory;
+import net.minecraft.world.item.ItemStack;
 import net.neoforged.neoforge.network.PacketDistributor;
 
+// original GuiResearchTable
 public class ResearchTableScreen extends AbstractContainerScreen<ResearchTableMenu> {
     private static final ResourceLocation PANEL = Alchemia.id("textures/gui/research_table.png");
     private static final ResourceLocation PARCHMENT = Alchemia.id("textures/gui/research_parchment.png");
     private static final ResourceLocation HEX = Alchemia.id("textures/gui/research_hex.png");
     private static final ResourceLocation HEX_LIT = Alchemia.id("textures/gui/research_hex_lit.png");
-    private static final ResourceLocation ORB = Alchemia.id("textures/particle/mote.png");
     private static final ResourceLocation SCRIPT = Alchemia.id("textures/misc/script.png");
+    private static final ResourceLocation PARTICLES = Alchemia.id("textures/misc/legacy_particles.png");
+    private static final ResourceLocation UNKNOWN = Alchemia.id("textures/aspect/unknown.png");
+    private static final ResourceLocation DISC = Alchemia.id("textures/aspect/background.png");
 
     private static final int SHEET = 256;
-    private static final int PANEL_W = 255;
-    private static final int PANEL_H = 167;
-    private static final int PLATE_X = 40;
-    private static final int PLATE_FROM_Y = 166;
-    private static final int PLATE_W = 184;
-    private static final int PLATE_H = 88;
-
-    private static final int BOARD_X = 94;
-    private static final int BOARD_Y = 8;
-    private static final int BOARD_SIZE = 150;
-    private static final int CENTRE_X = BOARD_X + BOARD_SIZE / 2;
-    private static final int CENTRE_Y = BOARD_Y + BOARD_SIZE / 2;
+    private static final int CENTRE_X = 169;
+    private static final int CENTRE_Y = 83;
     private static final double CELL = 9.0;
-    private static final int PLATE = 16;
-    private static final float EMPTY_ALPHA = 0.25F;
-    private static final float LOOSE_ALPHA = 0.66F;
-
+    private static final int ICON = 16;
     private static final int POOL_X = 10;
     private static final int POOL_Y = 40;
-    private static final int POOL_SIDE = 5;
-    private static final int POOL_STEP = 16;
-    private static final int POOL_PAGE = POOL_SIDE * POOL_SIDE;
+    private static final long MIX_HELD = 200_000_000L;
 
-    private static final int ARROW_W = 24;
-    private static final int ARROW_H = 8;
-    private static final int PREV_X = 27;
-    private static final int NEXT_X = 51;
-    private static final int ARROW_Y = 121;
-    private static final int PREV_FROM_X = 184;
-    private static final int NEXT_FROM_X = 208;
-    private static final int ARROW_FROM_Y = 208;
-
-    private static final int DISH_A_X = 13;
-    private static final int DISH_B_X = 71;
-    private static final int DISH_Y = 139;
-    private static final int MIX_X = 35;
-    private static final int MIX_Y = 139;
-    private static final int MIX_W = 32;
-    private static final int MIX_H = 16;
-    private static final int MIX_FROM_X = 184;
-    private static final int MIX_FROM_Y = 184;
-    private static final int MIX_PRESSED_FROM_Y = 168;
-
-    private static final int ICON = 16;
-
-    private static final ResourceLocation SPARKLE = Alchemia.id("textures/misc/legacy_particles.png");
-    private static final int SPARKLE_ROW = 80;
-    private static final float FADED = 0.33F;
-
-    private static final int COPY_X = 37;
-    private static final int COPY_Y = 5;
-    private static final int COPY_SIZE = 24;
-    private static final int COPY_FROM_X = 232;
-    private static final int COPY_FROM_Y = 200;
-
-    private static final int LETTERS = 16;
-    private static final int LETTER = 16;
-    private static final int LETTER_DRAWN = 10;
-    private static final long SETTLES = 250L;
-    private static final int SPAN = 60;
-    private static final long LASTS = 15_000L;
-    private static final long LASTS_UP_TO = 10_000L;
-    private static final float FAINTEST = 0.33F;
-
-    private Holder<Aspect> held;
-    private Holder<Aspect> dishA;
-    private Holder<Aspect> dishB;
+    private Holder<Aspect> dragged;
+    private Holder<Aspect> select1;
+    private Holder<Aspect> select2;
     private int page;
+    private long mixUntil;
 
     private record Rune(long born, long gone, int letter) {
     }
@@ -125,40 +78,100 @@ public class ResearchTableScreen extends AbstractContainerScreen<ResearchTableMe
 
     public ResearchTableScreen(ResearchTableMenu menu, Inventory inventory, Component title) {
         super(menu, inventory, title);
-        imageWidth = PANEL_W;
-        imageHeight = PANEL_H + PLATE_H;
+        imageWidth = 255;
+        imageHeight = 255;
     }
 
     @Override
     protected void renderBg(GuiGraphics graphics, float partialTick, int mouseX, int mouseY) {
         RenderSystem.enableBlend();
         RenderSystem.defaultBlendFunc();
-        graphics.blit(PANEL, leftPos, topPos, 0, 0, PANEL_W, PANEL_H, SHEET, SHEET);
-        graphics.blit(PANEL, leftPos + PLATE_X, topPos + PANEL_H, 0, PLATE_FROM_Y, PLATE_W, PLATE_H, SHEET, SHEET);
+        blitPanel(graphics, 0, 0, 0, 0, 255, 167);
+        blitPanel(graphics, 40, 167, 0, 166, 184, 88);
+        if (page < lastPage()) {
+            blitPanel(graphics, 51, 121, 208, 208, 24, 8);
+        }
+        if (page > 0) {
+            blitPanel(graphics, 27, 121, 184, 208, 24, 8);
+        }
+        if (select1 != null && select2 != null) {
+            blitPanel(graphics, 35, 139, 184, 184, 32, 16);
+            if (mixUntil < System.nanoTime()) {
+                drawOrb(graphics, leftPos + 43, topPos + 139);
+            } else {
+                blitPanel(graphics, 35, 139, 184, 168, 32, 16);
+            }
+        }
+        if (copyOffered()) {
+            blitPanel(graphics, 37, 5, 232, 200, 24, 24);
+        }
+        drawPool(graphics, leftPos + POOL_X, topPos + POOL_Y);
+        drawSheet(graphics, mouseX, mouseY);
+    }
+
+    private void blitPanel(GuiGraphics graphics, int x, int y, int u, int v, int w, int h) {
+        RenderSystem.enableBlend();
+        RenderSystem.defaultBlendFunc();
+        graphics.blit(PANEL, leftPos + x, topPos + y, u, v, w, h, SHEET, SHEET);
     }
 
     @Override
     public void render(GuiGraphics graphics, int mouseX, int mouseY, float partialTick) {
         super.render(graphics, mouseX, mouseY, partialTick);
-        drawBoard(graphics, mouseX, mouseY, partialTick);
-        drawPool(graphics);
-        drawButtons(graphics, mouseX, mouseY);
-        drawDishes(graphics);
         renderTooltip(graphics, mouseX, mouseY);
-        // original GuiResearchTable: notifications stay readable at the table
-        Notifications.render(graphics);
+        ResearchNote note = menu.note();
+        if (copyOffered() && within(mouseX, mouseY, 37, 5, 24, 24)) {
+            drawCopyCost(graphics, note);
+        }
+        if (dragged != null) {
+            graphics.pose().pushPose();
+            graphics.pose().translate(0, 0, 300);
+            drawOrb(graphics, mouseX - 8, mouseY - 8, dragged.value().color());
+            graphics.pose().popPose();
+        }
+        drawAspectText(graphics, mouseX, mouseY);
         ItemStack tools = menu.toolStack();
-        // original: a note on the table with no ink to work it
-        if (menu.note() != null && (tools.isEmpty() || tools.getDamageValue() >= tools.getMaxDamage())) {
-            var lines = java.util.List.<Component>of(Component.translatable("gui.alchemia.no_ink.0"),
+        if (note != null && (tools.isEmpty() || tools.getDamageValue() >= tools.getMaxDamage())) {
+            List<Component> lines = List.of(Component.translatable("gui.alchemia.no_ink.0"),
                     Component.translatable("gui.alchemia.no_ink.1"));
             int wide = Math.max(font.width(lines.get(0)), font.width(lines.get(1))) / 2;
-            graphics.renderComponentTooltip(font, lines, leftPos + imageWidth / 2 - wide, topPos + 84);
+            tooltip(graphics, lines, leftPos + 157 - wide, topPos + 84);
         }
+        // original GuiResearchTable: notifications stay readable at the table
+        Notifications.render(graphics);
     }
 
     @Override
     protected void renderLabels(GuiGraphics graphics, int mouseX, int mouseY) {
+    }
+
+    // original drawCustomTooltip(..., 11): first line aqua, the rest grey
+    private void tooltip(GuiGraphics graphics, List<Component> lines, int x, int y) {
+        List<Component> coloured = new ArrayList<>();
+        for (int i = 0; i < lines.size(); i++) {
+            coloured.add(lines.get(i).copy().withStyle(i == 0 ? ChatFormatting.AQUA : ChatFormatting.GRAY));
+        }
+        graphics.renderComponentTooltip(font, coloured, x, y);
+    }
+
+    private void drawCopyCost(GuiGraphics graphics, ResearchNote note) {
+        ResearchEntry entry = minecraft.level.registryAccess()
+                .registryOrThrow(me.moonscenty.alchemia.research.ModResearch.ENTRY_KEY).get(note.research());
+        if (entry == null) {
+            return;
+        }
+        graphics.pose().pushPose();
+        graphics.pose().translate(0, 0, 300);
+        blitPanel(graphics, 100, 21, 184, 224, 48, 16);
+        AspectList cost = ResearchTableMenu.copyCost(entry, note);
+        int count = 0;
+        for (Holder<Aspect> aspect : cost.sortedByName()) {
+            drawTag(graphics, aspect, leftPos + 148 + count * 16, topPos + 21, cost.get(aspect), false, 1F, false);
+            count++;
+        }
+        graphics.drawString(font, Component.translatable("note.alchemia.copy"), leftPos + 100, topPos + 12,
+                0xFFFFFFFF, true);
+        graphics.pose().popPose();
     }
 
     private double cellX(HexGrid.Hex at) {
@@ -169,49 +182,113 @@ public class ResearchTableScreen extends AbstractContainerScreen<ResearchTableMe
         return topPos + CENTRE_Y + CELL * Math.sqrt(3.0) * (at.r() + at.q() / 2.0);
     }
 
-    private void drawBoard(GuiGraphics graphics, int mouseX, int mouseY, float partialTick) {
+    private void drawSheet(GuiGraphics graphics, int mouseX, int mouseY) {
         ResearchNote note = menu.note();
         if (note == null) {
+            runes.clear();
             return;
         }
         RenderSystem.enableBlend();
         RenderSystem.defaultBlendFunc();
-        graphics.blit(PARCHMENT, leftPos + BOARD_X, topPos + BOARD_Y, 0, 0, BOARD_SIZE, BOARD_SIZE, SHEET, SHEET);
-        graphics.enableScissor(leftPos + BOARD_X, topPos + BOARD_Y,
-                leftPos + BOARD_X + BOARD_SIZE, topPos + BOARD_Y + BOARD_SIZE);
+        graphics.blit(PARCHMENT, leftPos + 94, topPos + 8, 0, 0, 150, 150, SHEET, SHEET);
         drawScript(graphics, note);
 
-        Set<HexGrid.Hex> joined = joinedToPinned(note);
-        float ticks = minecraft != null && minecraft.player != null ? minecraft.player.tickCount + partialTick : 0F;
-        drawLinks(graphics, note, joined, ticks);
+        PlayerKnowledge known = knowledge();
+        Map<String, HexGrid.Hex[]> lines = new java.util.LinkedHashMap<>();
+        Set<HexGrid.Hex> checked = new HashSet<>();
+        Set<HexGrid.Hex> highlight = new HashSet<>();
+        for (ResearchNote.Cell cell : note.cells()) {
+            if (cell.pinned() && cell.aspect().filter(known::knows).isPresent()) {
+                connect(note, cell.at(), known, lines, checked, highlight);
+            }
+        }
+        int ticks = minecraft.player == null ? 0 : minecraft.player.tickCount;
+        for (HexGrid.Hex[] link : lines.values()) {
+            drawLine(graphics, cellX(link[0]), cellY(link[0]), cellX(link[1]), cellY(link[1]), ticks);
+        }
 
-        HexGrid.Hex over = cellUnder(mouseX, mouseY);
+        HexGrid.Hex over = toHex(mouseX - leftPos - CENTRE_X, mouseY - topPos - CENTRE_Y);
         if (!note.complete()) {
             for (ResearchNote.Cell cell : note.cells()) {
-                if (cell.pinned()) {
-                    drawOrb(graphics, cell.at(), ticks);
-                } else if (cell.at().equals(over)) {
-                    drawPlate(graphics, cell.at(), HEX_LIT, 1F, true);
+                if (!cell.pinned()) {
+                    if (cell.at().equals(over)) {
+                        drawPlate(graphics, cell.at(), HEX_LIT, 1F, true);
+                    }
+                    drawPlate(graphics, cell.at(), HEX, 0.25F, false);
                 } else {
-                    drawPlate(graphics, cell.at(), HEX, EMPTY_ALPHA, false);
+                    drawOrb(graphics, cellX(cell.at()) - 8, cellY(cell.at()) - 8);
                 }
             }
         }
         for (ResearchNote.Cell cell : note.cells()) {
-            float alpha = cell.pinned() || joined.contains(cell.at()) ? 1F : LOOSE_ALPHA;
-            cell.aspect().ifPresent(aspect -> drawAspect(graphics, aspect,
-                    cellX(cell.at()) - ICON / 2.0, cellY(cell.at()) - ICON / 2.0, alpha));
+            Holder<Aspect> aspect = cell.aspect().orElse(null);
+            if (aspect == null) {
+                continue;
+            }
+            double x = cellX(cell.at()) - 8;
+            double y = cellY(cell.at()) - 8;
+            if (!known.knows(aspect)) {
+                RenderSystem.enableBlend();
+                RenderSystem.defaultBlendFunc();
+                graphics.setColor(0F, 0F, 0F, 0.5F);
+                graphics.pose().pushPose();
+                graphics.pose().translate(x, y, 0);
+                graphics.blit(UNKNOWN, 0, 0, 0, 0, ICON, ICON, ICON, ICON);
+                graphics.pose().popPose();
+                graphics.setColor(1F, 1F, 1F, 1F);
+            } else if (cell.pinned() || highlight.contains(cell.at())) {
+                drawTag(graphics, aspect, x, y, 0, false, 1F, false);
+            } else {
+                drawTag(graphics, aspect, x, y, 0, false, 0.66F, true);
+            }
         }
-        graphics.disableScissor();
     }
 
-    private Set<HexGrid.Hex> joinedToPinned(ResearchNote note) {
-        PlayerKnowledge known = knowledge();
-        Set<HexGrid.Hex> joined = new HashSet<>();
-        for (ResearchNote.Cell pinned : note.pinnedCells()) {
-            joined.addAll(NoteSolving.reach(note, pinned.at(), known::knows));
+    // original checkConnections: a walk out from each given aspect, one line to each newly reached cell
+    private static void connect(ResearchNote note, HexGrid.Hex from, PlayerKnowledge known,
+            Map<String, HexGrid.Hex[]> lines, Set<HexGrid.Hex> checked, Set<HexGrid.Hex> highlight) {
+        checked.add(from);
+        Holder<Aspect> here = note.cellAt(from).flatMap(ResearchNote.Cell::aspect).orElse(null);
+        for (HexGrid.Hex to : from.neighbours()) {
+            if (checked.contains(to)) {
+                continue;
+            }
+            Holder<Aspect> there = note.cellAt(to).flatMap(ResearchNote.Cell::aspect).orElse(null);
+            if (here == null || there == null || !known.knows(here) || !known.knows(there)
+                    || !NoteSolving.linked(here, there)) {
+                continue;
+            }
+            String one = from + ":" + to;
+            String other = to + ":" + from;
+            if (!lines.containsKey(one) && !lines.containsKey(other)) {
+                lines.put(one, new HexGrid.Hex[] {from, to});
+                highlight.add(to);
+            }
+            connect(note, to, known, lines, checked, highlight);
         }
-        return joined;
+    }
+
+    // original drawLine: 3 px, blue, added onto what is under it
+    private void drawLine(GuiGraphics graphics, double x1, double y1, double x2, double y2, int ticks) {
+        graphics.flush();
+        float alpha = 0.3F + Mth.sin((float) (ticks + x1)) * 0.3F + 0.3F;
+        double length = Math.hypot(x2 - x1, y2 - y1);
+        if (length <= 0) {
+            return;
+        }
+        float nx = (float) (-(y2 - y1) / length * 1.5);
+        float ny = (float) ((x2 - x1) / length * 1.5);
+        RenderSystem.enableBlend();
+        RenderSystem.blendFunc(GlStateManager.SourceFactor.SRC_ALPHA, GlStateManager.DestFactor.ONE);
+        RenderSystem.setShader(GameRenderer::getPositionColorShader);
+        var at = graphics.pose().last().pose();
+        BufferBuilder buffer = Tesselator.getInstance().begin(VertexFormat.Mode.QUADS, DefaultVertexFormat.POSITION_COLOR);
+        buffer.addVertex(at, (float) x1 - nx, (float) y1 - ny, 0).setColor(0F, 0.6F, 0.8F, alpha);
+        buffer.addVertex(at, (float) x1 + nx, (float) y1 + ny, 0).setColor(0F, 0.6F, 0.8F, alpha);
+        buffer.addVertex(at, (float) x2 + nx, (float) y2 + ny, 0).setColor(0F, 0.6F, 0.8F, alpha);
+        buffer.addVertex(at, (float) x2 - nx, (float) y2 - ny, 0).setColor(0F, 0.6F, 0.8F, alpha);
+        BufferUploader.drawWithShader(buffer.buildOrThrow());
+        RenderSystem.defaultBlendFunc();
     }
 
     private void drawPlate(GuiGraphics graphics, HexGrid.Hex at, ResourceLocation plate, float alpha, boolean glow) {
@@ -224,58 +301,44 @@ public class ResearchTableScreen extends AbstractContainerScreen<ResearchTableMe
         graphics.setColor(1F, 1F, 1F, alpha);
         graphics.pose().pushPose();
         graphics.pose().translate(cellX(at), cellY(at), 0);
-        graphics.blit(plate, -PLATE / 2, -PLATE / 2, PLATE, PLATE, 0, 0, 1, 1, 1, 1);
+        graphics.blit(plate, -8, -8, 16, 16, 0, 0, 1, 1, 1, 1);
         graphics.pose().popPose();
         graphics.setColor(1F, 1F, 1F, 1F);
         RenderSystem.defaultBlendFunc();
     }
 
-    private void drawOrb(GuiGraphics graphics, HexGrid.Hex at, float ticks) {
-        float red = 0.7F + Mth.sin((float) (ticks / 10.0)) * 0.15F;
-        float green = 0.7F + Mth.sin((float) (ticks / 11.0)) * 0.15F;
-        float blue = 0.7F + Mth.sin((float) (ticks / 12.0)) * 0.15F;
+    // original drawOrb(x, y): the colour drifts with time and place
+    private void drawOrb(GuiGraphics graphics, double x, double y) {
+        int count = minecraft.player == null ? 0 : minecraft.player.tickCount;
+        float red = 0.7F + Mth.sin((float) ((count + x) / 10.0)) * 0.15F + 0.15F;
+        float green = 0.7F + Mth.sin((float) ((count + x + y) / 11.0)) * 0.15F + 0.15F;
+        float blue = 0.7F + Mth.sin((float) ((count + y) / 12.0)) * 0.15F + 0.15F;
+        drawOrb(graphics, x, y, rgb(red) << 16 | rgb(green) << 8 | rgb(blue));
+    }
+
+    private static int rgb(float channel) {
+        return Mth.clamp((int) (channel * 255.0F + 0.5F), 0, 255);
+    }
+
+    // original drawOrb(x, y, colour): eight frames of the particle sheet's orb
+    private void drawOrb(GuiGraphics graphics, double x, double y, int colour) {
+        int count = minecraft.player == null ? 0 : minecraft.player.tickCount;
+        float red = ((colour >> 16) & 0xFF) / 255F;
+        float green = ((colour >> 8) & 0xFF) / 255F;
+        float blue = (colour & 0xFF) / 255F;
         if (me.moonscenty.alchemia.AlchemiaConfig.COLOR_BLIND.get()) {
             red /= 1.8F;
             green /= 1.8F;
             blue /= 1.8F;
         }
         RenderSystem.enableBlend();
-        RenderSystem.blendFunc(GlStateManager.SourceFactor.SRC_ALPHA, GlStateManager.DestFactor.ONE);
+        RenderSystem.defaultBlendFunc();
         graphics.setColor(red, green, blue, 1F);
         graphics.pose().pushPose();
-        graphics.pose().translate(cellX(at), cellY(at), 0);
-        graphics.blit(ORB, -PLATE, -PLATE, 2 * PLATE, 2 * PLATE, 0, 0, 1, 1, 1, 1);
+        graphics.pose().translate(x, y, 0);
+        graphics.blit(PARTICLES, 0, 0, 128 + count % 8 * 16, 128, 16, 16, SHEET, SHEET);
         graphics.pose().popPose();
         graphics.setColor(1F, 1F, 1F, 1F);
-        RenderSystem.defaultBlendFunc();
-    }
-
-    private void drawLinks(GuiGraphics graphics, ResearchNote note, Set<HexGrid.Hex> joined, float ticks) {
-        float bright = 0.3F + Mth.sin(ticks * 0.3F) * 0.3F + 0.3F;
-        int colour = 0xCC000000 | Math.round(bright * 255) << 16 | Math.round(0.6F * 255) << 8 | Math.round(0.8F * 255);
-        Set<HexGrid.Hex> done = new HashSet<>();
-        for (HexGrid.Hex from : joined) {
-            Holder<Aspect> here = note.cellAt(from).flatMap(ResearchNote.Cell::aspect).orElse(null);
-            if (here == null) {
-                continue;
-            }
-            done.add(from);
-            for (HexGrid.Hex to : from.neighbours()) {
-                Holder<Aspect> there = note.cellAt(to).flatMap(ResearchNote.Cell::aspect).orElse(null);
-                if (there != null && !done.contains(to) && joined.contains(to) && NoteSolving.linked(here, there)) {
-                    line(graphics, cellX(from), cellY(from), cellX(to), cellY(to), colour);
-                }
-            }
-        }
-    }
-
-    private static void line(GuiGraphics graphics, double x1, double y1, double x2, double y2, int colour) {
-        double length = Math.hypot(x2 - x1, y2 - y1);
-        graphics.pose().pushPose();
-        graphics.pose().translate(x1, y1, 0);
-        graphics.pose().mulPose(Axis.ZP.rotation((float) Math.atan2(y2 - y1, x2 - x1)));
-        graphics.fill(0, -1, (int) Math.round(length), 1, colour);
-        graphics.pose().popPose();
     }
 
     private void drawScript(GuiGraphics graphics, ResearchNote note) {
@@ -284,37 +347,45 @@ public class ResearchTableScreen extends AbstractContainerScreen<ResearchTableMe
             written = note.research();
         }
         long now = System.currentTimeMillis();
-        settle(note, now);
-
+        if (nextRune < now) {
+            nextRune = now + 250L;
+            HexGrid.Hex at = toHex(random.nextInt(120) - 60, random.nextInt(120) - 60);
+            if (!runes.containsKey(at) && note.cellAt(at).isEmpty()) {
+                runes.put(at, new Rune(now, nextRune + 15_000L + random.nextInt(10_000), random.nextInt(16)));
+            }
+        }
+        runes.values().removeIf(rune -> rune.gone() < now);
         RenderSystem.enableBlend();
         RenderSystem.defaultBlendFunc();
-        runes.values().removeIf(rune -> rune.gone() <= now);
         for (Map.Entry<HexGrid.Hex, Rune> entry : runes.entrySet()) {
             Rune rune = entry.getValue();
             float through = (float) (now - rune.born()) / (rune.gone() - rune.born());
             float alpha = through < 0.25F ? through * 2F : through > 0.5F ? 1F - through : 0.5F;
-
-            graphics.setColor(0F, 0F, 0F, alpha * FAINTEST);
-            graphics.pose().pushPose();
-            graphics.pose().translate(cellX(entry.getKey()), cellY(entry.getKey()), 0);
-            graphics.pose().mulPose(Axis.ZN.rotationDegrees(90F));
-            graphics.blit(SCRIPT, -LETTER_DRAWN / 2, -LETTER_DRAWN / 2, LETTER_DRAWN, LETTER_DRAWN,
-                    rune.letter() * LETTER, 0, LETTER, LETTER, LETTERS * LETTER, LETTER);
-            graphics.pose().popPose();
+            drawRune(graphics, cellX(entry.getKey()), cellY(entry.getKey()), rune.letter(), alpha * 0.66F);
         }
-        graphics.setColor(1F, 1F, 1F, 1F);
     }
 
-    private void settle(ResearchNote note, long now) {
-        if (now < nextRune) {
-            return;
-        }
-        nextRune = now + SETTLES;
-        HexGrid.Hex at = toHex(random.nextInt(2 * SPAN) - SPAN, random.nextInt(2 * SPAN) - SPAN);
-        if (runes.containsKey(at) || note.cellAt(at).isPresent()) {
-            return;
-        }
-        runes.put(at, new Rune(now, now + LASTS + random.nextInt((int) LASTS_UP_TO), random.nextInt(LETTERS)));
+    // original drawRune: a letter laid on its side, then turned back up
+    private static void drawRune(GuiGraphics graphics, double x, double y, int letter, float alpha) {
+        graphics.flush();
+        graphics.pose().pushPose();
+        graphics.pose().translate(x, y, 0);
+        graphics.pose().mulPose(com.mojang.math.Axis.ZN.rotationDegrees(90.0F));
+        float u0 = 0.0625F * letter;
+        float u1 = u0 + 0.0625F;
+        RenderSystem.setShaderTexture(0, SCRIPT);
+        RenderSystem.setShader(GameRenderer::getPositionTexColorShader);
+        RenderSystem.enableBlend();
+        RenderSystem.defaultBlendFunc();
+        var at = graphics.pose().last().pose();
+        BufferBuilder buffer = Tesselator.getInstance().begin(VertexFormat.Mode.QUADS,
+                DefaultVertexFormat.POSITION_TEX_COLOR);
+        buffer.addVertex(at, -5, 5, 0).setUv(u1, 1).setColor(0F, 0F, 0F, alpha);
+        buffer.addVertex(at, 5, 5, 0).setUv(u1, 0).setColor(0F, 0F, 0F, alpha);
+        buffer.addVertex(at, 5, -5, 0).setUv(u0, 0).setColor(0F, 0F, 0F, alpha);
+        buffer.addVertex(at, -5, -5, 0).setUv(u0, 1).setColor(0F, 0F, 0F, alpha);
+        BufferUploader.drawWithShader(buffer.buildOrThrow());
+        graphics.pose().popPose();
     }
 
     private static HexGrid.Hex toHex(double x, double y) {
@@ -335,13 +406,8 @@ public class ResearchTableScreen extends AbstractContainerScreen<ResearchTableMe
         return new HexGrid.Hex((int) rq, (int) rr);
     }
 
-    private HexGrid.Hex cellUnder(int mouseX, int mouseY) {
-        ResearchNote note = menu.note();
-        if (note == null || !within(mouseX, mouseY, BOARD_X, BOARD_Y, BOARD_SIZE, BOARD_SIZE)) {
-            return null;
-        }
-        HexGrid.Hex at = toHex(mouseX - leftPos - CENTRE_X, mouseY - topPos - CENTRE_Y);
-        return note.cellAt(at).isPresent() ? at : null;
+    private HexGrid.Hex cellAt(double mouseX, double mouseY) {
+        return toHex(mouseX - leftPos - CENTRE_X, mouseY - topPos - CENTRE_Y);
     }
 
     private PlayerKnowledge knowledge() {
@@ -356,84 +422,137 @@ public class ResearchTableScreen extends AbstractContainerScreen<ResearchTableMe
         return knowledge().points(aspect) > 0 || bonus(aspect);
     }
 
-    // original: every aspect the reader has discovered, the spent ones faded
     private List<Holder<Aspect>> pool() {
         return knowledge().discovered();
     }
 
+    // original: (count - 20) / 5, so the last page may stop short of a full grid
     private int lastPage() {
-        int over = pool().size() - POOL_PAGE;
-        return over <= 0 ? 0 : (over + POOL_SIDE - 1) / POOL_SIDE;
-    }
-
-    private int page() {
-        page = Math.max(0, Math.min(page, lastPage()));
-        return page;
+        return (pool().size() - 20) / 5;
     }
 
     private List<Holder<Aspect>> shown() {
         List<Holder<Aspect>> stock = pool();
-        int from = page() * POOL_SIDE;
-        return stock.subList(Math.min(from, stock.size()), Math.min(from + POOL_PAGE, stock.size()));
+        int from = page * 5;
+        return stock.subList(Math.min(from, stock.size()), Math.min(from + 25, stock.size()));
     }
 
     private int poolX(int place) {
-        return leftPos + POOL_X + (place / POOL_SIDE) * POOL_STEP;
+        return leftPos + POOL_X + place / 5 * 16;
     }
 
     private int poolY(int place) {
-        return topPos + POOL_Y + (place % POOL_SIDE) * POOL_STEP;
+        return topPos + POOL_Y + place % 5 * 16;
     }
 
-    private void drawPool(GuiGraphics graphics) {
+    private void drawPool(GuiGraphics graphics, int x, int y) {
         List<Holder<Aspect>> shown = shown();
         for (int place = 0; place < shown.size(); place++) {
             Holder<Aspect> aspect = shown.get(place);
-            int x = poolX(place);
-            int y = poolY(place);
-
-            if (aspect.equals(held)) {
-                graphics.fill(x - 1, y - 1, x + ICON + 1, y + ICON + 1, 0x80FFD37A);
-            }
-            drawAspect(graphics, aspect, x, y, spendable(aspect) ? 1F : FADED);
-            graphics.pose().pushPose();
-            graphics.pose().translate(0, 0, 200);
-            int points = knowledge().points(aspect);
-            if (points > 0) {
-                graphics.pose().pushPose();
-                graphics.pose().scale(0.5F, 0.5F, 1F);
-                String amount = String.valueOf(points);
-                graphics.drawString(font, amount, 2 * x + 32 - font.width(amount), 2 * y + 32 - font.lineHeight,
-                        0xFFFFFFFF, true);
-                graphics.pose().popPose();
-            }
-            if (bonus(aspect)) {
-                RenderSystem.enableBlend();
-                int frame = 16 * (minecraft.player.tickCount % 16);
-                graphics.blit(SPARKLE, x - 4, y - 4, frame, SPARKLE_ROW, 16, 16, SHEET, SHEET);
-            }
-            graphics.pose().popPose();
+            boolean faded = !spendable(aspect);
+            drawTag(graphics, aspect, poolX(place), poolY(place), knowledge().points(aspect), bonus(aspect),
+                    faded ? 0.33F : 1F, false);
+        }
+        // original: a dish whose aspect has run out empties itself
+        if (select1 != null && !spendable(select1)) {
+            select1 = null;
+        }
+        if (select2 != null && !spendable(select2)) {
+            select2 = null;
+        }
+        if (select1 != null) {
+            drawTag(graphics, select1, x + 3, y + 99, 0, false, 1F, false);
+        }
+        if (select2 != null) {
+            drawTag(graphics, select2, x + 61, y + 99, 0, false, 1F, false);
         }
     }
 
-    private void drawButtons(GuiGraphics graphics, int mouseX, int mouseY) {
-        if (page() > 0) {
-            graphics.blit(PANEL, leftPos + PREV_X, topPos + ARROW_Y, PREV_FROM_X, ARROW_FROM_Y, ARROW_W, ARROW_H,
-                    SHEET, SHEET);
+    // original UtilsFX.drawTag: tinted icon, outlined count, sparkle for the table's bonus
+    private void drawTag(GuiGraphics graphics, Holder<Aspect> aspect, double x, double y, int amount,
+            boolean bonus, float alpha, boolean dark) {
+        RenderSystem.enableBlend();
+        RenderSystem.defaultBlendFunc();
+        int colour = aspect.value().color();
+        if (dark) {
+            graphics.setColor(0.1F, 0.1F, 0.1F, alpha * 0.8F);
+        } else {
+            graphics.setColor(((colour >> 16) & 0xFF) / 255F, ((colour >> 8) & 0xFF) / 255F, (colour & 0xFF) / 255F,
+                    alpha);
         }
-        if (page() < lastPage()) {
-            graphics.blit(PANEL, leftPos + NEXT_X, topPos + ARROW_Y, NEXT_FROM_X, ARROW_FROM_Y, ARROW_W, ARROW_H,
-                    SHEET, SHEET);
+        graphics.pose().pushPose();
+        graphics.pose().translate(x, y, 0);
+        graphics.blit(aspect.value().icon(), 0, 0, 0, 0, ICON, ICON, ICON, ICON);
+        graphics.pose().popPose();
+        graphics.setColor(1F, 1F, 1F, 1F);
+        if (amount > 0) {
+            graphics.pose().pushPose();
+            graphics.pose().scale(0.5F, 0.5F, 1F);
+            String text = String.valueOf(amount);
+            int tx = 32 - font.width(text) + (int) x * 2;
+            int ty = 32 - font.lineHeight + (int) y * 2;
+            for (int a = -1; a <= 1; a++) {
+                for (int b = -1; b <= 1; b++) {
+                    if ((a == 0 || b == 0) && (a != 0 || b != 0)) {
+                        graphics.drawString(font, text, tx + a, ty + b, 0xFF000000, false);
+                    }
+                }
+            }
+            graphics.drawString(font, text, tx, ty, 0xFFFFFFFF, false);
+            graphics.pose().popPose();
         }
-        if (mixResult().isPresent()) {
-            boolean pressing = within(mouseX, mouseY, MIX_X, MIX_Y, MIX_W, MIX_H);
-            graphics.blit(PANEL, leftPos + MIX_X, topPos + MIX_Y, MIX_FROM_X,
-                    pressing ? MIX_PRESSED_FROM_Y : MIX_FROM_Y, MIX_W, MIX_H, SHEET, SHEET);
+        if (bonus) {
+            RenderSystem.enableBlend();
+            RenderSystem.defaultBlendFunc();
+            int frame = 16 * (minecraft.player.tickCount % 16);
+            graphics.blit(PARTICLES, (int) x - 4, (int) y - 4, frame, 80, 16, 16, SHEET, SHEET);
         }
-        if (copyOffered()) {
-            graphics.blit(PANEL, leftPos + COPY_X, topPos + COPY_Y, COPY_FROM_X, COPY_FROM_Y, COPY_SIZE, COPY_SIZE,
-                    SHEET, SHEET);
+    }
+
+    private void drawAspectText(GuiGraphics graphics, int mouseX, int mouseY) {
+        List<Holder<Aspect>> shown = shown();
+        for (int place = 0; place < shown.size(); place++) {
+            if (over(mouseX, mouseY, poolX(place), poolY(place))) {
+                Holder<Aspect> aspect = shown.get(place);
+                tooltip(graphics, List.of(aspect.value().displayName(), aspect.value().description()), mouseX,
+                        mouseY - 8);
+                if (knows(ResearchTableMenu.RESEARCHER_1)) {
+                    drawParts(graphics, aspect, mouseX, mouseY);
+                }
+                return;
+            }
         }
+        for (int dish = 0; dish < 2; dish++) {
+            Holder<Aspect> aspect = dish == 0 ? select1 : select2;
+            if (aspect != null && over(mouseX, mouseY, leftPos + POOL_X + (dish == 0 ? 3 : 61), topPos + POOL_Y + 99)) {
+                tooltip(graphics, List.of(aspect.value().displayName(), aspect.value().description()), mouseX,
+                        mouseY - 8);
+                return;
+            }
+        }
+    }
+
+    // original: the two parts on discs beside the cursor
+    private void drawParts(GuiGraphics graphics, Holder<Aspect> aspect, int mouseX, int mouseY) {
+        aspect.value().components().ifPresent(parts -> {
+            if (parts.size() != 2) {
+                return;
+            }
+            graphics.pose().pushPose();
+            graphics.pose().translate(0, 0, 500);
+            RenderSystem.enableBlend();
+            RenderSystem.defaultBlendFunc();
+            for (int part = 0; part < 2; part++) {
+                graphics.pose().pushPose();
+                graphics.pose().translate(mouseX + 6 + part * 18, mouseY + 6, 0);
+                graphics.pose().scale(1.25F, 1.25F, 1F);
+                graphics.blit(DISC, 0, 0, 0, 0, ICON, ICON, ICON, ICON);
+                graphics.pose().popPose();
+            }
+            drawTag(graphics, parts.get(1), mouseX + 26, mouseY + 8, 0, false, 1F, false);
+            drawTag(graphics, parts.get(0), mouseX + 8, mouseY + 8, 0, false, 1F, false);
+            graphics.pose().popPose();
+        });
     }
 
     private boolean knows(ResourceLocation research) {
@@ -446,145 +565,130 @@ public class ResearchTableScreen extends AbstractContainerScreen<ResearchTableMe
         return note != null && note.complete() && knows(ResearchTableMenu.RESEARCH_DUPE);
     }
 
-    private void drawParts(GuiGraphics graphics, Holder<Aspect> aspect, int mouseX, int mouseY) {
-        if (!knows(ResearchTableMenu.RESEARCHER_1)) {
-            return;
-        }
-        aspect.value().components().ifPresent(parts -> {
-            graphics.pose().pushPose();
-            graphics.pose().translate(0, 0, 500);
-            for (int part = 0; part < parts.size(); part++) {
-                drawAspect(graphics, parts.get(part), mouseX + 8 + part * 18, mouseY + 8, 1F);
-            }
-            graphics.pose().popPose();
-        });
-    }
-
     private boolean within(double mouseX, double mouseY, int x, int y, int wide, int tall) {
         return mouseX >= leftPos + x && mouseX < leftPos + x + wide
                 && mouseY >= topPos + y && mouseY < topPos + y + tall;
-    }
-
-    private void drawDishes(GuiGraphics graphics) {
-        // original: a dish whose aspect has run out empties itself
-        if (dishA != null && !spendable(dishA)) {
-            dishA = null;
-        }
-        if (dishB != null && !spendable(dishB)) {
-            dishB = null;
-        }
-        if (dishA != null) {
-            drawAspect(graphics, dishA, leftPos + DISH_A_X, topPos + DISH_Y, 1F);
-        }
-        if (dishB != null) {
-            drawAspect(graphics, dishB, leftPos + DISH_B_X, topPos + DISH_Y, 1F);
-        }
-    }
-
-    private Optional<Holder<Aspect>> mixResult() {
-        if (dishA == null || dishB == null || minecraft == null || minecraft.level == null) {
-            return Optional.empty();
-        }
-        return NoteSolving.mixOf(
-                minecraft.level.registryAccess().registryOrThrow(me.moonscenty.alchemia.registry.ModAspects.KEY),
-                dishA, dishB);
-    }
-
-    // blend re-enabled per call: drawing text turns it back off
-    private void drawAspect(GuiGraphics graphics, Holder<Aspect> aspect, double x, double y, float alpha) {
-        RenderSystem.enableBlend();
-        RenderSystem.defaultBlendFunc();
-        int colour = aspect.value().color();
-        graphics.setColor(((colour >> 16) & 0xFF) / 255F, ((colour >> 8) & 0xFF) / 255F, (colour & 0xFF) / 255F,
-                alpha);
-        graphics.pose().pushPose();
-        graphics.pose().translate(x, y, 0);
-        graphics.blit(aspect.value().icon(), 0, 0, 0, 0, ICON, ICON, ICON, ICON);
-        graphics.pose().popPose();
-        graphics.setColor(1F, 1F, 1F, 1F);
     }
 
     private static boolean over(double mouseX, double mouseY, int x, int y) {
         return mouseX >= x && mouseX < x + ICON && mouseY >= y && mouseY < y + ICON;
     }
 
+    private Holder<Aspect> poolAt(double mouseX, double mouseY, boolean anyAmount) {
+        List<Holder<Aspect>> shown = shown();
+        for (int place = 0; place < shown.size(); place++) {
+            Holder<Aspect> aspect = shown.get(place);
+            if ((anyAmount || spendable(aspect)) && over(mouseX, mouseY, poolX(place), poolY(place))) {
+                return aspect;
+            }
+        }
+        return null;
+    }
+
+    // original mouseClicked
     @Override
     public boolean mouseClicked(double mouseX, double mouseY, int button) {
-        if (within(mouseX, mouseY, PREV_X, ARROW_Y, ARROW_W, ARROW_H) && page() > 0) {
+        boolean slot = super.mouseClicked(mouseX, mouseY, button);
+        if (mixUntil > System.nanoTime()) {
+            return true;
+        }
+        if (within(mouseX, mouseY, 35, 139, 32, 16) && select1 != null && select2 != null) {
+            mixUntil = System.nanoTime() + MIX_HELD;
+            click(ModSounds.CAMERA_CLACK.get(), 0.4F, 1.0F);
+            click(ModSounds.HH_ON.get(), 0.3F, 1.0F);
+            PacketDistributor.sendToServer(new MixAspects(id(select1), id(select2)));
+            return true;
+        }
+        if (page > 0 && within(mouseX, mouseY, 27, 121, 24, 8)) {
             page--;
             click(ModSounds.KEY.get(), 0.3F, 1.0F);
             return true;
         }
-        if (within(mouseX, mouseY, NEXT_X, ARROW_Y, ARROW_W, ARROW_H) && page() < lastPage()) {
+        if (page < lastPage() && within(mouseX, mouseY, 51, 121, 24, 8)) {
             page++;
             click(ModSounds.KEY.get(), 0.3F, 1.0F);
             return true;
         }
-        if (within(mouseX, mouseY, COPY_X, COPY_Y, COPY_SIZE, COPY_SIZE) && copyOffered()) {
-            minecraft.gameMode.handleInventoryButtonClick(menu.containerId, ResearchTableMenu.COPY_BUTTON);
-            click(ModSounds.CAMERA_CLACK.get(), 0.4F, 1.0F);
+        if (select1 != null && within(mouseX, mouseY, 11, 137, 16, 16)) {
+            select1 = null;
+            pick();
             return true;
         }
-
-        List<Holder<Aspect>> shown = shown();
-        for (int place = 0; place < shown.size(); place++) {
-            if (over(mouseX, mouseY, poolX(place), poolY(place))) {
-                Holder<Aspect> aspect = shown.get(place);
-                if (hasShiftDown() && knows(ResearchTableMenu.RESEARCHER_2) && makeFromParts(aspect)) {
-                    return true;
-                }
-                if (spendable(aspect)) {
-                    held = aspect.equals(held) ? null : aspect;
-                    pick();
-                }
+        if (select2 != null && within(mouseX, mouseY, 71, 137, 16, 16)) {
+            select2 = null;
+            pick();
+            return true;
+        }
+        ResearchNote note = menu.note();
+        if (note != null) {
+            HexGrid.Hex at = cellAt(mouseX, mouseY);
+            ResearchNote.Cell cell = note.cellAt(at).orElse(null);
+            if (cell != null && !cell.pinned() && cell.aspect().isPresent()) {
+                click(ModSounds.HH_ON.get(), 0.3F, 1.0F);
+                click(ModSounds.ERASE.get(), 0.2F, 1.0F + random.nextFloat() * 0.1F);
+                PacketDistributor.sendToServer(new PlaceAspect(at, Optional.empty()));
+            }
+            if (copyOffered() && within(mouseX, mouseY, 37, 5, 24, 24)) {
+                minecraft.gameMode.handleInventoryButtonClick(menu.containerId, ResearchTableMenu.COPY_BUTTON);
+                click(ModSounds.CAMERA_CLACK.get(), 0.4F, 1.0F);
                 return true;
             }
         }
-
-        if (over(mouseX, mouseY, leftPos + DISH_A_X, topPos + DISH_Y)) {
-            dishA = held;
-            pick();
-            return true;
-        }
-        if (over(mouseX, mouseY, leftPos + DISH_B_X, topPos + DISH_Y)) {
-            dishB = held;
-            pick();
-            return true;
-        }
-        if (within(mouseX, mouseY, MIX_X, MIX_Y, MIX_W, MIX_H)) {
-            mixResult().ifPresent(result -> {
-                PacketDistributor.sendToServer(new MixAspects(id(dishA), id(dishB)));
-                click(ModSounds.CAMERA_CLACK.get(), 0.4F, 1.0F);
+        if (hasShiftDown() && knows(ResearchTableMenu.RESEARCHER_2)) {
+            Holder<Aspect> aspect = poolAt(mouseX, mouseY, true);
+            List<Holder<Aspect>> parts = aspect == null ? List.of() : aspect.value().components().orElse(List.of());
+            if (parts.size() == 2 && spendable(parts.get(0)) && spendable(parts.get(1))) {
                 click(ModSounds.HH_ON.get(), 0.3F, 1.0F);
-            });
-            return true;
-        }
-
-        ResearchNote note = menu.note();
-        HexGrid.Hex at = note == null || note.complete() ? null : cellUnder((int) mouseX, (int) mouseY);
-        if (at != null) {
-            if (button == 1) {
-                PacketDistributor.sendToServer(new PlaceAspect(at, Optional.empty()));
-                click(ModSounds.HH_ON.get(), 0.3F, 1.0F);
-                click(ModSounds.ERASE.get(), 0.2F, 1.0F + random.nextFloat() * 0.1F);
-            } else if (held != null && spendable(held)) {
-                PacketDistributor.sendToServer(new PlaceAspect(at, Optional.of(id(held))));
-                click(ModSounds.HH_ON.get(), 0.3F, 1.0F);
-                click(ModSounds.WRITE.get(), 0.2F, 1.0F);
+                PacketDistributor.sendToServer(new MixAspects(id(parts.get(0)), id(parts.get(1))));
+                return true;
             }
-            return true;
         }
-        return super.mouseClicked(mouseX, mouseY, button);
+        if (button == 0 && within(mouseX, mouseY, POOL_X, POOL_Y, 80, 80)) {
+            Holder<Aspect> aspect = poolAt(mouseX, mouseY, false);
+            if (aspect != null) {
+                pick();
+                dragged = aspect;
+                return true;
+            }
+        }
+        return slot;
     }
 
-    private boolean makeFromParts(Holder<Aspect> aspect) {
-        List<Holder<Aspect>> parts = aspect.value().components().orElse(List.of());
-        if (parts.size() != 2 || !spendable(parts.get(0)) || !spendable(parts.get(1))) {
-            return false;
+    // original: letting go of a dragged aspect on the note, a dish, or where it came from
+    @Override
+    public boolean mouseReleased(double mouseX, double mouseY, int button) {
+        if (button != 0 || dragged == null) {
+            return super.mouseReleased(mouseX, mouseY, button);
         }
-        PacketDistributor.sendToServer(new MixAspects(id(parts.get(0)), id(parts.get(1))));
-        click(ModSounds.CAMERA_CLACK.get(), 0.4F, 1.0F);
-        click(ModSounds.HH_ON.get(), 0.3F, 1.0F);
+        ResearchNote note = menu.note();
+        if (note != null) {
+            HexGrid.Hex at = cellAt(mouseX, mouseY);
+            if (note.cellAt(at).filter(ResearchNote.Cell::isEmpty).isPresent()) {
+                click(ModSounds.HH_ON.get(), 0.3F, 1.0F);
+                click(ModSounds.WRITE.get(), 0.2F, 1.0F);
+                PacketDistributor.sendToServer(new PlaceAspect(at, Optional.of(id(dragged))));
+                dragged = null;
+            }
+        }
+        if (dragged != null) {
+            double ax = mouseX - (leftPos + 20);
+            double ay = mouseY - (topPos + 146);
+            double bx = mouseX - (leftPos + 79);
+            if (ax >= -16 && ay >= -16 && ax < 16 && ay < 16) {
+                pick();
+                select1 = dragged;
+            } else if (bx >= -16 && ay >= -16 && bx < 16 && ay < 16) {
+                pick();
+                select2 = dragged;
+            } else if (dragged.equals(poolAt(mouseX, mouseY, false))) {
+                if (select1 == null) {
+                    select1 = dragged;
+                } else if (select2 == null) {
+                    select2 = dragged;
+                }
+            }
+        }
+        dragged = null;
         return true;
     }
 
@@ -600,83 +704,5 @@ public class ResearchTableScreen extends AbstractContainerScreen<ResearchTableMe
 
     private void pick() {
         click(ModSounds.HH_OFF.get(), 0.2F, 1.0F + random.nextFloat() * 0.1F);
-    }
-
-    @Override
-    protected void renderTooltip(GuiGraphics graphics, int mouseX, int mouseY) {
-        ResearchNote note = menu.note();
-        if (note != null) {
-            HexGrid.Hex at = cellUnder(mouseX, mouseY);
-            if (at != null) {
-                List<Component> lines = describeCell(note, at);
-                if (!lines.isEmpty()) {
-                    graphics.renderComponentTooltip(font, lines, mouseX, mouseY);
-                    note.cellAt(at).flatMap(ResearchNote.Cell::aspect)
-                            .ifPresent(aspect -> drawParts(graphics, aspect, mouseX, mouseY));
-                    return;
-                }
-            }
-        }
-        List<Holder<Aspect>> shown = shown();
-        for (int place = 0; place < shown.size(); place++) {
-            if (over(mouseX, mouseY, poolX(place), poolY(place))) {
-                graphics.renderTooltip(font, shown.get(place).value().displayName(), mouseX, mouseY);
-                drawParts(graphics, shown.get(place), mouseX, mouseY);
-                return;
-            }
-        }
-        if (within(mouseX, mouseY, MIX_X, MIX_Y, MIX_W, MIX_H)) {
-            graphics.renderTooltip(font, mixResult()
-                    .map(result -> result.value().displayName())
-                    .orElse(Component.translatable("note.alchemia.no_such_mix")), mouseX, mouseY);
-            return;
-        }
-        if (within(mouseX, mouseY, COPY_X, COPY_Y, COPY_SIZE, COPY_SIZE) && copyOffered()) {
-            graphics.renderComponentTooltip(font, copyLines(note), mouseX, mouseY);
-            return;
-        }
-        super.renderTooltip(graphics, mouseX, mouseY);
-    }
-
-    private List<Component> copyLines(ResearchNote note) {
-        List<Component> lines = new ArrayList<>();
-        lines.add(Component.translatable("note.alchemia.copy"));
-        ResearchEntry entry = minecraft.level.registryAccess()
-                .registryOrThrow(me.moonscenty.alchemia.research.ModResearch.ENTRY_KEY).get(note.research());
-        if (entry != null) {
-            var cost = ResearchTableMenu.copyCost(entry, note);
-            for (Holder<Aspect> aspect : cost.sortedByName()) {
-                boolean enough = knowledge().points(aspect) >= cost.get(aspect);
-                lines.add(Component.translatable("note.alchemia.copy_cost", aspect.value().displayName(),
-                        cost.get(aspect)).withStyle(enough ? ChatFormatting.GRAY : ChatFormatting.RED));
-            }
-        }
-        return lines;
-    }
-
-    private List<Component> describeCell(ResearchNote note, HexGrid.Hex at) {
-        List<Component> lines = new ArrayList<>();
-        ResearchNote.Cell cell = note.cellAt(at).orElse(null);
-        if (cell == null) {
-            return lines;
-        }
-
-        cell.aspect().ifPresent(aspect -> lines.add(aspect.value().displayName()));
-        if (cell.pinned()) {
-            lines.add(Component.translatable("note.alchemia.pinned").withStyle(ChatFormatting.GOLD));
-        } else if (cell.isEmpty() && held != null) {
-            boolean holds = at.neighbours().stream()
-                    .map(next -> note.cellAt(next).flatMap(ResearchNote.Cell::aspect).orElse(null))
-                    .filter(Objects::nonNull)
-                    .anyMatch(other -> NoteSolving.linked(held, other));
-            lines.add(Component.translatable(holds ? "note.alchemia.would_hold" : "note.alchemia.would_not_hold")
-                    .withStyle(holds ? ChatFormatting.GREEN : ChatFormatting.DARK_GRAY));
-        }
-
-        if (note.complete()) {
-            lines.add(Component.translatable("note.alchemia.claim",
-                    ResearchEntry.displayName(note.research())).withStyle(ChatFormatting.AQUA));
-        }
-        return lines;
     }
 }

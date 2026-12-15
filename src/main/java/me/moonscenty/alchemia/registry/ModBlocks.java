@@ -201,6 +201,7 @@ public class ModBlocks {
             () -> new InfusionMatrixBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.STONE_BRICKS)
                     .mapColor(MapColor.STONE)
                     .strength(2.0F, 12.0F)
+                    .lightLevel(state -> 10)
                     .noOcclusion()));
 
     public static final DeferredBlock<ArcanePillarBlock> ARCANE_PILLAR = registerBlockOnly("arcane_pillar",

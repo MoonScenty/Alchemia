@@ -105,7 +105,7 @@ public class WandItem extends Item implements VisHolder {
         return isSceptre(stack) ? rod(stack).capacity() * 3 / 2 : rod(stack).capacity();
     }
 
-    private static AspectList fine(ItemStack stack) {
+    public static AspectList fine(ItemStack stack) {
         AspectList stored = stack.get(ModDataComponents.VIS.get());
         return stored == null ? AspectList.EMPTY : stored;
     }

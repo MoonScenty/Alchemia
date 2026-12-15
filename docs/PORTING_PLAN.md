@@ -1591,11 +1591,16 @@ python tools/remap_tiny.py legacymappings/mappings tc4/decompiled/thaumcraft tc4
     - 낱개 Wand Rod·Wand Cap 아이템은 TC4처럼 `items/` 아이콘을 쓴다(완드에 입히는 재질 시트를 쓰고 있었다).
     - 모델 읽개: 1.7.10은 상자를 만들 때의 텍스처 크기로 UV를 굳힌다. 상자마다 그 크기를 기억하게 고쳤다. 이로써 `ModelWand`, Bellows 주머니, Arcane Bore 몸통·노즐, Eldritch Golem 앞 천의 UV도 바로잡혔다.
     - Research Table 몸체, 관, 결정은 이미 TC4 렌더러대로 그려지고 있었다.
+  - [x] **배치가 TC5와 다른 시트** (2026-12-15)
+    - Research Table 화면: 섞기 단추는 두 접시가 차면 늘 보이고 TC4 구슬이 돌며, 누른 뒤 0.2초 눌린 그림이다. 쪽 넘김은 `(개수 − 20) / 5`, 베끼기 값은 시트 (184,224) 띠에 그린다. 잉크 없음 알림 자리, 룬 방향과 0.66 투명도, 빈 칸마다 hex1 판, 고정 칸의 색이 흐르는 구슬(`particles.png` 8칸), 모르는 상은 검은 `_unknown`, 놓은 상 0.66을 TC4대로 했다. 상은 TC4처럼 끌어서 놓고, 접시 놓는 자리는 32×32다. 툴팁은 이름과 설명 두 줄이고 우리만 있던 칸 툴팁 문구는 지웠다.
+    - 연구 목록: 배경을 TC4처럼 짝수 픽셀에 붙인다.
+    - HUD: 뒤틀림 막대 높이를 TC4대로, 완드 다이얼은 1/100 vis 단위로 읽어 작은 변화도 화살표가 뜬다.
+    - Runic Matrix: 회전·기울기는 TC4 `startUp`(매 틱 10%씩 오르고 내림), 흔들림은 켜져 있으면 늘(제작 중 불안정으로 커짐), 제작 중 후광 빛줄기를 넣었다. 아이템은 TC4처럼 렌더러로 그려 여덟 돌이 저마다 돌아간 면을 보인다. 블록 빛은 TC4대로 10이다.
 - [ ] **2단계: 빈 것 채우기**
   - TC5 JSON 블록 모양을 쓰던 블록(Research Table, Arcane Workbench, Crucible, 받침대, 양초, 램프, Arcane Ear, Focal Manipulator, Infernal Furnace, Mnemonic Matrix, 탁자 등): TC4 렌더러·블록 그림(`lamp_side/top`, `arcaneear*`, `crucible1~6`, `pipe_*`, `pedestal_*`, `metalbase` …)을 보고 우리 JSON을 새로 짓는다.
   - ~~TC4가 코드로 그리던 것: 밸브 고리(밸브 그림을 두께 있게, 지금은 막대만 그린다), Research Table 몸체(TC4는 두 칸짜리라 지금은 잉크병·두루마리만), 완드·지팡이·관·결정 메시.~~ → 2026-12-15에 끝냈다. 아래 "TC4가 코드로 그리던 것" 참고.
   - TC4 그림이 없는 것: Levitator·Recharge Pedestal, 깃발 아이템, 오염 성장, Eldritch Lock, 번개 고리. 게임플레이를 TC4로 옮기며 맞춘다.
-  - 배치가 TC5와 다른 시트: Research Table 화면(`guiresearchtable2`), 연구 목록(`gui_research`), `hud`, 주입 행렬. 화면에서 보고 좌표를 맞춘다.
+  - ~~배치가 TC5와 다른 시트: Research Table 화면(`guiresearchtable2`), 연구 목록(`gui_research`), `hud`, 주입 행렬. 화면에서 보고 좌표를 맞춘다.~~ → 2026-12-15에 끝냈다. 위 "배치가 TC5와 다른 시트" 참고.
   - ~~`nodes.png` 7줄(ASTRAL)은 TC4에 없다.~~ → 노드를 TC4로 옮기며 시트를 통째로 쓴다.
   - ~~동작 차이: Ancient Rock은 TC4가 위치로 2×2를 깐다(지금은 무작위). Greatwood 잎은 TC4가 바이옴 잎 색을 섞는다(지금은 기본 잎 색). Runed Stone은 `es_5~es_8` 넷 중 하나(지금은 셋). Eldritch Lock은 앞면 `deco_2`·나머지 `deco_3`.~~ → 2026-12-14 "작은 TC4 맞춤"에서 고쳤다. 결정은 파편과 같은 `BlockCustomOreItem.colors`를 쓴다.
 

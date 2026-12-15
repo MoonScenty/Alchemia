@@ -46,8 +46,8 @@ public class BlockPropertyTests {
         check(helper, ModBlocks.NITOR.get(), 0.1F, 0.1F);
         check(helper, ModBlocks.FLESH_BLOCK.get(), 0.2F, 6.0F);
 
-        helper.assertValueEqual(ModBlocks.INFUSION_MATRIX.get().defaultBlockState().getLightEmission(), 0,
-                "the matrix gives no light");
+        helper.assertValueEqual(ModBlocks.INFUSION_MATRIX.get().defaultBlockState().getLightEmission(), 10,
+                "the matrix gives light 10");
         SoundType jar = ModBlocks.JAR.get().defaultBlockState().getSoundType();
         helper.assertValueEqual(jar.getBreakSound(), ModSounds.JAR.get(), "a jar sounds like a jar");
         SoundType crystal = ModBlocks.CRYSTALS.get(CrystalType.AIR).get().defaultBlockState().getSoundType();

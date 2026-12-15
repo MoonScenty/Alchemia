@@ -48,14 +48,15 @@ public final class SanityOverlay {
         int gap = (int) ((FULL - total) / FULL * TUBE);
         int passing = (int) (warp.temporary() / FULL * TUBE * shrink);
         int sticking = (int) (warp.sticky() / FULL * TUBE * shrink);
+        // original heights overshoot; the next bar or the sheet's clear rows hide the rest
         if (warp.temporary() > 0) {
-            bar(graphics, gap, passing, 1.0F, 0.5F, 1.0F);
+            bar(graphics, gap, passing + gap, 1.0F, 0.5F, 1.0F);
         }
         if (warp.sticky() > 0) {
-            bar(graphics, gap + passing, sticking, 0.75F, 0.0F, 0.75F);
+            bar(graphics, gap + passing, passing + sticking + gap, 0.75F, 0.0F, 0.75F);
         }
         if (warp.permanent() > 0) {
-            bar(graphics, gap + passing + sticking, TUBE - gap - passing - sticking, 0.5F, 0.0F, 0.5F);
+            bar(graphics, gap + passing + sticking, TUBE, 0.5F, 0.0F, 0.5F);
         }
 
         graphics.blit(HUD, 1, 1, 176, 0, 20, 76);

@@ -460,7 +460,6 @@ public final class LegacyAssets {
             all.add(LegacyAsset.of("textures/block/legacy/" + face + ".png").four("textures/blocks/" + face + ".png"));
         }
 
-        all.add(LegacyAsset.of("textures/item/legacy/infuser.png").four("textures/models/infuser.png"));
         all.add(LegacyAsset.of("textures/entity/infusion_matrix.png").four("textures/models/infuser.png")
                 .forModel(INFUSER));
         all.add(LegacyAsset.of(PILLAR_MESH).four("textures/models/pillar.obj"));

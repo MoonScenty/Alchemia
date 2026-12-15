@@ -677,13 +677,7 @@ public abstract class ModLanguageProvider extends LanguageProvider {
         add("node_modifier.alchemia.bright", pick("Bright", "밝음"));
         add("node_modifier.alchemia.pale", pick("Pale", "흐림"));
         add("node_modifier.alchemia.fading", pick("Fading", "사그라듦"));
-        add("note.alchemia.no_such_mix", pick("These two make nothing", "이 둘로는 아무것도 만들어지지 않는다"));
         add("note.alchemia.copy", pick("Copy these notes", "이 노트를 베낀다"));
-        add("note.alchemia.copy_cost", pick("%s: %s", "%s: %s"));
-        add("note.alchemia.pinned", pick("Pinned by the subject", "주제가 고정한 자리"));
-        add("note.alchemia.would_hold", pick("This would hold", "여기라면 이어진다"));
-        add("note.alchemia.would_not_hold", pick("Nothing here to hold on to", "이어 붙일 것이 없다"));
-        add("note.alchemia.claim", pick("Worked out. Read it back to learn %s.", "풀어냈다. 손에 들고 우클릭하면 %s을(를) 익한다."));
         add("note.alchemia.learned", pick("You work out %s.", "%s을(를) 알아냈다."));
         add("entity.alchemia.boss.enraged", pick("%s flies into a rage at the weight of your blows.",
                 "%s: 거센 일격에 격분한다."));

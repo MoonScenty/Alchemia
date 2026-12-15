@@ -245,7 +245,8 @@ public class ThaumonomiconScreen extends Screen {
             int v = (int) ((float) (viewY - mapLeft) / Math.abs(mapLeft - mapRight) * 316.0F) / 2;
             RenderSystem.enableBlend();
             RenderSystem.defaultBlendFunc();
-            graphics.blit(open.background(), left, top, MAP_W, MAP_H, u, v, MAP_W / 2, MAP_H / 2,
+            // original draws at half scale from left / 2, so it snaps to even pixels
+            graphics.blit(open.background(), left / 2 * 2, top / 2 * 2, MAP_W, MAP_H, u, v, MAP_W / 2, MAP_H / 2,
                     SHEET_SIZE, SHEET_SIZE);
         }
 

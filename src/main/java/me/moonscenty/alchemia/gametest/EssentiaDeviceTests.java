@@ -136,6 +136,11 @@ public class EssentiaDeviceTests {
         helper.succeed();
     }
 
+    // vanilla folds orbs of one value into a single entity's count
+    private static int orbWorth(net.minecraft.world.entity.ExperienceOrb orb) {
+        return orb.getValue() * orb.saveWithoutId(new net.minecraft.nbt.CompoundTag()).getInt("Count");
+    }
+
     @GameTest(template = TEMPLATE)
     public static void aBrainInAJarEatsExperienceAndGivesSomeBack(GameTestHelper helper) {
         helper.setBlock(WHERE, ModBlocks.BRAIN_JAR.get());
@@ -160,7 +165,7 @@ public class EssentiaDeviceTests {
         helper.getLevel().destroyBlock(at, true);
         int spilled = helper.getLevel().getEntitiesOfClass(net.minecraft.world.entity.ExperienceOrb.class,
                 new net.minecraft.world.phys.AABB(at).inflate(3)).stream()
-                .mapToInt(net.minecraft.world.entity.ExperienceOrb::getValue).sum();
+                .mapToInt(EssentiaDeviceTests::orbWorth).sum();
         helper.assertValueEqual(spilled, left, "broken, it spills all it held");
         helper.assertItemEntityPresent(ModBlocks.BRAIN_JAR.get().asItem(), WHERE, 2.0);
         helper.succeed();

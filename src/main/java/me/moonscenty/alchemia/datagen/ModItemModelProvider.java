@@ -3,7 +3,6 @@ package me.moonscenty.alchemia.datagen;
 import me.moonscenty.alchemia.Alchemia;
 import me.moonscenty.alchemia.registry.ModBlocks;
 import me.moonscenty.alchemia.registry.ModItems;
-import net.minecraft.core.Direction;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.ItemDisplayContext;
 import net.minecraft.data.PackOutput;
@@ -40,7 +39,6 @@ public class ModItemModelProvider extends ItemModelProvider {
                     .override().predicate(Alchemia.id("linked"), 1).model(open).end();
         }
         withExistingParent("hand_mirror", mcLoc("item/handheld")).texture("layer0", modLoc("item/legacy/hand_mirror"));
-        matrix();
         tubes();
         withExistingParent("alchemical_furnace", modLoc("block/alchemical_furnace"));
         withExistingParent("mnemonic_matrix", modLoc("block/mnemonic_matrix"));
@@ -192,28 +190,6 @@ public class ModItemModelProvider extends ItemModelProvider {
         withExistingParent(name, mcLoc("block/block")).texture("particle", modLoc(particle));
     }
 
-    private void matrix() {
-        var matrix = withExistingParent("infusion_matrix", mcLoc("block/block"))
-                .texture("stone", modLoc("item/legacy/infuser"))
-                .texture("particle", modLoc("item/legacy/infuser"));
-        for (int x = 0; x < 2; x++) {
-            for (int y = 0; y < 2; y++) {
-                for (int z = 0; z < 2; z++) {
-                    var stone = matrix.element()
-                            .from(0.4F + 8 * x, 0.4F + 8 * y, 0.4F + 8 * z)
-                            .to(7.6F + 8 * x, 7.6F + 8 * y, 7.6F + 8 * z);
-                    stone.face(Direction.UP).uvs(4, 0, 8, 4).texture("#stone").end();
-                    stone.face(Direction.DOWN).uvs(8, 0, 12, 4).texture("#stone").end();
-                    stone.face(Direction.WEST).uvs(0, 4, 4, 8).texture("#stone").end();
-                    stone.face(Direction.NORTH).uvs(4, 4, 8, 8).texture("#stone").end();
-                    stone.face(Direction.EAST).uvs(8, 4, 12, 8).texture("#stone").end();
-                    stone.face(Direction.SOUTH).uvs(12, 4, 16, 8).texture("#stone").end();
-                    stone.end();
-                }
-            }
-        }
-    }
-
     private void wands() {
         var wand = getBuilder("wand").parent(new net.neoforged.neoforge.client.model.generators.ModelFile
                 .UncheckedModelFile("builtin/entity")).texture("particle", modLoc("item/wand/rod_greatwood"));
@@ -283,7 +259,7 @@ public class ModItemModelProvider extends ItemModelProvider {
         java.util.List<String> devices = new java.util.ArrayList<>(java.util.List.of("centrifuge", "crystallizer",
                 "arcane_bore", "arcane_bore_base", "vis_relay", "workbench_charger", "node_transducer",
                 "deconstruction_table", "node_jar", "mixed_crystal", "wooden_table", "arcane_workbench",
-                "focal_manipulator", "banner", "crimson_banner"));
+                "focal_manipulator", "banner", "crimson_banner", "infusion_matrix"));
         ModBlocks.CRYSTALS.values().forEach(crystal -> devices.add(crystal.getId().getPath()));
         for (String device : devices) {
             getBuilder(device).parent(new net.neoforged.neoforge.client.model.generators.ModelFile

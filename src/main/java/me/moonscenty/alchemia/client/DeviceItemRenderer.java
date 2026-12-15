@@ -66,6 +66,8 @@ public class DeviceItemRenderer extends BlockEntityWithoutLevelRenderer {
             VisRelayRenderer.draw(pose, buffers, Direction.UP, -1, false, true, clientTicks(), light, overlay);
         } else if (stack.is(ModBlocks.NODE_TRANSDUCER.get().asItem())) {
             NodeTransducerRenderer.draw(pose, buffers, 0, 0, 0, light, overlay, false);
+        } else if (stack.is(ModBlocks.INFUSION_MATRIX.get().asItem())) {
+            InfusionMatrixRenderer.drawItem(pose, buffers, light);
         } else if (stack.is(ModBlocks.CRYSTALLIZER.get().asItem())) {
             float partial = Minecraft.getInstance().getTimer().getGameTimeDeltaPartialTick(false);
             CrystallizerRenderer.draw(pose, buffers, Direction.UP, 0.0F, 0xFFFFFFFF,

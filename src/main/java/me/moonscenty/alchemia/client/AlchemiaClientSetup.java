@@ -309,6 +309,7 @@ public class AlchemiaClientSetup {
         }, ModBlocks.CENTRIFUGE.get().asItem(), ModBlocks.CRYSTALLIZER.get().asItem(),
                 ModBlocks.ARCANE_BORE.get().asItem(), ModBlocks.ARCANE_BORE_BASE.get().asItem(),
                 ModBlocks.VIS_RELAY.get().asItem(), ModBlocks.WORKBENCH_CHARGER.get().asItem(),
+                ModBlocks.INFUSION_MATRIX.get().asItem(),
                 ModBlocks.NODE_TRANSDUCER.get().asItem(), ModBlocks.DECONSTRUCTION_TABLE.get().asItem(),
                 ModBlocks.WOODEN_TABLE.get().asItem(), ModBlocks.ARCANE_WORKBENCH.get().asItem(),
                 ModBlocks.FOCAL_MANIPULATOR.get().asItem(), ModItems.BANNER.get(), ModItems.CRIMSON_BANNER.get());

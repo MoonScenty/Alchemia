@@ -57,7 +57,7 @@ public final class WandDial {
     private static AspectList vis(WandItem wand, ItemStack stack) {
         AspectList all = AspectList.EMPTY;
         for (Holder<Aspect> primal : ModAspects.primals()) {
-            all = all.withAmount(primal, wand.held(stack, primal));
+            all = all.withAmount(primal, WandItem.fine(stack).get(primal));
         }
         return all;
     }
@@ -74,7 +74,8 @@ public final class WandDial {
         AspectList before = BEFORE.get(slot);
         ItemStack fitted = WandItem.focus(stack);
         Focus focus = fitted.getItem() instanceof FocusItem item ? item.focus(fitted) : null;
-        int most = Math.max(1, WandItem.capacity(stack));
+        // original reads centivis, so sub-vis changes still show an arrow
+        int most = Math.max(1, WandItem.capacity(stack) * WandItem.FINE);
 
         RenderSystem.enableBlend();
         RenderSystem.defaultBlendFunc();
@@ -119,7 +120,7 @@ public final class WandDial {
             if (player.isShiftKeyDown()) {
                 pose.pushPose();
                 pose.mulPose(Axis.ZP.rotationDegrees(-90.0F));
-                graphics.drawString(client.font, String.valueOf(amount), -32, -4, 0xFFFFFF);
+                graphics.drawString(client.font, String.valueOf(amount / WandItem.FINE), -32, -4, 0xFFFFFF);
                 if (costs) {
                     float rate = wand.priceRate(stack, player, VisHolder.Spending.WORKING, primal);
                     graphics.drawString(client.font, HUNDREDTHS.format(focus.cost().get(primal) * rate / WandItem.FINE), 8, -4,
