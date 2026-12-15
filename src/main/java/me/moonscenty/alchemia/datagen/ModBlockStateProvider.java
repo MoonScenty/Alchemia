@@ -251,14 +251,10 @@ public class ModBlockStateProvider extends BlockStateProvider {
     }
 
     private void jar() {
-        for (String fill : List.of("", "_1", "_2", "_3", "_4")) {
-            for (String kind : List.of("jar", "jar_labelled")) {
-                models().withExistingParent("block/void_jar/" + kind + fill, modLoc("block/jar/" + kind + fill))
-                        .texture("particle", modLoc("block/legacy/jar_side_void"))
-                        .texture("side", modLoc("block/legacy/jar_side_void"))
-                        .texture("top", modLoc("block/legacy/jar_top_void"));
-            }
-        }
+        models().withExistingParent("block/void_jar/jar", modLoc("block/jar/jar"))
+                .texture("particle", modLoc("block/legacy/jar_side_void"))
+                .texture("side", modLoc("block/legacy/jar_side_void"))
+                .texture("top", modLoc("block/legacy/jar_top_void"));
         jar(ModBlocks.JAR.get(), "jar");
         jar(ModBlocks.VOID_JAR.get(), "void_jar");
     }

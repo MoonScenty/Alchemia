@@ -136,9 +136,6 @@ public class ThaumatoriumBlock extends BaseEntityBlock {
         } else if (construct(level, clicked.below()) && construct(level, clicked)
                 && level.getBlockState(clicked.below(2)).is(ModBlocks.CRUCIBLE.get())) {
             base = clicked.below();
-        } else if (level.getBlockState(clicked).is(ModBlocks.CRUCIBLE.get()) && construct(level, clicked.above())
-                && construct(level, clicked.above(2))) {
-            base = clicked.above();
         } else {
             return false;
         }

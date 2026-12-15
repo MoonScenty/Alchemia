@@ -250,7 +250,7 @@ public final class FocusUpgrades {
         }
         if (has(focus, EARTH_SHOCK)) {
             return base.costing(AspectList.of(ModAspects.AIR, 75).add(ModAspects.EARTH, 25))
-                    .cooldown(1000);
+                    .letGo().cooldown(1000);
         }
         return base;
     }

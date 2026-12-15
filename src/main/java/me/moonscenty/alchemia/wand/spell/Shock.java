@@ -11,7 +11,6 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
-import net.minecraft.world.entity.OwnableEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.phys.AABB;
@@ -54,8 +53,7 @@ public final class Shock {
             return true;
         }
         int chained = Casting.worked(wand, FocusUpgrade.CHAIN_LIGHTNING);
-        hit.hurt(level.damageSources().indirectMagic(caster, caster),
-                (chained > 0 ? HURTS_CHAINED : HURTS) + potency);
+        hit.hurt(struck(level, caster), (chained > 0 ? HURTS_CHAINED : HURTS) + potency);
         sparks(level, hit);
         level.playSound(null, caster.getX(), caster.getY(), caster.getZ(),
                 ModSounds.SHOCK.get(), SoundSource.PLAYERS, 0.25F, 1.0F);
@@ -63,6 +61,12 @@ public final class Shock {
             jumpOn(level, caster, hit, (chained + wider) * JUMPS_A_RANK, HURTS + potency);
         }
         return true;
+    }
+
+    // original causePlayerDamage: an ordinary blow from the caster
+    private static net.minecraft.world.damagesource.DamageSource struck(ServerLevel level, LivingEntity caster) {
+        return caster instanceof Player player ? level.damageSources().playerAttack(player)
+                : level.damageSources().mobAttack(caster);
     }
 
     // each jump starts from the last target and never hits the same thing twice, or the caster
@@ -75,7 +79,7 @@ public final class Shock {
                 return;
             }
             arc(level, here, next);
-            next.hurt(level.damageSources().indirectMagic(caster, caster), hurts);
+            next.hurt(struck(level, caster), hurts);
             sparks(level, next);
             already.add(next);
             here = next;
@@ -87,8 +91,7 @@ public final class Shock {
         double closest = Double.MAX_VALUE;
         for (LivingEntity other : level.getEntitiesOfClass(LivingEntity.class,
                 new AABB(from.position(), from.position()).inflate(JUMPS))) {
-            if (already.contains(other) || !other.isAlive() || !mayHurt(level, other)
-                    || other instanceof OwnableEntity pet && already.get(1).equals(pet.getOwner())) {
+            if (already.contains(other) || !mayHurt(level, other)) {
                 continue;
             }
             double away = other.distanceToSqr(from);
@@ -116,7 +119,7 @@ public final class Shock {
 
     private static boolean lob(ServerLevel level, LivingEntity caster, int reaches, float hurts) {
         ShockOrb orb = new ShockOrb(level, caster).striking(reaches, hurts);
-        orb.shootFromRotation(caster, caster.getXRot(), caster.getYRot(), 0.0F, 1.5F, 1.0F);
+        Thrown.launch(orb, caster, caster.getXRot(), 1.5F, 1.0F);
         level.addFreshEntity(orb);
         level.playSound(null, caster.getX(), caster.getY(), caster.getZ(),
                 ModSounds.ZAP.get(), SoundSource.PLAYERS, 1.0F,

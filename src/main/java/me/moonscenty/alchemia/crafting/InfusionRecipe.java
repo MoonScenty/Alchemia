@@ -129,6 +129,19 @@ public record InfusionRecipe(Ingredient central, List<Ingredient> ring, ItemStac
         return true;
     }
 
+    // original getComponents: the ring in the recipe's order; an augment asks a diamond, then its salis
+    public List<Ingredient> components(ItemStack central) {
+        if (!augments) {
+            return ring;
+        }
+        List<Ingredient> wanted = new ArrayList<>();
+        wanted.add(Ingredient.of(net.minecraft.world.item.Items.DIAMOND));
+        for (int salt = 0; salt < 1 + held(central); salt++) {
+            wanted.add(Ingredient.of(me.moonscenty.alchemia.registry.ModItems.SALIS_MUNDUS.get()));
+        }
+        return List.copyOf(wanted);
+    }
+
     @Override
     public boolean matches(InfusionInput input, Level level) {
         if (augments) {

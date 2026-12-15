@@ -50,7 +50,9 @@ public final class Aspects {
         if (stack.isEmpty()) {
             return AspectList.EMPTY;
         }
-        AspectList base = of(stack.getItem());
+        int growth = me.moonscenty.alchemia.block.taint.TaintFibreBlock.growthOf(stack);
+        AspectList base = growth != 0 ? me.moonscenty.alchemia.block.taint.TaintFibreBlock.grownAspects(growth)
+                : of(stack.getItem());
         if (stack.getItem() instanceof ContainedAspects holder) {
             base = base.add(holder.contained(stack));
         }

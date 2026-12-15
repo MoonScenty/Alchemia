@@ -45,6 +45,9 @@ public final class ItemTooltips {
                     knowledge.knows(aspect) ? Component.translatable("item.alchemia.thaumostatic_harness.holds",
                             aspect.value().displayName(), 1) : Component.translatable("item.alchemia.unknown_aspect")));
         }
+        if (stack.getItem() instanceof me.moonscenty.alchemia.item.JarBlockItem && player != null) {
+            jar(lines, stack, player);
+        }
         if (stack.getItem() instanceof me.moonscenty.alchemia.item.ThaumostaticHarnessItem && player != null) {
             harnessJar(lines, stack, player);
         }
@@ -98,6 +101,25 @@ public final class ItemTooltips {
         }
     }
 
+    // original ItemJarFilled: each aspect and amount, then the label in purple; unknown ones hidden
+    private static void jar(java.util.List<Component> lines, ItemStack jar, Player player) {
+        var knowledge = me.moonscenty.alchemia.player.PlayerKnowledge.of(player);
+        var inside = jar.get(me.moonscenty.alchemia.registry.ModDataComponents.CONTENTS.get());
+        if (inside != null) {
+            for (Holder<Aspect> aspect : inside.sortedByName()) {
+                lines.add(knowledge.knows(aspect)
+                        ? Component.translatable("item.alchemia.thaumostatic_harness.holds",
+                                aspect.value().displayName(), inside.get(aspect))
+                        : Component.translatable("item.alchemia.unknown_aspect"));
+            }
+        }
+        Holder<Aspect> label = jar.get(me.moonscenty.alchemia.registry.ModDataComponents.ESSENTIA.get());
+        if (label != null) {
+            lines.add((knowledge.knows(label) ? Component.empty().append(label.value().displayName())
+                    : Component.translatable("item.alchemia.unknown_aspect")).withStyle(ChatFormatting.DARK_PURPLE));
+        }
+    }
+
     // original ItemJarNode: the node's kind, then its aspects, unknown ones hidden
     private static void jarredNode(java.util.List<Component> lines, me.moonscenty.alchemia.aura.node.JarredNode node,
             Player player) {
@@ -137,7 +159,7 @@ public final class ItemTooltips {
                                     .withStyle(ChatFormatting.ITALIC));
                     int each = focus == null ? 0 : focus.cost().get(aspect);
                     if (each > 0) {
-                        line.append(Component.translatable(focus.perTick()
+                        line.append(Component.translatable(focus.chargedByTheTick()
                                         ? "item.alchemia.wand.focus_cost_tick" : "item.alchemia.wand.focus_cost",
                                 HUNDREDTHS.format(each * rate / 100.0F)));
                     }

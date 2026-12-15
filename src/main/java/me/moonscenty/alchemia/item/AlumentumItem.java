@@ -40,7 +40,7 @@ public class AlumentumItem extends Item implements ProjectileItem {
         if (!level.isClientSide) {
             ThrownAlumentum thrown = new ThrownAlumentum(level, player);
             thrown.setItem(held);
-            thrown.shootFromRotation(player, player.getXRot(), player.getYRot(), 0.0F, THROWN, 1.0F);
+            me.moonscenty.alchemia.wand.spell.Thrown.launch(thrown, player, player.getXRot(), THROWN, 1.0F);
             level.addFreshEntity(thrown);
         }
         held.consume(1, player);

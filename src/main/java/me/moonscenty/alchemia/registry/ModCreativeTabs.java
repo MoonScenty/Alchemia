@@ -26,7 +26,16 @@ public class ModCreativeTabs {
                 boolean cheats = me.moonscenty.alchemia.AlchemiaConfig.ALLOW_CHEAT_SHEET.get();
                 ModItems.ITEMS.getEntries().stream().map(item -> item.get()).filter(item -> !hidden.contains(item))
                         .filter(item -> cheats || item != ModItems.THAUMONOMICON_CHEAT.get())
-                        .forEach(output::accept);
+                        .forEach(item -> {
+                            output.accept(item);
+                            // original getSubBlocks: metas 0 to 3
+                            if (item == ModBlocks.TAINT_FIBRE.get().asItem()) {
+                                for (int growth = 1; growth <= me.moonscenty.alchemia.block.taint.TaintFibreBlock.STALK;
+                                        growth++) {
+                                    output.accept(me.moonscenty.alchemia.block.taint.TaintFibreBlock.grown(growth));
+                                }
+                            }
+                        });
                 output.accept(WandItem.brimming(WandItem.of(ModWandParts.SILVERWOOD, ModWandParts.VOID)));
                 ModAspects.REGISTRY.holders().forEach(aspect -> {
                     output.accept(PhialItem.filled(ModItems.PHIAL.get().getDefaultInstance(), aspect));

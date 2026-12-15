@@ -26,10 +26,10 @@ public class ModItemModelProvider extends ItemModelProvider {
         wands();
         golemancy();
         held("crucible", modLoc("block/crucible_inventory"));
-        ModelFile fullJar = held("jar_filled", modLoc("block/jar/jar_4"));
+        ModelFile fullJar = drawn("jar_filled", "jar_side");
         held("jar", modLoc("block/jar/jar"))
                 .override().predicate(Alchemia.id("filled"), 1).model(fullJar).end();
-        ModelFile fullVoidJar = held("void_jar_filled", modLoc("block/void_jar/jar_4"));
+        ModelFile fullVoidJar = drawn("void_jar_filled", "jar_side_void");
         held("void_jar", modLoc("block/void_jar/jar"))
                 .override().predicate(Alchemia.id("filled"), 1).model(fullVoidJar).end();
         held("arcane_pedestal", modLoc("block/arcane_pedestal"));
@@ -61,7 +61,14 @@ public class ModItemModelProvider extends ItemModelProvider {
         heldAsBlock("flux_scrubber", "item/legacy/flux_scrubber");
         // original BlockEssentiaReservoirRenderer: the inner cube, then the cage drawn over it
         withExistingParent("essentia_reservoir", modLoc("block/essentia_reservoir"));
-        withExistingParent("taint_fibre", mcLoc("item/generated")).texture("layer0", modLoc("block/legacy/taint_fibres"));
+        // original BlockTaintFibresItem.getIconFromDamage
+        var fibre = withExistingParent("taint_fibre", mcLoc("item/generated"))
+                .texture("layer0", modLoc("block/legacy/taint_fibres"));
+        String[] grown = {"taintgrass1", "taintgrass2", "taint_spore_stalk_1", "taint_spore_stalk_2"};
+        for (int growth = 1; growth <= grown.length; growth++) {
+            fibre.override().predicate(Alchemia.id("growth"), growth).model(withExistingParent("taint_fibre_" + growth,
+                    mcLoc("item/generated")).texture("layer0", modLoc("block/legacy/" + grown[growth - 1]))).end();
+        }
         distillery();
         basicItem(ModItems.AMBER.get());
         basicItem(ModBlocks.ARCANE_DOOR.get().asItem());
@@ -348,7 +355,17 @@ public class ModItemModelProvider extends ItemModelProvider {
 
     // display poses written out: a model has one parent, and these need theirs for the shape
     private ItemModelBuilder held(String name, ResourceLocation model) {
-        return withExistingParent(name, model)
+        return held(withExistingParent(name, model));
+    }
+
+    // drawn by DeviceItemRenderer, held like a block
+    private ItemModelBuilder drawn(String name, String particle) {
+        return held(getBuilder(name).parent(new ModelFile.UncheckedModelFile("minecraft:builtin/entity"))
+                .texture("particle", modLoc("block/legacy/" + particle)));
+    }
+
+    private ItemModelBuilder held(ItemModelBuilder model) {
+        return model
                 .transforms()
                 .transform(ItemDisplayContext.GUI)
                         .rotation(30, 225, 0).scale(0.625F).end()

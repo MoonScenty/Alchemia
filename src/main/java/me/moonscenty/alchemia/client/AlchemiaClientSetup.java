@@ -7,7 +7,6 @@ import java.util.stream.Stream;
 import org.joml.Matrix4f;
 
 import me.moonscenty.alchemia.aspect.Aspect;
-import me.moonscenty.alchemia.aspect.AspectList;
 import me.moonscenty.alchemia.block.entity.FilterTubeBlockEntity;
 import me.moonscenty.alchemia.registry.ModDataComponents;
 import net.minecraft.core.Holder;
@@ -159,9 +158,12 @@ public class AlchemiaClientSetup {
         ItemProperties.register(ModItems.SINISTER_STONE.get(), Alchemia.id("active"), (stack, level, holder, seed) ->
                 me.moonscenty.alchemia.item.SinisterStoneItem.feels(
                         holder != null ? holder : Minecraft.getInstance().player) ? 1 : 0);
+        ItemProperties.register(ModBlocks.TAINT_FIBRE.get().asItem(), Alchemia.id("growth"),
+                (stack, level, holder, seed) -> me.moonscenty.alchemia.block.taint.TaintFibreBlock.growthOf(stack));
         for (var jar : List.of(ModBlocks.JAR, ModBlocks.VOID_JAR)) {
             ItemProperties.register(jar.get().asItem(), Alchemia.id("filled"),
-                    (stack, level, holder, seed) -> stack.has(ModDataComponents.CONTENTS.get()) ? 1 : 0);
+                    (stack, level, holder, seed) -> stack.has(ModDataComponents.CONTENTS.get())
+                            || stack.has(ModDataComponents.ESSENTIA.get()) ? 1 : 0);
         }
         for (var death : List.of(me.moonscenty.alchemia.registry.ModFluids.DEATH.get(),
                 me.moonscenty.alchemia.registry.ModFluids.FLOWING_DEATH.get())) {
@@ -214,16 +216,13 @@ public class AlchemiaClientSetup {
                     : FastColor.ARGB32.opaque(all.get((int) (System.currentTimeMillis() / 500L % all.size())).color());
         }, ModItems.MANA_BEAN.get());
         event.register((stack, tint) -> tint == 1 ? named(stack) : PLAIN, ModItems.JAR_LABEL.get());
-        event.register((stack, tint) -> tint == 0 ? inside(stack) : PLAIN, ModBlocks.JAR.get().asItem(),
-                ModBlocks.VOID_JAR.get().asItem());
         ModBlocks.INFUSED_STONES.forEach((type, stone) -> event.register(
                 (stack, tint) -> tint == 0 ? FastColor.ARGB32.opaque(type.colour()) : PLAIN, stone.get().asItem()));
         // original BlockMagicalLeaves.getRenderColor
         event.register((stack, tint) -> FastColor.ARGB32.opaque(net.minecraft.world.level.FoliageColor.getDefaultColor()),
                 ModBlocks.GREATWOOD.leaves().get());
-        // original BlockTaintFibres.getRenderColor
-        event.register((stack, tint) -> FastColor.ARGB32.opaque(net.minecraft.world.level.GrassColor.get(0.5, 1.0)),
-                ModBlocks.TAINT_FIBRE.get());
+        // original BlockTaintFibresItem.getColorFromItemStack: the taint biome's colour
+        event.register((stack, tint) -> FastColor.ARGB32.opaque(0x6D4189), ModBlocks.TAINT_FIBRE.get());
         // original BlockTaint.getRenderColor: the tainted land's own colour
         event.register((stack, tint) -> FastColor.ARGB32.opaque(0x6D4189), ModBlocks.TAINT_SOIL.get());
         ModItems.ROBES.values().forEach(robe -> event.register(
@@ -232,12 +231,6 @@ public class AlchemiaClientSetup {
 
     // item tints read the top byte as alpha, so a bare 0xFFFFFF would be invisible
     private static final int PLAIN = FastColor.ARGB32.opaque(0xFFFFFF);
-
-    private static int inside(ItemStack stack) {
-        AspectList held = stack.get(ModDataComponents.CONTENTS.get());
-        return held == null || held.isEmpty() ? PLAIN
-                : FastColor.ARGB32.opaque(held.sortedByAmount().getFirst().value().color());
-    }
 
     // original ItemWispEssence/ItemCrystalEssence: with no aspect the colour turns every half second
     private static int cycling(ItemStack stack) {
@@ -343,7 +336,8 @@ public class AlchemiaClientSetup {
                 ModBlocks.INFUSION_MATRIX.get().asItem(), ModBlocks.BRAIN_JAR.get().asItem(),
                 ModBlocks.NODE_TRANSDUCER.get().asItem(), ModBlocks.DECONSTRUCTION_TABLE.get().asItem(),
                 ModBlocks.WOODEN_TABLE.get().asItem(), ModBlocks.ARCANE_WORKBENCH.get().asItem(),
-                ModBlocks.FOCAL_MANIPULATOR.get().asItem(), ModItems.BANNER.get(), ModItems.CRIMSON_BANNER.get());
+                ModBlocks.FOCAL_MANIPULATOR.get().asItem(), ModItems.BANNER.get(), ModItems.CRIMSON_BANNER.get(),
+                ModBlocks.JAR.get().asItem(), ModBlocks.VOID_JAR.get().asItem());
         event.registerItem(new net.neoforged.neoforge.client.extensions.common.IClientItemExtensions() {
             @Override
             public net.minecraft.client.renderer.BlockEntityWithoutLevelRenderer getCustomRenderer() {

@@ -43,6 +43,10 @@ public class AuraNodeBlockEntity extends SyncedBlockEntity {
     long lastActive;
     boolean catchUp;
 
+    // original TileNode.id: made from where it first stood, and kept when jarred and moved
+    @Nullable
+    private String id;
+
     @Nullable
     UUID drainer;
     int drainColour = 0xFFFFFF;
@@ -72,6 +76,17 @@ public class AuraNodeBlockEntity extends SyncedBlockEntity {
 
     public void setModifier(@Nullable NodeModifier modifier) {
         this.modifier = modifier;
+    }
+
+    public String id() {
+        if (id == null) {
+            id = (level == null ? "" : level.dimension().location().toString()) + ":" + worldPosition.asLong();
+        }
+        return id;
+    }
+
+    public void setId(String id) {
+        this.id = id;
     }
 
     public int lock() {
@@ -200,6 +215,7 @@ public class AuraNodeBlockEntity extends SyncedBlockEntity {
         lastActive = tag.getLong("lastActive");
         drainer = tag.hasUUID("drainer") ? tag.getUUID("drainer") : null;
         drainColour = tag.contains("drainColour") ? tag.getInt("drainColour") : 0xFFFFFF;
+        id = tag.contains("node_id") ? tag.getString("node_id") : null;
         catchUp = lastActive > 0;
     }
 
@@ -218,5 +234,8 @@ public class AuraNodeBlockEntity extends SyncedBlockEntity {
             tag.putUUID("drainer", drainer);
         }
         tag.putInt("drainColour", drainColour);
+        if (level != null || id != null) {
+            tag.putString("node_id", id());
+        }
     }
 }

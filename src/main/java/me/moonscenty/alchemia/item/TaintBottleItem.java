@@ -27,7 +27,7 @@ public class TaintBottleItem extends Item {
         if (!level.isClientSide) {
             ThrownTaintBottle bottle = new ThrownTaintBottle(level, player);
             bottle.setItem(held);
-            bottle.shootFromRotation(player, player.getXRot() + LOFT, player.getYRot(), 0.0F, SPEED, 1.0F);
+            me.moonscenty.alchemia.wand.spell.Thrown.launch(bottle, player, player.getXRot() + LOFT, SPEED, 1.0F);
             level.addFreshEntity(bottle);
         }
         held.consume(1, player);

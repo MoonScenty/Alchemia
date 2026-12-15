@@ -575,7 +575,6 @@ public abstract class ModLanguageProvider extends LanguageProvider {
         add("item.alchemia.jar_label.written", pick("Label: %s", "%s 라벨"));
         add("item.alchemia.jar_label.blank", pick("Nothing written on it yet", "아직 아무것도 적혀 있지 않다"));
         add("block.alchemia.jar.empty", pick("Empty", "비어 있다"));
-        add("item.alchemia.jar.labelled", pick("Labelled: %s", "라벨: %s"));
         add("block.alchemia.jar.holding", pick("%s — %s of %s", "%s — %s / %s"));
                 add("gui.alchemia.essentia_held", pick("Essentia  %s / %s", "에센시아  %s / %s"));
         add("gui.alchemia.essentia_empty", pick("Nothing in it yet", "아직 아무것도 없다"));
@@ -697,6 +696,10 @@ public abstract class ModLanguageProvider extends LanguageProvider {
         addBlock(ModBlocks.ENERGIZED_NODE, pick("Energized Aura Node", "활성화된 오라 노드"));
         addBlock(ModBlocks.FLUX_GAS, pick("Flux Gas", "플럭스 기체"));
         addBlock(ModBlocks.TAINT_FIBRE, pick("Fibrous Taint", "오염 섬유"));
+        add("block.alchemia.taint_fibre.1", pick("Tainted Grass", "오염된 풀"));
+        add("block.alchemia.taint_fibre.2", pick("Tainted Plant", "오염된 식물"));
+        add("block.alchemia.taint_fibre.3", pick("Spore Stalk", "포자 줄기"));
+        add("block.alchemia.taint_fibre.4", pick("Mature Spore Stalk", "다 자란 포자 줄기"));
         addBlock(ModBlocks.TAINT_SOIL, pick("Tainted Soil", "오염된 흙"));
         addBlock(ModBlocks.TAINT_CRUST, pick("Crusted Taint", "오염 껍질"));
         addBlock(ModBlocks.FLUX_GOO, pick("Flux Goo", "플럭스 구스"));
@@ -1256,11 +1259,11 @@ public abstract class ModLanguageProvider extends LanguageProvider {
                  "(2) Combining Aspects\nWith some points in hand you can begin combining aspects at a research table. To make one, set two tables side by side and use a set of scribing tools on one of them; the tools stay in that table from then on, and its ink is theirs. The table is made as described elsewhere in this book. Open the research table and you will find the aspects you know set out in a list, each with the number of points you hold in it.",
                  "(2) 상 섞기\n점수가 어느 정도 모이면 연구 탁자에서 상을 섞기 시작할 수 있다. 연구 탁자는 탁자 둘을 나란히 놓고 한쪽에 필기구를 대고 사용하면 만들어진다. 필기구는 그때부터 탁자 안에 남고, 탁자의 잉크는 곧 필기구의 잉크다. 탁자를 만드는 법은 이 책의 다른 곳에 있다. 연구 탁자를 열면 알고 있는 상들이 목록으로 늘어서 있고, 상마다 가진 점수가 적혀 있다."},
                 {"research", "6",
-                 "<IMG>alchemia:textures/misc/research2.png:0:0:128:83:1</IMG>\nYou start out knowing the six primals, with no points in any; points come from examining things.\nThe table also draws on its surroundings: water, fire, crystals, height, darkness, books. Each may lend a free point, spent only when you have none.",
-                 "<IMG>alchemia:textures/misc/research2.png:0:0:128:83:1</IMG>\n마법사는 누구나 여섯 원초 상을 알고 시작하지만 점수는 한 점도 없다. 점수는 무언가를 살펴야만 생긴다.\n탁자는 둘레에서도 무언가를 얻는다. 가까운 물이나 불, 결정, 높은 곳, 밤의 어두운 방, 책장이 저마다 한 점을 빌려주고, 빌린 점수는 내 점수가 없을 때에만 쓰인다."},
+                 "<IMG>alchemia:textures/misc/research2.png:0:0:128:83:1</IMG>\nYou start out knowing the six primals. The first time you enter a world you are also handed a small store of each, fifteen to nineteen points, so there is something to begin with; after that, points come from examining things.\nThe table also draws on its surroundings: water, fire, crystals, height, darkness, books. Each may lend a free point, spent only when you have none.",
+                 "<IMG>alchemia:textures/misc/research2.png:0:0:128:83:1</IMG>\n마법사는 누구나 여섯 원초 상을 알고 시작한다. 세상에 처음 들어설 때는 시작할 밑천으로 원초 상마다 열다섯에서 열아홉 점씩을 받는다. 그 뒤로 점수는 무언가를 살펴야만 생긴다.\n탁자는 둘레에서도 무언가를 얻는다. 가까운 물이나 불, 결정, 높은 곳, 밤의 어두운 방, 책장이 저마다 한 점을 빌려주고, 빌린 점수는 내 점수가 없을 때에만 쓰인다."},
                 {"research", "7",
-                 "To combine, choose two aspects and press the button between them. A point of each is spent, and you gain a point of the aspect the pair makes together; if you have never met that aspect before, you gain two more besides. A pair that makes nothing is refused and costs you nothing. Combining needs neither notes nor ink, so it can be done whenever you like, and it is how most compound aspects first come into your hands, long before you find them out in the world.",
-                 "섞으려면 두 상을 골라 그 사이의 단추를 누른다. 두 상에서 한 점씩 들고, 둘이 함께 이루는 상을 한 점 얻는다. 처음 만나는 상이라면 두 점을 더 얻는다. 아무것도 이루지 못하는 짝은 받아들여지지 않으며 점수도 들지 않는다. 섞는 데는 노트도 잉크도 필요 없으니 언제든 할 수 있다. 합성 상은 대개 세상에서 찾아내기 훨씬 전에 이렇게 처음 손에 들어온다."},
+                 "To combine, choose two aspects and press the button between them. A point of each is spent, and you gain a point of the aspect the pair makes together; if you have never met that aspect before, you gain two more besides. A pair that makes nothing still costs its two points, so know what you are mixing. Combining needs neither notes nor ink, so it can be done whenever you like, and it is how most compound aspects first come into your hands, long before you find them out in the world.",
+                 "섞으려면 두 상을 골라 그 사이의 단추를 누른다. 두 상에서 한 점씩 들고, 둘이 함께 이루는 상을 한 점 얻는다. 처음 만나는 상이라면 두 점을 더 얻는다. 아무것도 이루지 못하는 짝이라도 두 점은 그대로 들어가니, 무엇을 섞는지 알고 섞어야 한다. 섞는 데는 노트도 잉크도 필요 없으니 언제든 할 수 있다. 합성 상은 대개 세상에서 찾아내기 훨씬 전에 이렇게 처음 손에 들어온다."},
                 {"research", "8",
                  "(3) Primary Research\n<IMG>alchemia:textures/misc/research2.png:0:88:255:158:.5</IMG>\nFor this you must carry paper and scribing tools with ink left in them. Your Thaumonomicon shows what you know and what you may now pursue; entries within reach pulse softly. Square and round icons mark primary research, the kind worked out on paper.",
                  "(3) 1차 연구\n<IMG>alchemia:textures/misc/research2.png:0:88:255:158:.5</IMG>\n이 단계에서는 종이와 잉크가 남은 필기구를 지녀야 한다. 타우모노미콘에는 아는 것과 이제 파고들 수 있는 것이 보이고, 손이 닿는 항목은 은은하게 깜박인다. 네모나거나 둥근 아이콘이 종이 위에서 풀어내는 1차 연구다."},
@@ -1355,8 +1358,8 @@ public abstract class ModLanguageProvider extends LanguageProvider {
                  "If you know a formula and the right essentia is floating in the water, drop in the one thing it calls for last, its catalyst. The catalyst draws the essentia it needs into itself, turns into something new, and the crucible throws it out. Whatever is left over stays in the water for next time. Each working also uses some of the water, so top the pot up now and then. Do not leave essentia sitting long. A compound slowly boils down into one of its two parts, and a primal simply boils away.",
                  "제법을 알고 물에 알맞은 에센시아가 떠 있다면, 그 제법이 마지막으로 부르는 하나, 곧 촉매를 떨어뜨린다. 촉매는 필요한 에센시아를 제 안으로 끌어들여 새것으로 바뀌고, 도가니가 그것을 밖으로 뱉어 낸다. 남은 에센시아는 다음을 위해 물에 그대로 남는다. 일할 때마다 물도 조금씩 줄어드니 이따금 다시 채워야 한다. 다만 에센시아를 오래 묵혀 두지는 마라. 복합 상은 천천히 끓어 두 부분 가운데 하나로 줄고, 원초 상은 그냥 끓어 없어진다."},
                 {"crucible", "3",
-                 "What boils away is not merely wasted. It fouls the air about the crucible, and flux gas and flux goo gather above and beside it. Overfilling the pot does the same: past a hundred points, the excess leaks out a point at a time. Breaking the crucible throws much of what is dissolved in it into the air at once, so it is not a thing to do lightly. And anything living that stands in the boiling water will be scalded.",
-                 "끓어 없어진 것은 그저 버려지는 데서 끝나지 않는다. 도가니 둘레의 공기를 더럽혀, 위와 옆으로 플럭스 기체와 플럭스 구스가 고인다. 너무 많이 채워도 마찬가지다. 백 점을 넘으면 넘친 만큼이 한 점씩 새어 나간다. 도가니를 부수면 녹아 있던 것의 상당수가 한꺼번에 공기 중으로 쏟아지니 가볍게 할 일은 아니다. 끓는 물에 들어선 산 것은 데고 만다."},
+                 "What boils away is not merely wasted. It fouls the air about the crucible, and flux gas and flux goo gather above and beside it. Overfilling the pot does the same: past a hundred points, the excess leaks out a point at a time. To empty the pot, crouch and use a wand on it; the water and everything in it are poured out, and much of the essentia goes into the air. Breaking the crucible does the same, so neither is a thing to do lightly. And anything living that stands in the boiling water will be scalded.",
+                 "끓어 없어진 것은 그저 버려지는 데서 끝나지 않는다. 도가니 둘레의 공기를 더럽혀, 위와 옆으로 플럭스 기체와 플럭스 구스가 고인다. 너무 많이 채워도 마찬가지다. 백 점을 넘으면 넘친 만큼이 한 점씩 새어 나간다. 도가니를 비우려면 웅크린 채 완드를 대면 된다. 물과 그 안의 것이 모두 쏟아지고, 에센시아의 상당수가 공기 중으로 흩어진다. 도가니를 부숴도 마찬가지이니 어느 쪽이든 가볍게 할 일은 아니다. 끓는 물에 들어선 산 것은 데고 만다."},
                 {"crucible", "4",
                  "A few workings are simple enough for anyone to manage, and their formulae follow. The first is the balanced shard: an ordinary vis shard steeped in the five primals it does not already hold, until it rings evenly with all six at once. Put a balanced shard in a furnace and it becomes salis mundus, of which more on the next page.",
                  "누구나 해낼 만큼 쉬운 일도 몇 가지 있으니, 그 제법은 뒤에 실었다. 첫째는 균형 조각이다. 흔한 비스 조각을 아직 지니지 않은 다섯 원초 상에 담가, 여섯 모두와 고르게 울리게 만든 것이다. 균형 조각을 화로에 구우면 살리스 문두스가 되는데, 다음 장에서 다룬다."},

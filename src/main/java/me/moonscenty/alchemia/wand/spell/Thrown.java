@@ -63,9 +63,8 @@ public final class Thrown {
             if (beam) {
                 ember.lasting(REACHES);
             }
-            ember.shootFromRotation(caster, caster.getXRot(), caster.getYRot(), 0.0F, EMBER_FLIES,
-                    beam ? NARROW : SCATTERS);
-            ember.setPos(ember.position().add(caster.getLookAngle().scale(0.5)).add(ember.getDeltaMovement()));
+            launch(ember, caster, caster.getXRot(), EMBER_FLIES, beam ? NARROW : SCATTERS);
+            ember.setPos(ember.position().add(ember.getDeltaMovement()));
             level.addFreshEntity(ember);
         }
         if (heldFor % ROARS_EVERY == 0) {
@@ -83,7 +82,7 @@ public final class Thrown {
             for (int shard = 0; shard < SPLINTERS + potency * 2; shard++) {
                 FrostShard splinter = new FrostShard(level, caster)
                         .biting(SPLINTER, chills).asSplinter();
-                splinter.shootFromRotation(caster, caster.getXRot(), caster.getYRot(), 0.0F, FLIES, 8.0F);
+                launch(splinter, caster, caster.getXRot(), FLIES, 8.0F);
                 level.addFreshEntity(splinter);
             }
             level.playSound(null, caster.getX(), caster.getY(), caster.getZ(),
@@ -106,7 +105,7 @@ public final class Thrown {
         if (Casting.has(wand, FocusUpgrade.SEEKER)) {
             orb.seeking();
         }
-        orb.shootFromRotation(caster, caster.getXRot(), caster.getYRot(), 0.0F, PrimalOrb.FLIES, TRUE);
+        launch(orb, caster, caster.getXRot(), PrimalOrb.FLIES, TRUE);
         level.addFreshEntity(orb);
         level.playSound(null, caster.getX(), caster.getY(), caster.getZ(), ModSounds.ICE.get(), SoundSource.PLAYERS,
                 0.3F, 0.8F + level.random.nextFloat() * 0.1F);
@@ -121,9 +120,16 @@ public final class Thrown {
         return let(level, caster, blast, ModSounds.ICE.get(), 0.4F, 1.0F + level.random.nextFloat() * 0.1F);
     }
 
+    // original EntityThrowable: aimed where the thrower looks, without the thrower's own motion added
+    public static void launch(net.minecraft.world.entity.projectile.Projectile thrown,
+            net.minecraft.world.entity.Entity thrower, float pitch, float speed, float scatter) {
+        var look = net.minecraft.world.phys.Vec3.directionFromRotation(pitch, thrower.getYRot());
+        thrown.shoot(look.x, look.y, look.z, speed, scatter);
+    }
+
     private static boolean let(ServerLevel level, LivingEntity caster, ThrowableProjectile thrown, SoundEvent sound,
             float volume, float pitch) {
-        thrown.shootFromRotation(caster, caster.getXRot(), caster.getYRot(), 0.0F, FLIES, TRUE);
+        launch(thrown, caster, caster.getXRot(), FLIES, TRUE);
         level.addFreshEntity(thrown);
         level.playSound(null, caster.getX(), caster.getY(), caster.getZ(),
                 sound, SoundSource.PLAYERS, volume, pitch);

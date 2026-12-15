@@ -1616,6 +1616,19 @@ python tools/remap_tiny.py legacymappings/mappings tc4/decompiled/thaumcraft tc4
     - Alchemical Construct 둘은 TC4 `BlockMetalDevice`처럼 불투명 블록이 아니어서 빛이 지나가고, 위에 몹이 생기지 않는다. Glowing Crusted Stone 위에도 몹이 생기지 않는다(TC4 `BlockEldritch.canCreatureSpawn`).
     - Ancient Doorway·Runed Stone 아이템은 TC4 렌더러처럼 손과 창에 아무것도 그리지 않는다(창작 목록에도 없다).
     - 남긴 것: 1.21은 월드 빛을 하늘 빛 0으로 강제할 수 없어 Levitator 띠는 블록 빛 11만 쓴다.
+  - [x] **TC4와 다른 규칙 14가지** (2026-12-15)
+    - 시작 연구 점수: 처음 들어온 플레이어는 원초 상마다 15~19점을 받는다(TC4 `ResearchManager`, 저장 파일이 없을 때만). 연구 글도 고쳤다.
+    - Research Table: 아무것도 못 이루는 짝을 섞어도 두 점이 든다. 알지 못하는 상이라는 이유로 거절하지 않는다.
+    - Magic Mirror: 불안정이 50 넘으면 `(불안정/50)²` 틱마다 하나씩 내보낸다(TC4 `TileMirror`).
+    - Crucible: 웅크리고 완드를 대면 물과 상을 모두 쏟고, 상 두 점마다 플럭스를 한 번 흘린다. 완드는 Crucible 클릭을 늘 받으므로 Thaumatorium은 Crucible 칸을 쳐서는 짓지 않는다(TC4 `TileCrucible.onWandRightClick`).
+    - 채운 단지·라벨 붙은 단지: 쌓이지 않는다. 툴팁은 "상 x 양", 모르는 상은 가리고, 라벨은 보라색 줄로 쓴다. 손에서는 단지 렌더러로 내용물 높이와 라벨을 그린다. 쓰지 않게 된 고정 높이 모델은 지웠다.
+    - Node in a Jar: 노드 ID(처음 선 자리)를 담고 풀 때 돌려준다. 노드 살피기 열쇠가 이 ID를 쓰므로, 옮긴 노드를 다시 살펴도 점수가 또 나오지 않는다.
+    - Shock focus: 누르고 있는 동안 0.25초(Chain Lightning 0.5초)마다 쏘고, 쏠 때마다 값을 치른다. Earth Shock은 클릭이다. 피해는 플레이어 공격이고, 사슬 번개는 길들인 동물도 거른다고 보지 않는다.
+    - Excavation: 첫 틱은 블록을 표시만 하고, 쌓인 양이 단단함에 이른 다음 틱에 부순다(돌 8틱). vis가 모자라면 부수지 않고 계속 쌓는다.
+    - 던지는 것(포커스 투사체·Alumentum·Bottle of Taint)은 던진 쪽의 움직임을 받지 않는다(1.7.10 `EntityThrowable`). Fire focus 불씨는 0.5칸 앞에서 나오지 않는다.
+    - Infusion: 받침대 물건을 레시피 순서(룬 강화는 다이아몬드 먼저)대로, 그 재료에 맞기만 하면 가져간다. 추가 에센시아 확률 `1/(1+순서)`도 이 순서를 따른다.
+    - Fibrous Taint: 창작 목록에 Tainted Grass·Tainted Plant·Spore Stalk 아이템이 있다(이름·그림·상이 따로). 살피기도 자란 정도별로 따로 친다. 아이템 색은 오염 바이옴 색 `0x6D4189`.
+    - 그대로 둔 것: Warding이 레드스톤을 내는 블록을 거르는 것은 TC4 `isNormalCube`(Forge는 `canProvidePower`를 거름)와 같다.
 - [ ] **2단계: 빈 것 채우기**
   - ~~TC5 JSON 블록 모양을 쓰던 블록(Research Table, Arcane Workbench, Crucible, 받침대, 양초, 램프, Arcane Ear, Focal Manipulator, Infernal Furnace, Mnemonic Matrix, 탁자 등): TC4 렌더러·블록 그림(`lamp_side/top`, `arcaneear*`, `crucible1~6`, `pipe_*`, `pedestal_*`, `metalbase` …)을 보고 우리 JSON을 새로 짓는다.~~ → 2026-12-15에 끝냈다. 위 "TC4 블록 모양" 참고.
   - ~~TC4가 코드로 그리던 것: 밸브 고리(밸브 그림을 두께 있게, 지금은 막대만 그린다), Research Table 몸체(TC4는 두 칸짜리라 지금은 잉크병·두루마리만), 완드·지팡이·관·결정 메시.~~ → 2026-12-15에 끝냈다. 아래 "TC4가 코드로 그리던 것" 참고.

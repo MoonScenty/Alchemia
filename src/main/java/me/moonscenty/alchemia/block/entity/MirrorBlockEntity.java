@@ -133,7 +133,9 @@ public class MirrorBlockEntity extends SyncedBlockEntity implements EssentiaHold
 
     public static void tick(Level level, BlockPos pos, BlockState state, MirrorBlockEntity mirror) {
         mirror.count++;
-        if (!mirror.essentia()) {
+        // original updateEntity: every (instability / 50)^2 ticks once it is unsettled
+        int slowed = mirror.instability / 50;
+        if (!mirror.essentia() && (slowed == 0 || mirror.count % (slowed * slowed) == 0)) {
             mirror.eject((ServerLevel) level);
         }
         if (mirror.instability > 0 && mirror.count % SETTLES_EVERY == 0) {

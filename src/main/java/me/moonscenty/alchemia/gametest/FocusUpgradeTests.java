@@ -127,6 +127,22 @@ public class FocusUpgradeTests {
     }
 
     @GameTest(template = TEMPLATE)
+    public static void aShockIsHeldAndFiresAtItsOwnPace(GameTestHelper helper) {
+        Focus plain = FocusUpgrades.tuned(focus("shock"));
+        helper.assertTrue(plain.perTick() && plain.cooldown() == 250, "held down, a bolt every quarter second");
+        helper.assertFalse(plain.chargedByTheTick(), "and paid for by the bolt");
+
+        ItemStack chained = focus("shock");
+        FocusUpgrades.apply(chained, FocusUpgrade.CHAIN_LIGHTNING);
+        helper.assertValueEqual(FocusUpgrades.tuned(chained).cooldown(), 500, "chain lightning waits half a second");
+
+        ItemStack earth = focus("shock");
+        FocusUpgrades.apply(earth, FocusUpgrade.EARTH_SHOCK);
+        helper.assertFalse(FocusUpgrades.tuned(earth).perTick(), "earth shock is thrown with a click");
+        helper.succeed();
+    }
+
+    @GameTest(template = TEMPLATE)
     public static void excavationPaysForWhatIsAskedOfIt(GameTestHelper helper) {
         ItemStack focus = focus("excavation");
         helper.assertValueEqual(FocusUpgrades.tuned(focus).cost().get(ModAspects.EARTH), 15, "fifteen hundredths a block");

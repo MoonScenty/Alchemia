@@ -358,8 +358,15 @@ public class ModBlocks {
                     .noOcclusion()
                     .replaceable()
                     .randomTicks()
-                    .pushReaction(PushReaction.DESTROY)));
-
+                    .pushReaction(PushReaction.DESTROY)),
+            // original BlockTaintFibresItem: each meta named apart
+            (block, properties) -> new BlockItem(block, properties) {
+                @Override
+                public String getDescriptionId(net.minecraft.world.item.ItemStack stack) {
+                    int growth = TaintFibreBlock.growthOf(stack);
+                    return growth == TaintFibreBlock.FIBRE ? getDescriptionId() : getDescriptionId() + "." + growth;
+                }
+            });
 
     public static final DeferredBlock<TaintGroundBlock> TAINT_SOIL = registerTaintGround("taint_soil",
             TaintGroundBlock.Kind.SOIL, 1.5F);

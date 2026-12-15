@@ -65,16 +65,23 @@ public final class Scanning {
     public static String key(ScanTarget target) {
         return switch (target) {
             case ScanTarget.OfItem held -> itemKey(held.stack());
+            case ScanTarget.OfBlock seen when seen.state().getBlock()
+                    instanceof me.moonscenty.alchemia.block.taint.TaintFibreBlock -> itemKey(
+                            me.moonscenty.alchemia.block.taint.TaintFibreBlock.grown(
+                                    seen.state().getValue(me.moonscenty.alchemia.block.taint.TaintFibreBlock.GROWTH)));
             case ScanTarget.OfBlock seen -> seen.state().getBlock().asItem() != Items.AIR
                     ? itemKey(new ItemStack(seen.state().getBlock()))
                     : "block:" + BuiltInRegistries.BLOCK.getKey(seen.state().getBlock());
             case ScanTarget.OfEntity seen -> entityKey(seen.entity());
-            case ScanTarget.OfNode node -> "node:" + node.node().getLevel().dimension().location() + ":"
-                    + node.node().getBlockPos().asLong();
+            case ScanTarget.OfNode node -> "node:" + node.node().id();
         };
     }
 
     public static String itemKey(ItemStack stack) {
+        int growth = me.moonscenty.alchemia.block.taint.TaintFibreBlock.growthOf(stack);
+        if (growth != 0) {
+            return "item:" + BuiltInRegistries.ITEM.getKey(stack.getItem()) + "#" + growth;
+        }
         return "item:" + BuiltInRegistries.ITEM.getKey(stack.getItem());
     }
 

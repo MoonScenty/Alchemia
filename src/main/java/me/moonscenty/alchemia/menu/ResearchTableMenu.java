@@ -170,18 +170,16 @@ public class ResearchTableMenu extends AlchemiaMenu {
                 0.9F + player.getRandom().nextFloat() * 0.2F);
     }
 
-    // original PacketAspectCombinationToServer: needs no note and no ink
+    // original PacketAspectCombinationToServer: needs no note and no ink; a pair that makes nothing is still spent
     public void mix(Player player, Holder<Aspect> one, Holder<Aspect> other) {
         Optional<Holder<Aspect>> result = NoteSolving.mixOf(
                 player.registryAccess().registryOrThrow(ModAspects.KEY), one, other);
-        PlayerKnowledge known = PlayerKnowledge.of(player);
-        if (result.isEmpty() || !known.knows(one) || !known.knows(other) || !canSpend(player, this, one)
-                || !canSpend(player, this, other)) {
+        if (!canSpend(player, this, one) || !canSpend(player, this, other)) {
             return;
         }
         spend(player, one);
         spend(player, other);
-        me.moonscenty.alchemia.research.Scanning.gain(player, result.get(), 1);
+        result.ifPresent(made -> me.moonscenty.alchemia.research.Scanning.gain(player, made, 1));
     }
 
     @Override

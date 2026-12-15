@@ -422,7 +422,7 @@ public class ModItems {
                 .add(ModAspects.FIRE, 2).add(ModAspects.ENTROPY, 2))
                 .cooldown(200).casts(Thrown::frost));
         kinds.put("shock", () -> Focus.of(0x9FB3BF, AspectList.of(ModAspects.AIR, 25))
-                .cooldown(250).casts(Shock::cast));
+                .heldDown().cooldown(250).casts(Shock::cast));
         kinds.put("excavation", () -> Focus.of(0x064006, AspectList.of(ModAspects.EARTH, 15))
                 .heldDown().reaching(10.0, true).paidBySpell().casts(Excavation::cast));
         kinds.put("hellbat", () -> Focus.of(0xDC3602, AspectList.of(ModAspects.FIRE, 200)

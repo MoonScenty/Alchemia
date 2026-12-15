@@ -347,6 +347,17 @@ public class CrucibleBlockEntity extends SyncedBlockEntity {
         dissolved = AspectList.EMPTY;
     }
 
+    // original spillRemnants: a crouching wand pours out the water and all that is in it
+    public void spillRemnants() {
+        if (level == null || water <= 0 && dissolved.total() <= 0) {
+            return;
+        }
+        water = 0;
+        spillAll();
+        changed();
+        level.blockEvent(worldPosition, getBlockState().getBlock(), BOIL_UP, 5);
+    }
+
     public int colour() {
         float murk = (float) dissolved.total() / CAPACITY;
         if (murk > 0.0F) {

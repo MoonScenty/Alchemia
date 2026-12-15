@@ -149,4 +149,18 @@ public class TaintRuleTests {
         helper.assertBlockPresent(Blocks.SUGAR_CANE, HERE.east().above());
         helper.succeed();
     }
+
+    @GameTest(template = TEMPLATE)
+    public static void theGrownFibresAreItemsOfTheirOwn(GameTestHelper helper) {
+        var aspects = me.moonscenty.alchemia.aspect.Aspects.of(TaintFibreBlock.grown(TaintFibreBlock.GRASS));
+        helper.assertValueEqual(aspects.get(me.moonscenty.alchemia.registry.ModAspects.PLANT), 1, "grass is a plant");
+        helper.assertValueEqual(aspects.get(me.moonscenty.alchemia.registry.ModAspects.LIFE), 0, "and not bare fibre");
+        var stalk = me.moonscenty.alchemia.aspect.Aspects.of(TaintFibreBlock.grown(TaintFibreBlock.STALK));
+        helper.assertValueEqual(stalk.get(me.moonscenty.alchemia.registry.ModAspects.BEAST), 1, "a stalk is half beast");
+        helper.assertValueEqual(TaintFibreBlock.growthOf(new ItemStack(ModBlocks.TAINT_FIBRE.get())), 0,
+                "a plain fibre item grows nothing");
+        helper.assertValueEqual(TaintFibreBlock.grown(TaintFibreBlock.PLANT).getDescriptionId(),
+                "block.alchemia.taint_fibre.2", "each is named apart");
+        helper.succeed();
+    }
 }

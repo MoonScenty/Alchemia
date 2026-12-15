@@ -236,9 +236,28 @@ public class SpellTests {
         BlockPos at = new BlockPos(4, 2, 4);
         helper.setBlock(at, Blocks.NETHERRACK);
         BlockHitResult struck = wall(helper, at, Direction.UP);
-        Excavation.cast(helper.getLevel(), caster, wand, struck, 0);
-        Excavation.cast(helper.getLevel(), caster, wand, struck, 1);
+        for (int tick = 0; tick < 3; tick++) {
+            Excavation.cast(helper.getLevel(), caster, wand, struck, tick);
+        }
+        helper.assertBlockPresent(Blocks.NETHERRACK, at);
+        Excavation.cast(helper.getLevel(), caster, wand, struck, 3);
         helper.assertBlockNotPresent(Blocks.NETHERRACK, at);
+        helper.succeed();
+    }
+
+    @GameTest(template = TEMPLATE)
+    public static void stoneTakesEightTicksOfTheBeam(GameTestHelper helper) {
+        Player caster = helper.makeMockPlayer(GameType.CREATIVE);
+        ItemStack wand = wand("excavation");
+        BlockPos at = new BlockPos(4, 2, 4);
+        helper.setBlock(at, Blocks.STONE);
+        BlockHitResult struck = wall(helper, at, Direction.UP);
+        for (int tick = 0; tick < 7; tick++) {
+            Excavation.cast(helper.getLevel(), caster, wand, struck, tick);
+        }
+        helper.assertBlockPresent(Blocks.STONE, at);
+        Excavation.cast(helper.getLevel(), caster, wand, struck, 7);
+        helper.assertBlockNotPresent(Blocks.STONE, at);
         helper.succeed();
     }
 }

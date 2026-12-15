@@ -125,7 +125,7 @@ public class NodeJarBlock extends BaseEntityBlock {
                     BlockPos pos = at(corner, layer, x, z);
                     if (part(layer, x, z) == 3 && level.getBlockEntity(pos) instanceof AuraNodeBlockEntity node) {
                         JarredNode caught = new JarredNode(node.aspects(), node.type(),
-                                Optional.ofNullable(damaged(level, node.modifier())));
+                                Optional.ofNullable(damaged(level, node.modifier())), Optional.of(node.id()));
                         level.setBlock(pos, ModBlocks.NODE_JAR.get().defaultBlockState(), Block.UPDATE_ALL);
                         if (level.getBlockEntity(pos) instanceof NodeJarBlockEntity jar) {
                             jar.hold(caught);
@@ -169,6 +169,7 @@ public class NodeJarBlock extends BaseEntityBlock {
                 node.setAspects(held.get().aspects());
                 node.setType(held.get().type());
                 node.setModifier(held.get().modifier().orElse(null));
+                held.get().id().ifPresent(node::setId);
                 node.sync();
             }
             level.levelEvent(2001, pos, Block.getId(was));

@@ -52,6 +52,10 @@ public sealed interface ScanTarget {
         @Override
         public AspectList aspects() {
             // read via the block's item, which is what aspects are keyed on
+            if (state.getBlock() instanceof me.moonscenty.alchemia.block.taint.TaintFibreBlock) {
+                return Aspects.of(me.moonscenty.alchemia.block.taint.TaintFibreBlock.grown(
+                        state.getValue(me.moonscenty.alchemia.block.taint.TaintFibreBlock.GROWTH)));
+            }
             return Aspects.of(state.getBlock().asItem());
         }
 

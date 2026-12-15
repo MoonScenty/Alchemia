@@ -14,6 +14,7 @@ import net.minecraft.world.item.ItemStack;
 
 public class DeviceItemRenderer extends BlockEntityWithoutLevelRenderer {
     public static final DeviceItemRenderer INSTANCE = new DeviceItemRenderer();
+    private static final JarRenderer JAR = new JarRenderer(null);
 
     private DeviceItemRenderer() {
         super(Minecraft.getInstance().getBlockEntityRenderDispatcher(), Minecraft.getInstance().getEntityModels());
@@ -87,6 +88,14 @@ public class DeviceItemRenderer extends BlockEntityWithoutLevelRenderer {
             pose.popPose();
             Minecraft.getInstance().getBlockRenderer().renderSingleBlock(
                     ModBlocks.BRAIN_JAR.get().defaultBlockState(), pose, buffers, light, overlay);
+        } else if (stack.getItem() instanceof me.moonscenty.alchemia.item.JarBlockItem item) {
+            // original ItemJarFilledRenderer: a jar entity turned to face the side, then the glass round it
+            var state = item.getBlock().defaultBlockState().setValue(me.moonscenty.alchemia.block.JarBlock.FACING,
+                    Direction.NORTH);
+            var jar = new me.moonscenty.alchemia.block.entity.JarBlockEntity(net.minecraft.core.BlockPos.ZERO, state);
+            jar.applyComponentsFromItemStack(stack);
+            JAR.render(jar, 0.0F, pose, buffers, light, overlay);
+            Minecraft.getInstance().getBlockRenderer().renderSingleBlock(state, pose, buffers, light, overlay);
         } else if (stack.is(ModBlocks.INFUSION_MATRIX.get().asItem())) {
             InfusionMatrixRenderer.drawItem(pose, buffers, light);
         } else if (stack.is(ModBlocks.CRYSTALLIZER.get().asItem())) {

@@ -100,6 +100,17 @@ public class ResearchRuleTests {
     }
 
     @GameTest(template = TEMPLATE)
+    public static void aNewPlayerHoldsFifteenToNineteenOfEachPrimal(GameTestHelper helper) {
+        PlayerKnowledge start = StartingResearch.firstPoints(PlayerKnowledge.fresh(),
+                net.minecraft.util.RandomSource.create(7L));
+        for (var primal : me.moonscenty.alchemia.registry.ModAspects.primals()) {
+            int held = start.points(primal);
+            helper.assertTrue(held >= 15 && held <= 19, primal.getRegisteredName() + " holds " + held);
+        }
+        helper.succeed();
+    }
+
+    @GameTest(template = TEMPLATE)
     public static void theEldritchTabOpensLater(GameTestHelper helper) {
         Registry<ResearchCategory> tabs = helper.getLevel().registryAccess().registryOrThrow(ModResearch.CATEGORY_KEY);
         PlayerKnowledge fresh = PlayerKnowledge.of(reader(helper));

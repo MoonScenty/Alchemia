@@ -139,6 +139,24 @@ public class FurnaceAndMirrorTests {
         helper.succeed();
     }
 
+    @GameTest(template = TEMPLATE, timeoutTicks = 200)
+    public static void anUnsettledMirrorLetsItemsOutSlowly(GameTestHelper helper) {
+        MirrorBlockEntity near = mirror(helper, new BlockPos(2, 2, 2), false);
+        MirrorBlockEntity far = mirror(helper, new BlockPos(10, 2, 10), false);
+        near.remember(far.here());
+        for (int stack = 0; stack < 3; stack++) {
+            far.insert(new ItemStack(Items.COBBLESTONE, 64));
+        }
+        near.insert(new ItemStack(Items.DIAMOND, 3));
+        BlockPos farAt = helper.absolutePos(new BlockPos(10, 2, 10));
+        for (int tick = 0; tick < 30; tick++) {
+            MirrorBlockEntity.tick(helper.getLevel(), farAt, helper.getLevel().getBlockState(farAt), far);
+        }
+        helper.assertValueEqual(far.queued().stream().mapToInt(ItemStack::getCount).sum(), 2,
+                "at 192 unrest one item comes out every nine ticks");
+        helper.succeed();
+    }
+
     @GameTest(template = TEMPLATE)
     public static void anEssentiaMirrorDrawsOnTheJarsByItsPartner(GameTestHelper helper) {
         MirrorBlockEntity near = mirror(helper, new BlockPos(2, 2, 2), true);

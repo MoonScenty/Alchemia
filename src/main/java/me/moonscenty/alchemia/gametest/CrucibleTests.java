@@ -54,6 +54,24 @@ public class CrucibleTests {
     }
 
     @GameTest(template = TEMPLATE)
+    public static void aCrouchingWandPoursThePotOut(GameTestHelper helper) {
+        CrucibleBlockEntity crucible = lit(helper);
+        drop(helper, new ItemStack(Items.IRON_INGOT, 3));
+        run(helper, crucible, 1);
+        helper.assertFalse(crucible.dissolved().isEmpty(), "the iron came apart");
+        net.minecraft.world.entity.player.Player player = helper.makeMockPlayer(net.minecraft.world.level.GameType.SURVIVAL);
+        player.setShiftKeyDown(true);
+        ItemStack wand = new ItemStack(me.moonscenty.alchemia.registry.ModItems.WAND.get());
+        player.setItemInHand(net.minecraft.world.InteractionHand.MAIN_HAND, wand);
+        BlockPos at = helper.absolutePos(WHERE);
+        wand.useOn(new net.minecraft.world.item.context.UseOnContext(player, net.minecraft.world.InteractionHand.MAIN_HAND,
+                new net.minecraft.world.phys.BlockHitResult(at.getCenter(), net.minecraft.core.Direction.UP, at, false)));
+        helper.assertValueEqual(crucible.water(), 0, "the water is gone");
+        helper.assertTrue(crucible.dissolved().isEmpty(), "and all that was in it");
+        helper.succeed();
+    }
+
+    @GameTest(template = TEMPLATE)
     public static void aColdPotDoesNothing(GameTestHelper helper) {
         helper.setBlock(WHERE, ModBlocks.CRUCIBLE.get());
         CrucibleBlockEntity crucible =

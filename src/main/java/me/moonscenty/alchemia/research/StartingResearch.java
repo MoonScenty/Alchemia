@@ -18,11 +18,25 @@ public class StartingResearch {
     private StartingResearch() {
     }
 
-    @SubscribeEvent
+    @SubscribeEvent(priority = net.neoforged.bus.api.EventPriority.HIGHEST)
     public static void onLogin(PlayerEvent.PlayerLoggedInEvent event) {
         if (event.getEntity() instanceof ServerPlayer player) {
+            boolean first = !player.hasData(ModAttachments.KNOWLEDGE);
             grant(player);
+            if (first) {
+                PlayerKnowledge.update(player, known -> firstPoints(known, player.getRandom()));
+            }
         }
+    }
+
+    // original ResearchManager.loadPlayerData: a player with no save gets 15 to 19 of each primal
+    public static PlayerKnowledge firstPoints(PlayerKnowledge knowledge, net.minecraft.util.RandomSource random) {
+        PlayerKnowledge result = knowledge;
+        for (net.minecraft.core.Holder<me.moonscenty.alchemia.aspect.Aspect> primal
+                : me.moonscenty.alchemia.registry.ModAspects.primals()) {
+            result = result.withPoints(primal, 15 + random.nextInt(5));
+        }
+        return result;
     }
 
     public static void grant(ServerPlayer player) {

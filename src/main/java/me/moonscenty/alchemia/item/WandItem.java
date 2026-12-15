@@ -344,6 +344,14 @@ public class WandItem extends Item implements VisHolder {
             return InteractionResult.CONSUME;
         }
 
+        // original TileCrucible.onWandRightClick: takes the click, and pours out only when crouching
+        if (level.getBlockEntity(pos) instanceof me.moonscenty.alchemia.block.entity.CrucibleBlockEntity crucible) {
+            if (!level.isClientSide && context.getPlayer() != null && context.getPlayer().isShiftKeyDown()) {
+                crucible.spillRemnants();
+            }
+            return InteractionResult.sidedSuccess(level.isClientSide);
+        }
+
         if (level.getBlockState(pos).is(Blocks.BOOKSHELF) && focus(context.getItemInHand()).isEmpty()) {
             if (!level.isClientSide) {
                 level.removeBlock(pos, false);

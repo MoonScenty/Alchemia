@@ -65,6 +65,32 @@ public class TaintFibreBlock extends Block implements Tainted {
         return FACES.get(side);
     }
 
+    // original ConfigAspects: the grown kinds are tagged apart from bare fibres
+    public static me.moonscenty.alchemia.aspect.AspectList grownAspects(int growth) {
+        var aspects = me.moonscenty.alchemia.aspect.AspectList.of(me.moonscenty.alchemia.registry.ModAspects.PLANT, 1);
+        return growth >= STALK
+                ? aspects.add(me.moonscenty.alchemia.registry.ModAspects.BEAST, 1)
+                        .add(me.moonscenty.alchemia.registry.ModAspects.TAINT, 2)
+                : aspects.add(me.moonscenty.alchemia.registry.ModAspects.TAINT, 1);
+    }
+
+    // the original's metas 1 to 4 as items: the fibre item carrying its growth
+    public static int growthOf(net.minecraft.world.item.ItemStack stack) {
+        var state = stack.get(net.minecraft.core.component.DataComponents.BLOCK_STATE);
+        Integer growth = state == null || !stack.is(me.moonscenty.alchemia.registry.ModBlocks.TAINT_FIBRE.get().asItem())
+                ? null : state.get(GROWTH);
+        return growth == null ? FIBRE : growth;
+    }
+
+    public static net.minecraft.world.item.ItemStack grown(int growth) {
+        var stack = new net.minecraft.world.item.ItemStack(me.moonscenty.alchemia.registry.ModBlocks.TAINT_FIBRE.get());
+        if (growth != FIBRE) {
+            stack.set(net.minecraft.core.component.DataComponents.BLOCK_STATE,
+                    net.minecraft.world.item.component.BlockItemStateProperties.EMPTY.with(GROWTH, growth));
+        }
+        return stack;
+    }
+
     public static int lightOf(BlockState state) {
         int growth = state.getValue(GROWTH);
         return growth == PLANT ? 8 : growth == MATURE ? 10 : 0;

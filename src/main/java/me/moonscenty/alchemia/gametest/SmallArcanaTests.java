@@ -160,6 +160,7 @@ public class SmallArcanaTests {
         BlockPos centre = new BlockPos(3, 3, 3);
         NodeGeneration.createNodeAt(helper.getLevel(), helper.absolutePos(centre), NodeType.HUNGRY,
                 NodeModifier.BRIGHT, AspectList.of(ModAspects.AIR, 20).add(ModAspects.FIRE, 7));
+        String born = ((AuraNodeBlockEntity) helper.getBlockEntity(centre)).id();
         jarAround(helper, centre);
         Player player = helper.makeMockPlayer(GameType.SURVIVAL);
         ItemStack wand = WandItem.brimming(WandItem.of(ModWandParts.SILVERWOOD, ModWandParts.GOLD));
@@ -188,6 +189,8 @@ public class SmallArcanaTests {
         var freed = (AuraNodeBlockEntity) helper.getBlockEntity(centre);
         helper.assertValueEqual(freed.amount(ModAspects.FIRE), 7, "with what it held");
         helper.assertValueEqual(freed.type(), NodeType.HUNGRY, "as what it was");
+        helper.assertValueEqual(caught.id().orElseThrow(), born, "the jar remembers which node it is");
+        helper.assertValueEqual(freed.id(), born, "and so does the node set free");
         helper.succeed();
     }
 }

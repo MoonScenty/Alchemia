@@ -35,6 +35,11 @@ public record Focus(int colour, AspectList cost, boolean perTick, int cooldown, 
         return new Focus(colour, cost, perTick, cooldown, spell, reach, blocksOnly, true);
     }
 
+    // original isVisCostPerTick: held foci that wait between casts are charged by the cast
+    public boolean chargedByTheTick() {
+        return perTick && cooldown <= 0;
+    }
+
     public Focus cooldown(int milliseconds) {
         return new Focus(colour, cost, perTick, milliseconds, spell, reach, blocksOnly, paysItself);
     }

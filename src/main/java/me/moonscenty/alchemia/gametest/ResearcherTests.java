@@ -132,6 +132,16 @@ public class ResearcherTests {
     }
 
     @GameTest(template = TEMPLATE)
+    public static void aPairThatMakesNothingIsStillSpent(GameTestHelper helper) {
+        Player player = researcher(helper);
+        ResearchTableMenu table = table(player, null);
+        table.mix(player, ModAspects.AIR, ModAspects.AIR);
+        helper.assertValueEqual(PlayerKnowledge.of(player).points(ModAspects.AIR), PLENTY - 2,
+                "both halves of a failed mix are used up");
+        helper.succeed();
+    }
+
+    @GameTest(template = TEMPLATE)
     public static void aFragmentGivesEveryPrimal(GameTestHelper helper) {
         Player player = helper.makeMockPlayer(GameType.SURVIVAL);
         ItemStack fragment = new ItemStack(ModItems.KNOWLEDGE_FRAGMENT.get());

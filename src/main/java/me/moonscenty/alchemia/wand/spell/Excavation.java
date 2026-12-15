@@ -66,14 +66,19 @@ public final class Excavation {
 
         int potency = me.moonscenty.alchemia.wand.Casting.worked(wand,
                 me.moonscenty.alchemia.wand.FocusUpgrade.POTENCY);
+        // original: the first tick on a block only marks it, and it breaks on the tick after the bites reach it
         Progress was = DIGGING.get(caster.getUUID());
-        float eaten = was != null && was.at().equals(at) ? was.eaten() : 0.0F;
-        int since = was != null && was.at().equals(at) ? was.since() + 1 : 0;
-        eaten += bites(block, potency);
-
+        if (was == null || !was.at().equals(at)) {
+            DIGGING.put(caster.getUUID(), new Progress(at, 0.0F, 0));
+            return true;
+        }
+        float eaten = was.eaten();
+        int since = was.since() + 1;
         chips(level, at, block, since);
-        if (eaten < hardness) {
-            DIGGING.put(caster.getUUID(), new Progress(at, eaten, since));
+        // original: paid per block broken, the enlarged extras each paying again
+        var cost = me.moonscenty.alchemia.wand.Casting.fitted(wand).cost();
+        if (eaten < hardness || !me.moonscenty.alchemia.wand.Casting.pay(caster, wand, cost)) {
+            DIGGING.put(caster.getUUID(), new Progress(at, eaten + bites(block, potency), since));
             if (caster instanceof ServerPlayer watcher) {
                 level.destroyBlockProgress(watcher.getId(), at, (int) (eaten / hardness * 9.0F));
             }
@@ -84,9 +89,7 @@ public final class Excavation {
         if (caster instanceof ServerPlayer watcher) {
             level.destroyBlockProgress(watcher.getId(), at, -1);
         }
-        // original: paid per block broken, the enlarged extras each paying again
-        var cost = me.moonscenty.alchemia.wand.Casting.fitted(wand).cost();
-        if (me.moonscenty.alchemia.wand.Casting.pay(caster, wand, cost) && take(level, caster, wand, at, block)) {
+        if (take(level, caster, wand, at, block)) {
             int wider = me.moonscenty.alchemia.wand.Casting.worked(wand,
                     me.moonscenty.alchemia.wand.FocusUpgrade.ENLARGE);
             var holder = me.moonscenty.alchemia.item.VisHolder.of(wand);

@@ -29,6 +29,7 @@ import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.crafting.Ingredient;
 import net.minecraft.world.item.crafting.RecipeHolder;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
@@ -74,7 +75,8 @@ public class InfusionMatrixBlockEntity extends SyncedBlockEntity {
     private int instability;
     private ItemStack central = ItemStack.EMPTY;
     private int recipeShake;
-    private List<ItemStack> remaining = List.of();
+    // original recipeIngredients: what is still to be drawn from the ring, in the recipe's order
+    private List<Ingredient> remaining = List.of();
     private int eating;
     private int experience;
     private List<ResourceLocation> asked = List.of();
@@ -333,7 +335,7 @@ public class InfusionMatrixBlockEntity extends SyncedBlockEntity {
         asked = owed.sortedByName().stream().map(aspect -> aspect.value().id()).toList();
         ring = List.copyOf(holding);
         central = under.held().copy();
-        remaining = standing.stream().map(ItemStack::copy).toList();
+        remaining = List.copyOf(recipe.components(under.held()));
         eating = 0;
         experience = recipe.experienceFor(under.held(), level.registryAccess());
         // not capped at WORST here; only shake() caps it (original)
@@ -489,10 +491,10 @@ public class InfusionMatrixBlockEntity extends SyncedBlockEntity {
     private void eat(ServerLevel level) {
         List<BlockPos> stands = around(level, worldPosition);
         for (int index = 0; index < remaining.size(); index++) {
-            ItemStack wanted = remaining.get(index);
+            Ingredient wanted = remaining.get(index);
             for (BlockPos at : stands) {
                 ArcanePedestalBlockEntity stand = stand(level, at);
-                if (stand == null || !ItemStack.isSameItemSameComponents(stand.held(), wanted)) {
+                if (stand == null || stand.held().isEmpty() || !wanted.test(stand.held())) {
                     continue;
                 }
                 if (eating == 0) {
@@ -501,7 +503,7 @@ public class InfusionMatrixBlockEntity extends SyncedBlockEntity {
                 } else if (eating-- <= 1) {
                     ItemStack left = stand.held().getCraftingRemainingItem();
                     stand.hold(left.isEmpty() ? ItemStack.EMPTY : left.copy());
-                    List<ItemStack> rest = new ArrayList<>(remaining);
+                    List<Ingredient> rest = new ArrayList<>(remaining);
                     rest.remove(index);
                     remaining = List.copyOf(rest);
                     level.playSound(null, at, SoundEvents.ENCHANTMENT_TABLE_USE, SoundSource.BLOCKS, 0.6F,
@@ -642,7 +644,8 @@ public class InfusionMatrixBlockEntity extends SyncedBlockEntity {
                 ? ItemStack.CODEC.parse(context, tag.get("central")).result().orElse(ItemStack.EMPTY)
                 : ItemStack.EMPTY;
         remaining = tag.contains("remaining")
-                ? ItemStack.CODEC.listOf().parse(context, tag.get("remaining")).result().map(List::copyOf).orElse(List.of())
+                ? Ingredient.CODEC_NONEMPTY.listOf().parse(context, tag.get("remaining")).result().map(List::copyOf)
+                        .orElse(List.of())
                 : List.of();
         List<ResourceLocation> wanted = new ArrayList<>();
         for (var name : tag.getList("asked", net.minecraft.nbt.Tag.TAG_STRING)) {
@@ -677,7 +680,7 @@ public class InfusionMatrixBlockEntity extends SyncedBlockEntity {
             ItemStack.CODEC.encodeStart(context, central).result().ifPresent(written -> tag.put("central", written));
         }
         if (!remaining.isEmpty()) {
-            ItemStack.CODEC.listOf().encodeStart(context, remaining).result()
+            Ingredient.CODEC_NONEMPTY.listOf().encodeStart(context, remaining).result()
                     .ifPresent(written -> tag.put("remaining", written));
         }
         net.minecraft.nbt.ListTag names = new net.minecraft.nbt.ListTag();
