@@ -14,7 +14,9 @@ import me.moonscenty.alchemia.golem.GolemType;
 import me.moonscenty.alchemia.AlchemiaConfig;
 import me.moonscenty.alchemia.entity.golem.ai.GolemCarryGoals;
 import me.moonscenty.alchemia.entity.golem.ai.GolemFightGoals;
+import me.moonscenty.alchemia.entity.golem.ai.GolemEssentiaGoals;
 import me.moonscenty.alchemia.entity.golem.ai.GolemFishGoal;
+import me.moonscenty.alchemia.entity.golem.ai.GolemLiquidGoals;
 import me.moonscenty.alchemia.entity.golem.ai.GolemReapGoals;
 import me.moonscenty.alchemia.entity.golem.ai.GolemHomeGoals;
 import me.moonscenty.alchemia.entity.golem.ai.GolemPickupGoal;
@@ -106,6 +108,8 @@ public class Golem extends AbstractGolem {
             SynchedEntityData.defineId(Golem.class, EntityDataSerializers.BYTE);
     private static final EntityDataAccessor<ItemStack> CARRIED_SHOWN =
             SynchedEntityData.defineId(Golem.class, EntityDataSerializers.ITEM_STACK);
+    private static final EntityDataAccessor<net.minecraft.nbt.CompoundTag> FLUID_SHOWN =
+            SynchedEntityData.defineId(Golem.class, EntityDataSerializers.COMPOUND_TAG);
 
     public final GolemInventory inventory = new GolemInventory(1);
     private ItemStack carried = ItemStack.EMPTY;
@@ -125,6 +129,11 @@ public class Golem extends AbstractGolem {
     public int healing;
     public float bootup = -1.0F;
     public ItemStack watched = ItemStack.EMPTY;
+    public net.neoforged.neoforge.fluids.FluidStack fluidCarried = net.neoforged.neoforge.fluids.FluidStack.EMPTY;
+    public net.neoforged.neoforge.fluids.FluidStack fluidWatched = net.neoforged.neoforge.fluids.FluidStack.EMPTY;
+    @Nullable
+    public net.minecraft.core.Holder<me.moonscenty.alchemia.aspect.Aspect> essentia;
+    public int essentiaAmount;
     public final List<GolemWork.Timeout> timeouts = new ArrayList<>();
 
     public Golem(EntityType<? extends Golem> type, Level level) {
@@ -157,6 +166,7 @@ public class Golem extends AbstractGolem {
         builder.define(COLOURS, "");
         builder.define(TOGGLES, (byte) 0);
         builder.define(CARRIED_SHOWN, ItemStack.EMPTY);
+        builder.define(FLUID_SHOWN, new net.minecraft.nbt.CompoundTag());
     }
 
     /** Sets up a golem fresh from a placer, as the original's constructor and setup(side) did. */
@@ -176,6 +186,7 @@ public class Golem extends AbstractGolem {
         setupGolem();
         setupInventory();
         setHealth(getMaxHealth());
+        updateCarried();
     }
 
     public GolemType golemType() {
@@ -451,8 +462,33 @@ public class Golem extends AbstractGolem {
         return entityData.get(CARRIED_SHOWN);
     }
 
+    public net.neoforged.neoforge.fluids.FluidStack fluidShown() {
+        net.minecraft.nbt.CompoundTag shown = entityData.get(FLUID_SHOWN);
+        if (!shown.contains("Fluid")) {
+            return net.neoforged.neoforge.fluids.FluidStack.EMPTY;
+        }
+        return new net.neoforged.neoforge.fluids.FluidStack(net.minecraft.core.registries.BuiltInRegistries.FLUID
+                .get(net.minecraft.resources.ResourceLocation.parse(shown.getString("Fluid"))), shown.getInt("Amount"));
+    }
+
+    // original updateCarried: a liquid golem shows its fluid, an essentia golem a jar filled to match
     public void updateCarried() {
-        entityData.set(CARRIED_SHOWN, carried.copy());
+        net.minecraft.nbt.CompoundTag fluid = new net.minecraft.nbt.CompoundTag();
+        ItemStack shown = carried.copy();
+        if (carried.isEmpty() && core() == GolemParts.LIQUID && !fluidCarried.isEmpty()) {
+            fluid.putString("Fluid", net.minecraft.core.registries.BuiltInRegistries.FLUID
+                    .getKey(fluidCarried.getFluid()).toString());
+            fluid.putInt("Amount", fluidCarried.getAmount());
+        } else if (carried.isEmpty() && core() == GolemParts.ESSENTIA) {
+            shown = new ItemStack(me.moonscenty.alchemia.registry.ModBlocks.JAR.get());
+            int amount = (int) (64.0F * essentiaAmount / carryLimit());
+            if (essentia != null && amount > 0) {
+                shown.set(me.moonscenty.alchemia.registry.ModDataComponents.CONTENTS.get(),
+                        me.moonscenty.alchemia.aspect.AspectList.of(essentia, amount));
+            }
+        }
+        entityData.set(CARRIED_SHOWN, shown);
+        entityData.set(FLUID_SHOWN, fluid);
     }
 
     private void setupGolem() {
@@ -469,12 +505,13 @@ public class Golem extends AbstractGolem {
         goalSelector.removeAllGoals(goal -> true);
         targetSelector.removeAllGoals(goal -> true);
         if (core() > GolemParts.NO_CORE) {
+            // original order: goals are tried in the order added, the core's before the common ones
             goalSelector.addGoal(0, new GolemAvoidCreeperGoal(this));
+            coreGoals();
             goalSelector.addGoal(5, new GolemDoorGoal(this));
             goalSelector.addGoal(6, new GolemReturnHomeGoal(this));
             goalSelector.addGoal(7, new LookAtPlayerGoal(this, Player.class, 6.0F));
             goalSelector.addGoal(8, new RandomLookAroundGoal(this));
-            coreGoals();
         }
     }
 
@@ -514,6 +551,16 @@ public class Golem extends AbstractGolem {
                 } else {
                     targetSelector.addGoal(1, new GolemFightGoals.Pick(this, true));
                 }
+            }
+            case GolemParts.LIQUID -> {
+                goalSelector.addGoal(1, new GolemLiquidGoals.Empty(this));
+                goalSelector.addGoal(2, new GolemLiquidGoals.Gather(this));
+                goalSelector.addGoal(3, new GolemLiquidGoals.Goto(this));
+            }
+            case GolemParts.ESSENTIA -> {
+                goalSelector.addGoal(1, new GolemEssentiaGoals.Empty(this));
+                goalSelector.addGoal(2, new GolemEssentiaGoals.Gather(this));
+                goalSelector.addGoal(3, new GolemEssentiaGoals.Goto(this));
             }
             case GolemParts.USE -> {
                 goalSelector.addGoal(0, new GolemHomeGoals.Replace(this));
@@ -911,6 +958,13 @@ public class Golem extends AbstractGolem {
         if (!carried.isEmpty()) {
             tag.put("ItemCarried", carried.save(registryAccess()));
         }
+        if (core() == GolemParts.LIQUID && !fluidCarried.isEmpty()) {
+            tag.put("FluidCarried", fluidCarried.save(registryAccess()));
+        }
+        if (core() == GolemParts.ESSENTIA && essentia != null && essentiaAmount > 0) {
+            tag.putString("Essentia", essentia.value().id().toString());
+            tag.putInt("EssentiaAmount", essentiaAmount);
+        }
         if (owner != null) {
             tag.putUUID("Owner", owner);
         }
@@ -933,6 +987,12 @@ public class Golem extends AbstractGolem {
         carried = tag.contains("ItemCarried", Tag.TAG_COMPOUND)
                 ? ItemStack.parseOptional(registryAccess(), tag.getCompound("ItemCarried"))
                 : ItemStack.EMPTY;
+        fluidCarried = core() == GolemParts.LIQUID && tag.contains("FluidCarried", Tag.TAG_COMPOUND)
+                ? net.neoforged.neoforge.fluids.FluidStack.parseOptional(registryAccess(), tag.getCompound("FluidCarried"))
+                : net.neoforged.neoforge.fluids.FluidStack.EMPTY;
+        essentia = core() == GolemParts.ESSENTIA && tag.contains("Essentia")
+                ? me.moonscenty.alchemia.registry.ModAspects.byId(tag.getString("Essentia")) : null;
+        essentiaAmount = essentia != null ? tag.getInt("EssentiaAmount") : 0;
         updateCarried();
         owner = tag.hasUUID("Owner") ? tag.getUUID("Owner") : null;
         markers = new ArrayList<>(GolemMarker.LIST_CODEC

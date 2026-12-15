@@ -39,6 +39,7 @@ public class GolemRenderer extends MobRenderer<Golem, GolemModel> {
         addLayer(new Damage(this));
         addLayer(new Carried(this, context.getItemRenderer()));
         addLayer(new Rod(this, context.getItemRenderer()));
+        addLayer(new Bucket(this));
     }
 
     @Override
@@ -187,6 +188,60 @@ public class GolemRenderer extends MobRenderer<Golem, GolemModel> {
         }
     }
 
+    /** The bucket a liquid golem carries, and the fluid rising in it. */
+    private static final class Bucket extends RenderLayer<Golem, GolemModel> {
+        private static final ResourceLocation TEXTURE = Alchemia.id("textures/entity/golem/bucket.png");
+        private static final me.moonscenty.alchemia.client.legacy.LegacyCached<
+                me.moonscenty.alchemia.client.legacy.model.LegacyMesh> MESH =
+                me.moonscenty.alchemia.client.legacy.LegacyCached.flippedMesh(
+                        me.moonscenty.alchemia.client.legacy.LegacyAssets.GOLEM_BUCKET_MESH);
+
+        Bucket(RenderLayerParent<Golem, GolemModel> parent) {
+            super(parent);
+        }
+
+        @Override
+        public void render(PoseStack pose, MultiBufferSource buffers, int light, Golem golem, float limbSwing,
+                float limbSwingAmount, float partial, float age, float headYaw, float headPitch) {
+            var mesh = MESH.get();
+            if (golem.core() != GolemParts.LIQUID || mesh == null) {
+                return;
+            }
+            pose.pushPose();
+            pose.scale(0.4F, 0.4F, 0.4F);
+            pose.translate(0.0F, 3.0F, -1.1F);
+            pose.mulPose(Axis.XP.rotationDegrees(90.0F));
+            mesh.render("Bucket", pose.last(), buffers.getBuffer(RenderType.entityCutoutNoCull(TEXTURE)), -1, light,
+                    OverlayTexture.NO_OVERLAY);
+            net.neoforged.neoforge.fluids.FluidStack fluid = golem.fluidShown();
+            if (!fluid.isEmpty()) {
+                float fill = fluid.getAmount() / (float) Math.max(fluid.getAmount(), golem.fluidCarryLimit());
+                pose.translate(0.0F, 0.0F, 0.2F + 0.8F * fill);
+                pose.scale(0.8F, 0.8F, 0.8F);
+                var look = net.neoforged.neoforge.client.extensions.common.IClientFluidTypeExtensions
+                        .of(fluid.getFluid());
+                TextureAtlasSprite icon = Minecraft.getInstance().getTextureAtlas(InventoryMenu.BLOCK_ATLAS)
+                        .apply(look.getStillTexture(fluid));
+                int glow = fluid.getFluid().getFluidType().getLightLevel(fluid);
+                int lit = net.minecraft.client.renderer.LightTexture.pack(
+                        Math.max(net.minecraft.client.renderer.LightTexture.block(light), glow), 15);
+                int tint = look.getTintColor(fluid);
+                VertexConsumer buffer = buffers.getBuffer(RenderType.entityTranslucent(InventoryMenu.BLOCK_ATLAS));
+                PoseStack.Pose last = pose.last();
+                // original renderQuadCenteredFromIcon: a unit square about the origin
+                buffer.addVertex(last, -0.5F, 0.5F, 0.0F).setColor(tint).setUv(icon.getU1(), icon.getV1())
+                        .setOverlay(OverlayTexture.NO_OVERLAY).setLight(lit).setNormal(last, 0.0F, 0.0F, -1.0F);
+                buffer.addVertex(last, 0.5F, 0.5F, 0.0F).setColor(tint).setUv(icon.getU0(), icon.getV1())
+                        .setOverlay(OverlayTexture.NO_OVERLAY).setLight(lit).setNormal(last, 0.0F, 0.0F, -1.0F);
+                buffer.addVertex(last, 0.5F, -0.5F, 0.0F).setColor(tint).setUv(icon.getU0(), icon.getV0())
+                        .setOverlay(OverlayTexture.NO_OVERLAY).setLight(lit).setNormal(last, 0.0F, 0.0F, -1.0F);
+                buffer.addVertex(last, -0.5F, -0.5F, 0.0F).setColor(tint).setUv(icon.getU1(), icon.getV0())
+                        .setOverlay(OverlayTexture.NO_OVERLAY).setLight(lit).setNormal(last, 0.0F, 0.0F, -1.0F);
+            }
+            pose.popPose();
+        }
+    }
+
     /** What the golem holds up before it. */
     private static final class Carried extends RenderLayer<Golem, GolemModel> {
         private final ItemRenderer items;
@@ -206,7 +261,23 @@ public class GolemRenderer extends MobRenderer<Golem, GolemModel> {
             pose.pushPose();
             pose.scale(0.4F, 0.4F, 0.4F);
             BakedModel baked = items.getModel(carried, golem.level(), golem, golem.getId());
-            if (carried.getItem() instanceof BlockItem && baked.isGui3d()) {
+            boolean jar = carried.getItem() instanceof me.moonscenty.alchemia.item.JarBlockItem
+                    && (golem.core() == GolemParts.ESSENTIA
+                            || carried.has(me.moonscenty.alchemia.registry.ModDataComponents.CONTENTS.get()));
+            if (jar) {
+                // original drew a filled jar as a whole block from its corner
+                pose.translate(0.0F, 2.5F, -1.0F);
+                if (golem.core() == GolemParts.ESSENTIA) {
+                    float size = 0.5F + Math.min(64, golem.carryLimit()) / 128.0F;
+                    pose.scale(size, size, size);
+                }
+                pose.translate(-0.5F, 0.0F, -0.8F);
+                pose.mulPose(Axis.XP.rotationDegrees(180.0F));
+                pose.mulPose(Axis.YP.rotationDegrees(180.0F));
+                pose.mulPose(Axis.ZN.rotationDegrees(335.0F));
+                pose.mulPose(Axis.YN.rotationDegrees(50.0F));
+                pose.translate(0.5F, 0.5F, 0.5F);
+            } else if (carried.getItem() instanceof BlockItem && baked.isGui3d()) {
                 pose.translate(0.0F, 2.5F, -1.25F);
                 pose.mulPose(Axis.XP.rotationDegrees(180.0F));
             } else {

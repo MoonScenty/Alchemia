@@ -44,6 +44,7 @@ public final class LegacyAssets {
     public static final String CRAB_VENT_MESH = "models/legacy/crabvent.obj";
     public static final String HEMIS_MESH = "models/legacy/hemis.obj";
     public static final String HARNESS_MESH = "models/legacy/hoverharness.obj";
+    public static final String GOLEM_BUCKET_MESH = "models/legacy/golem_bucket.obj";
     public static final String ELDRITCH_GUARDIAN = "eldritch_guardian";
 
     public static final String INFUSER = "infuser";
@@ -783,6 +784,8 @@ public final class LegacyAssets {
         all.add(LegacyAsset.of("textures/misc/golem_marker.png").four("textures/misc/mark.png"));
         all.add(LegacyAsset.of("textures/misc/golem_home.png").four("textures/misc/home.png"));
         all.add(LegacyAsset.of("textures/misc/golem_marked_air.png").four("textures/blocks/empty.png"));
+        all.add(LegacyAsset.of(GOLEM_BUCKET_MESH).four("textures/models/bucket.obj"));
+        all.add(LegacyAsset.of("textures/entity/golem/bucket.png").four("textures/models/bucket.png"));
         for (String sound : List.of("upgrade", "golemironshoot")) {
             all.add(LegacyAsset.of("sounds/legacy/" + sound + ".ogg").four("sounds/" + sound + ".ogg"));
         }

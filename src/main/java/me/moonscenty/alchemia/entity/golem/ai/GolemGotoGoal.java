@@ -8,6 +8,7 @@ import net.minecraft.world.phys.Vec3;
 /** Original AI*Goto: walk to a block, and shuffle aside when stuck there after 200 ticks. */
 public abstract class GolemGotoGoal extends GolemGoal {
     protected BlockPos target = BlockPos.ZERO;
+    protected int accuracy = 1;
     private int count;
     private BlockPos started = BlockPos.ZERO;
 
@@ -24,7 +25,7 @@ public abstract class GolemGotoGoal extends GolemGoal {
     public void start() {
         count = 200;
         started = golem.blockPosition();
-        golem.getNavigation().moveTo(target.getX(), target.getY(), target.getZ(), 1.0);
+        golem.getNavigation().moveTo(golem.getNavigation().createPath(target, accuracy), 1.0);
     }
 
     @Override
