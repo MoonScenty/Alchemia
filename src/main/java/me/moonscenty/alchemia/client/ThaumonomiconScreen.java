@@ -32,7 +32,6 @@ import net.minecraft.client.renderer.GameRenderer;
 import net.minecraft.core.Holder;
 import net.minecraft.core.Registry;
 import net.minecraft.network.chat.Component;
-import net.minecraft.network.chat.FormattedText;
 import net.minecraft.network.chat.Style;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.ResourceLocation;
@@ -100,6 +99,12 @@ public class ThaumonomiconScreen extends Screen {
         super(Component.translatable("item.alchemia.thaumonomicon"));
         prevX = mapX = goalX = lastX * GRID - 141 / 2 - 12;
         prevY = mapY = goalY = lastY * GRID - 141 / 2;
+    }
+
+    // original GuiResearchPopup: the book next opens where the new research sits
+    public static void lookAt(int column, int row) {
+        lastX = column;
+        lastY = row;
     }
 
     public static void highlight(ResourceLocation research, ResourceLocation category) {

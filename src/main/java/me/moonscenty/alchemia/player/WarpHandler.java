@@ -8,12 +8,10 @@ import me.moonscenty.alchemia.registry.ModItems;
 import me.moonscenty.alchemia.registry.ModSounds;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.Holder;
-import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.protocol.game.ClientboundSoundPacket;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvent;
-import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.util.Mth;
 import net.minecraft.util.RandomSource;
@@ -144,7 +142,7 @@ public class WarpHandler {
         net.minecraft.resources.ResourceLocation salts = me.moonscenty.alchemia.Alchemia.id("bath_salts");
         if (lasting > 10 && !PlayerKnowledge.of(player).hasResearch(salts) && !PlayerKnowledge.of(player)
                 .hasResearch(me.moonscenty.alchemia.research.ResearchEntry.found(salts))) {
-            player.displayClientMessage(net.minecraft.network.chat.Component.translatable("warp.alchemia.headaches")
+            player.displayClientMessage(net.minecraft.network.chat.Component.translatable("warp.alchemia.text.8")
                     .withStyle(net.minecraft.ChatFormatting.DARK_PURPLE, net.minecraft.ChatFormatting.ITALIC), false);
             me.moonscenty.alchemia.research.Clues.give(player, salts);
         }
@@ -171,8 +169,7 @@ public class WarpHandler {
         for (int i = 0; i < amount; i++) {
             var aspect = primals.get(random.nextInt(primals.size()));
             PlayerKnowledge.update(player, known -> known.withPoints(aspect, 1));
-            player.displayClientMessage(Component.translatable("scan.alchemia.points",
-                    aspect.value().displayName(), 1).withStyle(ChatFormatting.DARK_AQUA), true);
+            me.moonscenty.alchemia.network.Notice.points(player, aspect, 1);
         }
     }
 
@@ -214,16 +211,16 @@ public class WarpHandler {
         if (amount > 0 && kind != WarpData.Kind.TEMPORARY) {
             hear(server, ModSounds.WHISPERS, player.getX(), player.getY(), player.getZ(), 0.5F, 1.0F);
         }
-        // temporary warp wearing off gets no message
-        if (amount > 0 || kind != WarpData.Kind.TEMPORARY) {
+        // original PacketWarpMessage: losses are told only for sticky warp
+        if (amount > 0 || kind == WarpData.Kind.STICKY) {
             announce(server, kind, amount);
         }
     }
 
     private static void announce(ServerPlayer player, WarpData.Kind kind, int amount) {
-        player.displayClientMessage(Component.translatable("warp.alchemia." + (amount > 0 ? "gained." : "lost.")
-                + kind.name().toLowerCase(java.util.Locale.ROOT)).withStyle(net.minecraft.ChatFormatting.DARK_PURPLE),
-                false);
+        me.moonscenty.alchemia.network.Notice.tell(player, Component.translatable("warp.alchemia."
+                + (amount > 0 ? "gained." : "lost.") + kind.name().toLowerCase(java.util.Locale.ROOT))
+                .withStyle(net.minecraft.ChatFormatting.DARK_PURPLE));
     }
 
     // heard by this player only, as in the original
@@ -234,6 +231,21 @@ public class WarpHandler {
     }
 
     public static final int NO_MESSAGE = -1;
+    // original warp.text numbers
+    private static final int DRAINED = 1;
+    private static final int HUNGER = 2;
+    private static final int WHISPERS = 3;
+    private static final int GRIM = 4;
+    private static final int BURNING = 5;
+    private static final int FOG = 6;
+    private static final int RUN = 7;
+    private static final int RELUCTANT = 9;
+    private static final int PERCEPTION = 10;
+    private static final int NOISE = 11;
+    private static final int FOLLOWED = 12;
+    private static final int WATCHED = 13;
+    private static final int CLARITY = 14;
+    private static final int GURGLES = 15;
     private static final int CLARITY_ROLL = 76;
 
     // secrets: how many rolls of research points the whispers may give, 0 for none
@@ -257,7 +269,7 @@ public class WarpHandler {
         }
 
         static Outcome reveal(int secrets) {
-            return new Outcome(NO_MESSAGE, Optional.empty(), 0, 0, Summons.NOTHING, false, Math.max(1, secrets));
+            return new Outcome(WHISPERS, Optional.empty(), 0, 0, Summons.NOTHING, false, Math.max(1, secrets));
         }
     }
 
@@ -279,49 +291,49 @@ public class WarpHandler {
         } else if (roll <= 8) {
             return Outcome.whisper(NO_MESSAGE);
         } else if (roll <= 12) {
-            return Outcome.whisper(2);
+            return Outcome.whisper(NOISE);
         } else if (roll <= 16) {
-            return Outcome.stubborn(3, ModEffects.FLUX_FLU, 5000, amp);
+            return Outcome.stubborn(DRAINED, ModEffects.FLUX_FLU, 5000, amp);
         } else if (roll <= 20) {
-            return Outcome.stubborn(4, ModEffects.THAUMARHIA, Math.min(32000, 10 * warp), 0);
+            return Outcome.stubborn(GURGLES, ModEffects.THAUMARHIA, Math.min(32000, 10 * warp), 0);
         } else if (roll <= 24) {
-            return Outcome.stubborn(5, ModEffects.UNNATURAL_HUNGER, 5000, amp);
+            return Outcome.stubborn(HUNGER, ModEffects.UNNATURAL_HUNGER, 5000, amp);
         } else if (roll <= 28) {
-            return Outcome.whisper(6);
+            return Outcome.whisper(FOLLOWED);
         } else if (roll <= 32) {
-            return Outcome.summon(7, Summons.GUARDIAN);
+            return Outcome.summon(FOG, Summons.GUARDIAN);
         } else if (roll <= 36) {
             return Outcome.ail(NO_MESSAGE, ModEffects.BLURRED_VISION, Math.min(32000, 10 * warp), 0);
         } else if (roll <= 40) {
-            return Outcome.stubborn(9, ModEffects.SUN_SCORNED, 5000, amp);
+            return Outcome.stubborn(BURNING, ModEffects.SUN_SCORNED, 5000, amp);
         } else if (roll <= 44) {
-            return Outcome.ail(10, MobEffects.DIG_SLOWDOWN, 1200, amp);
+            return Outcome.ail(RELUCTANT, MobEffects.DIG_SLOWDOWN, 1200, amp);
         } else if (roll <= 48) {
-            return Outcome.stubborn(11, ModEffects.FLUX_PHAGE, 6000, amp);
+            return Outcome.stubborn(DRAINED, ModEffects.FLUX_PHAGE, 6000, amp);
         } else if (roll <= 52) {
-            return Outcome.ail(12, MobEffects.NIGHT_VISION, Math.min(40 * warp, 6000), 0);
+            return Outcome.ail(PERCEPTION, MobEffects.NIGHT_VISION, Math.min(40 * warp, 6000), 0);
         } else if (roll <= 56) {
-            return Outcome.stubborn(13, ModEffects.DEADLY_GAZE, 6000, amp);
+            return Outcome.stubborn(GRIM, ModEffects.DEADLY_GAZE, 6000, amp);
         } else if (roll <= 60) {
-            return Outcome.summon(12, Summons.ILLUSORY_SPIDERS);
+            return Outcome.summon(RUN, Summons.ILLUSORY_SPIDERS);
         } else if (roll <= 64) {
-            return Outcome.whisper(13);
+            return Outcome.whisper(WATCHED);
         } else if (roll <= 68) {
-            return Outcome.summon(7, Summons.GUARDIANS);
+            return Outcome.summon(FOG, Summons.GUARDIANS);
         } else if (roll <= 72) {
             return Outcome.ail(NO_MESSAGE, MobEffects.BLINDNESS, Math.min(32000, 5 * warp), 0);
         } else if (roll == CLARITY_ROLL) {
-            return Outcome.whisper(14);
+            return Outcome.whisper(CLARITY);
         } else if (roll <= 80) {
-            return Outcome.stubborn(5, ModEffects.UNNATURAL_HUNGER, 6000, amp);
+            return Outcome.stubborn(HUNGER, ModEffects.UNNATURAL_HUNGER, 6000, amp);
         } else if (roll <= 84) {
             return Outcome.reveal(warp / 10);
         } else if (roll <= 88) {
             return Outcome.whisper(NO_MESSAGE);
         } else if (roll <= 92) {
-            return Outcome.summon(12, Summons.SPIDERS);
+            return Outcome.summon(RUN, Summons.SPIDERS);
         }
-        return Outcome.summon(7, Summons.MANY_GUARDIANS);
+        return Outcome.summon(FOG, Summons.MANY_GUARDIANS);
     }
 
     public static void inflict(ServerPlayer player, int warp, int roll) {
@@ -339,8 +351,6 @@ public class WarpHandler {
         }
         if (outcome.secrets() > 0) {
             revealSecrets(player, outcome.secrets());
-            player.sendSystemMessage(Component.translatable("warp.alchemia.secrets")
-                    .withStyle(ChatFormatting.DARK_PURPLE, ChatFormatting.ITALIC));
         }
         switch (outcome.summons()) {
             case GUARDIAN -> me.moonscenty.alchemia.entity.WarpSummons.mist(player, 1);
@@ -358,7 +368,7 @@ public class WarpHandler {
         if (line == NO_MESSAGE) {
             return;
         }
-        player.sendSystemMessage(Component.translatable("warp.alchemia.text." + Mth.clamp(line, 0, 15))
+        player.sendSystemMessage(Component.translatable("warp.alchemia.text." + Mth.clamp(line, 1, 15))
                 .withStyle(ChatFormatting.DARK_PURPLE, ChatFormatting.ITALIC));
     }
 }

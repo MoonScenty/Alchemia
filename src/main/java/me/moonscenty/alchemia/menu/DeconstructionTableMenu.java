@@ -3,12 +3,8 @@ package me.moonscenty.alchemia.menu;
 import me.moonscenty.alchemia.block.entity.DeconstructionTableBlockEntity;
 import me.moonscenty.alchemia.player.PlayerKnowledge;
 import me.moonscenty.alchemia.registry.ModMenus;
-import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.RegistryFriendlyByteBuf;
-import net.minecraft.network.chat.Component;
-import net.minecraft.sounds.SoundEvents;
-import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.Container;
 import net.minecraft.world.SimpleContainer;
 import net.minecraft.world.entity.player.Inventory;
@@ -68,10 +64,7 @@ public class DeconstructionTableMenu extends AlchemiaMenu {
             return false;
         }
         PlayerKnowledge.update(player, known -> known.withPoints(aspect, 1));
-        player.displayClientMessage(Component.translatable("scan.alchemia.points", aspect.value().displayName(), 1)
-                .withStyle(ChatFormatting.DARK_AQUA), true);
-        player.level().playSound(null, player.getX(), player.getY(), player.getZ(), SoundEvents.EXPERIENCE_ORB_PICKUP,
-                SoundSource.PLAYERS, 0.1F, 0.9F + player.getRandom().nextFloat() * 0.2F);
+        me.moonscenty.alchemia.network.Notice.points(player, aspect, 1);
         return true;
     }
 

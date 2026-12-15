@@ -3,7 +3,6 @@ package me.moonscenty.alchemia.item;
 import me.moonscenty.alchemia.registry.ModSounds;
 import me.moonscenty.alchemia.research.ScanTarget;
 import me.moonscenty.alchemia.research.Scanning;
-import net.minecraft.network.chat.Component;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResultHolder;
@@ -37,8 +36,12 @@ public class ThaumometerItem extends Item {
     public InteractionResultHolder<ItemStack> use(Level level, Player player, InteractionHand hand) {
         player.startUsingItem(hand);
         if (!level.isClientSide) {
-            Scanning.lookingAt(player).ifPresentOrElse(target -> STARTED.put(player.getUUID(), target),
-                    () -> STARTED.remove(player.getUUID()));
+            // original isValidScanTarget: something already read does not start a scan
+            Scanning.lookingAt(player)
+                    .filter(target -> !me.moonscenty.alchemia.player.PlayerKnowledge.of(player)
+                            .hasScanned(Scanning.key(target)))
+                    .ifPresentOrElse(target -> STARTED.put(player.getUUID(), target),
+                            () -> STARTED.remove(player.getUUID()));
         }
         return InteractionResultHolder.consume(player.getItemInHand(hand));
     }
@@ -54,9 +57,6 @@ public class ThaumometerItem extends Item {
         // original: looking away drops the scan until the next use
         if (started == null || target == null || !started.sameAs(target)) {
             STARTED.remove(player.getUUID());
-            if (used == SCAN_TICKS && target == null) {
-                player.displayClientMessage(Component.translatable("scan.alchemia.nothing_there"), true);
-            }
             return;
         }
         if (used % 2 == 0) {

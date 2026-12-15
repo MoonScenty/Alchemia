@@ -16,7 +16,6 @@ import com.mojang.math.Axis;
 import me.moonscenty.alchemia.Alchemia;
 import me.moonscenty.alchemia.aspect.Aspect;
 import me.moonscenty.alchemia.menu.ResearchTableMenu;
-import me.moonscenty.alchemia.registry.ModItems;
 import me.moonscenty.alchemia.network.MixAspects;
 import me.moonscenty.alchemia.network.PlaceAspect;
 import me.moonscenty.alchemia.player.PlayerKnowledge;
@@ -146,6 +145,8 @@ public class ResearchTableScreen extends AbstractContainerScreen<ResearchTableMe
         drawButtons(graphics, mouseX, mouseY);
         drawDishes(graphics);
         renderTooltip(graphics, mouseX, mouseY);
+        // original GuiResearchTable: notifications stay readable at the table
+        Notifications.render(graphics);
         ItemStack tools = menu.toolStack();
         // original: a note on the table with no ink to work it
         if (menu.note() != null && (tools.isEmpty() || tools.getDamageValue() >= tools.getMaxDamage())) {

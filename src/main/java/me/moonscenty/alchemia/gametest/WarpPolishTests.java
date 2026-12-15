@@ -101,6 +101,21 @@ public class WarpPolishTests {
     }
 
     // original: rolls 1-4 give one point, 81-84 up to warp/10, 85-88 nothing
+    // original WarpEvents: which warp.text line each roll prints
+    @GameTest(template = TEMPLATE)
+    public static void whispersFollowTheOriginalLines(GameTestHelper helper) {
+        int[][] rolls = {{3, 3}, {10, 11}, {14, 1}, {18, 15}, {22, 2}, {26, 12}, {30, 6}, {38, 5}, {42, 9},
+                {46, 1}, {50, 10}, {54, 4}, {58, 7}, {62, 13}, {66, 6}, {76, 14}, {78, 2}, {82, 3}, {90, 7}, {96, 6}};
+        for (int[] roll : rolls) {
+            helper.assertValueEqual(WarpHandler.outcomeFor(90, roll[0]).message(), roll[1], "roll " + roll[0]);
+        }
+        for (int quiet : new int[] {6, 34, 70, 86}) {
+            helper.assertValueEqual(WarpHandler.outcomeFor(90, quiet).message(), WarpHandler.NO_MESSAGE,
+                    "roll " + quiet);
+        }
+        helper.succeed();
+    }
+
     @GameTest(template = TEMPLATE)
     public static void whispersGiveResearchPoints(GameTestHelper helper) {
         ServerPlayer player = stranger(helper);

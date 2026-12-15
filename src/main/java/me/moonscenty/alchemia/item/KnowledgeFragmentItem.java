@@ -22,12 +22,11 @@ public class KnowledgeFragmentItem extends Item {
             fragment.shrink(1);
         }
         if (!level.isClientSide) {
-            PlayerKnowledge.update(player, known -> {
-                for (var primal : ModAspects.primals()) {
-                    known = known.withPoints(primal, level.random.nextInt(2) + 1);
-                }
-                return known;
-            });
+            for (var primal : ModAspects.primals()) {
+                int amount = level.random.nextInt(2) + 1;
+                PlayerKnowledge.update(player, known -> known.withPoints(primal, amount));
+                me.moonscenty.alchemia.network.Notice.points(player, primal, amount);
+            }
         }
         return InteractionResultHolder.sidedSuccess(fragment, level.isClientSide);
     }

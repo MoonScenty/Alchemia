@@ -55,7 +55,7 @@ TC4(1.7.10-4.2.3.5) 원본 코드와 우리 코드를 일곱 갈래로 나눠 �
 ~~8. **장치 동작과 모양**: Essentia Tube 흡입 체계, Research Table 두 칸 구조, Levitator, 2단계 블록 모양.~~ (2026-12-14 끝, 남은 부분은 각 항목에 적음)
 9. ~~**블록·아이템 값**: 경도·빛·드롭·이름 차이, Thaumium 도구 값, 수리 재료, Sinister Lodestone, Traveling Trunk.~~ (2026-12-14 끝, 남은 부분은 각 항목에 적음. Traveling Trunk는 Golemancy로 미룸)
 10. **Golemancy**: 따로 큰 작업.
-11. **뒤틀림 문구와 알림**: TC4 사건 대응, PlayerNotifications, 연구 알림 팝업.
+~~11. **뒤틀림 문구와 알림**: TC4 사건 대응, PlayerNotifications, 연구 알림 팝업.~~ (2026-12-15 끝)
 
 1~9번에서 남은 것(2026-12-15에 다시 묶음):
 
@@ -1110,15 +1110,15 @@ TC4 연구 글에는 있는데 우리 코드에는 없는 동작이다. 글에�
     - TC4 WarpEvents.java:48: 감소량은 `max(5, √counter·2)`이고 장비를 쓰지 않는다.
     - 우리 `player/WarpHandler.java:204-206`: `max(5, √counter·2 − gear·2)`이므로 장비가 있으면 사건이 더 자주 난다.
     - 크기: 중간. 문서 기록: 없음.
-11. **Warp 사건 문구** — 값 다름
+11. ~~**Warp 사건 문구** — 값 다름~~ 고침(2026-12-15): 문구를 TC4 `warp.text` 번호 1–15에 맞추고 뜻을 우리 말로 새로 썼다. 사건마다 TC4와 같은 번호를 낸다(안개 6, 거미 7, 두통 8, 비밀 3). 옛 설명:
     - 우리 `warp.alchemia.text.0-15`는 새로 지은 영어 문장이다. TC4 `warp.text.1-15`를 쓰지 않고, 사건과 문구의 대응도 다르다.
     - TC4 대응: 1–4→3, 9–12→11, 13–16→1, 17–20→15, 21–24→2, 25–28→12, mist→6, 37–40→5, 41–44→9, 45–48→1, 49–52→10, 53–56→4, spiders→7, 61–64→13, 76→14, 77–80→2, 81–84→3.
     - 크기: 중간. 문서 기록: 없음.
-12. **Warp 증감 알림 경로** — 동작 다름
-    - TC4: PlayerNotifications(화면 알림)로 보내고, 영구 warp 획득 문구는 만들어도 보내지 않는다.
+12. ~~**Warp 증감 알림 경로** — 동작 다름~~ 고침(2026-12-15): 화면 알림으로 보낸다. 얻으면 세 종류 모두, 잃으면 sticky만 알린다. 영구·sticky를 얻을 때 `whispers` 소리. 옛 설명:
+    - TC4: PlayerNotifications(화면 알림)로 보낸다. (옛 기록의 "영구 warp 획득 문구는 보내지 않는다"는 틀렸다. `PacketWarpMessage` type 0은 얻을 때 알린다. 알리지 않는 것은 영구·일시 warp를 잃을 때다.)
     - 우리: 채팅으로 보내고 영구 warp 획득도 보낸다.
     - 크기: 작음. 문서 기록: 있음(계획 1031).
-13. **PlayerNotifications 체계와 GuiResearchPopup** — 없음
+13. ~~**PlayerNotifications 체계와 GuiResearchPopup** — 없음~~ 고침(2026-12-15): `client/Notifications.java`(오른쪽 아래 줄, 맨 오래된 줄부터 사라짐, 새 줄의 반짝임, aspect 아이콘, 책으로 날아가는 aspect)와 `client/ResearchPopup.java`(왼쪽 위에서 3초 내려오는 배너, 화면 위에도 그림, 책이 그 연구 자리에서 열림). 연구 점수(스캔·조합·Deconstruction Table·Mana Bean·Knowledge Fragment·뒤틀림), aspect 발견(`random.orb`), 단서(`learn`), 스캔 실패 문구가 이리로 간다. Research Table 화면에도 알림을 그린다. Thaumometer는 이미 읽은 것을 아예 스캔하지 않는다. 옛 설명:
     - TC4: aspect 아이콘이 붙은 화면 알림, `random.orb` 소리, 연구 완료 팝업.
     - 우리: 채팅(`research/Scanning.java`의 `say`)과 vanilla advancement 틀의 toast(`client/ResearchToast.java`)를 쓴다.
     - 크기: 중간. 문서 기록: 일부(toast만, 계획 1346).
@@ -1142,7 +1142,8 @@ TC4 연구 글에는 있는데 우리 코드에는 없는 동작이다. 글에�
     - 옛 `taintSpreads`는 fibre 번짐까지 막았지만 TC4에는 그런 옵션이 없어 지웠다.
     - startup(시작할 때 한 번 읽는다): allowMirrors, allowWardedStone. 끄면 해당 연구·레시피가 `alchemia:config` 조건으로 빠진다. allowWardedStone을 끄면 Arcane Door 15, Arcane Pressure Plate 2, Warded Glass 5 경도로 부서지고 제 아이템을 떨구며, 누구의 완드로도 거둘 수 있다. 서버 값은 접속할 때 보낸다(TC4 `PacketConfig`). 고침(2026-12-15).
     - common: portableHoleBlacklist(기본 iron_door). TC4 API 목록은 블록 태그 `alchemia:portable_hole_blacklist`다(침대, 문, 피스톤, 엘드리치 블록, Flux Goo·Gas, Infernal Furnace). 고침(2026-12-15).
-    - 남은 것: notification_delay/max(PlayerNotifications 없음), golem 설정.
+    - client: notificationDelay(5000), notificationMax(15). 고침(2026-12-15).
+    - 남은 것: golem 설정.
     - 옛 설명:
     - TC4에는 옵션이 약 60개 있다. 우리 `AlchemiaConfig.java`에는 4개뿐이다.
     - 빠진 예: wuss_mode, color_blind, shaders, hard_mode_nodes, node_rarity, special_node_rarity, research_difficulty, aspect_total_cap, 생성·스폰 토글, allow_mirrors, allow_cheat_sheet, allow_warded_stone, glowing_taint, runic 설정, notification delay/max, taint biome weight, blue_magical_forest, biome_taint_from_flux.
@@ -1176,7 +1177,7 @@ TC4 연구 글에는 있는데 우리 코드에는 없는 동작이다. 글에�
     - TC4 F는 1.21의 왼손 키와 겹친다(`client/WandKeys.java:24-31`).
     - TC4의 sneak+F focus 해제와 radial menu는 확인 못 함.
     - 크기: 작음. 문서 기록: 없음.
-27. **연구 완료 toast** — 1.21 적응. vanilla advancement 틀을 쓴다. 크기: 작음. 문서 기록: 있음(계획 1346).
+27. ~~**연구 완료 toast** — 1.21 적응~~ 고침(2026-12-15): toast를 걷어내고 TC4 GuiResearchPopup 동작으로 바꿨다. 배경은 1.21 vanilla `toast/advancement` 스프라이트다(TC4가 쓰던 vanilla 업적 배경의 1.21판). 옛 설명: vanilla advancement 틀을 쓴다. 크기: 작음. 문서 기록: 있음(계획 1346).
 28. **Advancement 108개** — 1.21 적응. 레시피 해금용이다. TC4에는 achievement가 없다. 크기: 작음. 문서 기록: 확인 못 함.
 29. **상자 전리품 가중치** — 1.21 적응
     - TC4 ChestGenHooks: 바닐라 품목과 섞인 가중치.
@@ -1189,4 +1190,4 @@ TC4 연구 글에는 있는데 우리 코드에는 없는 동작이다. 글에�
 - `blockCosmeticSolid` meta 0과 Taint Fibres meta 1–4.
 - Aspect 툴팁과 Goggles 표시의 세부 규칙, Sanity Checker HUD의 픽셀 위치.
 - Research table 퍼즐의 세부 규칙(계획은 끝냈다고 적음), Thaumonomicon 페이지 내용.
-- 단서(clue) 소리와 `tc.addclue` 알림.
+- ~~단서(clue) 소리와 `tc.addclue` 알림.~~ 확인(2026-12-15): 초록 화면 알림과 `learn` 소리(0.2, 1.0–1.1)를 본인만 듣는다.

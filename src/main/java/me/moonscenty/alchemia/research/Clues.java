@@ -7,13 +7,9 @@ import java.util.Map;
 import me.moonscenty.alchemia.aspect.Aspect;
 import me.moonscenty.alchemia.aspect.AspectList;
 import me.moonscenty.alchemia.player.PlayerKnowledge;
-import me.moonscenty.alchemia.registry.ModSounds;
-import net.minecraft.ChatFormatting;
 import net.minecraft.core.Holder;
-import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.ResourceLocation;
-import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 
@@ -72,10 +68,7 @@ public final class Clues {
             return false;
         }
         PlayerKnowledge.update(player, known -> known.withResearch(found));
-        player.displayClientMessage(Component.translatable("research.alchemia.clue").withStyle(ChatFormatting.GREEN),
-                false);
-        player.level().playSound(null, player.getX(), player.getY(), player.getZ(), ModSounds.LEARN.get(),
-                SoundSource.PLAYERS, 0.2F, 1.0F + player.getRandom().nextFloat() * 0.1F);
+        me.moonscenty.alchemia.network.Notice.clue(player);
         return true;
     }
 }

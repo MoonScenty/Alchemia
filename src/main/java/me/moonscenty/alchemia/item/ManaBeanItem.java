@@ -89,8 +89,10 @@ public class ManaBeanItem extends Item implements ContainedAspects {
                 eater.addEffect(new MobEffectInstance(effect, 160 + level.random.nextInt(80), 0));
             }
             if (eater instanceof Player player && level.random.nextFloat() < 0.25F) {
-                inside(stack).ifPresent(aspect -> PlayerKnowledge.update(player,
-                        known -> known.withPoints(aspect, 1)));
+                inside(stack).ifPresent(aspect -> {
+                    PlayerKnowledge.update(player, known -> known.withPoints(aspect, 1));
+                    me.moonscenty.alchemia.network.Notice.points(player, aspect, 1);
+                });
             }
         }
         return super.finishUsingItem(stack, level, eater);

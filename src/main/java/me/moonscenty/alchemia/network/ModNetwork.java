@@ -65,7 +65,9 @@ public class ModNetwork {
         registrar.playToClient(BlockArc.TYPE, BlockArc.STREAM_CODEC, (payload, context) -> context.enqueueWork(
                 () -> me.moonscenty.alchemia.client.EldritchEffects.blockArc(payload)));
         registrar.playToClient(ResearchLearned.TYPE, ResearchLearned.STREAM_CODEC, (payload, context) -> context
-                .enqueueWork(() -> me.moonscenty.alchemia.client.ResearchToast.show(payload.research())));
+                .enqueueWork(() -> me.moonscenty.alchemia.client.ResearchPopup.show(payload.research())));
+        registrar.playToClient(Notice.TYPE, Notice.STREAM_CODEC, (payload, context) -> context
+                .enqueueWork(() -> me.moonscenty.alchemia.client.Notifications.receive(payload)));
         registrar.playToClient(WarpVignette.TYPE, WarpVignette.STREAM_CODEC, (payload, context) -> context
                 .enqueueWork(() -> me.moonscenty.alchemia.client.WarpScreenEffects.darken(payload.ticks())));
         registrar.playToClient(Mist.TYPE, Mist.STREAM_CODEC, (payload, context) -> context.enqueueWork(

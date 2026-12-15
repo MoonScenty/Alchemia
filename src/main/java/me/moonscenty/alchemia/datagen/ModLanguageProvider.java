@@ -416,8 +416,6 @@ public abstract class ModLanguageProvider extends LanguageProvider {
         add("research.alchemia.needs_knowledge", pick("Needs practical knowledge of %s", "%s에 대한 실제 지식이 필요하다"));
         add("research.alchemia.needs_clue", pick("Something is still to be found out in the world",
                 "세상에서 아직 알아내야 할 것이 있다"));
-        add("warp.alchemia.headaches", pick("Surely there must be a way to stop these headaches?",
-                "이 끔찍한 두통을 멈출 방법이 있지 않을까?"));
         addBlock(ModBlocks.ETHEREAL_BLOOM, pick("Ethereal Bloom", "에테르 꽃"));
         add("entity.alchemia.alumentum", pick("Alumentum", "알루멘텀"));
         addBlock(ModBlocks.ARCANE_PEDESTAL, pick("Arcane Pedestal", "비전 받침대"));
@@ -697,12 +695,9 @@ public abstract class ModLanguageProvider extends LanguageProvider {
                 "가까이에서 붉은 차원문이 찢어지듯 열린다. 진홍 교단이 넘어오고 있다. 서둘러 닫아라."));
         add("boss.alchemia.taint", pick("Something wet stirs in the next room, something that keeps on growing.",
                 "옆 방에서 축축한 것이 꿈틀거린다. 멈추지 않고 자라나는 무언가다."));
-        add("warp.alchemia.secrets", pick("Something murmurs to you, and part of it makes sense.",
-                "무언가가 속삭이고, 그중 일부는 이해가 된다."));
         add("warp.alchemia.gained.permanent", pick("You have gained permanent Warp!", "영구 뒤틀림을 얻었다!"));
         add("warp.alchemia.gained.sticky", pick("You have gained Warp!", "뒤틀림을 얻었다!"));
         add("warp.alchemia.gained.temporary", pick("You have gained temporary Warp!", "일시적 뒤틀림을 얻었다!"));
-        add("warp.alchemia.lost.permanent", pick("You have lost permanent Warp!", "영구 뒤틀림을 잃었다!"));
         add("warp.alchemia.lost.sticky", pick("You have lost Warp!", "뒤틀림을 잃었다!"));
         add("warp.alchemia.hunger.unsatisfied", pick("Ordinary food does nothing for this hunger.",
                 "평범한 음식으로는 이 허기를 달랠 수 없다."));
@@ -729,13 +724,11 @@ public abstract class ModLanguageProvider extends LanguageProvider {
         add("research.alchemia.in_matrix", pick("At the matrix", "룬 결계에서"));
         add("research.alchemia.smelting", pick("In the fire", "불에서"));
         add("research.alchemia.recipe_missing", pick("The page has faded.", "지면이 바래 알아볼 수 없다."));
-        add("scan.alchemia.nothing_there", pick("There is nothing there to read.", "읽을 것이 없다."));
-        add("scan.alchemia.nothing", pick("You learn nothing from the %s.", "%s에서는 아무것도 알아낼 수 없다."));
-        add("scan.alchemia.already_known", pick("The %s holds nothing new.", "%s에는 새로운 것이 없다."));
-        add("scan.alchemia.learned", pick("From the %s you gain research points: %s", "%s에서 연구 점수를 얻었다: %s"));
-        add("scan.alchemia.points", pick("%s +%s", "%s +%s"));
-        add("scan.alchemia.discovered", pick("You have found a new aspect: %s", "새로운 상을 찾았다: %s"));
-        add("scan.alchemia.parent", pick("To make sense of this you must first study %s", "이걸 이해하려면 먼저 %s을(를) 알아야 한다"));
+        add("notice.alchemia.unknown", pick("There is nothing to learn here.", "여기서는 배울 것이 없다."));
+        add("notice.alchemia.points", pick("%2$s: +%1$s research points", "%2$s 연구 점수 +%1$s"));
+        add("notice.alchemia.discovered", pick("You have found a new aspect: %s", "새로운 상을 찾았다: %s"));
+        add("notice.alchemia.study", pick("To make sense of this you must first study %s",
+                "이걸 이해하려면 먼저 %s을(를) 알아야 한다"));
 
         // --- research categories ---
         String[][] categories = {
@@ -1665,27 +1658,27 @@ public abstract class ModLanguageProvider extends LanguageProvider {
         addEffect(ModEffects.THAUMARHIA, pick("Thaumarhia", "타우마리아"));
         addEffect(ModEffects.WARP_WARD, pick("Warp Ward", "뒤틀림 방호"));
 
-        // --- warp messages, numbered by severity tier ---
+        // --- warp messages, numbered as the original's warp.text ---
         String[][] whispers = {
-                {"You feel like you are being watched.", "누군가 지켜보고 있는 것 같다."},
-                {"Something moves at the edge of your sight.", "시야 끝에서 무언가 움직인다."},
-                {"For a moment, nothing is where you left it.", "잠깐, 모든 것이 제자리에 있지 않았다."},
-                {"The air itself feels thin and wrong.", "공기가 얇고 잘못된 느낌이다."},
-                {"Something is seeping out of you.", "무언가가 몸에서 배어 나온다."},
-                {"A hunger takes you that food will not answer.", "음식으로는 달랠 수 없는 허기가 덮친다."},
-                {"You hear your own name, spoken wrong.", "누군가 당신의 이름을 잘못 부른다."},
-                {"The silence has a shape to it.", "침묵에 형태가 있다."},
-                {"Your eyes will not settle on anything.", "눈이 어디에도 초점을 맞추지 못한다."},
-                {"The sun looks at you and does not approve.", "태양이 당신을 못마땅하게 내려다본다."},
-                {"Darkness closes without waiting for night.", "밤을 기다리지 않고 어둠이 닫힌다."},
-                {"What ails you is looking for company.", "당신을 괴롭히는 것이 동행을 찾고 있다."},
-                {"You are no longer entirely alone in here.", "이 안에 당신만 있는 것이 아니다."},
-                {"Whatever you look at, looks back.", "무엇을 보든, 그것도 당신을 본다."},
-                {"For a moment, your thoughts are your own again.", "잠시나마 생각이 온전히 내 것으로 돌아온다."},
-                {"Somewhere close, voices are chanting.", "가까운 어딘가에서 읊조리는 소리가 들린다."},
+                {"A strange weariness settles into you.", "이상한 피로가 몸에 내려앉는다."},
+                {"A hunger that is not yours suddenly takes hold.", "내 것이 아닌 허기가 갑자기 몰려온다."},
+                {"Voices murmur, and some of what they say makes sense.", "속삭임이 들리고, 그중 몇 마디는 이해가 된다."},
+                {"The world looks darker and crueller than it should.", "세상이 있어야 할 것보다 어둡고 잔혹해 보인다."},
+                {"The light turns harsh and stings your skin.", "빛이 거칠어지더니 살갗을 따갑게 한다."},
+                {"Mist rolls in from nowhere, and something moves inside it.",
+                        "어디선가 안개가 밀려오고, 그 안에서 무언가 움직인다."},
+                {"They are all around you! Get away!", "사방에 있다! 도망쳐!"},
+                {"These headaches must have a cure somewhere.", "이 두통을 멎게 할 방법이 어딘가 있을 텐데."},
+                {"You feel unwilling to break anything.", "무엇이든 부수기가 꺼려진다."},
+                {"Your senses reach further than before.", "감각이 전보다 멀리 닿는다."},
+                {"A sound, right behind you. What was it?", "바로 뒤에서 소리가 났다. 무엇이었지?"},
+                {"You are being followed.", "무언가 뒤를 밟고 있다."},
+                {"Eyes are on you. Perhaps you should stop now.", "누군가 지켜보고 있다. 이제 그만두는 게 좋겠다."},
+                {"For a moment your mind is clear.", "잠시 머릿속이 맑아진다."},
+                {"Your stomach gives an odd, unsettling gurgle.", "배 속에서 이상한 꾸르륵 소리가 난다."},
         };
         for (int line = 0; line < whispers.length; line++) {
-            add("warp." + Alchemia.MODID + ".text." + line, pick(whispers[line][0], whispers[line][1]));
+            add("warp." + Alchemia.MODID + ".text." + (line + 1), pick(whispers[line][0], whispers[line][1]));
         }
 
         addBlock(ModBlocks.ARCANE_STONE, pick("Arcane Stone Block", "신비한 돌 블록"));

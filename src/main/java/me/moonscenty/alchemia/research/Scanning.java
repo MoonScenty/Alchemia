@@ -1,14 +1,13 @@
 package me.moonscenty.alchemia.research;
 
-import java.util.List;
 import java.util.Optional;
 
 import me.moonscenty.alchemia.Alchemia;
 import me.moonscenty.alchemia.aspect.Aspect;
 import me.moonscenty.alchemia.aspect.AspectList;
 import me.moonscenty.alchemia.aura.node.AuraNodeBlockEntity;
+import me.moonscenty.alchemia.network.Notice;
 import me.moonscenty.alchemia.player.PlayerKnowledge;
-import net.minecraft.ChatFormatting;
 import net.minecraft.core.Holder;
 import net.minecraft.network.chat.Component;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -98,20 +97,18 @@ public final class Scanning {
         PlayerKnowledge before = PlayerKnowledge.of(player);
         String key = key(target);
         if (before.hasScanned(key)) {
-            say(player, Component.translatable("scan.alchemia.already_known", target.displayName()), ChatFormatting.GRAY);
             return AspectList.EMPTY;
         }
         AspectList aspects = target.aspects();
         if (aspects.isEmpty()) {
-            say(player, Component.translatable("scan.alchemia.nothing", target.displayName()), ChatFormatting.DARK_PURPLE);
+            Notice.tell(player, Component.translatable("notice.alchemia.unknown"));
             return AspectList.EMPTY;
         }
         for (Holder<Aspect> aspect : aspects.sortedByName()) {
             if (!before.knowsParts(aspect)) {
                 Holder<Aspect> missing = aspect.value().components().orElseThrow().stream()
                         .filter(part -> !before.knows(part)).findFirst().orElseThrow();
-                say(player, Component.translatable("scan.alchemia.parent", missing.value().displayName()),
-                        ChatFormatting.DARK_PURPLE);
+                Notice.tell(player, Component.translatable("notice.alchemia.study", missing.value().description()));
                 return AspectList.EMPTY;
             }
         }
@@ -124,7 +121,8 @@ public final class Scanning {
                 gained = gained.add(aspect, got);
             }
         }
-        report(player, target, gained);
+        Alchemia.LOGGER.debug("{} gained {} from {}", player.getName().getString(), gained,
+                target.displayName().getString());
         Clues.find(player, target, gained);
         return gained;
     }
@@ -134,8 +132,7 @@ public final class Scanning {
         PlayerKnowledge known = PlayerKnowledge.of(player);
         if (!known.knows(aspect)) {
             amount += DISCOVERY_BONUS;
-            say(player, Component.translatable("scan.alchemia.discovered", aspect.value().displayName()),
-                    ChatFormatting.DARK_AQUA);
+            Notice.discovered(player, aspect);
         }
         int held = known.points(aspect);
         int cap = me.moonscenty.alchemia.AlchemiaConfig.server(me.moonscenty.alchemia.AlchemiaConfig.ASPECT_TOTAL_CAP);
@@ -147,22 +144,8 @@ public final class Scanning {
         }
         int added = amount;
         PlayerKnowledge.update(player, knowledge -> knowledge.withPoints(aspect, added));
+        Notice.points(player, aspect, added);
         return added;
-    }
-
-    private static void report(Player player, ScanTarget target, AspectList gained) {
-        Component list = gained.sortedByName().stream()
-                .map(aspect -> (Component) Component.translatable("scan.alchemia.points",
-                        aspect.value().displayName(), gained.get(aspect)))
-                .reduce((a, b) -> Component.empty().append(a).append(", ").append(b))
-                .orElse(Component.empty());
-        say(player, Component.translatable("scan.alchemia.learned", target.displayName(), list), ChatFormatting.AQUA);
-        Alchemia.LOGGER.debug("{} gained {} from {}", player.getName().getString(), gained,
-                target.displayName().getString());
-    }
-
-    private static void say(Player player, Component message, ChatFormatting colour) {
-        player.sendSystemMessage(message.copy().withStyle(colour));
     }
 
     public static boolean readable(Entity entity) {

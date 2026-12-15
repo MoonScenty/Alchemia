@@ -177,5 +177,12 @@ public class AlchemiaConfig {
             .comment("Whether taint fibres have glowing purple nodules. Takes effect once resources are reloaded.")
             .define("glowingTaint", true);
 
+    public static final ModConfigSpec.IntValue NOTIFICATION_DELAY = CLIENT_BUILDER
+            .comment("Milliseconds each notification in the lower right corner stays on screen.")
+            .defineInRange("notificationDelay", 5000, 100, 100000);
+    public static final ModConfigSpec.IntValue NOTIFICATION_MAX = CLIENT_BUILDER
+            .comment("How many notifications show in the lower right corner at once.")
+            .defineInRange("notificationMax", 15, 1, 100);
+
     static final ModConfigSpec CLIENT_SPEC = CLIENT_BUILDER.build();
 }
