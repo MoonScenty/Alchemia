@@ -208,6 +208,16 @@ public class ModEntities {
                     .clientTrackingRange(8)
                     .build("pech"));
 
+    // original tracks golems 64 blocks out, every 3 ticks
+    public static final DeferredHolder<EntityType<?>, EntityType<me.moonscenty.alchemia.entity.golem.Golem>> GOLEM =
+            ENTITIES.register("golem", () -> EntityType.Builder
+                    .<me.moonscenty.alchemia.entity.golem.Golem>of(me.moonscenty.alchemia.entity.golem.Golem::new,
+                            MobCategory.MISC)
+                    .sized(0.4F, 0.95F)
+                    .clientTrackingRange(4)
+                    .updateInterval(3)
+                    .build("golem"));
+
     public static final DeferredHolder<EntityType<?>, EntityType<me.moonscenty.alchemia.entity.TaintCrawler>>
             TAINT_CRAWLER = ENTITIES.register("taint_crawler", () -> EntityType.Builder
                     .<me.moonscenty.alchemia.entity.TaintCrawler>of(me.moonscenty.alchemia.entity.TaintCrawler::new,
@@ -413,6 +423,7 @@ public class ModEntities {
         event.put(FIRE_BAT.get(), FireBat.attributes().build());
         event.put(WISP.get(), me.moonscenty.alchemia.entity.Wisp.attributes().build());
         event.put(PECH.get(), me.moonscenty.alchemia.entity.Pech.attributes().build());
+        event.put(GOLEM.get(), me.moonscenty.alchemia.entity.golem.Golem.attributes().build());
         event.put(TAINT_CRAWLER.get(), me.moonscenty.alchemia.entity.TaintCrawler.attributes().build());
         event.put(TAINT_SWARM.get(), me.moonscenty.alchemia.entity.TaintSwarm.attributes().build());
         event.put(TAINT_SPORE.get(), me.moonscenty.alchemia.entity.TaintSpore.attributes().build());

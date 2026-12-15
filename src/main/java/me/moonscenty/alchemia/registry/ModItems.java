@@ -352,6 +352,21 @@ public class ModItems {
     public static final DeferredItem<me.moonscenty.alchemia.item.SinisterStoneItem> SINISTER_STONE = ITEMS.register(
             "sinister_stone", () -> new me.moonscenty.alchemia.item.SinisterStoneItem(new Item.Properties()
                     .stacksTo(1).rarity(net.minecraft.world.item.Rarity.RARE)));
+    public static final Map<me.moonscenty.alchemia.golem.GolemType,
+            DeferredItem<me.moonscenty.alchemia.item.golem.GolemPlacerItem>> GOLEM_PLACERS = registerGolemPlacers();
+    public static final DeferredItem<me.moonscenty.alchemia.item.golem.GolemCoreItem> GOLEM_CORE_BLANK =
+            ITEMS.register("golem_core_blank", () -> new me.moonscenty.alchemia.item.golem.GolemCoreItem(
+                    me.moonscenty.alchemia.golem.GolemParts.NO_CORE, new Item.Properties()));
+    public static final java.util.List<DeferredItem<me.moonscenty.alchemia.item.golem.GolemCoreItem>> GOLEM_CORES =
+            registerGolemCores();
+    public static final java.util.List<DeferredItem<me.moonscenty.alchemia.item.golem.GolemUpgradeItem>>
+            GOLEM_UPGRADES = registerGolemUpgrades();
+    public static final java.util.List<DeferredItem<me.moonscenty.alchemia.item.golem.GolemDecorationItem>>
+            GOLEM_ACCESSORIES = registerGolemAccessories();
+    public static final DeferredItem<me.moonscenty.alchemia.item.golem.GolemBellItem> GOLEMANCERS_BELL =
+            ITEMS.register("golemancers_bell",
+                    () -> new me.moonscenty.alchemia.item.golem.GolemBellItem(new Item.Properties()));
+
     public static final DeferredItem<me.moonscenty.alchemia.item.BathSaltsItem> BATH_SALTS = ITEMS.register(
             "bath_salts", () -> new me.moonscenty.alchemia.item.BathSaltsItem(new Item.Properties()));
     public static final DeferredItem<net.minecraft.world.item.BucketItem> PURIFYING_FLUID_BUCKET = ITEMS.register(
@@ -604,6 +619,51 @@ public class ModItems {
                     () -> new me.moonscenty.alchemia.item.PrimalArrowItem(type, new Item.Properties())));
         }
         return Collections.unmodifiableMap(arrows);
+    }
+
+    private static Map<me.moonscenty.alchemia.golem.GolemType,
+            DeferredItem<me.moonscenty.alchemia.item.golem.GolemPlacerItem>> registerGolemPlacers() {
+        Map<me.moonscenty.alchemia.golem.GolemType, DeferredItem<me.moonscenty.alchemia.item.golem.GolemPlacerItem>>
+                placers = new EnumMap<>(me.moonscenty.alchemia.golem.GolemType.class);
+        for (me.moonscenty.alchemia.golem.GolemType type : me.moonscenty.alchemia.golem.GolemType.values()) {
+            placers.put(type, ITEMS.register(type.id() + "_golem",
+                    () -> new me.moonscenty.alchemia.item.golem.GolemPlacerItem(type, new Item.Properties())));
+        }
+        return Collections.unmodifiableMap(placers);
+    }
+
+    private static java.util.List<DeferredItem<me.moonscenty.alchemia.item.golem.GolemCoreItem>> registerGolemCores() {
+        java.util.List<DeferredItem<me.moonscenty.alchemia.item.golem.GolemCoreItem>> cores = new java.util.ArrayList<>();
+        for (int core = 0; core < me.moonscenty.alchemia.golem.GolemParts.CORES; core++) {
+            int which = core;
+            cores.add(ITEMS.register("golem_core_" + me.moonscenty.alchemia.golem.GolemParts.CORE_NAMES[core],
+                    () -> new me.moonscenty.alchemia.item.golem.GolemCoreItem(which, new Item.Properties())));
+        }
+        return java.util.List.copyOf(cores);
+    }
+
+    private static java.util.List<DeferredItem<me.moonscenty.alchemia.item.golem.GolemUpgradeItem>>
+            registerGolemUpgrades() {
+        java.util.List<DeferredItem<me.moonscenty.alchemia.item.golem.GolemUpgradeItem>> upgrades =
+                new java.util.ArrayList<>();
+        for (int upgrade = 0; upgrade < me.moonscenty.alchemia.golem.GolemParts.UPGRADE_NAMES.length; upgrade++) {
+            int which = upgrade;
+            upgrades.add(ITEMS.register("golem_upgrade_" + me.moonscenty.alchemia.golem.GolemParts.UPGRADE_NAMES[upgrade],
+                    () -> new me.moonscenty.alchemia.item.golem.GolemUpgradeItem(which, new Item.Properties())));
+        }
+        return java.util.List.copyOf(upgrades);
+    }
+
+    private static java.util.List<DeferredItem<me.moonscenty.alchemia.item.golem.GolemDecorationItem>>
+            registerGolemAccessories() {
+        java.util.List<DeferredItem<me.moonscenty.alchemia.item.golem.GolemDecorationItem>> accessories =
+                new java.util.ArrayList<>();
+        for (int index = 0; index < me.moonscenty.alchemia.golem.GolemParts.ACCESSORIES.length; index++) {
+            char accessory = me.moonscenty.alchemia.golem.GolemParts.ACCESSORIES[index];
+            accessories.add(ITEMS.register("golem_" + me.moonscenty.alchemia.golem.GolemParts.ACCESSORY_NAMES[index],
+                    () -> new me.moonscenty.alchemia.item.golem.GolemDecorationItem(accessory, new Item.Properties())));
+        }
+        return java.util.List.copyOf(accessories);
     }
 
     private static Map<CrystalType, DeferredItem<Item>> registerShards() {

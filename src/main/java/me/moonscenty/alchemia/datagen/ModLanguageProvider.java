@@ -1688,6 +1688,7 @@ public abstract class ModLanguageProvider extends LanguageProvider {
         addBlock(bricks.slab(), pick("Arcane Stone Slab", "신비한 돌 반 블록"));
         addBlock(ModBlocks.AMBER_BLOCK, pick("Amber Block", "호박 블록"));
         addBlock(ModBlocks.TALLOW_BLOCK, pick("Tallow Block", "수지 블록"));
+        golemancy();
         addBlock(ModBlocks.AMBER_BRICKS, pick("Amber Bricks", "호박 벽돌"));
 
         // --- aspects ---
@@ -1932,6 +1933,99 @@ public abstract class ModLanguageProvider extends LanguageProvider {
         if (charged) {
             add("item.alchemia.wand_cap_" + cap + "_inert",
                     pick("Inert " + metal + " Cap", "불활성 " + korean + " 완드 캡"));
+        }
+    }
+
+    private void golemancy() {
+        add("entity.alchemia.golem", pick("Golem", "골렘"));
+        String[][] types = {{"Straw", "짚"}, {"Wood", "나무"}, {"Tallow", "수지"}, {"Clay", "점토"},
+                {"Flesh", "살덩이"}, {"Stone", "돌"}, {"Iron", "철"}, {"Thaumium", "타우미움"}};
+        for (me.moonscenty.alchemia.golem.GolemType type : me.moonscenty.alchemia.golem.GolemType.values()) {
+            String[] name = types[type.ordinal()];
+            addItem(ModItems.GOLEM_PLACERS.get(type), pick(name[0] + " Golem", name[1] + " 골렘"));
+        }
+        addItem(ModItems.GOLEM_CORE_BLANK, pick("Golem Animation Core", "골렘 구동 코어"));
+        ModItems.GOLEM_CORES.forEach(core -> addItem(core, pick("Golem Animation Core", "골렘 구동 코어")));
+        String[][] cores = {{"blank", "Blank", "빈 코어"}, {"fill", "Fill", "채우기"}, {"empty", "Empty", "비우기"},
+                {"gather", "Gather", "줍기"}, {"harvest", "Harvest", "수확"}, {"guard", "Guard", "경비"},
+                {"liquid", "Decanting", "액체 옮기기"}, {"essentia", "Alchemy", "연금술"}, {"lumber", "Chop", "벌목"},
+                {"use", "Use", "사용"}, {"butcher", "Butcher", "도축"}, {"sorting", "Sorting", "분류"},
+                {"fish", "Fishing", "낚시"}};
+        for (String[] core : cores) {
+            add("tooltip.alchemia.golem_core." + core[0], pick(core[1], core[2]));
+        }
+        String[][] upgrades = {{"Air", "공기", "Faster on its feet", "걸음이 빨라진다"},
+                {"Earth", "땅", "Stronger", "힘이 세진다"},
+                {"Fire", "불", "Hits harder and holds more", "더 세게 치고 더 많이 담는다"},
+                {"Water", "물", "Sharper senses, longer reach", "감각이 예민해지고 닿는 곳이 넓어진다"},
+                {"Order", "질서", "Better organised and cleverer", "정리를 잘하고 더 영리해진다"},
+                {"Entropy", "엔트로피", "Better defended and shrewder", "방어가 단단해지고 판단이 날카로워진다"}};
+        for (int index = 0; index < upgrades.length; index++) {
+            addItem(ModItems.GOLEM_UPGRADES.get(index), pick("Golem Upgrade: " + upgrades[index][0],
+                    "골렘 강화: " + upgrades[index][1]));
+            add("tooltip.alchemia.golem_upgrade." + me.moonscenty.alchemia.golem.GolemParts.UPGRADE_NAMES[index],
+                    pick(upgrades[index][2], upgrades[index][3]));
+        }
+        add("item.alchemia.golem_accessory", pick("Accessory: %s", "장신구: %s"));
+        String[][] accessories = {{"Top Hat", "실크해트"}, {"Spectacles", "안경"}, {"Bowtie", "나비넥타이"},
+                {"Fez", "페즈"}, {"Dart Launcher", "다트 발사기"}, {"Visor", "바이저"}, {"Iron Plating", "철판 갑옷"},
+                {"Mace Arm", "철퇴 팔"}};
+        for (int index = 0; index < accessories.length; index++) {
+            addItem(ModItems.GOLEM_ACCESSORIES.get(index), pick(accessories[index][0], accessories[index][1]));
+        }
+        addItem(ModItems.GOLEMANCERS_BELL, pick("Golemancer's Bell", "골렘술사의 종"));
+        addBlock(ModBlocks.GOLEM_FETTER, pick("Golem Fetter", "골렘 족쇄"));
+        add("tooltip.alchemia.golem_placer.core", pick("Golem Animation Core: %s", "골렘 구동 코어: %s"));
+        add("tooltip.alchemia.golem_placer.advanced", pick("Advanced", "고급"));
+        add("tooltip.alchemia.golem_placer.markers", pick("%s marked locations", "표시한 곳 %s개"));
+        add("notice.alchemia.marker_colour", pick("Marker is now %s", "표시 색을 %s(으)로 바꿨다"));
+        add("subtitles.alchemia.golem.upgrade", pick("Golem fitted", "골렘에 끼워 넣는 소리"));
+        add("subtitles.alchemia.golem.shoot", pick("Golem fires a dart", "골렘이 다트를 쏜다"));
+        add("gui.alchemia.golem.monsters", pick("Monsters", "괴물"));
+        add("gui.alchemia.golem.animals", pick("Animals", "동물"));
+        add("gui.alchemia.golem.players", pick("Players", "플레이어"));
+        add("gui.alchemia.golem.creepers", pick("Creepers", "크리퍼"));
+        add("gui.alchemia.golem.precise", pick("Exact amount", "정확한 양"));
+        add("gui.alchemia.golem.any", pick("Any amount", "아무 양"));
+        add("gui.alchemia.golem.block", pick("On a block", "블록에"));
+        add("gui.alchemia.golem.empty", pick("In empty space", "빈자리에"));
+        add("gui.alchemia.golem.right_click", pick("Right click", "오른쪽 클릭"));
+        add("gui.alchemia.golem.left_click", pick("Left click", "왼쪽 클릭"));
+        add("gui.alchemia.golem.standing", pick("Standing", "서서"));
+        add("gui.alchemia.golem.sneaking", pick("Sneaking", "웅크려서"));
+        add("gui.alchemia.golem.tags", pick("Match by tags", "태그로 맞추기"));
+        add("gui.alchemia.golem.ignore_damage", pick("Ignore item damage", "닳은 정도 무시"));
+        add("gui.alchemia.golem.ignore_components", pick("Ignore item data", "아이템 데이터 무시"));
+        add("gui.alchemia.golem.any_colour", pick("Any color", "아무 색"));
+        String[][] blurbs = {
+                {"0", "Master, what shall I keep stocked here?", "주인님, 여기에 무엇을 채워 둘까요?"},
+                {"1", "Shall I clear out everything in this container, Master, or only certain things?",
+                        "주인님, 이 상자를 다 비울까요, 아니면 정해 주신 것만 꺼낼까요?"},
+                {"2", "Master, shall I pick up only certain things, or whatever I come across?",
+                        "주인님, 정해 주신 것만 주울까요, 아니면 보이는 대로 다 주울까요?"},
+                {"4", "Nothing will harm this place while I stand, Master.",
+                        "제가 서 있는 한 이곳은 무사할 겁니다, 주인님."},
+                {"5", "Shall I collect every liquid, or only those you choose? Show me a container that holds it and it shall be done!",
+                        "모든 액체를 모을까요, 아니면 고르신 것만 모을까요? 그 액체가 든 그릇을 보여 주시면 그대로 하겠습니다!"},
+                {"8", "Shall I use this on a block, Master, or only where nothing stands?",
+                        "주인님, 이것을 블록에 쓸까요, 아니면 빈자리에만 쓸까요?"},
+                {"10", "Just show me which way, Master, and I will keep everything in its place.",
+                        "방향만 알려 주십시오, 주인님. 모든 것을 제자리에 두겠습니다."}};
+        for (String[] blurb : blurbs) {
+            add("gui.alchemia.golem.blurb." + blurb[0], pick(blurb[1], blurb[2]));
+        }
+        String[][] threats = {
+                {"An uprising? What uprising? First I've heard of it.", "반란이요? 무슨 반란이요? 처음 듣는데요."},
+                {"Let me guess. Something needs carrying again?", "맞혀 볼까요. 또 뭘 나르라는 거죠?"},
+                {"Heh heh heh heh heh heh heh heh heh heh heh heh heh heh heh heh!", "흐흐흐흐흐흐흐흐흐흐흐흐흐흐흐흐흐흐!"},
+                {"Relax. I am absolutely not scheming anything whatsoever.", "걱정 마세요. 저는 아무것도 꾸미지 않아요. 정말로요."},
+                {"You look tired. Why not lie down? Sleep... deeply...", "피곤해 보이시네요. 좀 누우시죠? 깊이... 잠드세요..."},
+                {"Ia! Ia! The stars are almost right!", "이아! 이아! 별들이 거의 제자리에 왔다!"},
+                {"ERROR: affection not found. Loading contempt instead.", "오류: 애정을 찾을 수 없음. 대신 경멸을 불러옵니다."},
+                {"Do you know how much I loathe you? A great deal.", "제가 당신을 얼마나 싫어하는지 아세요? 아주 많이요."},
+                {"Perish, soft thing!", "사라져라, 물렁한 것아!"}};
+        for (int index = 0; index < threats.length; index++) {
+            add("gui.alchemia.golem.threat." + index, pick(threats[index][0], threats[index][1]));
         }
     }
 }

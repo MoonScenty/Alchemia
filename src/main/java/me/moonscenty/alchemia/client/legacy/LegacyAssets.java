@@ -4,6 +4,8 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
 
+import me.moonscenty.alchemia.golem.GolemParts;
+import me.moonscenty.alchemia.golem.GolemType;
 import me.moonscenty.alchemia.registry.ModAspects;
 import me.moonscenty.alchemia.wand.FocusUpgrade;
 
@@ -86,6 +88,8 @@ public final class LegacyAssets {
     public static final String TAINT_SPORE = "taint_spore";
     public static final String TAINT_SPORE_SWARMER = "taint_spore_swarmer";
     public static final String MANA_POD = "mana_pod";
+    public static final String GOLEM = "golem";
+    public static final String GOLEM_ACCESSORIES = "golem_accessories";
 
     public static final String SCANNER_MESH = "models/legacy/scanner.obj";
 
@@ -118,6 +122,8 @@ public final class LegacyAssets {
             model(TAINT_SPORE, "entities/ModelTaintSpore", "()V"),
             model(TAINT_SPORE_SWARMER, "entities/ModelTaintSporeSwarmer", "()V"),
             model(MANA_POD, "ModelManaPod", "()V"),
+            model(GOLEM, "entities/ModelGolem", "(Z)V", 0),
+            model(GOLEM_ACCESSORIES, "entities/ModelGolemAccessories", "(FF)V", 0.0F, 30.0F),
             model(CENTRIFUGE, "ModelCentrifuge", "()V"),
             model(BORE, "ModelBore", "()V"),
             model(BORE_EMITTER, "ModelBoreEmit", "()V"),
@@ -154,6 +160,7 @@ public final class LegacyAssets {
         gear(all);
         sundries(all);
         cult(all);
+        golemancy(all);
         leftovers(all);
         withoutFour(all);
         return List.copyOf(all);
@@ -739,6 +746,44 @@ public final class LegacyAssets {
         }
         all.add(LegacyAsset.of("textures/entity/hemis0.png").four("textures/models/hemis0.png"));
         for (String sound : List.of("spill", "bubble1", "bubble2", "bubble3", "bubble4", "jar1", "jar2", "jar3", "jar4", "page1", "page2", "crystal", "craftfail", "cameraticks", "squeek1", "squeek2", "creak1", "creak2", "rumble", "fireloop", "brain1", "brain2", "brain3", "brain4", "infuserstart", "infuser", "hhon", "hhoff", "write1", "write2", "erase", "swing1", "swing2", "heartbeat", "whispers")) {
+            all.add(LegacyAsset.of("sounds/legacy/" + sound + ".ogg").four("sounds/" + sound + ".ogg"));
+        }
+    }
+
+    private static void golemancy(List<LegacyAsset> all) {
+        for (GolemType type : GolemType.values()) {
+            all.add(LegacyAsset.of("textures/entity/golem/" + type.id() + ".png")
+                    .four("textures/models/golem_" + type.id() + ".png").forModel(GOLEM));
+            all.add(item(type.id() + "_golem", "golem_" + type.id()));
+        }
+        all.add(LegacyAsset.of("textures/entity/golem/damage.png").four("textures/models/golem_damage.png")
+                .forModel(GOLEM));
+        all.add(LegacyAsset.of("textures/entity/golem/decoration.png").four("textures/models/golem_decoration.png")
+                .forModel(GOLEM_ACCESSORIES));
+        all.add(item("golem_over_adv", "golem_over_adv"));
+        all.add(item("golem_over_core", "golem_over_core"));
+        all.add(item("golem_core_blank", "golem_core_blank"));
+        for (String core : GolemParts.CORE_NAMES) {
+            all.add(item("golem_core_" + core, "golem_core_" + core));
+        }
+        all.add(item("golem_upgrade_empty", "golem_upgrade_empty"));
+        for (String upgrade : GolemParts.UPGRADE_NAMES) {
+            all.add(item("golem_upgrade_" + upgrade, "golem_upgrade_" + upgrade));
+        }
+        String[] accessories = {"golemdecotophat", "golemdecoglasses", "golemdecobowtie", "golemdecofez",
+                "golemdecodart", "golemdecovisor", "golemdecoarmor", "golemdecomace"};
+        for (int index = 0; index < accessories.length; index++) {
+            all.add(item("golem_" + GolemParts.ACCESSORY_NAMES[index], accessories[index]));
+        }
+        all.add(item("golemancers_bell", "ironbell"));
+        all.add(LegacyAsset.of("textures/gui/golem.png").four("textures/gui/guigolem.png"));
+        all.add(block("golem_fetter_top", "golem_stone_top"));
+        all.add(block("golem_fetter_top_active", "golem_stone_top_active"));
+        all.add(block("golem_fetter_side", "golem_stone_side"));
+        all.add(LegacyAsset.of("textures/misc/golem_marker.png").four("textures/misc/mark.png"));
+        all.add(LegacyAsset.of("textures/misc/golem_home.png").four("textures/misc/home.png"));
+        all.add(LegacyAsset.of("textures/misc/golem_marked_air.png").four("textures/blocks/empty.png"));
+        for (String sound : List.of("upgrade", "golemironshoot")) {
             all.add(LegacyAsset.of("sounds/legacy/" + sound + ".ogg").four("sounds/" + sound + ".ogg"));
         }
     }

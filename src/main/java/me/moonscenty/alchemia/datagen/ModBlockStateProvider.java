@@ -69,6 +69,7 @@ public class ModBlockStateProvider extends BlockStateProvider {
                 modLoc("block/ancient_stone")));
         obsidianTotems();
         manaPod();
+        golemFetter();
         simpleBlockWithItem(ModBlocks.TALLOW_BLOCK.get(), models().cubeColumn("tallow_block",
                 modLoc("block/tallow_block"), modLoc("block/tallow_block_top")));
         simpleBlockWithItem(ModBlocks.AMBER_BLOCK.get(), models().cubeBottomTop("amber_block",
@@ -745,5 +746,17 @@ public class ModBlockStateProvider extends BlockStateProvider {
     private void crystal(DeferredBlock<? extends Block> block) {
         simpleBlock(block.get(), models().getBuilder("crystal")
                 .texture("particle", modLoc("block/legacy/crystal")).renderType("cutout"));
+    }
+
+    private void golemFetter() {
+        ResourceLocation side = modLoc("block/golem_fetter_side");
+        ResourceLocation bottom = modLoc("block/arcane_stone_bricks");
+        ModelFile idle = models().cubeBottomTop("golem_fetter", side, bottom, modLoc("block/golem_fetter_top"));
+        ModelFile active = models().cubeBottomTop("golem_fetter_active", side, bottom,
+                modLoc("block/golem_fetter_top_active"));
+        getVariantBuilder(ModBlocks.GOLEM_FETTER.get()).forAllStates(state -> ConfiguredModel.builder()
+                .modelFile(state.getValue(me.moonscenty.alchemia.block.GolemFetterBlock.POWERED) ? active : idle)
+                .build());
+        simpleBlockItem(ModBlocks.GOLEM_FETTER.get(), idle);
     }
 }

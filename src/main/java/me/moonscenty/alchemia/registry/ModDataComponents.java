@@ -40,6 +40,28 @@ public class ModDataComponents {
 
 
 
+    public static final DeferredHolder<DataComponentType<?>, DataComponentType<me.moonscenty.alchemia.golem.GolemBuild>>
+            GOLEM_BUILD = COMPONENTS.register("golem_build",
+                    () -> DataComponentType.<me.moonscenty.alchemia.golem.GolemBuild>builder()
+                            .persistent(me.moonscenty.alchemia.golem.GolemBuild.CODEC)
+                            .networkSynchronized(me.moonscenty.alchemia.golem.GolemBuild.STREAM_CODEC)
+                            .build());
+
+    public static final DeferredHolder<DataComponentType<?>,
+            DataComponentType<java.util.List<me.moonscenty.alchemia.golem.GolemMarker>>> GOLEM_MARKERS =
+            COMPONENTS.register("golem_markers",
+                    () -> DataComponentType.<java.util.List<me.moonscenty.alchemia.golem.GolemMarker>>builder()
+                            .persistent(me.moonscenty.alchemia.golem.GolemMarker.LIST_CODEC)
+                            .networkSynchronized(me.moonscenty.alchemia.golem.GolemMarker.LIST_STREAM_CODEC)
+                            .build());
+
+    public static final DeferredHolder<DataComponentType<?>, DataComponentType<me.moonscenty.alchemia.golem.GolemLink>>
+            GOLEM_LINK = COMPONENTS.register("golem_link",
+                    () -> DataComponentType.<me.moonscenty.alchemia.golem.GolemLink>builder()
+                            .persistent(me.moonscenty.alchemia.golem.GolemLink.CODEC)
+                            .networkSynchronized(me.moonscenty.alchemia.golem.GolemLink.STREAM_CODEC)
+                            .build());
+
     public static final DeferredHolder<DataComponentType<?>, DataComponentType<Integer>> HARNESS_CHARGE =
             COMPONENTS.register("harness_charge", () -> DataComponentType.<Integer>builder()
                     .persistent(Codec.INT)

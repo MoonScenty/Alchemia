@@ -31,6 +31,9 @@ public class ModMenus {
     public static final DeferredHolder<MenuType<?>, MenuType<me.moonscenty.alchemia.menu.PechMenu>> PECH =
             MENUS.register("pech", () -> IMenuTypeExtension.create(me.moonscenty.alchemia.menu.PechMenu::new));
 
+    public static final DeferredHolder<MenuType<?>, MenuType<me.moonscenty.alchemia.menu.GolemMenu>> GOLEM =
+            MENUS.register("golem", () -> IMenuTypeExtension.create(me.moonscenty.alchemia.menu.GolemMenu::new));
+
 
     public static final DeferredHolder<MenuType<?>, MenuType<me.moonscenty.alchemia.menu.SpaMenu>> SPA =
             MENUS.register("spa", () -> new MenuType<>(me.moonscenty.alchemia.menu.SpaMenu::new,

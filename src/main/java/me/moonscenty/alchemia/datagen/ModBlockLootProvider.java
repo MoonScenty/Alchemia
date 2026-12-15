@@ -190,6 +190,7 @@ public class ModBlockLootProvider extends BlockLootSubProvider {
         add(ModBlocks.FLUX_GAS.get(), noDrop());
         dropSelf(ModBlocks.AMBER_BLOCK.get());
         dropSelf(ModBlocks.TALLOW_BLOCK.get());
+        dropSelf(ModBlocks.GOLEM_FETTER.get());
         dropSelf(ModBlocks.AMBER_BRICKS.get());
 
         ModBlocks.PLANTS.forEach(plant -> dropSelf(plant.get()));

@@ -674,6 +674,9 @@ public class ModBlocks {
     }
 
 
+    // original BlockCosmeticSolid 9 and 10
+    public static final DeferredBlock<me.moonscenty.alchemia.block.GolemFetterBlock> GOLEM_FETTER = register(
+            "golem_fetter", () -> new me.moonscenty.alchemia.block.GolemFetterBlock(stone(MapColor.STONE)));
     // original BlockCosmeticSolid 5
     public static final DeferredBlock<Block> TALLOW_BLOCK = register("tallow_block",
             () -> new Block(stone(MapColor.TERRACOTTA_WHITE)));

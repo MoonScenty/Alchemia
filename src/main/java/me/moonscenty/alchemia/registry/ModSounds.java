@@ -67,6 +67,8 @@ public final class ModSounds {
     public static final DeferredHolder<SoundEvent, SoundEvent> CRAFT_FAIL = sound("craftfail");
 
     public static final DeferredHolder<SoundEvent, SoundEvent> CAMERA_TICKS = sound("cameraticks");
+    public static final DeferredHolder<SoundEvent, SoundEvent> GOLEM_UPGRADE = sound("upgrade");
+    public static final DeferredHolder<SoundEvent, SoundEvent> GOLEM_IRON_SHOOT = sound("golemironshoot");
     public static final DeferredHolder<SoundEvent, SoundEvent> SQUEEK = sound("squeek");
     public static final DeferredHolder<SoundEvent, SoundEvent> CREAK = sound("creak");
 

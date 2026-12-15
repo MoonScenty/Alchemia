@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "powered=false": {
+      "model": "alchemia:block/golem_fetter"
+    },
+    "powered=true": {
+      "model": "alchemia:block/golem_fetter_active"
+    }
+  }
+}

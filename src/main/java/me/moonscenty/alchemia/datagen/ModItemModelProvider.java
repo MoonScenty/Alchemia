@@ -20,6 +20,7 @@ public class ModItemModelProvider extends ItemModelProvider {
     @Override
     protected void registerModels() {
         wands();
+        golemancy();
         held("crucible", modLoc("block/crucible_inventory"));
         ModelFile fullJar = held("jar_filled", modLoc("block/jar/jar_4"));
         held("jar", modLoc("block/jar/jar"))
@@ -404,5 +405,28 @@ public class ModItemModelProvider extends ItemModelProvider {
                     .allFaces((side, face) -> face.texture("#" + texture)).end();
             return this;
         }
+    }
+
+    private void golemancy() {
+        for (var placer : ModItems.GOLEM_PLACERS.values()) {
+            String name = placer.getId().getPath();
+            ResourceLocation body = modLoc("item/" + name);
+            ModelFile advanced = withExistingParent(name + "_advanced", mcLoc("item/generated"))
+                    .texture("layer0", body).texture("layer1", modLoc("item/golem_over_adv"));
+            ModelFile cored = withExistingParent(name + "_cored", mcLoc("item/generated"))
+                    .texture("layer0", body).texture("layer1", modLoc("item/golem_over_core"));
+            ModelFile both = withExistingParent(name + "_advanced_cored", mcLoc("item/generated"))
+                    .texture("layer0", body).texture("layer1", modLoc("item/golem_over_adv"))
+                    .texture("layer2", modLoc("item/golem_over_core"));
+            basicItem(placer.get())
+                    .override().predicate(modLoc("golem_parts"), 0.33F).model(advanced).end()
+                    .override().predicate(modLoc("golem_parts"), 0.66F).model(cored).end()
+                    .override().predicate(modLoc("golem_parts"), 1.0F).model(both).end();
+        }
+        basicItem(ModItems.GOLEM_CORE_BLANK.get());
+        ModItems.GOLEM_CORES.forEach(core -> basicItem(core.get()));
+        ModItems.GOLEM_UPGRADES.forEach(upgrade -> basicItem(upgrade.get()));
+        ModItems.GOLEM_ACCESSORIES.forEach(accessory -> basicItem(accessory.get()));
+        basicItem(ModItems.GOLEMANCERS_BELL.get());
     }
 }

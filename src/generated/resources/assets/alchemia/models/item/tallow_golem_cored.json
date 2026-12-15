@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "alchemia:item/tallow_golem",
+    "layer1": "alchemia:item/golem_over_core"
+  }
+}

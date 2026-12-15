@@ -134,6 +134,13 @@ public class AlchemiaClientSetup {
             ItemProperties.register(item, Alchemia.id("linked"), (stack, level, holder, seed) ->
                     stack.has(ModDataComponents.MIRROR_LINK.get()) ? 1 : 0);
         }
+        for (var placer : ModItems.GOLEM_PLACERS.values()) {
+            ItemProperties.register(placer.get(), Alchemia.id("golem_parts"), (stack, level, holder, seed) -> {
+                var build = me.moonscenty.alchemia.item.golem.GolemPlacerItem.build(stack);
+                return ((build.advanced() ? 1 : 0)
+                        + (build.core() != me.moonscenty.alchemia.golem.GolemParts.NO_CORE ? 2 : 0)) / 3.0F;
+            });
+        }
         ItemProperties.register(ModItems.RESEARCH_NOTES.get(), Alchemia.id("complete"), (stack, level, holder, seed) -> {
             var note = me.moonscenty.alchemia.item.ResearchNoteItem.noteOn(stack);
             return note != null && note.complete() ? 1 : 0;
@@ -251,6 +258,7 @@ public class AlchemiaClientSetup {
         event.register(ModMenus.FOCAL_MANIPULATOR.get(), FocalManipulatorScreen::new);
         event.register(ModMenus.SPA.get(), SpaScreen::new);
         event.register(ModMenus.PECH.get(), PechScreen::new);
+        event.register(ModMenus.GOLEM.get(), GolemScreen::new);
     }
 
     @SubscribeEvent
@@ -417,6 +425,7 @@ public class AlchemiaClientSetup {
                 net.minecraft.client.renderer.entity.ThrownItemRenderer::new);
         event.registerEntityRenderer(ModEntities.ELDRITCH_WARDEN.get(), EldritchWardenRenderer::new);
         event.registerEntityRenderer(ModEntities.ELDRITCH_GOLEM.get(), EldritchGolemRenderer::new);
+        event.registerEntityRenderer(ModEntities.GOLEM.get(), GolemRenderer::new);
         event.registerEntityRenderer(ModEntities.CULTIST_LEADER.get(), CultistLeaderRenderer::new);
         event.registerEntityRenderer(ModEntities.CULTIST_PORTAL.get(), CultistPortalRenderer::new);
         event.registerEntityRenderer(ModEntities.TAINTACLE_GIANT.get(), context -> new TaintacleRenderer<>(context,

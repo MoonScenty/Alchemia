@@ -427,5 +427,17 @@
     "sounds": [
       "alchemia:legacy/whispers"
     ]
+  },
+  "upgrade": {
+    "subtitle": "subtitles.alchemia.golem.upgrade",
+    "sounds": [
+      "alchemia:legacy/upgrade"
+    ]
+  },
+  "golemironshoot": {
+    "subtitle": "subtitles.alchemia.golem.shoot",
+    "sounds": [
+      "alchemia:legacy/golemironshoot"
+    ]
   }
 }
