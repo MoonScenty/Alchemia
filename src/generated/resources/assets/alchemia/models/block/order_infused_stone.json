@@ -5,15 +5,33 @@
       "faces": {
         "down": {
           "cullface": "down",
-          "texture": "#stone"
+          "texture": "#stone",
+          "uv": [
+            0,
+            16,
+            16,
+            0
+          ]
         },
         "east": {
           "cullface": "east",
-          "texture": "#stone"
+          "texture": "#stone",
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ]
         },
         "north": {
           "cullface": "north",
-          "texture": "#stone"
+          "texture": "#stone",
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ]
         },
         "south": {
           "cullface": "south",
@@ -44,30 +62,52 @@
         "down": {
           "cullface": "down",
           "neoforge_data": {
+            "ambient_occlusion": false,
             "block_light": 10
           },
           "texture": "#ore",
-          "tintindex": 0
+          "tintindex": 0,
+          "uv": [
+            0,
+            16,
+            16,
+            0
+          ]
         },
         "east": {
           "cullface": "east",
           "neoforge_data": {
+            "ambient_occlusion": false,
             "block_light": 10
           },
           "texture": "#ore",
-          "tintindex": 0
+          "tintindex": 0,
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ]
         },
         "north": {
           "cullface": "north",
           "neoforge_data": {
+            "ambient_occlusion": false,
             "block_light": 10
           },
           "texture": "#ore",
-          "tintindex": 0
+          "tintindex": 0,
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ]
         },
         "south": {
           "cullface": "south",
           "neoforge_data": {
+            "ambient_occlusion": false,
             "block_light": 10
           },
           "texture": "#ore",
@@ -76,6 +116,7 @@
         "up": {
           "cullface": "up",
           "neoforge_data": {
+            "ambient_occlusion": false,
             "block_light": 10
           },
           "texture": "#ore",
@@ -84,6 +125,7 @@
         "west": {
           "cullface": "west",
           "neoforge_data": {
+            "ambient_occlusion": false,
             "block_light": 10
           },
           "texture": "#ore",
@@ -95,6 +137,7 @@
         0,
         0
       ],
+      "shade": false,
       "to": [
         16,
         16,

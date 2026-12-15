@@ -1,5 +1,5 @@
 {
-  "parent": "minecraft:block/cube",
+  "parent": "alchemia:block/tc4/cube",
   "textures": {
     "down": "alchemia:block/obsidian_tile",
     "east": "alchemia:block/obsidian_totem_3",

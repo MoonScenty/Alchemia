@@ -1,5 +1,5 @@
 {
-  "parent": "minecraft:block/leaves",
+  "parent": "alchemia:block/tc4/leaves",
   "textures": {
     "all": "alchemia:block/taint_soil"
   }

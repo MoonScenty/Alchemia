@@ -50,6 +50,10 @@ public class AlchemiaClientSetup {
     public static void wrapModels(ModelEvent.ModifyBakingResult event) {
         event.getModels().computeIfPresent(BlockModelShaper.stateToModelLocation(ModBlocks.WARDED.get().defaultBlockState()),
                 (location, ours) -> new WardedBlockModel(ours));
+        for (var inset : List.of(ModBlocks.GLYPHED_STONE, ModBlocks.GLOWING_CRUSTED_STONE)) {
+            event.getModels().computeIfPresent(BlockModelShaper.stateToModelLocation(inset.get().defaultBlockState()),
+                    (location, ours) -> new EldritchInsetModel(ours));
+        }
         ModBlocks.WARDED_GLASS.get().getStateDefinition().getPossibleStates().forEach(state -> event.getModels()
                 .computeIfPresent(BlockModelShaper.stateToModelLocation(state),
                         (location, ours) -> new WardedGlassModel(ours)));
@@ -179,17 +183,22 @@ public class AlchemiaClientSetup {
                 (location, ours) -> new PickedFaceModel(ours, picker, pictures)));
     }
 
+    // original Utils.colors, by dye number
+    private static final int[] CANDLE = {0xF0F0F0, 0xEB8844, 0xC354CD, 0x6689D3, 0xDECF2A, 0x41CD34, 0xD88198,
+            0x434343, 0xA0A0A0, 0x287697, 0x7B2FBE, 0x253192, 0x51301A, 0x3B511A, 0xB3312C, 0x1E1B1B};
+
     @SubscribeEvent
     public static void registerItemColours(RegisterColorHandlersEvent.Item event) {
         ModBlocks.TALLOW_CANDLES.forEach((dye, candle) -> event.register((stack, tint) ->
-                tint == 0 ? FastColor.ARGB32.opaque(dye.getFireworkColor()) : -1, candle.get()));
+                tint == 0 ? FastColor.ARGB32.opaque(CANDLE[dye.getId()]) : -1, candle.get()));
         event.register((stack, tint) -> tint == 0 ? named(stack) : PLAIN, ModItems.PHIAL.get());
         event.register((stack, tint) -> tint != 1 || Minecraft.getInstance().level == null ? -1
                 : FastColor.ARGB32.opaque(me.moonscenty.alchemia.item.ResearchNoteItem.colour(
                         me.moonscenty.alchemia.item.ResearchNoteItem.noteOn(stack),
                         Minecraft.getInstance().level.registryAccess())), ModItems.RESEARCH_NOTES.get());
+        // original BlockLifterRenderer inventory: ore colours 4 and 5
         event.register((stack, tint) -> tint == 0 ? FastColor.ARGB32.opaque(0x00A000)
-                : tint == 1 ? FastColor.ARGB32.opaque(0xDD11FF) : -1, ModBlocks.LEVITATOR.get());
+                : tint == 1 ? FastColor.ARGB32.opaque(0xEECCFF) : -1, ModBlocks.LEVITATOR.get());
         ModItems.APPRENTICE_RINGS.values().forEach(ring -> event.register((stack, tint) ->
                 FastColor.ARGB32.opaque(ring.get().primal().value().color()), ring.get()));
         event.register((stack, tint) -> tint == 0 ? cycling(stack) : PLAIN, ModItems.CRYSTALLIZED_ESSENCE.get());
@@ -270,7 +279,7 @@ public class AlchemiaClientSetup {
                         me.moonscenty.alchemia.block.WardedBlock.held(level, pos), level, pos, tint),
                 ModBlocks.WARDED.get());
         ModBlocks.TALLOW_CANDLES.forEach((dye, candle) -> event.register((state, level, pos, tint) ->
-                tint == 0 ? dye.getFireworkColor() : 0xFFFFFF, candle.get()));
+                tint == 0 ? CANDLE[dye.getId()] : 0xFFFFFF, candle.get()));
         event.register((state, level, pos, tint) ->
                 level != null && pos != null && level.getBlockEntity(pos) instanceof FilterTubeBlockEntity filter
                         ? filter.only().map(aspect -> aspect.value().color()).orElse(0xFFFFFF)

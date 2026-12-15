@@ -1,16 +1,34 @@
 {
-  "ambientocclusion": false,
   "elements": [
     {
       "faces": {
         "down": {
-          "texture": "#top"
+          "cullface": "down",
+          "texture": "#top",
+          "uv": [
+            1,
+            15,
+            15,
+            1
+          ]
         },
         "east": {
-          "texture": "#side"
+          "texture": "#side",
+          "uv": [
+            1,
+            2,
+            15,
+            16
+          ]
         },
         "north": {
-          "texture": "#side"
+          "texture": "#side",
+          "uv": [
+            1,
+            2,
+            15,
+            16
+          ]
         },
         "south": {
           "texture": "#side"

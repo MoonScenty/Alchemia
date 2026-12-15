@@ -17,6 +17,11 @@ public class ModItemModelProvider extends ItemModelProvider {
     }
 
     @Override
+    public java.util.concurrent.CompletableFuture<?> run(net.minecraft.data.CachedOutput cache) {
+        return super.run(LegacyUv.wrap(cache, existingFileHelper));
+    }
+
+    @Override
     protected void registerModels() {
         wands();
         golemancy();
@@ -40,13 +45,22 @@ public class ModItemModelProvider extends ItemModelProvider {
         }
         withExistingParent("hand_mirror", mcLoc("item/handheld")).texture("layer0", modLoc("item/legacy/hand_mirror"));
         tubes();
-        withExistingParent("alchemical_furnace", modLoc("block/alchemical_furnace"));
+        // original BlockStoneDeviceRenderer 0: the top above and below, the unlit front round the sides
+        withExistingParent("alchemical_furnace", mcLoc("block/cube"))
+                .texture("particle", modLoc("block/alchemical_furnace_side"))
+                .texture("down", modLoc("block/alchemical_furnace_top")).texture("up", modLoc("block/alchemical_furnace_top"))
+                .texture("north", modLoc("block/alchemical_furnace_front")).texture("south", modLoc("block/alchemical_furnace_front"))
+                .texture("west", modLoc("block/alchemical_furnace_front")).texture("east", modLoc("block/alchemical_furnace_front"));
+        // original BlockLoot renderers are flat in the hand: the side-1 picture
+        withExistingParent("loot_urn", mcLoc("item/generated")).texture("layer0", modLoc("block/loot_urn_top"));
+        withExistingParent("loot_crate", mcLoc("item/generated")).texture("layer0", modLoc("block/loot_crate_top"));
         withExistingParent("mnemonic_matrix", modLoc("block/mnemonic_matrix"));
         heldAsBlock("alembic", "item/legacy/alembic");
         heldAsBlock("node_stabilizer", "item/legacy/node_stabilizer");
         heldAsBlock("advanced_node_stabilizer", "item/legacy/node_stabilizer");
         heldAsBlock("flux_scrubber", "item/legacy/flux_scrubber");
-        heldAsBlock("essentia_reservoir", "item/legacy/essentia_reservoir");
+        // original BlockEssentiaReservoirRenderer: the inner cube, then the cage drawn over it
+        withExistingParent("essentia_reservoir", modLoc("block/essentia_reservoir"));
         withExistingParent("taint_fibre", mcLoc("item/generated")).texture("layer0", modLoc("block/legacy/taint_fibres"));
         distillery();
         basicItem(ModItems.AMBER.get());
@@ -235,7 +249,7 @@ public class ModItemModelProvider extends ItemModelProvider {
                 .texture("layer0", modLoc("item/legacy/purifying_fluid_bucket"));
         withExistingParent("spa", modLoc("block/spa"));
         getBuilder("levitator").parent(new net.neoforged.neoforge.client.model.generators.ModelFile
-                .UncheckedModelFile(modLoc("block/levitator_on")));
+                .UncheckedModelFile(modLoc("block/levitator_inventory")));
         getBuilder("arcane_ear").parent(new net.neoforged.neoforge.client.model.generators.ModelFile
                 .UncheckedModelFile(modLoc("block/arcane_ear_on")));
         getBuilder("aura_node").parent(new net.neoforged.neoforge.client.model.generators.ModelFile

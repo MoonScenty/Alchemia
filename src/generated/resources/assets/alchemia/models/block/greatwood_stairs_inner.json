@@ -1,5 +1,5 @@
 {
-  "parent": "minecraft:block/inner_stairs",
+  "parent": "alchemia:block/tc4/inner_stairs",
   "textures": {
     "bottom": "alchemia:block/greatwood_planks",
     "side": "alchemia:block/greatwood_planks",

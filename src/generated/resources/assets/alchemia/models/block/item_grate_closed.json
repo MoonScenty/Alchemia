@@ -4,21 +4,44 @@
     {
       "faces": {
         "down": {
-          "texture": "#grate"
+          "texture": "#grate",
+          "uv": [
+            0,
+            16,
+            16,
+            0
+          ]
         },
         "east": {
-          "texture": "#grate"
+          "cullface": "east",
+          "texture": "#grate",
+          "uv": [
+            0,
+            0,
+            16,
+            3
+          ]
         },
         "north": {
-          "texture": "#grate"
+          "cullface": "north",
+          "texture": "#grate",
+          "uv": [
+            0,
+            0,
+            16,
+            3
+          ]
         },
         "south": {
+          "cullface": "south",
           "texture": "#grate"
         },
         "up": {
+          "cullface": "up",
           "texture": "#grate"
         },
         "west": {
+          "cullface": "west",
           "texture": "#grate"
         }
       },
@@ -36,16 +59,23 @@
     {
       "faces": {
         "east": {
-          "texture": "#grate"
+          "texture": "#bars",
+          "uv": [
+            0,
+            0,
+            16,
+            3
+          ]
         }
       },
       "from": [
-        3,
+        2.968,
         13,
         0
       ],
+      "shade": false,
       "to": [
-        3,
+        2.968,
         16,
         16
       ]
@@ -53,16 +83,17 @@
     {
       "faces": {
         "west": {
-          "texture": "#grate"
+          "texture": "#bars"
         }
       },
       "from": [
-        13,
+        13.032,
         13,
         0
       ],
+      "shade": false,
       "to": [
-        13,
+        13.032,
         16,
         16
       ]
@@ -70,50 +101,65 @@
     {
       "faces": {
         "south": {
-          "texture": "#grate"
+          "texture": "#bars"
         }
       },
       "from": [
         0,
         13,
-        3
+        2.968
       ],
+      "shade": false,
       "to": [
         16,
         16,
-        3
+        2.968
       ]
     },
     {
       "faces": {
         "north": {
-          "texture": "#grate"
+          "texture": "#bars",
+          "uv": [
+            0,
+            0,
+            16,
+            3
+          ]
         }
       },
       "from": [
         0,
         13,
-        13
+        13.032
       ],
+      "shade": false,
       "to": [
         16,
         16,
-        13
+        13.032
       ]
     },
     {
       "faces": {
         "east": {
-          "texture": "#grate"
+          "texture": "#bars",
+          "uv": [
+            0,
+            0,
+            16,
+            3
+          ]
         }
       },
       "from": [
-        9,
+        8.968,
         13,
         0
       ],
+      "shade": false,
       "to": [
-        9,
+        8.968,
         16,
         16
       ]
@@ -121,16 +167,17 @@
     {
       "faces": {
         "west": {
-          "texture": "#grate"
+          "texture": "#bars"
         }
       },
       "from": [
-        7,
+        7.032,
         13,
         0
       ],
+      "shade": false,
       "to": [
-        7,
+        7.032,
         16,
         16
       ]
@@ -138,47 +185,73 @@
     {
       "faces": {
         "south": {
-          "texture": "#grate"
+          "texture": "#bars"
         }
       },
       "from": [
         0,
         13,
-        9
+        8.968
       ],
+      "shade": false,
       "to": [
         16,
         16,
-        9
+        8.968
       ]
     },
     {
       "faces": {
         "north": {
-          "texture": "#grate"
+          "texture": "#bars",
+          "uv": [
+            0,
+            0,
+            16,
+            3
+          ]
         }
       },
       "from": [
         0,
         13,
-        7
+        7.032
       ],
+      "shade": false,
       "to": [
         16,
         16,
-        7
+        7.032
       ]
     },
     {
       "faces": {
         "down": {
-          "texture": "#hatch"
+          "texture": "#hatch",
+          "uv": [
+            1,
+            15,
+            15,
+            1
+          ]
         },
         "east": {
-          "texture": "#hatch"
+          "texture": "#hatch",
+          "uv": [
+            1,
+            1,
+            15,
+            2
+          ]
         },
         "north": {
-          "texture": "#hatch"
+          "texture": "#hatch",
+          "uv": [
+            1,
+            1,
+            15,
+            2
+          ]
         },
         "south": {
           "texture": "#hatch"
@@ -204,6 +277,7 @@
   ],
   "render_type": "minecraft:cutout",
   "textures": {
+    "bars": "alchemia:block/advanced_alchemical_furnace",
     "grate": "alchemia:block/item_grate",
     "hatch": "alchemia:block/item_grate_hatch",
     "particle": "alchemia:block/item_grate"

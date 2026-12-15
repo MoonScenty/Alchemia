@@ -1,5 +1,5 @@
 {
-  "parent": "minecraft:block/cube",
+  "parent": "alchemia:block/tc4/cube",
   "render_type": "minecraft:cutout",
   "textures": {
     "down": "alchemia:block/legacy/crucible2",

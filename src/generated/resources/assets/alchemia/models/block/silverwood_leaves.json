@@ -1,5 +1,5 @@
 {
-  "parent": "minecraft:block/leaves",
+  "parent": "alchemia:block/tc4/leaves",
   "render_type": "minecraft:cutout_mipped",
   "textures": {
     "all": "alchemia:block/silverwood_leaves"

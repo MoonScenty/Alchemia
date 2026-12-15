@@ -183,13 +183,14 @@ public class LegacyTubeModel extends BakedModelWrapper<BakedModel> {
                 float cx = clamp(c[0]);
                 float cy = clamp(c[1]);
                 float cz = clamp(c[2]);
+                // original RenderBlocks: bottom v runs with z, north and east take the box's own strip
                 float[] uv = switch (face) {
-                    case DOWN -> new float[] {cx, 1.0F - cz};
+                    case DOWN -> new float[] {cx, cz};
                     case UP -> new float[] {cx, cz};
-                    case NORTH -> new float[] {1.0F - cx, 1.0F - cy};
+                    case NORTH -> new float[] {clamp(x1) + clamp(x2) - cx, 1.0F - cy};
                     case SOUTH -> new float[] {cx, 1.0F - cy};
                     case WEST -> new float[] {cz, 1.0F - cy};
-                    case EAST -> new float[] {1.0F - cz, 1.0F - cy};
+                    case EAST -> new float[] {clamp(z1) + clamp(z2) - cz, 1.0F - cy};
                 };
                 placed[i] = new float[] {c[0], c[1], c[2], uv[0], uv[1]};
             }

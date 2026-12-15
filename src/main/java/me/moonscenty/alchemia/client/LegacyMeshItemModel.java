@@ -59,7 +59,16 @@ public class LegacyMeshItemModel extends BakedModelWrapper<BakedModel> {
         if (!legacy()) {
             return super.getQuads(state, side, random);
         }
-        return side == null ? quads.get() : List.of();
+        List<BakedQuad> own = super.getQuads(state, side, random);
+        if (side != null) {
+            return own;
+        }
+        if (own.isEmpty()) {
+            return quads.get();
+        }
+        List<BakedQuad> both = new ArrayList<>(own);
+        both.addAll(quads.get());
+        return both;
     }
 
     @Override

@@ -3,14 +3,32 @@
     {
       "faces": {
         "down": {
-          "texture": "#all"
+          "texture": "#all",
+          "uv": [
+            6,
+            3,
+            10,
+            0
+          ]
         },
         "east": {
-          "texture": "#all"
+          "texture": "#all",
+          "uv": [
+            0,
+            6,
+            3,
+            10
+          ]
         },
         "north": {
           "cullface": "north",
-          "texture": "#all"
+          "texture": "#all",
+          "uv": [
+            6,
+            6,
+            10,
+            10
+          ]
         },
         "south": {
           "texture": "#all"

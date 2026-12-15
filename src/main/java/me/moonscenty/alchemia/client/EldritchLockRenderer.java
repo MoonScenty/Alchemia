@@ -123,7 +123,9 @@ public class EldritchLockRenderer implements BlockEntityRenderer<EldritchLockBlo
             int light = LevelRenderer.getLightColor(lock.getLevel(), out);
             int shade = (int) (lock.getLevel().getShade(side, true) * 255.0F);
             float[][] corners = FACES[side.get3DDataValue()];
-            float[][] uv = {{0, 0}, {1, 0}, {1, 1}, {0, 1}};
+            // original RenderBlocks: the bottom's v runs with z
+            float[][] uv = side == Direction.DOWN ? new float[][] {{0, 1}, {1, 1}, {1, 0}, {0, 0}}
+                    : new float[][] {{0, 0}, {1, 0}, {1, 1}, {0, 1}};
             for (int i = 0; i < 4; i++) {
                 buffer.addVertex(last, corners[i][0], corners[i][1], corners[i][2])
                         .setColor(shade, shade, shade, 255)

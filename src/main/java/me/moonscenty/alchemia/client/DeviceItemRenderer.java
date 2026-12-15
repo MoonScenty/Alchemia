@@ -37,7 +37,13 @@ public class DeviceItemRenderer extends BlockEntityWithoutLevelRenderer {
             CrystalRenderer.drawCluster(pose, buffers, crystal.getType(), Direction.UP, 0, (int) clientTicks());
             pose.popPose();
         } else if (stack.is(ModBlocks.WOODEN_TABLE.get().asItem())) {
+            // original BlockTableRenderer turns every table a quarter in the hand
+            pose.pushPose();
+            pose.translate(0.5F, 0.5F, 0.5F);
+            pose.mulPose(com.mojang.math.Axis.YP.rotationDegrees(90.0F));
+            pose.translate(-0.5F, -0.5F, -0.5F);
             TableRenderer.draw(pose, buffers, false, light, overlay);
+            pose.popPose();
         } else if (stack.is(ModItems.BANNER.get()) || stack.is(ModItems.CRIMSON_BANNER.get())) {
             BannerRenderer.drawItem(stack, pose, buffers, light, overlay);
         } else if (stack.is(ModBlocks.ARCANE_WORKBENCH.get().asItem())) {
@@ -51,7 +57,12 @@ public class DeviceItemRenderer extends BlockEntityWithoutLevelRenderer {
         } else if (stack.is(ModBlocks.FOCAL_MANIPULATOR.get().asItem())) {
             DeconstructionTableRenderer.drawTable(pose, buffers, FocalManipulatorRenderer.TEXTURE, light, overlay);
         } else if (stack.is(ModBlocks.DECONSTRUCTION_TABLE.get().asItem())) {
+            pose.pushPose();
+            pose.translate(0.5F, 0.5F, 0.5F);
+            pose.mulPose(com.mojang.math.Axis.YP.rotationDegrees(90.0F));
+            pose.translate(-0.5F, -0.5F, -0.5F);
             DeconstructionTableRenderer.drawTable(pose, buffers, light, overlay);
+            pose.popPose();
         } else if (stack.is(ModBlocks.CENTRIFUGE.get().asItem())) {
             CentrifugeRenderer.draw(pose, buffers.getBuffer(RenderType.entityCutoutNoCull(CentrifugeRenderer.TEXTURE)),
                     0.0F, light, overlay);

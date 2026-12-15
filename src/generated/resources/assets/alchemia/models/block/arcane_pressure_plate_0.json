@@ -1,5 +1,5 @@
 {
-  "parent": "minecraft:block/pressure_plate_up",
+  "parent": "alchemia:block/tc4/pressure_plate_up",
   "textures": {
     "texture": "alchemia:block/arcane_pressure_plate_0"
   }

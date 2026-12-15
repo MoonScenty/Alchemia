@@ -1,6 +1,3 @@
 {
-  "parent": "minecraft:block/block",
-  "textures": {
-    "particle": "alchemia:item/legacy/essentia_reservoir"
-  }
+  "parent": "alchemia:block/essentia_reservoir"
 }

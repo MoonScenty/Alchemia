@@ -5,15 +5,33 @@
       "faces": {
         "down": {
           "cullface": "down",
-          "texture": "#goo"
+          "texture": "#goo",
+          "uv": [
+            0,
+            16,
+            16,
+            0
+          ]
         },
         "east": {
           "cullface": "east",
-          "texture": "#goo"
+          "texture": "#goo",
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ]
         },
         "north": {
           "cullface": "north",
-          "texture": "#goo"
+          "texture": "#goo",
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ]
         },
         "south": {
           "cullface": "south",

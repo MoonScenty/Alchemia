@@ -77,20 +77,19 @@ public class PickedFaceModel extends BakedModelWrapper<BakedModel> {
             Direction face = quad.getDirection();
             TextureAtlasSprite to = Minecraft.getInstance().getTextureAtlas(InventoryMenu.BLOCK_ATLAS)
                     .apply(Alchemia.id(pictures[picker.pick(at, face)]));
-            picked.add(retexture(quad, to, face == Direction.DOWN));
+            picked.add(retexture(quad, to));
         }
         return picked;
     }
 
-    // the original laid the bottom face with v along +z, ours runs it the other way
-    private static BakedQuad retexture(BakedQuad quad, TextureAtlasSprite to, boolean flipV) {
+    private static BakedQuad retexture(BakedQuad quad, TextureAtlasSprite to) {
         TextureAtlasSprite from = quad.getSprite();
         int[] vertices = quad.getVertices().clone();
         for (int at = 0; at + VERTEX_INTS <= vertices.length; at += VERTEX_INTS) {
             float u = from.getUOffset(Float.intBitsToFloat(vertices[at + UV]));
             float v = from.getVOffset(Float.intBitsToFloat(vertices[at + UV + 1]));
             vertices[at + UV] = Float.floatToRawIntBits(to.getU(u));
-            vertices[at + UV + 1] = Float.floatToRawIntBits(to.getV(flipV ? 1.0F - v : v));
+            vertices[at + UV + 1] = Float.floatToRawIntBits(to.getV(v));
         }
         return new BakedQuad(vertices, quad.getTintIndex(), quad.getDirection(), to, quad.isShade(),
                 quad.hasAmbientOcclusion());

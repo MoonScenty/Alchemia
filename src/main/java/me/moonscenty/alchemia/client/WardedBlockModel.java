@@ -19,13 +19,29 @@ import net.neoforged.neoforge.client.model.data.ModelData;
 
 // original BlockWardedRenderer: draws whatever block the ward wears
 public class WardedBlockModel extends BakedModelWrapper<BakedModel> {
+    private static final net.neoforged.neoforge.client.model.data.ModelProperty<ModelData> INNER =
+            new net.neoforged.neoforge.client.model.data.ModelProperty<>();
+
     public WardedBlockModel(BakedModel ours) {
         super(ours);
     }
 
-    @Nullable
+    // original BlockWarded.getBlock: stone when nothing is held
     private static BlockState held(ModelData data) {
-        return data.get(WardedBlockEntity.HELD);
+        BlockState held = data.get(WardedBlockEntity.HELD);
+        return held == null ? net.minecraft.world.level.block.Blocks.STONE.defaultBlockState() : held;
+    }
+
+    private static ModelData inner(ModelData data) {
+        ModelData inner = data.get(INNER);
+        return inner == null ? ModelData.EMPTY : inner;
+    }
+
+    @Override
+    public ModelData getModelData(net.minecraft.world.level.BlockAndTintGetter level, net.minecraft.core.BlockPos pos,
+            BlockState state, ModelData data) {
+        BlockState held = held(data);
+        return data.derive().with(INNER, modelOf(held).getModelData(level, pos, held, ModelData.EMPTY)).build();
     }
 
     private static BakedModel modelOf(BlockState held) {
@@ -36,27 +52,24 @@ public class WardedBlockModel extends BakedModelWrapper<BakedModel> {
     public List<BakedQuad> getQuads(@Nullable BlockState state, @Nullable Direction side, RandomSource random,
             ModelData data, @Nullable RenderType type) {
         BlockState held = held(data);
-        return held == null ? super.getQuads(state, side, random, data, type)
-                : modelOf(held).getQuads(held, side, random, ModelData.EMPTY, type);
+        return modelOf(held).getQuads(held, side, random, inner(data), type);
     }
 
     @Override
     public ChunkRenderTypeSet getRenderTypes(BlockState state, RandomSource random, ModelData data) {
         BlockState held = held(data);
-        return held == null ? super.getRenderTypes(state, random, data)
-                : modelOf(held).getRenderTypes(held, random, ModelData.EMPTY);
+        return modelOf(held).getRenderTypes(held, random, inner(data));
     }
 
     @Override
     public net.neoforged.neoforge.common.util.TriState useAmbientOcclusion(BlockState state, ModelData data, RenderType type) {
         BlockState held = held(data);
-        return held == null ? super.useAmbientOcclusion(state, data, type)
-                : modelOf(held).useAmbientOcclusion(held, ModelData.EMPTY, type);
+        return modelOf(held).useAmbientOcclusion(held, inner(data), type);
     }
 
     @Override
     public TextureAtlasSprite getParticleIcon(ModelData data) {
         BlockState held = held(data);
-        return held == null ? super.getParticleIcon(data) : modelOf(held).getParticleIcon(ModelData.EMPTY);
+        return modelOf(held).getParticleIcon(inner(data));
     }
 }

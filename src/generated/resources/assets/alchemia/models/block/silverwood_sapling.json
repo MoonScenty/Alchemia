@@ -1,5 +1,5 @@
 {
-  "parent": "minecraft:block/cross",
+  "parent": "alchemia:block/tc4/cross",
   "render_type": "minecraft:cutout",
   "textures": {
     "cross": "alchemia:block/silverwood_sapling"

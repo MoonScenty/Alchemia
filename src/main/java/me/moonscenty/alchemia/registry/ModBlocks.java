@@ -566,7 +566,7 @@ public class ModBlocks {
     // original BlockEldritch 5: hardness 2, resistance 30, light 12
     public static final DeferredBlock<Block> GLYPHED_STONE = register("glyphed_stone",
             () -> new DropExperienceBlock(UniformInt.of(1, 4), stone(MapColor.COLOR_GRAY).strength(2.0F, 30.0F)
-                    .lightLevel(state -> 12).isValidSpawn(ModBlocks::never)));
+                    .lightLevel(state -> 12).noOcclusion().isValidSpawn(ModBlocks::never)));
     // original BlockEldritch 7: unbreakable, unmoved by any blast, light 12
     public static final DeferredBlock<Block> ANCIENT_DOORWAY = register("ancient_doorway",
             () -> new Block(stone(MapColor.COLOR_GRAY).strength(-1.0F, 3600000.0F).noLootTable()
@@ -575,7 +575,7 @@ public class ModBlocks {
     public static final DeferredBlock<Block> CRUSTED_STONE = register("crusted_stone",
             () -> new Block(stone(MapColor.COLOR_PURPLE).lightLevel(state -> 4)));
     public static final DeferredBlock<Block> GLOWING_CRUSTED_STONE = register("glowing_crusted_stone",
-            () -> new Block(stone(MapColor.COLOR_PURPLE).strength(2.0F, 30.0F).lightLevel(state -> 12)));
+            () -> new Block(stone(MapColor.COLOR_PURPLE).strength(2.0F, 30.0F).lightLevel(state -> 12).noOcclusion()));
     public static final DeferredBlock<me.moonscenty.alchemia.block.LootBlock> LOOT_URN = register("loot_urn",
             () -> new me.moonscenty.alchemia.block.LootBlock(BlockBehaviour.Properties.of().mapColor(MapColor.TERRACOTTA_ORANGE)
                     .strength(0.15F, 0.0F).noOcclusion().sound(new net.neoforged.neoforge.common.util.DeferredSoundType(

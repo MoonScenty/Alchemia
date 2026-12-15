@@ -21,8 +21,16 @@ import net.neoforged.neoforge.common.data.ExistingFileHelper;
 import net.neoforged.neoforge.registries.DeferredBlock;
 
 public class ModBlockStateProvider extends BlockStateProvider {
+    private final ExistingFileHelper files;
+
     public ModBlockStateProvider(PackOutput output, ExistingFileHelper existingFileHelper) {
         super(output, Alchemia.MODID, existingFileHelper);
+        files = existingFileHelper;
+    }
+
+    @Override
+    public java.util.concurrent.CompletableFuture<?> run(net.minecraft.data.CachedOutput cache) {
+        return super.run(LegacyUv.wrap(cache, files));
     }
 
     @Override
@@ -72,9 +80,12 @@ public class ModBlockStateProvider extends BlockStateProvider {
         golemFetter();
         simpleBlockWithItem(ModBlocks.TALLOW_BLOCK.get(), models().cubeColumn("tallow_block",
                 modLoc("block/tallow_block"), modLoc("block/tallow_block_top")));
-        simpleBlockWithItem(ModBlocks.AMBER_BLOCK.get(), models().cubeBottomTop("amber_block",
+        simpleBlock(ModBlocks.AMBER_BLOCK.get(), models().cubeBottomTop("amber_block",
                 modLoc("block/amber_block"), modLoc("block/amber_block_top"), modLoc("block/amber_block_top"))
                 .renderType("translucent"));
+        // original BlockCosmeticOpaque: the item asks for side 1 on every face
+        simpleBlockItem(ModBlocks.AMBER_BLOCK.get(), models().cubeAll("amber_block_inventory",
+                modLoc("block/amber_block_top")).renderType("translucent"));
         translucentBlock(ModBlocks.AMBER_BRICKS);
     }
 
@@ -218,16 +229,17 @@ public class ModBlockStateProvider extends BlockStateProvider {
                 .texture("side", modLoc("block/legacy/crucible3")).texture("inside", modLoc("block/legacy/crucible5"))
                 .texture("floor", modLoc("block/legacy/crucible6"));
         legacyBox(model, 0, 0, 0, 16, 16, 16, "#bottom", "#top", "#side", -1);
+        // drawn straight with renderFace*, so no side shading
         float wall = 1.968F;
-        model.element().from(wall, 0, 0).to(wall, 16, 16).face(Direction.EAST).texture("#inside").uvs(0, 0, 16, 16)
+        model.element().from(wall, 0, 0).to(wall, 16, 16).shade(false).face(Direction.EAST).texture("#inside").uvs(0, 0, 16, 16)
                 .end().end();
-        model.element().from(16 - wall, 0, 0).to(16 - wall, 16, 16).face(Direction.WEST).texture("#inside")
+        model.element().from(16 - wall, 0, 0).to(16 - wall, 16, 16).shade(false).face(Direction.WEST).texture("#inside")
                 .uvs(0, 0, 16, 16).end().end();
-        model.element().from(0, 0, wall).to(16, 16, wall).face(Direction.SOUTH).texture("#inside")
+        model.element().from(0, 0, wall).to(16, 16, wall).shade(false).face(Direction.SOUTH).texture("#inside")
                 .uvs(0, 0, 16, 16).end().end();
-        model.element().from(0, 0, 16 - wall).to(16, 16, 16 - wall).face(Direction.NORTH).texture("#inside")
+        model.element().from(0, 0, 16 - wall).to(16, 16, 16 - wall).shade(false).face(Direction.NORTH).texture("#inside")
                 .uvs(0, 0, 16, 16).end().end();
-        model.element().from(0, 4, 0).to(16, 4, 16).face(Direction.UP).texture("#floor").uvs(0, 0, 16, 16).end()
+        model.element().from(0, 4, 0).to(16, 4, 16).shade(false).face(Direction.UP).texture("#floor").uvs(0, 0, 16, 16).end()
                 .face(Direction.DOWN).texture("#floor").uvs(0, 0, 16, 16).end().end();
         simpleBlock(ModBlocks.CRUCIBLE.get(), model);
         // the inventory block has crucible4 on top and no inside
@@ -328,17 +340,26 @@ public class ModBlockStateProvider extends BlockStateProvider {
             var model = models().getBuilder("item_grate" + (shut == 1 ? "_closed" : ""))
                     .parent(models().getExistingFile(mcLoc("block/block"))).renderType("cutout")
                     .texture("particle", modLoc("block/item_grate")).texture("grate", modLoc("block/item_grate"))
-                    .texture("hatch", modLoc("block/item_grate_hatch"));
-            model.element().from(0, 13, 0).to(16, 16, 16).allFaces((side, face) -> face.texture("#grate")).end();
+                    .texture("hatch", modLoc("block/item_grate_hatch"))
+                    .texture("bars", modLoc("block/advanced_alchemical_furnace"));
+            model.element().from(0, 13, 0).to(16, 16, 16).allFaces((side, face) -> {
+                face.texture("#grate");
+                if (side != Direction.DOWN) {
+                    face.cullface(side);
+                }
+            }).end();
+            // original: bars of the block's side-0 icon (metalbase), set 1.002 in from each edge
             for (float at : new float[] {3, 9}) {
-                model.element().from(at, 13, 0).to(at, 16, 16)
-                        .face(Direction.EAST).texture("#grate").end().end();
-                model.element().from(16 - at, 13, 0).to(16 - at, 16, 16)
-                        .face(Direction.WEST).texture("#grate").end().end();
-                model.element().from(0, 13, at).to(16, 16, at)
-                        .face(Direction.SOUTH).texture("#grate").end().end();
-                model.element().from(0, 13, 16 - at).to(16, 16, 16 - at)
-                        .face(Direction.NORTH).texture("#grate").end().end();
+                float near = at - 0.032F;
+                float far = 16 - at + 0.032F;
+                model.element().from(near, 13, 0).to(near, 16, 16).shade(false)
+                        .face(Direction.EAST).texture("#bars").end().end();
+                model.element().from(far, 13, 0).to(far, 16, 16).shade(false)
+                        .face(Direction.WEST).texture("#bars").end().end();
+                model.element().from(0, 13, near).to(16, 16, near).shade(false)
+                        .face(Direction.SOUTH).texture("#bars").end().end();
+                model.element().from(0, 13, far).to(16, 16, far).shade(false)
+                        .face(Direction.NORTH).texture("#bars").end().end();
             }
             if (shut == 1) {
                 model.element().from(1, 14, 1).to(15, 15, 15).allFaces((side, face) -> face.texture("#hatch")).end();
@@ -347,7 +368,15 @@ public class ModBlockStateProvider extends BlockStateProvider {
         }
         getVariantBuilder(ModBlocks.ITEM_GRATE.get()).forAllStates(state -> ConfiguredModel.builder()
                 .modelFile(grates[state.getValue(me.moonscenty.alchemia.block.ItemGrateBlock.OPEN) ? 0 : 1]).build());
-        simpleBlockItem(ModBlocks.ITEM_GRATE.get(), grates[1]);
+        // original inventory: the slab dropped 0.3, its hatch drawn over the same faces
+        var item = models().getBuilder("item_grate_inventory")
+                .parent(models().getExistingFile(mcLoc("block/block"))).renderType("cutout")
+                .texture("particle", modLoc("block/item_grate")).texture("grate", modLoc("block/item_grate"))
+                .texture("hatch", modLoc("block/item_grate_hatch"));
+        for (String picture : new String[] {"#grate", "#hatch"}) {
+            item.element().from(0, 8.2F, 0).to(16, 11.2F, 16).allFaces((side, face) -> face.texture(picture)).end();
+        }
+        simpleBlockItem(ModBlocks.ITEM_GRATE.get(), item);
     }
 
     private void drawnElsewhere(DeferredBlock<? extends Block> block, String particle) {
@@ -388,7 +417,7 @@ public class ModBlockStateProvider extends BlockStateProvider {
 
     private void smallDevices() {
         lamps();
-        drawnElsewhere(ModBlocks.HUNGRY_CHEST, "block/greatwood_planks");
+        drawnElsewhere(ModBlocks.HUNGRY_CHEST, "block/legacy/woodplain");
         drawnElsewhere(ModBlocks.LAMP_LIGHT, "block/legacy/lamp_top");
     }
 
@@ -413,7 +442,7 @@ public class ModBlockStateProvider extends BlockStateProvider {
 
     private void auraDevices() {
         // original BlockStoneDeviceRenderer meta 5
-        var pedestal = models().getBuilder("recharge_pedestal")
+        var pedestal = models().withExistingParent("recharge_pedestal", mcLoc("block/block"))
                 .texture("particle", modLoc("block/legacy/wandpedestal_side"))
                 .texture("bottom", modLoc("block/legacy/pedestal_top"))
                 .texture("top", modLoc("block/legacy/wandpedestal_top"))
@@ -446,6 +475,20 @@ public class ModBlockStateProvider extends BlockStateProvider {
     private void levitator() {
         var on = levitatorModel("levitator_on", true);
         var off = levitatorModel("levitator_off", false);
+        // original inventory: the block, then a green band near the top and a pale one below it
+        var item = models().withExistingParent("levitator_inventory", mcLoc("block/block"))
+                .texture("particle", modLoc("block/legacy/lifterside"))
+                .texture("top", modLoc("block/legacy/liftertop"))
+                .texture("side", modLoc("block/legacy/lifterside"))
+                .texture("bottom", modLoc("block/legacy/arcaneearbottom"))
+                .texture("glow", modLoc("block/legacy/animatedglow"))
+                .renderType("cutout");
+        item.element().from(0, 0, 0).to(16, 16, 16).allFaces((side, face) -> face
+                .texture(side == Direction.UP ? "#top" : side == Direction.DOWN ? "#bottom" : "#side")).end();
+        item.element().from(0.16F, 14.4F, 0.16F).to(15.84F, 15.84F, 15.84F)
+                .allFaces((side, face) -> face.texture("#glow").tintindex(0)).end();
+        item.element().from(0.16F, 1.6F, 0.16F).to(15.84F, 14.4F, 15.84F)
+                .allFaces((side, face) -> face.texture("#glow").tintindex(1)).end();
         getVariantBuilder(ModBlocks.LEVITATOR.get()).forAllStates(state -> net.neoforged.neoforge.client.model
                 .generators.ConfiguredModel.builder()
                 .modelFile(state.getValue(me.moonscenty.alchemia.block.LevitatorBlock.ENABLED) ? on : off).build());
@@ -521,7 +564,7 @@ public class ModBlockStateProvider extends BlockStateProvider {
                 .modelFile(models().getBuilder("flux_scrubber").texture("particle", modLoc("item/legacy/flux_scrubber")))
                 .build());
         // original's inner cube; the cage around it is drawn turned to its open face
-        var reservoir = models().getBuilder("essentia_reservoir").renderType("translucent")
+        var reservoir = models().withExistingParent("essentia_reservoir", mcLoc("block/block")).renderType("translucent")
                 .texture("particle", modLoc("block/essentia_reservoir"))
                 .texture("all", modLoc("block/essentia_reservoir"))
                 .element().from(2, 2, 2).to(14, 14, 14).allFaces((side, face) -> face.texture("#all")).end();
@@ -544,7 +587,14 @@ public class ModBlockStateProvider extends BlockStateProvider {
                 .modelFile(plates[state.getValue(me.moonscenty.alchemia.block.ArcanePressurePlateBlock.SETTING)]
                         [state.getValue(me.moonscenty.alchemia.block.ArcanePressurePlateBlock.PRESSED) ? 1 : 0])
                 .build());
-        simpleBlockItem(ModBlocks.ARCANE_PRESSURE_PLATE.get(), plates[0][0]);
+        // original BlockWoodenDeviceRenderer 2: the plate scaled 1.3 and lifted 0.6 in the hand
+        var plateItem = models().withExistingParent("arcane_pressure_plate_inventory", mcLoc("block/block"))
+                .texture("particle", modLoc("block/arcane_pressure_plate_0"))
+                .texture("plate", modLoc("block/arcane_pressure_plate_0"));
+        plateItem.element().from(-1.1F, 7.2F, -1.1F).to(17.1F, 9.8F, 17.1F).allFaces((side, face) -> face
+                .texture("#plate").uvs(1, side.getAxis() == Direction.Axis.Y ? side == Direction.DOWN ? 15 : 1 : 14,
+                        15, side.getAxis() == Direction.Axis.Y ? side == Direction.DOWN ? 1 : 15 : 16)).end();
+        simpleBlockItem(ModBlocks.ARCANE_PRESSURE_PLATE.get(), plateItem);
         simpleBlockWithItem(ModBlocks.WARDED_GLASS.get(), models().cubeAll("warded_glass", modLoc("block/warded_glass_1"))
                 .renderType("translucent"));
         // original BlockArcaneFurnaceRenderer: the heart is a lava cube; FurnaceModel draws the shell faces
@@ -638,20 +688,20 @@ public class ModBlockStateProvider extends BlockStateProvider {
         var states = getVariantBuilder(block);
         for (int rarity = 0; rarity <= 2; rarity++) {
             String side = "block/" + name + "_side_" + rarity;
-            var model = models().getBuilder(name + "_" + rarity).ao(false)
+            var model = models().getBuilder(name + "_" + rarity)
                     .texture("side", modLoc(side)).texture("top", modLoc("block/" + name + "_top"))
                     .texture("particle", modLoc(side));
             for (int[] box : boxes) {
                 model.element().from(box[0], box[1], box[2]).to(box[3], box[4], box[5])
-                        .allFaces((direction, face) -> face.texture(
-                                direction.getAxis() == net.minecraft.core.Direction.Axis.Y ? "#top" : "#side"))
-                        .end();
+                        .allFaces((direction, face) -> {
+                            face.texture(direction.getAxis() == Direction.Axis.Y ? "#top" : "#side");
+                            if (direction == Direction.DOWN && box[1] == 0 || direction == Direction.UP && box[4] == 16) {
+                                face.cullface(direction);
+                            }
+                        }).end();
             }
             states.partialState().with(me.moonscenty.alchemia.block.LootBlock.RARITY, rarity)
                     .modelForState().modelFile(model).addModel();
-            if (rarity == 0) {
-                simpleBlockItem(block, model);
-            }
         }
     }
 
@@ -666,37 +716,42 @@ public class ModBlockStateProvider extends BlockStateProvider {
     }
 
     private void outerStone() {
+        // original BlockEldritch: metas 0 to 3 break with the obsidian tile
         for (var drawn : java.util.List.of(ModBlocks.ELDRITCH_ALTAR, ModBlocks.ELDRITCH_CAP, ModBlocks.ELDRITCH_OBELISK,
-                ModBlocks.ELDRITCH_OBELISK_BODY, ModBlocks.ELDRITCH_PORTAL)) {
+                ModBlocks.ELDRITCH_OBELISK_BODY)) {
             simpleBlock(drawn.get(), models().getBuilder(drawn.getId().getPath())
-                    .texture("particle", modLoc("block/runed_stone")));
+                    .texture("particle", modLoc("block/obsidian_tile")));
         }
+        simpleBlock(ModBlocks.ELDRITCH_PORTAL.get(), models().getBuilder("eldritch_portal")
+                .texture("particle", modLoc("block/runed_stone")));
         simpleBlock(ModBlocks.BANNER.get(), models().getBuilder("banner")
                 .texture("particle", mcLoc("block/oak_planks")));
-        for (var unseen : java.util.List.of(ModBlocks.ELDRITCH_NOTHING, ModBlocks.IMPASSABLE, ModBlocks.ELDRITCH_LOCK)) {
+        for (var unseen : java.util.List.of(ModBlocks.ELDRITCH_NOTHING, ModBlocks.IMPASSABLE)) {
             getVariantBuilder(unseen.get()).partialState().setModels(new ConfiguredModel(models()
                     .getBuilder(unseen.getId().getPath()).texture("particle", modLoc("block/runed_stone"))));
         }
+        getVariantBuilder(ModBlocks.ELDRITCH_LOCK.get()).partialState().setModels(new ConfiguredModel(models()
+                .getBuilder("eldritch_lock").texture("particle", modLoc("block/eldritch_lock"))));
         simpleBlock(ModBlocks.CRAB_SPAWNER.get(), models().cubeAll("crab_spawner", modLoc("block/crusted_stone")));
         // faces are picked per block in PickedFaceModel
         simpleBlockWithItem(ModBlocks.ANCIENT_ROCK.get(), models().cubeAll("ancient_rock", modLoc("block/ancient_rock_1")));
         // original BlockCosmeticSolid meta 15: es_1 above and below, es_p round the sides
         simpleBlockWithItem(ModBlocks.ANCIENT_TILE.get(), models().cubeColumn("ancient_tile",
                 modLoc("block/ancient_tile"), modLoc("block/ancient_stone")));
-        simpleBlockWithItem(ModBlocks.GLYPHED_STONE);
+        insetStone(ModBlocks.GLYPHED_STONE);
         simpleBlockWithItem(ModBlocks.ANCIENT_DOORWAY);
         simpleBlockWithItem(ModBlocks.CRUSTED_STONE);
         simpleBlockWithItem(ModBlocks.ALCHEMICAL_CONSTRUCT);
         simpleBlockWithItem(ModBlocks.ADVANCED_ALCHEMICAL_CONSTRUCT);
         simpleBlockWithItem(ModBlocks.FLESH_BLOCK.get(), models().cubeAll("flesh_block", modLoc("block/legacy/flesh")));
         // original BlockCandleRenderer: a tinted body and a plain wick; CandleModel adds the drips
-        var candle = models().getBuilder("candle").renderType("cutout")
+        var candle = models().withExistingParent("candle", mcLoc("block/block")).renderType("cutout")
                 .texture("particle", modLoc("block/legacy/candle")).texture("body", modLoc("block/legacy/candle"))
                 .texture("wick", modLoc("block/legacy/candlestub"));
         legacyBox(candle, 6, 0, 6, 10, 8, 10, "#body", "#body", "#body", 0);
         legacyBox(candle, 7.6F, 8, 7.6F, 8.4F, 10, 8.4F, "#wick", "#wick", "#wick", -1);
         ModBlocks.TALLOW_CANDLES.forEach((dye, block) -> simpleBlock(block.get(), candle));
-        simpleBlockWithItem(ModBlocks.GLOWING_CRUSTED_STONE);
+        insetStone(ModBlocks.GLOWING_CRUSTED_STONE);
         lootBlock(ModBlocks.LOOT_URN.get(), "loot_urn",
                 new int[][] {{3, 0, 3, 13, 1, 13}, {2, 1, 2, 14, 13, 14}, {4, 13, 4, 12, 16, 12}});
         lootBlock(ModBlocks.LOOT_CRATE.get(), "loot_crate", new int[][] {{1, 0, 1, 15, 14, 15}});
@@ -729,6 +784,16 @@ public class ModBlockStateProvider extends BlockStateProvider {
         simpleBlock(wood.sapling().get(), models().cross(wood.sapling().getId().getPath(), blockTexture(wood.sapling().get())).renderType("cutout"));
     }
 
+    // original BlockEldritchRenderer 4 and 5: a 2..14 cube in the hand; EldritchInsetModel draws the world faces
+    private void insetStone(DeferredBlock<? extends Block> block) {
+        ResourceLocation picture = blockTexture(block.get());
+        simpleBlock(block.get(), models().cubeAll(block.getId().getPath(), picture));
+        var item = models().withExistingParent(block.getId().getPath() + "_inventory", mcLoc("block/block"))
+                .texture("particle", picture).texture("all", picture);
+        item.element().from(2, 2, 2).to(14, 14, 14).allFaces((side, face) -> face.texture("#all")).end();
+        simpleBlockItem(block.get(), item);
+    }
+
     // original BlockCustomOreRenderer: stone, then the tinted ore over it at no less than light 10
     private void infusedStone(DeferredBlock<? extends Block> block) {
         var model = models().withExistingParent(block.getId().getPath(), mcLoc("block/block"))
@@ -738,9 +803,19 @@ public class ModBlockStateProvider extends BlockStateProvider {
                 .renderType("cutout");
         model.element().from(0, 0, 0).to(16, 16, 16)
                 .allFaces((side, face) -> face.texture("#stone").cullface(side)).end();
-        model.element().from(0, 0, 0).to(16, 16, 16)
-                .allFaces((side, face) -> face.texture("#ore").cullface(side).tintindex(0).emissivity(10, 0)).end();
-        simpleBlockWithItem(block.get(), model);
+        model.element().from(0, 0, 0).to(16, 16, 16).shade(false)
+                .allFaces((side, face) -> face.texture("#ore").cullface(side).tintindex(0).emissivity(10, 0)
+                        .ao(false)).end();
+        simpleBlock(block.get(), model);
+        var item = models().withExistingParent(block.getId().getPath() + "_inventory", mcLoc("block/block"))
+                .texture("particle", modLoc("block/legacy/infused_stone"))
+                .texture("stone", modLoc("block/legacy/infused_stone"))
+                .texture("ore", modLoc("block/legacy/infused_ore"))
+                .renderType("cutout");
+        item.element().from(0, 0, 0).to(16, 16, 16).allFaces((side, face) -> face.texture("#stone")).end();
+        item.element().from(0.08F, 0.08F, 0.08F).to(15.92F, 15.92F, 15.92F)
+                .allFaces((side, face) -> face.texture("#ore").tintindex(0)).end();
+        simpleBlockItem(block.get(), item);
     }
 
     private void crystal(DeferredBlock<? extends Block> block) {

@@ -1,5 +1,5 @@
 {
-  "parent": "minecraft:block/cube_all",
+  "parent": "alchemia:block/tc4/cube_all",
   "render_type": "minecraft:translucent",
   "textures": {
     "all": "alchemia:block/warded_glass_1"

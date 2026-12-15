@@ -1,3 +1,6 @@
 {
-  "parent": "alchemia:block/loot_urn_0"
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "alchemia:block/loot_urn_top"
+  }
 }

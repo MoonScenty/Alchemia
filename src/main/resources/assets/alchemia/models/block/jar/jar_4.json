@@ -24,7 +24,13 @@
       "faces": {
         "down": {
           "texture": "#bottom",
-          "cullface": "down"
+          "cullface": "down",
+          "uv": [
+            3,
+            13,
+            13,
+            3
+          ]
         },
         "up": {
           "texture": "#top"
@@ -56,7 +62,13 @@
       ],
       "faces": {
         "down": {
-          "texture": "#bottom"
+          "texture": "#bottom",
+          "uv": [
+            5,
+            11,
+            11,
+            5
+          ]
         },
         "up": {
           "texture": "#top"

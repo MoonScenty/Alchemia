@@ -3,13 +3,31 @@
     {
       "faces": {
         "down": {
-          "texture": "#top"
+          "texture": "#top",
+          "uv": [
+            4,
+            12,
+            12,
+            4
+          ]
         },
         "east": {
-          "texture": "#side"
+          "texture": "#side",
+          "uv": [
+            4,
+            2,
+            12,
+            14
+          ]
         },
         "north": {
-          "texture": "#side"
+          "texture": "#side",
+          "uv": [
+            4,
+            2,
+            12,
+            14
+          ]
         },
         "south": {
           "texture": "#side"

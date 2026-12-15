@@ -1,15 +1,34 @@
 {
+  "parent": "minecraft:block/block",
   "elements": [
     {
       "faces": {
         "down": {
-          "texture": "#all"
+          "texture": "#all",
+          "uv": [
+            2,
+            14,
+            14,
+            2
+          ]
         },
         "east": {
-          "texture": "#all"
+          "texture": "#all",
+          "uv": [
+            2,
+            2,
+            14,
+            14
+          ]
         },
         "north": {
-          "texture": "#all"
+          "texture": "#all",
+          "uv": [
+            2,
+            2,
+            14,
+            14
+          ]
         },
         "south": {
           "texture": "#all"

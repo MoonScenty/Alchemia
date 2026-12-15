@@ -1,5 +1,5 @@
 {
-  "parent": "minecraft:block/cube",
+  "parent": "alchemia:block/tc4/cube",
   "textures": {
     "down": "alchemia:block/alchemical_furnace_side",
     "east": "alchemia:block/alchemical_furnace_front",

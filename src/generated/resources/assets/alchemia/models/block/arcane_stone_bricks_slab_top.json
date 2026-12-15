@@ -1,5 +1,5 @@
 {
-  "parent": "minecraft:block/slab_top",
+  "parent": "alchemia:block/tc4/slab_top",
   "textures": {
     "bottom": "alchemia:block/arcane_stone_bricks",
     "side": "alchemia:block/arcane_stone_bricks",

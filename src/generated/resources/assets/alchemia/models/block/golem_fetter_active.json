@@ -1,5 +1,5 @@
 {
-  "parent": "minecraft:block/cube_bottom_top",
+  "parent": "alchemia:block/tc4/cube_bottom_top",
   "textures": {
     "bottom": "alchemia:block/arcane_stone_bricks",
     "side": "alchemia:block/golem_fetter_side",

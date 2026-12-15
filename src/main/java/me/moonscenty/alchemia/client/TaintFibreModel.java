@@ -128,7 +128,9 @@ public class TaintFibreModel extends BakedModelWrapper<BakedModel> {
             case WEST -> new float[][] {{lo, 1, 1}, {lo, 0, 1}, {lo, 0, 0}, {lo, 1, 0}};
             case EAST -> new float[][] {{hi, 1, 0}, {hi, 0, 0}, {hi, 0, 1}, {hi, 1, 1}};
         };
-        float[][] uv = {{0, 0}, {0, 1}, {1, 1}, {1, 0}};
+        // original RenderBlocks: a bottom face's v runs with z
+        float[][] uv = held == Direction.UP ? new float[][] {{0, 1}, {0, 0}, {1, 0}, {1, 1}}
+                : new float[][] {{0, 0}, {0, 1}, {1, 1}, {1, 0}};
         quads.add(quad(corners, uv, held.getOpposite(), sprite, tint, light));
     }
 

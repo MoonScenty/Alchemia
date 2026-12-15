@@ -1602,8 +1602,18 @@ python tools/remap_tiny.py legacymappings/mappings tc4/decompiled/thaumcraft tc4
     - Brain in a Jar 아이템: 없는 모델을 가리키고 있었다. TC4처럼 뇌를 90° 돌려 그리고 단지를 씌운다.
     - Thaumometer 아이템 아이콘은 TC4 `blank`로 잇고, 쓰지 않던 `void_metal` 자리를 지웠다.
     - 모델이 가리키는 그림이 모두 있는지 보는 시험을 넣었다(`AssetTests`).
+  - [x] **TC4 블록 모양** (2026-12-15)
+    - 면 그림 방향: 1.7.10 `RenderBlocks`는 아랫면 v가 z를 따라가고, 북·동면은 상자 자기 띠를 쓴다. 데이터 생성 때 모든 모델(바닐라 부모는 `block/tc4/*`로 베껴서)에 TC4 uv를 넣는다(`LegacyUv`). 손으로 쓴 단지 모델, 관·화로·양초 녹은 자국, Eldritch Lock, Fibrous Taint 천장 면도 같은 규칙으로 맞췄다.
+    - Crucible 안쪽 벽·바닥은 그늘 없이 그린다. Item Grate 안 살은 `metalbase`로 TC4 자리(1.002 안쪽)에 그리고, 아이템은 판과 덮개를 0.3 내려 그린다.
+    - 아이템: Alchemical Furnace는 위아래 윗면·옆 앞면, Amber Block은 모두 윗면, Arcane Pressure Plate는 1.3배·0.6 위, Levitator는 띠 둘(초록·옅은 보라), Essentia Reservoir는 안 상자와 틀, 주입 돌은 겉 그림을 조금 안으로, Loot Urn·Crate는 납작한 윗면 그림, Wooden Table·Deconstruction Table은 90° 돌린다. Recharge Pedestal·양초는 블록처럼 쥔다.
+    - 양초 색은 TC4 `Utils.colors` 표(밝은 회색 `0xA0A0A0`)를 쓴다.
+    - Glyphed Stone·Glowing Crusted Stone: 이웃이 단단하지 않은 쪽은 2px 들어가고 그늘 없이 그린다. 아이템은 2..14 상자다. TC4처럼 불투명 블록이 아니다.
+    - 주입 돌 겉 그림은 그늘·AO 없이 그린다. Loot Urn·Crate는 AO를 켠다.
+    - 부술 때 가루: Eldritch Altar·Obelisk·Cap은 `obsidiantile`, Eldritch Lock은 `deco_2`, Hungry Chest는 `woodplain`.
+    - Warded 블록은 든 블록이 없으면 돌을 그리고, 든 블록의 모델 데이터(Warded Glass 이음 등)를 넘긴다.
+    - 남긴 것: 1.21은 월드 빛을 하늘 빛 0으로 강제할 수 없어 Levitator 띠는 블록 빛 11만 쓴다.
 - [ ] **2단계: 빈 것 채우기**
-  - TC5 JSON 블록 모양을 쓰던 블록(Research Table, Arcane Workbench, Crucible, 받침대, 양초, 램프, Arcane Ear, Focal Manipulator, Infernal Furnace, Mnemonic Matrix, 탁자 등): TC4 렌더러·블록 그림(`lamp_side/top`, `arcaneear*`, `crucible1~6`, `pipe_*`, `pedestal_*`, `metalbase` …)을 보고 우리 JSON을 새로 짓는다.
+  - ~~TC5 JSON 블록 모양을 쓰던 블록(Research Table, Arcane Workbench, Crucible, 받침대, 양초, 램프, Arcane Ear, Focal Manipulator, Infernal Furnace, Mnemonic Matrix, 탁자 등): TC4 렌더러·블록 그림(`lamp_side/top`, `arcaneear*`, `crucible1~6`, `pipe_*`, `pedestal_*`, `metalbase` …)을 보고 우리 JSON을 새로 짓는다.~~ → 2026-12-15에 끝냈다. 위 "TC4 블록 모양" 참고.
   - ~~TC4가 코드로 그리던 것: 밸브 고리(밸브 그림을 두께 있게, 지금은 막대만 그린다), Research Table 몸체(TC4는 두 칸짜리라 지금은 잉크병·두루마리만), 완드·지팡이·관·결정 메시.~~ → 2026-12-15에 끝냈다. 아래 "TC4가 코드로 그리던 것" 참고.
   - ~~TC4 그림이 없는 것: Levitator·Recharge Pedestal, 깃발 아이템, 오염 성장, Eldritch Lock, 번개 고리. 게임플레이를 TC4로 옮기며 맞춘다.~~ → 2026-12-15에 확인했다. 위 "그림이 빠진 것 확인" 참고.
   - ~~배치가 TC5와 다른 시트: Research Table 화면(`guiresearchtable2`), 연구 목록(`gui_research`), `hud`, 주입 행렬. 화면에서 보고 좌표를 맞춘다.~~ → 2026-12-15에 끝냈다. 위 "배치가 TC5와 다른 시트" 참고.
