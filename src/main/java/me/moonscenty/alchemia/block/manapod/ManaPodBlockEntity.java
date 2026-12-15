@@ -19,7 +19,7 @@ import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
 
-public class ManaPodBlockEntity extends SyncedBlockEntity {
+public class ManaPodBlockEntity extends SyncedBlockEntity implements me.moonscenty.alchemia.aspect.ShownAspects {
     @Nullable
     private Holder<Aspect> aspect;
 
@@ -104,5 +104,11 @@ public class ManaPodBlockEntity extends SyncedBlockEntity {
     protected void loadAdditional(CompoundTag tag, HolderLookup.Provider registries) {
         super.loadAdditional(tag, registries);
         aspect = tag.contains("aspect") ? ModAspects.byId(tag.getString("aspect")) : null;
+    }
+
+    @Override
+    public java.util.Map<net.minecraft.core.Holder<me.moonscenty.alchemia.aspect.Aspect>, Integer> shownAspects() {
+        return aspect != null && getBlockState().getValue(ManaPodBlock.AGE) == 7
+                ? java.util.Map.of(aspect, 1) : java.util.Map.of();
     }
 }

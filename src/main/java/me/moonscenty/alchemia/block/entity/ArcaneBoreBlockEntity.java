@@ -87,7 +87,6 @@ public class ArcaneBoreBlockEntity extends SyncedBlockEntity implements Containe
     private float radius;
     private float radiusStep;
     private BlockPos lastColumn = BlockPos.ZERO;
-    private int stick;
     private int count;
     private boolean toDig;
     @Nullable
@@ -324,28 +323,29 @@ public class ArcaneBoreBlockEntity extends SyncedBlockEntity implements Containe
                 spot = spot.below(2);
             }
             if (level.isEmptyBlock(spot) && !level.getBlockState(spot).is(ModBlocks.LAMP_LIGHT.get())
-                    && level.getBrightness(net.minecraft.world.level.LightLayer.BLOCK, spot) < 11) {
+                    && level.getMaxLocalRawBrightness(spot) < 15) {
                 level.setBlock(spot, ModBlocks.LAMP_LIGHT.get().defaultBlockState(), Block.UPDATE_ALL);
             }
             return;
         }
     }
 
+    // original findNextBlockToDig: two degrees a step, the radius swinging in and out across each turn
     private void nextBlock(ServerLevel level) {
+        int widest = RADIUS + area;
         if (radiusStep == 0.0F) {
-            radiusStep = 1.0F;
+            radiusStep = widest / 360.0F;
         }
         Direction f = facing();
         BlockPos column = lastColumn;
-        while (stick == 0 && column.equals(lastColumn)) {
-            spiral = (int) (spiral + (5 + (10 - Math.abs(radius)) * 2));
+        while (column.equals(lastColumn)) {
+            spiral += 2;
             if (spiral >= 360) {
                 spiral -= 360;
-                radius += radiusStep;
-                int widest = RADIUS + area;
-                if (radius >= widest || radius <= -widest) {
-                    radiusStep = -radiusStep;
-                }
+            }
+            radius += radiusStep;
+            if (radius > widest || radius < -widest) {
+                radiusStep = -radiusStep;
             }
             Vec3 out = turned(new Vec3(0.0, radius, 0.0), spiral * Mth.DEG_TO_RAD, f);
             column = BlockPos.containing(worldPosition.getX() + f.getStepX() + 0.5 + out.x,
@@ -356,9 +356,6 @@ public class ArcaneBoreBlockEntity extends SyncedBlockEntity implements Containe
         BlockPos at = column.relative(f);
         for (int depth = 0; depth < REACHES; depth++) {
             at = at.relative(f);
-            if (depth < stick) {
-                continue;
-            }
             BlockState state = level.getBlockState(at);
             float hardness = state.getDestroySpeed(level, at);
             if (hardness < 0) {
@@ -366,7 +363,6 @@ public class ArcaneBoreBlockEntity extends SyncedBlockEntity implements Containe
             }
             if (!state.isAir() && !state.getCollisionShape(level, at).isEmpty()) {
                 dig = at;
-                stick = depth;
                 count = delay(hardness);
                 toDig = true;
                 // anything between the bore and its target is dug first
@@ -378,9 +374,6 @@ public class ArcaneBoreBlockEntity extends SyncedBlockEntity implements Containe
                     float inWayHardness = inWay.getDestroySpeed(level, hit.getBlockPos());
                     if (inWayHardness > -1 && !inWay.getCollisionShape(level, hit.getBlockPos()).isEmpty()) {
                         count = delay(inWayHardness);
-                        if (!hit.getBlockPos().equals(at)) {
-                            stick = 0;
-                        }
                         dig = hit.getBlockPos();
                     }
                 }
@@ -390,9 +383,7 @@ public class ArcaneBoreBlockEntity extends SyncedBlockEntity implements Containe
                 }
                 return;
             }
-            stick = 0;
         }
-        stick = 0;
     }
 
     // original's formula

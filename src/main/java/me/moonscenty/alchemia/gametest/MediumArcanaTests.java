@@ -78,6 +78,17 @@ public class MediumArcanaTests {
     }
 
     @GameTest(template = TEMPLATE)
+    public static void anInfusionDrinksFromAReservoir(GameTestHelper helper) {
+        EssentiaReservoirBlockEntity reservoir = reservoir(helper, new BlockPos(4, 2, 2), Direction.DOWN);
+        reservoir.accept(ModAspects.FIRE);
+        BlockPos from = me.moonscenty.alchemia.essentia.EssentiaReach.drainForInfusion(helper.getLevel(),
+                helper.absolutePos(new BlockPos(2, 2, 2)), ModAspects.FIRE, 12);
+        helper.assertValueEqual(from, helper.absolutePos(new BlockPos(4, 2, 2)), "the reservoir gave the point");
+        helper.assertValueEqual(reservoir.held().get(ModAspects.FIRE), 0, "and it is gone");
+        helper.succeed();
+    }
+
+    @GameTest(template = TEMPLATE)
     public static void aReservoirHoldsAnyMixUpToItsBrimAndOpensOneWay(GameTestHelper helper) {
         BlockPos at = new BlockPos(2, 2, 2);
         EssentiaReservoirBlockEntity reservoir = reservoir(helper, at, Direction.DOWN);

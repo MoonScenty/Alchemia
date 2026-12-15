@@ -36,7 +36,7 @@ import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
 
-public class InfusionMatrixBlockEntity extends SyncedBlockEntity {
+public class InfusionMatrixBlockEntity extends SyncedBlockEntity implements me.moonscenty.alchemia.aspect.ShownAspects {
     // ticks per cycle with no altar upgrades; one step is half a cycle
     public static final int CYCLE = 20;
     // costs are percentages of the recipe price
@@ -48,6 +48,11 @@ public class InfusionMatrixBlockEntity extends SyncedBlockEntity {
     private static final int DEEP = 10;
     private static final int DRY_FOR = 200;
     private static final int FORMED = 1;
+    // original PacketFXInfusionSource: a stand being eaten, or a player paying levels
+    private static final int FROM_STAND = 2;
+    private static final int FROM_PLAYER = 3;
+    private static final int STAND_SHOWS = 60;
+    private static final int PLAYER_SHOWS = 15;
     private long dryUntil;
     private static final int STEADIED = 12;
     private static final int STEADIED_UP = 5;
@@ -89,6 +94,8 @@ public class InfusionMatrixBlockEntity extends SyncedBlockEntity {
     private int craftCount;
     private int watch;
     private int humming = -1;
+    private final java.util.Map<BlockPos, Integer> standsShown = new java.util.HashMap<>();
+    private final java.util.Map<Integer, Integer> playersShown = new java.util.HashMap<>();
 
     public InfusionMatrixBlockEntity(BlockPos pos, BlockState state) {
         super(ModBlockEntities.INFUSION_MATRIX.get(), pos, state);
@@ -368,10 +375,12 @@ public class InfusionMatrixBlockEntity extends SyncedBlockEntity {
 
     public static void clientTick(Level level, BlockPos pos, BlockState state, InfusionMatrixBlockEntity matrix) {
         matrix.windUp();
+        matrix.showSources(level, pos);
         if (!matrix.busy() || !matrix.awake) {
             matrix.humming = -1;
             return;
         }
+        me.moonscenty.alchemia.client.InfusionEffects.runes(level, pos);
         double x = pos.getX() + 0.5;
         double y = pos.getY() + 0.5;
         double z = pos.getZ() + 0.5;
@@ -381,6 +390,17 @@ public class InfusionMatrixBlockEntity extends SyncedBlockEntity {
         } else if (matrix.humming % HUMS_EVERY == 0) {
             level.playLocalSound(x, y, z, ModSounds.INFUSER.get(), SoundSource.BLOCKS, 0.5F, 1.0F, false);
         }
+    }
+
+    private void showSources(Level level, BlockPos pos) {
+        standsShown.replaceAll((stand, left) -> left - 1);
+        standsShown.values().removeIf(left -> left < 0);
+        standsShown.keySet().forEach(stand -> me.moonscenty.alchemia.client.InfusionEffects.fromStand(level, pos,
+                stand));
+        playersShown.replaceAll((entity, left) -> left - 1);
+        playersShown.values().removeIf(left -> left < 0);
+        playersShown.keySet().forEach(entity -> me.moonscenty.alchemia.client.InfusionEffects.fromPlayer(level,
+                pos, entity));
     }
 
     // original doEffects: craftCount runs free while crafting, then falls back from 50
@@ -447,7 +467,7 @@ public class InfusionMatrixBlockEntity extends SyncedBlockEntity {
                 giving.giveExperienceLevels(-1);
                 experience--;
                 giving.hurt(level.damageSources().magic(), level.random.nextInt(2));
-                EssentiaReach.thread(level, giving.blockPosition().above(), pos, 0xC8B4FF);
+                level.blockEvent(pos, getBlockState().getBlock(), FROM_PLAYER, giving.getId());
                 level.playSound(null, giving.getX(), giving.getY(), giving.getZ(), SoundEvents.FIRE_EXTINGUISH,
                         SoundSource.PLAYERS, 1.0F, 2.0F + level.random.nextFloat() * 0.4F);
                 counter = Math.max(1, cycle / 2) - XP_PAUSE;
@@ -499,7 +519,8 @@ public class InfusionMatrixBlockEntity extends SyncedBlockEntity {
                 }
                 if (eating == 0) {
                     eating = EATS_FOR;
-                    EssentiaReach.thread(level, at, worldPosition, 0xC8B4FF);
+                    level.blockEvent(worldPosition, getBlockState().getBlock(), FROM_STAND,
+                            ArcanePedestalBlockEntity.pack(at.subtract(worldPosition)));
                 } else if (eating-- <= 1) {
                     ItemStack left = stand.held().getCraftingRemainingItem();
                     stand.hold(left.isEmpty() ? ItemStack.EMPTY : left.copy());
@@ -574,6 +595,16 @@ public class InfusionMatrixBlockEntity extends SyncedBlockEntity {
         if (id == FORMED) {
             if (level != null && level.isClientSide) {
                 me.moonscenty.alchemia.client.InfusionEffects.formed(level, worldPosition);
+            }
+            return true;
+        }
+        if (id == FROM_STAND || id == FROM_PLAYER) {
+            if (level != null && level.isClientSide) {
+                if (id == FROM_STAND) {
+                    standsShown.put(worldPosition.offset(ArcanePedestalBlockEntity.unpack(data)), STAND_SHOWS);
+                } else {
+                    playersShown.put(data, PLAYER_SHOWS);
+                }
             }
             return true;
         }
@@ -689,5 +720,10 @@ public class InfusionMatrixBlockEntity extends SyncedBlockEntity {
         tag.putInt("cycle", cycle);
         tag.putInt("cost", cost);
         tag.putLongArray("ring", ring.stream().mapToLong(BlockPos::asLong).toArray());
+    }
+
+    @Override
+    public java.util.Map<net.minecraft.core.Holder<me.moonscenty.alchemia.aspect.Aspect>, Integer> shownAspects() {
+        return owed.asMap();
     }
 }

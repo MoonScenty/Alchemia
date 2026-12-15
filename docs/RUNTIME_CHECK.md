@@ -126,6 +126,42 @@
 - [ ] 달리면서 던져도 포커스 투사체·Alumentum·Bottle of Taint가 더 멀리 날아가지 않는다. Fire focus 불씨는 완드 바로 앞에서 나온다.
 - [ ] 새 플레이어로 처음 들어가면 원초 상마다 15~19점이 있다. Research Table 상 목록에서 본다.
 
+### 2차 대조에서 고친 11가지 (2026-12-16)
+
+- [ ] Goggles of Revealing
+  - Crucible, Recharge Pedestal(완드·부적의 vis, 0도 보인다), 다 자란 Mana Pod, Energized Node, Filter(아이콘만) 위에 상이 뜬다.
+  - Alchemical Furnace, Arcane Bore Base, 램프, Flux Scrubber 위에는 뜨지 않는다.
+  - 모르는 상은 물음표 그림이다.
+  - 눈을 돌리면 서서히 작아진다.
+  - Note Block 음은 한 번만 그려진다.
+- [ ] 오염 바닥(Tainted Crust·Taint Soil·Flesh Block·Fibrous Taint)을 맨손으로 캐도 드롭이 나오고, 캐는 속도도 보통이다. 피스톤으로 밀면 부서진다.
+- [ ] Infusion이 Essentia Reservoir에서도 상을 빨아간다.
+- [ ] Arcane Bore
+  - 굴이 TC4처럼 넓게 도는 나선으로 파인다.
+  - 굴의 빛은 블록 빛이 15보다 낮은 곳마다 놓인다.
+- [ ] Thaumometer를 1인칭으로 들면 화면에 대상 이름, 상, 노드 종류가 뜬다. 글자가 뒤집히거나 사라지지 않는지 본다.
+- [ ] Thaumostatic Harness를 차면 화면 왼쪽에 연료 계기와 하네스 아이콘이 뜬다. 날 때 아이콘이 움직인다.
+- [ ] Excavation 빔
+  - 완드 끝에서 초록 빔 세 가닥이 돌며 나간다.
+  - 블록에 닿으면 끝이 넓어지고 불꽃이 튄다.
+  - 다른 플레이어의 빔은 몸 가운데에서 나온다.
+- [ ] Infusion 효과
+  - 작업 중 가운데 받침에서 보라 룬이 피어오른다.
+  - 받침의 아이템 조각과 보라 불꽃이 Matrix로 날아든다.
+  - 경험치를 낼 때는 플레이어에게서 초록 불꽃이 날아든다.
+- [ ] Focal Manipulator
+  - 값이 100으로 나눈 소수로 보인다.
+  - 진행 막대가 상 색으로 칠해지며 줄어든다.
+  - 준비 아이콘은 늘 보이고, 빈 막대는 시작할 수 있을 때만 보인다.
+  - 반짝이가 다음 칸 위와 막대에서 나온다.
+- [ ] Arcane Worktable
+  - 연구하지 않은 레시피는 값 원이 뜨지 않는다.
+  - vis가 모자라면 결과 칸에 흐린 결과물과 경고 글이 보인다.
+- [ ] Golem은 모든 나무 문과 울타리 문을 열고 지나간다.
+- [ ] Inhabited Zombie는 아기나 닭 기수로 나오지 않고, Crimson 갑옷만 입는다.
+- [ ] Tainted Land 땅 위에 Fibrous Taint가 흔히 깔려 있다.
+- [ ] Shock focus 같은 대상 고르기가 움직이는 몹에도 잘 맞는다.
+
 ### 그 앞의 TC4 옮기기 (2026-12-13~14)
 
 - [ ] 노드

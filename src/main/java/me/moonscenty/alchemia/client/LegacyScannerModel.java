@@ -77,6 +77,18 @@ public class LegacyScannerModel extends BakedModelWrapper<BakedModel> {
         return legacy() ? HELD : super.getTransforms();
     }
 
+    // the BEWLR draws these quads, then the original's screen readout in first person
+    @Override
+    public boolean isCustomRenderer() {
+        return legacy();
+    }
+
+    // from item space to the original model's units, centred on the frame
+    static void toModelSpace(PoseStack pose) {
+        pose.translate(MIDDLE, MIDDLE - THICK_MIDDLE * SCALE, MIDDLE);
+        pose.scale(SCALE, SCALE, SCALE);
+    }
+
     @Override
     public boolean isGui3d() {
         return legacy() || super.isGui3d();

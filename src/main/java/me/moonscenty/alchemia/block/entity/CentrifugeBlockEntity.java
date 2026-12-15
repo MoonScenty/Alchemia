@@ -22,7 +22,7 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.BlockState;
 
 // never pushes its output; something above has to draw it off
-public class CentrifugeBlockEntity extends SyncedBlockEntity implements EssentiaHolder, EssentiaTransport, Spills {
+public class CentrifugeBlockEntity extends SyncedBlockEntity implements me.moonscenty.alchemia.aspect.ShownAspects, EssentiaHolder, EssentiaTransport, Spills {
     private static final int SPINS_FOR = 39;
     private static final int LOOKS_EVERY = 5;
     private static final float SPINS_UP = 2.0F;
@@ -214,5 +214,10 @@ public class CentrifugeBlockEntity extends SyncedBlockEntity implements Essentia
         if (out != null) {
             tag.putString("aspectOut", out.value().id().toString());
         }
+    }
+
+    @Override
+    public java.util.Map<net.minecraft.core.Holder<me.moonscenty.alchemia.aspect.Aspect>, Integer> shownAspects() {
+        return held().asMap();
     }
 }

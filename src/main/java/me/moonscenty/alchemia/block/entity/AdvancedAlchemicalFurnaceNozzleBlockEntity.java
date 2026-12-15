@@ -15,7 +15,7 @@ import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 
 // original TileAlchemyFurnaceAdvancedNozzle: lets tubes draw from the furnace, on the side facing away from it
-public class AdvancedAlchemicalFurnaceNozzleBlockEntity extends BlockEntity implements EssentiaHolder, EssentiaTransport {
+public class AdvancedAlchemicalFurnaceNozzleBlockEntity extends BlockEntity implements me.moonscenty.alchemia.aspect.ShownAspects, EssentiaHolder, EssentiaTransport {
     public AdvancedAlchemicalFurnaceNozzleBlockEntity(BlockPos pos, BlockState state) {
         super(ModBlockEntities.ADVANCED_ALCHEMICAL_FURNACE_NOZZLE.get(), pos, state);
     }
@@ -106,5 +106,10 @@ public class AdvancedAlchemicalFurnaceNozzleBlockEntity extends BlockEntity impl
             release(aspect);
         }
         return amount;
+    }
+
+    @Override
+    public java.util.Map<net.minecraft.core.Holder<me.moonscenty.alchemia.aspect.Aspect>, Integer> shownAspects() {
+        return held().asMap();
     }
 }

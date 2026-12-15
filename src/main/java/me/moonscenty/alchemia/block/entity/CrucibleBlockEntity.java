@@ -31,7 +31,7 @@ import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.AABB;
 
-public class CrucibleBlockEntity extends SyncedBlockEntity {
+public class CrucibleBlockEntity extends SyncedBlockEntity implements me.moonscenty.alchemia.aspect.ShownAspects {
     private static final int WATER = 0x3F76E4;
 
     public static final int FULL = 1000;
@@ -405,5 +405,10 @@ public class CrucibleBlockEntity extends SyncedBlockEntity {
         tag.putInt("water", water);
         tag.putInt("heat", heat);
         AspectList.write(tag, "dissolved", dissolved, registries);
+    }
+
+    @Override
+    public java.util.Map<net.minecraft.core.Holder<me.moonscenty.alchemia.aspect.Aspect>, Integer> shownAspects() {
+        return dissolved().asMap();
     }
 }

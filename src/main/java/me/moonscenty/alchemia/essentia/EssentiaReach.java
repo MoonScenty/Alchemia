@@ -20,7 +20,7 @@ public final class EssentiaReach {
     private EssentiaReach() {
     }
 
-    // only jars and essentia mirrors feed an infusion, nearest first, within a cube of range
+    // original IAspectSource: jars, essentia mirrors and reservoirs feed an infusion, nearest first
     public static BlockPos drainForInfusion(Level level, BlockPos from, Holder<Aspect> aspect, int range) {
         for (BlockEntity holding : nearby(level, from, range * 2)) {
             BlockPos at = holding.getBlockPos();
@@ -31,7 +31,8 @@ public final class EssentiaReach {
                 continue;
             }
             if ((holding instanceof me.moonscenty.alchemia.block.entity.JarBlockEntity
-                    || holding instanceof me.moonscenty.alchemia.block.entity.MirrorBlockEntity)
+                    || holding instanceof me.moonscenty.alchemia.block.entity.MirrorBlockEntity
+                    || holding instanceof me.moonscenty.alchemia.block.entity.EssentiaReservoirBlockEntity)
                     && holding instanceof EssentiaHolder holder && holder.held().get(aspect) > 0
                     && holder.release(aspect)) {
                 return at;

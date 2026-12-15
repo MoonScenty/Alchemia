@@ -30,7 +30,7 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.BlockState;
 
-public class RechargePedestalBlockEntity extends SyncedBlockEntity implements WorldlyContainer {
+public class RechargePedestalBlockEntity extends SyncedBlockEntity implements me.moonscenty.alchemia.aspect.ShownAspects, WorldlyContainer {
     // TC4 TileWandPedestal
     private static final int EVERY = 5;
     private static final int REACH = 8;
@@ -218,5 +218,20 @@ public class RechargePedestalBlockEntity extends SyncedBlockEntity implements Wo
         if (!held.isEmpty()) {
             tag.put("held", held.save(registries));
         }
+    }
+
+    @Override
+    public java.util.Map<net.minecraft.core.Holder<me.moonscenty.alchemia.aspect.Aspect>, Integer> shownAspects() {
+        // original: whole vis of every primal, sorted by name, empty ones as 0
+        AspectList stored = held.getItem() instanceof WandItem ? WandItem.fine(held)
+                : held.getItem() instanceof me.moonscenty.alchemia.item.bauble.VisAmuletItem
+                        ? me.moonscenty.alchemia.item.bauble.VisAmuletItem.stored(held) : null;
+        if (stored == null) {
+            return java.util.Map.of();
+        }
+        java.util.Map<Holder<Aspect>, Integer> out = new java.util.LinkedHashMap<>();
+        ModAspects.primals().stream().sorted(java.util.Comparator.comparing(aspect -> aspect.value().tag()))
+                .forEach(aspect -> out.put(aspect, stored.get(aspect) / WandItem.FINE));
+        return out;
     }
 }

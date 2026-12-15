@@ -20,7 +20,7 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.BlockState;
 
 // original TileEssentiaReservoir: 256 of anything, reached through one face only
-public class EssentiaReservoirBlockEntity extends SyncedBlockEntity implements EssentiaHolder, EssentiaTransport {
+public class EssentiaReservoirBlockEntity extends SyncedBlockEntity implements me.moonscenty.alchemia.aspect.ShownAspects, EssentiaHolder, EssentiaTransport {
     public static final int CAPACITY = 256;
     private static final int COLOUR_EVERY = 20;
 
@@ -208,5 +208,10 @@ public class EssentiaReservoirBlockEntity extends SyncedBlockEntity implements E
         if (essentia.total() > CAPACITY) {
             essentia = AspectList.EMPTY;
         }
+    }
+
+    @Override
+    public java.util.Map<net.minecraft.core.Holder<me.moonscenty.alchemia.aspect.Aspect>, Integer> shownAspects() {
+        return held().asMap();
     }
 }

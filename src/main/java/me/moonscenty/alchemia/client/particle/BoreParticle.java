@@ -4,6 +4,8 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.client.particle.ParticleRenderType;
 import net.minecraft.client.particle.TextureSheetParticle;
+import net.minecraft.client.renderer.texture.TextureAtlasSprite;
+import net.minecraft.world.item.ItemStack;
 import net.minecraft.core.BlockPos;
 import net.minecraft.util.Mth;
 import net.minecraft.world.level.block.Blocks;
@@ -19,11 +21,26 @@ public class BoreParticle extends TextureSheetParticle {
 
     public BoreParticle(ClientLevel level, double x, double y, double z, double tx, double ty, double tz,
             BlockState state, BlockPos tintAt) {
+        this(level, x, y, z, tx, ty, tz,
+                Minecraft.getInstance().getBlockRenderer().getBlockModelShaper().getParticleIcon(state),
+                state.is(Blocks.GRASS_BLOCK) ? -1 : Minecraft.getInstance().getBlockColors().getColor(state, level,
+                        tintAt, 0));
+    }
+
+    // original's item form: a crumb of the item's own icon, tinted as the item is
+    public BoreParticle(ClientLevel level, double x, double y, double z, double tx, double ty, double tz,
+            ItemStack stack) {
+        this(level, x, y, z, tx, ty, tz,
+                Minecraft.getInstance().getItemRenderer().getModel(stack, level, null, 0).getParticleIcon(),
+                Minecraft.getInstance().getItemColors().getColor(stack, 0));
+    }
+
+    private BoreParticle(ClientLevel level, double x, double y, double z, double tx, double ty, double tz,
+            TextureAtlasSprite icon, int tint) {
         super(level, x, y, z, 0.0, 0.0, 0.0);
-        setSprite(Minecraft.getInstance().getBlockRenderer().getBlockModelShaper().getParticleIcon(state));
+        setSprite(icon);
         rCol = gCol = bCol = 0.6F;
-        if (!state.is(Blocks.GRASS_BLOCK)) {
-            int tint = Minecraft.getInstance().getBlockColors().getColor(state, level, tintAt, 0);
+        if (tint != -1) {
             rCol *= (tint >> 16 & 255) / 255.0F;
             gCol *= (tint >> 8 & 255) / 255.0F;
             bCol *= (tint & 255) / 255.0F;
@@ -48,6 +65,11 @@ public class BoreParticle extends TextureSheetParticle {
         if (viewer != null && viewer.distanceToSqr(x, y, z) > seen * seen) {
             lifetime = 0;
         }
+    }
+
+    public BoreParticle faint(float alpha) {
+        setAlpha(alpha);
+        return this;
     }
 
     @Override

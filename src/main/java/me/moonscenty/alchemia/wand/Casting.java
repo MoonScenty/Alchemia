@@ -10,7 +10,6 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
-import net.minecraft.world.entity.projectile.ProjectileUtil;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.ClipContext;
 import net.minecraft.world.level.Level;
@@ -105,8 +104,37 @@ public final class Casting {
         Vec3 stop = blocks.getType() == HitResult.Type.MISS ? far : blocks.getLocation();
 
         AABB swept = caster.getBoundingBox().expandTowards(along).inflate(slack);
-        EntityHitResult struck = ProjectileUtil.getEntityHitResult(caster.level(), caster, eye, stop, swept, filter);
+        EntityHitResult struck = pointed(caster, eye, stop, swept, filter);
         return struck != null ? struck : blocks;
+    }
+
+    // original getPointedEntity: every box grown by at least 0.8, the nearest crossing wins
+    private static EntityHitResult pointed(LivingEntity caster, Vec3 eye, Vec3 stop, AABB swept,
+            Predicate<Entity> filter) {
+        Entity nearest = null;
+        Vec3 where = null;
+        double best = Double.MAX_VALUE;
+        for (Entity entity : caster.level().getEntities(caster, swept, filter)) {
+            AABB box = entity.getBoundingBox().inflate(Math.max(0.8F, entity.getPickRadius()));
+            if (box.contains(eye)) {
+                if (best > 0.0) {
+                    nearest = entity;
+                    where = eye;
+                    best = 0.0;
+                }
+                continue;
+            }
+            var crossing = box.clip(eye, stop);
+            if (crossing.isPresent()) {
+                double distance = eye.distanceToSqr(crossing.get());
+                if (distance < best) {
+                    nearest = entity;
+                    where = crossing.get();
+                    best = distance;
+                }
+            }
+        }
+        return nearest == null ? null : new EntityHitResult(nearest, where);
     }
 
     private static boolean catchable(Entity entity) {

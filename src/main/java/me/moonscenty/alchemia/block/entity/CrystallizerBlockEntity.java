@@ -26,7 +26,7 @@ import net.neoforged.neoforge.capabilities.Capabilities;
 import net.neoforged.neoforge.items.IItemHandler;
 import net.neoforged.neoforge.items.ItemHandlerHelper;
 
-public class CrystallizerBlockEntity extends SyncedBlockEntity implements EssentiaHolder, EssentiaTransport, Spills {
+public class CrystallizerBlockEntity extends SyncedBlockEntity implements me.moonscenty.alchemia.aspect.ShownAspects, EssentiaHolder, EssentiaTransport, Spills {
     private static final int WORKS_EVERY = 5;
     private static final int WORK = 200;
     public static final int VENTS = 0;
@@ -251,5 +251,10 @@ public class CrystallizerBlockEntity extends SyncedBlockEntity implements Essent
         if (aspect != null) {
             tag.putString("Aspect", aspect.value().id().toString());
         }
+    }
+
+    @Override
+    public java.util.Map<net.minecraft.core.Holder<me.moonscenty.alchemia.aspect.Aspect>, Integer> shownAspects() {
+        return held().asMap();
     }
 }

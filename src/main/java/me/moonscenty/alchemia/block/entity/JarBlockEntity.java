@@ -23,7 +23,7 @@ import net.minecraft.nbt.CompoundTag;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
 
-public class JarBlockEntity extends SyncedBlockEntity implements EssentiaHolder, EssentiaTransport {
+public class JarBlockEntity extends SyncedBlockEntity implements me.moonscenty.alchemia.aspect.ShownAspects, EssentiaHolder, EssentiaTransport {
     private int count;
 
     // original TileJarFillable: draws from the tube on top every five ticks, a void jar even when full
@@ -251,5 +251,10 @@ public class JarBlockEntity extends SyncedBlockEntity implements EssentiaHolder,
         if (label != null) {
             tag.putString("label", label.value().id().toString());
         }
+    }
+
+    @Override
+    public java.util.Map<net.minecraft.core.Holder<me.moonscenty.alchemia.aspect.Aspect>, Integer> shownAspects() {
+        return held().asMap();
     }
 }

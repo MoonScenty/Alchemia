@@ -11,7 +11,7 @@ import net.minecraft.core.HolderLookup;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.world.level.block.state.BlockState;
 
-public class FilterTubeBlockEntity extends TubeBlockEntity {
+public class FilterTubeBlockEntity extends TubeBlockEntity implements me.moonscenty.alchemia.aspect.ShownAspects {
     private Holder<Aspect> only;
 
     public FilterTubeBlockEntity(BlockPos pos, BlockState state) {
@@ -44,5 +44,11 @@ public class FilterTubeBlockEntity extends TubeBlockEntity {
         if (only != null) {
             tag.putString("only", only.value().id().toString());
         }
+    }
+
+    @Override
+    public java.util.Map<net.minecraft.core.Holder<me.moonscenty.alchemia.aspect.Aspect>, Integer> shownAspects() {
+        // original: the filter is drawn with no amount
+        return only().map(aspect -> java.util.Map.of(aspect, -1)).orElse(java.util.Map.of());
     }
 }

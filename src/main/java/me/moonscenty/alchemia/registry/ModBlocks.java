@@ -351,7 +351,6 @@ public class ModBlocks {
             () -> new TaintFibreBlock(BlockBehaviour.Properties.of()
                     .mapColor(MapColor.GRASS)
                     .strength(1.0F, 3.0F)
-                    .requiresCorrectToolForDrops()
                     .sound(gore())
                     .lightLevel(TaintFibreBlock::lightOf)
                     .noCollission()
@@ -653,7 +652,7 @@ public class ModBlocks {
 
     public static final DeferredBlock<Block> FLESH_BLOCK = register("flesh_block",
             () -> new Block(BlockBehaviour.Properties.of().mapColor(MapColor.GRASS).strength(0.2F, 6.0F)
-                    .requiresCorrectToolForDrops().sound(gore())));
+                    .sound(gore()).pushReaction(PushReaction.DESTROY)));
 
     public static final Map<net.minecraft.world.item.DyeColor, DeferredBlock<me.moonscenty.alchemia.block.TallowCandleBlock>>
             TALLOW_CANDLES = registerCandles();
@@ -826,15 +825,15 @@ public class ModBlocks {
         return Collections.unmodifiableMap(stones);
     }
 
-    // original MaterialTaint wants a tool no tool has, so in practice nothing drops
+    // original MaterialTaint: overrides setRequiresTool to do nothing, so bare hands drop; pushing breaks it
     private static DeferredBlock<TaintGroundBlock> registerTaintGround(String name, TaintGroundBlock.Kind kind,
             float hardness) {
         return register(name, () -> new TaintGroundBlock(kind, BlockBehaviour.Properties.of()
                 .mapColor(MapColor.GRASS)
                 .strength(hardness, 6.0F)
-                .requiresCorrectToolForDrops()
                 .sound(gore())
-                .randomTicks()));
+                .randomTicks()
+                .pushReaction(PushReaction.DESTROY)));
     }
 
     // original CustomSoundType("gore", 0.5, 0.8)

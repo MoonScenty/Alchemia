@@ -49,7 +49,7 @@ import net.neoforged.neoforge.items.IItemHandler;
 import net.neoforged.neoforge.items.ItemHandlerHelper;
 
 // both halves have one; the upper hands everything to the lower, which does the work
-public class ThaumatoriumBlockEntity extends SyncedBlockEntity implements EssentiaHolder, EssentiaTransport, WorldlyContainer, MenuProvider {
+public class ThaumatoriumBlockEntity extends SyncedBlockEntity implements me.moonscenty.alchemia.aspect.ShownAspects, EssentiaHolder, EssentiaTransport, WorldlyContainer, MenuProvider {
     private static final int LOOKS_ROUND_EVERY = 40;
     private static final int WORKS_EVERY = 5;
     public static final int VENTS = 0;
@@ -486,5 +486,10 @@ public class ThaumatoriumBlockEntity extends SyncedBlockEntity implements Essent
         CompoundTag chosen = new CompoundTag();
         choosers.forEach((id, who) -> chosen.putUUID(id.toString(), who));
         tag.put("choosers", chosen);
+    }
+
+    @Override
+    public java.util.Map<net.minecraft.core.Holder<me.moonscenty.alchemia.aspect.Aspect>, Integer> shownAspects() {
+        return essentia().asMap();
     }
 }

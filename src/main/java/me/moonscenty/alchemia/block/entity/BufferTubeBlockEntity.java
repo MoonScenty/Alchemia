@@ -18,7 +18,7 @@ import net.minecraft.nbt.CompoundTag;
 import net.minecraft.world.level.block.state.BlockState;
 
 // original TileTubeBuffer: holds eight, draws with suction 1, or 32 for each bellows on it
-public class BufferTubeBlockEntity extends TubeBlockEntity implements EssentiaHolder, Spills {
+public class BufferTubeBlockEntity extends TubeBlockEntity implements me.moonscenty.alchemia.aspect.ShownAspects, EssentiaHolder, Spills {
     public static final int CAPACITY = 8;
 
     private AspectList held = AspectList.EMPTY;
@@ -185,5 +185,10 @@ public class BufferTubeBlockEntity extends TubeBlockEntity implements EssentiaHo
         super.saveAdditional(tag, registries);
         AspectList.write(tag, "held", held, registries);
         tag.putByteArray("choke", choked.clone());
+    }
+
+    @Override
+    public java.util.Map<net.minecraft.core.Holder<me.moonscenty.alchemia.aspect.Aspect>, Integer> shownAspects() {
+        return held().asMap();
     }
 }

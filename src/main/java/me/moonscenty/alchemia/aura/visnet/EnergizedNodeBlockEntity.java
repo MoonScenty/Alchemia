@@ -16,7 +16,7 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.BlockState;
 
 // TC4 TileNodeEnergized: a source that refills every tick
-public class EnergizedNodeBlockEntity extends VisNode {
+public class EnergizedNodeBlockEntity extends VisNode implements me.moonscenty.alchemia.aspect.ShownAspects {
     private AspectList auraBase = AspectList.eachPrimal(20);
     private AspectList visBase = AspectList.EMPTY;
     private AspectList vis = AspectList.EMPTY;
@@ -153,5 +153,10 @@ public class EnergizedNodeBlockEntity extends VisNode {
         }
         AspectList.write(tag, "visBase", visBase, registries);
         AspectList.write(tag, "auraBase", auraBase, registries);
+    }
+
+    @Override
+    public java.util.Map<net.minecraft.core.Holder<me.moonscenty.alchemia.aspect.Aspect>, Integer> shownAspects() {
+        return visBase.asMap();
     }
 }

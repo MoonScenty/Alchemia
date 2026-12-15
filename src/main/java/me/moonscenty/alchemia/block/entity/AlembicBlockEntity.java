@@ -19,7 +19,7 @@ import net.minecraft.nbt.CompoundTag;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
 
-public class AlembicBlockEntity extends SyncedBlockEntity implements EssentiaHolder, EssentiaTransport, Spills {
+public class AlembicBlockEntity extends SyncedBlockEntity implements me.moonscenty.alchemia.aspect.ShownAspects, EssentiaHolder, EssentiaTransport, Spills {
     @Override
     public boolean extendedTube() {
         return true;
@@ -212,5 +212,10 @@ public class AlembicBlockEntity extends SyncedBlockEntity implements EssentiaHol
         if (filter != null) {
             tag.putString("filter", filter.value().id().toString());
         }
+    }
+
+    @Override
+    public java.util.Map<net.minecraft.core.Holder<me.moonscenty.alchemia.aspect.Aspect>, Integer> shownAspects() {
+        return held().asMap();
     }
 }

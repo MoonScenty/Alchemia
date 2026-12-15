@@ -4,12 +4,12 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
+import net.minecraft.tags.BlockTags;
 import net.minecraft.world.entity.ai.goal.Goal;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.DoorBlock;
 import net.minecraft.world.level.block.FenceGateBlock;
 import net.minecraft.world.level.block.state.BlockState;
-import net.minecraft.world.level.block.state.properties.BlockSetType;
 import net.minecraft.world.level.pathfinder.Node;
 import net.minecraft.world.level.pathfinder.Path;
 
@@ -49,8 +49,9 @@ public class GolemDoorGoal extends Goal {
 
     private boolean usable(BlockPos pos) {
         BlockState state = golem.level().getBlockState(pos);
-        return state.getBlock() instanceof DoorBlock doorBlock && doorBlock.type() == BlockSetType.OAK
-                || state.getBlock() instanceof FenceGateBlock;
+        // original: the one wooden door and the one fence gate; here every wooden kind of each
+        return state.getBlock() instanceof DoorBlock && state.is(BlockTags.WOODEN_DOORS)
+                || state.getBlock() instanceof FenceGateBlock && state.is(BlockTags.FENCE_GATES);
     }
 
     @Override

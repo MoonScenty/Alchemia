@@ -106,8 +106,10 @@ public class ArcaneWorkbenchMenu extends AlchemiaMenu {
         if (plain().isPresent()) {
             return Optional.empty();
         }
+        // original ShapedArcaneRecipe.matches: an unresearched recipe does not match at all
         Level level = player.level();
-        return level.getRecipeManager().getRecipeFor(ModRecipes.ARCANE.get(), grid(), level);
+        return level.getRecipeManager().getRecipesFor(ModRecipes.ARCANE.get(), grid(), level).stream()
+                .filter(this::known).findFirst();
     }
 
     public AspectList cost() {
@@ -138,7 +140,6 @@ public class ArcaneWorkbenchMenu extends AlchemiaMenu {
         ItemStack made = plain()
                 .map(found -> found.value().assemble(grid(), player.level().registryAccess()))
                 .orElseGet(() -> matching()
-                        .filter(this::known)
                         .filter(found -> VisHolder.canPay(wand(), found.value().cost(grid()), player,
                                 VisHolder.Spending.CRAFTING))
                         .map(found -> found.value().assemble(grid(), player.level().registryAccess()))

@@ -1,7 +1,16 @@
 package me.moonscenty.alchemia.gametest;
 
 import me.moonscenty.alchemia.Alchemia;
+import java.util.Map;
+
+import me.moonscenty.alchemia.aspect.Aspect;
+import me.moonscenty.alchemia.aspect.ShownAspects;
+import me.moonscenty.alchemia.block.entity.RechargePedestalBlockEntity;
+import me.moonscenty.alchemia.registry.ModAspects;
+import me.moonscenty.alchemia.registry.ModBlocks;
 import me.moonscenty.alchemia.registry.ModItems;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.Holder;
 import me.moonscenty.alchemia.registry.ModTags;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
@@ -31,6 +40,26 @@ public class GogglesTests {
     public static void theyAreWornOnTheHead(GameTestHelper helper) {
         helper.assertTrue(new ItemStack(ModItems.GOGGLES.get()).is(ItemTags.HEAD_ARMOR),
                 "they go on the head");
+        helper.succeed();
+    }
+
+    @GameTest(template = TEMPLATE)
+    public static void theyReadWhatTheOriginalShowed(GameTestHelper helper) {
+        BlockPos pedestal = new BlockPos(2, 2, 2);
+        helper.setBlock(pedestal, ModBlocks.RECHARGE_PEDESTAL.get());
+        RechargePedestalBlockEntity held = (RechargePedestalBlockEntity) helper.getBlockEntity(pedestal);
+        held.setItem(0, new ItemStack(ModItems.WAND.get()));
+        Map<Holder<Aspect>, Integer> shown = held.shownAspects();
+        helper.assertValueEqual(shown.size(), 6, "a wand on a pedestal shows every primal");
+        helper.assertValueEqual(shown.get(ModAspects.AIR), 0, "an empty one as 0");
+
+        BlockPos crucible = new BlockPos(4, 2, 2);
+        helper.setBlock(crucible, ModBlocks.CRUCIBLE.get());
+        helper.assertTrue(helper.getBlockEntity(crucible) instanceof ShownAspects, "the crucible shows what is in it");
+        BlockPos furnace = new BlockPos(6, 2, 2);
+        helper.setBlock(furnace, ModBlocks.ALCHEMICAL_FURNACE.get());
+        helper.assertFalse(helper.getBlockEntity(furnace) instanceof ShownAspects,
+                "the alchemical furnace shows nothing");
         helper.succeed();
     }
 }

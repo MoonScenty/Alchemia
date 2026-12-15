@@ -16,7 +16,7 @@ import net.minecraft.nbt.NbtOps;
 import net.minecraft.world.level.block.state.BlockState;
 
 // original TileJarNode: keeps the node but never ticks it, so it neither regrows nor gives vis
-public class NodeJarBlockEntity extends SyncedBlockEntity {
+public class NodeJarBlockEntity extends SyncedBlockEntity implements me.moonscenty.alchemia.aspect.ShownAspects {
     public static final int CAUGHT = 9;
 
     @Nullable
@@ -82,5 +82,10 @@ public class NodeJarBlockEntity extends SyncedBlockEntity {
         super.loadAdditional(tag, registries);
         node = tag.contains("node") ? JarredNode.CODEC.parse(registries.createSerializationContext(NbtOps.INSTANCE),
                 tag.get("node")).result().orElse(null) : null;
+    }
+
+    @Override
+    public java.util.Map<net.minecraft.core.Holder<me.moonscenty.alchemia.aspect.Aspect>, Integer> shownAspects() {
+        return node().map(held -> held.aspects().asMap()).orElse(java.util.Map.of());
     }
 }

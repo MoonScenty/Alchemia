@@ -1,7 +1,11 @@
 package me.moonscenty.alchemia.client;
 
+import java.text.DecimalFormat;
+import java.util.ArrayList;
+import java.util.Iterator;
 import java.util.List;
 
+import com.mojang.blaze3d.platform.GlStateManager;
 import com.mojang.blaze3d.systems.RenderSystem;
 
 import me.moonscenty.alchemia.Alchemia;
@@ -19,6 +23,7 @@ import net.minecraft.client.resources.sounds.SimpleSoundInstance;
 import net.minecraft.core.Holder;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.util.RandomSource;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.item.ItemStack;
 
@@ -57,7 +62,13 @@ public class FocalManipulatorScreen extends AbstractContainerScreen<FocalManipul
     private static final int LINE = 10;
     private static final int AMOUNT_X = 48;
 
+    private static final ResourceLocation SPARKS = Alchemia.id("textures/misc/legacy_particles.png");
+    private static final DecimalFormat VIS = new DecimalFormat("#######.#");
+    private static final RandomSource RANDOM = RandomSource.create();
+
     private FocusUpgrade picked;
+    private final List<Sparkle> sparkles = new ArrayList<>();
+    private long nextSparkle;
 
     public FocalManipulatorScreen(FocalManipulatorMenu menu, Inventory inventory, Component title) {
         super(menu, inventory, title);
@@ -94,6 +105,7 @@ public class FocalManipulatorScreen extends AbstractContainerScreen<FocalManipul
         worked(graphics);
         offers(graphics);
         bill(graphics, bench);
+        sparkle(bench);
     }
 
     private void worked(GuiGraphics graphics) {
@@ -122,38 +134,113 @@ public class FocalManipulatorScreen extends AbstractContainerScreen<FocalManipul
         if (rank < 1 || shown == null) {
             return;
         }
-        AspectList owing = busy ? bench.owed() : FocusUpgrades.price(shown, rank);
-        int whole = busy ? bench.bill() : owing.total();
-
-        graphics.blit(PANEL, leftPos + BAR_X, topPos + BAR_Y, BAR_EMPTY_U, BAR_V, BAR_W, BAR_H, SHEET, SHEET);
-        int along = 0;
-        for (Holder<Aspect> aspect : owing.sortedByName()) {
-            int width = owing.get(aspect) * BAR_W / Math.max(1, whole);
-            graphics.blit(PANEL, leftPos + BAR_X + along, topPos + BAR_Y, BAR_FULL_U + along, BAR_V,
-                    width, BAR_H, SHEET, SHEET);
-            along += width;
-        }
-
         int levels = FocusUpgrades.levels(rank);
         boolean affordable = minecraft != null && minecraft.player != null
                 && (minecraft.player.experienceLevel >= levels || minecraft.player.getAbilities().instabuild);
-        graphics.drawString(font, String.valueOf(levels), leftPos + LEVELS_X, topPos + LEVELS_Y,
-                affordable ? 0x99FF8D : 0xF66D78);
+        // original: the empty bar is the start button, shown only when it can be pressed
         if (!busy && affordable) {
-            graphics.blit(PANEL, leftPos + READY_X, topPos + READY_Y, READY_U, READY_V, ICON, ICON, SHEET, SHEET);
+            graphics.blit(PANEL, leftPos + BAR_X, topPos + BAR_Y, BAR_EMPTY_U, BAR_V, BAR_W, BAR_H, SHEET, SHEET);
+        }
+        graphics.blit(PANEL, leftPos + READY_X, topPos + READY_Y, READY_U, READY_V, ICON, ICON, SHEET, SHEET);
+        if (busy) {
+            int along = 0;
+            AspectList owing = bench.owed();
+            for (Holder<Aspect> aspect : owing.sortedByName()) {
+                int width = (int) ((float) owing.get(aspect) / bench.bill() * BAR_W);
+                int colour = aspect.value().color();
+                RenderSystem.setShaderColor((colour >> 16 & 255) / 255.0F, (colour >> 8 & 255) / 255.0F,
+                        (colour & 255) / 255.0F, 0.9F);
+                graphics.blit(PANEL, leftPos + BAR_X + along, topPos + BAR_Y, BAR_FULL_U + along, BAR_V,
+                        width, BAR_H, SHEET, SHEET);
+                RenderSystem.setShaderColor(1.0F, 1.0F, 1.0F, 1.0F);
+                along += width;
+                if (RANDOM.nextInt(66) == 0) {
+                    float x = BAR_X + along;
+                    float y = 92.0F;
+                    sparkles.add(new Sparkle(x, y, (46 + rank * 16 - x) / 9.0F, (38.0F - y) / 9.0F,
+                            (colour >> 16 & 255) / 255.0F, (colour >> 8 & 255) / 255.0F, (colour & 255) / 255.0F));
+                }
+            }
         }
 
+        graphics.drawString(font, String.valueOf(levels), leftPos + LEVELS_X, topPos + LEVELS_Y,
+                affordable ? 0x99FF8D : 0xF66D78);
+
+        AspectList listed = busy ? bench.owed() : FocusUpgrades.price(shown, rank);
         graphics.pose().pushPose();
+        graphics.pose().translate(leftPos + LIST_X, topPos + LIST_Y - listed.size() * 2.5F, 0.0F);
         graphics.pose().scale(HALF, HALF, 1.0F);
         int line = 0;
-        for (Holder<Aspect> aspect : owing.sortedByName()) {
-            int x = (leftPos + LIST_X) * 2;
-            int y = (int) ((topPos + LIST_Y - owing.size() * 2.5F) * 2) + line * LINE;
-            graphics.drawString(font, aspect.value().displayName(), x, y, aspect.value().color());
-            graphics.drawString(font, String.valueOf(owing.get(aspect)), x + AMOUNT_X, y, aspect.value().color());
+        for (Holder<Aspect> aspect : listed.sortedByName()) {
+            int y = line * LINE;
+            graphics.drawString(font, aspect.value().displayName(), 0, y, aspect.value().color());
+            graphics.drawString(font, VIS.format(listed.get(aspect) / 100.0F), AMOUNT_X, y,
+                    aspect.value().color());
             line++;
         }
         graphics.pose().popPose();
+    }
+
+    // original sparkles: idle ones over the next rank's place, and ones flying off the bar while it works
+    private void sparkle(FocalManipulatorBlockEntity bench) {
+        long now = System.currentTimeMillis();
+        int rank = bench.bill() > 0 ? bench.rank() : FocusUpgrades.nextRank(focus());
+        if (focus().isEmpty() || rank < 1) {
+            return;
+        }
+        if (nextSparkle < now) {
+            nextSparkle = now + (bench.bill() > 0 ? 10 : 500) + RANDOM.nextInt(200);
+            sparkles.add(new Sparkle(42 + rank * 16 + RANDOM.nextInt(12), 34 + RANDOM.nextInt(12), 0.0F, 0.0F,
+                    0.5F + RANDOM.nextFloat() * 0.4F, 1.0F - RANDOM.nextFloat() * 0.4F,
+                    1.0F - RANDOM.nextFloat() * 0.4F));
+        }
+    }
+
+    private void drawSparkles(GuiGraphics graphics) {
+        long now = System.currentTimeMillis();
+        RenderSystem.enableBlend();
+        RenderSystem.blendFunc(GlStateManager.SourceFactor.SRC_ALPHA, GlStateManager.DestFactor.ONE);
+        for (Iterator<Sparkle> it = sparkles.iterator(); it.hasNext();) {
+            Sparkle spark = it.next();
+            RenderSystem.setShaderColor(spark.r, spark.g, spark.b, 0.9F);
+            graphics.pose().pushPose();
+            graphics.pose().translate(spark.x, spark.y, 200.0F);
+            graphics.blit(SPARKS, -4, -4, 8, 8, spark.frame * 16.0F, 112.0F, 16, 16, SHEET, SHEET);
+            graphics.pose().popPose();
+            if (spark.nextFrame < now) {
+                spark.frame++;
+                spark.nextFrame = now + 50L;
+                spark.x += spark.mx;
+                spark.y += spark.my;
+            }
+            if (spark.frame == 9) {
+                it.remove();
+            }
+        }
+        RenderSystem.setShaderColor(1.0F, 1.0F, 1.0F, 1.0F);
+        RenderSystem.defaultBlendFunc();
+    }
+
+    private static final class Sparkle {
+        float x;
+        float y;
+        final float mx;
+        final float my;
+        final float r;
+        final float g;
+        final float b;
+        long nextFrame = System.currentTimeMillis() + 50L;
+        int frame;
+
+        Sparkle(float x, float y, float mx, float my, float r, float g, float b) {
+            this.x = x;
+            this.y = y;
+            this.mx = mx;
+            this.my = my;
+            this.r = r;
+            this.g = g;
+            this.b = b;
+        }
     }
 
     @Override
@@ -249,5 +336,6 @@ public class FocalManipulatorScreen extends AbstractContainerScreen<FocalManipul
 
     @Override
     protected void renderLabels(GuiGraphics graphics, int mouseX, int mouseY) {
+        drawSparkles(graphics);
     }
 }

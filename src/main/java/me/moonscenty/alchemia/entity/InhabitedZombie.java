@@ -75,7 +75,8 @@ public class InhabitedZombie extends Zombie {
         if (random.nextFloat() <= chance) {
             setItemSlot(EquipmentSlot.LEGS, new ItemStack(ModItems.CRIMSON.get("crimson_plate_legs").get()));
         }
-        return super.finalizeSpawn(level, difficulty, reason, data);
+        // original onSpawnWithEgg: armour only, none of the zombie's own spawn rolls
+        return data;
     }
 
     @Override

@@ -70,7 +70,6 @@ public class ArcaneWorkbenchScreen extends AbstractContainerScreen<ArcaneWorkben
         VisHolder holder = VisHolder.of(wand);
         List<Holder<Aspect>> primals = primals();
         float ticks = minecraft != null && minecraft.player != null ? minecraft.player.tickCount + partialTick : 0F;
-        boolean shortAnywhere = false;
 
         for (int place = 0; place < CIRCLES.length; place++) {
             Holder<Aspect> aspect = primals.get(place);
@@ -81,7 +80,6 @@ public class ArcaneWorkbenchScreen extends AbstractContainerScreen<ArcaneWorkben
             float price = holder == null || minecraft == null ? want
                     : want * holder.priceRate(wand, minecraft.player, VisHolder.Spending.CRAFTING, aspect);
             boolean paid = holder != null && holder.held(wand, aspect) >= price;
-            shortAnywhere |= !paid;
             float alpha = paid ? 1F : 0.5F + Mth.sin((ticks + place * 10) / 2F) * 0.2F - 0.2F;
             int x = leftPos + CIRCLES[place][0] - ICON / 2;
             int y = topPos + CIRCLES[place][1] - ICON / 2;
@@ -94,7 +92,18 @@ public class ArcaneWorkbenchScreen extends AbstractContainerScreen<ArcaneWorkben
             graphics.pose().popPose();
         }
 
-        if (shortAnywhere && menu.matching().isPresent()) {
+        // original: with a wand that cannot pay, a dim result and a warning
+        var recipe = menu.matching();
+        if (!wand.isEmpty() && recipe.isPresent() && !menu.affordable() && minecraft != null
+                && minecraft.level != null) {
+            ItemStack made = recipe.get().value().assemble(menu.grid(), minecraft.level.registryAccess());
+            RenderSystem.enableBlend();
+            RenderSystem.setShaderColor(0.33F, 0.33F, 0.33F, 0.66F);
+            graphics.renderItem(made, leftPos + ArcaneWorkbenchMenu.RESULT_X, topPos + ArcaneWorkbenchMenu.RESULT_Y);
+            graphics.renderItemDecorations(font, made, leftPos + ArcaneWorkbenchMenu.RESULT_X,
+                    topPos + ArcaneWorkbenchMenu.RESULT_Y);
+            graphics.flush();
+            RenderSystem.setShaderColor(1.0F, 1.0F, 1.0F, 1.0F);
             Component warning = Component.translatable("gui.alchemia.not_enough_vis");
             graphics.pose().pushPose();
             graphics.pose().translate(leftPos + WARNING_X, topPos + WARNING_Y, 200);

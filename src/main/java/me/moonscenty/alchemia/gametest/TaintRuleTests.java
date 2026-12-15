@@ -86,16 +86,15 @@ public class TaintRuleTests {
         helper.succeed();
     }
 
-    // no tool is right for the original's taint, so it gives nothing; the tables keep what its code meant
+    // original MaterialTaint never asks for a tool, and a piston breaks it
     @GameTest(template = TEMPLATE)
     public static void taintedGroundKeepsTheOriginalsDrops(GameTestHelper helper) {
         for (Block block : List.of(ModBlocks.TAINT_SOIL.get(), ModBlocks.TAINT_CRUST.get(), ModBlocks.FLESH_BLOCK.get(),
                 ModBlocks.TAINT_FIBRE.get())) {
             BlockState state = block.defaultBlockState();
-            helper.assertTrue(state.requiresCorrectToolForDrops()
-                    && !new ItemStack(Items.DIAMOND_PICKAXE).isCorrectToolForDrops(state)
-                    && !new ItemStack(Items.DIAMOND_SHOVEL).isCorrectToolForDrops(state)
-                    && !new ItemStack(Items.DIAMOND_HOE).isCorrectToolForDrops(state), block + " suits no tool");
+            helper.assertFalse(state.requiresCorrectToolForDrops(), block + " drops by hand");
+            helper.assertTrue(state.getPistonPushReaction() == net.minecraft.world.level.material.PushReaction.DESTROY,
+                    block + " breaks when pushed");
         }
         ItemStack silk = enchanted(helper, Enchantments.SILK_TOUCH);
         for (Block block : List.of(ModBlocks.TAINT_SOIL.get(), ModBlocks.TAINT_CRUST.get())) {

@@ -54,7 +54,7 @@ public class TaintedLandFloorFeature extends Feature<NoneFeatureConfiguration> {
         for (int y = level.getMinBuildHeight() + 10; y <= top; y++) {
             BlockPos at = column.atY(y + 1);
             if (level.getBlockState(at).isAir()) {
-                return at.above();
+                return at;
             }
         }
         return null;
