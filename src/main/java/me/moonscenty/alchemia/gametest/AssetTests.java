@@ -61,4 +61,23 @@ public class AssetTests {
         helper.assertTrue(missing.isEmpty(), "pictures nothing provides: " + missing);
         helper.succeed();
     }
+
+    @GameTest(template = TEMPLATE)
+    public static void everySubtitleHasWords(GameTestHelper helper) throws IOException {
+        var file = ModList.get().getModFileById(Alchemia.MODID).getFile();
+        JsonObject sounds = JsonParser.parseString(Files.readString(
+                file.findResource("assets", Alchemia.MODID, "sounds.json"))).getAsJsonObject();
+        JsonObject words = JsonParser.parseString(Files.readString(
+                file.findResource("assets", Alchemia.MODID, "lang", "en_us.json"))).getAsJsonObject();
+        Set<String> missing = new TreeSet<>();
+        for (var entry : sounds.entrySet()) {
+            JsonElement subtitle = entry.getValue().getAsJsonObject().get("subtitle");
+            if (subtitle != null && !words.has(subtitle.getAsString())) {
+                missing.add(entry.getKey());
+            }
+        }
+        helper.assertTrue(sounds.size() > 50, "read the sounds, " + sounds.size());
+        helper.assertTrue(missing.isEmpty(), "sounds with no subtitle words: " + missing);
+        helper.succeed();
+    }
 }

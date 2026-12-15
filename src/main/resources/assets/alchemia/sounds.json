@@ -1,6 +1,6 @@
 {
   "wisp.live": {
-    "subtitle": "subtitles.alchemia.wisp.ambient",
+    "subtitle": "subtitles.alchemia.wisp.live",
     "sounds": [
       "alchemia:legacy/wisplive1",
       "alchemia:legacy/wisplive2",
@@ -8,20 +8,20 @@
     ]
   },
   "wisp.dead": {
-    "subtitle": "subtitles.alchemia.wisp.death",
+    "subtitle": "subtitles.alchemia.wisp.dead",
     "sounds": [
       "alchemia:legacy/wispdead"
     ]
   },
   "zap": {
-    "subtitle": "subtitles.alchemia.wisp.zap",
+    "subtitle": "subtitles.alchemia.zap",
     "sounds": [
       "alchemia:legacy/zap1",
       "alchemia:legacy/zap2"
     ]
   },
   "ice": {
-    "subtitle": "subtitles.alchemia.pech.blast",
+    "subtitle": "subtitles.alchemia.ice",
     "sounds": [
       "alchemia:legacy/ice1",
       "alchemia:legacy/ice2",
@@ -29,7 +29,7 @@
     ]
   },
   "pech.idle": {
-    "subtitle": "subtitles.alchemia.pech.ambient",
+    "subtitle": "subtitles.alchemia.pech.idle",
     "sounds": [
       "alchemia:legacy/pech_idle1",
       "alchemia:legacy/pech_idle2",
@@ -37,7 +37,7 @@
     ]
   },
   "pech.hit": {
-    "subtitle": "subtitles.alchemia.pech.hurt",
+    "subtitle": "subtitles.alchemia.pech.hit",
     "sounds": [
       "alchemia:legacy/pech_hit1",
       "alchemia:legacy/pech_hit2"
@@ -138,7 +138,7 @@
     ]
   },
   "swarm": {
-    "subtitle": "subtitles.alchemia.swarm.ambient",
+    "subtitle": "subtitles.alchemia.swarm",
     "sounds": [
       "alchemia:legacy/swarm1",
       "alchemia:legacy/swarm2",
@@ -152,14 +152,14 @@
     ]
   },
   "fly": {
-    "subtitle": "subtitles.alchemia.swarm.buzz",
+    "subtitle": "subtitles.alchemia.fly",
     "sounds": [
       "alchemia:legacy/fly1",
       "alchemia:legacy/fly2"
     ]
   },
   "roots": {
-    "subtitle": "subtitles.alchemia.taintacle.ambient",
+    "subtitle": "subtitles.alchemia.roots",
     "sounds": [
       "alchemia:legacy/roots1",
       "alchemia:legacy/roots2",
@@ -167,7 +167,7 @@
     ]
   },
   "tentacle": {
-    "subtitle": "subtitles.alchemia.taintacle.lash",
+    "subtitle": "subtitles.alchemia.tentacle",
     "sounds": [
       "alchemia:legacy/tentacle1",
       "alchemia:legacy/tentacle2",
@@ -182,7 +182,7 @@
     ]
   },
   "cameraclack": {
-    "subtitle": "subtitles.alchemia.golem.clack",
+    "subtitle": "subtitles.alchemia.cameraclack",
     "sounds": [
       "alchemia:legacy/cameraclack1",
       "alchemia:legacy/cameraclack2",
@@ -190,14 +190,14 @@
     ]
   },
   "tool": {
-    "subtitle": "subtitles.alchemia.golem.death",
+    "subtitle": "subtitles.alchemia.tool",
     "sounds": [
       "alchemia:legacy/tool1",
       "alchemia:legacy/tool2"
     ]
   },
   "wand": {
-    "subtitle": "subtitles.alchemia.made",
+    "subtitle": "subtitles.alchemia.wand",
     "sounds": [
       "alchemia:legacy/wand1",
       "alchemia:legacy/wand2",
@@ -205,13 +205,13 @@
     ]
   },
   "craftstart": {
-    "subtitle": "subtitles.alchemia.golem_press.start",
+    "subtitle": "subtitles.alchemia.craftstart",
     "sounds": [
       "alchemia:legacy/craftstart"
     ]
   },
   "chant": {
-    "subtitle": "subtitles.alchemia.cultist.chant",
+    "subtitle": "subtitles.alchemia.chant",
     "sounds": [
       "alchemia:legacy/chant1",
       "alchemia:legacy/chant2",
@@ -219,38 +219,38 @@
     ]
   },
   "monolith": {
-    "subtitle": "subtitles.alchemia.cultist_portal.ambient",
+    "subtitle": "subtitles.alchemia.monolith",
     "sounds": [
       "alchemia:legacy/monolith"
     ]
   },
   "wandfail": {
-    "subtitle": "subtitles.alchemia.cultist_portal.summon",
+    "subtitle": "subtitles.alchemia.wandfail",
     "sounds": [
       "alchemia:legacy/wandfail"
     ]
   },
   "egattack": {
-    "subtitle": "subtitles.alchemia.cultist.cast",
+    "subtitle": "subtitles.alchemia.egattack",
     "sounds": [
       "alchemia:legacy/egattack"
     ]
   },
   "shock": {
-    "subtitle": "subtitles.alchemia.golem_orb.burst",
+    "subtitle": "subtitles.alchemia.shock",
     "sounds": [
       "alchemia:legacy/shock1",
       "alchemia:legacy/shock2"
     ]
   },
   "learn": {
-    "subtitle": "subtitles.alchemia.crimson_rites.read",
+    "subtitle": "subtitles.alchemia.learn",
     "sounds": [
       "alchemia:legacy/learn"
     ]
   },
   "crabtalk": {
-    "subtitle": "subtitles.alchemia.eldritch_crab.ambient",
+    "subtitle": "subtitles.alchemia.crabtalk",
     "sounds": [
       "alchemia:legacy/crabtalk1",
       "alchemia:legacy/crabtalk2",
@@ -258,32 +258,32 @@
     ]
   },
   "crabclaw": {
-    "subtitle": "subtitles.alchemia.eldritch_crab.bite",
+    "subtitle": "subtitles.alchemia.crabclaw",
     "sounds": [
       "alchemia:legacy/crabclaw"
     ]
   },
   "crabdeath": {
-    "subtitle": "subtitles.alchemia.eldritch_crab.death",
+    "subtitle": "subtitles.alchemia.crabdeath",
     "sounds": [
       "alchemia:legacy/crabdeath"
     ]
   },
   "egidle": {
-    "subtitle": "subtitles.alchemia.eldritch_guardian.ambient",
+    "subtitle": "subtitles.alchemia.egidle",
     "sounds": [
       "alchemia:legacy/egidle1",
       "alchemia:legacy/egidle2"
     ]
   },
   "egscreech": {
-    "subtitle": "subtitles.alchemia.eldritch_guardian.screech",
+    "subtitle": "subtitles.alchemia.egscreech",
     "sounds": [
       "alchemia:legacy/egscreech"
     ]
   },
   "egdeath": {
-    "subtitle": "subtitles.alchemia.eldritch_guardian.death",
+    "subtitle": "subtitles.alchemia.egdeath",
     "sounds": [
       "alchemia:legacy/egdeath"
     ]

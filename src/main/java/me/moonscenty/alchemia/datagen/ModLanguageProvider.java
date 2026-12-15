@@ -362,6 +362,42 @@ public abstract class ModLanguageProvider extends LanguageProvider {
         addItem(ModItems.SINISTER_STONE, pick("Sinister Lodestone", "불길한 자석"));
         add("subtitles.alchemia.key", pick("Dial clicks", "다이얼이 딸깍인다"));
         add("subtitles.alchemia.doorfail", pick("Door holds fast", "문이 버틴다"));
+        add("subtitles.alchemia.alembicknock", pick("Glassware knocks", "유리 기구가 똑똑 울린다"));
+        add("subtitles.alchemia.coins", pick("Coins jingle", "동전이 짤랑인다"));
+        add("subtitles.alchemia.learn", pick("Something is understood", "깨달음이 온다"));
+        add("subtitles.alchemia.egattack", pick("Eldritch force strikes", "섬뜩한 기운이 덮친다"));
+        add("subtitles.alchemia.chant", pick("Cultist chants", "교단원이 주문을 읊는다"));
+        add("subtitles.alchemia.monolith", pick("Portal hums", "차원문이 웅웅거린다"));
+        add("subtitles.alchemia.wandfail", pick("Magic fizzles", "마법이 픽 꺼진다"));
+        add("subtitles.alchemia.crabtalk", pick("Eldritch Crab clicks", "엘드리치 게가 딸깍거린다"));
+        add("subtitles.alchemia.crabclaw", pick("Claw snaps", "집게가 딱 문다"));
+        add("subtitles.alchemia.crabdeath", pick("Eldritch Crab dies", "엘드리치 게가 죽는다"));
+        add("subtitles.alchemia.egidle", pick("Eldritch Guardian murmurs", "엘드리치 수호자가 웅얼거린다"));
+        add("subtitles.alchemia.egdeath", pick("Eldritch Guardian dies", "엘드리치 수호자가 쓰러진다"));
+        add("subtitles.alchemia.egscreech", pick("Eldritch Guardian screeches", "엘드리치 수호자가 비명을 지른다"));
+        add("subtitles.alchemia.cameraclack", pick("Something clicks", "무언가 딸깍인다"));
+        add("subtitles.alchemia.tool", pick("Tool clinks", "도구가 달그락거린다"));
+        add("subtitles.alchemia.shock", pick("Electricity crackles", "전기가 지직거린다"));
+        add("subtitles.alchemia.craftstart", pick("Working begins", "작업이 시작된다"));
+        add("subtitles.alchemia.gore", pick("Flesh squelches", "살덩이가 철퍽인다"));
+        add("subtitles.alchemia.jacobs", pick("Sparks buzz", "불꽃이 지지직 튄다"));
+        add("subtitles.alchemia.wand", pick("Magic chimes", "마법이 울린다"));
+        add("subtitles.alchemia.pech.idle", pick("Pech mutters", "페크가 중얼거린다"));
+        add("subtitles.alchemia.ice", pick("Ice cracks", "얼음이 갈라진다"));
+        add("subtitles.alchemia.pech.charge", pick("Pech charges", "페크가 달려든다"));
+        add("subtitles.alchemia.pech.death", pick("Pech dies", "페크가 죽는다"));
+        add("subtitles.alchemia.pech.dice", pick("Dice rattle", "주사위가 달그락 구른다"));
+        add("subtitles.alchemia.pech.hit", pick("Pech hurts", "페크가 다친다"));
+        add("subtitles.alchemia.pech.trade", pick("Pech haggles", "페크가 흥정한다"));
+        add("subtitles.alchemia.swarm", pick("Swarm buzzes", "떼가 윙윙거린다"));
+        add("subtitles.alchemia.swarm.attack", pick("Swarm stings", "떼가 쏘아 댄다"));
+        add("subtitles.alchemia.fly", pick("Something flits", "무언가 붕붕 날아다닌다"));
+        add("subtitles.alchemia.roots", pick("Roots creep", "뿌리가 꿈틀거린다"));
+        add("subtitles.alchemia.tentacle", pick("Tentacle lashes", "촉수가 후려친다"));
+        add("subtitles.alchemia.urnbreak", pick("Urn shatters", "항아리가 깨진다"));
+        add("subtitles.alchemia.wisp.live", pick("Wisp hums", "위습이 웅웅거린다"));
+        add("subtitles.alchemia.wisp.dead", pick("Wisp fades", "위습이 사그라진다"));
+        add("subtitles.alchemia.zap", pick("Energy zaps", "기운이 찌릿 튄다"));
         java.util.Map<net.minecraft.world.item.DyeColor, String[]> dyes = java.util.Map.ofEntries(
                 java.util.Map.entry(net.minecraft.world.item.DyeColor.WHITE, new String[] {"White", "흰색"}),
                 java.util.Map.entry(net.minecraft.world.item.DyeColor.ORANGE, new String[] {"Orange", "주황색"}),
