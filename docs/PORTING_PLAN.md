@@ -1583,9 +1583,17 @@ python tools/remap_tiny.py legacymappings/mappings tc4/decompiled/thaumcraft tc4
   - [x] **묶음 10C-1: Traveling Trunk** (2026-12-15). 주인을 뛰어 따라다니고(20칸보다 멀면 주인 둘레로 순간이동, 차원도 따라감), 화면 버튼으로 제자리에 세울 수 있는 궤짝을 옮겼다. 업그레이드 하나를 끼우며 공기는 더 빨리, 땅은 한 줄 더, 불은 주인을 친 것을 물고, 물은 거의 다치지 않고 주인만 열고 줍게, 질서는 종으로 주울 때 물건을 품은 채로, 엔트로피는 둘레 물건을 빨아들인다. 음식으로 낫고, 종으로 주우면 Shift일 때 업그레이드가 반 확률로 떨어진다. 몸은 원본 ModelTrunk를 읽고, 아이템은 원본처럼 옛 상자 모양에 trunk.png를 입힌다. TC4는 주인을 이름으로 찾지만 UUID로 찾는다.
   - [x] **묶음 10C-2: 골렘학 연구와 레시피** (2026-12-15). 골렘학 연구 38개를 TC4 자리·상·부모대로 넣고 본문을 우리 말로 썼다. 코어와 궤짝의 강화 쪽은 그 강화를 알아야 나타나며, 코어 쪽 여덟은 강화 그림을 띄운다. 골렘 몸체 여덟·코어 일곱은 도가니, 빈 코어·강화 여섯·종·족쇄·장신구 여덟은 비전 제작, 코어 다섯·궤짝·고급 골렘은 주입으로 만든다. 고급 골렘 주입은 원본처럼 넣은 골렘을 그대로 두고 고급만 켠다(코어·강화 유지). 살덩이 골렘을 만들면 뒤틀림이 붙고, Golem 엔티티에 상(공기·땅·마법 2)을 달았다.
   - [x] **Golemancer's Bell 표시 모두 지우기** (2026-12-15). TC4처럼 종을 든 채 포커스 키를 누르면 이어진 골렘과 종의 표시가 모두 지워진다(10A에서 빠졌던 것). 연구 본문도 우리 키 이름으로 고쳤다.
+  - [x] **TC4가 코드로 그리던 것** (2026-12-15)
+    - 밸브: 막대에 `pipe_valve` 그림을 두께 0.1로 세워 붙인다(TC4 `renderValve`). 돌릴 때 내려가는 거리도 TC4대로 한 바퀴에 0.12다(TC5의 0.03+0.09와 0.75 축소를 걷어냈다).
+    - 완드·지팡이·셉터: TC5 `wand.obj`가 TC4 jar에 없어 아무것도 그려지지 않았다. TC4 `ModelWand`의 막대·마개·포커스 상자를 코드로 그린다. 지팡이는 막대 ×2·마개 셋, 셉터는 큰 마개와 둘레를 도는 룬 열 개, Blaze 막대는 빛난다. 포커스는 색을 입힌 `wand.png` 상자(빛 195~215), 장식 그림(Hellbat·Trade·Warding)과 속 그림(Pech·Portable Hole·Primal·Warding)이 있으면 함께 그린다. 10월 31일에는 `spec_h.png`를 입힌다.
+    - 쓰는 동안: TC4처럼 손잡이 쪽을 축으로 60° 들어 올리고, 노드에서 뽑거나 흔드는 포커스면 크게 흔들고 Excavation·Fire·Shock(Fireball·Earth Shock 없음)이면 잘게 떤다.
+    - 놓는 틀은 아이템 변환값이 맞춰져 있던 예전 메시 자리에 가운데를 맞췄다(1.21 적응).
+    - 낱개 Wand Rod·Wand Cap 아이템은 TC4처럼 `items/` 아이콘을 쓴다(완드에 입히는 재질 시트를 쓰고 있었다).
+    - 모델 읽개: 1.7.10은 상자를 만들 때의 텍스처 크기로 UV를 굳힌다. 상자마다 그 크기를 기억하게 고쳤다. 이로써 `ModelWand`, Bellows 주머니, Arcane Bore 몸통·노즐, Eldritch Golem 앞 천의 UV도 바로잡혔다.
+    - Research Table 몸체, 관, 결정은 이미 TC4 렌더러대로 그려지고 있었다.
 - [ ] **2단계: 빈 것 채우기**
   - TC5 JSON 블록 모양을 쓰던 블록(Research Table, Arcane Workbench, Crucible, 받침대, 양초, 램프, Arcane Ear, Focal Manipulator, Infernal Furnace, Mnemonic Matrix, 탁자 등): TC4 렌더러·블록 그림(`lamp_side/top`, `arcaneear*`, `crucible1~6`, `pipe_*`, `pedestal_*`, `metalbase` …)을 보고 우리 JSON을 새로 짓는다.
-  - TC4가 코드로 그리던 것: 밸브 고리(밸브 그림을 두께 있게, 지금은 막대만 그린다), Research Table 몸체(TC4는 두 칸짜리라 지금은 잉크병·두루마리만), 완드·지팡이·관·결정 메시.
+  - ~~TC4가 코드로 그리던 것: 밸브 고리(밸브 그림을 두께 있게, 지금은 막대만 그린다), Research Table 몸체(TC4는 두 칸짜리라 지금은 잉크병·두루마리만), 완드·지팡이·관·결정 메시.~~ → 2026-12-15에 끝냈다. 아래 "TC4가 코드로 그리던 것" 참고.
   - TC4 그림이 없는 것: Levitator·Recharge Pedestal, 깃발 아이템, 오염 성장, Eldritch Lock, 번개 고리. 게임플레이를 TC4로 옮기며 맞춘다.
   - 배치가 TC5와 다른 시트: Research Table 화면(`guiresearchtable2`), 연구 목록(`gui_research`), `hud`, 주입 행렬. 화면에서 보고 좌표를 맞춘다.
   - ~~`nodes.png` 7줄(ASTRAL)은 TC4에 없다.~~ → 노드를 TC4로 옮기며 시트를 통째로 쓴다.

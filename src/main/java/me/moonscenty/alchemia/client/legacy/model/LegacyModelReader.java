@@ -750,7 +750,7 @@ public final class LegacyModelReader {
             float grow, float px, float py) {
         LegacyPart part = new LegacyPart(name, u, v, textureWidth, textureHeight);
         part.mirror = mirror;
-        part.boxes.add(new LegacyPart.Box(u, v, x, y, z, w, h, d, grow, mirror));
+        part.boxes.add(new LegacyPart.Box(u, v, x, y, z, w, h, d, grow, mirror, textureWidth, textureHeight));
         part.x = px;
         part.y = py;
         return part;
@@ -800,7 +800,7 @@ public final class LegacyModelReader {
             return;
         }
         part.boxes.add(new LegacyPart.Box(part.u, part.v, asFloat(a[0], 0), asFloat(a[1], 0), asFloat(a[2], 0),
-                w, h, d, grow, part.mirror));
+                w, h, d, grow, part.mirror, part.textureWidth, part.textureHeight));
     }
 
     private enum Self {

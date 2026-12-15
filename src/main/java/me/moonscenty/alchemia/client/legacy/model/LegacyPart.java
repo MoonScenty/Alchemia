@@ -4,8 +4,9 @@ import java.util.ArrayList;
 import java.util.List;
 
 public final class LegacyPart {
+    // a box keeps the sheet size it was added under; setTextureSize afterwards does not move it
     public record Box(int u, int v, float x, float y, float z, int width, int height, int depth, float grow,
-            boolean mirror) {
+            boolean mirror, int textureWidth, int textureHeight) {
     }
 
     String name;

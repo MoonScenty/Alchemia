@@ -74,8 +74,7 @@ public final class LegacyAssets {
     public static final String BORE_BASE = "bore_base";
     public static final String JAR = "jar";
 
-    public static final String WAND_MESH = "models/legacy/wand.obj";
-    public static final String STAFF_MESH = "models/legacy/staff.obj";
+    public static final String WAND = "wand";
 
 
     public static final String ALEMBIC_MESH = "models/legacy/alembic.obj";
@@ -107,6 +106,7 @@ public final class LegacyAssets {
             model(ROBE, "gear/ModelRobe", "(F)V", 1.0F),
             model(ROBE_SKIRT, "gear/ModelRobe", "(F)V", 0.5F),
             model(VALVE, "ModelTubeValve", "()V"),
+            model(WAND, "gear/ModelWand", "()V"),
             model(FIREBAT, "entities/ModelFireBat", "()V"),
             model(PECH, "entities/ModelPech", "()V"),
             model(TAINTACLE, "entities/ModelTaintacle", "(I)V", 10),
@@ -339,6 +339,16 @@ public final class LegacyAssets {
         all.add(wandPart("focus_hole", "items/focus_portablehole"));
         all.add(wandPart("focus_warding", "items/focus_warding"));
         all.add(wandPart("focus_warding_ornament", "items/focus_warding_orn"));
+        all.add(wandPart("focus_hellbat_ornament", "items/focus_hellbat_orn"));
+        all.add(wandPart("focus_trade_ornament", "items/focus_trade_orn"));
+        for (String[] deep : new String[][] {{"pech", "pech"}, {"hole", "portablehole"}, {"primal", "primal"},
+                {"warding", "warding"}}) {
+            all.add(wandPart("focus_" + deep[0] + "_depth", "items/focus_" + deep[1] + "_depth"));
+        }
+        all.add(wandPart("focus_orb", "models/wand"));
+        all.add(wandPart("focus_orb_halloween", "models/spec_h"));
+        all.add(wandPart("rod_wood_mat", "models/wand_rod_wood"));
+        all.add(wandPart("rod_primal_mat", "models/wand_rod_primal"));
 
         all.add(LegacyAsset.of("textures/gui/arcane_workbench.png").four("textures/gui/gui_arcaneworkbench.png"));
         all.add(LegacyAsset.of("textures/gui/focal_manipulator.png").four("textures/gui/gui_wandtable.png"));
@@ -403,7 +413,7 @@ public final class LegacyAssets {
             all.add(LegacyAsset.of("textures/block/legacy/" + face + ".png").four("textures/blocks/" + face + ".png"));
         }
         for (String pipe : List.of("pipe_1", "pipe_2", "pipe_3", "pipe_filter", "pipe_filter_core", "pipe_buffer",
-                "pipe_restrict", "pipe_oneway")) {
+                "pipe_restrict", "pipe_oneway", "pipe_valve")) {
             all.add(block("legacy/" + pipe, pipe));
         }
         all.add(block("alchemical_furnace_front", "al_furnace_front_off"));

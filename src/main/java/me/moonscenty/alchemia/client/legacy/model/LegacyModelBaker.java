@@ -75,10 +75,10 @@ public final class LegacyModelBaker {
     }
 
     private static void add(PartDefinition parent, LegacyPart part, String name, LegacyModel model) {
-        float scaleU = (float) part.textureWidth() / model.textureWidth();
-        float scaleV = (float) part.textureHeight() / model.textureHeight();
         CubeListBuilder cubes = CubeListBuilder.create();
         for (LegacyPart.Box box : part.boxes()) {
+            float scaleU = (float) box.textureWidth() / model.textureWidth();
+            float scaleV = (float) box.textureHeight() / model.textureHeight();
             cubes.texOffs(box.u(), box.v()).mirror(box.mirror()).addBox(box.x(), box.y(), box.z(), box.width(),
                     box.height(), box.depth(), new CubeDeformation(box.grow()), scaleU, scaleV);
         }

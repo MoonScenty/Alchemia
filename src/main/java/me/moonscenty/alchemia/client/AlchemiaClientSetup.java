@@ -78,7 +78,7 @@ public class AlchemiaClientSetup {
                 .computeIfPresent(BlockModelShaper.stateToModelLocation(state),
                         (location, ours) -> new TaintFibreModel(ours, state)));
         event.getModels().computeIfPresent(ModelResourceLocation.inventory(ModItems.WAND.getId()),
-                (location, ours) -> new LegacyWandModel(ours));
+                (location, ours) -> new WandRenderer.Switch(ours));
         // all three meshes are modelled lying down and stood up from the block's middle
         Matrix4f standing = new Matrix4f().translate(0.5F, 0.0F, 0.5F).rotateX((float) Math.toRadians(-90.0));
         List<LegacyMeshItemModel.Placed> stabilizer = new ArrayList<>();
@@ -119,7 +119,7 @@ public class AlchemiaClientSetup {
     @SubscribeEvent
     public static void registerExtraModels(ModelEvent.RegisterAdditional event) {
         event.register(ResearchTableRenderer.QUILL);
-        event.register(LegacyWandModel.STAFF);
+        event.register(WandRenderer.STAFF);
         event.register(GolemRenderer.CAST_ROD);
     }
 
@@ -295,6 +295,12 @@ public class AlchemiaClientSetup {
 
     @SubscribeEvent
     public static void registerClientExtensions(RegisterClientExtensionsEvent event) {
+        event.registerItem(new net.neoforged.neoforge.client.extensions.common.IClientItemExtensions() {
+            @Override
+            public net.minecraft.client.renderer.BlockEntityWithoutLevelRenderer getCustomRenderer() {
+                return WandRenderer.get();
+            }
+        }, ModItems.WAND.get());
         event.registerItem(new net.neoforged.neoforge.client.extensions.common.IClientItemExtensions() {
             @Override
             public net.minecraft.client.renderer.BlockEntityWithoutLevelRenderer getCustomRenderer() {

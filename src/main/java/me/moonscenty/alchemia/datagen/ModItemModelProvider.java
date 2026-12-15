@@ -215,7 +215,8 @@ public class ModItemModelProvider extends ItemModelProvider {
     }
 
     private void wands() {
-        var wand = getBuilder("wand").texture("particle", modLoc("item/wand/rod_greatwood"));
+        var wand = getBuilder("wand").parent(new net.neoforged.neoforge.client.model.generators.ModelFile
+                .UncheckedModelFile("builtin/entity")).texture("particle", modLoc("item/wand/rod_greatwood"));
         held(wand, ItemDisplayContext.GUI, 0, 45, -45, 0, 0, 0, 0.72F);
         held(wand, ItemDisplayContext.GROUND, 0, 0, 0, 0, 2, 0, 0.5F);
         held(wand, ItemDisplayContext.FIXED, 0, 0, -45, 0, 0, 0, 0.8F);
@@ -224,7 +225,8 @@ public class ModItemModelProvider extends ItemModelProvider {
         held(wand, ItemDisplayContext.FIRST_PERSON_RIGHT_HAND, 0, -90, -20, 1.13F, 3.2F, 1.13F, 0.68F);
         held(wand, ItemDisplayContext.FIRST_PERSON_LEFT_HAND, 0, 90, 20, 1.13F, 3.2F, 1.13F, 0.68F);
         held(wand, ItemDisplayContext.HEAD, 0, 0, 0, 0, 13, 7, 1.0F);
-        var staff = getBuilder("staff").texture("particle", modLoc("item/wand/rod_greatwood"));
+        var staff = getBuilder("staff").parent(new net.neoforged.neoforge.client.model.generators.ModelFile
+                .UncheckedModelFile("builtin/entity")).texture("particle", modLoc("item/wand/rod_greatwood"));
         held(staff, ItemDisplayContext.GUI, 0, 45, -45, 0, 0, 0, 0.63F);
         held(staff, ItemDisplayContext.GROUND, 0, 0, 0, 0, 2, 0, 0.5F);
         held(staff, ItemDisplayContext.FIXED, 0, 0, -45, 0, 0, 0, 0.7F);
@@ -236,7 +238,7 @@ public class ModItemModelProvider extends ItemModelProvider {
 
         for (String cap : ModItems.WAND_CAPS.keySet()) {
             withExistingParent("wand_cap_" + cap, mcLoc("item/generated"))
-                    .texture("layer0", modLoc("item/wand/cap_" + cap + "_mat"));
+                    .texture("layer0", modLoc("item/wand/cap_" + cap));
             if (ModItems.INERT_CAPS.containsKey(cap)) {
                 withExistingParent("wand_cap_" + cap + "_inert", mcLoc("item/generated"))
                         .texture("layer0", modLoc("item/wand/cap_" + cap + "_inert_mat"));
@@ -324,7 +326,7 @@ public class ModItemModelProvider extends ItemModelProvider {
         for (String rod : ModItems.WAND_RODS.keySet()) {
             String picture = rod.endsWith("_staff")
                     ? "item/wand/staff_rod_" + rod.substring(0, rod.length() - "_staff".length())
-                    : "item/wand/rod_" + rod + "_mat";
+                    : "item/wand/rod_" + rod;
             withExistingParent("wand_rod_" + rod, mcLoc("item/handheld")).texture("layer0", modLoc(picture));
         }
     }

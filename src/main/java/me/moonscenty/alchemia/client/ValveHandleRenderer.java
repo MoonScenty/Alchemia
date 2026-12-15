@@ -22,6 +22,7 @@ import net.minecraft.world.level.block.state.BlockState;
 
 public class ValveHandleRenderer implements BlockEntityRenderer<ValveTubeBlockEntity> {
     static final ResourceLocation TEXTURE = Alchemia.id("textures/entity/valve.png");
+    private static final ResourceLocation RING = Alchemia.id("block/legacy/pipe_valve");
     private static final float SHUT = 360.0F;
     private static final float PER_TICK = 20.0F;
 
@@ -50,12 +51,16 @@ public class ValveHandleRenderer implements BlockEntityRenderer<ValveTubeBlockEn
         pose.translate(0.5, 0.5, 0.5);
         pointAlong(pose, state.getValue(ValveTubeBlock.FACING));
         pose.mulPose(Axis.YP.rotationDegrees(-turned * 1.5F));
-        pose.translate(0.0, -0.03 - turned / SHUT * 0.09, 0.0);
-        var buffer = buffers.getBuffer(RenderType.entityCutoutNoCull(TEXTURE));
-        pose.pushPose();
-        pose.scale(0.75F, 1.0F, 0.75F);
-        rod.render(pose, buffer, light, OverlayTexture.NO_OVERLAY);
-        pose.popPose();
+        pose.translate(0.0, -(turned / SHUT) * 0.12, 0.0);
+        rod.render(pose, buffers.getBuffer(RenderType.entityCutoutNoCull(TEXTURE)), light,
+                OverlayTexture.NO_OVERLAY);
+        // original renderValve: the pipe_valve icon drawn thick, laid across the stem
+        pose.mulPose(Axis.XP.rotationDegrees(90.0F));
+        pose.translate(-0.25F, -0.25F, -0.25F);
+        pose.scale(0.5F, 0.5F, 0.5F);
+        WandRenderer.flatIcon(pose, buffers.getBuffer(RenderType.entityCutoutNoCull(
+                net.minecraft.world.inventory.InventoryMenu.BLOCK_ATLAS)), net.minecraft.client.Minecraft.getInstance()
+                .getTextureAtlas(net.minecraft.world.inventory.InventoryMenu.BLOCK_ATLAS).apply(RING), 0.1F, light);
         pose.popPose();
     }
 
