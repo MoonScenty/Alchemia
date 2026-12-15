@@ -293,13 +293,35 @@ public class AlchemiaClientSetup {
         // original BlockMagicalLeaves.colorMultiplier: the biome's foliage
         event.register((state, level, pos, tint) -> level == null || pos == null
                 ? net.minecraft.world.level.FoliageColor.getDefaultColor()
-                : net.minecraft.client.renderer.BiomeColors.getAverageFoliageColor(level, pos),
+                : nineBiomes(pos, net.minecraft.client.renderer.BiomeColors.FOLIAGE_COLOR_RESOLVER),
                 ModBlocks.GREATWOOD.leaves().get());
         // original BlockTaintFibres.colorMultiplier: the biome's grass
         event.register((state, level, pos, tint) -> level == null || pos == null
                 ? net.minecraft.world.level.GrassColor.get(0.5, 1.0)
-                : net.minecraft.client.renderer.BiomeColors.getAverageGrassColor(level, pos),
+                : nineBiomes(pos, net.minecraft.client.renderer.BiomeColors.GRASS_COLOR_RESOLVER),
                 ModBlocks.TAINT_FIBRE.get(), ModBlocks.TAINT_SOIL.get());
+    }
+
+    // original: the 3x3 biomes round the block, each asked for its colour at the block itself
+    private static int nineBiomes(net.minecraft.core.BlockPos pos, net.minecraft.world.level.ColorResolver colour) {
+        net.minecraft.client.multiplayer.ClientLevel level = Minecraft.getInstance().level;
+        if (level == null) {
+            return 0xFFFFFF;
+        }
+        int red = 0;
+        int green = 0;
+        int blue = 0;
+        net.minecraft.core.BlockPos.MutableBlockPos at = new net.minecraft.core.BlockPos.MutableBlockPos();
+        for (int dz = -1; dz <= 1; dz++) {
+            for (int dx = -1; dx <= 1; dx++) {
+                int rgb = colour.getColor(level.getBiome(at.set(pos.getX() + dx, pos.getY(), pos.getZ() + dz)).value(),
+                        pos.getX(), pos.getZ());
+                red += rgb >> 16 & 0xFF;
+                green += rgb >> 8 & 0xFF;
+                blue += rgb & 0xFF;
+            }
+        }
+        return (red / 9 & 0xFF) << 16 | (green / 9 & 0xFF) << 8 | blue / 9 & 0xFF;
     }
 
     @SubscribeEvent

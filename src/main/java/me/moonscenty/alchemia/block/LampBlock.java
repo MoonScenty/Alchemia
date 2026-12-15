@@ -52,7 +52,7 @@ public class LampBlock extends BaseEntityBlock {
     public LampBlock(Kind kind, Properties properties) {
         super(properties);
         this.kind = kind;
-        registerDefaultState(stateDefinition.any().setValue(FACING, Direction.DOWN).setValue(ENABLED, false));
+        registerDefaultState(stateDefinition.any().setValue(FACING, Direction.DOWN).setValue(ENABLED, kind == Kind.ARCANE));
     }
 
     public Kind kind() {

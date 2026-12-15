@@ -1611,6 +1611,10 @@ python tools/remap_tiny.py legacymappings/mappings tc4/decompiled/thaumcraft tc4
     - 주입 돌 겉 그림은 그늘·AO 없이 그린다. Loot Urn·Crate는 AO를 켠다.
     - 부술 때 가루: Eldritch Altar·Obelisk·Cap은 `obsidiantile`, Eldritch Lock은 `deco_2`, Hungry Chest는 `woodplain`.
     - Warded 블록은 든 블록이 없으면 돌을 그리고, 든 블록의 모델 데이터(Warded Glass 이음 등)를 넘긴다.
+    - Arcane Lamp는 TC4처럼 꺼진 모습이 없고 늘 빛 15다. Growth·Fertility Lamp만 충전이 없으면 `_off` 그림·빛 8.
+    - Taint Soil·Fibrous Taint 풀 색과 Greatwood 잎 색은 TC4처럼 둘레 3×3 바이옴을 고르게 섞는다(설정의 섞기 범위를 따르지 않음).
+    - Alchemical Construct 둘은 TC4 `BlockMetalDevice`처럼 불투명 블록이 아니어서 빛이 지나가고, 위에 몹이 생기지 않는다. Glowing Crusted Stone 위에도 몹이 생기지 않는다(TC4 `BlockEldritch.canCreatureSpawn`).
+    - Ancient Doorway·Runed Stone 아이템은 TC4 렌더러처럼 손과 창에 아무것도 그리지 않는다(창작 목록에도 없다).
     - 남긴 것: 1.21은 월드 빛을 하늘 빛 0으로 강제할 수 없어 Levitator 띠는 블록 빛 11만 쓴다.
 - [ ] **2단계: 빈 것 채우기**
   - ~~TC5 JSON 블록 모양을 쓰던 블록(Research Table, Arcane Workbench, Crucible, 받침대, 양초, 램프, Arcane Ear, Focal Manipulator, Infernal Furnace, Mnemonic Matrix, 탁자 등): TC4 렌더러·블록 그림(`lamp_side/top`, `arcaneear*`, `crucible1~6`, `pipe_*`, `pedestal_*`, `metalbase` …)을 보고 우리 JSON을 새로 짓는다.~~ → 2026-12-15에 끝냈다. 위 "TC4 블록 모양" 참고.

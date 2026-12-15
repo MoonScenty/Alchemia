@@ -72,7 +72,8 @@ public class ModBlockStateProvider extends BlockStateProvider {
         ModBlocks.STONE_SETS.forEach(this::stoneSet);
         runedStone(ModBlocks.ARCANE_STONE.get(), "arcane_stone");
         // faces are picked per block in PickedFaceModel
-        simpleBlockWithItem(ModBlocks.RUNED_STONE.get(), models().cubeAll("runed_stone", modLoc("block/runed_stone")));
+        simpleBlock(ModBlocks.RUNED_STONE.get(), models().cubeAll("runed_stone", modLoc("block/runed_stone")));
+        unseenInHand(ModBlocks.RUNED_STONE, "block/runed_stone");
         simpleBlockWithItem(ModBlocks.ANCIENT_STONE_NO_SPAWN.get(), models().cubeAll("ancient_stone_no_spawn",
                 modLoc("block/ancient_stone")));
         obsidianTotems();
@@ -393,6 +394,7 @@ public class ModBlockStateProvider extends BlockStateProvider {
 
     // original BlockMetalDeviceRenderer: an upright 4..12 x 2..14 box; the nozzle is drawn by LampRenderer
     private void lamps() {
+        // original BlockMetalDevice 7 has no dark picture
         lamp(ModBlocks.ARCANE_LAMP, "lamp", "lamp");
         lamp(ModBlocks.GROWTH_LAMP, "lamp_grow", "lamp_grow_%s_off");
         lamp(ModBlocks.FERTILITY_LAMP, "lamp_fert", "lamp_fert_%s_off");
@@ -739,7 +741,8 @@ public class ModBlockStateProvider extends BlockStateProvider {
         simpleBlockWithItem(ModBlocks.ANCIENT_TILE.get(), models().cubeColumn("ancient_tile",
                 modLoc("block/ancient_tile"), modLoc("block/ancient_stone")));
         insetStone(ModBlocks.GLYPHED_STONE);
-        simpleBlockWithItem(ModBlocks.ANCIENT_DOORWAY);
+        simpleBlock(ModBlocks.ANCIENT_DOORWAY.get());
+        unseenInHand(ModBlocks.ANCIENT_DOORWAY, "block/ancient_doorway");
         simpleBlockWithItem(ModBlocks.CRUSTED_STONE);
         simpleBlockWithItem(ModBlocks.ALCHEMICAL_CONSTRUCT);
         simpleBlockWithItem(ModBlocks.ADVANCED_ALCHEMICAL_CONSTRUCT);
@@ -782,6 +785,12 @@ public class ModBlockStateProvider extends BlockStateProvider {
 
         simpleBlockWithItem(wood.leaves().get(), models().leaves(wood.leaves().getId().getPath(), blockTexture(wood.leaves().get())).renderType("cutout_mipped"));
         simpleBlock(wood.sapling().get(), models().cross(wood.sapling().getId().getPath(), blockTexture(wood.sapling().get())).renderType("cutout"));
+    }
+
+    // original BlockEldritchRenderer draws nothing in the hand for metas 7 to 10
+    private void unseenInHand(DeferredBlock<? extends Block> block, String particle) {
+        simpleBlockItem(block.get(), models().withExistingParent(block.getId().getPath() + "_inventory",
+                mcLoc("block/block")).texture("particle", modLoc(particle)));
     }
 
     // original BlockEldritchRenderer 4 and 5: a 2..14 cube in the hand; EldritchInsetModel draws the world faces

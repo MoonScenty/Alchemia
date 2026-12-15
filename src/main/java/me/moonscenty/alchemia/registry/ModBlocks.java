@@ -321,8 +321,9 @@ public class ModBlocks {
                 .sound(net.minecraft.world.level.block.SoundType.METAL)
                 .strength(1.0F, 12.0F)
                 .noOcclusion()
-                // original: 15 while charged, 8 otherwise
-                .lightLevel(state -> state.getValue(me.moonscenty.alchemia.block.LampBlock.ENABLED) ? 15 : 8));
+                // original: the arcane lamp 15, the others 15 while charged and 8 otherwise
+                .lightLevel(state -> kind == me.moonscenty.alchemia.block.LampBlock.Kind.ARCANE
+                        || state.getValue(me.moonscenty.alchemia.block.LampBlock.ENABLED) ? 15 : 8));
     }
 
     public static final DeferredBlock<me.moonscenty.alchemia.block.BellowsBlock> BELLOWS = register("bellows",
@@ -417,10 +418,10 @@ public class ModBlocks {
     public static final DeferredBlock<Block> ADVANCED_ALCHEMICAL_CONSTRUCT =
             register("advanced_alchemical_construct", () -> new Block(construct()));
 
-    // original BlockMetalDevice: hardness 3, resistance 17
+    // original BlockMetalDevice: hardness 3, resistance 17, not an opaque cube so nothing spawns on it
     private static BlockBehaviour.Properties construct() {
         return BlockBehaviour.Properties.of().mapColor(MapColor.METAL).strength(3.0F, 10.2F).sound(SoundType.METAL)
-                .requiresCorrectToolForDrops();
+                .requiresCorrectToolForDrops().noOcclusion().isValidSpawn(ModBlocks::never);
     }
 
     public static final DeferredBlock<me.moonscenty.alchemia.block.ItemGrateBlock> ITEM_GRATE = register("item_grate",
@@ -574,8 +575,10 @@ public class ModBlocks {
     // original BlockCosmeticSolid 14: light 4
     public static final DeferredBlock<Block> CRUSTED_STONE = register("crusted_stone",
             () -> new Block(stone(MapColor.COLOR_PURPLE).lightLevel(state -> 4)));
+    // original BlockEldritch: no creature spawns on any of it
     public static final DeferredBlock<Block> GLOWING_CRUSTED_STONE = register("glowing_crusted_stone",
-            () -> new Block(stone(MapColor.COLOR_PURPLE).strength(2.0F, 30.0F).lightLevel(state -> 12).noOcclusion()));
+            () -> new Block(stone(MapColor.COLOR_PURPLE).strength(2.0F, 30.0F).lightLevel(state -> 12).noOcclusion()
+                    .isValidSpawn(ModBlocks::never)));
     public static final DeferredBlock<me.moonscenty.alchemia.block.LootBlock> LOOT_URN = register("loot_urn",
             () -> new me.moonscenty.alchemia.block.LootBlock(BlockBehaviour.Properties.of().mapColor(MapColor.TERRACOTTA_ORANGE)
                     .strength(0.15F, 0.0F).noOcclusion().sound(new net.neoforged.neoforge.common.util.DeferredSoundType(
