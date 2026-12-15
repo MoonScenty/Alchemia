@@ -11,6 +11,13 @@ import me.moonscenty.alchemia.golem.GolemInventory;
 import me.moonscenty.alchemia.golem.GolemMarker;
 import me.moonscenty.alchemia.golem.GolemParts;
 import me.moonscenty.alchemia.golem.GolemType;
+import me.moonscenty.alchemia.AlchemiaConfig;
+import me.moonscenty.alchemia.entity.golem.ai.GolemCarryGoals;
+import me.moonscenty.alchemia.entity.golem.ai.GolemHomeGoals;
+import me.moonscenty.alchemia.entity.golem.ai.GolemPickupGoal;
+import me.moonscenty.alchemia.entity.golem.ai.GolemStacks;
+import me.moonscenty.alchemia.entity.golem.ai.GolemUseGoal;
+import me.moonscenty.alchemia.entity.golem.ai.GolemWork;
 import me.moonscenty.alchemia.item.WandItem;
 import me.moonscenty.alchemia.item.golem.GolemCoreItem;
 import me.moonscenty.alchemia.item.golem.GolemDecorationItem;
@@ -108,6 +115,8 @@ public class Golem extends AbstractGolem {
     public int rightArm;
     public int healing;
     public float bootup = -1.0F;
+    public ItemStack watched = ItemStack.EMPTY;
+    public final List<GolemWork.Timeout> timeouts = new ArrayList<>();
 
     public Golem(EntityType<? extends Golem> type, Level level) {
         super(type, level);
@@ -263,6 +272,55 @@ public class Golem extends AbstractGolem {
         return !toggle(NO_PLAYERS);
     }
 
+    public boolean matchesTags() {
+        return toggle(ORE_DICTIONARY);
+    }
+
+    public boolean ignoresDamage() {
+        return toggle(IGNORE_DAMAGE);
+    }
+
+    public boolean ignoresComponents() {
+        return toggle(IGNORE_NBT);
+    }
+
+    // original passes the entropy upgrade as the "fuzzy" flag to its item lists
+    public boolean fuzzy() {
+        return upgradeAmount(GolemParts.ENTROPY) > 0;
+    }
+
+    public boolean same(ItemStack a, ItemStack b) {
+        return GolemStacks.same(a, b, matchesTags(), ignoresDamage(), ignoresComponents());
+    }
+
+    // original getColorsMatching: every slot's colour when no filter is set
+    public List<Integer> coloursMatching(ItemStack stack) {
+        List<Integer> out = new ArrayList<>();
+        int slots = inventory.getContainerSize();
+        boolean anything = inventory.anything();
+        for (int slot = 0; slot < slots; slot++) {
+            if (!anything || same(inventory.getItem(slot), stack)) {
+                out.add(colour(slot));
+            }
+        }
+        return out;
+    }
+
+    public BlockPos homeContainer() {
+        return home().relative(homeFacing.getOpposite());
+    }
+
+    // original checks for work when ticksExisted % golemDelay is 0 on its every-third-tick task pass
+    public boolean due() {
+        int delay = AlchemiaConfig.server(AlchemiaConfig.GOLEM_DELAY);
+        int period = delay * 3 / gcd(delay, 3);
+        return tickCount % period < 2;
+    }
+
+    private static int gcd(int a, int b) {
+        return b == 0 ? a : gcd(b, a % b);
+    }
+
     public boolean attacksCreepers() {
         return !toggle(NO_CREEPERS);
     }
@@ -374,6 +432,45 @@ public class Golem extends AbstractGolem {
             goalSelector.addGoal(6, new GolemReturnHomeGoal(this));
             goalSelector.addGoal(7, new LookAtPlayerGoal(this, Player.class, 6.0F));
             goalSelector.addGoal(8, new RandomLookAroundGoal(this));
+            coreGoals();
+        }
+    }
+
+    // original setupGolem's task lists, by core
+    private void coreGoals() {
+        switch (core()) {
+            case GolemParts.FILL -> {
+                goalSelector.addGoal(0, new GolemHomeGoals.Replace(this));
+                goalSelector.addGoal(1, new GolemHomeGoals.Place(this));
+                goalSelector.addGoal(2, new GolemHomeGoals.Drop(this));
+                goalSelector.addGoal(3, new GolemCarryGoals.FillTake(this));
+                goalSelector.addGoal(4, new GolemCarryGoals.FillGoto(this));
+            }
+            case GolemParts.EMPTY -> {
+                goalSelector.addGoal(0, new GolemHomeGoals.Replace(this));
+                goalSelector.addGoal(1, new GolemCarryGoals.EmptyPlace(this, false));
+                goalSelector.addGoal(2, new GolemCarryGoals.EmptyDrop(this));
+                goalSelector.addGoal(3, new GolemCarryGoals.EmptyGoto(this));
+                goalSelector.addGoal(4, new GolemHomeGoals.Take(this));
+            }
+            case GolemParts.GATHER -> {
+                goalSelector.addGoal(0, new GolemHomeGoals.Replace(this));
+                goalSelector.addGoal(1, new GolemHomeGoals.Place(this));
+                goalSelector.addGoal(2, new GolemPickupGoal(this));
+            }
+            case GolemParts.USE -> {
+                goalSelector.addGoal(0, new GolemHomeGoals.Replace(this));
+                goalSelector.addGoal(0, new GolemUseGoal(this));
+                goalSelector.addGoal(4, new GolemHomeGoals.Take(this));
+            }
+            case GolemParts.SORTING -> {
+                goalSelector.addGoal(0, new GolemHomeGoals.Replace(this));
+                goalSelector.addGoal(1, new GolemCarryGoals.EmptyPlace(this, true));
+                goalSelector.addGoal(3, new GolemCarryGoals.SortingGoto(this));
+                goalSelector.addGoal(4, new GolemHomeGoals.TakeSorting(this));
+            }
+            default -> {
+            }
         }
     }
 

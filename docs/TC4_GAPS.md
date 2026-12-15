@@ -56,7 +56,7 @@ TC4(1.7.10-4.2.3.5) 원본 코드와 우리 코드를 일곱 갈래로 나눠 �
 9. ~~**블록·아이템 값**: 경도·빛·드롭·이름 차이, Thaumium 도구 값, 수리 재료, Sinister Lodestone, Traveling Trunk.~~ (2026-12-14 끝, 남은 부분은 각 항목에 적음. Traveling Trunk는 Golemancy로 미룸)
 10. **Golemancy**: 따로 큰 작업. 셋으로 나눈다.
     - ~~10A. 골렘 몸체: 엔티티, 재질 여덟, 렌더, Golem Placer, 코어·업그레이드·장신구 끼우기, Golemancer's Bell(집·표시), Golem Fetter, 화면.~~ (2026-12-15 끝)
-    - 10B. 코어 AI 열둘(Fill·Empty·Gather·Harvest·Guard·Liquid·Essentia·Lumber·Use·Butcher·Sorting·Fish), 찌, 다트, 든 액체·정수·낚싯대 그림.
+    - 10B. 코어 AI 열둘(Fill·Empty·Gather·Harvest·Guard·Liquid·Essentia·Lumber·Use·Butcher·Sorting·Fish), 찌, 다트, 든 액체·정수·낚싯대 그림. Fill·Empty·Gather·Use·Sorting은 2026-12-15에 끝.
     - 10C. Traveling Trunk, 골렘학 연구 38개와 레시피, Golem 엔티티 상, WARPS_WHEN_MADE placer meta 4, golem 설정(golemLinkQuality 등), 코어 쪽 그림, Fetter 레시피.
 ~~11. **뒤틀림 문구와 알림**: TC4 사건 대응, PlayerNotifications, 연구 알림 팝업.~~ (2026-12-15 끝)
 
@@ -1146,7 +1146,7 @@ TC4 연구 글에는 있는데 우리 코드에는 없는 동작이다. 글에�
     - startup(시작할 때 한 번 읽는다): allowMirrors, allowWardedStone. 끄면 해당 연구·레시피가 `alchemia:config` 조건으로 빠진다. allowWardedStone을 끄면 Arcane Door 15, Arcane Pressure Plate 2, Warded Glass 5 경도로 부서지고 제 아이템을 떨구며, 누구의 완드로도 거둘 수 있다. 서버 값은 접속할 때 보낸다(TC4 `PacketConfig`). 고침(2026-12-15).
     - common: portableHoleBlacklist(기본 iron_door). TC4 API 목록은 블록 태그 `alchemia:portable_hole_blacklist`다(침대, 문, 피스톤, 엘드리치 블록, Flux Goo·Gas, Infernal Furnace). 고침(2026-12-15).
     - client: notificationDelay(5000), notificationMax(15). 고침(2026-12-15).
-    - 남은 것: golem 설정.
+    - server: golemDelay(5), golemIgnoreDelay(10000ms), golemChestInteract. client: golemLinkQuality(16, 4 미만이면 선을 그리지 않음). 고침(2026-12-15).
     - 옛 설명:
     - TC4에는 옵션이 약 60개 있다. 우리 `AlchemiaConfig.java`에는 4개뿐이다.
     - 빠진 예: wuss_mode, color_blind, shaders, hard_mode_nodes, node_rarity, special_node_rarity, research_difficulty, aspect_total_cap, 생성·스폰 토글, allow_mirrors, allow_cheat_sheet, allow_warded_stone, glowing_taint, runic 설정, notification delay/max, taint biome weight, blue_magical_forest, biome_taint_from_flux.

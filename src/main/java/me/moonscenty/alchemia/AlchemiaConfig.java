@@ -142,6 +142,15 @@ public class AlchemiaConfig {
     public static final ModConfigSpec.IntValue RUNIC_COST = SERVER_BUILDER
             .comment("Hundredths of aer and terra vis it costs to recharge one point of shielding.")
             .defineInRange("runicCost", 50, 0, 100000);
+    public static final ModConfigSpec.IntValue GOLEM_DELAY = SERVER_BUILDER
+            .comment("Ticks a golem waits between looking for work. Higher saves server time but golems react slower.")
+            .defineInRange("golemDelay", 5, 1, 1000);
+    public static final ModConfigSpec.IntValue GOLEM_IGNORE_DELAY = SERVER_BUILDER
+            .comment("Milliseconds a golem leaves an item alone after finding nowhere to take it or no use for it.")
+            .defineInRange("golemIgnoreDelay", 10000, 1000, 10000000);
+    public static final ModConfigSpec.BooleanValue GOLEM_CHEST_INTERACT = SERVER_BUILDER
+            .comment("Whether chests open and close, with their sounds, when a golem uses them.")
+            .define("golemChestInteract", true);
 
     static final ModConfigSpec SERVER_SPEC = SERVER_BUILDER.build();
 
@@ -183,6 +192,10 @@ public class AlchemiaConfig {
     public static final ModConfigSpec.IntValue NOTIFICATION_MAX = CLIENT_BUILDER
             .comment("How many notifications show in the lower right corner at once.")
             .defineInRange("notificationMax", 15, 1, 100);
+
+    public static final ModConfigSpec.IntValue GOLEM_LINK_QUALITY = CLIENT_BUILDER
+            .comment("How finely the line from a golem to its marked blocks is drawn. Below 4 the line is not drawn.")
+            .defineInRange("golemLinkQuality", 16, 0, 64);
 
     static final ModConfigSpec CLIENT_SPEC = CLIENT_BUILDER.build();
 }

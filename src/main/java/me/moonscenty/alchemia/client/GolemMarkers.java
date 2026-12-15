@@ -42,8 +42,6 @@ public final class GolemMarkers {
     private static final ResourceLocation AIR = Alchemia.id("textures/misc/golem_marked_air.png");
     private static final ResourceLocation SCRIPT = Alchemia.id("textures/misc/script.png");
     private static final double SEEN_SQ = 4096.0;
-    // original Config.golemLinkQuality
-    private static final int QUALITY = 16;
 
     private GolemMarkers() {
     }
@@ -106,7 +104,7 @@ public final class GolemMarkers {
                             colour(marker.colour(), time, around, 0));
                 }
             }
-            if (golem != null) {
+            if (golem != null && me.moonscenty.alchemia.AlchemiaConfig.GOLEM_LINK_QUALITY.get() >= 4) {
                 link(pose, buffers.getBuffer(LegacyRenderTypes.glowBothSides(SCRIPT)), golem, marked, side,
                         marker.colour(), time, partial);
             }
@@ -157,6 +155,7 @@ public final class GolemMarkers {
     // a wavering ribbon from the golem's head to the marked face, curling into the block at its end
     private static void link(PoseStack pose, VertexConsumer buffer, Golem golem, BlockPos marked, Direction side,
             int dye, float time, float partial) {
+        int quality = me.moonscenty.alchemia.AlchemiaConfig.GOLEM_LINK_QUALITY.get();
         Vec3 from = golem.getPosition(partial);
         double headY = from.y + golem.getBbHeight();
         Vec3 corner = Vec3.atLowerCornerOf(marked.relative(side)).subtract(normal(side).scale(0.5));
@@ -166,7 +165,7 @@ public final class GolemMarkers {
         double dy0 = corner.y - from.y;
         double dz0 = corner.z - from.z;
         float dist = (float) Math.sqrt(dx0 * dx0 + dy0 * dy0 + dz0 * dz0);
-        float length = Math.round(dist) * QUALITY;
+        float length = Math.round(dist) * quality;
         if (length <= 0.0F) {
             return;
         }
@@ -177,15 +176,15 @@ public final class GolemMarkers {
             float rise = Math.min(0.75F, i * 1.5F / length);
             float fade = 1.0F - Math.abs(i - length / 2.0F) / (length / 2.0F);
             float into = 0.0F;
-            double wave = side.get3DDataValue() * 20 + dist * (1.0F - share) * QUALITY - time % 32767.0F / 5.0F;
+            double wave = side.get3DDataValue() * 20 + dist * (1.0F - share) * quality - time % 32767.0F / 5.0F;
             double dx = face.x + Mth.sin((float) ((corner.z % 16.0 + wave) / 4.0)) * 0.5F * fade;
             double dy = face.y + Mth.sin((float) ((corner.x % 16.0 + wave) / 3.0)) * 0.5F * fade;
             double dz = face.z + Mth.sin((float) ((corner.y % 16.0 + wave) / 2.0)) * 0.5F * fade;
-            if (i > length - QUALITY / 2) {
+            if (i > length - quality / 2) {
                 double cx = centre.x + Mth.sin((float) ((corner.z % 16.0 + wave) / 4.0)) * 0.5F * fade;
                 double cy = centre.y + Mth.sin((float) ((corner.x % 16.0 + wave) / 3.0)) * 0.5F * fade;
                 double cz = centre.z + Mth.sin((float) ((corner.y % 16.0 + wave) / 2.0)) * 0.5F * fade;
-                float stay = (length - i) / (QUALITY / 2.0F);
+                float stay = (length - i) / (quality / 2.0F);
                 into = 1.0F - stay;
                 dx = dx * stay + cx * into;
                 dy = dy * stay + cy * into;
