@@ -49,6 +49,18 @@ public class GolemBellItem extends Item {
         return stack.getOrDefault(ModDataComponents.GOLEM_MARKERS.get(), List.of());
     }
 
+    // original resetMarkers: only while the linked golem is in reach of the world
+    public static void clearMarkers(ItemStack stack, Player player) {
+        GolemLink link = link(stack);
+        if (link != null && player.level().getEntity(link.golem()) instanceof Golem golem) {
+            stack.set(ModDataComponents.GOLEM_MARKERS.get(), List.of());
+            golem.setMarkers(List.of());
+            player.level().playSound(null, player.getX(), player.getY(), player.getZ(),
+                    SoundEvents.EXPERIENCE_ORB_PICKUP, SoundSource.PLAYERS, 0.7F,
+                    1.0F + player.getRandom().nextFloat() * 0.1F);
+        }
+    }
+
     private static void forget(ItemStack stack) {
         stack.remove(ModDataComponents.GOLEM_LINK.get());
         stack.remove(ModDataComponents.GOLEM_MARKERS.get());

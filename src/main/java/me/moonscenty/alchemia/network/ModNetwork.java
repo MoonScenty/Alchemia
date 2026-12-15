@@ -37,6 +37,14 @@ public class ModNetwork {
         registrar.playToServer(MixAspects.TYPE, MixAspects.STREAM_CODEC, ModNetwork::onMixAspects);
         registrar.playToServer(ChangeFocus.TYPE, ChangeFocus.STREAM_CODEC, ModNetwork::onChangeFocus);
         registrar.playToServer(ToolSetting.TYPE, ToolSetting.STREAM_CODEC, ModNetwork::onToolSetting);
+        registrar.playToServer(ClearGolemMarkers.TYPE, ClearGolemMarkers.STREAM_CODEC, (payload, context) ->
+                context.enqueueWork(() -> {
+                    if (context.player() instanceof ServerPlayer player && player.getMainHandItem().getItem()
+                            instanceof me.moonscenty.alchemia.item.golem.GolemBellItem) {
+                        me.moonscenty.alchemia.item.golem.GolemBellItem.clearMarkers(player.getMainHandItem(),
+                                player);
+                    }
+                }));
         registrar.playToServer(ChooseFocus.TYPE, ChooseFocus.STREAM_CODEC, ModNetwork::onChooseFocus);
         registrar.playToServer(ToggleHover.TYPE, ToggleHover.STREAM_CODEC, (payload, context) -> context.enqueueWork(
                 () -> {

@@ -57,6 +57,10 @@ public final class WandKeys {
                 && player.getMainHandItem().getItem() instanceof me.moonscenty.alchemia.item.ThaumometerItem) {
             PacketDistributor.sendToServer(new me.moonscenty.alchemia.network.ToolSetting());
         }
+        if (focusKey && client.screen == null
+                && player.getMainHandItem().getItem() instanceof me.moonscenty.alchemia.item.golem.GolemBellItem) {
+            PacketDistributor.sendToServer(new me.moonscenty.alchemia.network.ClearGolemMarkers());
+        }
         // drain before anything else reads it, or this never fires
         boolean setting = drain(TOOL_SETTING);
         if (drain(HOVER) && client.screen == null && !me.moonscenty.alchemia.item.Hover.worn(player).isEmpty()) {

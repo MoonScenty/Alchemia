@@ -152,6 +152,24 @@ public class GolemBodyTests {
     }
 
     @GameTest(template = TEMPLATE)
+    public static void theFocusKeyClearsEveryMark(GameTestHelper helper) {
+        Golem golem = golem(helper, GolemType.WOOD, false, GolemParts.EMPTY);
+        ItemStack bell = new ItemStack(ModItems.GOLEMANCERS_BELL.get());
+        Player player = holding(helper, bell);
+        player.interactOn(golem, InteractionHand.MAIN_HAND);
+        List<me.moonscenty.alchemia.golem.GolemMarker> marks = List.of(new me.moonscenty.alchemia.golem.GolemMarker(
+                helper.absolutePos(new BlockPos(2, 2, 2)), helper.getLevel().dimension(), net.minecraft.core.Direction.UP,
+                me.moonscenty.alchemia.golem.GolemMarker.ANY));
+        golem.setMarkers(marks);
+        bell.set(me.moonscenty.alchemia.registry.ModDataComponents.GOLEM_MARKERS.get(), marks);
+        me.moonscenty.alchemia.item.golem.GolemBellItem.clearMarkers(bell, player);
+        helper.assertTrue(golem.markers().isEmpty(), "the golem forgets its marks");
+        helper.assertTrue(me.moonscenty.alchemia.item.golem.GolemBellItem.markers(bell).isEmpty(),
+                "and so does the bell");
+        helper.succeed();
+    }
+
+    @GameTest(template = TEMPLATE)
     public static void aPoweredFetterStillsAGolem(GameTestHelper helper) {
         BlockPos fetter = new BlockPos(4, 1, 4);
         helper.setBlock(fetter, ModBlocks.GOLEM_FETTER.get());
