@@ -217,6 +217,15 @@ public class ModEntities {
                     .clientTrackingRange(4)
                     .updateInterval(20)
                     .build("golem_dart"));
+    public static final DeferredHolder<EntityType<?>, EntityType<me.moonscenty.alchemia.entity.golem.TravelingTrunk>>
+            TRAVELING_TRUNK = ENTITIES.register("traveling_trunk", () -> EntityType.Builder
+                    .<me.moonscenty.alchemia.entity.golem.TravelingTrunk>of(
+                            me.moonscenty.alchemia.entity.golem.TravelingTrunk::new, MobCategory.MISC)
+                    .sized(0.8F, 0.8F)
+                    .fireImmune()
+                    .clientTrackingRange(4)
+                    .updateInterval(3)
+                    .build("traveling_trunk"));
     public static final DeferredHolder<EntityType<?>, EntityType<me.moonscenty.alchemia.entity.golem.GolemBobber>> GOLEM_BOBBER =
             ENTITIES.register("golem_bobber", () -> EntityType.Builder
                     .<me.moonscenty.alchemia.entity.golem.GolemBobber>of(me.moonscenty.alchemia.entity.golem.GolemBobber::new,
@@ -443,6 +452,7 @@ public class ModEntities {
         event.put(WISP.get(), me.moonscenty.alchemia.entity.Wisp.attributes().build());
         event.put(PECH.get(), me.moonscenty.alchemia.entity.Pech.attributes().build());
         event.put(GOLEM.get(), me.moonscenty.alchemia.entity.golem.Golem.attributes().build());
+        event.put(TRAVELING_TRUNK.get(), me.moonscenty.alchemia.entity.golem.TravelingTrunk.attributes().build());
         event.put(TAINT_CRAWLER.get(), me.moonscenty.alchemia.entity.TaintCrawler.attributes().build());
         event.put(TAINT_SWARM.get(), me.moonscenty.alchemia.entity.TaintSwarm.attributes().build());
         event.put(TAINT_SPORE.get(), me.moonscenty.alchemia.entity.TaintSpore.attributes().build());

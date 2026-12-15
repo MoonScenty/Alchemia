@@ -265,6 +265,8 @@ public class ModItemModelProvider extends ItemModelProvider {
                 .UncheckedModelFile("minecraft:builtin/entity"));
         getBuilder("hungry_chest").parent(new net.neoforged.neoforge.client.model.generators.ModelFile
                 .UncheckedModelFile("minecraft:item/chest"));
+        getBuilder("traveling_trunk").parent(new net.neoforged.neoforge.client.model.generators.ModelFile
+                .UncheckedModelFile("minecraft:item/chest"));
         getBuilder("bellows").parent(new net.neoforged.neoforge.client.model.generators.ModelFile.UncheckedModelFile(
                         "minecraft:builtin/entity"))
                 .transforms()

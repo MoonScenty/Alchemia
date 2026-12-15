@@ -260,6 +260,7 @@ public class AlchemiaClientSetup {
         event.register(ModMenus.SPA.get(), SpaScreen::new);
         event.register(ModMenus.PECH.get(), PechScreen::new);
         event.register(ModMenus.GOLEM.get(), GolemScreen::new);
+        event.register(ModMenus.TRAVELING_TRUNK.get(), TravelingTrunkScreen::new);
     }
 
     @SubscribeEvent
@@ -351,6 +352,12 @@ public class AlchemiaClientSetup {
                 return HungryChestItemRenderer.get();
             }
         }, ModBlocks.HUNGRY_CHEST.get().asItem());
+        event.registerItem(new net.neoforged.neoforge.client.extensions.common.IClientItemExtensions() {
+            @Override
+            public net.minecraft.client.renderer.BlockEntityWithoutLevelRenderer getCustomRenderer() {
+                return TravelingTrunkItemRenderer.get();
+            }
+        }, ModItems.TRAVELING_TRUNK.get());
         event.registerFluidType(PurifyingFluidLook.INSTANCE,
                 me.moonscenty.alchemia.registry.ModFluids.PURIFYING_TYPE.get());
         event.registerFluidType(LiquidDeathLook.INSTANCE, me.moonscenty.alchemia.registry.ModFluids.DEATH_TYPE.get());
@@ -428,6 +435,7 @@ public class AlchemiaClientSetup {
         event.registerEntityRenderer(ModEntities.ELDRITCH_GOLEM.get(), EldritchGolemRenderer::new);
         event.registerEntityRenderer(ModEntities.GOLEM.get(), GolemRenderer::new);
         event.registerEntityRenderer(ModEntities.GOLEM_DART.get(), GolemDartRenderer::new);
+        event.registerEntityRenderer(ModEntities.TRAVELING_TRUNK.get(), TravelingTrunkRenderer::new);
         event.registerEntityRenderer(ModEntities.GOLEM_BOBBER.get(), GolemBobberRenderer::new);
         event.registerEntityRenderer(ModEntities.CULTIST_LEADER.get(), CultistLeaderRenderer::new);
         event.registerEntityRenderer(ModEntities.CULTIST_PORTAL.get(), CultistPortalRenderer::new);

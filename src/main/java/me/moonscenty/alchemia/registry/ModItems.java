@@ -363,6 +363,9 @@ public class ModItems {
             GOLEM_UPGRADES = registerGolemUpgrades();
     public static final java.util.List<DeferredItem<me.moonscenty.alchemia.item.golem.GolemDecorationItem>>
             GOLEM_ACCESSORIES = registerGolemAccessories();
+    public static final DeferredItem<me.moonscenty.alchemia.item.golem.TravelingTrunkItem> TRAVELING_TRUNK =
+            ITEMS.register("traveling_trunk",
+                    () -> new me.moonscenty.alchemia.item.golem.TravelingTrunkItem(new Item.Properties()));
     public static final DeferredItem<me.moonscenty.alchemia.item.golem.GolemBellItem> GOLEMANCERS_BELL =
             ITEMS.register("golemancers_bell",
                     () -> new me.moonscenty.alchemia.item.golem.GolemBellItem(new Item.Properties()));

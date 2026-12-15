@@ -140,6 +140,9 @@ public class GolemBellItem extends Item {
 
     @Override
     public boolean onLeftClickEntity(ItemStack stack, Player player, Entity entity) {
+        if (entity instanceof me.moonscenty.alchemia.entity.golem.TravelingTrunk trunk) {
+            return TravelingTrunkItem.pickUp(trunk, player);
+        }
         if (!(entity instanceof Golem golem) || !golem.isAlive()) {
             return false;
         }

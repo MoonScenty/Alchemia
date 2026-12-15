@@ -47,6 +47,19 @@ public class ModDataComponents {
                             .networkSynchronized(me.moonscenty.alchemia.golem.GolemBuild.STREAM_CODEC)
                             .build());
 
+    public static final DeferredHolder<DataComponentType<?>, DataComponentType<Integer>> TRUNK_UPGRADE =
+            COMPONENTS.register("trunk_upgrade", () -> DataComponentType.<Integer>builder()
+                    .persistent(Codec.INT)
+                    .networkSynchronized(ByteBufCodecs.VAR_INT)
+                    .build());
+
+    public static final DeferredHolder<DataComponentType<?>, DataComponentType<ItemContainerContents>> TRUNK_ITEMS =
+            COMPONENTS.register("trunk_items", () -> DataComponentType.<ItemContainerContents>builder()
+                    .persistent(ItemContainerContents.CODEC)
+                    .networkSynchronized(ItemContainerContents.STREAM_CODEC)
+                    .cacheEncoding()
+                    .build());
+
     public static final DeferredHolder<DataComponentType<?>,
             DataComponentType<java.util.List<me.moonscenty.alchemia.golem.GolemMarker>>> GOLEM_MARKERS =
             COMPONENTS.register("golem_markers",

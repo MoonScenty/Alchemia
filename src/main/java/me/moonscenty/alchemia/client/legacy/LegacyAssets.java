@@ -91,6 +91,7 @@ public final class LegacyAssets {
     public static final String MANA_POD = "mana_pod";
     public static final String GOLEM = "golem";
     public static final String GOLEM_ACCESSORIES = "golem_accessories";
+    public static final String TRAVELING_TRUNK = "traveling_trunk";
 
     public static final String SCANNER_MESH = "models/legacy/scanner.obj";
 
@@ -125,6 +126,7 @@ public final class LegacyAssets {
             model(MANA_POD, "ModelManaPod", "()V"),
             model(GOLEM, "entities/ModelGolem", "(Z)V", 0),
             model(GOLEM_ACCESSORIES, "entities/ModelGolemAccessories", "(FF)V", 0.0F, 30.0F),
+            model(TRAVELING_TRUNK, "entities/ModelTrunk", "()V"),
             model(CENTRIFUGE, "ModelCentrifuge", "()V"),
             model(BORE, "ModelBore", "()V"),
             model(BORE_EMITTER, "ModelBoreEmit", "()V"),
@@ -786,6 +788,11 @@ public final class LegacyAssets {
         all.add(LegacyAsset.of("textures/misc/golem_marked_air.png").four("textures/blocks/empty.png"));
         all.add(LegacyAsset.of(GOLEM_BUCKET_MESH).four("textures/models/bucket.obj"));
         all.add(LegacyAsset.of("textures/entity/golem/bucket.png").four("textures/models/bucket.png"));
+        all.add(LegacyAsset.of("textures/entity/traveling_trunk.png").four("textures/models/trunk.png")
+                .forModel(TRAVELING_TRUNK));
+        all.add(LegacyAsset.of("textures/entity/traveling_trunk_angry.png").four("textures/models/trunkangry.png")
+                .forModel(TRAVELING_TRUNK));
+        all.add(LegacyAsset.of("textures/gui/traveling_trunk.png").four("textures/gui/guitrunkbase.png"));
         for (String sound : List.of("upgrade", "golemironshoot")) {
             all.add(LegacyAsset.of("sounds/legacy/" + sound + ".ogg").four("sounds/" + sound + ".ogg"));
         }

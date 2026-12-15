@@ -1976,6 +1976,14 @@ public abstract class ModLanguageProvider extends LanguageProvider {
             addItem(ModItems.GOLEM_ACCESSORIES.get(index), pick(accessories[index][0], accessories[index][1]));
         }
         addItem(ModItems.GOLEMANCERS_BELL, pick("Golemancer's Bell", "골렘술사의 종"));
+        addItem(ModItems.TRAVELING_TRUNK, pick("Traveling Trunk", "떠돌이 궤짝"));
+        add("entity.alchemia.traveling_trunk", pick("Traveling Trunk", "떠돌이 궤짝"));
+        add("gui.alchemia.traveling_trunk", pick("%s's Trunk", "%s의 궤짝"));
+        add("message.alchemia.traveling_trunk.move", pick("Your trunk will tag along again",
+                "궤짝이 다시 뒤를 따라온다"));
+        add("message.alchemia.traveling_trunk.stay", pick("Your trunk will wait right here",
+                "궤짝이 이 자리에서 기다린다"));
+        add("tooltip.alchemia.traveling_trunk.items", pick("Still packed with belongings", "안에 물건이 든 채다"));
         addBlock(ModBlocks.GOLEM_FETTER, pick("Golem Fetter", "골렘 족쇄"));
         add("tooltip.alchemia.golem_placer.core", pick("Golem Animation Core: %s", "골렘 구동 코어: %s"));
         add("tooltip.alchemia.golem_placer.advanced", pick("Advanced", "고급"));
