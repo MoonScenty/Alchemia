@@ -1242,7 +1242,7 @@ TC4 연구 글에는 있는데 우리 코드에는 없는 동작이다. 글에�
 - [중] Inhabited Zombie가 바닐라 좀비 스폰 처리를 받는다(아기·닭 기수·장비·마법부여·줍기). TC4는 갑옷만. — `EntityInhabitedZombie.java:36-47` vs `entity/InhabitedZombie.java:68`
 - [소] Fish 코어 다시 던지기, Harvest·Lumber 포기 시간이 두 배다. 1.21은 `canContinueToUse`를 2틱마다 부른다. — `AIFish.java:113`, `AIHarvestCrops.java:80` vs `GolemFishGoal.java:134`, `GolemReapGoals.java:138`
 - [소] Lumber 뒤 잎: TC4는 둘레 7³에 블록 업데이트를 걸어 빨리 떨군다. — `lib/utils/BlockUtils.java:216`
-- [소, 정할 것] Harvest가 다 익은 Sweet Berry Bush·Cave Vines를 부순다(TC4 규칙을 그대로 옮긴 결과).
+- 그대로 둠(2026-12-16 결정): Harvest가 다 익은 Sweet Berry Bush·Cave Vines를 부순다. TC4 규칙(뼛가루를 더 못 쓰는 작물)을 그대로 옮긴 결과다.
 
 ### 연구·레시피
 - [소] Thaumatorium 연구 구조물 페이지 값이 50/100/100(블록은 이미 15/30/30). — `datagen/ModResearchProvider.java:841`
