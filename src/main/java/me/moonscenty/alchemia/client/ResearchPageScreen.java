@@ -50,6 +50,14 @@ public class ResearchPageScreen extends Screen {
 
     private static final int TURN_W = 12;
     private static final int TURN_H = 8;
+    private static final int BACK_W = 20;
+    private static final int BACK_H = 12;
+
+    // original history: pages left by clicking through to an ingredient's research, emptied on leaving the book
+    private static final java.util.Deque<Link> HISTORY = new java.util.ArrayDeque<>();
+
+    private record Link(ResourceLocation id, int spread) {
+    }
 
     private final ThaumonomiconScreen parent;
     private final ResourceLocation id;
@@ -64,9 +72,16 @@ public class ResearchPageScreen extends Screen {
     private int pointedX;
     private int pointedY;
     private static java.util.Map<Aspect, List<ItemStack>> carriers;
+    private final java.util.Map<ItemStack, Optional<Link>> links = new java.util.HashMap<>();
+    private Link pointedLink;
 
     public ResearchPageScreen(ThaumonomiconScreen parent, ResourceLocation id, ResearchEntry entry) {
+        this(parent, id, entry, 0);
+    }
+
+    public ResearchPageScreen(ThaumonomiconScreen parent, ResourceLocation id, ResearchEntry entry, int page) {
         super(ResearchEntry.displayName(id));
+        this.spread = page - page % 2;
         this.parent = parent;
         this.id = id;
         PlayerKnowledge knowledge = PlayerKnowledge.of(net.minecraft.client.Minecraft.getInstance().player);
@@ -102,6 +117,7 @@ public class ResearchPageScreen extends Screen {
         this.mouseY = mouseY;
         tip = null;
         pointedAspect = null;
+        pointedLink = null;
         super.render(graphics, mouseX, mouseY, partialTick);
         RenderSystem.enableBlend();
         RenderSystem.defaultBlendFunc();
@@ -120,6 +136,13 @@ public class ResearchPageScreen extends Screen {
         }
         if (tip != null) {
             graphics.renderComponentTooltip(font, tip, mouseX, mouseY);
+        }
+        if (!HISTORY.isEmpty() && overBack(mouseX, mouseY)) {
+            graphics.pose().pushPose();
+            graphics.pose().translate(0, 0, 400);
+            graphics.drawString(font, Component.translatable("research.alchemia.go_back"), mouseX, mouseY,
+                    0xFFFFFFFF, true);
+            graphics.pose().popPose();
         }
     }
 
@@ -233,6 +256,8 @@ public class ResearchPageScreen extends Screen {
             drawSmelting(graphics, recipe, result, x, y);
         } else if (recipe instanceof CrucibleRecipe crucible) {
             drawCrucible(graphics, crucible, result, x, y);
+        } else if (recipe instanceof InfusionRecipe infusion && infusion.enchants().isPresent()) {
+            drawEnchanting(graphics, infusion, x, y);
         } else if (recipe instanceof InfusionRecipe infusion) {
             drawInfusion(graphics, infusion, result, x, y);
         } else if (recipe instanceof ArcaneRecipe arcane) {
@@ -341,6 +366,38 @@ public class ResearchPageScreen extends Screen {
         graphics.drawString(font, instability, x + 56 - font.width(instability) / 2, y + 194, HEADING_COLOUR, false);
     }
 
+    // original drawInfusionEnchantingPage: the level turns once a second, cost and levels with it
+    private void drawEnchanting(GuiGraphics graphics, InfusionRecipe infusion, int x, int y) {
+        heading(graphics, "research.alchemia.in_matrix_enchanting", x, y);
+        var found = infusion.enchants().flatMap(key -> minecraft.level.registryAccess()
+                .lookupOrThrow(net.minecraft.core.registries.Registries.ENCHANTMENT).get(key));
+        if (found.isEmpty()) {
+            return;
+        }
+        int level = (int) (1 + Util.getMillis() / 1000L % Math.max(1, found.get().value().getMaxLevel()));
+        Component instability = Component.translatable("research.alchemia.instability",
+                Component.translatable("research.alchemia.instability." + Math.min(5, infusion.instability() / 2)));
+        graphics.drawString(font, instability, x + 56 - font.width(instability) / 2, y + 194, HEADING_COLOUR, false);
+        Component name = found.get().value().description().copy().append(" ")
+                .append(Component.translatable("enchantment.level." + level));
+        graphics.drawString(font, name, x + 56 - font.width(name) / 2, y + 24, 0xFF705090, false);
+        Component levels = Component.translatable("research.alchemia.levels",
+                infusion.experienceFor(ItemStack.EMPTY, minecraft.level.registryAccess()) * level);
+        graphics.drawString(font, levels, x + 56 - font.width(levels) / 2, y + 40, 0xFF508850, false);
+        plate(graphics, x, y + 58, 400, 154, 120, 88);
+        AspectList cost = infusion.essentia().scale(level);
+        drawAspectRows(graphics, cost, cost.sortedByName(), 5, x + 8, y + 164);
+        List<Ingredient> ring = infusion.ring();
+        float step = ring.isEmpty() ? 0F : 360 / ring.size();
+        float angle = -90F;
+        for (Ingredient part : ring) {
+            int at = (int) (Mth.cos(angle / 180F * Mth.PI) * 40F) - 8;
+            int down = (int) (Mth.sin(angle / 180F * Mth.PI) * 40F) - 8;
+            drawIngredient(graphics, part, x + 56 + at, y + 102 + down);
+            angle += step;
+        }
+    }
+
     private void drawConstruct(GuiGraphics graphics, ResearchPage.Construct page, int x, int y) {
         heading(graphics, "research.alchemia.construct", x, y);
         List<Holder<Aspect>> asked = page.cost().sortedByAmount();
@@ -357,8 +414,11 @@ public class ResearchPageScreen extends Screen {
                     if (index < page.blocks().size()) {
                         var item = net.minecraft.core.registries.BuiltInRegistries.ITEM.get(page.blocks().get(index));
                         if (item != net.minecraft.world.item.Items.AIR) {
-                            drawStack(graphics, new ItemStack(item), x + across + width * 16 + depth * 16,
-                                    y + 100 + lift - width * 8 + depth * 8 + layer * 50);
+                            ItemStack block = new ItemStack(item);
+                            int bx = x + across + width * 16 + depth * 16;
+                            int by = y + 100 + lift - width * 8 + depth * 8 + layer * 50;
+                            graphics.renderItem(block, bx, by);
+                            pointAt(block, bx, by, true);
                         }
                     }
                     index++;
@@ -455,7 +515,11 @@ public class ResearchPageScreen extends Screen {
     }
 
     private void drawAspectRows(GuiGraphics graphics, AspectList aspects, int across, int x, int y) {
-        List<Holder<Aspect>> order = aspects.sortedByAmount();
+        drawAspectRows(graphics, aspects, aspects.sortedByAmount(), across, x, y);
+    }
+
+    private void drawAspectRows(GuiGraphics graphics, AspectList aspects, List<Holder<Aspect>> order, int across,
+            int x, int y) {
         int size = order.size();
         if (size == 0) {
             return;
@@ -485,20 +549,72 @@ public class ResearchPageScreen extends Screen {
         if (options.length > 0) {
             ItemStack shown = options[(int) (ticks / CYCLE_TICKS % options.length)];
             graphics.renderItem(shown, x, y);
-            pointAt(shown, x, y);
+            pointAt(shown, x, y, true);
         }
     }
 
     private void drawStack(GuiGraphics graphics, ItemStack stack, int x, int y) {
         graphics.renderItem(stack, x, y);
         graphics.renderItemDecorations(font, stack, x, y);
-        pointAt(stack, x, y);
+        pointAt(stack, x, y, false);
     }
 
-    private void pointAt(ItemStack stack, int x, int y) {
-        if (!stack.isEmpty() && over(x, y, ICON)) {
-            tip = getTooltipFromItem(minecraft, stack);
+    // original findRecipeReference: an ingredient another known research makes can be clicked through to
+    private void pointAt(ItemStack stack, int x, int y, boolean ingredient) {
+        if (stack.isEmpty() || !over(x, y, ICON)) {
+            return;
         }
+        tip = getTooltipFromItem(minecraft, stack);
+        if (!ingredient) {
+            return;
+        }
+        Link link = linkFor(stack);
+        if (link != null && !link.id().equals(id)) {
+            tip = new java.util.ArrayList<>(tip);
+            tip.add(Component.translatable("research.alchemia.click_through")
+                    .withStyle(net.minecraft.ChatFormatting.DARK_GRAY, net.minecraft.ChatFormatting.ITALIC));
+            pointedLink = link;
+        }
+    }
+
+    // the first research with a page making this, and only once that research is known
+    private Link linkFor(ItemStack stack) {
+        ItemStack key = stack.copyWithCount(1);
+        for (var known : links.entrySet()) {
+            if (ItemStack.isSameItemSameComponents(known.getKey(), key)) {
+                return known.getValue().orElse(null);
+            }
+        }
+        Optional<Link> found = Optional.empty();
+        PlayerKnowledge knowledge = PlayerKnowledge.of(minecraft.player);
+        var recipes = minecraft.level.getRecipeManager();
+        search:
+        for (var entry : minecraft.level.registryAccess().registryOrThrow(
+                me.moonscenty.alchemia.research.ModResearch.ENTRY_KEY).entrySet()) {
+            List<ResearchPage> shown = entry.getValue().pagesFor(knowledge::hasResearch);
+            for (int index = 0; index < shown.size(); index++) {
+                if (!(shown.get(index) instanceof ResearchPage.Recipe page)) {
+                    continue;
+                }
+                for (ResourceLocation made : page.recipes()) {
+                    var holder = recipes.byKey(made);
+                    if (holder.isEmpty() || holder.get().value() instanceof InfusionRecipe infusion
+                            && (infusion.enchants().isPresent() || infusion.fits().isPresent()
+                                    || infusion.augments() || infusion.advances())) {
+                        continue;
+                    }
+                    ItemStack result = holder.get().value().getResultItem(minecraft.level.registryAccess());
+                    if (ItemStack.isSameItemSameComponents(result, key)) {
+                        ResourceLocation target = entry.getKey().location();
+                        found = knowledge.hasResearch(target) ? Optional.of(new Link(target, index))
+                                : Optional.empty();
+                        break search;
+                    }
+                }
+            }
+        }
+        links.put(key, found);
+        return found.orElse(null);
     }
 
     private void drawAspect(GuiGraphics graphics, Holder<Aspect> aspect, int amount, int x, int y) {
@@ -527,14 +643,48 @@ public class ResearchPageScreen extends Screen {
         return paneY() + 190;
     }
 
+    // original drawTexturedModalRectScaled: the arrows and the back mark swell and shrink
     private void drawTurns(GuiGraphics graphics) {
         RenderSystem.enableBlend();
         RenderSystem.defaultBlendFunc();
+        float bob = minecraft.player == null ? 0.1F : Mth.sin(minecraft.player.tickCount / 3.0F) * 0.2F + 0.1F;
+        if (!HISTORY.isEmpty()) {
+            swelling(graphics, backX(), backY(), BACK_W, BACK_H, 76, 404, bob);
+        }
         if (spread > 0) {
-            graphics.blit(BOOK, turnX(false), turnY(), TURN_W, TURN_H, 0, 368, 24, 16, SHEET, SHEET);
+            swelling(graphics, turnX(false), turnY(), TURN_W, TURN_H, 0, 368, bob);
         }
         if (spread + 2 < pages.size()) {
-            graphics.blit(BOOK, turnX(true), turnY(), TURN_W, TURN_H, 24, 368, 24, 16, SHEET, SHEET);
+            swelling(graphics, turnX(true), turnY(), TURN_W, TURN_H, 24, 368, bob);
+        }
+    }
+
+    private static void swelling(GuiGraphics graphics, int x, int y, int wide, int tall, int u, int v, float bob) {
+        graphics.pose().pushPose();
+        graphics.pose().translate(x + wide / 2.0F, y + tall / 2.0F, 0.0F);
+        graphics.pose().scale(1.0F + bob, 1.0F + bob, 1.0F);
+        graphics.blit(BOOK, -wide / 2, -tall / 2, wide, tall, u, v, wide * 2, tall * 2, SHEET, SHEET);
+        graphics.pose().popPose();
+    }
+
+    private int backX() {
+        return paneX() + 118;
+    }
+
+    private int backY() {
+        return paneY() + 189;
+    }
+
+    private boolean overBack(double mouseX, double mouseY) {
+        return mouseX >= backX() && mouseX < backX() + BACK_W && mouseY >= backY() && mouseY < backY() + BACK_H;
+    }
+
+    private void open(Link link) {
+        ResearchEntry entry = minecraft.level.registryAccess()
+                .registryOrThrow(me.moonscenty.alchemia.research.ModResearch.ENTRY_KEY).get(link.id());
+        if (entry != null) {
+            turned();
+            minecraft.setScreen(new ResearchPageScreen(parent, link.id(), entry, link.spread()));
         }
     }
 
@@ -554,6 +704,15 @@ public class ResearchPageScreen extends Screen {
         if (spread + 2 < pages.size() && overTurn(mouseX, mouseY, true)) {
             spread += 2;
             turned();
+            return true;
+        }
+        if (!HISTORY.isEmpty() && overBack(mouseX, mouseY)) {
+            open(HISTORY.pop());
+            return true;
+        }
+        if (pointedLink != null) {
+            HISTORY.push(new Link(id, spread));
+            open(pointedLink);
             return true;
         }
         return super.mouseClicked(mouseX, mouseY, button);
@@ -589,6 +748,7 @@ public class ResearchPageScreen extends Screen {
 
     @Override
     public void onClose() {
+        HISTORY.clear();
         minecraft.setScreen(parent);
     }
 

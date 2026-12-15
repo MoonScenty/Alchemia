@@ -755,6 +755,10 @@ public abstract class ModLanguageProvider extends LanguageProvider {
         add("research.alchemia.arcane_crafting", pick("At the arcane worktable", "비전 작업대에서"));
         add("research.alchemia.in_crucible", pick("In the crucible", "도가니에서"));
         add("research.alchemia.in_matrix", pick("At the matrix", "룬 결계에서"));
+        add("research.alchemia.in_matrix_enchanting", pick("Enchanting at the matrix", "룬 결계에서 마법부여"));
+        add("research.alchemia.levels", pick("%s levels", "%s 레벨"));
+        add("research.alchemia.click_through", pick("Click to read how it is made", "눌러서 만드는 법 보기"));
+        add("research.alchemia.go_back", pick("Back", "돌아가기"));
         add("research.alchemia.smelting", pick("In the fire", "불에서"));
         add("research.alchemia.recipe_missing", pick("The page has faded.", "지면이 바래 알아볼 수 없다."));
         add("notice.alchemia.unknown", pick("There is nothing to learn here.", "여기서는 배울 것이 없다."));
