@@ -1,0 +1,37 @@
+{
+  "category": "alchemia:golemancy",
+  "column": -7,
+  "complexity": 3,
+  "concealed": true,
+  "icon": "alchemia:golem_core_use",
+  "pages": [
+    {
+      "type": "text",
+      "key": "research.alchemia.core_use.page"
+    },
+    {
+      "type": "text",
+      "key": "research.alchemia.core_use.page.2"
+    },
+    {
+      "type": "recipe",
+      "recipe": "alchemia:golem_core_use"
+    },
+    {
+      "type": "text",
+      "gate": "alchemia:upgrade_air",
+      "key": "research.alchemia.core_use.page.3"
+    }
+  ],
+  "parents": [
+    "alchemia:core_empty",
+    "alchemia:infusion"
+  ],
+  "requirements": {
+    "alchemia:humanus": 3,
+    "alchemia:instrumentum": 3,
+    "alchemia:machina": 3,
+    "alchemia:permutatio": 3
+  },
+  "row": 0
+}

@@ -1,0 +1,24 @@
+{
+  "type": "alchemia:arcane_shaped",
+  "key": {
+    "Q": {
+      "item": "minecraft:quartz"
+    },
+    "S": {
+      "tag": "c:rods/wooden"
+    }
+  },
+  "pattern": [
+    " QQ",
+    " QQ",
+    "S  "
+  ],
+  "research": "alchemia:golem_bell",
+  "result": {
+    "count": 1,
+    "id": "alchemia:golemancers_bell"
+  },
+  "vis": {
+    "alchemia:ordo": 5
+  }
+}

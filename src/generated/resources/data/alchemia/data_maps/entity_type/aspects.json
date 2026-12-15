@@ -36,6 +36,11 @@
       "alchemia:humanus": 2,
       "alchemia:terra": 2
     },
+    "alchemia:golem": {
+      "alchemia:aer": 2,
+      "alchemia:praecantatio": 2,
+      "alchemia:terra": 2
+    },
     "alchemia:mind_spider": {
       "alchemia:ignis": 2,
       "alchemia:vitium": 2

@@ -1,0 +1,29 @@
+{
+  "category": "alchemia:golemancy",
+  "column": -1,
+  "complexity": 2,
+  "concealed": true,
+  "icon": "alchemia:golem_core_lumber",
+  "pages": [
+    {
+      "type": "text",
+      "key": "research.alchemia.core_lumber.page"
+    },
+    {
+      "type": "recipe",
+      "recipe": "alchemia:golem_core_lumber"
+    }
+  ],
+  "parents": [
+    "alchemia:core_harvest",
+    "alchemia:elemental_axe"
+  ],
+  "requirements": {
+    "alchemia:arbor": 6,
+    "alchemia:instrumentum": 3,
+    "alchemia:meto": 3,
+    "alchemia:potentia": 3
+  },
+  "row": 7,
+  "secondary": true
+}

@@ -1,0 +1,25 @@
+{
+  "category": "alchemia:golemancy",
+  "column": 7,
+  "concealed": true,
+  "icon": "alchemia:golem_upgrade_air",
+  "pages": [
+    {
+      "type": "text",
+      "key": "research.alchemia.upgrade_air.page"
+    },
+    {
+      "type": "recipe",
+      "recipe": "alchemia:golem_upgrade_air"
+    }
+  ],
+  "parents": [
+    "alchemia:golem_bell"
+  ],
+  "requirements": {
+    "alchemia:aer": 6,
+    "alchemia:motus": 3
+  },
+  "row": -3,
+  "secondary": true
+}

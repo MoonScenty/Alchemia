@@ -1,0 +1,25 @@
+{
+  "type": "alchemia:arcane_shaped",
+  "key": {
+    "C": {
+      "item": "minecraft:black_wool"
+    },
+    "G": {
+      "item": "minecraft:gold_ingot"
+    }
+  },
+  "pattern": [
+    " C ",
+    " G ",
+    "CCC"
+  ],
+  "research": "alchemia:tiny_hat",
+  "result": {
+    "count": 1,
+    "id": "alchemia:golem_top_hat"
+  },
+  "vis": {
+    "alchemia:ignis": 8,
+    "alchemia:ordo": 8
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "type": "alchemia:arcane_shaped",
+  "key": {
+    "C": {
+      "item": "minecraft:red_wool"
+    },
+    "S": {
+      "item": "minecraft:string"
+    }
+  },
+  "pattern": [
+    "CCS",
+    "CCS",
+    "  S"
+  ],
+  "research": "alchemia:tiny_fez",
+  "result": {
+    "count": 1,
+    "id": "alchemia:golem_fez"
+  },
+  "vis": {
+    "alchemia:aqua": 4,
+    "alchemia:terra": 4
+  }
+}

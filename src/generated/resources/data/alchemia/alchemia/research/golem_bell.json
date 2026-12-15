@@ -1,0 +1,24 @@
+{
+  "category": "alchemia:golemancy",
+  "column": 3,
+  "complexity": 0,
+  "icon": "alchemia:golemancers_bell",
+  "pages": [
+    {
+      "type": "text",
+      "key": "research.alchemia.golem_bell.page"
+    },
+    {
+      "type": "text",
+      "key": "research.alchemia.golem_bell.page.2"
+    },
+    {
+      "type": "recipe",
+      "recipe": "alchemia:golemancers_bell"
+    }
+  ],
+  "parents": [
+    "alchemia:golem_straw"
+  ],
+  "row": 0
+}

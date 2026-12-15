@@ -1,0 +1,28 @@
+{
+  "category": "alchemia:golemancy",
+  "column": 6,
+  "hidden": true,
+  "icon": "alchemia:golem_visor",
+  "pages": [
+    {
+      "type": "text",
+      "key": "research.alchemia.tiny_visor.page"
+    },
+    {
+      "type": "recipe",
+      "recipe": "alchemia:golem_visor"
+    }
+  ],
+  "requirements": {
+    "alchemia:lucrum": 1,
+    "alchemia:sensus": 1,
+    "alchemia:tutamen": 2
+  },
+  "row": 11,
+  "secondary": true,
+  "triggers": {
+    "aspects": [
+      "alchemia:tutamen"
+    ]
+  }
+}

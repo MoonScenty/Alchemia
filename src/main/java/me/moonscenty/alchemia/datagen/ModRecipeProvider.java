@@ -14,9 +14,11 @@ import me.moonscenty.alchemia.crafting.CrucibleRecipe;
 import me.moonscenty.alchemia.aspect.AspectList;
 import me.moonscenty.alchemia.crafting.ArcaneWandRecipe;
 import me.moonscenty.alchemia.block.CrystalType;
+import me.moonscenty.alchemia.golem.GolemParts;
 import me.moonscenty.alchemia.registry.ModBlocks;
 import me.moonscenty.alchemia.item.HelmFitting;
 import me.moonscenty.alchemia.registry.ModAspects;
+import me.moonscenty.alchemia.registry.ModDataComponents;
 import me.moonscenty.alchemia.registry.ModItems;
 import me.moonscenty.alchemia.registry.ModTags;
 import me.moonscenty.alchemia.registry.StoneSet;
@@ -36,6 +38,7 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.tags.ItemTags;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.item.Item;
+import net.minecraft.world.item.alchemy.Potions;
 import net.minecraft.world.item.enchantment.Enchantments;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
@@ -128,6 +131,7 @@ public class ModRecipeProvider extends RecipeProvider {
         distillery(output);
         voidMetal(output);
         infusion(output);
+        golemancy(output);
         enchantments(output);
 
         quadrupleFrom(output, ModBlocks.ARCANE_STONE_BRICKS.block(), ModBlocks.ARCANE_STONE);
@@ -1201,6 +1205,144 @@ public class ModRecipeProvider extends RecipeProvider {
 
     private Ingredient shard(me.moonscenty.alchemia.block.CrystalType type) {
         return Ingredient.of(ModItems.SHARDS.get(type));
+    }
+
+    // original's golemancy recipes
+    private void golemancy(RecipeOutput output) {
+        var types = me.moonscenty.alchemia.golem.GolemType.class;
+        Object[][] bodies = {
+                {"STRAW", Ingredient.of(Items.HAY_BLOCK), 4},
+                {"WOOD", Ingredient.of(ModBlocks.GREATWOOD.log()), 4},
+                {"TALLOW", Ingredient.of(ModBlocks.TALLOW_BLOCK), 8},
+                {"CLAY", Ingredient.of(Items.BRICKS), 4},
+                {"FLESH", Ingredient.of(ModBlocks.FLESH_BLOCK), 8},
+                {"STONE", Ingredient.of(Items.STONE_BRICKS), 4},
+                {"IRON", Ingredient.of(Items.IRON_BLOCK), 4},
+                {"THAUMIUM", Ingredient.of(ModBlocks.THAUMIUM_BLOCK), 8}};
+        for (Object[] body : bodies) {
+            var type = Enum.valueOf(types, (String) body[0]);
+            int amount = (Integer) body[2];
+            crucible(output, type.id() + "_golem", (Ingredient) body[1], AspectList.of(ModAspects.MAN, amount)
+                    .add(ModAspects.MOTION, amount).add(ModAspects.SOUL, amount),
+                    new ItemStack(ModItems.GOLEM_PLACERS.get(type).get()), "golem_" + type.id());
+        }
+
+        Ingredient blank = Ingredient.of(ModItems.GOLEM_CORE_BLANK);
+        arcane(output, "golem_core_blank", "core_gather", new ItemStack(ModItems.GOLEM_CORE_BLANK.get()),
+                AspectList.of(ModAspects.ORDER, 5).add(ModAspects.FIRE, 5),
+                Map.of('C', Ingredient.of(Items.BRICK), 'N', Ingredient.of(ModTags.Items.NITOR)), " C ", "CNC", " C ");
+        Object[][] cores = {
+                {GolemParts.GATHER, blank, ModAspects.GREED, ModAspects.EARTH, "core_gather"},
+                {GolemParts.FILL, blank, ModAspects.HUNGER, ModAspects.VOID, "core_fill"},
+                {GolemParts.EMPTY, blank, ModAspects.GREED, ModAspects.VOID, "core_empty"},
+                {GolemParts.HARVEST, blank, ModAspects.HARVEST, ModAspects.CROP, "core_harvest"},
+                {GolemParts.GUARD, blank, ModAspects.WEAPON, ModAspects.TRAP, "core_guard"},
+                {GolemParts.BUTCHER, Ingredient.of(core(GolemParts.GUARD)), ModAspects.FLESH, ModAspects.BEAST,
+                        "core_butcher"},
+                {GolemParts.LIQUID, blank, ModAspects.WATER, ModAspects.VOID, "core_liquid"}};
+        for (Object[] core : cores) {
+            @SuppressWarnings("unchecked")
+            var first = (net.minecraft.core.Holder<me.moonscenty.alchemia.aspect.Aspect>) core[2];
+            @SuppressWarnings("unchecked")
+            var second = (net.minecraft.core.Holder<me.moonscenty.alchemia.aspect.Aspect>) core[3];
+            int index = (Integer) core[0];
+            crucible(output, "golem_core_" + GolemParts.CORE_NAMES[index], (Ingredient) core[1],
+                    AspectList.of(first, 5).add(second, 5), new ItemStack(core(index)), (String) core[4]);
+        }
+        infusion(output, "golem_core_essentia", Ingredient.of(core(GolemParts.LIQUID)),
+                List.of(Ingredient.of(ModBlocks.JAR), potion(Items.POTION, Potions.WATER),
+                        potion(Items.POTION, Potions.WATER), potion(Items.POTION, Potions.WATER)),
+                new ItemStack(core(GolemParts.ESSENTIA)), AspectList.of(ModAspects.MAGIC, 15)
+                        .add(ModAspects.WATER, 15).add(ModAspects.MOTION, 15), 2, "core_alchemy");
+        infusion(output, "golem_core_sorting", Ingredient.of(ModItems.ZOMBIE_BRAIN),
+                List.of(Ingredient.of(core(GolemParts.FILL)), Ingredient.of(Items.COMPARATOR),
+                        Ingredient.of(core(GolemParts.EMPTY)), Ingredient.of(Items.PAPER)),
+                new ItemStack(core(GolemParts.SORTING)), AspectList.of(ModAspects.VOID, 16)
+                        .add(ModAspects.EXCHANGE, 16).add(ModAspects.HUNGER, 16).add(ModAspects.GREED, 16), 3,
+                "core_sorting");
+        infusion(output, "golem_core_lumber", Ingredient.of(core(GolemParts.HARVEST)),
+                List.of(Ingredient.of(ModItems.ELEMENTAL_TOOLS.get("elemental_axe")), Ingredient.of(Items.IRON_AXE),
+                        Ingredient.of(Items.IRON_AXE), Ingredient.of(Items.IRON_AXE)),
+                new ItemStack(core(GolemParts.LUMBER)), AspectList.of(ModAspects.TOOL, 16)
+                        .add(ModAspects.TREE, 16).add(ModAspects.HARVEST, 16), 2, "core_lumber");
+        infusion(output, "golem_core_fish", Ingredient.of(core(GolemParts.HARVEST)),
+                List.of(Ingredient.of(Items.FISHING_ROD), Ingredient.of(Items.COD), Ingredient.of(Items.PUFFERFISH),
+                        Ingredient.of(Items.SALMON)),
+                new ItemStack(core(GolemParts.FISH)), AspectList.of(ModAspects.WATER, 16)
+                        .add(ModAspects.HARVEST, 16).add(ModAspects.BEAST, 16), 3, "core_fishing");
+        infusion(output, "golem_core_use", Ingredient.of(core(GolemParts.EMPTY)),
+                List.of(Ingredient.of(Items.COMPARATOR), Ingredient.of(Items.FLINT_AND_STEEL),
+                        Ingredient.of(Items.SHEARS), Ingredient.of(Items.LEVER)),
+                new ItemStack(core(GolemParts.USE)), AspectList.of(ModAspects.TOOL, 20)
+                        .add(ModAspects.MECHANISM, 20).add(ModAspects.MAN, 20), 3, "core_use");
+
+        var shards = new CrystalType[] {CrystalType.AIR, CrystalType.EARTH, CrystalType.FIRE, CrystalType.WATER,
+                CrystalType.ORDER, CrystalType.ENTROPY};
+        var primals = List.of(ModAspects.AIR, ModAspects.EARTH, ModAspects.FIRE, ModAspects.WATER, ModAspects.ORDER,
+                ModAspects.ENTROPY);
+        for (int upgrade = 0; upgrade < shards.length; upgrade++) {
+            String name = GolemParts.UPGRADE_NAMES[upgrade];
+            arcane(output, "golem_upgrade_" + name, "upgrade_" + name,
+                    new ItemStack(ModItems.GOLEM_UPGRADES.get(upgrade).get()), AspectList.of(primals.get(upgrade), 10),
+                    Map.of('N', Ingredient.of(Items.GOLD_NUGGET), 'C', Ingredient.of(ModItems.SHARDS.get(
+                            shards[upgrade]))), "NNN", "NCN", "NNN");
+        }
+
+        Ingredient anyGolem = Ingredient.of(ModItems.GOLEM_PLACERS.values().stream()
+                .map(net.neoforged.neoforge.registries.DeferredItem::get).toArray(ItemLike[]::new));
+        ItemStack advanced = new ItemStack(ModItems.GOLEM_PLACERS.get(me.moonscenty.alchemia.golem.GolemType.STRAW)
+                .get());
+        advanced.set(ModDataComponents.GOLEM_BUILD.get(), me.moonscenty.alchemia.golem.GolemBuild.PLAIN.asAdvanced());
+        gated(output, "advanced_golem").accept(Alchemia.id("advanced_golem"), new InfusionRecipe(anyGolem,
+                List.of(Ingredient.of(Items.REDSTONE), Ingredient.of(Items.GLOWSTONE_DUST),
+                        Ingredient.of(Items.GUNPOWDER), Ingredient.of(ModBlocks.JAR),
+                        Ingredient.of(ModItems.ZOMBIE_BRAIN)),
+                advanced, AspectList.of(ModAspects.MIND, 8).add(ModAspects.SENSES, 8).add(ModAspects.LIFE, 8), 3,
+                Optional.of(Alchemia.id("advanced_golem")), Optional.empty(), Optional.empty(), false, true), null);
+
+        infusion(output, "traveling_trunk", Ingredient.of(ModBlocks.HUNGRY_CHEST),
+                List.of(Ingredient.of(Items.IRON_INGOT), Ingredient.of(ModBlocks.GREATWOOD.planks()),
+                        Ingredient.of(ModItems.GOLEM_PLACERS.get(me.moonscenty.alchemia.golem.GolemType.WOOD)),
+                        Ingredient.of(ModBlocks.GREATWOOD.planks())),
+                new ItemStack(ModItems.TRAVELING_TRUNK.get()), AspectList.of(ModAspects.MOTION, 4)
+                        .add(ModAspects.SOUL, 4).add(ModAspects.TRAVEL, 4).add(ModAspects.VOID, 16), 3,
+                "travel_trunk");
+        arcane(output, "golemancers_bell", "golem_bell", new ItemStack(ModItems.GOLEMANCERS_BELL.get()),
+                AspectList.of(ModAspects.ORDER, 5), Map.of('S', Ingredient.of(net.neoforged.neoforge.common.Tags.Items
+                        .RODS_WOODEN), 'Q', Ingredient.of(Items.QUARTZ)), " QQ", " QQ", "S  ");
+        arcane(output, "golem_fetter", "golem_fetter", new ItemStack(ModBlocks.GOLEM_FETTER.get()),
+                AspectList.of(ModAspects.EARTH, 5).add(ModAspects.ORDER, 5),
+                Map.of('S', Ingredient.of(ModBlocks.ARCANE_STONE), 'I', Ingredient.of(Items.IRON_INGOT),
+                        'B', Ingredient.of(ModBlocks.ARCANE_STONE_BRICKS.block()),
+                        'R', Ingredient.of(Items.REDSTONE_BLOCK)), "SSS", "IRI", "BBB");
+
+        accessory(output, 0, "tiny_hat", AspectList.of(ModAspects.ORDER, 8).add(ModAspects.FIRE, 8),
+                Map.of('C', Ingredient.of(Items.BLACK_WOOL), 'G', Ingredient.of(Items.GOLD_INGOT)), " C ", " G ", "CCC");
+        accessory(output, 1, "tiny_glasses", AspectList.of(ModAspects.AIR, 4).add(ModAspects.WATER, 4),
+                Map.of('G', Ingredient.of(Items.GLASS), 'I', Ingredient.of(Items.IRON_INGOT)), "GIG");
+        accessory(output, 2, "tiny_bowtie", AspectList.of(ModAspects.AIR, 4).add(ModAspects.ORDER, 4),
+                Map.of('C', Ingredient.of(Items.BLACK_WOOL), 'S', Ingredient.of(Items.STRING)), "CSC", "C C");
+        accessory(output, 3, "tiny_fez", AspectList.of(ModAspects.WATER, 4).add(ModAspects.EARTH, 4),
+                Map.of('C', Ingredient.of(Items.RED_WOOL), 'S', Ingredient.of(Items.STRING)), "CCS", "CCS", "  S");
+        accessory(output, 4, "tiny_dart", AspectList.of(ModAspects.AIR, 4).add(ModAspects.FIRE, 4),
+                Map.of('I', Ingredient.of(Items.IRON_INGOT), 'D', Ingredient.of(Items.DISPENSER),
+                        'A', Ingredient.of(Items.ARROW)), "AIA", "ADA", "AIA");
+        accessory(output, 5, "tiny_visor", AspectList.of(ModAspects.EARTH, 4).add(ModAspects.WATER, 4),
+                Map.of('I', Ingredient.of(Items.IRON_INGOT), 'H', Ingredient.of(Items.IRON_HELMET)), "IHI");
+        accessory(output, 6, "tiny_armor", AspectList.of(ModAspects.EARTH, 8),
+                Map.of('I', Ingredient.of(Items.IRON_INGOT), 'A', Ingredient.of(Items.IRON_CHESTPLATE)), "I I", "IAI");
+        accessory(output, 7, "tiny_hammer", AspectList.of(ModAspects.EARTH, 4).add(ModAspects.FIRE, 4),
+                Map.of('I', Ingredient.of(Items.IRON_INGOT)), "III", "III", " I ");
+    }
+
+    private static net.minecraft.world.item.Item core(int core) {
+        return ModItems.GOLEM_CORES.get(core).get();
+    }
+
+    private void accessory(RecipeOutput output, int index, String research, AspectList cost,
+            Map<Character, Ingredient> key, String... pattern) {
+        arcane(output, "golem_" + GolemParts.ACCESSORY_NAMES[index], research,
+                new ItemStack(ModItems.GOLEM_ACCESSORIES.get(index).get()), cost, key, pattern);
     }
 
     private void leftovers(RecipeOutput output) {

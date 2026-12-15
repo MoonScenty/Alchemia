@@ -1,0 +1,62 @@
+{
+  "category": "alchemia:golemancy",
+  "column": 0,
+  "complexity": 2,
+  "concealed": true,
+  "icon": "alchemia:traveling_trunk",
+  "pages": [
+    {
+      "type": "text",
+      "key": "research.alchemia.travel_trunk.page"
+    },
+    {
+      "type": "recipe",
+      "recipe": "alchemia:traveling_trunk"
+    },
+    {
+      "type": "text",
+      "key": "research.alchemia.travel_trunk.page.2"
+    },
+    {
+      "type": "text",
+      "gate": "alchemia:upgrade_air",
+      "key": "research.alchemia.travel_trunk.page.3"
+    },
+    {
+      "type": "text",
+      "gate": "alchemia:upgrade_earth",
+      "key": "research.alchemia.travel_trunk.page.4"
+    },
+    {
+      "type": "text",
+      "gate": "alchemia:upgrade_fire",
+      "key": "research.alchemia.travel_trunk.page.5"
+    },
+    {
+      "type": "text",
+      "gate": "alchemia:upgrade_water",
+      "key": "research.alchemia.travel_trunk.page.6"
+    },
+    {
+      "type": "text",
+      "gate": "alchemia:upgrade_order",
+      "key": "research.alchemia.travel_trunk.page.7"
+    },
+    {
+      "type": "text",
+      "gate": "alchemia:upgrade_entropy",
+      "key": "research.alchemia.travel_trunk.page.8"
+    }
+  ],
+  "parents": [
+    "alchemia:infusion",
+    "alchemia:golem_wood"
+  ],
+  "requirements": {
+    "alchemia:arbor": 3,
+    "alchemia:iter": 3,
+    "alchemia:spiritus": 3,
+    "alchemia:vacuos": 3
+  },
+  "row": 4
+}

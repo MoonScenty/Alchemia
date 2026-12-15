@@ -1,0 +1,33 @@
+{
+  "category": "alchemia:golemancy",
+  "column": 4,
+  "complexity": 2,
+  "concealed": true,
+  "icon": "alchemia:tallow_golem",
+  "pages": [
+    {
+      "type": "text",
+      "key": "research.alchemia.golem_tallow.page"
+    },
+    {
+      "type": "recipe",
+      "recipe": "alchemia:tallow_block"
+    },
+    {
+      "type": "recipe",
+      "recipe": "alchemia:tallow_golem"
+    }
+  ],
+  "parents": [
+    "alchemia:golem_clay",
+    "alchemia:tallow"
+  ],
+  "requirements": {
+    "alchemia:corpus": 3,
+    "alchemia:motus": 3,
+    "alchemia:permutatio": 3,
+    "alchemia:praecantatio": 3,
+    "alchemia:spiritus": 3
+  },
+  "row": 6
+}

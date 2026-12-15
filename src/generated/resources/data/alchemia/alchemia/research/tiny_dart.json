@@ -1,0 +1,28 @@
+{
+  "category": "alchemia:golemancy",
+  "column": 5,
+  "hidden": true,
+  "icon": "alchemia:golem_dart_launcher",
+  "pages": [
+    {
+      "type": "text",
+      "key": "research.alchemia.tiny_dart.page"
+    },
+    {
+      "type": "recipe",
+      "recipe": "alchemia:golem_dart_launcher"
+    }
+  ],
+  "requirements": {
+    "alchemia:lucrum": 1,
+    "alchemia:telum": 2,
+    "alchemia:volatus": 1
+  },
+  "row": 11,
+  "secondary": true,
+  "triggers": {
+    "aspects": [
+      "alchemia:telum"
+    ]
+  }
+}

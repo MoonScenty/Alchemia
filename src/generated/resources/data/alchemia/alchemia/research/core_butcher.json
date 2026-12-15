@@ -1,0 +1,30 @@
+{
+  "category": "alchemia:golemancy",
+  "column": -3,
+  "complexity": 2,
+  "concealed": true,
+  "icon": "alchemia:golem_core_butcher",
+  "pages": [
+    {
+      "type": "text",
+      "key": "research.alchemia.core_butcher.page"
+    },
+    {
+      "type": "recipe",
+      "recipe": "alchemia:golem_core_butcher"
+    }
+  ],
+  "parents": [
+    "alchemia:core_guard",
+    "alchemia:core_harvest"
+  ],
+  "requirements": {
+    "alchemia:bestia": 3,
+    "alchemia:meto": 3,
+    "alchemia:sensus": 3,
+    "alchemia:telum": 3
+  },
+  "row": 7,
+  "secondary": true,
+  "warp": 1
+}

@@ -1,0 +1,28 @@
+{
+  "category": "alchemia:golemancy",
+  "column": 0,
+  "complexity": 2,
+  "concealed": true,
+  "icon": "alchemia:iron_golem",
+  "pages": [
+    {
+      "type": "text",
+      "key": "research.alchemia.golem_iron.page"
+    },
+    {
+      "type": "recipe",
+      "recipe": "alchemia:iron_golem"
+    }
+  ],
+  "parents": [
+    "alchemia:golem_stone"
+  ],
+  "requirements": {
+    "alchemia:metallum": 3,
+    "alchemia:motus": 9,
+    "alchemia:permutatio": 3,
+    "alchemia:spiritus": 9
+  },
+  "row": 10,
+  "secondary": true
+}

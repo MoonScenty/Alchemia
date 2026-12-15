@@ -145,6 +145,28 @@ public class TravelingTrunkTests {
     }
 
     @GameTest(template = TEMPLATE)
+    public static void advancingAGolemKeepsItsCore(GameTestHelper helper) {
+        me.moonscenty.alchemia.crafting.InfusionRecipe recipe = helper.getLevel().getRecipeManager()
+                .byKey(Alchemia.id("advanced_golem"))
+                .map(holder -> (me.moonscenty.alchemia.crafting.InfusionRecipe) holder.value()).orElseThrow();
+        ItemStack golem = new ItemStack(ModItems.GOLEM_PLACERS.get(me.moonscenty.alchemia.golem.GolemType.IRON).get());
+        golem.set(ModDataComponents.GOLEM_BUILD.get(), new me.moonscenty.alchemia.golem.GolemBuild(GolemParts.GUARD,
+                false, java.util.List.of(GolemParts.FIRE), "", java.util.List.of()));
+        var input = new me.moonscenty.alchemia.crafting.InfusionInput(golem, java.util.List.of(
+                new ItemStack(Items.REDSTONE), new ItemStack(Items.GLOWSTONE_DUST), new ItemStack(Items.GUNPOWDER),
+                new ItemStack(me.moonscenty.alchemia.registry.ModBlocks.JAR.get()),
+                new ItemStack(ModItems.ZOMBIE_BRAIN.get())));
+        helper.assertTrue(recipe.matches(input, helper.getLevel()), "any golem goes in");
+        ItemStack made = recipe.assemble(input, helper.getLevel().registryAccess());
+        var build = me.moonscenty.alchemia.item.golem.GolemPlacerItem.build(made);
+        helper.assertTrue(made.is(golem.getItem()), "the same golem comes out");
+        helper.assertTrue(build.advanced(), "now advanced");
+        helper.assertTrue(build.core() == GolemParts.GUARD && build.upgrades().equals(java.util.List.of(
+                GolemParts.FIRE)), "core and upgrades stay");
+        helper.succeed();
+    }
+
+    @GameTest(template = TEMPLATE)
     public static void aTrunkKeepsItselfThroughSaving(GameTestHelper helper) {
         TravelingTrunk trunk = trunk(helper, GolemParts.FIRE);
         java.util.UUID owner = java.util.UUID.randomUUID();

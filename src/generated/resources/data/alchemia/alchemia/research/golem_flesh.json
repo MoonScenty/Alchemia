@@ -1,0 +1,32 @@
+{
+  "category": "alchemia:golemancy",
+  "column": 4,
+  "complexity": 2,
+  "concealed": true,
+  "icon": "alchemia:flesh_golem",
+  "pages": [
+    {
+      "type": "text",
+      "key": "research.alchemia.golem_flesh.page"
+    },
+    {
+      "type": "recipe",
+      "recipe": "alchemia:flesh_block"
+    },
+    {
+      "type": "recipe",
+      "recipe": "alchemia:flesh_golem"
+    }
+  ],
+  "parents": [
+    "alchemia:golem_wood"
+  ],
+  "requirements": {
+    "alchemia:corpus": 6,
+    "alchemia:motus": 7,
+    "alchemia:permutatio": 3,
+    "alchemia:spiritus": 7
+  },
+  "row": 4,
+  "warp": 3
+}

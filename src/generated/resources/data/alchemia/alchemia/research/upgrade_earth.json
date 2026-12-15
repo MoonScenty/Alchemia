@@ -1,0 +1,25 @@
+{
+  "category": "alchemia:golemancy",
+  "column": 6,
+  "concealed": true,
+  "icon": "alchemia:golem_upgrade_earth",
+  "pages": [
+    {
+      "type": "text",
+      "key": "research.alchemia.upgrade_earth.page"
+    },
+    {
+      "type": "recipe",
+      "recipe": "alchemia:golem_upgrade_earth"
+    }
+  ],
+  "parents": [
+    "alchemia:golem_bell"
+  ],
+  "requirements": {
+    "alchemia:terra": 6,
+    "alchemia:victus": 3
+  },
+  "row": -2,
+  "secondary": true
+}

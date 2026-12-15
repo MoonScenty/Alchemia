@@ -29,11 +29,18 @@ import net.minecraft.world.level.Level;
 
 // The ring matches as a bag, never by position. With enchants or fits set, the result is the central item itself
 // with one more level of that enchantment or a helm fitting; augments adds one runic hardening, costs scaling with
-// what it holds.
+// what it holds. With advances, the central golem placer comes back advanced.
 public record InfusionRecipe(Ingredient central, List<Ingredient> ring, ItemStack result, AspectList essentia,
                              int instability, Optional<ResourceLocation> research,
                              Optional<ResourceKey<Enchantment>> enchants,
-                             Optional<HelmFitting> fits, boolean augments) implements Recipe<InfusionInput> {
+                             Optional<HelmFitting> fits, boolean augments, boolean advances)
+        implements Recipe<InfusionInput> {
+
+    public InfusionRecipe(Ingredient central, List<Ingredient> ring, ItemStack result, AspectList essentia,
+            int instability, Optional<ResourceLocation> research, Optional<ResourceKey<Enchantment>> enchants,
+            Optional<HelmFitting> fits, boolean augments) {
+        this(central, ring, result, essentia, instability, research, enchants, fits, augments, false);
+    }
 
     public InfusionRecipe(Ingredient central, List<Ingredient> ring, ItemStack result, AspectList essentia,
             int instability, Optional<ResourceLocation> research, Optional<ResourceKey<Enchantment>> enchants,
@@ -166,6 +173,12 @@ public record InfusionRecipe(Ingredient central, List<Ingredient> ring, ItemStac
 
     @Override
     public ItemStack assemble(InfusionInput input, HolderLookup.Provider registries) {
+        if (advances) {
+            ItemStack golem = input.central().copyWithCount(1);
+            golem.set(me.moonscenty.alchemia.registry.ModDataComponents.GOLEM_BUILD.get(),
+                    me.moonscenty.alchemia.item.golem.GolemPlacerItem.build(golem).asAdvanced());
+            return golem;
+        }
         if (augments) {
             ItemStack hardened = input.central().copy();
             hardened.set(me.moonscenty.alchemia.registry.ModDataComponents.RUNIC_HARDENING.get(),
@@ -230,10 +243,12 @@ public record InfusionRecipe(Ingredient central, List<Ingredient> ring, ItemStac
                                 .forGetter(InfusionRecipe::enchants),
                         HelmFitting.CODEC.optionalFieldOf("fits").forGetter(InfusionRecipe::fits),
                         com.mojang.serialization.Codec.BOOL.optionalFieldOf("augments", false)
-                                .forGetter(InfusionRecipe::augments))
+                                .forGetter(InfusionRecipe::augments),
+                        com.mojang.serialization.Codec.BOOL.optionalFieldOf("advances", false)
+                                .forGetter(InfusionRecipe::advances))
                 .apply(instance, InfusionRecipe::new));
 
-        // written by hand: StreamCodec.composite stops at six fields and this has nine
+        // written by hand: StreamCodec.composite stops at six fields and this has ten
         private static final StreamCodec<RegistryFriendlyByteBuf, InfusionRecipe> STREAM_CODEC =
                 new StreamCodec<>() {
                     @Override
@@ -251,8 +266,9 @@ public record InfusionRecipe(Ingredient central, List<Ingredient> ring, ItemStac
                         Optional<HelmFitting> fits =
                                 ByteBufCodecs.optional(HelmFitting.STREAM_CODEC).decode(buffer);
                         boolean augments = ByteBufCodecs.BOOL.decode(buffer);
+                        boolean advances = ByteBufCodecs.BOOL.decode(buffer);
                         return new InfusionRecipe(central, ring, result, essentia, instability, research,
-                                enchants, fits, augments);
+                                enchants, fits, augments, advances);
                     }
 
                     @Override
@@ -267,6 +283,7 @@ public record InfusionRecipe(Ingredient central, List<Ingredient> ring, ItemStac
                                 .encode(buffer, recipe.enchants());
                         ByteBufCodecs.optional(HelmFitting.STREAM_CODEC).encode(buffer, recipe.fits());
                         ByteBufCodecs.BOOL.encode(buffer, recipe.augments());
+                        ByteBufCodecs.BOOL.encode(buffer, recipe.advances());
                     }
                 };
 

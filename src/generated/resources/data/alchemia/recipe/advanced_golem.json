@@ -1,0 +1,63 @@
+{
+  "type": "alchemia:infusion",
+  "advances": true,
+  "central": [
+    {
+      "item": "alchemia:straw_golem"
+    },
+    {
+      "item": "alchemia:wood_golem"
+    },
+    {
+      "item": "alchemia:tallow_golem"
+    },
+    {
+      "item": "alchemia:clay_golem"
+    },
+    {
+      "item": "alchemia:flesh_golem"
+    },
+    {
+      "item": "alchemia:stone_golem"
+    },
+    {
+      "item": "alchemia:iron_golem"
+    },
+    {
+      "item": "alchemia:thaumium_golem"
+    }
+  ],
+  "essentia": {
+    "alchemia:cognitio": 8,
+    "alchemia:sensus": 8,
+    "alchemia:victus": 8
+  },
+  "instability": 3,
+  "research": "alchemia:advanced_golem",
+  "result": {
+    "components": {
+      "alchemia:golem_build": {
+        "advanced": true
+      }
+    },
+    "count": 1,
+    "id": "alchemia:straw_golem"
+  },
+  "ring": [
+    {
+      "item": "minecraft:redstone"
+    },
+    {
+      "item": "minecraft:glowstone_dust"
+    },
+    {
+      "item": "minecraft:gunpowder"
+    },
+    {
+      "item": "alchemia:jar"
+    },
+    {
+      "item": "alchemia:zombie_brain"
+    }
+  ]
+}

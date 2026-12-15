@@ -1,0 +1,15 @@
+{
+  "type": "alchemia:crucible",
+  "aspects": {
+    "alchemia:bestia": 5,
+    "alchemia:corpus": 5
+  },
+  "catalyst": {
+    "item": "alchemia:golem_core_guard"
+  },
+  "research": "alchemia:core_butcher",
+  "result": {
+    "count": 1,
+    "id": "alchemia:golem_core_butcher"
+  }
+}

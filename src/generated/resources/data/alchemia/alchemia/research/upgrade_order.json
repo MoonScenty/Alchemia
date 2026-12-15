@@ -1,0 +1,25 @@
+{
+  "category": "alchemia:golemancy",
+  "column": 6,
+  "concealed": true,
+  "icon": "alchemia:golem_upgrade_order",
+  "pages": [
+    {
+      "type": "text",
+      "key": "research.alchemia.upgrade_order.page"
+    },
+    {
+      "type": "recipe",
+      "recipe": "alchemia:golem_upgrade_order"
+    }
+  ],
+  "parents": [
+    "alchemia:golem_bell"
+  ],
+  "requirements": {
+    "alchemia:cognitio": 3,
+    "alchemia:ordo": 6
+  },
+  "row": 2,
+  "secondary": true
+}

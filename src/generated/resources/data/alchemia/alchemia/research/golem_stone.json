@@ -1,0 +1,28 @@
+{
+  "category": "alchemia:golemancy",
+  "column": 2,
+  "complexity": 2,
+  "concealed": true,
+  "icon": "alchemia:stone_golem",
+  "pages": [
+    {
+      "type": "text",
+      "key": "research.alchemia.golem_stone.page"
+    },
+    {
+      "type": "recipe",
+      "recipe": "alchemia:stone_golem"
+    }
+  ],
+  "parents": [
+    "alchemia:golem_clay"
+  ],
+  "requirements": {
+    "alchemia:motus": 6,
+    "alchemia:permutatio": 3,
+    "alchemia:spiritus": 6,
+    "alchemia:terra": 3
+  },
+  "row": 8,
+  "secondary": true
+}

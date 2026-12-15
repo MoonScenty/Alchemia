@@ -1,0 +1,24 @@
+{
+  "category": "alchemia:golemancy",
+  "column": 4,
+  "icon": "alchemia:golem_fetter",
+  "pages": [
+    {
+      "type": "text",
+      "key": "research.alchemia.golem_fetter.page"
+    },
+    {
+      "type": "recipe",
+      "recipe": "alchemia:golem_fetter"
+    }
+  ],
+  "parents": [
+    "alchemia:golem_stone"
+  ],
+  "requirements": {
+    "alchemia:machina": 3,
+    "alchemia:vinculum": 3
+  },
+  "row": 8,
+  "secondary": true
+}

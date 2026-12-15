@@ -1,0 +1,25 @@
+{
+  "category": "alchemia:golemancy",
+  "column": 5,
+  "concealed": true,
+  "icon": "alchemia:golem_upgrade_fire",
+  "pages": [
+    {
+      "type": "text",
+      "key": "research.alchemia.upgrade_fire.page"
+    },
+    {
+      "type": "recipe",
+      "recipe": "alchemia:golem_upgrade_fire"
+    }
+  ],
+  "parents": [
+    "alchemia:golem_bell"
+  ],
+  "requirements": {
+    "alchemia:ignis": 6,
+    "alchemia:potentia": 3
+  },
+  "row": -1,
+  "secondary": true
+}

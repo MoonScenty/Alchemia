@@ -1,0 +1,22 @@
+{
+  "type": "alchemia:arcane_shaped",
+  "key": {
+    "I": {
+      "item": "minecraft:iron_ingot"
+    }
+  },
+  "pattern": [
+    "III",
+    "III",
+    " I "
+  ],
+  "research": "alchemia:tiny_hammer",
+  "result": {
+    "count": 1,
+    "id": "alchemia:golem_mace_arm"
+  },
+  "vis": {
+    "alchemia:ignis": 4,
+    "alchemia:terra": 4
+  }
+}

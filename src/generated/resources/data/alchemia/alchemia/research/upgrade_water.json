@@ -1,0 +1,25 @@
+{
+  "category": "alchemia:golemancy",
+  "column": 5,
+  "concealed": true,
+  "icon": "alchemia:golem_upgrade_water",
+  "pages": [
+    {
+      "type": "text",
+      "key": "research.alchemia.upgrade_water.page"
+    },
+    {
+      "type": "recipe",
+      "recipe": "alchemia:golem_upgrade_water"
+    }
+  ],
+  "parents": [
+    "alchemia:golem_bell"
+  ],
+  "requirements": {
+    "alchemia:aqua": 6,
+    "alchemia:sensus": 3
+  },
+  "row": 1,
+  "secondary": true
+}

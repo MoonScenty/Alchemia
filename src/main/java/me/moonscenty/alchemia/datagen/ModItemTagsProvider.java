@@ -40,7 +40,8 @@ public class ModItemTagsProvider extends ItemTagsProvider {
         tag(net.neoforged.neoforge.common.Tags.Items.TOOLS_BOW).add(ModItems.BONE_BOW.get());
         tag(ModTags.Items.WARPS_WHEN_MADE).add(ModItems.FOCI.get("hellbat").get(), ModItems.FOCI.get("primal").get(),
                 ModBlocks.BRAIN_JAR.get().asItem(), ModItems.SINISTER_STONE.get(), ModItems.LIQUID_DEATH_BUCKET.get(),
-                ModItems.BOTTLE_TAINT.get(), ModItems.WAND_RODS.get("primal_staff").get());
+                ModItems.BOTTLE_TAINT.get(), ModItems.WAND_RODS.get("primal_staff").get(),
+                ModItems.GOLEM_PLACERS.get(me.moonscenty.alchemia.golem.GolemType.FLESH).get());
         baubles();
         robes();
         tag(ItemTags.MEAT).add(ModItems.ZOMBIE_BRAIN.get());

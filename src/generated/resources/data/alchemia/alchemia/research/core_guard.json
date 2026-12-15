@@ -1,0 +1,31 @@
+{
+  "category": "alchemia:golemancy",
+  "column": -4,
+  "complexity": 2,
+  "concealed": true,
+  "icon": "alchemia:golem_core_guard",
+  "pages": [
+    {
+      "type": "text",
+      "key": "research.alchemia.core_guard.page"
+    },
+    {
+      "type": "recipe",
+      "recipe": "alchemia:golem_core_guard"
+    },
+    {
+      "type": "text",
+      "gate": "alchemia:upgrade_order",
+      "key": "research.alchemia.core_guard.page.2"
+    }
+  ],
+  "parents": [
+    "alchemia:core_gather"
+  ],
+  "requirements": {
+    "alchemia:sensus": 3,
+    "alchemia:telum": 3,
+    "alchemia:vinculum": 3
+  },
+  "row": 5
+}

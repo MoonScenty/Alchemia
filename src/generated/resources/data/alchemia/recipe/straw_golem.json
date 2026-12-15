@@ -1,0 +1,16 @@
+{
+  "type": "alchemia:crucible",
+  "aspects": {
+    "alchemia:humanus": 4,
+    "alchemia:motus": 4,
+    "alchemia:spiritus": 4
+  },
+  "catalyst": {
+    "item": "minecraft:hay_block"
+  },
+  "research": "alchemia:golem_straw",
+  "result": {
+    "count": 1,
+    "id": "alchemia:straw_golem"
+  }
+}

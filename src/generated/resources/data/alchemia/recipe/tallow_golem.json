@@ -1,0 +1,16 @@
+{
+  "type": "alchemia:crucible",
+  "aspects": {
+    "alchemia:humanus": 8,
+    "alchemia:motus": 8,
+    "alchemia:spiritus": 8
+  },
+  "catalyst": {
+    "item": "alchemia:tallow_block"
+  },
+  "research": "alchemia:golem_tallow",
+  "result": {
+    "count": 1,
+    "id": "alchemia:tallow_golem"
+  }
+}

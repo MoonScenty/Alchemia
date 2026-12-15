@@ -10,6 +10,8 @@ import me.moonscenty.alchemia.Alchemia;
 import me.moonscenty.alchemia.aspect.Aspect;
 import me.moonscenty.alchemia.aspect.AspectList;
 import me.moonscenty.alchemia.block.CrystalType;
+import me.moonscenty.alchemia.golem.GolemParts;
+import me.moonscenty.alchemia.golem.GolemType;
 import me.moonscenty.alchemia.registry.ModAspects;
 import me.moonscenty.alchemia.registry.ModBlocks;
 import me.moonscenty.alchemia.registry.ModEntities;
@@ -410,8 +412,117 @@ public class ModResearchProvider {
     }
 
     private static void golemancy(BootstrapContext<ResearchEntry> c) {
-        r("hungry_chest", ModResearch.GOLEMANCY, ModBlocks.HUNGRY_CHEST.get(), -1, 0, 1, ModAspects.HUNGER, 3,
+        var at = ModResearch.GOLEMANCY;
+        r("hungry_chest", at, ModBlocks.HUNGRY_CHEST.get(), -1, 0, 1, ModAspects.HUNGER, 3,
                 ModAspects.VOID, 3).secondary().recipes("hungry_chest").in(c);
+        r("golem_fetter", at, ModBlocks.GOLEM_FETTER.get(), 4, 8, 1, ModAspects.TRAP, 3, ModAspects.MECHANISM, 3)
+                .parents("golem_stone").secondary().recipes("golem_fetter").in(c);
+        r("travel_trunk", at, ModItems.TRAVELING_TRUNK.get(), 0, 4, 2, ModAspects.SOUL, 3, ModAspects.TRAVEL, 3,
+                ModAspects.TREE, 3, ModAspects.VOID, 3).concealed().parents("infusion", "golem_wood").in(c);
+        r("golem_straw", at, placer(GolemType.STRAW), 0, 2, 2, ModAspects.SOUL, 3, ModAspects.MOTION, 3,
+                ModAspects.CROP, 3, ModAspects.EXCHANGE, 3).siblings("core_gather", "golem_bell")
+                .parents("hungry_chest").in(c);
+        r("golem_wood", at, placer(GolemType.WOOD), 2, 4, 2, ModAspects.SOUL, 4, ModAspects.MOTION, 4,
+                ModAspects.TREE, 3, ModAspects.EXCHANGE, 3).secondary().parents("golem_straw").recipes("wood_golem")
+                .in(c);
+        r("golem_tallow", at, placer(GolemType.TALLOW), 4, 6, 2, ModAspects.SOUL, 3, ModAspects.MOTION, 3,
+                ModAspects.FLESH, 3, ModAspects.MAGIC, 3, ModAspects.EXCHANGE, 3).concealed()
+                .parents("golem_clay", "tallow").recipes("tallow_block", "tallow_golem").in(c);
+        r("golem_clay", at, placer(GolemType.CLAY), 2, 6, 2, ModAspects.SOUL, 6, ModAspects.MOTION, 6,
+                ModAspects.EARTH, 3, ModAspects.EXCHANGE, 3).secondary().concealed().parents("golem_wood")
+                .recipes("clay_golem").in(c);
+        r("golem_flesh", at, placer(GolemType.FLESH), 4, 4, 2, ModAspects.SOUL, 7, ModAspects.MOTION, 7,
+                ModAspects.FLESH, 6, ModAspects.EXCHANGE, 3).concealed().parents("golem_wood").warp(3)
+                .recipes("flesh_block", "flesh_golem").in(c);
+        r("golem_stone", at, placer(GolemType.STONE), 2, 8, 2, ModAspects.SOUL, 6, ModAspects.MOTION, 6,
+                ModAspects.EARTH, 3, ModAspects.EXCHANGE, 3).secondary().concealed().parents("golem_clay")
+                .recipes("stone_golem").in(c);
+        r("golem_iron", at, placer(GolemType.IRON), 0, 10, 2, ModAspects.SOUL, 9, ModAspects.MOTION, 9,
+                ModAspects.METAL, 3, ModAspects.EXCHANGE, 3).secondary().concealed().parents("golem_stone")
+                .recipes("iron_golem").in(c);
+        r("golem_thaumium", at, placer(GolemType.THAUMIUM), 2, 10, 2, ModAspects.SOUL, 10, ModAspects.MOTION, 10,
+                ModAspects.METAL, 3, ModAspects.MAGIC, 3, ModAspects.EXCHANGE, 3).concealed()
+                .parents("golem_iron", "thaumium").recipes("thaumium_block_from_thaumium_ingot", "thaumium_golem")
+                .in(c);
+        r("golem_bell", at, ModItems.GOLEMANCERS_BELL.get(), 3, 0, 0).parents("golem_straw").in(c);
+        r("core_gather", at, core(GolemParts.GATHER), -3, 3, 1).concealed().parents("golem_straw").in(c);
+        r("core_fill", at, core(GolemParts.FILL), -5, 3, 2, ModAspects.HUNGER, 3, ModAspects.EXCHANGE, 3,
+                ModAspects.VOID, 3).concealed().secondary().parents("core_gather").recipes("golem_core_fill").in(c);
+        r("core_empty", at, core(GolemParts.EMPTY), -5, 1, 2, ModAspects.VOID, 3, ModAspects.EXCHANGE, 3,
+                ModAspects.GREED, 3).concealed().secondary().parents("core_gather").recipes("golem_core_empty").in(c);
+        r("core_sorting", at, core(GolemParts.SORTING), -7, 2, 2, ModAspects.VOID, 3, ModAspects.EXCHANGE, 3,
+                ModAspects.GREED, 3, ModAspects.HUNGER, 3).concealed().secondary()
+                .parents("core_empty", "core_fill", "infusion").recipes("golem_core_sorting").in(c);
+        r("core_use", at, core(GolemParts.USE), -7, 0, 3, ModAspects.TOOL, 3, ModAspects.EXCHANGE, 3,
+                ModAspects.MECHANISM, 3, ModAspects.MAN, 3).concealed().parents("core_empty", "infusion").in(c);
+        r("core_harvest", at, core(GolemParts.HARVEST), -2, 5, 2, ModAspects.HARVEST, 6, ModAspects.CROP, 3,
+                ModAspects.TRAVEL, 3).concealed().parents("core_gather").in(c);
+        r("core_fishing", at, core(GolemParts.FISH), -2, 7, 2, ModAspects.WATER, 3, ModAspects.HARVEST, 3,
+                ModAspects.BEAST, 3, ModAspects.HUNGER, 3).concealed().secondary()
+                .parents("core_harvest", "infusion").in(c);
+        r("core_lumber", at, core(GolemParts.LUMBER), -1, 7, 2, ModAspects.TREE, 6, ModAspects.HARVEST, 3,
+                ModAspects.TOOL, 3, ModAspects.ENERGY, 3).concealed().secondary()
+                .parents("core_harvest", "elemental_axe").recipes("golem_core_lumber").in(c);
+        r("core_guard", at, core(GolemParts.GUARD), -4, 5, 2, ModAspects.WEAPON, 3, ModAspects.TRAP, 3,
+                ModAspects.SENSES, 3).concealed().parents("core_gather").in(c);
+        r("core_butcher", at, core(GolemParts.BUTCHER), -3, 7, 2, ModAspects.WEAPON, 3, ModAspects.BEAST, 3,
+                ModAspects.SENSES, 3, ModAspects.HARVEST, 3).concealed().secondary()
+                .parents("core_guard", "core_harvest").warp(1).recipes("golem_core_butcher").in(c);
+        r("core_liquid", at, core(GolemParts.LIQUID), -7, 4, 2, ModAspects.WATER, 3, ModAspects.EXCHANGE, 3,
+                ModAspects.TRAVEL, 3).concealed().parents("core_fill").in(c);
+        r("core_alchemy", at, core(GolemParts.ESSENTIA), -9, 3, 2, ModAspects.WATER, 3, ModAspects.TRAVEL, 3,
+                ModAspects.MAGIC, 3, ModAspects.ENERGY, 3).concealed().secondary()
+                .parents("core_liquid", "infusion").in(c);
+        Object[][] upgrades = {{7, -3, ModAspects.AIR, ModAspects.MOTION}, {6, -2, ModAspects.EARTH, ModAspects.LIFE},
+                {5, -1, ModAspects.FIRE, ModAspects.ENERGY}, {5, 1, ModAspects.WATER, ModAspects.SENSES},
+                {6, 2, ModAspects.ORDER, ModAspects.MIND}, {7, 3, ModAspects.ENTROPY, ModAspects.MIND}};
+        for (int upgrade = 0; upgrade < upgrades.length; upgrade++) {
+            String name = GolemParts.UPGRADE_NAMES[upgrade];
+            r("upgrade_" + name, at, ModItems.GOLEM_UPGRADES.get(upgrade).get(), (Integer) upgrades[upgrade][0],
+                    (Integer) upgrades[upgrade][1], 1, upgrades[upgrade][2], 6, upgrades[upgrade][3], 3).concealed()
+                    .secondary().parents("golem_bell").recipes("golem_upgrade_" + name).in(c);
+        }
+        net.minecraft.world.item.ItemStack advanced = new net.minecraft.world.item.ItemStack(placer(GolemType.STRAW));
+        advanced.set(me.moonscenty.alchemia.registry.ModDataComponents.GOLEM_BUILD.get(),
+                me.moonscenty.alchemia.golem.GolemBuild.PLAIN.asAdvanced());
+        r("advanced_golem", at, placer(GolemType.STRAW), 8, 0, 2, ModAspects.LIFE, 3, ModAspects.ENERGY, 3,
+                ModAspects.MIND, 6, ModAspects.SENSES, 3).icon(advanced).concealed()
+                .parents("infusion", "upgrade_air", "upgrade_earth", "upgrade_fire", "upgrade_water", "upgrade_order",
+                        "upgrade_entropy").warp(5).recipes("advanced_golem").in(c);
+        ItemLike[] wool = {Items.WHITE_WOOL, Items.ORANGE_WOOL, Items.MAGENTA_WOOL, Items.LIGHT_BLUE_WOOL,
+                Items.YELLOW_WOOL, Items.LIME_WOOL, Items.PINK_WOOL, Items.GRAY_WOOL, Items.LIGHT_GRAY_WOOL,
+                Items.CYAN_WOOL, Items.PURPLE_WOOL, Items.BLUE_WOOL, Items.BROWN_WOOL, Items.GREEN_WOOL,
+                Items.RED_WOOL, Items.BLACK_WOOL};
+        Object[][] accessories = {{"tiny_hat", 5, 10, ModAspects.CLOTH, 2, ModAspects.LIFE, 1},
+                {"tiny_glasses", 6, 10, ModAspects.CLOTH, 2, ModAspects.SENSES, 1},
+                {"tiny_bowtie", 7, 10, ModAspects.CLOTH, 2, ModAspects.TRAVEL, 1},
+                {"tiny_fez", 8, 10, ModAspects.CLOTH, 2, ModAspects.ENERGY, 1},
+                {"tiny_dart", 5, 11, ModAspects.FLIGHT, 1, ModAspects.WEAPON, 2},
+                {"tiny_visor", 6, 11, ModAspects.SENSES, 1, ModAspects.ARMOR, 2},
+                {"tiny_armor", 7, 11, ModAspects.METAL, 1, ModAspects.ARMOR, 2},
+                {"tiny_hammer", 8, 11, ModAspects.METAL, 1, ModAspects.WEAPON, 2}};
+        @SuppressWarnings("unchecked")
+        Holder<Aspect>[] triggers = new Holder[] {ModAspects.CLOTH, ModAspects.CLOTH, ModAspects.CLOTH,
+                ModAspects.CLOTH, ModAspects.WEAPON, ModAspects.ARMOR, ModAspects.ARMOR, ModAspects.WEAPON};
+        for (int index = 0; index < accessories.length; index++) {
+            Object[] accessory = accessories[index];
+            R entry = r((String) accessory[0], at, ModItems.GOLEM_ACCESSORIES.get(index).get(), (Integer) accessory[1],
+                    (Integer) accessory[2], 1, accessory[3], accessory[4], accessory[5], accessory[6],
+                    ModAspects.GREED, 1).hidden().secondary().aspects(triggers[index])
+                    .recipes("golem_" + GolemParts.ACCESSORY_NAMES[index]);
+            if (index < 4) {
+                entry.items(wool);
+            }
+            entry.in(c);
+        }
+    }
+
+    private static ItemLike placer(GolemType type) {
+        return ModItems.GOLEM_PLACERS.get(type).get();
+    }
+
+    private static ItemLike core(int core) {
+        return ModItems.GOLEM_CORES.get(core).get();
     }
 
     private static void eldritch(BootstrapContext<ResearchEntry> c) {
@@ -787,6 +898,16 @@ public class ModResearchProvider {
             Map.entry("primal_crusher", "T R:primal_crusher T"),
             Map.entry("void_metal", "T R:void_ingot T R:void_axe R:void_sword R:void_pickaxe R:void_shovel R:void_hoe R:void_helmet R:void_chestplate R:void_leggings R:void_boots"),
             Map.entry("essentia_reservoir", "T R:essentia_reservoir T"),
+            Map.entry("travel_trunk", "T R:traveling_trunk T T@upgrade_air T@upgrade_earth T@upgrade_fire T@upgrade_water T@upgrade_order T@upgrade_entropy"),
+            Map.entry("golem_straw", "T T R:straw_golem T"),
+            Map.entry("golem_bell", "T T R:golemancers_bell"),
+            Map.entry("core_gather", "T R:golem_core_blank T R:golem_core_gather"),
+            Map.entry("core_use", "T T R:golem_core_use T@upgrade_air"),
+            Map.entry("core_harvest", "T R:golem_core_harvest T@upgrade_order"),
+            Map.entry("core_fishing", "T R:golem_core_fish T@upgrade_air T@upgrade_fire T@upgrade_order T@upgrade_entropy"),
+            Map.entry("core_guard", "T R:golem_core_guard T@upgrade_order"),
+            Map.entry("core_liquid", "T R:golem_core_liquid T@upgrade_entropy"),
+            Map.entry("core_alchemy", "T R:golem_core_essentia T"),
             Map.entry("infusion_enchantment", "T T T R:infusion_enchantment_repair R:infusion_enchantment_haste R:infusion_enchantment_protection R:infusion_enchantment_fire_protection R:infusion_enchantment_blast_protection R:infusion_enchantment_projectile_protection R:infusion_enchantment_feather_falling R:infusion_enchantment_respiration R:infusion_enchantment_aqua_affinity R:infusion_enchantment_thorns R:infusion_enchantment_sharpness R:infusion_enchantment_smite R:infusion_enchantment_bane_of_arthropods R:infusion_enchantment_knockback R:infusion_enchantment_fire_aspect R:infusion_enchantment_looting R:infusion_enchantment_efficiency R:infusion_enchantment_silk_touch R:infusion_enchantment_unbreaking R:infusion_enchantment_fortune R:infusion_enchantment_power R:infusion_enchantment_punch R:infusion_enchantment_flame R:infusion_enchantment_infinity"));
 
     private static List<ResearchPage> pages(String name, List<String> recipes) {

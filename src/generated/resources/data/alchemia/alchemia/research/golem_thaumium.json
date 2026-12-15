@@ -1,0 +1,33 @@
+{
+  "category": "alchemia:golemancy",
+  "column": 2,
+  "complexity": 2,
+  "concealed": true,
+  "icon": "alchemia:thaumium_golem",
+  "pages": [
+    {
+      "type": "text",
+      "key": "research.alchemia.golem_thaumium.page"
+    },
+    {
+      "type": "recipe",
+      "recipe": "alchemia:thaumium_block_from_thaumium_ingot"
+    },
+    {
+      "type": "recipe",
+      "recipe": "alchemia:thaumium_golem"
+    }
+  ],
+  "parents": [
+    "alchemia:golem_iron",
+    "alchemia:thaumium"
+  ],
+  "requirements": {
+    "alchemia:metallum": 3,
+    "alchemia:motus": 10,
+    "alchemia:permutatio": 3,
+    "alchemia:praecantatio": 3,
+    "alchemia:spiritus": 10
+  },
+  "row": 10
+}

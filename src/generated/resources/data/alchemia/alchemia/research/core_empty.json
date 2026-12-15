@@ -1,0 +1,27 @@
+{
+  "category": "alchemia:golemancy",
+  "column": -5,
+  "complexity": 2,
+  "concealed": true,
+  "icon": "alchemia:golem_core_empty",
+  "pages": [
+    {
+      "type": "text",
+      "key": "research.alchemia.core_empty.page"
+    },
+    {
+      "type": "recipe",
+      "recipe": "alchemia:golem_core_empty"
+    }
+  ],
+  "parents": [
+    "alchemia:core_gather"
+  ],
+  "requirements": {
+    "alchemia:lucrum": 3,
+    "alchemia:permutatio": 3,
+    "alchemia:vacuos": 3
+  },
+  "row": 1,
+  "secondary": true
+}

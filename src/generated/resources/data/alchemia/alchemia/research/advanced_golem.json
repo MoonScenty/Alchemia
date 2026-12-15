@@ -1,0 +1,39 @@
+{
+  "category": "alchemia:golemancy",
+  "column": 8,
+  "complexity": 2,
+  "concealed": true,
+  "icon": "alchemia:straw_golem",
+  "icon_components": {
+    "alchemia:golem_build": {
+      "advanced": true
+    }
+  },
+  "pages": [
+    {
+      "type": "text",
+      "key": "research.alchemia.advanced_golem.page"
+    },
+    {
+      "type": "recipe",
+      "recipe": "alchemia:advanced_golem"
+    }
+  ],
+  "parents": [
+    "alchemia:infusion",
+    "alchemia:upgrade_air",
+    "alchemia:upgrade_earth",
+    "alchemia:upgrade_fire",
+    "alchemia:upgrade_water",
+    "alchemia:upgrade_order",
+    "alchemia:upgrade_entropy"
+  ],
+  "requirements": {
+    "alchemia:cognitio": 6,
+    "alchemia:potentia": 3,
+    "alchemia:sensus": 3,
+    "alchemia:victus": 3
+  },
+  "row": 0,
+  "warp": 5
+}

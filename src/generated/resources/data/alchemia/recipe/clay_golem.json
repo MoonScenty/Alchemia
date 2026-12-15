@@ -1,0 +1,16 @@
+{
+  "type": "alchemia:crucible",
+  "aspects": {
+    "alchemia:humanus": 4,
+    "alchemia:motus": 4,
+    "alchemia:spiritus": 4
+  },
+  "catalyst": {
+    "item": "minecraft:bricks"
+  },
+  "research": "alchemia:golem_clay",
+  "result": {
+    "count": 1,
+    "id": "alchemia:clay_golem"
+  }
+}

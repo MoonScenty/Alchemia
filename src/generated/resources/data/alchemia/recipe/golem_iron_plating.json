@@ -1,0 +1,23 @@
+{
+  "type": "alchemia:arcane_shaped",
+  "key": {
+    "A": {
+      "item": "minecraft:iron_chestplate"
+    },
+    "I": {
+      "item": "minecraft:iron_ingot"
+    }
+  },
+  "pattern": [
+    "I I",
+    "IAI"
+  ],
+  "research": "alchemia:tiny_armor",
+  "result": {
+    "count": 1,
+    "id": "alchemia:golem_iron_plating"
+  },
+  "vis": {
+    "alchemia:terra": 8
+  }
+}

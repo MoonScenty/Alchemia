@@ -421,6 +421,7 @@ public class ModDataMapProvider extends DataMapProvider {
         mob(ModEntities.PRIMAL_ORB.get(), a(AIR, 5).add(ENTROPY, 10).add(MAGIC, 10).add(ENERGY, 10));
         mob(ModEntities.FIRE_BAT.get(), a(BEAST, 2).add(FLIGHT, 1).add(FIRE, 2));
         mob(ModEntities.PECH.get(), a(MAN, 2).add(MAGIC, 2).add(EXCHANGE, 2));
+        mob(ModEntities.GOLEM.get(), a(AIR, 2).add(EARTH, 2).add(MAGIC, 2));
         mob(ModEntities.THAUMIC_SLIME.get(), a(SLIME, 2).add(MAGIC, 1).add(WATER, 1));
         mob(ModEntities.ANGRY_ZOMBIE.get(), a(UNDEAD, 3).add(MAN, 1).add(MIND, 1).add(EARTH, 1));
         mob(ModEntities.FURIOUS_ZOMBIE.get(), a(UNDEAD, 4).add(MAN, 2).add(MIND, 1).add(EARTH, 2));

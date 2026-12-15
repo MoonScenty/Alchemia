@@ -1,0 +1,25 @@
+{
+  "category": "alchemia:golemancy",
+  "column": 7,
+  "concealed": true,
+  "icon": "alchemia:golem_upgrade_entropy",
+  "pages": [
+    {
+      "type": "text",
+      "key": "research.alchemia.upgrade_entropy.page"
+    },
+    {
+      "type": "recipe",
+      "recipe": "alchemia:golem_upgrade_entropy"
+    }
+  ],
+  "parents": [
+    "alchemia:golem_bell"
+  ],
+  "requirements": {
+    "alchemia:cognitio": 3,
+    "alchemia:perditio": 6
+  },
+  "row": 3,
+  "secondary": true
+}

@@ -57,7 +57,7 @@ TC4(1.7.10-4.2.3.5) 원본 코드와 우리 코드를 일곱 갈래로 나눠 �
 10. **Golemancy**: 따로 큰 작업. 셋으로 나눈다.
     - ~~10A. 골렘 몸체: 엔티티, 재질 여덟, 렌더, Golem Placer, 코어·업그레이드·장신구 끼우기, Golemancer's Bell(집·표시), Golem Fetter, 화면.~~ (2026-12-15 끝)
     - 10B. 코어 AI 열둘(Fill·Empty·Gather·Harvest·Guard·Liquid·Essentia·Lumber·Use·Butcher·Sorting·Fish), 찌, 다트, 든 액체·정수·낚싯대 그림. 코어 열둘과 다트·찌·낚싯대·양동이·단지 그림 모두 2026-12-15에 끝.
-    - 10C. ~~Traveling Trunk~~(2026-12-15 끝), 골렘학 연구 38개와 레시피, Golem 엔티티 상, WARPS_WHEN_MADE placer meta 4, golem 설정(golemLinkQuality 등), 코어 쪽 그림, Fetter 레시피.
+    - ~~10C. Traveling Trunk, 골렘학 연구 38개와 레시피, Golem 엔티티 상, WARPS_WHEN_MADE placer meta 4, golem 설정(golemLinkQuality 등), 코어 쪽 그림, Fetter 레시피.~~ 2026-12-15에 모두 끝.
 ~~11. **뒤틀림 문구와 알림**: TC4 사건 대응, PlayerNotifications, 연구 알림 팝업.~~ (2026-12-15 끝)
 
 1~9번에서 남은 것(2026-12-15에 다시 묶음):
@@ -907,7 +907,7 @@ Cinnabar ore(청크당 18, Y 0~50, 한 블록씩, 맨 돌), Amber ore(청크당 
 
 #### 골렘학 (GOLEMANCY)
 
-- **골렘학 연구 38개와 그 레시피** — 없음 — HUNGRYCHEST만 있다(CRs:2055–2610). 골렘 몸체·코어·강화·Golem Bell·Travel Trunk 등의 비전·도가니·주입 레시피도 모두 없다. — 크기 큼 — 문서 기록 있음(PORTING_PLAN:1522)
+- ~~**골렘학 연구 38개와 그 레시피**~~ — 고침(2026-12-15): 연구 38개와 비전·도가니·주입 레시피를 모두 넣었다. 코어 쪽의 강화 쪽(그림 포함)은 그 강화를 알면 나타난다. 옛 설명: 없음 — HUNGRYCHEST만 있다(CRs:2055–2610). 골렘 몸체·코어·강화·Golem Bell·Travel Trunk 등의 비전·도가니·주입 레시피도 모두 없다. — 크기 큼 — 문서 기록 있음(PORTING_PLAN:1522)
 - ~~**HungryChest 레시피**~~ — 고침(2026-12-14): 아무 판자로 맞췄다. 옛 설명: 값 다름 — TC4는 아무 판자다(CRc:1798). 우리는 greatwood_planks다(MRP:383). — 크기 작음 — 문서 기록 없음
 
 #### 엘드리치 (ELDRITCH)
@@ -1083,7 +1083,7 @@ TC4 연구 글에는 있는데 우리 코드에는 없는 동작이다. 글에�
    - TC4 ScanManager: Man 4에 플레이어 이름을 씨드로 고른 aspect 셋을 각 4씩 더한다.
    - 우리: 데이터 맵에 player가 없어 `Aspects.of`가 빈 목록을 돌려주고(`aspect/Aspects.java:71-79`), "nothing" 메시지가 나온다.
    - 크기: 작음. 문서 기록: 없음.
-4. **Golem entity tag** — 없음. Golem 엔티티가 없다. 크기: 중간. 문서 기록: 있음(golemancy 미해결).
+4. ~~**Golem entity tag**~~ — 고침(2026-12-15): 공기 2·땅 2·마법 2. 옛 설명: 없음. Golem 엔티티가 없다. 크기: 중간. 문서 기록: 있음(golemancy 미해결).
 5. ~~**TaintSpore, TaintSwarmer entity tag** — 없음~~ 고침(2026-12-15): 이미 있다(Taint 2·Air 2, `ModDataMapProvider`). 옛 설명: 엔티티가 없다(TC4 ConfigEntities 133–135). 크기: 작음. 문서 기록: 확인 못 함.
 6. ~~**재료 유도 시 bonus 포함** — 동작 다름~~ 고침(2026-12-15): 유도용 값(`RAW`)과 보너스를 더한 값(`CACHE`)을 나눠, 레시피에는 보너스 없는 값만 넘긴다. splash 물약의 Entropy 2는 효과가 있을 때만 준다.
    - TC4: 재료의 getObjectTags만 쓴다.
@@ -1125,7 +1125,7 @@ TC4 연구 글에는 있는데 우리 코드에는 없는 동작이다. 글에�
     - TC4: aspect 아이콘이 붙은 화면 알림, `random.orb` 소리, 연구 완료 팝업.
     - 우리: 채팅(`research/Scanning.java`의 `say`)과 vanilla advancement 틀의 toast(`client/ResearchToast.java`)를 쓴다.
     - 크기: 중간. 문서 기록: 일부(toast만, 계획 1346).
-14. ~~**WARPS_WHEN_MADE 태그** — 값 다름~~ 고침(2026-12-15): Primal Staff 막대를 넣었다. 남은 것: Golem placer meta 4(golemancy).
+14. ~~**WARPS_WHEN_MADE 태그** — 값 다름~~ 고침(2026-12-15): Primal Staff 막대를 넣었다. Golem placer meta 4(살덩이 골렘)도 넣었다.
     - Primal Staff rod(TC4 itemWandRod meta 100, warp 1)가 빠졌다(`datagen/ModItemTagsProvider.java:41`).
     - Golem placer meta 4는 golemancy 대기 중이다.
     - 크기: 작음. 문서 기록: 없음(golem 쪽만 있음).
