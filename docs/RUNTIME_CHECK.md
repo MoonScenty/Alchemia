@@ -1,265 +1,412 @@
 # 게임 안에서 확인할 것
 
-게임 테스트(629개)는 전용 서버 혼자서 규칙과 수치만 본다. 아래는 게임을 띄워야만 보이는 것들이다: 화면, 소리, 조작, 렌더, 세계의 모양, 두 사람 사이 동기화.
+게임 테스트(602개)는 전용 서버 하나에서 규칙과 수치만 본다. 화면, 렌더, 소리, 조작, 세계의 모양, 여럿이 할 때의 동기화는 게임을 띄워야만 보인다. 그런 것을 여기 모았다. 기준은 TC4(1.7.10-4.2.3.5)다.
 
-확인한 줄은 체크한다. 원본과 어긋나면 그 줄 밑에 적어 둔다. 원본과 다르게 둔 것은 맨 아래 "버그가 아닌 것"에 모아 두었다.
+확인한 줄은 체크한다. TC4와 어긋나면 그 줄 밑에 적는다. 일부러 다르게 둔 것은 맨 아래 "버그가 아닌 것"에 모았다.
+
+2026-12-15에 TC4 기준으로 다시 썼다. TC5 시절 목록에 있던 것 가운데 지운 기능(포탑, Autocaster, Aura Totem, Dioptra, Pattern Crafter, TC5 골렘과 봉인, Grappler 등)은 뺐다.
+
+먼저 볼 것은 1장이다. 최근 TC4대로 고쳤는데 아직 화면으로 못 본 것이다.
 
 ## 0. 켜기 전후
 
-- [x] 원본 jar 두 개를 빼고 켜면 `MissingJarsScreen`이 뜬다. 넣고 다시 켜면 뜨지 않는다.
-- [ ] TC4 jar만 두고 켜도 `MissingJarsScreen`이 뜨지 않는다(2026-12-13부터 TC5 jar는 읽지 않는다). TC4 jar를 빼면 뜬다.
-- [ ] 로그의 "Imported 632 of 677 files from the original {FOUR=632}"와 "Not in the jars" 45개가 `LegacyAssets.withoutFour` 목록과 같다.
-- [ ] TC4로 옮긴 그림이 제자리에 나온다: 연구 분류 아이콘, 장신구, 고대·엘드리치 돌, Pech(머리·팔다리가 따로 움직인다), Research Table 두루마리, 밸브 막대.
-- [ ] TC4 대조로 바로잡은 것: Phial 내용물 색, Void Robe 아이템 염색, Amber Block 윗면, 파편 색, Silverwood Leaves 색, 노드(후광 없음·DARK/TAINTED 반투명), Wisp(몸 가운데의 빛 덩어리), Fortress 투구·다리.
-- [ ] TC4대로 옮긴 파티클: Crucible 제작 때 거품이 크게 끓어오른다, Cauldron을 Crucible로 바꾸면 반짝인다, 주입 완성·실패·제단 세우기 때 반짝이가 보인다, Cultist가 바닐라 연기와 함께 나온다, 빈 칸 사각형으로 그려지는 파티클이 없다.
-- [ ] 배치가 TC5와 다를 수 있는 시트(Research Table 화면, 연구 목록, HUD, 노드, 파티클, 주입 행렬)가 어긋나지 않는지 본다. 어긋나면 PORTING_PLAN "Thaumcraft 4로 옮기기" 2단계에 적는다.
-- [x] 원본 에셋 리소스팩이 켜져 있다. 로그에 빠진 텍스처·모델·소리 경고가 없다.
-  - 2026-11-15 로그: 원본 파일 950개를 모두 읽었고, 원본 모델 30개를 코드에서 꺼냈다.
-  - 그 로그에서 Shock·Sapping의 블록 모양 파일이 없다는 경고가 나와 고쳤다. 다시 켠 로그에서 사라진 것을 확인했다.
-  - 염소 뿔 소리 둘이 없다는 경고와 셰이더 `Sampler2` 경고는 바닐라 개발 환경에서 나는 것이다.
-- [x] 로그에 레시피·태그·전리품 표·연구 데이터를 읽다 난 오류가 없다.
-  - 2026-11-15 로그에서 둘이 나와 고쳤다. 다시 월드에 들어간 로그에서 둘 다 사라진 것을 확인했다.
-  - Eerie의 박쥐 스폰 분류 경고
-  - JEI가 크리에이티브 탭의 Phial·Crystallized Essence·완드 71개를 중복으로 본 것: 상별·부품별 구분을 JEI에 알렸다.
-- [x] 싱글 월드에 들어가도 튕기지 않는다.
-- [ ] 새 청크를 만들며 멀리 돌아다녀도 튕기지 않는다.
-  - 2026-11-15 LAN 중 새 청크에서 튕겼다. 마법의 숲과 Swamp가 수련·버섯을 서로 반대 순서로 두어 장식 순서가 꼬였다. 순서를 맞추고 이를 잡는 게임 테스트를 넣었다.
+- [ ] TC4 jar만 두고 켜도 `MissingJarsScreen`이 뜨지 않는다. TC4 jar를 빼면 뜬다.
+- [ ] 로그의 "Imported … files" 줄과 "Not in the jars" 목록이 `LegacyAssets.withoutFour`와 같다.
+- [ ] 로그에 빠진 텍스처·모델·소리 경고가 없다. 염소 뿔 소리와 셰이더 `Sampler2` 경고는 바닐라 개발 환경에서 나므로 빼고 본다.
+- [ ] 로그에 레시피·태그·전리품 표·연구 데이터를 읽다 난 오류가 없다.
+- [ ] 싱글 월드에 들어가도, 새 청크를 만들며 멀리 돌아다녀도 튕기지 않는다.
 - [ ] 전용 서버를 띄우고 클라이언트로 접속해도 튕기지 않는다.
+- [ ] 예전 월드를 열어도 깨지지 않는다. 채운 단지는 이제 하나씩만 쌓이므로, 여럿 쌓여 있던 칸은 불러올 때 사라질 수 있다.
 
-## 1. 이번 2차 대조에서 바꿨는데 아직 화면으로 못 본 것
+## 1. 최근 바꿨는데 아직 화면으로 못 본 것 (2026-12-13~15)
 
-- **Infusion Matrix**
-  - [ ] 제단을 세울 때 matrix와 기둥 여덟 칸에 보라 연기가 난다.
-  - [ ] 일하는 동안 불안정성이 높을수록 matrix에서 땅으로 번개 호가 자주 친다.
-  - [ ] 에센시아 흐름이 matrix 바로 아래 칸에서 끝난다.
-  - [ ] 사고로 아이템이 튕길 때 받침대에 연기가 나고 matrix에서 받침대로 호가 간다.
-  - [ ] 일이 끝나면 받침대에 보라 연기가 난다.
-  - [ ] 플럭스 사고가 나면 받침대에 오염 입자가 오른다.
-  - [ ] Goggles of Revealing으로 matrix를 보면 아직 마셔야 할 에센시아가 뜬다.
-- [ ] **Essentia Mirror**: 건너편 단지에서 짝 거울로 흐름이 그려진다.
-- **포커스 바퀴**
-  - [ ] 바퀴 크기와 반투명 회색 고리가 원본 크기·색과 같다.
-  - [ ] 같은 포커스가 여럿이어도 한 번만 나온다.
-  - [ ] 가운데에 마우스를 두면 툴팁이 뜬다.
-- **나무**
-  - [ ] Greatwood가 2×2 몸통 두 층이고 위층 잎이 넓다.
-  - [ ] Big Magic Tree는 층마다 가지가 2~4개다.
-  - [ ] 두 나무 모두 가지 끝 잎이 저절로 사라지지 않는다.
-- [ ] **Hand Mirror**: 알림이 채팅창에 뜨고 차원이 이름으로 나온다.
-- [ ] **포탑**: 주인이 웅크리거나 Name Tag를 들고 눌러도 포탑 화면이 열린다.
-- [ ] **원본 이름으로 되돌린 것**(2026-11-15): 그림이 빠지지 않고 이름이 맞게 나온다.
-  - Thaumium 블록·도구·갑옷·Smelter
-  - Thaumometer, Thaumonomicon
-  - Biothaumic Mind, Thaumic Slime, Thaumic Dioptra
-  - Thaumarhia 효과 아이콘
-  - Thaumaturgy 분류의 탭 그림과 배경
+### 블록 모양 (TC4 렌더러대로 다시 지음)
+
+- [ ] 면 그림 방향: 아무 블록이나 아랫면과 북·동면을 본다. 그림이 TC4와 같은 방향으로 놓인다(1.7.10 `RenderBlocks` 규칙).
+- [ ] Crucible
+  - 안쪽 벽과 바닥에 그늘이 없다.
+  - 물 높이와 색, 거품이 보인다.
+- [ ] Item Grate: 안쪽 살이 `metalbase` 그림이다. 아이템 그림은 판과 덮개가 조금 내려가 있다.
+- [ ] Jar·Void Jar 몸체, 관, 화로, 양초의 녹은 자국, Eldritch Lock, Fibrous Taint 천장 면이 바르게 보인다.
+- [ ] Glyphed Stone과 Glowing Crusted Stone
+  - 이웃이 단단하지 않은 쪽은 2px 들어가 있다.
+  - 그늘이 없다.
+- [ ] 주입 돌의 겉 그림은 그늘이 없다. Loot Urn·Crate는 AO가 있다.
+- [ ] 부술 때 가루
+  - Eldritch Altar·Obelisk·Cap: `obsidiantile`
+  - Eldritch Lock: `deco_2`
+  - Hungry Chest: `woodplain`
+- [ ] Warded 블록(Focus of Warding)
+  - 든 블록의 모양을 그대로 보인다.
+  - Warded Glass의 이음도 이어진다.
+- [ ] 양초 색이 TC4 색 표와 같다. 밝은 회색은 `0xA0A0A0`이다.
+- [ ] Arcane Lamp는 늘 켜져 있다(빛 15). Lamp of Growth·Lamp of Fertility는 충전이 없으면 `_off` 그림에 빛 8이다.
+- [ ] Taint Soil·Fibrous Taint의 풀 색과 Greatwood 잎 색은 바이옴 경계에서 둘레 3×3을 섞은 색이다.
+- [ ] Alchemical Construct 두 가지 사이로 빛이 지나간다.
+- [ ] 아이템 그림
+  - Alchemical Furnace: 위아래에 윗면 그림, 옆에 앞면 그림
+  - Amber Block: 모든 면이 윗면 그림
+  - Arcane Pressure Plate: 1.3배 크기, 0.6 위
+  - Levitator: 띠 두 개(초록, 옅은 보라)
+  - Essentia Reservoir: 안 상자와 틀
+  - 주입 돌
+  - Loot Urn·Crate: 납작한 윗면 그림
+  - Wooden Table·Deconstruction Table: 90° 돌아감
+  - Recharge Pedestal·양초는 블록처럼 쥔다.
+- [ ] Ancient Doorway·Runed Stone 아이템은 손과 창에 아무것도 그리지 않는다. TC4도 같으므로 이것이 맞다.
+
+### TC4가 코드로 그리던 것
+
+- [ ] 밸브
+  - 막대에 `pipe_valve` 그림이 두께 있게 붙는다.
+  - 돌릴 때 한 바퀴에 0.12씩 내려간다.
+- [ ] 완드·지팡이·셉터
+  - 막대, 마개, 포커스 상자가 TC4 `ModelWand` 모양이다.
+  - 지팡이는 막대가 두 배이고 마개가 셋이다.
+  - 셉터는 큰 마개와 둘레를 도는 룬 열 개가 있다.
+  - Blaze 막대는 빛난다.
+- [ ] 포커스
+  - 색을 입힌 상자에 장식 그림(Hellbat, Trade, Warding)이 붙는다.
+  - 속 그림(Pech, Portable Hole, Primal, Warding)도 함께 그려진다.
+- [ ] 완드를 쓰는 동안
+  - 손잡이 쪽을 축으로 60° 들어 올린다.
+  - 노드에서 뽑거나 흔드는 포커스면 크게 흔든다.
+  - Excavation·Fire·Shock이면 잘게 떤다.
+- [ ] 완드를 바닥에 떨어뜨리거나 액자에 걸어도 가운데에 놓인다.
+- [ ] 낱개 Wand Rod·Wand Cap 아이템이 TC4 `items/` 아이콘이다.
+- [ ] 모델 UV가 맞다: Bellows 주머니, Arcane Bore 몸통·노즐, Eldritch Golem 앞 천.
+
+### 시트 배치 (TC5와 달랐던 것)
+
+- [ ] Research Table 화면
+  - 섞기 단추: 두 접시가 차면 보이고, 구슬이 돌며, 누르면 0.2초 눌린 그림이 된다.
+  - 쪽 넘김이 있고, 베끼기 값이 (184,224) 띠에 나온다.
+  - 잉크가 없다는 알림이 제자리에 뜬다.
+  - 룬 방향과 투명도, 빈 칸의 hex 판, 고정 칸의 색이 흐르는 구슬이 TC4와 같다.
+  - 모르는 상은 검은 그림이다.
+  - 상을 끌어서 놓는다.
+  - 툴팁은 이름과 설명 두 줄이다.
+- [ ] 연구 목록 배경이 짝수 픽셀에 붙어 흐리지 않다.
+- [ ] HUD
+  - 뒤틀림 막대 높이가 TC4와 같다.
+  - 완드 다이얼은 vis가 조금만 바뀌어도 화살표가 뜬다.
+- [ ] Runic Matrix(Infusion Matrix)
+  - 켜질 때 조금씩 돌아가며 기운다.
+  - 제작 중에는 흔들림이 커지고 후광 빛줄기가 보인다.
+  - 아이템 그림의 여덟 돌이 저마다 돌아가 있다.
+  - 블록 빛은 10이다.
+
+### 그림이 빠졌던 것
+
+- [ ] Thaumostatic Harness
+  - 날 때 번개 고리 두 개가 `lightningring` 그림으로 돈다.
+  - 떠 있는 동안 둘레 블록으로 번개가 튄다.
+- [ ] Brain in a Jar 아이템: 뇌가 90° 돌아간 채 단지 안에 있다.
+- [ ] Thaumometer 아이템 아이콘
+
+### TC4와 다른 규칙 14가지를 고친 것
+
+- [ ] 채운 Jar·Void Jar 아이템
+  - 손과 창에서 내용물 높이가 보인다.
+  - 라벨이 보이는 쪽을 향한다.
+  - 툴팁은 "상 x 양"이고, 모르는 상은 가려진다.
+  - 라벨은 보라색 줄로 쓰인다.
+  - 하나씩만 쌓인다.
+- [ ] Shock focus
+  - 누르고 있는 동안 0.25초마다 쏜다(Chain Lightning은 0.5초).
+  - Earth Shock은 한 번 클릭이다.
+  - 쏘는 느낌이 어색하지 않다.
+- [ ] Excavation
+  - 돌을 8틱에 부순다.
+  - 금 가는 그림이 첫 틱부터 자연스럽게 쌓인다.
+- [ ] Tainted Grass·Tainted Plant·Spore Stalk 아이템
+  - 창작 목록에서 Fibrous Taint 바로 뒤에 있다.
+  - 이름과 그림이 따로이고, 색은 `0x6D4189`이다.
+- [ ] 웅크리고 완드로 Crucible을 치면 물과 상이 쏟아진다. 끓어오르는 거품과 소리가 난다.
+- [ ] 달리면서 던져도 포커스 투사체·Alumentum·Bottle of Taint가 더 멀리 날아가지 않는다. Fire focus 불씨는 완드 바로 앞에서 나온다.
+- [ ] 새 플레이어로 처음 들어가면 원초 상마다 15~19점이 있다. Research Table 상 목록에서 본다.
+
+### 그 앞의 TC4 옮기기 (2026-12-13~14)
+
+- [ ] 노드
+  - 상마다 한 겹씩, 종류 겹 하나가 그려진다.
+  - Goggles of Revealing을 쓰면 64칸 안에서 벽 너머로 보인다.
+  - Thaumometer로 바라보는 동안은 48칸까지 보인다.
+  - 완드로 뽑을 때 줄기가 이어진다.
+  - 노드끼리 번개가 친다.
+  - Hungry 노드로 블록 조각이 빨려 든다.
+  - 부술 때 터지는 그림이 나온다.
+- [ ] 비스 망
+  - 중계기 사이 빔은 평소 흐리고, 고글을 쓰면 진하다.
+  - vis가 흐를 때 그 상 색으로 번쩍인다.
+  - 끌어쓸 때 노드에서 반짝이가 날아온다.
+- [ ] 결정
+  - Crystal Cluster의 상자 여섯 모양과 일렁이는 빛, 이따금 튀는 불꽃
+  - Infused Stone 덧그림은 어두운 곳에서도 밝다. 때리면 반짝인다.
+  - Strange Crystals
+- [ ] Warded Glass
+  - 이웃끼리 연결 그림이 이어진다.
+  - 때리면 맞은 면에 파문이 번진다.
+- [ ] 돌 그림
+  - Ancient Stone 면마다 `es_1~4`가 섞인다.
+  - Ancient Rock은 2×2로 깔린다.
+  - Eldritch Stone은 `es_5~8`이다.
+- [ ] Elemental Pickaxe를 우클릭하면 5초 동안 광석·물·용암이 벽 너머로 보인다.
+- [ ] Elemental Axe·Elemental Shovel·Primal Crusher로 더 부순 블록의 드랍이 꼬리를 남기며 날아온다.
+- [ ] 연구 목록(TC4 `GuiResearchBrowser`)
+  - 끌어 옮기면 부드럽게 따라온다.
+  - 선이 흔들리는 곡선이다.
+  - 탭은 왼쪽 9개이고, 넘치면 오른쪽에 붙는다.
+  - 잠긴 연구 툴팁은 은하 문자로 보인다.
+  - 뒤틀림 연구 뒤에는 소용돌이가 돈다.
+  - 새로 배운 연구에는 반짝이가 붙는다.
+- [ ] 오른쪽 아래 알림
+  - 연구 점수, 상 발견, 단서, 뒤틀림 증감, 스캔 실패가 뜬다.
+  - 날아가는 상 아이콘이 보인다.
+  - 연구를 마치면 완료 배너가 뜬다.
+- [ ] Deconstruction Table: 위에 Thaumometer와 돌아가는 물건, 도는 상이 보인다.
+- [ ] Outer Lands
+  - Eldritch Nothing의 드러난 면에 우주 그림이 보인다.
+  - Impassable 벽은 보이지 않는다.
+  - Runed Stone 함정이 번개를 치고 룬 입자를 낸다.
+- [ ] Obsidian Totem의 옆면이 위아래 토템에 따라 바뀐다. Mana Pod 꼬투리가 자란다.
+- [ ] Golem
+  - 재질·장신구·코어·업그레이드 아이콘이 보이고, 다치면 상처 그림이 생긴다.
+  - Golemancer's Bell·Golem Placer를 들면 표시와 집, 연결선이 보인다.
+  - Golem 화면
+- [ ] Traveling Trunk: 몸과 아이템 그림, 화면
+- [ ] 셰이더: Unnatural Hunger, Sun Scorned. 설정 shaders를 끄면 꺼진다.
+- [ ] Eldritch Guardian·Eldritch Warden의 비명 반구
+- [ ] Spawn Egg 색
 
 ## 2. 화면
 
 각 화면에서 볼 것:
-- 판 배치가 원본 그림과 맞는가
-- Shift-클릭과 칸 동기화
+- 판 배치가 TC4 그림과 맞는가
+- Shift-클릭과 칸 동기화가 맞는가
 - 멀어지면 닫히는가
 
 화면 목록:
-- [ ] Thaumonomicon: 목록, 연구 페이지, 숨 쉬는 판, 부모가 없을 때의 안내
-- [ ] Research Table: 노트 퍼즐, 육각 칸, 사슬 선
-- [ ] Arcane Workbench: 비스 비용 표시, 완드를 놓는 칸
+- [ ] Thaumonomicon
+  - 연구 목록과 연구 페이지
+  - 레시피를 1초마다 돌려 보이는 페이지
+  - 다른 연구를 알아야 보이는 글
+  - Thaumonomicon Cheat Sheet(설정 `allowCheatSheet`)
+- [ ] Research Table: 노트 퍼즐, 육각 칸, 사슬 선, Research Duplication 버튼
+- [ ] Arcane Worktable: vis 비용 표시, 완드 칸
+- [ ] Deconstruction Table
+- [ ] Alchemical Furnace
 - [ ] Thaumatorium
-- [ ] Essentia Smelter
 - [ ] Arcane Bore
-- [ ] Aura Totem
-- [ ] Spa
-- [ ] Hand Mirror
-- [ ] Focus Pouch
+- [ ] Arcane Spa
 - [ ] Focal Manipulator
-- [ ] Golem Press
-- [ ] Seal: 봉인 종류마다 다른 판
+- [ ] Focus Pouch
+- [ ] 포커스 바퀴
+- [ ] Hand Mirror
 - [ ] Pech 교환
-- [ ] Autocaster
-- [ ] Automated Crossbow
-- [ ] 연구를 마쳤을 때 토스트
+- [ ] Golem
+- [ ] Traveling Trunk
+- [ ] Thaumostatic Harness(단지 칸 하나)
 - [ ] JEI: 비전 작업대·도가니·주입 세 범주, 상 줄, 작업대로 재료 옮기기
 
 ## 3. HUD와 겹쳐 그리는 것
 
-- [ ] Thaumometer: 청크 오라 막대, 스캔 진행 막대, 아직 읽을 게 남았다는 표시
-- [ ] 툴팁의 상: 아직 발견하지 못한 상은 물음표로 가려진다. 설정 `alwaysShowAspects`를 켜면 다 보인다.
-- [ ] 스캔 힌트
-- [ ] 완드 비스 다이얼
-- [ ] 충전 게이지
-- [ ] 정신 오버레이
+- [ ] Thaumometer
+  - 스캔하는 동안 `cameraticks` 소리가 나고 룬 입자가 뜬다.
+  - 대상이 바뀌면 끊긴다.
+  - 이미 읽은 것은 스캔하지 않는다.
+- [ ] 툴팁의 상
+  - 아직 발견하지 못한 상은 가려진다.
+  - 설정을 켜면 다 보인다.
+- [ ] 완드 vis 다이얼(설정 "다이얼 아래"로 자리가 바뀐다)
+- [ ] Runic Shielding 막대
+- [ ] Sanity Checker 오버레이
 - [ ] 뒤틀림 안개와 화면 효과
-- [ ] Goggles of Revealing: 노드 보기, 블록 위 표시(단지·소리 블록·충전대)
+- [ ] Goggles of Revealing: 노드, 블록 위 표시(단지, Arcane Ear, Recharge Pedestal)
 - [ ] 노트 보기
 - [ ] Elemental Shovel 미리보기
-- [ ] 교환 미리보기
-- [ ] 아이템 툴팁과 주입 마법부여 툴팁
+- [ ] Equal Trade 미리보기
+- [ ] 아이템 툴팁: 완드, Research Notes, 정수, 주입 마법부여
+- [ ] 클라이언트 설정: color blind, crooked, 빛나는 taint
 
 ## 4. 조작
 
-- [ ] 기본 키가 다른 키와 겹치지 않는다:
+- [ ] 기본 키가 다른 키와 겹치지 않는다.
   - 포커스 바꾸기: V
   - 도구 설정: G
   - 하네스: H
-- 포커스 바꾸기 키(V)
-  - [ ] 짧게 누르면 다음 포커스로 넘어간다.
-  - [ ] 누르고 있으면 바퀴가 열리고, 떼면 고른다.
-- [ ] `/thaumcraft`와 `/tc`가 둘 다 자동완성되고 같은 하위 명령을 받는다(`/tc aura get`).
-- [ ] 완드를 쥐고 시전하면 쿨다운 동안 아이템이 회색으로 식는다.
-- [ ] Thaumostatic Harness: H로 켜고 끈다. 크리에이티브처럼 날고, 달리면 빨라진다. 끄고 떨어져도 낙하 피해가 줄어든다.
+- [ ] 포커스 바꾸기 키(V)
+  - 짧게 누르면 다음 포커스로 넘어간다.
+  - 누르고 있으면 바퀴가 열리고, 떼면 고른다.
+- [ ] Golemancer's Bell을 든 채 V를 누르면 표시가 모두 지워진다.
+- [ ] `/thaumcraft`, `/thaum`, `/tc`가 모두 자동완성되고 같은 하위 명령(`help`, `research`, `aspect`, `warp`)을 받는다.
+- [ ] 완드로 시전하면 쿨다운 동안 아이템이 회색으로 식는다.
+- [ ] Thaumostatic Harness
+  - H로 켜고 끈다.
+  - 달리면 빨라진다.
+  - 단지 에너지가 다 떨어지면 꺼진다.
 
 ## 5. 블록과 아이템 렌더
 
 - **장치**
-  - [ ] Crucible: 물 높이와 색, 거품
-  - [ ] Alembic
-  - [ ] Infusion Matrix: 도는 큐브
-  - [ ] Arcane Pedestal·Recharge Pedestal: 떠 있는 아이템
-  - [ ] Centrifuge
-  - [ ] Crystallizer
-  - [ ] Thaumatorium: 결과물이 2초마다 바뀐다
-  - [ ] Pattern Crafter
-  - [ ] Golem Press
-  - [ ] Bellows
-  - [ ] 관: 밸브 손잡이, 닫힌 면 숨김
-  - [ ] Essentia Mirror
-  - [ ] Brain Jar
-  - [ ] Dioptra
-  - [ ] Node Stabilizer
-  - [ ] Charger
+  - [ ] Crucible, Arcane Alembic, Alchemical Furnace, Advanced Alchemical Furnace
+  - [ ] Infusion Matrix, Arcane Pedestal, Recharge Pedestal(떠 있는 아이템)
+  - [ ] Centrifuge, Crystallizer, Thaumatorium(결과물이 2초마다 바뀐다)
+  - [ ] Bellows, Infernal Furnace(이어 붙는 그림)
+  - [ ] 관: 밸브 손잡이, Buffer·Directional 띠, 닫힌 면 숨김
+  - [ ] Essentia Mirror, Magic Mirror
+  - [ ] Essentia Reservoir: 담긴 상 색이 돌아가며 보인다.
+  - [ ] Brain in a Jar, Node in a Jar
+  - [ ] Node Stabilizer와 Advanced Node Stabilizer의 팔과 붉은 빛, Node Transducer
+  - [ ] Vis Relay
   - [ ] Arcane Bore와 그 받침
-  - [ ] Hungry Chest: 블록과 아이템 둘 다
-  - [ ] 깃발
-  - [ ] Ethereal Bloom
+  - [ ] Hungry Chest: 블록과 아이템
+  - [ ] Research Table(두 칸), Wooden Table, Deconstruction Table, Arcane Worktable, Focal Manipulator
+  - [ ] Flux Scrubber, 램프 셋
+  - [ ] 깃발, Ethereal Bloom, Mana Pod
 - **엘드리치**
-  - [ ] Eldritch Obelisk
-  - [ ] 잠금
-  - [ ] 포탈
-  - [ ] 캡
-  - [ ] 한쪽 표식
-- [ ] 봉인, 오라 노드
+  - [ ] Eldritch Obelisk, Eldritch Altar와 Capstone
+  - [ ] Ancient Locking Mechanism
+  - [ ] Eldritch Portal
+  - [ ] Eldritch Nothing
+  - [ ] Crab Spawner
+- [ ] 오라 노드, 들고 있는 노드
 - **아이템**
-  - [ ] 완드 45가지 막대·캡 조합
-  - [ ] 결정 단계별 모양
+  - [ ] 완드·지팡이·셉터의 막대·마개 조합
+  - [ ] Crystal Cluster 아이템
   - [ ] Thaumometer 모델
   - [ ] 장치 아이템 렌더
+  - [ ] Primal Arrow
 - **입는 것**
-  - [ ] 방어구 모델: Fortress, 로브, 교단
+  - [ ] 방어구 모델: Fortress, Void Robe, Crimson Cult
   - [ ] 하네스 레이어
-  - [ ] 룬 보호막
+  - [ ] Runic Shielding 룬
 
 ## 6. 몹
 
 모양, 걷기·공격 동작, 맞을 때 색, 떨굼을 본다.
 
 - [ ] Pech, Wisp, Fire Bat
-- [ ] Angry Zombie·Inhabited Zombie
-- [ ] Eldritch Guardian·Eldritch Crab·Eldritch Warden·Eldritch Golem
-- [ ] 교단원·교단장, 교단 포탈
+- [ ] Angry Zombie, Inhabited Zombie
+- [ ] Eldritch Guardian, Eldritch Crab, Eldritch Warden, Eldritch Golem, Eldritch Orb
+- [ ] Crimson Cultist, Cultist Leader, 진홍 차원문
 - [ ] Mind Spider
-- [ ] Taint Crawler·Taint Swarm·Taintacle, 오염된 동물
-- [ ] 골렘: 재질·머리·팔·다리 조합, 들고 있는 것
-- [ ] Automated Crossbow·Advanced Automated Crossbow·Autocaster·Eldritch Autocaster: 조준할 때 고개 돌리기
-- [ ] 챔피언 표시 효과, 보스 체력 막대
+- [ ] Taint Crawler, Taint Swarm, Taint Spore, Taint Spore Swarmer, Taintacle, 오염된 동물, Thaumic Slime(크기 체계)
+- [ ] Golem: 재질·장신구·코어 조합, 들고 있는 것, Dart, 낚시 찌
+- [ ] Traveling Trunk
+- [ ] 챔피언 표시 효과, 보스 체력 막대와 알림 문구
 
 ## 7. 파티클과 효과
 
-- [ ] 효과 묶음별:
-  - 오라
-  - 단지 속 두뇌
+- [ ] 효과 묶음별
+  - 노드와 비스 망
+  - Brain in a Jar
   - 챔피언
-  - 도가니(펑 연기)
-  - 교단
-  - 엘드리치(호)
-  - 불박쥐
-  - 골렘
-  - 주입
-  - 마법 숲
+  - Crucible(끓어오름, Cauldron을 바꿀 때 반짝임)
+  - 주입(튕김, 완성, 제단 세우기)
+  - 교단(등장 연기)
+  - 엘드리치
+  - Fire Bat
+  - Golem
+  - Magical Forest
   - Nitor
-  - 바깥 땅
-  - 비누
-  - 오염
+  - Outer Lands
+  - Sane Soap
+  - 오염(Bottled Taint 터짐, Tainted Crust)
   - Wisp
+  - Paving Stone of Warding
+  - Focal Manipulator
+  - Static·Sapping Field
 - [ ] 주문
-  - 불·서리·비스 조각·원시 볼트의 자취와 닿을 때
-  - 충격 포커스의 불꽃과 연쇄 번개
-  - 굴착
-  - 갈고리·Pech 저주의 파티클 자취
+  - Fire·Frost·Primal 발사체의 자취와 닿을 때
+  - Shock의 불꽃과 사슬 번개
+  - Excavation
+  - Pech Blast·Alumentum의 자취
+  - Portable Hole
 - [ ] 파티클을 '적게'로 낮추면 우리 파티클도 줄어든다.
 
 ## 8. 소리
 
-- [ ] 소리 이벤트 65개가 원본 jar에서 읽혀 나온다. `/playsound alchemia:` 자동완성으로 하나씩 들어 본다.
-- [ ] 자주 듣는 소리의 음량·음높이가 원본과 비슷하다:
-  - 도가니 거품
+- [ ] 소리 이벤트가 모두 TC4 jar에서 읽혀 나온다. `/playsound alchemia:` 자동완성으로 하나씩 들어 본다.
+- [ ] 자막이 문구로 나온다(코드 키가 보이지 않는다).
+- [ ] 자주 듣는 소리의 음량·음높이가 TC4와 비슷하다.
+  - Crucible 거품
   - 완드 시전
-  - 충격
-  - 골렘
+  - Shock
+  - Golem
   - Pech
   - 주입
 - [ ] Arcane Ear: 붙은 블록의 악기 소리로 울린다.
 
 ## 9. 세계
 
-`/locate biome`·`/locate structure`·`/place feature`로 찾아다닌다.
+`/locate biome`, `/locate structure`, `/place feature`로 찾아다닌다.
 
 - **바이옴**
-  - [ ] 마법 숲: 풀·잎·물 색, 바닥 장식, 비스버섯, Big Magic Tree. 설정 `magicalForestWeight`로 빈도가 바뀐다.
-  - [ ] 으스스한 땅: 하늘·물 색, 나오는 몹
-  - [ ] 오염된 땅
-  - [ ] 엘드리치
-- [ ] Amber·Cinnabar 광석, 결정 군집
-- [ ] Silverwood(둥근 잎, 나무 속 노드), Greatwood
+  - [ ] Magical Forest: 풀·잎·물 색, 꽃·풀·수련·버섯, Vishroom, Big Magic Tree, Mana Pod. 설정으로 빈도와 파란 숲이 바뀐다.
+  - [ ] Eerie: 하늘·물·잎 색, 나오는 몹
+  - [ ] Tainted Land: 자연 생성과 장식
+  - [ ] Eldritch
+- [ ] 광석: Infused Stone 여섯, Amber, Cinnabar
+- [ ] 나무
+  - Silverwood: 둥근 잎, 옹이 속 Pure 노드, 반짝이는 잎
+  - Greatwood: 2×2 몸통 두 층, 넓은 위층 잎
 - **구조물**
-  - [ ] 언덕
-  - [ ] 엘드리치 고리
-  - [ ] 교단 포탈
-  - [ ] 거미 둥지
-  - [ ] 덤불
-- [ ] 오라 노드 분포, 할로윈 무렵 스폰
-- **바깥 땅 차원**
-  - [ ] 들어가고 나오기
-  - [ ] 미로, 보스 방
+  - [ ] Mound
+  - [ ] Eldritch Ring과 그 미로
+  - [ ] Hilltop Stones(높이 85 이상)
+  - [ ] Obsidian Totem
+  - [ ] 마을 Wizard Tower와 Banker Home(사막 마을 포함)
+  - [ ] 사막·정글 신전과 마녀 오두막 위의 노드
+- [ ] 오라 노드 분포. 굴 속에도 생긴다.
+- **Outer Lands**
+  - [ ] Oculus로 제단을 열고 들어가고 나오기
+  - [ ] 미로 방: 둥지, 서재, 통로, 함정, 딱지, 오염, 거미줄, 열쇠 방
+  - [ ] 보스 방과 자물쇠
   - [ ] 하늘·안개
 
-## 10. 두 사람이 함께
+## 10. 여럿이 함께
 
 전용 서버에 두 클라이언트로 들어가 본다.
 
-- [ ] 연구·지식·뒤틀림이 각자에게 맞게 보인다.
+- [ ] 연구, 상 점수, 뒤틀림이 각자에게 맞게 보인다.
 - [ ] 같은 화면(Pech, 장치)을 둘이 동시에 열어도 칸이 꼬이지 않는다.
 - [ ] 남이 쓴 주문·주입·골렘의 파티클이 다른 사람에게도 보인다.
 - [ ] 하네스 비행이 서버 비행 검사에 걸려 쫓겨나지 않는다.
-- [ ] 다른 차원끼리 거울로 아이템과 에센시아를 보낼 수 있다.
+- [ ] 다른 차원끼리 Magic Mirror·Essentia Mirror로 아이템과 에센시아를 보낼 수 있다.
+- [ ] 결계 블록·Arcane Door·Arcane Pressure Plate가 주인과 열쇠를 받은 사람에게만 열린다.
 
 ## 11. 오래 켜 두기
 
-- [ ] 저장하고 다시 켜도 상태가 남는다:
+- [ ] 저장하고 다시 켜도 상태가 남는다.
   - 주입하던 일
-  - 골렘과 봉인
+  - 골렘과 그 표시
   - 단지 라벨
   - 관 설정
-  - 노드
-- [ ] 오염이 몇 시간 동안 퍼져도 틱이 밀리지 않는다. 설정 `taintSpreads`를 끄면 퍼지지 않는다.
-- [ ] 골렘 여럿, 긴 관망, 오라 계산 스레드를 켜 둬도 메모리가 계속 늘지 않는다.
+  - 노드, Node in a Jar의 노드 ID
+  - Traveling Trunk
+- [ ] 오염이 몇 시간 동안 퍼져도 틱이 밀리지 않는다. 설정으로 번짐을 끄면 퍼지지 않는다.
+- [ ] 골렘 여럿과 긴 관망을 켜 둬도 메모리가 계속 늘지 않는다.
 
 ## 12. 숫자 밸런스 (직접 플레이한 뒤)
 
-- [ ] 비스 비용과 오라 회복 속도
+- [ ] vis 비용과 노드 재생 속도
 - [ ] 뒤틀림이 쌓이는 속도
-- [ ] 오염이 퍼지는 속도(`taintSpreadCost`)
+- [ ] 오염이 퍼지는 속도
 - [ ] 골렘 작업 속도
 - [ ] 챔피언 빈도
 
-## 버그가 아닌 것 (원본과 다르게 둔 것)
+## 버그가 아닌 것 (TC4와 일부러 다르게 둔 것)
 
-화면에서 보고 버그로 적지 않도록 모았다. 자세한 까닭은 계획서 각 단계의 "원본과 다른 점"에 있다.
+게임에서 보고 버그로 적지 않도록 모았다. 자세한 까닭은 PORTING_PLAN과 TC4_GAPS에 있다.
 
-- 주입 중 룬 입자와 후광이 없다. 아이템이 부서질 때 흐름도 없다.
-- 충격 포커스는 완드에서 표적까지 긋는 호 없이 맞은 자리의 불꽃만 낸다.
-- 갈고리와 Pech 저주는 모형 없이 파티클 자취만 남긴다.
-- Pech·포탑 화면은 8칸 밖에서 닫힌다.
-- 골렘 순위가 오르면 체력·공격력이 바로 오른다.
-- 안정화 블록에 양초와 피글린·드래곤 머리가 든다.
-- 발견하지 못한 상은 물음표로 가린다.
+- 포커스 바꾸기 키는 F가 아니라 V다. F는 바닐라 손 바꾸기 키다.
+- Fire Bat 악마의 체력은 15다. TC4는 버그로 5가 된다.
+- Eldritch Ring의 깃발은 넷 다 제단을 향한다.
+- Outer Lands에서 나올 때는 미로마다 연 차원문으로 돌아간다. TC4는 둘레 128칸에서 가장 가까운 차원문을 찾는다.
+- Levitator 띠는 블록 빛 11만 쓴다. 1.21은 하늘 빛을 0으로 강제할 수 없다.
+- Node in a Jar를 만들 때 단지가 줄어드는 애니메이션이 없다.
+- Deconstruction Table 위의 Thaumometer는 바닥에 떨어진 아이템 모양으로 그린다.
+- Golem 장신구는 놓자마자 효과가 든다(Top Hat 체력, Mace 피해). 쿠키의 속도 효과는 없다. 멈춘 골렘은 물에서 뜨지 않는다.
+- Wisp는 TC4가 의도한 4×4 프레임으로 그린다. TC4는 UV가 깨져 있었다.
+- 1.21에 맞춘 것: 심층암 광석, Raw Cinnabar와 제련, 발전과제, 상자 전리품 가중치. 1.21에 은·주석·납이 없어 Silver Wand Cap과 그 금속 변환·순수화가 없다.
