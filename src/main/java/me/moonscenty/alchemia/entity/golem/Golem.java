@@ -13,6 +13,7 @@ import me.moonscenty.alchemia.golem.GolemParts;
 import me.moonscenty.alchemia.golem.GolemType;
 import me.moonscenty.alchemia.AlchemiaConfig;
 import me.moonscenty.alchemia.entity.golem.ai.GolemCarryGoals;
+import me.moonscenty.alchemia.entity.golem.ai.GolemFightGoals;
 import me.moonscenty.alchemia.entity.golem.ai.GolemHomeGoals;
 import me.moonscenty.alchemia.entity.golem.ai.GolemPickupGoal;
 import me.moonscenty.alchemia.entity.golem.ai.GolemStacks;
@@ -47,6 +48,12 @@ import net.minecraft.world.SimpleMenuProvider;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.damagesource.DamageTypes;
 import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.animal.Animal;
+import net.minecraft.world.entity.ambient.AmbientCreature;
+import net.minecraft.world.entity.animal.WaterAnimal;
+import net.minecraft.world.entity.monster.Enemy;
+import net.minecraft.world.entity.TamableAnimal;
+import net.minecraft.world.entity.monster.Creeper;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
@@ -306,6 +313,39 @@ public class Golem extends AbstractGolem {
         return out;
     }
 
+    // original isValidTarget
+    public boolean isValidTarget(Entity target) {
+        if (!target.isAlive() || target instanceof Player player && player.getUUID().equals(owner)
+                || !isWithinRestriction(target.blockPosition())) {
+            return false;
+        }
+        boolean beast = (target instanceof Animal || target instanceof AmbientCreature || target instanceof WaterAnimal)
+                && !(target instanceof Enemy) && !(target instanceof TamableAnimal tame && tame.isTame())
+                && !(target instanceof AbstractGolem);
+        if (core() == GolemParts.BUTCHER) {
+            return beast && !(target instanceof Animal animal && animal.isBaby());
+        }
+        boolean order = upgradeAmount(GolemParts.ORDER) > 0;
+        if (attacksCreepers() && order && target instanceof Creeper) {
+            return true;
+        }
+        if (attacksHostiles() && target instanceof Enemy && !(target instanceof Creeper)) {
+            return true;
+        }
+        if (attacksAnimals() && order && beast) {
+            return true;
+        }
+        return attacksPlayers() && order && target instanceof Player;
+    }
+
+    public void shootDart(LivingEntity target) {
+        GolemDart dart = new GolemDart(level(), this, target, 1.6F, 7.0F - upgradeAmount(GolemParts.WATER) * 1.75F);
+        dart.setBaseDamage(getAttributeValue(Attributes.ATTACK_DAMAGE) * 0.4F);
+        playSound(ModSounds.GOLEM_IRON_SHOOT.get(), 0.5F, 1.0F / (random.nextFloat() * 0.4F + 0.6F));
+        level().addFreshEntity(dart);
+        startLeftArm();
+    }
+
     public BlockPos homeContainer() {
         return home().relative(homeFacing.getOpposite());
     }
@@ -457,6 +497,18 @@ public class Golem extends AbstractGolem {
                 goalSelector.addGoal(0, new GolemHomeGoals.Replace(this));
                 goalSelector.addGoal(1, new GolemHomeGoals.Place(this));
                 goalSelector.addGoal(2, new GolemPickupGoal(this));
+            }
+            case GolemParts.GUARD, GolemParts.BUTCHER -> {
+                if (wears(GolemParts.DART_LAUNCHER)) {
+                    goalSelector.addGoal(2, new GolemFightGoals.Shoot(this));
+                }
+                goalSelector.addGoal(3, new GolemFightGoals.Strike(this));
+                if (core() == GolemParts.GUARD) {
+                    targetSelector.addGoal(1, new GolemFightGoals.Revenge(this));
+                    targetSelector.addGoal(2, new GolemFightGoals.Pick(this, false));
+                } else {
+                    targetSelector.addGoal(1, new GolemFightGoals.Pick(this, true));
+                }
             }
             case GolemParts.USE -> {
                 goalSelector.addGoal(0, new GolemHomeGoals.Replace(this));

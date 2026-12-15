@@ -209,6 +209,14 @@ public class ModEntities {
                     .build("pech"));
 
     // original tracks golems 64 blocks out, every 3 ticks
+    public static final DeferredHolder<EntityType<?>, EntityType<me.moonscenty.alchemia.entity.golem.GolemDart>> GOLEM_DART =
+            ENTITIES.register("golem_dart", () -> EntityType.Builder
+                    .<me.moonscenty.alchemia.entity.golem.GolemDart>of(me.moonscenty.alchemia.entity.golem.GolemDart::new,
+                            MobCategory.MISC)
+                    .sized(0.5F, 0.5F)
+                    .clientTrackingRange(4)
+                    .updateInterval(20)
+                    .build("golem_dart"));
     public static final DeferredHolder<EntityType<?>, EntityType<me.moonscenty.alchemia.entity.golem.Golem>> GOLEM =
             ENTITIES.register("golem", () -> EntityType.Builder
                     .<me.moonscenty.alchemia.entity.golem.Golem>of(me.moonscenty.alchemia.entity.golem.Golem::new,

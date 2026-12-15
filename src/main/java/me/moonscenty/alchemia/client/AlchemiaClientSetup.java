@@ -426,6 +426,7 @@ public class AlchemiaClientSetup {
         event.registerEntityRenderer(ModEntities.ELDRITCH_WARDEN.get(), EldritchWardenRenderer::new);
         event.registerEntityRenderer(ModEntities.ELDRITCH_GOLEM.get(), EldritchGolemRenderer::new);
         event.registerEntityRenderer(ModEntities.GOLEM.get(), GolemRenderer::new);
+        event.registerEntityRenderer(ModEntities.GOLEM_DART.get(), GolemDartRenderer::new);
         event.registerEntityRenderer(ModEntities.CULTIST_LEADER.get(), CultistLeaderRenderer::new);
         event.registerEntityRenderer(ModEntities.CULTIST_PORTAL.get(), CultistPortalRenderer::new);
         event.registerEntityRenderer(ModEntities.TAINTACLE_GIANT.get(), context -> new TaintacleRenderer<>(context,

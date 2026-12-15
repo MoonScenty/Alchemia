@@ -56,7 +56,7 @@ TC4(1.7.10-4.2.3.5) 원본 코드와 우리 코드를 일곱 갈래로 나눠 �
 9. ~~**블록·아이템 값**: 경도·빛·드롭·이름 차이, Thaumium 도구 값, 수리 재료, Sinister Lodestone, Traveling Trunk.~~ (2026-12-14 끝, 남은 부분은 각 항목에 적음. Traveling Trunk는 Golemancy로 미룸)
 10. **Golemancy**: 따로 큰 작업. 셋으로 나눈다.
     - ~~10A. 골렘 몸체: 엔티티, 재질 여덟, 렌더, Golem Placer, 코어·업그레이드·장신구 끼우기, Golemancer's Bell(집·표시), Golem Fetter, 화면.~~ (2026-12-15 끝)
-    - 10B. 코어 AI 열둘(Fill·Empty·Gather·Harvest·Guard·Liquid·Essentia·Lumber·Use·Butcher·Sorting·Fish), 찌, 다트, 든 액체·정수·낚싯대 그림. Fill·Empty·Gather·Use·Sorting은 2026-12-15에 끝.
+    - 10B. 코어 AI 열둘(Fill·Empty·Gather·Harvest·Guard·Liquid·Essentia·Lumber·Use·Butcher·Sorting·Fish), 찌, 다트, 든 액체·정수·낚싯대 그림. Fill·Empty·Gather·Use·Sorting·Guard·Butcher와 다트는 2026-12-15에 끝.
     - 10C. Traveling Trunk, 골렘학 연구 38개와 레시피, Golem 엔티티 상, WARPS_WHEN_MADE placer meta 4, golem 설정(golemLinkQuality 등), 코어 쪽 그림, Fetter 레시피.
 ~~11. **뒤틀림 문구와 알림**: TC4 사건 대응, PlayerNotifications, 연구 알림 팝업.~~ (2026-12-15 끝)
 
@@ -682,7 +682,7 @@ Alumentum, Thaumium Ingot, Quicksilver, Magic Tallow, Amber, Enchanted Fabric, V
 
 ~~**Alumentum**(EntityAlumentum)~~ — 고침(2026-12-15): 자취를 `wispFX2` 두 줄과 sparkle로 바꿨다(`client/ProjectileEffects.java`). 옛 설명: 상태 [그림 다름] — 속도 0.75, 폭발 1.66, mobGriefing에 따른 블록 파괴, 디스펜서 모두 같다. TC4는 `wispFX2` 두 줄과 `sparkle`을 자취로 남기는데(EntityAlumentum.java:31-55), 우리는 바닐라 SMOKE·END_ROD를 쓴다(ThrownAlumentum.java:40-48). 렌더러는 양쪽 다 그리지 않는다. — 크기 [작음] — 문서 기록 [없음]
 
-**Golemancy 엔티티 전부**(golems/EntityGolemBase·EntityTravelingTrunk·EntityGolemBobber, projectile/EntityDart) — 일부 고침(2026-12-15): Golem과 `RenderGolemBase`를 넣었다. Trunk는 10C, Bobber·Dart는 10B. 옛 설명: 상태 [없음] — Golem·Traveling Trunk·Golem Fishing Bobber·Golem Dart가 하나도 없다. TC5 Golem 체계를 지울 때 함께 빠졌고 ModEntities에도 없다(TC4 ConfigEntities.java:84,93-94,154). 렌더러(`RenderGolemBase`·`RenderTravelingTrunk`·`RenderGolemBobber`·`RenderDart`)도 없다. 코어·업그레이드와 함께 따로 새로 짓는다 — 크기 [큼] — 문서 기록 [있음](PORTING_PLAN "TC5에만 있는 기능 걷어내기"의 Golem 체계 줄: "2단계에서 새로 짓는다")
+**Golemancy 엔티티 전부**(golems/EntityGolemBase·EntityTravelingTrunk·EntityGolemBobber, projectile/EntityDart) — 일부 고침(2026-12-15): Golem과 `RenderGolemBase`를 넣었다. Trunk는 10C, Bobber는 10B. Dart는 넣었다(바닐라 화살 그림을 작고 회청색으로). 옛 설명: 상태 [없음] — Golem·Traveling Trunk·Golem Fishing Bobber·Golem Dart가 하나도 없다. TC5 Golem 체계를 지울 때 함께 빠졌고 ModEntities에도 없다(TC4 ConfigEntities.java:84,93-94,154). 렌더러(`RenderGolemBase`·`RenderTravelingTrunk`·`RenderGolemBobber`·`RenderDart`)도 없다. 코어·업그레이드와 함께 따로 새로 짓는다 — 크기 [큼] — 문서 기록 [있음](PORTING_PLAN "TC5에만 있는 기능 걷어내기"의 Golem 체계 줄: "2단계에서 새로 짓는다")
 
 ~~**Ember**(EntityEmber, lang 이름 없음)~~ — 고침(2026-12-15): 자취와 닿을 때 LARGE_SMOKE를 뺐다(TC4는 렌더러만 그린다). lang 이름은 TC4에도 없다. 옛 설명: 상태 [그림 다름] — 피해 2+효력(빔이면 (+0.5)×1.5), 30틱, 감속 0.95/0.975/0.66, 불 붙이기는 TC4와 같다(ItemFocusFire.java:102-110 ↔ Thrown.java:58-69). TC4 `RenderEmber`는 `particles.png` 7~15칸을 수명에 맞춰 커지며 그린다. 우리는 그림이 없고(`NoopRenderer`) 바닐라 FLAME 자취를 남기며, 닿을 때 TC4에 없는 LARGE_SMOKE를 낸다(Ember.java:57,92). 우리 엔티티 lang 이름도 없다. — 크기 [작음] — 문서 기록 [있음](541줄, TC5 대조 때)
 
