@@ -1596,10 +1596,16 @@ python tools/remap_tiny.py legacymappings/mappings tc4/decompiled/thaumcraft tc4
     - 연구 목록: 배경을 TC4처럼 짝수 픽셀에 붙인다.
     - HUD: 뒤틀림 막대 높이를 TC4대로, 완드 다이얼은 1/100 vis 단위로 읽어 작은 변화도 화살표가 뜬다.
     - Runic Matrix: 회전·기울기는 TC4 `startUp`(매 틱 10%씩 오르고 내림), 흔들림은 켜져 있으면 늘(제작 중 불안정으로 커짐), 제작 중 후광 빛줄기를 넣었다. 아이템은 TC4처럼 렌더러로 그려 여덟 돌이 저마다 돌아간 면을 보인다. 블록 빛은 TC4대로 10이다.
+  - [x] **그림이 빠진 것 확인** (2026-12-15)
+    - Levitator·Recharge Pedestal·깃발 아이템·Fibrous Taint·Eldritch Lock은 이미 TC4 그림으로 그려지고 있었다.
+    - Thaumostatic Harness 번개 고리: 그림이 연결되지 않아 비어 있었다. TC4 `lightningring`(세로 16칸)을 잇고, 두 고리가 같은 칸을 TC4 방향·빛 230·더하기 섞기로 그린다. 떠 있는 동안 50~100ms마다 6칸 안 블록으로 번개가 튄다(TC4 `ModelHoverHarness`).
+    - Brain in a Jar 아이템: 없는 모델을 가리키고 있었다. TC4처럼 뇌를 90° 돌려 그리고 단지를 씌운다.
+    - Thaumometer 아이템 아이콘은 TC4 `blank`로 잇고, 쓰지 않던 `void_metal` 자리를 지웠다.
+    - 모델이 가리키는 그림이 모두 있는지 보는 시험을 넣었다(`AssetTests`).
 - [ ] **2단계: 빈 것 채우기**
   - TC5 JSON 블록 모양을 쓰던 블록(Research Table, Arcane Workbench, Crucible, 받침대, 양초, 램프, Arcane Ear, Focal Manipulator, Infernal Furnace, Mnemonic Matrix, 탁자 등): TC4 렌더러·블록 그림(`lamp_side/top`, `arcaneear*`, `crucible1~6`, `pipe_*`, `pedestal_*`, `metalbase` …)을 보고 우리 JSON을 새로 짓는다.
   - ~~TC4가 코드로 그리던 것: 밸브 고리(밸브 그림을 두께 있게, 지금은 막대만 그린다), Research Table 몸체(TC4는 두 칸짜리라 지금은 잉크병·두루마리만), 완드·지팡이·관·결정 메시.~~ → 2026-12-15에 끝냈다. 아래 "TC4가 코드로 그리던 것" 참고.
-  - TC4 그림이 없는 것: Levitator·Recharge Pedestal, 깃발 아이템, 오염 성장, Eldritch Lock, 번개 고리. 게임플레이를 TC4로 옮기며 맞춘다.
+  - ~~TC4 그림이 없는 것: Levitator·Recharge Pedestal, 깃발 아이템, 오염 성장, Eldritch Lock, 번개 고리. 게임플레이를 TC4로 옮기며 맞춘다.~~ → 2026-12-15에 확인했다. 위 "그림이 빠진 것 확인" 참고.
   - ~~배치가 TC5와 다른 시트: Research Table 화면(`guiresearchtable2`), 연구 목록(`gui_research`), `hud`, 주입 행렬. 화면에서 보고 좌표를 맞춘다.~~ → 2026-12-15에 끝냈다. 위 "배치가 TC5와 다른 시트" 참고.
   - ~~`nodes.png` 7줄(ASTRAL)은 TC4에 없다.~~ → 노드를 TC4로 옮기며 시트를 통째로 쓴다.
   - ~~동작 차이: Ancient Rock은 TC4가 위치로 2×2를 깐다(지금은 무작위). Greatwood 잎은 TC4가 바이옴 잎 색을 섞는다(지금은 기본 잎 색). Runed Stone은 `es_5~es_8` 넷 중 하나(지금은 셋). Eldritch Lock은 앞면 `deco_2`·나머지 `deco_3`.~~ → 2026-12-14 "작은 TC4 맞춤"에서 고쳤다. 결정은 파편과 같은 `BlockCustomOreItem.colors`를 쓴다.

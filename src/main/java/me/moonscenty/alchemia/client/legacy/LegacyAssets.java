@@ -165,7 +165,8 @@ public final class LegacyAssets {
         cult(all);
         golemancy(all);
         leftovers(all);
-        withoutFour(all);
+        // original ItemThaumometer: a blank icon, the scanner is drawn from its model
+        all.add(item("thaumometer", "blank"));
         return List.copyOf(all);
     }
 
@@ -709,6 +710,7 @@ public final class LegacyAssets {
                 .four("textures/models/hoverharness.png"));
         all.add(LegacyAsset.of(HARNESS_MESH).four("textures/models/hoverharness.obj"));
         all.add(LegacyAsset.of("textures/entity/hover_harness_pack.png").four("textures/models/hoverharness2.png"));
+        all.add(LegacyAsset.of("textures/entity/lightning_ring.png").four("textures/items/lightningring.png"));
         all.add(item("bone_bow", "bonebow"));
         for (int pull = 0; pull <= 2; pull++) {
             all.add(item("bone_bow_" + pull, "bonebow_pulling_" + pull));
@@ -916,21 +918,6 @@ public final class LegacyAssets {
         all.add(block("arcane_stone_bricks", "arcane_stone"));
         all.add(block("barrier_stone", "paving_stone_warding"));
         all.add(block("travel_stone", "paving_stone_travel"));
-    }
-
-    // no Thaumcraft 4 original yet: datagen may point at these, and the game shows them missing
-    private static void withoutFour(List<LegacyAsset> all) {
-        String[] textures = {
-            "block/legacy/void_metal",
-            "item/thaumometer"};
-        String[] models = {
-            "block/brain_jar_item"};
-        for (String texture : textures) {
-            all.add(LegacyAsset.of("textures/" + texture + ".png"));
-        }
-        for (String model : models) {
-            all.add(LegacyAsset.of("models/" + model + ".json"));
-        }
     }
 
     private static LegacyAsset shard(String name, int colour) {

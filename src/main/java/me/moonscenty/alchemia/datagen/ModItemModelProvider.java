@@ -42,7 +42,6 @@ public class ModItemModelProvider extends ItemModelProvider {
         tubes();
         withExistingParent("alchemical_furnace", modLoc("block/alchemical_furnace"));
         withExistingParent("mnemonic_matrix", modLoc("block/mnemonic_matrix"));
-        withExistingParent("brain_jar", modLoc("block/brain_jar_item"));
         heldAsBlock("alembic", "item/legacy/alembic");
         heldAsBlock("node_stabilizer", "item/legacy/node_stabilizer");
         heldAsBlock("advanced_node_stabilizer", "item/legacy/node_stabilizer");
@@ -259,7 +258,7 @@ public class ModItemModelProvider extends ItemModelProvider {
         java.util.List<String> devices = new java.util.ArrayList<>(java.util.List.of("centrifuge", "crystallizer",
                 "arcane_bore", "arcane_bore_base", "vis_relay", "workbench_charger", "node_transducer",
                 "deconstruction_table", "node_jar", "mixed_crystal", "wooden_table", "arcane_workbench",
-                "focal_manipulator", "banner", "crimson_banner", "infusion_matrix"));
+                "focal_manipulator", "banner", "crimson_banner", "infusion_matrix", "brain_jar"));
         ModBlocks.CRYSTALS.values().forEach(crystal -> devices.add(crystal.getId().getPath()));
         for (String device : devices) {
             getBuilder(device).parent(new net.neoforged.neoforge.client.model.generators.ModelFile

@@ -66,6 +66,16 @@ public class DeviceItemRenderer extends BlockEntityWithoutLevelRenderer {
             VisRelayRenderer.draw(pose, buffers, Direction.UP, -1, false, true, clientTicks(), light, overlay);
         } else if (stack.is(ModBlocks.NODE_TRANSDUCER.get().asItem())) {
             NodeTransducerRenderer.draw(pose, buffers, 0, 0, 0, light, overlay, false);
+        } else if (stack.is(ModBlocks.BRAIN_JAR.get().asItem())) {
+            // original BlockJarRenderer: the brain turned a quarter, then the jar round it
+            pose.pushPose();
+            pose.translate(0.5F, 0.5F, 0.5F);
+            pose.mulPose(com.mojang.math.Axis.YP.rotationDegrees(90.0F));
+            pose.translate(-0.5F, -0.5F, -0.5F);
+            BrainJarRenderer.draw(pose, buffers, 0.0F, light, overlay);
+            pose.popPose();
+            Minecraft.getInstance().getBlockRenderer().renderSingleBlock(
+                    ModBlocks.BRAIN_JAR.get().defaultBlockState(), pose, buffers, light, overlay);
         } else if (stack.is(ModBlocks.INFUSION_MATRIX.get().asItem())) {
             InfusionMatrixRenderer.drawItem(pose, buffers, light);
         } else if (stack.is(ModBlocks.CRYSTALLIZER.get().asItem())) {

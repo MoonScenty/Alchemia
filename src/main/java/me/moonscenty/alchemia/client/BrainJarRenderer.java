@@ -30,6 +30,10 @@ public class BrainJarRenderer implements BlockEntityRenderer<BrainJarBlockEntity
     @Override
     public void render(BrainJarBlockEntity jar, float partial, PoseStack pose, MultiBufferSource buffers, int light,
             int overlay) {
+        draw(pose, buffers, jar.turned(partial), light, overlay);
+    }
+
+    public static void draw(PoseStack pose, MultiBufferSource buffers, float turned, int light, int overlay) {
         ModelPart[] brain = BRAIN_PARTS.get();
         ModelPart brine = BRINE_PART.get();
         if (brain == null || brine == null) {
@@ -44,7 +48,7 @@ public class BrainJarRenderer implements BlockEntityRenderer<BrainJarBlockEntity
         pose.pushPose();
         float bob = Mth.sin(age / 14.0F) * 0.03F + 0.03F;
         pose.translate(0.0F, -0.8F + bob, 0.0F);
-        pose.mulPose(Axis.YP.rotation(jar.turned(partial)));
+        pose.mulPose(Axis.YP.rotation(turned));
         pose.mulPose(Axis.YP.rotationDegrees(-90.0F));
         pose.scale(0.4F, 0.4F, 0.4F);
         var flesh = buffers.getBuffer(RenderType.entityCutoutNoCull(BRAIN));
