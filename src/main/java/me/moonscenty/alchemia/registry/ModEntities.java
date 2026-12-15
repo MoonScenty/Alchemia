@@ -217,6 +217,17 @@ public class ModEntities {
                     .clientTrackingRange(4)
                     .updateInterval(20)
                     .build("golem_dart"));
+    public static final DeferredHolder<EntityType<?>, EntityType<me.moonscenty.alchemia.entity.golem.GolemBobber>> GOLEM_BOBBER =
+            ENTITIES.register("golem_bobber", () -> EntityType.Builder
+                    .<me.moonscenty.alchemia.entity.golem.GolemBobber>of(me.moonscenty.alchemia.entity.golem.GolemBobber::new,
+                            MobCategory.MISC)
+                    .sized(0.25F, 0.25F)
+                    .noSave()
+                    .noSummon()
+                    .clientTrackingRange(4)
+                    .updateInterval(64)
+                    .setShouldReceiveVelocityUpdates(false)
+                    .build("golem_bobber"));
     public static final DeferredHolder<EntityType<?>, EntityType<me.moonscenty.alchemia.entity.golem.Golem>> GOLEM =
             ENTITIES.register("golem", () -> EntityType.Builder
                     .<me.moonscenty.alchemia.entity.golem.Golem>of(me.moonscenty.alchemia.entity.golem.Golem::new,

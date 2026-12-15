@@ -14,6 +14,8 @@ import me.moonscenty.alchemia.golem.GolemType;
 import me.moonscenty.alchemia.AlchemiaConfig;
 import me.moonscenty.alchemia.entity.golem.ai.GolemCarryGoals;
 import me.moonscenty.alchemia.entity.golem.ai.GolemFightGoals;
+import me.moonscenty.alchemia.entity.golem.ai.GolemFishGoal;
+import me.moonscenty.alchemia.entity.golem.ai.GolemReapGoals;
 import me.moonscenty.alchemia.entity.golem.ai.GolemHomeGoals;
 import me.moonscenty.alchemia.entity.golem.ai.GolemPickupGoal;
 import me.moonscenty.alchemia.entity.golem.ai.GolemStacks;
@@ -498,6 +500,9 @@ public class Golem extends AbstractGolem {
                 goalSelector.addGoal(1, new GolemHomeGoals.Place(this));
                 goalSelector.addGoal(2, new GolemPickupGoal(this));
             }
+            case GolemParts.HARVEST -> goalSelector.addGoal(2, new GolemReapGoals.Harvest(this));
+            case GolemParts.LUMBER -> goalSelector.addGoal(2, new GolemReapGoals.Lumber(this));
+            case GolemParts.FISH -> goalSelector.addGoal(2, new GolemFishGoal(this));
             case GolemParts.GUARD, GolemParts.BUTCHER -> {
                 if (wears(GolemParts.DART_LAUNCHER)) {
                     goalSelector.addGoal(2, new GolemFightGoals.Shoot(this));

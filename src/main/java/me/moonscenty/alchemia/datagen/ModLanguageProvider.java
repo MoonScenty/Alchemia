@@ -1939,6 +1939,7 @@ public abstract class ModLanguageProvider extends LanguageProvider {
     private void golemancy() {
         add("entity.alchemia.golem", pick("Golem", "골렘"));
         add("entity.alchemia.golem_dart", pick("Dart", "다트"));
+        add("entity.alchemia.golem_bobber", pick("Golem Bobber", "골렘 낚시찌"));
         String[][] types = {{"Straw", "짚"}, {"Wood", "나무"}, {"Tallow", "수지"}, {"Clay", "점토"},
                 {"Flesh", "살덩이"}, {"Stone", "돌"}, {"Iron", "철"}, {"Thaumium", "타우미움"}};
         for (me.moonscenty.alchemia.golem.GolemType type : me.moonscenty.alchemia.golem.GolemType.values()) {

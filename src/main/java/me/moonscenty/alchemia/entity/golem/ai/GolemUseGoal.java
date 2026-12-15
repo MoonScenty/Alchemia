@@ -20,7 +20,7 @@ import net.neoforged.neoforge.common.util.FakePlayerFactory;
 
 /** Original AIUseItem: a stand-in player clicks the carried item on a marked block or the space before it. */
 public class GolemUseGoal extends GolemGoal {
-    private static final GameProfile PROFILE = new GameProfile(
+    public static final GameProfile PROFILE = new GameProfile(
             UUID.nameUUIDFromBytes("AlchemiaGolem".getBytes()), "AlchemiaGolem");
     public static final int USE_ON_EMPTY = Golem.TOGGLE_FIRST;
     public static final int LEFT_CLICK = 1;

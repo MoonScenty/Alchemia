@@ -113,7 +113,7 @@ public class ElementalAxeItem extends AxeItem {
     }
 
     // walks to the first further log it finds, again and again
-    private static BlockPos furthest(Level level, BlockPos from, Block kind) {
+    public static BlockPos furthest(Level level, BlockPos from, Block kind) {
         BlockPos at = from;
         double furthest = 0.0;
         search:

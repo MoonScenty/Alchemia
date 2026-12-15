@@ -120,6 +120,7 @@ public class AlchemiaClientSetup {
     public static void registerExtraModels(ModelEvent.RegisterAdditional event) {
         event.register(ResearchTableRenderer.QUILL);
         event.register(LegacyWandModel.STAFF);
+        event.register(GolemRenderer.CAST_ROD);
     }
 
     @SubscribeEvent
@@ -427,6 +428,7 @@ public class AlchemiaClientSetup {
         event.registerEntityRenderer(ModEntities.ELDRITCH_GOLEM.get(), EldritchGolemRenderer::new);
         event.registerEntityRenderer(ModEntities.GOLEM.get(), GolemRenderer::new);
         event.registerEntityRenderer(ModEntities.GOLEM_DART.get(), GolemDartRenderer::new);
+        event.registerEntityRenderer(ModEntities.GOLEM_BOBBER.get(), GolemBobberRenderer::new);
         event.registerEntityRenderer(ModEntities.CULTIST_LEADER.get(), CultistLeaderRenderer::new);
         event.registerEntityRenderer(ModEntities.CULTIST_PORTAL.get(), CultistPortalRenderer::new);
         event.registerEntityRenderer(ModEntities.TAINTACLE_GIANT.get(), context -> new TaintacleRenderer<>(context,

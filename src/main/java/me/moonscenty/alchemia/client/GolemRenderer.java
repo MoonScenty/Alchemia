@@ -38,6 +38,7 @@ public class GolemRenderer extends MobRenderer<Golem, GolemModel> {
         addLayer(new Accessories(this));
         addLayer(new Damage(this));
         addLayer(new Carried(this, context.getItemRenderer()));
+        addLayer(new Rod(this, context.getItemRenderer()));
     }
 
     @Override
@@ -148,6 +149,41 @@ public class GolemRenderer extends MobRenderer<Golem, GolemModel> {
             int colour = FastColor.ARGB32.colorFromFloat(1.0F - health, 1.0F, 1.0F, 1.0F);
             model.renderToBuffer(pose, buffers.getBuffer(RenderType.entityTranslucent(DAMAGE)), light,
                     LivingEntityRenderer.getOverlayCoords(golem, 0.0F), colour);
+        }
+    }
+
+    public static final net.minecraft.client.resources.model.ModelResourceLocation CAST_ROD =
+            net.minecraft.client.resources.model.ModelResourceLocation.standalone(
+                    ResourceLocation.withDefaultNamespace("item/fishing_rod_cast"));
+
+    /** The cast rod a fishing golem keeps in its right hand. */
+    private static final class Rod extends RenderLayer<Golem, GolemModel> {
+        private final ItemRenderer items;
+
+        Rod(RenderLayerParent<Golem, GolemModel> parent, ItemRenderer items) {
+            super(parent);
+            this.items = items;
+        }
+
+        @Override
+        public void render(PoseStack pose, MultiBufferSource buffers, int light, Golem golem, float limbSwing,
+                float limbSwingAmount, float partial, float age, float headYaw, float headPitch) {
+            if (golem.core() != GolemParts.FISH) {
+                return;
+            }
+            pose.pushPose();
+            pose.mulPose(Axis.XP.rotationDegrees(5.0F + 90.0F * GolemModel.rightArmPitch() / Mth.PI));
+            pose.translate(-0.26875F, 1.6F, -0.53F);
+            pose.mulPose(Axis.YN.rotationDegrees(90.0F));
+            pose.mulPose(Axis.ZN.rotationDegrees(30.0F));
+            pose.scale(0.66F, -0.66F, 0.66F);
+            // the original's flat sprite spans one block from its corner, 1/16 deep
+            pose.translate(0.5F, 0.5F, -1.0F / 32.0F);
+            pose.mulPose(Axis.YP.rotationDegrees(180.0F));
+            BakedModel rod = Minecraft.getInstance().getModelManager().getModel(CAST_ROD);
+            items.render(new ItemStack(net.minecraft.world.item.Items.FISHING_ROD), ItemDisplayContext.NONE, false,
+                    pose, buffers, light, OverlayTexture.NO_OVERLAY, rod);
+            pose.popPose();
         }
     }
 

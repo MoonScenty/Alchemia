@@ -28,6 +28,10 @@ public class GolemModel extends EntityModel<Golem> {
     private final boolean tinted;
     private int tint = -1;
 
+    public static float rightArmPitch() {
+        return rightArm == null ? 0.0F : rightArm.xRot;
+    }
+
     public GolemModel(boolean tinted) {
         this.tinted = tinted;
     }
