@@ -54,7 +54,7 @@ TC4(1.7.10-4.2.3.5) 원본 코드와 우리 코드를 일곱 갈래로 나눠 �
 7. ~~**레시피와 연구 페이지**: TC5 레시피(Infusion Matrix, Arcane Pedestal, Alchemical Construct, Primal Charm), 연구 페이지 구성과 순서.~~ (2026-12-14 끝, 남은 부분은 각 항목에 적음)
 ~~8. **장치 동작과 모양**: Essentia Tube 흡입 체계, Research Table 두 칸 구조, Levitator, 2단계 블록 모양.~~ (2026-12-14 끝, 남은 부분은 각 항목에 적음)
 9. ~~**블록·아이템 값**: 경도·빛·드롭·이름 차이, Thaumium 도구 값, 수리 재료, Sinister Lodestone, Traveling Trunk.~~ (2026-12-14 끝, 남은 부분은 각 항목에 적음. Traveling Trunk는 Golemancy로 미룸)
-10. **Golemancy**: 따로 큰 작업. 셋으로 나눈다.
+~~10. **Golemancy**: 따로 큰 작업. 셋으로 나눈다.~~ (2026-12-15 끝)
     - ~~10A. 골렘 몸체: 엔티티, 재질 여덟, 렌더, Golem Placer, 코어·업그레이드·장신구 끼우기, Golemancer's Bell(집·표시), Golem Fetter, 화면.~~ (2026-12-15 끝)
     - 10B. 코어 AI 열둘(Fill·Empty·Gather·Harvest·Guard·Liquid·Essentia·Lumber·Use·Butcher·Sorting·Fish), 찌, 다트, 든 액체·정수·낚싯대 그림. 코어 열둘과 다트·찌·낚싯대·양동이·단지 그림 모두 2026-12-15에 끝.
     - ~~10C. Traveling Trunk, 골렘학 연구 38개와 레시피, Golem 엔티티 상, WARPS_WHEN_MADE placer meta 4, golem 설정(golemLinkQuality 등), 코어 쪽 그림, Fetter 레시피.~~ 2026-12-15에 모두 끝.
