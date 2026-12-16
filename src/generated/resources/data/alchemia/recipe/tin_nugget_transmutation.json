@@ -1,0 +1,24 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:not",
+      "value": {
+        "type": "neoforge:tag_empty",
+        "tag": "c:ingots/tin"
+      }
+    }
+  ],
+  "type": "alchemia:crucible",
+  "aspects": {
+    "alchemia:metallum": 2,
+    "alchemia:vitreus": 1
+  },
+  "catalyst": {
+    "tag": "c:nuggets/tin"
+  },
+  "research": "alchemia:trans_tin",
+  "result": {
+    "count": 3,
+    "id": "alchemia:tin_nugget"
+  }
+}

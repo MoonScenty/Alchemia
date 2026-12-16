@@ -91,6 +91,10 @@ public class ModDataMapProvider extends DataMapProvider {
         tag(Tags.Items.INGOTS_COPPER, a(METAL, 3).add(EXCHANGE, 1));
         tag(Tags.Items.ORES_COPPER, a(METAL, 2).add(EARTH, 1).add(EXCHANGE, 1));
         tag(Tags.Items.RAW_MATERIALS_COPPER, a(METAL, 2).add(EARTH, 1).add(EXCHANGE, 1));
+        // original ConfigAspects: registered whatever the dictionary holds; an empty tag gives nothing
+        foreign(me.moonscenty.alchemia.item.ForeignMetal.TIN, CRYSTAL);
+        foreign(me.moonscenty.alchemia.item.ForeignMetal.SILVER, GREED);
+        foreign(me.moonscenty.alchemia.item.ForeignMetal.LEAD, ORDER);
 
         item(Items.BEDROCK, a(VOID, 16).add(ENTROPY, 16).add(EARTH, 16).add(DARKNESS, 16));
         item(Items.DIRT, a(EARTH, 2));
@@ -447,6 +451,15 @@ public class ModDataMapProvider extends DataMapProvider {
 
     private static AspectList a(Holder<Aspect> aspect, int amount) {
         return AspectList.of(aspect, amount);
+    }
+
+    private void foreign(me.moonscenty.alchemia.item.ForeignMetal metal, net.minecraft.core.Holder<me.moonscenty.alchemia.aspect.Aspect> own) {
+        tag(metal.nuggets, a(METAL, 1));
+        tag(metal.ingots, a(METAL, 3).add(own, 1));
+        tag(metal.dusts, a(METAL, 2).add(ENTROPY, 1).add(own, 1));
+        tag(metal.ores, a(METAL, 3).add(ENTROPY, 1).add(own, 1));
+        tag(metal.raw, a(METAL, 3).add(ENTROPY, 1).add(own, 1));
+        item(metal.cluster(), a(ORDER, 1).add(METAL, 5).add(EARTH, 1).add(own, 2));
     }
 
     private void item(ItemLike item, AspectList aspects) {

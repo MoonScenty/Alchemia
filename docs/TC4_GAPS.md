@@ -1219,7 +1219,15 @@ TC4 연구 글에는 있는데 우리 코드에는 없는 동작이다. 글에�
   - Thaumonomicon: 양쪽에 다 있는 연구 192개의 페이지 구성(글 쪽 수, 레시피 쪽과 그 순서, 연구로 잠긴 쪽, 구조물 쪽)을 맞춰 봤다. 190개가 같았다. 다른 둘은 고쳤다.
     - Sceptre: TC4 페이지는 철+나무, 금+Greatwood, Thaumium+Silverwood 세 가지를 비용과 함께 번갈아 보인다. 우리는 철+나무만 보였다.
     - Runic Augmentation: TC4 페이지는 Thaumaturge's Robes의 강화 0~4단계를 번갈아 보인다. 단계마다 Salis Mundus 수, 에센시아(32×2^단계), 불안정도가 달라진다. 우리는 태그 하나와 기본값만 보였다.
-    - TC4에만 있는 것: CAP_iron·ROD_wood(페이지 없는 자동 연구)와, 광석 사전에 그 금속이 있을 때만 생기는 CAP_silver·PURETIN 등 주석·은·납 연구.
+    - TC4에만 있는 것: CAP_iron·ROD_wood(페이지 없는 자동 연구)와, 광석 사전에 그 금속이 있을 때만 생기는 CAP_silver·PURETIN 등 주석·은·납 연구. 앞의 둘은 우리도 알아서 열리므로 그대로 둔다.
+    - 넣음(2026-12-16): 주석·은·납 연구 일곱 개와 그 곁의 것들.
+      - 조건: TC4처럼 다른 모드가 그 금속 주괴(`c:ingots/tin` 등)를 넣었을 때만 생긴다. 정제 연구는 광석(`c:ores/…`)도 있어야 한다.
+      - 아이템: 주석·은·납 조각과 천연 군집, Silver Cap과 Inert Silver Cap. 그림은 모두 TC4 것이다. 금속이 없으면 창작 탭과 JEI에 보이지 않는다(TC4 `getSubItems`).
+      - Silver Cap: 값 4, 공기·흙·불·물은 0.95, 질서·엔트로피는 1.0. 아케인 작업대에서 은 조각 다섯으로 Inert Silver Cap(질서·불·공기 4)을 만들고, 주입(Salis Mundus 둘, Potentia 8·Auram 4, 불안정 4)으로 깨운다.
+      - 레시피: 주괴 하나 → 조각 아홉, TC4 조각 아홉 → 주괴, 군집 굽기 → 주괴 둘. 결과 주괴는 TC4처럼 그 태그의 첫 아이템이다(`ForeignIngotRecipes`). 도가니 정제(Metallum·Ordo 1)와 변환(Metallum 2와 결정·탐욕·질서 1, 조각 셋).
+      - 장치·몹: Pickaxe of the Core가 그 광석을 군집으로 바꾸고, Infernal Furnace가 광석·군집에서 그 조각을 보너스로 준다. 금속이 있으면 Pech가 군집을 판다.
+      - 상: 주괴 Metallum 3+고유 1, 가루·광석(1.21의 원석 포함) Metallum 2~3·Perditio 1·고유 1, 조각 Metallum 1, 군집 Ordo 1·Metallum 5·Terra 1·고유 2. 고유 상은 주석 Vitreus, 은 Lucrum, 납 Ordo다.
+      - 1.21 적응: 연구는 태그보다 먼저 불러와져서 태그 조건을 걸 수 없다(NeoForge가 막는다). 그래서 연구는 늘 등록해 두고, 필요한 태그(`needs`)가 비어 있으면 책에 보이지 않고 배울 수도 없게 했다. 레시피는 불러올 때 태그 조건으로 빠진다.
 - ~~단서(clue) 소리와 `tc.addclue` 알림.~~ 확인(2026-12-15): 초록 화면 알림과 `learn` 소리(0.2, 1.0–1.1)를 본인만 듣는다.
 
 ## 8. 2차 전체 대조 (2026-12-15)

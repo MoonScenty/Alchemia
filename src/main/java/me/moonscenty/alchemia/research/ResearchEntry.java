@@ -40,7 +40,8 @@ public record ResearchEntry(
         int complexity,
         int warp,
         Flags flags,
-        Triggers triggers) {
+        Triggers triggers,
+        List<net.minecraft.tags.TagKey<Item>> needs) {
 
     public static final Codec<ResearchEntry> CODEC = RecordCodecBuilder.create(instance -> instance.group(
             ResourceKey.codec(ModResearch.CATEGORY_KEY).fieldOf("category").forGetter(ResearchEntry::category),
@@ -59,7 +60,9 @@ public record ResearchEntry(
             Codec.intRange(0, 3).optionalFieldOf("complexity", 1).forGetter(ResearchEntry::complexity),
             Codec.intRange(0, 100).optionalFieldOf("warp", 0).forGetter(ResearchEntry::warp),
             Flags.CODEC.forGetter(ResearchEntry::flags),
-            Triggers.CODEC.optionalFieldOf("triggers", Triggers.NONE).forGetter(ResearchEntry::triggers))
+            Triggers.CODEC.optionalFieldOf("triggers", Triggers.NONE).forGetter(ResearchEntry::triggers),
+            net.minecraft.tags.TagKey.codec(net.minecraft.core.registries.Registries.ITEM).listOf()
+                    .optionalFieldOf("needs", List.of()).forGetter(ResearchEntry::needs))
             .apply(instance, ResearchEntry::new));
 
     public record Flags(boolean autoUnlock, boolean round, boolean special, boolean secondary, boolean concealed,
@@ -149,8 +152,14 @@ public record ResearchEntry(
                 && (!flags.concealed() || isAvailableTo(knowledge));
     }
 
+    // original Config.found*: left unregistered while no mod brings the metal; tags load too late to skip it
+    public boolean present() {
+        return needs.stream().allMatch(tag -> BuiltInRegistries.ITEM.getTag(tag).map(set -> set.size() > 0)
+                .orElse(false));
+    }
+
     public boolean isAvailableTo(PlayerKnowledge knowledge) {
-        return parents.stream().allMatch(knowledge::hasResearch)
+        return present() && parents.stream().allMatch(knowledge::hasResearch)
                 && hiddenParents.stream().allMatch(knowledge::hasResearch);
     }
 }

@@ -1,0 +1,39 @@
+{
+  "category": "alchemia:alchemy",
+  "column": -3,
+  "concealed": true,
+  "icon": "alchemia:silver_cluster",
+  "needs": [
+    "c:ores/silver",
+    "c:ingots/silver"
+  ],
+  "pages": [
+    {
+      "type": "text",
+      "key": "research.alchemia.pure_silver.page"
+    },
+    {
+      "type": "recipe",
+      "recipe": "alchemia:silver_cluster_from_ore"
+    }
+  ],
+  "parents": [
+    "alchemia:pure_iron"
+  ],
+  "requirements": [
+    {
+      "amount": 3,
+      "aspect": "alchemia:metallum"
+    },
+    {
+      "amount": 2,
+      "aspect": "alchemia:ordo"
+    },
+    {
+      "amount": 1,
+      "aspect": "alchemia:lucrum"
+    }
+  ],
+  "row": 8,
+  "secondary": true
+}

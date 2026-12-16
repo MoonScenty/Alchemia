@@ -176,6 +176,7 @@ public class ModRecipeProvider extends RecipeProvider {
         cluster(output, "iron_ingot", ModItems.IRON_CLUSTER, Items.IRON_INGOT);
         cluster(output, "gold_ingot", ModItems.GOLD_CLUSTER, Items.GOLD_INGOT);
         cluster(output, "copper_ingot", ModItems.COPPER_CLUSTER, Items.COPPER_INGOT);
+        foreignIngots(output);
         cluster(output, "quicksilver", ModItems.CINNABAR_CLUSTER, ModItems.QUICKSILVER);
     }
 
@@ -300,6 +301,9 @@ public class ModRecipeProvider extends RecipeProvider {
                 AspectList.of(ModAspects.ORDER, 3).add(ModAspects.FIRE, 3).add(ModAspects.AIR, 3),
                 Map.of('N', Ingredient.of(Tags.Items.NUGGETS_GOLD)), "NNN", "N N");
 
+        arcane(output, "wand_cap_silver_inert", "cap_silver", new ItemStack(ModItems.INERT_CAPS.get("silver").get()),
+                AspectList.of(ModAspects.ORDER, 4).add(ModAspects.FIRE, 4).add(ModAspects.AIR, 4),
+                Map.of('N', Ingredient.of(me.moonscenty.alchemia.item.ForeignMetal.SILVER.nuggets)), "NNN", "N N");
         arcane(output, "wand_cap_thaumium_inert", "cap_thaumium", new ItemStack(ModItems.INERT_CAPS.get("thaumium").get()),
                 AspectList.of(ModAspects.ORDER, 6).add(ModAspects.FIRE, 6).add(ModAspects.AIR, 6),
                 Map.of('N', Ingredient.of(ModTags.Items.NUGGETS_THAUMIUM)), "NNN", "N N");
@@ -921,6 +925,9 @@ public class ModRecipeProvider extends RecipeProvider {
                 AspectList.of(ModAspects.MINE, 24).add(ModAspects.TOOL, 24).add(ModAspects.ENTROPY, 16).add(ModAspects.VOID, 16).add(ModAspects.WEAPON, 16).add(ModAspects.ELDRITCH, 16).add(ModAspects.GREED, 16),
                 CRUSHER_UNSTABLE, "primal_crusher");
 
+        infusion(output, "wand_cap_silver", Ingredient.of(ModItems.INERT_CAPS.get("silver")),
+                salis(2), new ItemStack(ModItems.WAND_CAPS.get("silver").get()),
+                AspectList.of(ModAspects.ENERGY, 8).add(ModAspects.AURA, 4), 4, "cap_silver");
         infusion(output, "wand_cap_thaumium", Ingredient.of(ModItems.INERT_CAPS.get("thaumium")),
                 salis(3), new ItemStack(ModItems.WAND_CAPS.get("thaumium").get()),
                 AspectList.of(ModAspects.ENERGY, 12).add(ModAspects.AURA, 6), 5, "cap_thaumium");
@@ -1157,6 +1164,9 @@ public class ModRecipeProvider extends RecipeProvider {
         crucible(output, "copper_nugget_transmutation", Ingredient.of(ModTags.Items.NUGGETS_COPPER),
                 AspectList.of(ModAspects.METAL, 2).add(ModAspects.EXCHANGE, 1),
                 new ItemStack(ModItems.COPPER_NUGGET.get(), 3), "trans_copper");
+        foreignCrucible(output, me.moonscenty.alchemia.item.ForeignMetal.TIN, ModAspects.CRYSTAL);
+        foreignCrucible(output, me.moonscenty.alchemia.item.ForeignMetal.SILVER, ModAspects.GREED);
+        foreignCrucible(output, me.moonscenty.alchemia.item.ForeignMetal.LEAD, ModAspects.ORDER);
         crucible(output, "ethereal_bloom", Ingredient.of(ModBlocks.SHIMMERLEAF),
                 AspectList.of(ModAspects.MAGIC, 16).add(ModAspects.PLANT, 16).add(ModAspects.HEAL, 16)
                         .add(ModAspects.TAINT, 8),
@@ -1473,9 +1483,36 @@ public class ModRecipeProvider extends RecipeProvider {
                 Map.of('N', Ingredient.of(ModTags.Items.NUGGETS_VOID)), "NNN", "N N");
     }
 
+    private void foreignCrucible(RecipeOutput output, me.moonscenty.alchemia.item.ForeignMetal metal,
+            net.minecraft.core.Holder<me.moonscenty.alchemia.aspect.Aspect> own) {
+        String name = metal.getSerializedName();
+        crucible(output, name + "_cluster_from_ore", Ingredient.of(metal.ores),
+                AspectList.of(ModAspects.METAL, 1).add(ModAspects.ORDER, 1), new ItemStack(metal.cluster()),
+                "pure_" + name);
+        crucible(output, name + "_nugget_transmutation", Ingredient.of(metal.nuggets),
+                AspectList.of(ModAspects.METAL, 2).add(own, 1), new ItemStack(metal.nugget(), 3), "trans_" + name);
+    }
+
+    // original Config.initModCompatibility: nuggets, ingots and clusters, made only once the ingot is found
+    private static void foreignIngots(RecipeOutput output) {
+        for (me.moonscenty.alchemia.item.ForeignMetal metal : me.moonscenty.alchemia.item.ForeignMetal.values()) {
+            String name = metal.getSerializedName();
+            RecipeOutput found = output.withConditions(metal.ingotsFound());
+            ShapelessRecipeBuilder.shapeless(RecipeCategory.MISC, metal.nugget(), 9)
+                    .requires(metal.ingots)
+                    .unlockedBy("has_input", has(metal.ingots))
+                    .save(found, Alchemia.id(name + "_nugget_from_ingot"));
+            found.accept(Alchemia.id(name + "_ingot_from_nuggets"), new me.moonscenty.alchemia.crafting
+                    .ForeignIngotRecipes.Shaped(net.minecraft.world.item.crafting.ShapedRecipePattern.of(
+                            Map.of('#', Ingredient.of(metal.nugget())), "###", "###", "###"), metal), null);
+            found.accept(Alchemia.id(name + "_ingot_from_cluster_smelting"), new me.moonscenty.alchemia.crafting
+                    .ForeignIngotRecipes.Smelting(Ingredient.of(metal.cluster()), metal), null);
+        }
+    }
+
     private void crucible(RecipeOutput output, String name, Ingredient catalyst, AspectList aspects,
             ItemStack result, String research) {
-        output.accept(Alchemia.id(name),
+        gated(output, research).accept(Alchemia.id(name),
                 new CrucibleRecipe(catalyst, aspects, result, Optional.of(Alchemia.id(research))), null);
     }
 }

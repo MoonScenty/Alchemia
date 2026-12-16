@@ -1,0 +1,35 @@
+{
+  "category": "alchemia:alchemy",
+  "column": -2,
+  "concealed": true,
+  "icon": "alchemia:lead_cluster",
+  "needs": [
+    "c:ores/lead",
+    "c:ingots/lead"
+  ],
+  "pages": [
+    {
+      "type": "text",
+      "key": "research.alchemia.pure_lead.page"
+    },
+    {
+      "type": "recipe",
+      "recipe": "alchemia:lead_cluster_from_ore"
+    }
+  ],
+  "parents": [
+    "alchemia:pure_iron"
+  ],
+  "requirements": [
+    {
+      "amount": 3,
+      "aspect": "alchemia:metallum"
+    },
+    {
+      "amount": 3,
+      "aspect": "alchemia:ordo"
+    }
+  ],
+  "row": 9,
+  "secondary": true
+}

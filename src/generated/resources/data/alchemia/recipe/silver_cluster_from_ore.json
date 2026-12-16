@@ -1,0 +1,36 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:and",
+      "values": [
+        {
+          "type": "neoforge:not",
+          "value": {
+            "type": "neoforge:tag_empty",
+            "tag": "c:ores/silver"
+          }
+        },
+        {
+          "type": "neoforge:not",
+          "value": {
+            "type": "neoforge:tag_empty",
+            "tag": "c:ingots/silver"
+          }
+        }
+      ]
+    }
+  ],
+  "type": "alchemia:crucible",
+  "aspects": {
+    "alchemia:metallum": 1,
+    "alchemia:ordo": 1
+  },
+  "catalyst": {
+    "tag": "c:ores/silver"
+  },
+  "research": "alchemia:pure_silver",
+  "result": {
+    "count": 1,
+    "id": "alchemia:silver_cluster"
+  }
+}

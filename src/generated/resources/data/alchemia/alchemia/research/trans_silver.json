@@ -1,0 +1,38 @@
+{
+  "category": "alchemia:alchemy",
+  "column": 1,
+  "concealed": true,
+  "icon": "alchemia:silver_nugget",
+  "needs": [
+    "c:ingots/silver"
+  ],
+  "pages": [
+    {
+      "type": "text",
+      "key": "research.alchemia.trans_silver.page"
+    },
+    {
+      "type": "recipe",
+      "recipe": "alchemia:silver_nugget_transmutation"
+    }
+  ],
+  "parents": [
+    "alchemia:trans_iron"
+  ],
+  "requirements": [
+    {
+      "amount": 3,
+      "aspect": "alchemia:metallum"
+    },
+    {
+      "amount": 2,
+      "aspect": "alchemia:permutatio"
+    },
+    {
+      "amount": 1,
+      "aspect": "alchemia:lucrum"
+    }
+  ],
+  "row": 8,
+  "secondary": true
+}

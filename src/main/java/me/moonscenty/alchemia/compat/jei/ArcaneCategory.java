@@ -102,6 +102,11 @@ public class ArcaneCategory implements IRecipeCategory<RecipeHolder<ArcaneRecipe
         for (ItemStack rod : sticks) {
             var rodPart = WandParts.rodOf(rod);
             for (var capItem : ModItems.WAND_CAPS.values()) {
+                // original WAND_CAP_SILVER exists only once silver is found
+                if (capItem.getId().getPath().equals("wand_cap_silver")
+                        && !me.moonscenty.alchemia.item.ForeignMetal.SILVER.found()) {
+                    continue;
+                }
                 ItemStack cap = new ItemStack(capItem.get());
                 var capPart = WandParts.capOf(cap);
                 if (rodPart == null || capPart == null || rodPart.value().staff()) {
@@ -135,6 +140,11 @@ public class ArcaneCategory implements IRecipeCategory<RecipeHolder<ArcaneRecipe
             ItemStack rod = new ItemStack(rodItem.get());
             var rodPart = WandParts.rodOf(rod);
             for (var capItem : ModItems.WAND_CAPS.values()) {
+                // original WAND_CAP_SILVER exists only once silver is found
+                if (capItem.getId().getPath().equals("wand_cap_silver")
+                        && !me.moonscenty.alchemia.item.ForeignMetal.SILVER.found()) {
+                    continue;
+                }
                 ItemStack cap = new ItemStack(capItem.get());
                 var capPart = WandParts.capOf(cap);
                 if (rodPart == null || capPart == null) {

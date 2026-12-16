@@ -118,6 +118,11 @@ public class ModItems {
             ITEMS.register("crystallized_essence", () -> new CrystallizedEssenceItem(new Item.Properties()));
 
     public static final DeferredItem<Item> IRON_CLUSTER = ITEMS.registerSimpleItem("iron_cluster");
+    // original itemNugget 2-4 and 18-20
+    public static final Map<me.moonscenty.alchemia.item.ForeignMetal, DeferredItem<Item>> FOREIGN_NUGGETS =
+            registerForeign("_nugget");
+    public static final Map<me.moonscenty.alchemia.item.ForeignMetal, DeferredItem<Item>> FOREIGN_CLUSTERS =
+            registerForeign("_cluster");
     public static final DeferredItem<Item> GOLD_CLUSTER = ITEMS.registerSimpleItem("gold_cluster");
     public static final DeferredItem<Item> COPPER_CLUSTER = ITEMS.registerSimpleItem("copper_cluster");
     public static final DeferredItem<Item> CINNABAR_CLUSTER = ITEMS.registerSimpleItem("cinnabar_cluster");
@@ -523,9 +528,18 @@ public class ModItems {
         return Collections.unmodifiableMap(made);
     }
 
+    private static Map<me.moonscenty.alchemia.item.ForeignMetal, DeferredItem<Item>> registerForeign(String kind) {
+        Map<me.moonscenty.alchemia.item.ForeignMetal, DeferredItem<Item>> made =
+                new java.util.EnumMap<>(me.moonscenty.alchemia.item.ForeignMetal.class);
+        for (me.moonscenty.alchemia.item.ForeignMetal metal : me.moonscenty.alchemia.item.ForeignMetal.values()) {
+            made.put(metal, ITEMS.registerSimpleItem(metal.getSerializedName() + kind));
+        }
+        return made;
+    }
+
     private static Map<String, DeferredItem<Item>> registerWandCaps() {
         Map<String, DeferredItem<Item>> caps = new java.util.LinkedHashMap<>();
-        for (String metal : new String[] {"iron", "copper", "gold", "thaumium", "void"}) {
+        for (String metal : new String[] {"iron", "copper", "gold", "silver", "thaumium", "void"}) {
             caps.put(metal, ITEMS.registerSimpleItem("wand_cap_" + metal));
         }
         return caps;
@@ -609,7 +623,7 @@ public class ModItems {
 
     private static Map<String, DeferredItem<Item>> registerInertCaps() {
         Map<String, DeferredItem<Item>> caps = new java.util.LinkedHashMap<>();
-        for (String metal : new String[] {"thaumium", "void"}) {
+        for (String metal : new String[] {"silver", "thaumium", "void"}) {
             caps.put(metal, ITEMS.registerSimpleItem("wand_cap_" + metal + "_inert"));
         }
         return caps;

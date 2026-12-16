@@ -98,6 +98,8 @@ public class ModItemModelProvider extends ItemModelProvider {
         basicItem(ModItems.GOLD_CLUSTER.get());
         basicItem(ModItems.COPPER_CLUSTER.get());
         basicItem(ModItems.CINNABAR_CLUSTER.get());
+        ModItems.FOREIGN_CLUSTERS.values().forEach(cluster -> basicItem(cluster.get()));
+        ModItems.FOREIGN_NUGGETS.values().forEach(nugget -> basicItem(nugget.get()));
 
         basicItem(ModItems.THAUMIUM_INGOT.get());
         basicItem(ModItems.THAUMIUM_NUGGET.get());

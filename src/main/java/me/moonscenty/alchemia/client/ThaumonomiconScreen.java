@@ -133,7 +133,7 @@ public class ThaumonomiconScreen extends Screen {
         int minRow = 0;
         int maxRow = 0;
         for (ResearchEntry research : entries()) {
-            if (research.category().equals(openCategory)) {
+            if (research.category().equals(openCategory) && research.present()) {
                 minColumn = Math.min(minColumn, research.column());
                 maxColumn = Math.max(maxColumn, research.column());
                 minRow = Math.min(minRow, research.row());
@@ -253,7 +253,7 @@ public class ThaumonomiconScreen extends Screen {
         Registry<ResearchEntry> entries = entries();
         for (Map.Entry<ResourceKey<ResearchEntry>, ResearchEntry> entry : entries.entrySet()) {
             ResearchEntry research = entry.getValue();
-            if (!research.category().equals(openCategory)) {
+            if (!research.category().equals(openCategory) || !research.present()) {
                 continue;
             }
             ResourceLocation id = entry.getKey().location();

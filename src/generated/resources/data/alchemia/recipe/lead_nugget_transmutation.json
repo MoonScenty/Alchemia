@@ -1,0 +1,24 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:not",
+      "value": {
+        "type": "neoforge:tag_empty",
+        "tag": "c:ingots/lead"
+      }
+    }
+  ],
+  "type": "alchemia:crucible",
+  "aspects": {
+    "alchemia:metallum": 2,
+    "alchemia:ordo": 1
+  },
+  "catalyst": {
+    "tag": "c:nuggets/lead"
+  },
+  "research": "alchemia:trans_lead",
+  "result": {
+    "count": 3,
+    "id": "alchemia:lead_nugget"
+  }
+}

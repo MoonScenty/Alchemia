@@ -119,8 +119,10 @@ public class ThaumcraftCommand {
 
     private static int grantAll(CommandSourceStack source, ServerPlayer player) {
         Registry<ResearchEntry> entries = entries(source);
-        for (ResourceLocation id : entries.keySet()) {
-            ResearchCompletion.learn(player, id);
+        for (var entry : entries.entrySet()) {
+            if (entry.getValue().present()) {
+                ResearchCompletion.learn(player, entry.getKey().location());
+            }
         }
         done(source, player, "gave you all research.");
         return entries.size();

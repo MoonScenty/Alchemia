@@ -1,0 +1,24 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:not",
+      "value": {
+        "type": "neoforge:tag_empty",
+        "tag": "c:ingots/silver"
+      }
+    }
+  ],
+  "type": "alchemia:crucible",
+  "aspects": {
+    "alchemia:lucrum": 1,
+    "alchemia:metallum": 2
+  },
+  "catalyst": {
+    "tag": "c:nuggets/silver"
+  },
+  "research": "alchemia:trans_silver",
+  "result": {
+    "count": 3,
+    "id": "alchemia:silver_nugget"
+  }
+}

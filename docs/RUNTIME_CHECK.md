@@ -205,6 +205,17 @@
 - [ ] Thaumonomicon의 Sceptre 페이지가 철+나무, 금+Greatwood, Thaumium+Silverwood를 1초마다 번갈아 보이고, 비용도 따라 바뀐다.
 - [ ] Runic Augmentation 페이지가 Thaumaturge's Robes 강화 0~4단계를 번갈아 보인다. 둘레의 Salis Mundus 수, 에센시아, 불안정도가 함께 바뀐다.
 
+### 주석·은·납 (2026-12-16)
+
+- [ ] 다른 모드 없이 켜면 창작 탭과 JEI에 주석·은·납 조각, 군집, Silver Cap이 없다. Thaumonomicon에도 그 연구가 없다.
+- [ ] 은 주괴를 넣는 모드(`c:ingots/silver`)와 함께 켜면
+  - Thaumaturgy에 Silver Caps 연구가 보인다(Gold Caps와 Infusion 다음).
+  - 은 조각 다섯으로 Inert Silver Cap을 만들고 주입으로 Silver Cap을 얻는다. Silver Cap 완드는 공기·흙·불·물을 조금 덜 쓴다.
+  - 은 주괴 하나가 은 조각 아홉이 되고, 아홉은 다시 그 모드의 은 주괴가 된다.
+- [ ] 주석·은·납 광석이 있는 모드와 함께 켜면 Alchemy에 정제·변환 연구가 보인다. 도가니에서 광석이 군집으로, 조각 하나가 셋이 된다.
+- [ ] 그 군집을 구우면 그 모드의 주괴 둘이 나온다. Infernal Furnace에서는 조각이 보너스로 나온다.
+- [ ] Pickaxe of the Core로 그 광석을 캐면 군집이 나온다. Pech가 그 군집을 판다.
+
 ### 8장 마무리 (2026-12-16)
 
 - [ ] Magic Mirror가 내보내는 아이템이 거울 한가운데 높이에서 나온다.

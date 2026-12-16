@@ -1,0 +1,23 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:not",
+      "value": {
+        "type": "neoforge:tag_empty",
+        "tag": "c:ingots/silver"
+      }
+    }
+  ],
+  "type": "alchemia:foreign_ingot",
+  "key": {
+    "#": {
+      "item": "alchemia:silver_nugget"
+    }
+  },
+  "metal": "silver",
+  "pattern": [
+    "###",
+    "###",
+    "###"
+  ]
+}

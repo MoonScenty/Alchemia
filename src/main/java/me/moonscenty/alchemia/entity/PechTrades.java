@@ -27,7 +27,10 @@ import net.minecraft.world.level.Level;
 
 // Each pech kind's trade list is the original's.
 public final class PechTrades {
-    public record Lot(int worth, Function<Level, ItemStack> makes) {
+    public record Lot(int worth, Function<Level, ItemStack> makes, java.util.function.BooleanSupplier offered) {
+        public Lot(int worth, Function<Level, ItemStack> makes) {
+            this(worth, makes, () -> true);
+        }
     }
 
     private static final CrystalType[] PRIMALS = {CrystalType.AIR, CrystalType.FIRE, CrystalType.WATER,
@@ -65,7 +68,7 @@ public final class PechTrades {
     }
 
     public static ItemStack lot(Level level, int kind, int worth, RandomSource random) {
-        List<Lot> list = LISTS.get(Math.floorMod(kind, LISTS.size()));
+        List<Lot> list = list(kind);
         int nearest = list.getFirst().worth();
         for (Lot lot : list) {
             if (Math.abs(lot.worth() - worth) < Math.abs(nearest - worth)
@@ -83,7 +86,8 @@ public final class PechTrades {
     }
 
     public static List<Lot> list(int kind) {
-        return LISTS.get(Math.floorMod(kind, LISTS.size()));
+        return LISTS.get(Math.floorMod(kind, LISTS.size())).stream().filter(lot -> lot.offered().getAsBoolean())
+                .toList();
     }
 
     // original EntityPech tradeInventory
@@ -94,6 +98,10 @@ public final class PechTrades {
         lots.add(item(1, ModItems.GOLD_CLUSTER.get()));
         lots.add(item(1, ModItems.CINNABAR_CLUSTER.get()));
         lots.add(item(1, ModItems.COPPER_CLUSTER.get()));
+        // original: tin, silver and lead clusters only once their ingots are found
+        for (me.moonscenty.alchemia.item.ForeignMetal metal : me.moonscenty.alchemia.item.ForeignMetal.values()) {
+            lots.add(new Lot(1, level -> new ItemStack(metal.cluster()), metal::found));
+        }
         lots.add(item(2, Items.BLAZE_ROD));
         lots.add(item(2, ModBlocks.GREATWOOD.sapling().get().asItem()));
         lots.add(potion(2, Potions.STRENGTH));

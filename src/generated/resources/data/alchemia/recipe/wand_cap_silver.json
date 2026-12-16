@@ -1,0 +1,33 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:not",
+      "value": {
+        "type": "neoforge:tag_empty",
+        "tag": "c:ingots/silver"
+      }
+    }
+  ],
+  "type": "alchemia:infusion",
+  "central": {
+    "item": "alchemia:wand_cap_silver_inert"
+  },
+  "essentia": {
+    "alchemia:auram": 4,
+    "alchemia:potentia": 8
+  },
+  "instability": 4,
+  "research": "alchemia:cap_silver",
+  "result": {
+    "count": 1,
+    "id": "alchemia:wand_cap_silver"
+  },
+  "ring": [
+    {
+      "item": "alchemia:salis_mundus"
+    },
+    {
+      "item": "alchemia:salis_mundus"
+    }
+  ]
+}

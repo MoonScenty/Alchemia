@@ -41,6 +41,12 @@ public final class Clusters {
         if (either(drop, ModTags.Items.RAW_MATERIALS_CINNABAR, ModTags.Items.ORES_CINNABAR)) {
             return ModItems.CINNABAR_CLUSTER.get();
         }
+        // original addSpecialMiningResult: every ore the dictionary files under oreTin and the rest
+        for (ForeignMetal metal : ForeignMetal.values()) {
+            if (either(drop, metal.raw, metal.ores)) {
+                return metal.cluster();
+            }
+        }
         return null;
     }
 

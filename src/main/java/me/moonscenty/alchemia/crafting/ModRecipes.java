@@ -36,6 +36,11 @@ public class ModRecipes {
             TRIPLE_MEAT_TREAT = SERIALIZERS.register("triple_meat_treat",
                     () -> new SimpleCraftingRecipeSerializer<>(TripleMeatTreatRecipe::new));
 
+    public static final DeferredHolder<RecipeSerializer<?>, ForeignIngotRecipes.Shaped.Serializer> FOREIGN_INGOT =
+            SERIALIZERS.register("foreign_ingot", ForeignIngotRecipes.Shaped.Serializer::new);
+    public static final DeferredHolder<RecipeSerializer<?>, ForeignIngotRecipes.Smelting.Serializer> FOREIGN_SMELTING =
+            SERIALIZERS.register("foreign_smelting", ForeignIngotRecipes.Smelting.Serializer::new);
+
     public static final DeferredHolder<RecipeType<?>, RecipeType<CrucibleRecipe>> CRUCIBLE =
             TYPES.register("crucible", () -> RecipeType.<CrucibleRecipe>simple(Alchemia.id("crucible")));
 

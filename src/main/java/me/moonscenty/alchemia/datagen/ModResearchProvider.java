@@ -42,10 +42,37 @@ public class ModResearchProvider {
             "focus_warding", me.moonscenty.alchemia.ConfigCondition.WARDED_STONE,
             "warded_arcana", me.moonscenty.alchemia.ConfigCondition.WARDED_STONE);
 
-    public static java.util.Optional<me.moonscenty.alchemia.ConfigCondition> gate(
-            @javax.annotation.Nullable String research) {
-        return java.util.Optional.ofNullable(research == null ? null : GATED.get(research))
-                .map(me.moonscenty.alchemia.ConfigCondition::new);
+    // original Config.found*: purifying needs the ore and the ingot, the rest only the ingot
+    private static java.util.Map<String, List<net.minecraft.tags.TagKey<net.minecraft.world.item.Item>>> metalNeeds() {
+        java.util.Map<String, List<net.minecraft.tags.TagKey<net.minecraft.world.item.Item>>> needs =
+                new java.util.LinkedHashMap<>();
+        needs.put("cap_silver", List.of(me.moonscenty.alchemia.item.ForeignMetal.SILVER.ingots));
+        for (me.moonscenty.alchemia.item.ForeignMetal metal : me.moonscenty.alchemia.item.ForeignMetal.values()) {
+            needs.put("pure_" + metal.getSerializedName(), List.of(metal.ores, metal.ingots));
+            needs.put("trans_" + metal.getSerializedName(), List.of(metal.ingots));
+        }
+        return needs;
+    }
+
+    // recipes can wait on tags; research loads before them, so it carries its needs instead
+    private static java.util.Map<String, net.neoforged.neoforge.common.conditions.ICondition> metalGates() {
+        java.util.Map<String, net.neoforged.neoforge.common.conditions.ICondition> gates = new java.util.LinkedHashMap<>();
+        gates.put("cap_silver", me.moonscenty.alchemia.item.ForeignMetal.SILVER.ingotsFound());
+        for (me.moonscenty.alchemia.item.ForeignMetal metal : me.moonscenty.alchemia.item.ForeignMetal.values()) {
+            gates.put("pure_" + metal.getSerializedName(), metal.oresFound());
+            gates.put("trans_" + metal.getSerializedName(), metal.ingotsFound());
+        }
+        return gates;
+    }
+
+    public static java.util.Optional<net.neoforged.neoforge.common.conditions.ICondition> gate(@javax.annotation.Nullable String research) {
+        if (research == null) {
+            return java.util.Optional.empty();
+        }
+        if (GATED.containsKey(research)) {
+            return java.util.Optional.of(new me.moonscenty.alchemia.ConfigCondition(GATED.get(research)));
+        }
+        return java.util.Optional.ofNullable(metalGates().get(research));
     }
 
     public static void gates(java.util.function.BiConsumer<net.minecraft.resources.ResourceKey<?>,
@@ -138,6 +165,9 @@ public class ModResearchProvider {
                 ModAspects.EXCHANGE, 3, ModAspects.TOOL, 3).parents("basic_thaumaturgy").recipes("wand_cap_copper").in(c);
         r("cap_gold", at, ModItems.WAND_CAPS.get("gold").get(), 3, 2, 1, ModAspects.METAL, 3, ModAspects.GREED, 3,
                 ModAspects.TOOL, 3).parents("basic_thaumaturgy").recipes("wand_cap_gold").in(c);
+        r("cap_silver", at, ModItems.WAND_CAPS.get("silver").get(), 5, 1, 1, ModAspects.METAL, 3,
+                ModAspects.GREED, 3, ModAspects.TOOL, 3, ModAspects.AURA, 3).concealed()
+                .parents("cap_gold", "infusion").recipes("wand_cap_silver_inert", "wand_cap_silver").in(c);
         r("cap_thaumium", at, ModItems.WAND_CAPS.get("thaumium").get(), 5, 4, 2, ModAspects.METAL, 6,
                 ModAspects.MAGIC, 6, ModAspects.TOOL, 3, ModAspects.AURA, 3)
                 .parents("cap_gold", "thaumium", "infusion")
@@ -370,12 +400,29 @@ public class ModResearchProvider {
         r("pure_copper", at, ModItems.COPPER_CLUSTER.get(), -4, 5, 1, ModAspects.METAL, 3, ModAspects.ORDER, 2,
                 ModAspects.EXCHANGE, 1).concealed().secondary().parents("pure_iron")
                 .recipes("copper_cluster_from_ore").in(c);
+        r("pure_tin", at, me.moonscenty.alchemia.item.ForeignMetal.TIN.cluster(), -4, 7, 1, ModAspects.METAL, 3, ModAspects.ORDER, 2,
+                ModAspects.CRYSTAL, 1).concealed().secondary().parents("pure_iron").recipes("tin_cluster_from_ore")
+                .in(c);
+        r("pure_silver", at, me.moonscenty.alchemia.item.ForeignMetal.SILVER.cluster(), -3, 8, 1, ModAspects.METAL, 3, ModAspects.ORDER, 2,
+                ModAspects.GREED, 1).concealed().secondary().parents("pure_iron")
+                .recipes("silver_cluster_from_ore").in(c);
+        r("pure_lead", at, me.moonscenty.alchemia.item.ForeignMetal.LEAD.cluster(), -2, 9, 1, ModAspects.METAL, 3, ModAspects.ORDER, 3).concealed()
+                .secondary().parents("pure_iron").recipes("lead_cluster_from_ore").in(c);
         r("trans_iron", at, Items.IRON_NUGGET, 0, 5, 1, ModAspects.METAL, 3, ModAspects.EXCHANGE, 3).concealed()
                 .parents("thaumium").recipes("iron_nugget_transmutation").in(c);
         r("trans_gold", at, Items.GOLD_NUGGET, 2, 3, 1, ModAspects.METAL, 3, ModAspects.EXCHANGE, 3).concealed()
                 .secondary().parents("trans_iron").recipes("gold_nugget_transmutation").in(c);
         r("trans_copper", at, ModItems.COPPER_NUGGET.get(), 2, 5, 1, ModAspects.METAL, 3, ModAspects.EXCHANGE, 3)
                 .concealed().secondary().parents("trans_iron").recipes("copper_nugget_transmutation").in(c);
+        r("trans_tin", at, me.moonscenty.alchemia.item.ForeignMetal.TIN.nugget(), 2, 7, 1, ModAspects.METAL, 3, ModAspects.EXCHANGE, 2,
+                ModAspects.CRYSTAL, 1).concealed().secondary().parents("trans_iron")
+                .recipes("tin_nugget_transmutation").in(c);
+        r("trans_silver", at, me.moonscenty.alchemia.item.ForeignMetal.SILVER.nugget(), 1, 8, 1, ModAspects.METAL, 3, ModAspects.EXCHANGE, 2,
+                ModAspects.GREED, 1).concealed().secondary().parents("trans_iron")
+                .recipes("silver_nugget_transmutation").in(c);
+        r("trans_lead", at, me.moonscenty.alchemia.item.ForeignMetal.LEAD.nugget(), 0, 9, 1, ModAspects.METAL, 3, ModAspects.EXCHANGE, 2,
+                ModAspects.ORDER, 1).concealed().secondary().parents("trans_iron")
+                .recipes("lead_nugget_transmutation").in(c);
         r("tallow", at, ModItems.TALLOW.get(), -2, 0, 1, ModAspects.FLESH, 3, ModAspects.MAGIC, 1).parents("crucible")
                 .recipes("tallow", "tallow_candle").in(c);
         r("ethereal_bloom", at, ModBlocks.ETHEREAL_BLOOM.get(), -2, -3, 2, ModAspects.MAGIC, 1, ModAspects.PLANT, 6,
@@ -776,7 +823,8 @@ public class ModResearchProvider {
                     ids(parents), ids(hiddenParents), ids(siblings), pages(name, recipes), complexity, warp,
                     new ResearchEntry.Flags(autoUnlock, round, special, secondary, concealed, hidden, lost),
                     new ResearchEntry.Triggers(HolderSet.direct(items), HolderSet.direct(blocks),
-                            HolderSet.direct(entities), List.copyOf(aspects))));
+                            HolderSet.direct(entities), List.copyOf(aspects)),
+                    metalNeeds().getOrDefault(name, List.of())));
         }
     }
 

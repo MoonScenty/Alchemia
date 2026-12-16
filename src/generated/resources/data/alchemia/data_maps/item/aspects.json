@@ -8,9 +8,24 @@
       "alchemia:lux": 2,
       "alchemia:sensus": 1
     },
+    "#c:dusts/lead": {
+      "alchemia:metallum": 2,
+      "alchemia:ordo": 1,
+      "alchemia:perditio": 1
+    },
     "#c:dusts/redstone": {
       "alchemia:machina": 1,
       "alchemia:potentia": 2
+    },
+    "#c:dusts/silver": {
+      "alchemia:lucrum": 1,
+      "alchemia:metallum": 2,
+      "alchemia:perditio": 1
+    },
+    "#c:dusts/tin": {
+      "alchemia:metallum": 2,
+      "alchemia:perditio": 1,
+      "alchemia:vitreus": 1
     },
     "#c:dyes": {
       "alchemia:sensus": 1
@@ -32,6 +47,27 @@
     "#c:ingots/copper": {
       "alchemia:metallum": 3,
       "alchemia:permutatio": 1
+    },
+    "#c:ingots/lead": {
+      "alchemia:metallum": 3,
+      "alchemia:ordo": 1
+    },
+    "#c:ingots/silver": {
+      "alchemia:lucrum": 1,
+      "alchemia:metallum": 3
+    },
+    "#c:ingots/tin": {
+      "alchemia:metallum": 3,
+      "alchemia:vitreus": 1
+    },
+    "#c:nuggets/lead": {
+      "alchemia:metallum": 1
+    },
+    "#c:nuggets/silver": {
+      "alchemia:metallum": 1
+    },
+    "#c:nuggets/tin": {
+      "alchemia:metallum": 1
     },
     "#c:ores/amber": {
       "alchemia:terra": 1,
@@ -77,6 +113,11 @@
       "alchemia:sensus": 3,
       "alchemia:terra": 1
     },
+    "#c:ores/lead": {
+      "alchemia:metallum": 3,
+      "alchemia:ordo": 1,
+      "alchemia:perditio": 1
+    },
     "#c:ores/quartz": {
       "alchemia:terra": 1,
       "alchemia:vitreus": 3
@@ -85,6 +126,16 @@
       "alchemia:machina": 2,
       "alchemia:potentia": 2,
       "alchemia:terra": 1
+    },
+    "#c:ores/silver": {
+      "alchemia:lucrum": 1,
+      "alchemia:metallum": 3,
+      "alchemia:perditio": 1
+    },
+    "#c:ores/tin": {
+      "alchemia:metallum": 3,
+      "alchemia:perditio": 1,
+      "alchemia:vitreus": 1
     },
     "#c:raw_materials/copper": {
       "alchemia:metallum": 2,
@@ -99,6 +150,21 @@
     "#c:raw_materials/iron": {
       "alchemia:metallum": 3,
       "alchemia:terra": 1
+    },
+    "#c:raw_materials/lead": {
+      "alchemia:metallum": 3,
+      "alchemia:ordo": 1,
+      "alchemia:perditio": 1
+    },
+    "#c:raw_materials/silver": {
+      "alchemia:lucrum": 1,
+      "alchemia:metallum": 3,
+      "alchemia:perditio": 1
+    },
+    "#c:raw_materials/tin": {
+      "alchemia:metallum": 3,
+      "alchemia:perditio": 1,
+      "alchemia:vitreus": 1
     },
     "#c:sands": {
       "alchemia:perditio": 1,
@@ -396,6 +462,11 @@
     "alchemia:knowledge_fragment": {
       "alchemia:cognitio": 8
     },
+    "alchemia:lead_cluster": {
+      "alchemia:metallum": 5,
+      "alchemia:ordo": 3,
+      "alchemia:terra": 1
+    },
     "alchemia:light_blue_tallow_candle": {
       "alchemia:corpus": 1,
       "alchemia:lux": 2,
@@ -512,6 +583,12 @@
       "alchemia:permutatio": 2,
       "alchemia:praecantatio": 2
     },
+    "alchemia:silver_cluster": {
+      "alchemia:lucrum": 2,
+      "alchemia:metallum": 5,
+      "alchemia:ordo": 1,
+      "alchemia:terra": 1
+    },
     "alchemia:silverwood_log": {
       "alchemia:arbor": 3,
       "alchemia:ordo": 1,
@@ -545,6 +622,12 @@
     },
     "alchemia:thaumium_nugget": {
       "alchemia:metallum": 1
+    },
+    "alchemia:tin_cluster": {
+      "alchemia:metallum": 5,
+      "alchemia:ordo": 1,
+      "alchemia:terra": 1,
+      "alchemia:vitreus": 2
     },
     "alchemia:vishroom": {
       "alchemia:herba": 2,

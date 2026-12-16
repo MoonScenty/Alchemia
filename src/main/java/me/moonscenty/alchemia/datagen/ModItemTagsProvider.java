@@ -90,6 +90,16 @@ public class ModItemTagsProvider extends ItemTagsProvider {
         tag(Tags.Items.NUGGETS).addTag(ModTags.Items.NUGGETS_THAUMIUM).addTag(ModTags.Items.NUGGETS_COPPER).addTag(ModTags.Items.NUGGETS_QUICKSILVER)
                 .addTag(ModTags.Items.NUGGETS_VOID);
         tag(ItemTags.BEACON_PAYMENT_ITEMS).add(ModItems.THAUMIUM_INGOT.get());
+        // left empty for other mods to fill: they decide whether tin, silver and lead are about
+        for (me.moonscenty.alchemia.item.ForeignMetal metal : me.moonscenty.alchemia.item.ForeignMetal.values()) {
+            tag(metal.nuggets).add(metal.nugget());
+            tag(Tags.Items.NUGGETS).addTag(metal.nuggets);
+            tag(metal.ingots);
+            tag(metal.ores);
+            tag(metal.raw);
+            tag(metal.dusts);
+            tag(ModTags.Items.CLUSTERS).add(metal.cluster());
+        }
 
         for (WoodSet wood : ModBlocks.WOODS) {
             copy(wood.logsBlockTag(), wood.logsItemTag());

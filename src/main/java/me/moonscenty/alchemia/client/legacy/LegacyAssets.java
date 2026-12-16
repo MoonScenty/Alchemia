@@ -316,12 +316,13 @@ public final class LegacyAssets {
 
     // ours: plain is the loose part, _mat the picture laid on the wand
     private static void wands(List<LegacyAsset> all) {
-        String[][] caps = {{"iron", "iron"}, {"copper", "copper"}, {"gold", "gold"}, {"thaumium", "thaumium"},
+        String[][] caps = {{"iron", "iron"}, {"copper", "copper"}, {"gold", "gold"}, {"silver", "silver"}, {"thaumium", "thaumium"},
                 {"void", "void"}};
         for (String[] cap : caps) {
             all.add(wandPart("cap_" + cap[0], "items/wand_cap_" + cap[1]));
             all.add(wandPart("cap_" + cap[0] + "_mat", "models/wand_cap_" + cap[1]));
         }
+        all.add(wandPart("cap_silver_inert_mat", "items/wand_cap_silver_inert"));
         all.add(wandPart("cap_thaumium_inert_mat", "items/wand_cap_thaumium_inert"));
         all.add(wandPart("cap_void_inert_mat", "items/wand_cap_void_inert"));
 
@@ -866,6 +867,10 @@ public final class LegacyAssets {
         all.add(item("iron_cluster", "clusteriron"));
         all.add(item("gold_cluster", "clustergold"));
         all.add(item("copper_cluster", "clustercopper"));
+        for (String metal : List.of("tin", "silver", "lead")) {
+            all.add(item(metal + "_cluster", "cluster" + metal));
+            all.add(item(metal + "_nugget", "nugget" + metal));
+        }
         all.add(item("cinnabar_cluster", "clustercinnabar"));
 
         all.add(shard("air", AIR_SHARD));

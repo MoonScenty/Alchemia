@@ -39,8 +39,10 @@ public class ThaumonomiconItem extends Item {
     // original: every research, and fifty points of each aspect not yet found
     private static void cheat(Player player) {
         var entries = player.level().registryAccess().registryOrThrow(me.moonscenty.alchemia.research.ModResearch.ENTRY_KEY);
-        for (var id : entries.keySet()) {
-            ResearchCompletion.learn(player, id);
+        for (var entry : entries.entrySet()) {
+            if (entry.getValue().present()) {
+                ResearchCompletion.learn(player, entry.getKey().location());
+            }
         }
         me.moonscenty.alchemia.player.PlayerKnowledge.update(player, knowledge -> {
             for (var aspect : me.moonscenty.alchemia.registry.ModAspects.REGISTRY.holders().toList()) {

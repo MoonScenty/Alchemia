@@ -24,7 +24,21 @@ public class ModCreativeTabs {
                         ModBlocks.GLYPHED_STONE.get().asItem(), ModBlocks.ANCIENT_DOORWAY.get().asItem(),
                         ModBlocks.ANCIENT_STONE_NO_SPAWN.get().asItem(), ModBlocks.RUNED_STONE.get().asItem());
                 boolean cheats = me.moonscenty.alchemia.AlchemiaConfig.ALLOW_CHEAT_SHEET.get();
+                // original getSubItems: tin, silver and lead only once their ingots are found
+                java.util.Set<net.minecraft.world.item.Item> absent = new java.util.HashSet<>();
+                var items = parameters.holders().lookupOrThrow(Registries.ITEM);
+                for (me.moonscenty.alchemia.item.ForeignMetal metal : me.moonscenty.alchemia.item.ForeignMetal.values()) {
+                    if (items.get(metal.ingots).map(set -> set.size() == 0).orElse(true)) {
+                        absent.add(metal.nugget());
+                        absent.add(metal.cluster());
+                        if (metal == me.moonscenty.alchemia.item.ForeignMetal.SILVER) {
+                            absent.add(ModItems.WAND_CAPS.get("silver").get());
+                            absent.add(ModItems.INERT_CAPS.get("silver").get());
+                        }
+                    }
+                }
                 ModItems.ITEMS.getEntries().stream().map(item -> item.get()).filter(item -> !hidden.contains(item))
+                        .filter(item -> !absent.contains(item))
                         .filter(item -> cheats || item != ModItems.THAUMONOMICON_CHEAT.get())
                         .forEach(item -> {
                             output.accept(item);

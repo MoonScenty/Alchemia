@@ -1,0 +1,23 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:not",
+      "value": {
+        "type": "neoforge:tag_empty",
+        "tag": "c:ingots/tin"
+      }
+    }
+  ],
+  "type": "alchemia:foreign_ingot",
+  "key": {
+    "#": {
+      "item": "alchemia:tin_nugget"
+    }
+  },
+  "metal": "tin",
+  "pattern": [
+    "###",
+    "###",
+    "###"
+  ]
+}

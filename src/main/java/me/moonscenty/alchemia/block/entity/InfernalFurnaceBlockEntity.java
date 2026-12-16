@@ -199,6 +199,8 @@ public class InfernalFurnaceBlockEntity extends BlockEntity implements WorldlyCo
             nugget = ModItems.QUICKSILVER_DROP.get();
         } else if (input.is(Tags.Items.ORES_COPPER) || input.is(ModItems.COPPER_CLUSTER.get())) {
             nugget = ModItems.COPPER_NUGGET.get();
+        } else if (foreign(input) != null) {
+            nugget = foreign(input).nugget();
         } else if (input.is(Items.BEEF)) {
             nugget = ModItems.MEAT_CHUNKS.get("beef").get();
         } else if (input.is(Items.CHICKEN)) {
@@ -209,6 +211,15 @@ public class InfernalFurnaceBlockEntity extends BlockEntity implements WorldlyCo
             nugget = ModItems.MEAT_CHUNKS.get("fish").get();
         }
         return nugget == null ? ItemStack.EMPTY : new ItemStack(nugget);
+    }
+
+    private static me.moonscenty.alchemia.item.ForeignMetal foreign(ItemStack input) {
+        for (me.moonscenty.alchemia.item.ForeignMetal metal : me.moonscenty.alchemia.item.ForeignMetal.values()) {
+            if (input.is(metal.ores) || input.is(metal.cluster())) {
+                return metal;
+            }
+        }
+        return null;
     }
 
     private void burn(Level level, int slot) {

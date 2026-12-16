@@ -69,6 +69,11 @@ public class ModWandParts {
                     java.util.List.of(ModAspects.ORDER.getKey(), ModAspects.ENTROPY.getKey()), 1.0F));
     public static final DeferredHolder<WandCap, WandCap> GOLD =
             CAP_ENTRIES.register("gold", () -> new WandCap(1.0F, 3));
+    // original: the four elements at 0.95, Order and Entropy at full price
+    public static final DeferredHolder<WandCap, WandCap> SILVER =
+            CAP_ENTRIES.register("silver", () -> new WandCap(1.0F, 4,
+                    java.util.List.of(ModAspects.AIR.getKey(), ModAspects.EARTH.getKey(), ModAspects.FIRE.getKey(),
+                            ModAspects.WATER.getKey()), 0.95F));
     public static final DeferredHolder<WandCap, WandCap> THAUMIUM =
             CAP_ENTRIES.register("thaumium", () -> new WandCap(0.9F, 6));
     public static final DeferredHolder<WandCap, WandCap> VOID =

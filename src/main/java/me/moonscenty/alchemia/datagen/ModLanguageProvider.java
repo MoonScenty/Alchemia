@@ -611,6 +611,7 @@ public abstract class ModLanguageProvider extends LanguageProvider {
         addWandCap("iron", "Iron", "철");
         addWandCap("copper", "Copper", "구리");
         addWandCap("gold", "Gold", "금");
+        addWandCap("silver", "Silver", "은");
         addWandCap("thaumium", "Thaumium", "타우미움");
         addWandCap("void", "Void", "공허");
         add("gui.alchemia.not_enough_vis", pick("The wand does not hold enough", "완드에 든 것이 모자라다"));
@@ -833,6 +834,9 @@ public abstract class ModLanguageProvider extends LanguageProvider {
                 {"bottle_taint", "Bottled Taint", "병에 든 오염",
                  "Why would you want this? Cleaning taint is one thing, but spreading it? A phial of flux steeped in more flux and water concentrates the essence of taint into a bottle that need only be thrown. Where it breaks, everything living nearby is poisoned by the taint, and the ground about it goes over to tainted land with flux goo lying in it. Why you would want to do this is up to you.",
                  "이걸 왜 원하겠는가? 오염을 치우는 것과 퍼뜨리는 것은 다른 일이다. 플럭스 약병을 플럭스와 물에 더 우려내면 오염의 정수가 병 하나에 모이고, 던지기만 하면 된다. 깨진 자리 가까이의 산 것은 모두 오염에 중독되고, 그 주변 땅은 오염된 땅으로 바뀌며 플럭스 끈적이가 고인다. 왜 그러고 싶은지는 당신이 정할 일이다."},
+                {"cap_silver", "Silver Caps", "은 캡",
+                 "Silver loses nothing of the vis that passes through it, and of air, earth, fire and water it even spares a twentieth. Order and entropy it carries at full price. Fresh from the workbench the silver is dead to vis, and has to be woken in an infusion before a wand will take it.",
+                 "은은 지나가는 비스를 조금도 잃지 않고, 공기·흙·불·물은 스무 분의 하나를 아껴 주기까지 한다. 질서와 엔트로피는 값을 다 받는다. 작업대에서 막 나온 은은 비스에 무디어서, 완드에 끼우려면 먼저 주입으로 깨워야 한다."},
                 {"cap_copper", "Copper Caps", "구리 캡",
                  "Copper wastes vis as freely as iron does, a tenth of every working, except where the working is order or entropy. Those two it carries as cleanly as gold.",
                  "구리는 철만큼 비스를 흘려 일할 때마다 열에 하나를 잃는다. 다만 질서와 엔트로피만은 금처럼 깔끔하게 옮긴다."},
@@ -1070,6 +1074,15 @@ public abstract class ModLanguageProvider extends LanguageProvider {
                 {"pure_copper", "Copper Purification", "구리 정제",
                  "Copper ore can be purified into native clusters the same way iron can.",
                  "구리 광석도 철과 같은 방법으로 정제해 자연 덩어리로 만들 수 있다."},
+                {"pure_tin", "Tin Purification", "주석 정제",
+                 "Tin ore gives up its native clusters to the crucible as readily as iron does.",
+                 "주석 광석도 철처럼 도가니에서 자연 덩어리를 순순히 내놓는다."},
+                {"pure_silver", "Silver Purification", "은 정제",
+                 "Silver ore, too, can be refined in the crucible into native clusters.",
+                 "은 광석 또한 도가니에서 걸러 자연 덩어리로 만들 수 있다."},
+                {"pure_lead", "Lead Purification", "납 정제",
+                 "Even dull lead ore yields native clusters when the crucible works it like iron.",
+                 "칙칙한 납 광석조차 도가니가 철처럼 다루면 자연 덩어리를 내준다."},
                 {"pure_gold", "Gold Purification", "금 정제",
                  "Gold ore can be purified into native clusters the same way iron can.",
                  "금 광석도 철과 같은 방법으로 정제해 자연 덩어리로 만들 수 있다."},
@@ -1196,6 +1209,15 @@ public abstract class ModLanguageProvider extends LanguageProvider {
                 {"trans_copper", "Copper Transmutation", "구리 변환",
                  "Copper nuggets multiply too, steeped in metal with a touch of exchange.",
                  "구리 조각도 금속에 교환을 조금 섞어 담그면 불어난다."},
+                {"trans_tin", "Tin Transmutation", "주석 변환",
+                 "A tin nugget dropped into metal with a little crystal comes out as three.",
+                 "주석 조각을 금속과 결정 조금에 떨어뜨리면 셋이 되어 나온다."},
+                {"trans_silver", "Silver Transmutation", "은 변환",
+                 "Silver nuggets breed in metal and a little greed, as gold ones do.",
+                 "은 조각은 금 조각처럼 금속과 탐욕 조금 속에서 불어난다."},
+                {"trans_lead", "Lead Transmutation", "납 변환",
+                 "Lead nuggets multiply in metal with a little order to keep them in line.",
+                 "납 조각은 금속에 질서를 조금 더해 붙잡아 두면 불어난다."},
                 {"trans_gold", "Gold Transmutation", "금 변환",
                  "Gold nuggets can be multiplied as iron ones are, steeped in metal and a little greed.",
                  "금 조각도 철 조각처럼 금속과 탐욕을 조금 넣어 불릴 수 있다."},
@@ -1539,6 +1561,7 @@ public abstract class ModLanguageProvider extends LanguageProvider {
                 {"boots_traveller", "Fleet of foot", "가벼운 발걸음"},
                 {"bottle_taint", "Corruption, stoppered", "마개 막은 부패"},
                 {"cap_copper", "Better than iron, sometimes", "가끔은 철보다 낫다"},
+                {"cap_silver", "Kind to the elements", "원소에 너그럽다"},
                 {"cap_gold", "Caps of gold", "금 캡"},
                 {"cap_thaumium", "Caps of magic metal", "마법 금속 캡"},
                 {"cap_void", "Power from beyond", "저 너머의 힘"},
@@ -1617,6 +1640,9 @@ public abstract class ModLanguageProvider extends LanguageProvider {
                 {"primal_arrow", "Arrows of the elements", "원소의 화살"},
                 {"primal_crusher", "Nothing stands before it", "앞을 막을 것이 없다"},
                 {"pure_copper", "Copper made pure", "순수해진 구리"},
+                {"pure_tin", "Tin made pure", "순수해진 주석"},
+                {"pure_silver", "Silver made pure", "순수해진 은"},
+                {"pure_lead", "Lead made pure", "순수해진 납"},
                 {"pure_gold", "Gold made pure", "순수해진 금"},
                 {"pure_iron", "Ore made purer", "더 순수해진 광석"},
                 {"res_table", "Where notes are worked out", "노트를 풀어내는 곳"},
@@ -1659,6 +1685,9 @@ public abstract class ModLanguageProvider extends LanguageProvider {
                 {"thaumometer", "Measuring magic", "마법을 재는 일"},
                 {"thaumonomicon", "A record of all you know", "아는 모든 것의 기록"},
                 {"trans_copper", "More copper", "더 많은 구리"},
+                {"trans_tin", "More tin", "더 많은 주석"},
+                {"trans_silver", "More silver", "더 많은 은"},
+                {"trans_lead", "More lead", "더 많은 납"},
                 {"trans_gold", "More gold", "더 많은 금"},
                 {"trans_iron", "One metal into another", "금속을 다른 금속으로"},
                 {"tube_filter", "Sending it the right way", "제 길로 보내기"},
@@ -1801,6 +1830,13 @@ public abstract class ModLanguageProvider extends LanguageProvider {
         addItem(ModItems.GOLD_CLUSTER, pick("Native Gold Cluster", "천연 금 군집"));
         addItem(ModItems.COPPER_CLUSTER, pick("Native Copper Cluster", "천연 구리 군집"));
         addItem(ModItems.CINNABAR_CLUSTER, pick("Native Cinnabar Cluster", "천연 진사 군집"));
+        for (String[] metal : new String[][] {{"tin", "Tin", "주석"}, {"silver", "Silver", "은"},
+                {"lead", "Lead", "납"}}) {
+            me.moonscenty.alchemia.item.ForeignMetal kind = me.moonscenty.alchemia.item.ForeignMetal.valueOf(metal[0].toUpperCase(java.util.Locale.ROOT));
+            addItem(ModItems.FOREIGN_NUGGETS.get(kind), pick(metal[1] + " Nugget", metal[2] + " 조각"));
+            addItem(ModItems.FOREIGN_CLUSTERS.get(kind),
+                    pick("Native " + metal[1] + " Cluster", "천연 " + metal[2] + " 군집"));
+        }
     }
 
     public static class English extends ModLanguageProvider {
