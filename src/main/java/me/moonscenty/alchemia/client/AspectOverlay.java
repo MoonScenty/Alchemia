@@ -28,7 +28,9 @@ public class AspectOverlay {
     private static final ResourceLocation UNKNOWN = Alchemia.id("textures/aspect/unknown.png");
     private static final int ICON = 16;
     private static final int SPACING = 18;
-    private static final int RISE = 26;
+    private static final int RIGHT = 9;
+    private static final int RISE = 34;
+    private static final float BACK_SCALE = 1.25F;
 
     @SubscribeEvent
     public static void onScreenRender(ScreenEvent.Render.Post event) {
@@ -45,7 +47,7 @@ public class AspectOverlay {
         PlayerKnowledge knowledge = PlayerKnowledge.of(screen.getMinecraft().player);
         // original: only what has been scanned shows its aspects
         if (!aspects.isEmpty() && knowledge.hasScanned(me.moonscenty.alchemia.research.Scanning.itemKey(slot.getItem()))) {
-            draw(event.getGuiGraphics(), screen, slot, aspects, knowledge);
+            draw(event.getGuiGraphics(), screen, event.getMouseX(), event.getMouseY(), aspects, knowledge);
         }
     }
 
@@ -53,12 +55,12 @@ public class AspectOverlay {
         return Screen.hasShiftDown() != AlchemiaConfig.ALWAYS_SHOW_ASPECTS.get();
     }
 
-    private static void draw(GuiGraphics graphics, AbstractContainerScreen<?> screen, Slot slot, AspectList aspects,
-            PlayerKnowledge knowledge) {
+    // original renderAspectsInGui: a row up and to the right of the mouse
+    private static void draw(GuiGraphics graphics, AbstractContainerScreen<?> screen, int mouseX, int mouseY,
+            AspectList aspects, PlayerKnowledge knowledge) {
         List<Holder<Aspect>> order = aspects.sortedByAmount();
-        int width = order.size() * SPACING;
-        int left = Math.clamp(screen.getGuiLeft() + slot.x + 8 - width / 2, 2, screen.width - width - 2);
-        int top = screen.getGuiTop() + slot.y - RISE;
+        int left = mouseX + RIGHT;
+        int top = mouseY - RISE;
 
         graphics.pose().pushPose();
         graphics.pose().translate(0, 0, 400);
@@ -81,11 +83,7 @@ public class AspectOverlay {
 
     // blend re-enabled per call: drawing text turns it back off
     private static void drawIcon(GuiGraphics graphics, Aspect aspect, int x, int y) {
-        RenderSystem.enableBlend();
-        RenderSystem.defaultBlendFunc();
-        graphics.setColor(0.1F, 0.1F, 0.1F, 0.65F);
-        graphics.blit(BACKGROUND, x - 1, y - 1, 0, 0, ICON + 2, ICON + 2, ICON + 2, ICON + 2);
-
+        back(graphics, x, y);
         int color = aspect.color();
         graphics.setColor(((color >> 16) & 0xFF) / 255F, ((color >> 8) & 0xFF) / 255F, (color & 0xFF) / 255F, 1F);
         graphics.blit(aspect.icon(), x, y, 0, 0, ICON, ICON, ICON, ICON);
@@ -93,21 +91,35 @@ public class AspectOverlay {
     }
 
     private static void drawUnknown(GuiGraphics graphics, int x, int y) {
+        back(graphics, x, y);
+        graphics.blit(UNKNOWN, x, y, 0, 0, ICON, ICON, ICON, ICON);
+    }
+
+    private static void back(GuiGraphics graphics, int x, int y) {
         RenderSystem.enableBlend();
         RenderSystem.defaultBlendFunc();
-        graphics.setColor(0.1F, 0.1F, 0.1F, 0.65F);
-        graphics.blit(BACKGROUND, x - 1, y - 1, 0, 0, ICON + 2, ICON + 2, ICON + 2, ICON + 2);
-        graphics.setColor(0.55F, 0.55F, 0.6F, 1F);
-        graphics.blit(UNKNOWN, x, y, 0, 0, ICON, ICON, ICON, ICON);
-        graphics.setColor(1F, 1F, 1F, 1F);
+        graphics.pose().pushPose();
+        graphics.pose().translate(x - 2, y - 2, 0);
+        graphics.pose().scale(BACK_SCALE, BACK_SCALE, 1F);
+        graphics.blit(BACKGROUND, 0, 0, 0, 0, ICON, ICON, ICON, ICON);
+        graphics.pose().popPose();
     }
 
     private static void drawAmount(GuiGraphics graphics, Font font, int amount, int x, int y) {
-        String text = String.valueOf(amount);
+        drawAmount(graphics, font, String.valueOf(amount), x, y);
+    }
+
+    // original UtilsFX.drawTag's count: half size in the corner, rimmed in black
+    static void drawAmount(GuiGraphics graphics, Font font, String text, int x, int y) {
         graphics.pose().pushPose();
         graphics.pose().translate(x + ICON - font.width(text) * 0.5F, y + ICON - font.lineHeight * 0.5F, 0);
         graphics.pose().scale(0.5F, 0.5F, 1F);
-        graphics.drawString(font, text, 0, 0, 0xFFFFFF, true);
+        // original: a black rim on four sides, not a shadow
+        graphics.drawString(font, text, -1, 0, 0, false);
+        graphics.drawString(font, text, 1, 0, 0, false);
+        graphics.drawString(font, text, 0, -1, 0, false);
+        graphics.drawString(font, text, 0, 1, 0, false);
+        graphics.drawString(font, text, 0, 0, 0xFFFFFF, false);
         graphics.pose().popPose();
     }
 }

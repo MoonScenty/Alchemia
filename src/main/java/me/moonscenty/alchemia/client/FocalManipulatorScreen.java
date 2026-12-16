@@ -326,12 +326,14 @@ public class FocalManipulatorScreen extends AbstractContainerScreen<FocalManipul
         }
     }
 
+    // original drawHoveringTextFixed: pinned right of the bench, wrapped to the room left on screen
     private void explain(GuiGraphics graphics, FocusUpgrade upgrade, int mouseX, int mouseY) {
-        graphics.renderComponentTooltip(font, List.of(
-                Component.translatable(upgrade.translationKey())
-                        .withStyle(ChatFormatting.DARK_PURPLE, ChatFormatting.UNDERLINE),
-                Component.translatable(upgrade.translationKey() + ".note").withStyle(ChatFormatting.GRAY)),
-                mouseX, mouseY);
+        int room = Math.max(1, width - (leftPos + imageWidth - 16));
+        List<net.minecraft.util.FormattedCharSequence> lines = new java.util.ArrayList<>();
+        lines.addAll(font.split(Component.translatable(upgrade.translationKey())
+                .withStyle(ChatFormatting.DARK_PURPLE, ChatFormatting.UNDERLINE), room));
+        lines.addAll(font.split(Component.translatable(upgrade.translationKey() + ".note"), room));
+        graphics.renderTooltip(font, lines, leftPos + imageWidth - 36, topPos + 24);
     }
 
     @Override

@@ -20,9 +20,8 @@ public class TravelStoneBlock extends Block {
     public void stepOn(Level level, BlockPos pos, BlockState state, Entity entity) {
         if (entity instanceof LivingEntity living) {
             if (level.isClientSide) {
-                if (level.random.nextBoolean()) {
-                    me.moonscenty.alchemia.client.MagicalForestEffects.travelMote(level, pos.above(), level.random);
-                }
+                // original: a green block sparkle with every step
+                me.moonscenty.alchemia.client.BlockSparkles.at(level, pos, GREEN, SPARKLES);
             } else {
                 hasten(living);
             }
@@ -30,9 +29,12 @@ public class TravelStoneBlock extends Block {
         super.stepOn(level, pos, state, entity);
     }
 
+    private static final int GREEN = 0x008000;
+    private static final int SPARKLES = 5;
+
     public static void hasten(LivingEntity living) {
-        living.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SPEED, LASTS, 1, true, false));
-        living.addEffect(new MobEffectInstance(MobEffects.JUMP, LASTS, 0, true, false));
+        living.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SPEED, LASTS, 1));
+        living.addEffect(new MobEffectInstance(MobEffects.JUMP, LASTS, 0));
     }
 
 

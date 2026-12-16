@@ -1,6 +1,5 @@
 package me.moonscenty.alchemia.client;
 
-import java.util.ArrayList;
 import java.util.List;
 
 import com.mojang.blaze3d.systems.RenderSystem;
@@ -8,11 +7,9 @@ import com.mojang.blaze3d.systems.RenderSystem;
 import me.moonscenty.alchemia.Alchemia;
 import me.moonscenty.alchemia.aspect.Aspect;
 import me.moonscenty.alchemia.aspect.AspectList;
-import me.moonscenty.alchemia.crafting.ArcaneRecipe;
 import me.moonscenty.alchemia.item.VisHolder;
 import me.moonscenty.alchemia.menu.ArcaneWorkbenchMenu;
 import me.moonscenty.alchemia.registry.ModAspects;
-import net.minecraft.ChatFormatting;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
 import net.minecraft.core.Holder;
@@ -86,9 +83,7 @@ public class ArcaneWorkbenchScreen extends AbstractContainerScreen<ArcaneWorkben
             drawAspect(graphics, aspect, x, y, alpha);
             graphics.pose().pushPose();
             graphics.pose().translate(0, 0, 200);
-            String count = new java.text.DecimalFormat("#.##").format(price);
-            graphics.drawString(font, count, x + ICON - font.width(count) + 1, y + ICON - 7,
-                    paid ? 0xFFFFFFFF : 0xFFFF7070, true);
+            AspectOverlay.drawAmount(graphics, font, new java.text.DecimalFormat("#.##").format(price), x, y);
             graphics.pose().popPose();
         }
 
@@ -122,50 +117,6 @@ public class ArcaneWorkbenchScreen extends AbstractContainerScreen<ArcaneWorkben
                 (colour & 0xFF) / 255F, alpha);
         graphics.blit(aspect.value().icon(), x, y, 0, 0, ICON, ICON, ICON, ICON);
         graphics.setColor(1F, 1F, 1F, 1F);
-    }
-
-    @Override
-    protected void renderTooltip(GuiGraphics graphics, int mouseX, int mouseY) {
-        AspectList cost = menu.cost();
-        ItemStack wand = menu.wand();
-        VisHolder holder = VisHolder.of(wand);
-        List<Holder<Aspect>> primals = primals();
-
-        for (int place = 0; place < CIRCLES.length; place++) {
-            Holder<Aspect> aspect = primals.get(place);
-            int want = cost.get(aspect);
-            int x = leftPos + CIRCLES[place][0] - ICON / 2;
-            int y = topPos + CIRCLES[place][1] - ICON / 2;
-            if (want <= 0 || !over(mouseX, mouseY, x, y)) {
-                continue;
-            }
-            List<Component> lines = new ArrayList<>();
-            lines.add(aspect.value().displayName());
-            int have = holder == null ? 0 : holder.held(wand, aspect);
-            lines.add(Component.translatable("gui.alchemia.vis_cost", have, want)
-                    .withStyle(have >= want ? ChatFormatting.GRAY : ChatFormatting.RED));
-            graphics.renderComponentTooltip(font, lines, mouseX, mouseY);
-            return;
-        }
-
-        if (over(mouseX, mouseY, leftPos + ArcaneWorkbenchMenu.RESULT_X, topPos + ArcaneWorkbenchMenu.RESULT_Y)
-                && menu.getSlot(ArcaneWorkbenchMenu.SLOT_RESULT).getItem().isEmpty()) {
-            menu.matching().ifPresent(found -> {
-                ArcaneRecipe recipe = found.value();
-                if (!menu.known(found)) {
-                    graphics.renderTooltip(font,
-                            Component.translatable("gui.alchemia.not_researched").withStyle(ChatFormatting.RED),
-                            mouseX, mouseY);
-                } else if (!menu.affordable()) {
-                    graphics.renderTooltip(font,
-                            Component.translatable(wand.isEmpty() ? "gui.alchemia.no_wand" : "gui.alchemia.not_enough_vis")
-                                    .withStyle(ChatFormatting.RED),
-                            mouseX, mouseY);
-                }
-            });
-            return;
-        }
-        super.renderTooltip(graphics, mouseX, mouseY);
     }
 
     private static boolean over(double mouseX, double mouseY, int x, int y) {

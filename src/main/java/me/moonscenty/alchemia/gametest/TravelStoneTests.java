@@ -29,7 +29,7 @@ public class TravelStoneTests {
         helper.assertTrue(speed != null && speed.getAmplifier() == 1, "speed II");
         helper.assertTrue(jump != null && jump.getAmplifier() == 0, "jump boost I");
         helper.assertValueEqual(speed.getDuration(), TravelStoneBlock.LASTS, "for two seconds");
-        helper.assertFalse(speed.isVisible(), "without particles");
+        helper.assertTrue(speed.isVisible() && !speed.isAmbient(), "with its particles, as the original");
         pig.discard();
         helper.succeed();
     }

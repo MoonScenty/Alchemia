@@ -213,6 +213,12 @@ public class ArcaneBoreBlockEntity extends SyncedBlockEntity implements Containe
                     SoundSource.BLOCKS, 0.25F, 0.9F + level.random.nextFloat() * 0.2F, false);
             bore.nextRumble = level.getGameTime() + RUMBLES_EVERY + level.random.nextInt(3);
         }
+        // original: a bit flies back from where the beam bites, every tick it works
+        BlockPos at = bore.dig;
+        if (bore.working() && at != null && !level.getBlockState(at).isAir()) {
+            me.moonscenty.alchemia.client.BoreEffects.bit(level, at, pos.relative(bore.facing()),
+                    level.getBlockState(at));
+        }
     }
 
     private void dig(ServerLevel level, @Nullable ArcaneBoreBaseBlockEntity base) {
@@ -246,7 +252,7 @@ public class ArcaneBoreBlockEntity extends SyncedBlockEntity implements Containe
         List<ItemStack> drops = new ArrayList<>(Block.getDrops(state, level, at, level.getBlockEntity(at), digger,
                 tool));
         state.spawnAfterBreak(level, at, tool, false);
-        level.levelEvent(2001, at, Block.getId(state));
+        me.moonscenty.alchemia.network.BoreDug.send(level, worldPosition.relative(facing()), at, Block.getId(state));
         level.removeBlock(at, false);
         for (ItemEntity loose : level.getEntitiesOfClass(ItemEntity.class, new AABB(at).inflate(1.0))) {
             drops.add(loose.getItem().copy());

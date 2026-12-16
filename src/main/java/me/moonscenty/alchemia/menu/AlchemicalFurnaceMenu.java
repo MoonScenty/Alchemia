@@ -1,6 +1,5 @@
 package me.moonscenty.alchemia.menu;
 
-import me.moonscenty.alchemia.aspect.AspectList;
 import me.moonscenty.alchemia.block.entity.AlchemicalFurnaceBlockEntity;
 import me.moonscenty.alchemia.registry.ModMenus;
 import net.minecraft.core.BlockPos;
@@ -83,16 +82,6 @@ public class AlchemicalFurnaceMenu extends AlchemiaMenu {
     public float filled() {
         return Math.min(1.0F, readings.get(AlchemicalFurnaceBlockEntity.READING_HELD)
                 / (float) AlchemicalFurnaceBlockEntity.CAPACITY);
-    }
-
-    public int held() {
-        return readings.get(AlchemicalFurnaceBlockEntity.READING_HELD);
-    }
-
-    public AspectList dissolved(net.minecraft.world.level.Level level) {
-        return level != null && level.getBlockEntity(at) instanceof AlchemicalFurnaceBlockEntity found
-                ? found.held()
-                : AspectList.EMPTY;
     }
 
     @Override

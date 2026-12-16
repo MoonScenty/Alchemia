@@ -437,6 +437,7 @@ public class AlchemiaClientSetup {
         for (var skin : event.getSkins()) {
             if (event.getSkin(skin) instanceof net.minecraft.client.renderer.entity.player.PlayerRenderer player) {
                 player.addLayer(new HarnessLayer(player));
+                RobedCapeLayer.fit(player);
             }
         }
     }

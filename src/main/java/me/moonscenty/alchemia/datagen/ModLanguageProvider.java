@@ -573,8 +573,6 @@ public abstract class ModLanguageProvider extends LanguageProvider {
         addItem(ModItems.JAR_LABEL, pick("Jar Label", "단지 라벨"));
         add("item.alchemia.jar_label.written", pick("Label: %s", "%s 라벨"));
         add("item.alchemia.jar_label.blank", pick("Nothing written on it yet", "아직 아무것도 적혀 있지 않다"));
-                add("gui.alchemia.essentia_held", pick("Essentia  %s / %s", "에센시아  %s / %s"));
-        add("gui.alchemia.essentia_empty", pick("Nothing in it yet", "아직 아무것도 없다"));
         add("block.alchemia.alembic.msg.1", pick("Nothing sloshes inside.", "안에서 아무것도 찰랑이지 않는다."));
         add("block.alchemia.alembic.msg.2", pick("Something sloshes about at the bottom.", "바닥에서 무언가 조금 찰랑인다."));
         add("block.alchemia.alembic.msg.3", pick("It sounds about half full.", "반쯤 찬 소리가 난다."));
@@ -615,10 +613,7 @@ public abstract class ModLanguageProvider extends LanguageProvider {
         addWandCap("gold", "Gold", "금");
         addWandCap("thaumium", "Thaumium", "타우미움");
         addWandCap("void", "Void", "공허");
-        add("gui.alchemia.vis_cost", pick("%s of %s", "%s / %s"));
-        add("gui.alchemia.no_wand", pick("A wand must be laid on the bench", "작업대에 완드를 올려야 한다"));
         add("gui.alchemia.not_enough_vis", pick("The wand does not hold enough", "완드에 든 것이 모자라다"));
-        add("gui.alchemia.not_researched", pick("You do not know how this is made", "만드는 법을 아직 모른다"));
         add("gui.alchemia.research_missing", pick("You have not learned how to work this yet.",
                 "아직 이것을 다루는 법을 배우지 못했다."));
         addItem(ModItems.SCRIBING_TOOLS, pick("Scribing Tools", "필기구"));

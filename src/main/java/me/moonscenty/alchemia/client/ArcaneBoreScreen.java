@@ -27,6 +27,12 @@ public class ArcaneBoreScreen extends AbstractContainerScreen<ArcaneBoreMenu> {
         RenderSystem.enableBlend();
         RenderSystem.defaultBlendFunc();
         graphics.blit(PANEL, leftPos, topPos, 0, 0, imageWidth, imageHeight, SHEET, SHEET);
+        // original: the broken mark is part of the background, so the pick is drawn over it
+        ArcaneBoreBlockEntity bore = menu.bore();
+        ItemStack pick = bore == null ? ItemStack.EMPTY : bore.getItem(ArcaneBoreBlockEntity.SLOT_PICK);
+        if (!pick.isEmpty() && pick.getDamageValue() + 1 >= pick.getMaxDamage()) {
+            graphics.blit(PANEL, leftPos + 74, topPos + 18, 184, 0, 16, 16, SHEET, SHEET);
+        }
     }
 
     @Override
@@ -34,13 +40,6 @@ public class ArcaneBoreScreen extends AbstractContainerScreen<ArcaneBoreMenu> {
         ArcaneBoreBlockEntity bore = menu.bore();
         if (bore == null) {
             return;
-        }
-        ItemStack pick = bore.getItem(ArcaneBoreBlockEntity.SLOT_PICK);
-        if (!pick.isEmpty() && pick.getDamageValue() + 1 >= pick.getMaxDamage()) {
-            graphics.pose().pushPose();
-            graphics.pose().translate(0, 0, 300);
-            graphics.blit(PANEL, 74, 18, 184, 0, 16, 16, SHEET, SHEET);
-            graphics.pose().popPose();
         }
         graphics.pose().pushPose();
         graphics.pose().translate(112, 8, 300);

@@ -100,9 +100,12 @@ public class ThaumatoriumScreen extends AbstractContainerScreen<ThaumatoriumMenu
         }
 
         ItemStack output = shown.value().result();
-        boolean full = it != null && chosen.size() >= it.remembers() && !isChosen;
-        if (full) {
-            graphics.setColor(1.0F, 0.5F, 0.5F, 0.5F);
+        // original drawOutput: what can still be picked, or is picked, glimmers grey
+        boolean dull = it != null && (chosen.size() < it.remembers() || isChosen);
+        if (dull) {
+            float ticks = minecraft.player == null ? 0.0F : minecraft.player.tickCount;
+            RenderSystem.enableBlend();
+            graphics.setColor(0.5F, 0.5F, 0.5F, 0.3F + Mth.sin(ticks / 4.0F) * 0.3F + 0.3F);
         }
         graphics.renderItem(output, leftPos + 112, topPos + 16);
         graphics.renderItemDecorations(font, output, leftPos + 112, topPos + 16);

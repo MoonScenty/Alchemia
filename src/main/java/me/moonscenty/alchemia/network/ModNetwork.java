@@ -64,6 +64,8 @@ public class ModNetwork {
         registrar.playToClient(BlockSparkle.TYPE, BlockSparkle.STREAM_CODEC, (payload, context) -> context.enqueueWork(
                 () -> me.moonscenty.alchemia.client.BlockSparkles.at(context.player().level(), payload.at(),
                         payload.colour(), payload.count())));
+        registrar.playToClient(BoreDug.TYPE, BoreDug.STREAM_CODEC, (payload, context) -> context.enqueueWork(
+                () -> me.moonscenty.alchemia.client.BoreEffects.dug(payload.front(), payload.at(), payload.state())));
         registrar.playToClient(BlockBubble.TYPE, BlockBubble.STREAM_CODEC, (payload, context) -> context.enqueueWork(
                 () -> me.moonscenty.alchemia.client.BlockBubbles.around(payload.at(), payload.colour())));
         registrar.playToClient(NodeZap.TYPE, NodeZap.STREAM_CODEC, (payload, context) -> context.enqueueWork(

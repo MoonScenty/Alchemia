@@ -1,19 +1,11 @@
 package me.moonscenty.alchemia.client;
 
-import java.util.ArrayList;
-import java.util.List;
-
 import com.mojang.blaze3d.systems.RenderSystem;
 
 import me.moonscenty.alchemia.Alchemia;
-import me.moonscenty.alchemia.aspect.Aspect;
-import me.moonscenty.alchemia.aspect.AspectList;
-import me.moonscenty.alchemia.block.entity.AlchemicalFurnaceBlockEntity;
 import me.moonscenty.alchemia.menu.AlchemicalFurnaceMenu;
-import net.minecraft.ChatFormatting;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
-import net.minecraft.core.Holder;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.player.Inventory;
@@ -83,32 +75,5 @@ public class AlchemicalFurnaceScreen extends AbstractContainerScreen<AlchemicalF
     public void render(GuiGraphics graphics, int mouseX, int mouseY, float partialTick) {
         super.render(graphics, mouseX, mouseY, partialTick);
         renderTooltip(graphics, mouseX, mouseY);
-    }
-
-    @Override
-    protected void renderTooltip(GuiGraphics graphics, int mouseX, int mouseY) {
-        if (!over(mouseX, mouseY, GLASS_X, GLASS_Y, GLASS_W, GLASS_H) || minecraft == null) {
-            super.renderTooltip(graphics, mouseX, mouseY);
-            return;
-        }
-
-        AspectList dissolved = menu.dissolved(minecraft.level);
-        List<Component> lines = new ArrayList<>();
-        lines.add(Component.translatable("gui.alchemia.essentia_held",
-                menu.held(), AlchemicalFurnaceBlockEntity.CAPACITY));
-        for (Holder<Aspect> aspect : dissolved.sortedByAmount()) {
-            lines.add(Component.literal(dissolved.get(aspect) + "  ")
-                    .append(aspect.value().displayName())
-                    .withStyle(ChatFormatting.GRAY));
-        }
-        if (dissolved.isEmpty()) {
-            lines.add(Component.translatable("gui.alchemia.essentia_empty").withStyle(ChatFormatting.DARK_GRAY));
-        }
-        graphics.renderComponentTooltip(font, lines, mouseX, mouseY);
-    }
-
-    private boolean over(double mouseX, double mouseY, int x, int y, int wide, int tall) {
-        return mouseX >= leftPos + x && mouseX < leftPos + x + wide
-                && mouseY >= topPos + y && mouseY < topPos + y + tall;
     }
 }

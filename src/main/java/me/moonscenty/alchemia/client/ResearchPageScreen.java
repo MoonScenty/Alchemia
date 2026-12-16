@@ -316,6 +316,10 @@ public class ResearchPageScreen extends Screen {
         plate(graphics, x + 40, y + 14, 40, 6, 32, 32);
         drawStack(graphics, result, x + 48, y + 22);
         drawGrid(graphics, recipe, x + 16, y + 66);
+        // original: a faint wand by the vis it asks for
+        graphics.setColor(1.0F, 1.0F, 1.0F, 0.4F);
+        plate(graphics, x, y + 164, 136, 152, 24, 24);
+        graphics.setColor(1.0F, 1.0F, 1.0F, 1.0F);
         List<Holder<Aspect>> asked = arcane.cost().sortedByAmount();
         for (int index = 0; index < asked.size(); index++) {
             drawAspect(graphics, asked.get(index), arcane.cost().get(asked.get(index)),
@@ -718,23 +722,11 @@ public class ResearchPageScreen extends Screen {
         return super.mouseClicked(mouseX, mouseY, button);
     }
 
-    // original's keys: left, up and page up go back; right, down and page down go on
+    // original keyTyped: the inventory key shuts the book like escape; no page keys
     @Override
     public boolean keyPressed(int key, int scan, int modifiers) {
         if (minecraft.options.keyInventory.matches(key, scan)) {
             onClose();
-            return true;
-        }
-        if ((key == org.lwjgl.glfw.GLFW.GLFW_KEY_LEFT || key == org.lwjgl.glfw.GLFW.GLFW_KEY_UP
-                || key == org.lwjgl.glfw.GLFW.GLFW_KEY_PAGE_UP) && spread > 0) {
-            spread -= 2;
-            turned();
-            return true;
-        }
-        if ((key == org.lwjgl.glfw.GLFW.GLFW_KEY_RIGHT || key == org.lwjgl.glfw.GLFW.GLFW_KEY_DOWN
-                || key == org.lwjgl.glfw.GLFW.GLFW_KEY_PAGE_DOWN) && spread + 2 < pages.size()) {
-            spread += 2;
-            turned();
             return true;
         }
         return super.keyPressed(key, scan, modifiers);

@@ -12,16 +12,8 @@ import net.minecraft.world.level.block.Blocks;
 
 public final class MagicalForestEffects {
     private static final int MOTE_AGE = 400;
-    private static final int TRAVEL_MOTE_AGE = 30;
 
     private MagicalForestEffects() {
-    }
-
-    public static void travelMote(Level level, BlockPos pos, RandomSource random) {
-        if (level instanceof ClientLevel client) {
-            Minecraft.getInstance().particleEngine.add(new MoteParticle(client, pos.getX() + random.nextFloat(),
-                    pos.getY(), pos.getZ() + random.nextFloat(), TRAVEL_MOTE_AGE));
-        }
     }
 
     public static void motes(Level level, BlockPos pos, RandomSource random) {
