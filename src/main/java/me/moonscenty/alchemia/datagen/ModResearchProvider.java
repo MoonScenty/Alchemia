@@ -181,7 +181,7 @@ public class ModResearchProvider {
                 ModAspects.ENERGY, 3, ModAspects.VOID, 3).concealed().parents("wand_ped").recipes("vis_amulet").in(c);
         r("node_stabilizer", at, ModBlocks.NODE_STABILIZER.get(), -7, -4, 1, ModAspects.AURA, 4, ModAspects.ORDER, 4,
                 ModAspects.ENERGY, 4).parents("node_preserve").recipes("node_stabilizer").in(c);
-        r("node_stabilizer_adv", at, ModBlocks.ADVANCED_NODE_STABILIZER.get(), -8, -3, 2, ModAspects.AURA, 9,
+        r("node_stabilizer_adv", at, ModBlocks.NODE_STABILIZER.get(), -8, -3, 2, ModAspects.AURA, 9,
                 ModAspects.MAGIC, 6, ModAspects.ORDER, 6, ModAspects.ENERGY, 6).secondary().concealed()
                 .parents("node_stabilizer").recipes("advanced_node_stabilizer").in(c);
         r("vis_power", at, ModBlocks.NODE_TRANSDUCER.get(), -5, -6, 2, ModAspects.AURA, 3, ModAspects.MECHANISM, 3,
@@ -388,7 +388,7 @@ public class ModResearchProvider {
                 ModAspects.HEAL, 5, ModAspects.ELDRITCH, 5).parents("bath_salts").recipes("sanity_soap").in(c);
         r("arcane_spa", at, ModBlocks.SPA.get(), -6, -5, 1, ModAspects.WATER, 3, ModAspects.MECHANISM, 3,
                 ModAspects.ORDER, 3).secondary().parents("bath_salts").recipes("spa").in(c);
-        r("distil_essentia", at, ModBlocks.ALCHEMICAL_FURNACE.get(), 5, -1, 1, ModAspects.MAGIC, 3, ModAspects.WATER, 3,
+        r("distil_essentia", at, ModBlocks.ALEMBIC.get(), 5, -1, 1, ModAspects.MAGIC, 3, ModAspects.WATER, 3,
                 ModAspects.SLIME, 3).parents("nitor", "alumentum").siblings("jar_label")
                 .recipes("alchemical_furnace", "filter", "alembic", "alchemical_construct").in(c);
         r("jar_label", at, ModBlocks.JAR.get(), 4, -3, 0).round().parents("distil_essentia").recipes("jar")
@@ -838,8 +838,8 @@ public class ModResearchProvider {
                         ModBlocks.ALCHEMICAL_FURNACE.get(), ModBlocks.ADVANCED_ALCHEMICAL_CONSTRUCT.get(),
                         ModBlocks.ADVANCED_ALCHEMICAL_CONSTRUCT.get(), ModBlocks.ADVANCED_ALCHEMICAL_CONSTRUCT.get(),
                         ModBlocks.ADVANCED_ALCHEMICAL_CONSTRUCT.get())),
-                "thaumatorium", List.of(construct(AspectList.of(ModAspects.FIRE, 50).add(ModAspects.ORDER, 100)
-                        .add(ModAspects.WATER, 100), 1, 3, 1, ModBlocks.ALCHEMICAL_CONSTRUCT.get(),
+                "thaumatorium", List.of(construct(AspectList.of(ModAspects.FIRE, 15).add(ModAspects.ORDER, 30)
+                        .add(ModAspects.WATER, 30), 1, 3, 1, ModBlocks.ALCHEMICAL_CONSTRUCT.get(),
                         ModBlocks.ALCHEMICAL_CONSTRUCT.get(), ModBlocks.CRUCIBLE.get())));
     }
 

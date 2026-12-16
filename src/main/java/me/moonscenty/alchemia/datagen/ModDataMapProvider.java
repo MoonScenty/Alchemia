@@ -332,7 +332,7 @@ public class ModDataMapProvider extends DataMapProvider {
         item(ModBlocks.CRUCIBLE, a(METAL, 21).add(CRAFT, 4).add(MAGIC, 4));
         ModBlocks.TALLOW_CANDLES.values().forEach(candle -> item(candle, a(LIGHT, 2).add(FLESH, 1).add(MAGIC, 1)));
         like(ModItems.THAUMONOMICON, Items.BOOKSHELF, a(MAGIC, 2), AspectList.EMPTY);
-        item(ModBlocks.ALCHEMICAL_FURNACE, a(MAGIC, 8).add(WATER, 8).add(CRAFT, 8));
+        // original's fixed value is the advanced furnace's, which has no item; the plain furnace is worked out from its recipe
         item(ModItems.PHIAL, a(VOID, 1));
         item(ModItems.WISPY_ESSENCE, a(AURA, 2));
         complex(ModItems.PRIMAL_ARROWS.get(CrystalType.AIR), a(WEAPON, 1));

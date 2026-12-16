@@ -110,4 +110,23 @@ public class RechargePedestalBlock extends BaseEntityBlock {
         return level.isClientSide ? null : createTickerHelper(type, ModBlockEntities.RECHARGE_PEDESTAL.get(),
                 RechargePedestalBlockEntity::tick);
     }
+
+    // original getComparatorInputOverride: a wand's whole store against six times its capacity
+    @Override
+    protected boolean hasAnalogOutputSignal(BlockState state) {
+        return true;
+    }
+
+    @Override
+    protected int getAnalogOutputSignal(BlockState state, Level level, BlockPos pos) {
+        if (!(level.getBlockEntity(pos) instanceof RechargePedestalBlockEntity pedestal)
+                || !(pedestal.getItem(0).getItem() instanceof me.moonscenty.alchemia.item.WandItem)) {
+            return 0;
+        }
+        ItemStack wand = pedestal.getItem(0);
+        float full = me.moonscenty.alchemia.item.WandItem.fine(wand).total()
+                / ((float) me.moonscenty.alchemia.item.WandItem.capacity(wand)
+                        * me.moonscenty.alchemia.item.WandItem.FINE * 6.0F);
+        return net.minecraft.util.Mth.floor(full * 14.0F) + 1;
+    }
 }

@@ -138,7 +138,8 @@ public class PrimalOrb extends Bolt {
     protected void land(ServerLevel level, HitResult where) {
         level.broadcastEntityEvent(this, BURSTS);
         boolean portal = where.getType() == HitResult.Type.BLOCK && inPortal();
-        level.explode(getOwner(), getX(), getY(), getZ(), portal ? PORTAL_BLAST : BLAST,
+        // original: a blast with no source, so the caster is caught too
+        level.explode(null, getX(), getY(), getZ(), portal ? PORTAL_BLAST : BLAST,
                 Level.ExplosionInteraction.TNT);
         if (!seeker && random.nextInt(100) <= (portal ? GOES_WRONG_IN_PORTAL : GOES_WRONG)) {
             if (random.nextBoolean()) {

@@ -121,11 +121,15 @@ public class ModBlockTagsProvider extends BlockTagsProvider {
         tag(ModTags.Blocks.ELDRITCH_STONEWORK).add(ModBlocks.ELDRITCH_ALTAR.get(), ModBlocks.ELDRITCH_CAP.get(),
                 ModBlocks.ELDRITCH_OBELISK.get(), ModBlocks.ELDRITCH_OBELISK_BODY.get(), ModBlocks.ELDRITCH_PORTAL.get());
         tag(BlockTags.MINEABLE_WITH_AXE).add(ModBlocks.BANNER.get());
+        tag(ModTags.Blocks.ELDRITCH).add(ModBlocks.ELDRITCH_ALTAR.get(), ModBlocks.ELDRITCH_OBELISK.get(),
+                ModBlocks.ELDRITCH_OBELISK_BODY.get(), ModBlocks.ELDRITCH_CAP.get(),
+                ModBlocks.GLOWING_CRUSTED_STONE.get(), ModBlocks.GLYPHED_STONE.get(), ModBlocks.ANCIENT_DOORWAY.get(),
+                ModBlocks.ELDRITCH_LOCK.get(), ModBlocks.CRAB_SPAWNER.get(), ModBlocks.RUNED_STONE.get());
         tag(ModTags.Blocks.PORTABLE_HOLE_BLACKLIST).addTags(BlockTags.BEDS, BlockTags.DOORS,
                 ModTags.Blocks.ELDRITCH_STONEWORK).add(Blocks.PISTON, Blocks.STICKY_PISTON, Blocks.PISTON_HEAD,
                 Blocks.MOVING_PISTON, ModBlocks.GLOWING_CRUSTED_STONE.get(), ModBlocks.GLYPHED_STONE.get(),
                 ModBlocks.ANCIENT_DOORWAY.get(), ModBlocks.ELDRITCH_LOCK.get(), ModBlocks.RUNED_STONE.get(),
-                ModBlocks.FLUX_GOO.get(), ModBlocks.FLUX_GAS.get(), ModBlocks.INFERNAL_FURNACE.get());
+                ModBlocks.CRAB_SPAWNER.get(), ModBlocks.FLUX_GOO.get(), ModBlocks.FLUX_GAS.get(), ModBlocks.INFERNAL_FURNACE.get());
 
         tag(BlockTags.MINEABLE_WITH_PICKAXE).add(ModBlocks.ARCANE_STONE.get(), ModBlocks.RUNED_STONE.get(),
                 ModBlocks.ANCIENT_STONE_NO_SPAWN.get());

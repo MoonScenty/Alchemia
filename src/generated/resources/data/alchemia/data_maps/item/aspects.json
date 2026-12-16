@@ -150,11 +150,6 @@
       "alchemia:praecantatio": 1,
       "alchemia:vitreus": 1
     },
-    "alchemia:alchemical_furnace": {
-      "alchemia:aqua": 8,
-      "alchemia:fabrico": 8,
-      "alchemia:praecantatio": 8
-    },
     "alchemia:amber": {
       "alchemia:vinculum": 2,
       "alchemia:vitreus": 2

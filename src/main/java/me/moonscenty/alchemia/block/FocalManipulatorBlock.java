@@ -58,6 +58,15 @@ public class FocalManipulatorBlock extends BaseEntityBlock {
         if (!(level.getBlockEntity(pos) instanceof FocalManipulatorBlockEntity bench)) {
             return InteractionResult.PASS;
         }
+        // original: only with focal manipulation known; otherwise a red line in chat
+        if (!me.moonscenty.alchemia.player.PlayerKnowledge.of(player)
+                .hasResearch(me.moonscenty.alchemia.Alchemia.id("focal_manipulation"))) {
+            if (!level.isClientSide) {
+                player.sendSystemMessage(net.minecraft.network.chat.Component.translatable("gui.alchemia.research_missing")
+                        .withStyle(net.minecraft.ChatFormatting.RED));
+            }
+            return InteractionResult.sidedSuccess(level.isClientSide);
+        }
         if (!level.isClientSide) {
             player.openMenu(bench, pos);
         }

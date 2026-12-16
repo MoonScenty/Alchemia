@@ -175,6 +175,23 @@
   - 책을 닫으면 돌아가기 기록이 지워진다.
 - [ ] 페이지 넘김 화살표와 돌아가기 표시가 천천히 커졌다 작아진다.
 
+### 작은 값 맞추기 (2026-12-16)
+
+- [ ] Crusted Opening은 곡괭이로 빨리 캐지고, 빛 4로 어둡게 빛나며, 캐면 경험치가 나온다.
+- [ ] Eldritch Portal은 빛 15로 밝다. 위나 아래 엘드리치 블록을 부수면 사라진다.
+- [ ] Ancient Locking Mechanism 빛이 5로 어두워졌다.
+- [ ] Amber Block·Amber Bricks
+  - 위에 몹이 생긴다.
+  - 레드스톤 신호가 통한다.
+  - 폭발로 부서지면 아무것도 떨어지지 않는다.
+- [ ] Cinderpearl·Vishroom을 가리킬 때 테두리가 Shimmerleaf와 같은 크기다.
+- [ ] Focal Manipulator는 Focal Manipulation 연구 없이 누르면 열리지 않고 빨간 글이 뜬다.
+- [ ] Arcane Pedestal(아이템이 있으면 15)과 Recharge Pedestal(완드의 vis 양)에서 비교기 신호가 나온다.
+- [ ] 완드에 내구도 막대가 없다. Jar를 맨손으로 쳐도, Equal Trade로 블록을 골라도 액션바 글이 뜨지 않는다.
+- [ ] Primal 구슬이 가까이서 터지면 쏜 사람도 다친다.
+- [ ] `/thaumcraft warp <플레이어> add` 때 받는 사람에게 속삭임 소리와 보라색 알림이 간다.
+- [ ] Eldritch Ring은 돌, 모래, 단단한 얼음, 잔디, 자갈, 흙 위에만 생긴다(심층암 위에는 없다).
+
 ### 그 앞의 TC4 옮기기 (2026-12-13~14)
 
 - [ ] 노드

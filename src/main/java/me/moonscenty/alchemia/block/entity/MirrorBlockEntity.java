@@ -36,7 +36,7 @@ public class MirrorBlockEntity extends SyncedBlockEntity implements EssentiaHold
     private static final int RETRIES_FIRST = 40;
     private static final int RETRIES_AT_MOST = 600;
     private static final int RETRIES_LATER_BY = 20;
-    private static final int SETTLES_EVERY = 100;
+    private static final int SETTLES_EVERY = 20;
     private static final int REACHES = 8;
     public static final int SWIRL = 1;
 

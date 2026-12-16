@@ -4,6 +4,9 @@ import com.mojang.serialization.MapCodec;
 
 import me.moonscenty.alchemia.registry.ModBlockEntities;
 import net.minecraft.core.BlockPos;
+import net.minecraft.world.entity.Entity;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.LevelAccessor;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.BaseEntityBlock;
 import net.minecraft.world.level.block.RenderShape;
@@ -38,5 +41,12 @@ public class CrabSpawnerBlock extends BaseEntityBlock {
     public <T extends BlockEntity> BlockEntityTicker<T> getTicker(Level level, BlockState state,
             BlockEntityType<T> type) {
         return createTickerHelper(type, ModBlockEntities.CRAB_SPAWNER.get(), CrabSpawnerBlockEntity::tick);
+    }
+
+    // original getExpDrop: six to ten
+    @Override
+    public int getExpDrop(BlockState state, LevelAccessor level, BlockPos pos, BlockEntity blockEntity,
+            Entity breaker, ItemStack tool) {
+        return 6 + level.getRandom().nextInt(5);
     }
 }

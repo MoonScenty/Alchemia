@@ -19,7 +19,7 @@ import net.minecraft.world.phys.shapes.VoxelShape;
 
 public class VishroomBlock extends BushBlock {
     public static final MapCodec<VishroomBlock> CODEC = simpleCodec(VishroomBlock::new);
-    private static final VoxelShape SHAPE = Block.box(3, 0, 3, 13, 10, 13);
+    private static final VoxelShape SHAPE = Block.box(1.6, 0, 1.6, 14.4, 12.8, 14.4);
     private static final int CONFUSION_TICKS = 200;
 
     public VishroomBlock(Properties properties) {

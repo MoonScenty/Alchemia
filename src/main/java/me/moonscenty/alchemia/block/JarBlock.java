@@ -10,11 +10,9 @@ import me.moonscenty.alchemia.item.PhialItem;
 import me.moonscenty.alchemia.registry.ModDataComponents;
 import me.moonscenty.alchemia.registry.ModItems;
 import me.moonscenty.alchemia.registry.ModSounds;
-import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.Holder;
-import net.minecraft.network.chat.Component;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.InteractionHand;
@@ -122,30 +120,23 @@ public class JarBlock extends BaseEntityBlock {
             return InteractionResult.PASS;
         }
         // empty hand only: answering a held item would block that item's own use
-        if (!player.getMainHandItem().isEmpty()) {
+        // original: only crouching does anything; there is no readout of the contents
+        if (!player.getMainHandItem().isEmpty() || !player.isSecondaryUseActive()) {
             return InteractionResult.PASS;
         }
         if (level.isClientSide) {
             return InteractionResult.SUCCESS;
         }
-        if (player.isSecondaryUseActive()) {
-            if (jar.label().isPresent() && hit.getDirection() == state.getValue(FACING)) {
-                popResourceFromFace(level, pos, hit.getDirection(), new ItemStack(ModItems.JAR_LABEL.get()));
-                jar.label(null);
-                level.playSound(null, pos, ModSounds.PAGE.get(), SoundSource.BLOCKS, 1.0F, 1.0F);
-            } else {
-                level.playSound(null, pos, ModSounds.JAR.get(), SoundSource.BLOCKS, 0.4F, 1.0F);
-                level.playSound(null, pos, SoundEvents.GENERIC_SWIM, SoundSource.BLOCKS, 0.5F,
-                        1.0F + (level.random.nextFloat() - level.random.nextFloat()) * 0.3F);
-                jar.pourOut();
-            }
-            return InteractionResult.CONSUME;
+        if (jar.label().isPresent() && hit.getDirection() == state.getValue(FACING)) {
+            popResourceFromFace(level, pos, hit.getDirection(), new ItemStack(ModItems.JAR_LABEL.get()));
+            jar.label(null);
+            level.playSound(null, pos, ModSounds.PAGE.get(), SoundSource.BLOCKS, 1.0F, 1.0F);
+        } else {
+            level.playSound(null, pos, ModSounds.JAR.get(), SoundSource.BLOCKS, 0.4F, 1.0F);
+            level.playSound(null, pos, SoundEvents.GENERIC_SWIM, SoundSource.BLOCKS, 0.5F,
+                    1.0F + (level.random.nextFloat() - level.random.nextFloat()) * 0.3F);
+            jar.pourOut();
         }
-        player.displayClientMessage(jar.holding()
-                .map(aspect -> Component.translatable("block.alchemia.jar.holding",
-                        aspect.value().displayName(), jar.amount(), JarBlockEntity.CAPACITY))
-                .orElse(Component.translatable("block.alchemia.jar.empty"))
-                .copy().withStyle(ChatFormatting.GRAY), true);
         return InteractionResult.CONSUME;
     }
 

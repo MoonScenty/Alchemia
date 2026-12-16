@@ -10,7 +10,6 @@ import me.moonscenty.alchemia.outer.OuterBlocks;
 import me.moonscenty.alchemia.aura.node.NodeGeneration;
 import me.moonscenty.alchemia.registry.ModBlocks;
 import net.minecraft.core.BlockPos;
-import net.minecraft.tags.BlockTags;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.WorldGenLevel;
 import net.minecraft.world.level.block.Block;
@@ -103,9 +102,10 @@ public class EldritchRingFeature extends Feature<NoneFeatureConfiguration> {
             top = at.below();
             there = level.getBlockState(top);
         }
-        boolean fit = there.is(BlockTags.BASE_STONE_OVERWORLD) || there.is(BlockTags.SAND)
+        // original: stone, sand, packed ice, grass, gravel and dirt, the 1.7.10 blocks with their metadata kinds
+        boolean fit = there.is(Blocks.STONE) || there.is(Blocks.SAND) || there.is(Blocks.RED_SAND)
                 || there.is(Blocks.PACKED_ICE) || there.is(Blocks.GRASS_BLOCK) || there.is(Blocks.GRAVEL)
-                || there.is(BlockTags.DIRT);
+                || there.is(Blocks.DIRT) || there.is(Blocks.COARSE_DIRT) || there.is(Blocks.PODZOL);
         BlockState above = level.getBlockState(top.above());
         return fit && (above.isAir() || above.canBeReplaced() && above.getFluidState().isEmpty());
     }

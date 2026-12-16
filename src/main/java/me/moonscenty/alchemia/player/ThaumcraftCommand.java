@@ -207,6 +207,9 @@ public class ThaumcraftCommand {
             case TEMPORARY -> new WarpData(was.permanent(), was.sticky(), now, was.counter());
         };
         player.setData(ModAttachments.WARP, set);
+        if (adding) {
+            WarpHandler.told(player, kind, amount);
+        }
         done(source, player, adding ? "added " + amount + " warp to your total." : "set your warp to " + amount);
         return now;
     }

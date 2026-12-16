@@ -103,7 +103,7 @@ public final class Excavation {
         return true;
     }
 
-    // drops come from a stand-in pick carrying the focus's fortune or silk touch
+    // drops come from a stand-in carrying the focus's fortune or silk touch; original: no tool, so no tool rule applies
     private static boolean take(ServerLevel level, Player caster, ItemStack wand, BlockPos at, BlockState block) {
         if (!mayBreak(level, caster, at)) {
             return false;
@@ -152,7 +152,7 @@ public final class Excavation {
 
     // diamond so every block counts as properly mined
     private static ItemStack digging(ServerLevel level, ItemStack wand) {
-        ItemStack pick = new ItemStack(net.minecraft.world.item.Items.DIAMOND_PICKAXE);
+        ItemStack pick = new ItemStack(net.minecraft.world.item.Items.STICK);
         var enchantments = level.registryAccess()
                 .lookupOrThrow(net.minecraft.core.registries.Registries.ENCHANTMENT);
         if (me.moonscenty.alchemia.wand.Casting.has(wand, me.moonscenty.alchemia.wand.FocusUpgrade.SILK_TOUCH)) {

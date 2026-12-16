@@ -17,9 +17,9 @@
         "alchemia:crucible"
       ],
       "cost": {
-        "alchemia:aqua": 100,
-        "alchemia:ignis": 50,
-        "alchemia:ordo": 100
+        "alchemia:aqua": 30,
+        "alchemia:ignis": 15,
+        "alchemia:ordo": 30
       },
       "deep": 1,
       "tall": 3,

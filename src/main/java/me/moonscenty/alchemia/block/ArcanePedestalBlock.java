@@ -116,4 +116,16 @@ public class ArcanePedestalBlock extends BaseEntityBlock {
         }
         super.onRemove(state, level, pos, replacement, moving);
     }
+
+    // original getComparatorInputOverride: a one-item inventory, so full or nothing
+    @Override
+    protected boolean hasAnalogOutputSignal(BlockState state) {
+        return true;
+    }
+
+    @Override
+    protected int getAnalogOutputSignal(BlockState state, Level level, BlockPos pos) {
+        return level.getBlockEntity(pos) instanceof me.moonscenty.alchemia.block.entity.ArcanePedestalBlockEntity stand
+                && !stand.held().isEmpty() ? 15 : 0;
+    }
 }

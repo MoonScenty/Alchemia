@@ -468,29 +468,4 @@ public class WandItem extends Item implements VisHolder {
                 .build();
     }
 
-    @Override
-    public boolean isBarVisible(ItemStack stack) {
-        return !fine(stack).isEmpty();
-    }
-
-    @Override
-    public int getBarWidth(ItemStack stack) {
-        int room = capacity(stack) * FINE;
-        int most = 0;
-        for (Holder<Aspect> aspect : ModAspects.primals()) {
-            most = Math.max(most, fine(stack).get(aspect));
-        }
-        return Math.round(13.0F * most / room);
-    }
-
-    @Override
-    public int getBarColor(ItemStack stack) {
-        Holder<Aspect> fullest = ModAspects.primals().get(0);
-        for (Holder<Aspect> aspect : ModAspects.primals()) {
-            if (fine(stack).get(aspect) > fine(stack).get(fullest)) {
-                fullest = aspect;
-            }
-        }
-        return fullest.value().color();
-    }
 }

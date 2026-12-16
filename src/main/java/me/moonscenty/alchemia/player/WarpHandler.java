@@ -205,9 +205,14 @@ public class WarpHandler {
             return;
         }
         player.setData(ModAttachments.WARP, WarpData.of(player).add(kind, amount));
-        if (!(player instanceof ServerPlayer server)) {
-            return;
+        if (player instanceof ServerPlayer server) {
+            told(server, kind, amount);
         }
+    }
+
+    // original PacketWarpMessage: the whisper and the line in purple
+    public static void told(ServerPlayer server, WarpData.Kind kind, int amount) {
+        Player player = server;
         if (amount > 0 && kind != WarpData.Kind.TEMPORARY) {
             hear(server, ModSounds.WHISPERS, player.getX(), player.getY(), player.getZ(), 0.5F, 1.0F);
         }
@@ -339,7 +344,10 @@ public class WarpHandler {
     public static void inflict(ServerPlayer player, int warp, int roll) {
         Outcome outcome = outcomeFor(warp, roll);
         outcome.effect().ifPresent(effect -> {
-            MobEffectInstance ailment = new MobEffectInstance(effect, outcome.duration(), outcome.amplifier(), true, true);
+            // original: every warp ailment is ambient but the flux phage
+            boolean ambient = effect.value() != ModEffects.FLUX_PHAGE.value();
+            MobEffectInstance ailment = new MobEffectInstance(effect, outcome.duration(), outcome.amplifier(), ambient,
+                    true);
             if (outcome.stubborn()) {
                 ailment.getCures().clear();
             }

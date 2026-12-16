@@ -23,7 +23,6 @@ public abstract class ModLanguageProvider extends LanguageProvider {
         add("item.alchemia.focus.cost", pick("Vis Cost:", "비스 값:"));
         add("item.alchemia.focus.cost_per_tick", pick("Vis Cost (per tick):", "비스 값 (틱당):"));
         add("item.alchemia.focus.cost_line", "  %s x %s");
-        add("item.alchemia.focus.copying", pick("Copying: %s", "복사 중: %s"));
         addBlock(ModBlocks.HOLE, pick("Empty Space", "빈 공간"));
         addItem(ModItems.FOCUS_POUCH, pick("Focus Pouch", "포커스 주머니"));
         addItem(ModItems.ENCHANTED_FABRIC, pick("Enchanted Fabric", "마법 천"));
@@ -574,8 +573,6 @@ public abstract class ModLanguageProvider extends LanguageProvider {
         addItem(ModItems.JAR_LABEL, pick("Jar Label", "단지 라벨"));
         add("item.alchemia.jar_label.written", pick("Label: %s", "%s 라벨"));
         add("item.alchemia.jar_label.blank", pick("Nothing written on it yet", "아직 아무것도 적혀 있지 않다"));
-        add("block.alchemia.jar.empty", pick("Empty", "비어 있다"));
-        add("block.alchemia.jar.holding", pick("%s — %s of %s", "%s — %s / %s"));
                 add("gui.alchemia.essentia_held", pick("Essentia  %s / %s", "에센시아  %s / %s"));
         add("gui.alchemia.essentia_empty", pick("Nothing in it yet", "아직 아무것도 없다"));
         add("block.alchemia.alembic.msg.1", pick("Nothing sloshes inside.", "안에서 아무것도 찰랑이지 않는다."));
@@ -622,6 +619,8 @@ public abstract class ModLanguageProvider extends LanguageProvider {
         add("gui.alchemia.no_wand", pick("A wand must be laid on the bench", "작업대에 완드를 올려야 한다"));
         add("gui.alchemia.not_enough_vis", pick("The wand does not hold enough", "완드에 든 것이 모자라다"));
         add("gui.alchemia.not_researched", pick("You do not know how this is made", "만드는 법을 아직 모른다"));
+        add("gui.alchemia.research_missing", pick("You have not learned how to work this yet.",
+                "아직 이것을 다루는 법을 배우지 못했다."));
         addItem(ModItems.SCRIBING_TOOLS, pick("Scribing Tools", "필기구"));
         addItem(ModItems.RESEARCH_NOTES, pick("Research Notes", "연구 노트"));
         addItem(ModItems.THAUMONOMICON, pick("Thaumonomicon", "타우모노미콘"));
@@ -633,7 +632,6 @@ public abstract class ModLanguageProvider extends LanguageProvider {
         add("research.alchemia.short", pick("You do not have the research points for this yet",
                 "아직 연구 점수가 모자란다"));
         add("research.alchemia.complete", pick("Research complete", "연구 완료"));
-        add("item.alchemia.thaumometer.key", pick("Press %s to change what it reads", "%s 키로 읽을 것을 바꾼다"));
         add("item.alchemia.warping", pick("Warping %s", "뒤틀림 %s"));
         add("item.alchemia.sapless", pick("Lesser Sapping", "약한 흡수"));
         add("item.alchemia.loot_bag.use", pick("Use to open, or keep it to trade", "써서 열거나, 거래용으로 둔다"));

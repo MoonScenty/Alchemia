@@ -11,6 +11,8 @@ import net.minecraft.world.level.block.Block;
 public class ModTags {
     public static class Blocks {
         public static final TagKey<Block> ELDRITCH_STONEWORK = mod("eldritch_stonework");
+        // original blockEldritch, every meta
+        public static final TagKey<Block> ELDRITCH = mod("eldritch");
         public static final TagKey<Block> PORTABLE_HOLE_BLACKLIST = mod("portable_hole_blacklist");
         public static final TagKey<Block> CRYSTALS = mod("crystals");
 

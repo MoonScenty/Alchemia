@@ -1201,40 +1201,40 @@ TC4 연구 글에는 있는데 우리 코드에는 없는 동작이다. 글에�
 
 ### 블록
 - ~~[중] 오염 바닥(Tainted Crust·Taint Soil·Flesh Block·Fibrous Taint): TC4 `MaterialTaint`는 `setRequiresTool`을 막아 맨손으로도 드롭이 나오고 캐는 속도도 보통이다. 우리는 맞는 도구를 요구해 드롭이 없고 3배쯤 느리다. 묶음 4의 "맞는 도구 없음 → 드롭 없음"은 틀린 해석이다. — `config/MaterialTaint.java:11-37` vs `registry/ModBlocks.java:829-838`~~ (2026-12-16 고침)
-- [중] Crusted Opening(blockEldritch 9): TC4 경도 15·저항 30·빛 4·경험치 6~10, 우리 25/1200·빛 8·경험치 없음. — `blocks/BlockEldritch.java:111-123,182,223` vs `ModBlocks.java:641`
+- ~~[중] Crusted Opening(blockEldritch 9): TC4 경도 15·저항 30·빛 4·경험치 6~10, 우리 25/1200·빛 8·경험치 없음. — `blocks/BlockEldritch.java:111-123,182,223` vs `ModBlocks.java:641`~~ (2026-12-16 고침)
 - [소] Eldritch Altar·Capstone(메타 0·3)을 부수면 TC4는 둘레를 지우고 터진다. 우리는 Obelisk만. — `BlockEldritch.java:196-211` vs `block/eldritch/EldritchStoneworkBlock.java:94`
-- [소] Eldritch Portal: TC4 빛 15, 위나 아래가 엘드리치 블록이 아니면 사라짐. 우리 빛 8, 검사 없음. — `BlockEldritchPortal.java:46,105` vs `EldritchPortalBlock`
-- [소] Ancient Locking Mechanism 빛 TC4 5, 우리 8.
-- [소] Amber Block·Amber Bricks: TC4는 몹이 생기고 레드스톤이 통하고 폭발엔 드롭이 없다. 우리는 반대. — `BlockCosmeticOpaque.java:172-216`
+- ~~[소] Eldritch Portal: TC4 빛 15, 위나 아래가 엘드리치 블록이 아니면 사라짐. 우리 빛 8, 검사 없음. — `BlockEldritchPortal.java:46,105` vs `EldritchPortalBlock`~~ (2026-12-16 고침)
+- ~~[소] Ancient Locking Mechanism 빛 TC4 5, 우리 8.~~ (2026-12-16 고침)
+- ~~[소] Amber Block·Amber Bricks: TC4는 몹이 생기고 레드스톤이 통하고 폭발엔 드롭이 없다. 우리는 반대. — `BlockCosmeticOpaque.java:172-216`~~ (2026-12-16 고침)
 - [소] Liquid Death는 TC4 물 재질(헤엄·익사·불 끔). 우리는 용암처럼 둠. — `BlockFluidDeath.java:24` vs `registry/ModFluids.java:44`
 - [소] Flux Goo: 2단 이상은 다른 블록으로 못 바꾼다. 늦추기는 운동량을 곱할 뿐 낙하 거리를 지우지 않는다. — `BlockFluxGoo.java:51-125` vs `block/taint/FluxGooBlock.java:114`
 - [소] Paving Stone of Travel: TC4 효과는 입자·아이콘이 보이고 초록 반짝이를 낸다. — `BlockCosmeticSolid.java:222-234` vs `block/TravelStoneBlock.java:34`
 - [소] Greatwood·Silverwood 잎은 원목에서 4칸까지 본다(우리 바닐라 7칸). — `BlockMagicalLeaves.java:124-152`
 - ~~[소] 오염 바닥과 Flux Goo는 피스톤에 밀리면 부서진다. — `MaterialTaint.java:35`~~ (2026-12-16 고침)
-- [소] Portable Hole 금지 목록에 Crusted Opening이 빠졌다(TC4는 blockEldritch 전부). — `ConfigBlocks.java:230`
+- ~~[소] Portable Hole 금지 목록에 Crusted Opening이 빠졌다(TC4는 blockEldritch 전부). — `ConfigBlocks.java:230`~~ (2026-12-16 고침)
 - [소] Fibrous Taint는 TC4에서 붙은 면이 없어져도 사라지지 않는다. — `block/taint/TaintFibreBlock.java:145`
-- [소] Cinderpearl·Vishroom 충돌 상자: TC4 0.1~0.9, 높이 0.8. — `BlockCustomPlant.java:39`
+- ~~[소] Cinderpearl·Vishroom 충돌 상자: TC4 0.1~0.9, 높이 0.8. — `BlockCustomPlant.java:39`~~ (2026-12-16 고침)
 
 ### 장치
 - ~~[중] Infusion은 TC4에서 Essentia Reservoir를 포함한 모든 상 출처에서 빨아간다. 우리는 Jar·Mirror만. — `lib/events/EssentiaHandler.java:140-150` vs `essentia/EssentiaReach.java:33`~~ (2026-12-16 고침)
 - ~~[중] Arcane Bore 나선이 TC5식이다(spiral +5…, 바퀴마다 반경 ±1, 깊이 기억). TC4는 spiral +2, 반경이 걸음마다 (maxRadius+area)/360씩. — `tiles/TileArcaneBore.java:664-678` vs `block/entity/ArcaneBoreBlockEntity.java:334-382`~~ (2026-12-16 고침)
 - ~~[소] Arcane Bore 굴 조명: TC4는 블록 빛 15 미만, blockAiry 모두 건너뜀(우리 11 미만, 램프 빛만). — `TileArcaneBore.java:428`~~ (2026-12-16 고침)
-- [소] 에센시아가 모자라 Infusion이 쉬는 시간 TC4 5초, 우리 10초(TC5 값). PORTING_PLAN의 "10초는 같다"도 틀림. — `EssentiaHandler.java:19` vs `InfusionMatrixBlockEntity.java:49`
-- [소] Magic Mirror 불안정은 TC4에서 20틱마다 1씩 준다(우리 100틱, TC5 값). — `tiles/TileMirror.java:309`
-- [소] Focal Manipulator는 연구가 없으면 열리지 않는다. — `blocks/BlockStoneDevice.java:446` vs `block/FocalManipulatorBlock.java:55`
-- [소] Arcane Pedestal·Recharge Pedestal 비교기 출력이 없다. — `BlockStoneDevice.java:260-282`
-- [소] 맨손으로 Jar를 치면 우리만 액션바에 상과 양을 띄운다(TC4에 없음). — `block/JarBlock.java:144`
+- ~~[소] 에센시아가 모자라 Infusion이 쉬는 시간 TC4 5초, 우리 10초(TC5 값). PORTING_PLAN의 "10초는 같다"도 틀림. — `EssentiaHandler.java:19` vs `InfusionMatrixBlockEntity.java:49`~~ (2026-12-16 고침)
+- ~~[소] Magic Mirror 불안정은 TC4에서 20틱마다 1씩 준다(우리 100틱, TC5 값). — `tiles/TileMirror.java:309`~~ (2026-12-16 고침)
+- ~~[소] Focal Manipulator는 연구가 없으면 열리지 않는다. — `blocks/BlockStoneDevice.java:446` vs `block/FocalManipulatorBlock.java:55`~~ (2026-12-16 고침)
+- ~~[소] Arcane Pedestal·Recharge Pedestal 비교기 출력이 없다. — `BlockStoneDevice.java:260-282`~~ (2026-12-16 고침)
+- ~~[소] 맨손으로 Jar를 치면 우리만 액션바에 상과 양을 띄운다(TC4에 없음). — `block/JarBlock.java:144`~~ (2026-12-16 고침)
 - [소, 확인 못 함] Magic Mirror가 내보내는 높이 TC4 +0.5, 우리 +0.25로 보임.
 
 ### 아이템·완드
 - ~~[소~중] 대상 고르기(Shock·Hellbat·Equal Trade): TC4는 상자를 max(0.8, 테두리)만큼 넓힌다. 우리는 0.3이라 움직이는 몹이 잘 안 맞는다. — `lib/utils/EntityUtils.java:87,133` vs `wand/Casting.java:107`~~ (2026-12-16 고침)
 - [소] Equal Trade는 클릭마다 기본 값을 한 번 더 받는다. TC4는 바꾼 블록마다만. — `ServerTickEventsFML.java:110,141` vs `wand/spell/Swapping.java:89`
 - [소] 쿨다운: TC4는 시전 전에 플레이어별로 건다(실패해도). 우리는 성공할 때만, 아이템 쿨다운으로. — `ItemWandCasting.java:551,602` vs `wand/Casting.java:63`
-- [소] Primal 구슬 폭발은 TC4에서 시전자도 다친다(원인 null). — `EntityPrimalOrb.java:169` vs `wand/spell/PrimalOrb.java:141`
-- [소] 완드에 내구도 막대가 보인다. TC4는 없음. — `ItemWandCasting.java:58-65` vs `item/WandItem.java:472`
-- [소] Thaumometer 툴팁의 키 줄과 그 키 처리(서버가 받지 않아 아무 일도 안 함)는 TC4에 없다. — `client/ItemTooltips.java:80`, `client/WandKeys.java:55`
-- [소] Equal Trade로 블록을 고를 때 액션바 문구는 TC4에 없다. — `wand/spell/Swapping.java:188`
-- [소] Excavation 드롭은 TC4에서 도구와 상관없다(우리 다이아 곡괭이 기준). — `ItemFocusExcavation.java:256` vs `wand/spell/Excavation.java:118`
+- ~~[소] Primal 구슬 폭발은 TC4에서 시전자도 다친다(원인 null). — `EntityPrimalOrb.java:169` vs `wand/spell/PrimalOrb.java:141`~~ (2026-12-16 고침)
+- ~~[소] 완드에 내구도 막대가 보인다. TC4는 없음. — `ItemWandCasting.java:58-65` vs `item/WandItem.java:472`~~ (2026-12-16 고침)
+- ~~[소] Thaumometer 툴팁의 키 줄과 그 키 처리(서버가 받지 않아 아무 일도 안 함)는 TC4에 없다. — `client/ItemTooltips.java:80`, `client/WandKeys.java:55`~~ (2026-12-16 고침)
+- ~~[소] Equal Trade로 블록을 고를 때 액션바 문구는 TC4에 없다. — `wand/spell/Swapping.java:188`~~ (2026-12-16 고침)
+- ~~[소] Excavation 드롭은 TC4에서 도구와 상관없다(우리 다이아 곡괭이 기준). — `ItemFocusExcavation.java:256` vs `wand/spell/Excavation.java:118`~~ (2026-12-16 고침)
 - [소, 확인 못 함] Boots of the Traveller를 가죽으로 고칠 수 있다(TC4는 수리 재료가 없어 보임).
 
 ### 엔티티·골렘
@@ -1245,18 +1245,18 @@ TC4 연구 글에는 있는데 우리 코드에는 없는 동작이다. 글에�
 - 그대로 둠(2026-12-16 결정): Harvest가 다 익은 Sweet Berry Bush·Cave Vines를 부순다. TC4 규칙(뼛가루를 더 못 쓰는 작물)을 그대로 옮긴 결과다.
 
 ### 연구·레시피
-- [소] Thaumatorium 연구 구조물 페이지 값이 50/100/100(블록은 이미 15/30/30). — `datagen/ModResearchProvider.java:841`
-- [소] `distil_essentia` 아이콘은 TC4 Alembic(우리 Alchemical Furnace). — `ConfigResearch.java:1913`
-- [소] `node_stabilizer_adv` 아이콘은 TC4 Node Stabilizer. — `ConfigResearch.java:661`
-- [소] Alchemical Furnace 아이템 상 고정값은 TC4에서 Advanced Alchemical Furnace 것이다. Alchemical Furnace는 레시피에서 끌어낸다. — `ConfigAspects.java:670` vs `ModDataMapProvider.java:335`
+- ~~[소] Thaumatorium 연구 구조물 페이지 값이 50/100/100(블록은 이미 15/30/30). — `datagen/ModResearchProvider.java:841`~~ (2026-12-16 고침)
+- ~~[소] `distil_essentia` 아이콘은 TC4 Alembic(우리 Alchemical Furnace). — `ConfigResearch.java:1913`~~ (2026-12-16 고침)
+- ~~[소] `node_stabilizer_adv` 아이콘은 TC4 Node Stabilizer. — `ConfigResearch.java:661`~~ (2026-12-16 고침)
+- ~~[소] Alchemical Furnace 아이템 상 고정값은 TC4에서 Advanced Alchemical Furnace 것이다. Alchemical Furnace는 레시피에서 끌어낸다. — `ConfigAspects.java:670` vs `ModDataMapProvider.java:335`~~ (2026-12-16 고침)
 - 1.21 적응으로 적어 둠: Jar·Mirrored Glass·관의 유리 재료는 `c:` 태그다.
 
 ### 월드 생성·이벤트
 - ~~[소~중] Tainted Land 바닥 섬유를 한 칸 높게 고른다. 그래서 거의 생기지 않는다. — `biomes/BiomeGenTaint.java:77` vs `worldgen/TaintedLandFloorFeature.java:55`~~ (2026-12-16 고침)
-- [소] `/thaumcraft warp` 추가 때 TC4는 뒤틀림 알림(문구·소리)을 띄운다. — `CommandThaumcraft.java:171` vs `player/ThaumcraftCommand.java:199`
+- ~~[소] `/thaumcraft warp` 추가 때 TC4는 뒤틀림 알림(문구·소리)을 띄운다. — `CommandThaumcraft.java:171` vs `player/ThaumcraftCommand.java:199`~~ (2026-12-16 고침)
 - [소] Cinderpearl은 TC4에서 나무 생성 설정을 따른다. — `worldgen/ModWorldgen.java:275`
-- [소] 뒤틀림 Flux Phage만 ambient가 아니다. — `WarpEvents.java:133` vs `player/WarpHandler.java:342`
-- [소] Eldritch Ring 땅: TC4는 돌·모래·얼음·풀·자갈·흙만(우리 태그라 심층암 위에도). — `worldgen/EldritchRingFeature.java:99`
+- ~~[소] 뒤틀림 Flux Phage만 ambient가 아니다. — `WarpEvents.java:133` vs `player/WarpHandler.java:342`~~ (2026-12-16 고침)
+- ~~[소] Eldritch Ring 땅: TC4는 돌·모래·얼음·풀·자갈·흙만(우리 태그라 심층암 위에도). — `worldgen/EldritchRingFeature.java:99`~~ (2026-12-16 고침)
 - [소, TC5 잔재] 장비 뒤틀림이 WARP 데이터 컴포넌트를 읽는다. — `item/WarpingGear.java:25`
 - [미미] 음수 영구 뒤틀림을 받는다. 신전 노드 청크에도 TC4는 Totem이 날 수 있다.
 

@@ -46,7 +46,7 @@ public class InfusionMatrixBlockEntity extends SyncedBlockEntity implements me.m
     // original's values
     private static final int RING = 8;
     private static final int DEEP = 10;
-    private static final int DRY_FOR = 200;
+    private static final int DRY_FOR = 100;
     private static final int FORMED = 1;
     // original PacketFXInfusionSource: a stand being eaten, or a player paying levels
     private static final int FROM_STAND = 2;

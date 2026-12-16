@@ -48,4 +48,15 @@ public class EldritchPortalBlock extends BaseEntityBlock {
             BlockEntityType<T> type) {
         return createTickerHelper(type, ModBlockEntities.ELDRITCH_PORTAL.get(), EldritchPortalBlockEntity::tick);
     }
+
+    // original onNeighborBlockChange: gone unless eldritch stone is both above and below
+    @Override
+    protected void neighborChanged(BlockState state, Level level, BlockPos pos, net.minecraft.world.level.block.Block neighbour,
+            BlockPos from, boolean moved) {
+        if (!level.getBlockState(pos.above()).is(me.moonscenty.alchemia.registry.ModTags.Blocks.ELDRITCH)
+                || !level.getBlockState(pos.below()).is(me.moonscenty.alchemia.registry.ModTags.Blocks.ELDRITCH)) {
+            level.removeBlock(pos, false);
+        }
+        super.neighborChanged(state, level, pos, neighbour, from, moved);
+    }
 }

@@ -609,7 +609,8 @@ public class ModBlocks {
             "eldritch_obelisk_body", () -> new me.moonscenty.alchemia.block.eldritch.EldritchStoneworkBlock(eldritch(),
                     me.moonscenty.alchemia.block.eldritch.EldritchStoneworkBlock.Part.OBELISK_BODY));
     public static final DeferredBlock<me.moonscenty.alchemia.block.eldritch.EldritchPortalBlock> ELDRITCH_PORTAL = registerBlockOnly("eldritch_portal",
-            () -> new me.moonscenty.alchemia.block.eldritch.EldritchPortalBlock(eldritch().strength(-1.0F, 3600000.0F).noCollission()));
+            () -> new me.moonscenty.alchemia.block.eldritch.EldritchPortalBlock(eldritch().strength(-1.0F, 3600000.0F).noCollission()
+                    .lightLevel(state -> 15)));
     // original BlockEldritchNothing: the Outer Lands' walls of nothing
     public static final DeferredBlock<me.moonscenty.alchemia.block.eldritch.EldritchNothingBlock> ELDRITCH_NOTHING =
             registerBlockOnly("eldritch_nothing", () -> new me.moonscenty.alchemia.block.eldritch.EldritchNothingBlock(
@@ -622,7 +623,8 @@ public class ModBlocks {
                     stone(MapColor.COLOR_BLACK).strength(15.0F, 30.0F).noLootTable()
                             .isValidSpawn(ModBlocks::never)));
     public static final DeferredBlock<me.moonscenty.alchemia.block.eldritch.EldritchLockBlock> ELDRITCH_LOCK = registerBlockOnly("eldritch_lock",
-            () -> new me.moonscenty.alchemia.block.eldritch.EldritchLockBlock(eldritch().strength(-1.0F, 3600000.0F)));
+            () -> new me.moonscenty.alchemia.block.eldritch.EldritchLockBlock(eldritch().strength(-1.0F, 3600000.0F)
+                    .lightLevel(state -> 5)));
     // original BlockAiry 12: unseen, unbreakable, solid to walk into
     public static final DeferredBlock<me.moonscenty.alchemia.block.eldritch.ImpassableBlock> IMPASSABLE =
             registerBlockOnly("impassable", () -> new me.moonscenty.alchemia.block.eldritch.ImpassableBlock(
@@ -638,7 +640,8 @@ public class ModBlocks {
                     .mapColor(MapColor.NONE).noCollission().replaceable().strength(-1.0F, 999.0F).noLootTable()
                     .lightLevel(state -> 8).randomTicks().air()));
     public static final DeferredBlock<me.moonscenty.alchemia.block.eldritch.CrabSpawnerBlock> CRAB_SPAWNER = registerBlockOnly("crab_spawner",
-            () -> new me.moonscenty.alchemia.block.eldritch.CrabSpawnerBlock(eldritch().strength(25.0F, 1200.0F)));
+            () -> new me.moonscenty.alchemia.block.eldritch.CrabSpawnerBlock(eldritch().strength(15.0F, 30.0F)
+                    .lightLevel(state -> 4)));
     public static final DeferredBlock<me.moonscenty.alchemia.block.eldritch.LiquidDeathBlock> LIQUID_DEATH = registerBlockOnly("liquid_death",
             () -> new me.moonscenty.alchemia.block.eldritch.LiquidDeathBlock(ModFluids.DEATH.get(), BlockBehaviour.Properties.ofFullCopy(Blocks.LAVA)
                     .mapColor(MapColor.COLOR_PURPLE).lightLevel(state -> 2 * me.moonscenty.alchemia.block.eldritch.LiquidDeathFluid
@@ -693,10 +696,16 @@ public class ModBlocks {
     public static final DeferredBlock<HalfTransparentBlock> AMBER_BLOCK = register("amber_block", () -> new AmberBlock(amber()));
     public static final DeferredBlock<HalfTransparentBlock> AMBER_BRICKS = register("amber_bricks", () -> new AmberBlock(amber()));
 
-    // original BlockCosmeticOpaque: lets light through less three per block
+    // original BlockCosmeticOpaque: lets light through less three per block; a normal cube, so mobs spawn on it
+    // and it carries redstone; nothing drops when it is blown up
     private static final class AmberBlock extends HalfTransparentBlock {
         AmberBlock(BlockBehaviour.Properties properties) {
             super(properties);
+        }
+
+        @Override
+        public boolean dropFromExplosion(net.minecraft.world.level.Explosion explosion) {
+            return false;
         }
 
         @Override
@@ -749,9 +758,6 @@ public class ModBlocks {
                 .strength(1.5F, 3.0F)
                 .sound(SoundType.STONE)
                 .noOcclusion()
-                .isValidSpawn(Blocks::never)
-                .isRedstoneConductor((state, level, pos) -> false)
-                .isSuffocating((state, level, pos) -> false)
                 .isViewBlocking((state, level, pos) -> false);
     }
 

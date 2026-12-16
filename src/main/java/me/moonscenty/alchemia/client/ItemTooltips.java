@@ -78,10 +78,6 @@ public final class ItemTooltips {
                         .withStyle(ChatFormatting.GOLD));
             }
         }
-        if (stack.getItem() instanceof me.moonscenty.alchemia.item.ThaumometerItem) {
-            lines.add(Component.translatable("item.alchemia.thaumometer.key",
-                    WandKeys.CHANGE_FOCUS.getTranslatedKeyMessage()).withStyle(ChatFormatting.DARK_PURPLE));
-        }
     }
 
     // original: what the wand charges for each primal, as a share of the price, and what the fitted focus costs

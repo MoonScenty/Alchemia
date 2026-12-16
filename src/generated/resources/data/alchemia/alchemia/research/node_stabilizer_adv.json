@@ -3,7 +3,7 @@
   "column": -8,
   "complexity": 2,
   "concealed": true,
-  "icon": "alchemia:advanced_node_stabilizer",
+  "icon": "alchemia:node_stabilizer",
   "pages": [
     {
       "type": "text",

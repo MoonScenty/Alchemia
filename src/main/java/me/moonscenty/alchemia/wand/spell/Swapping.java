@@ -185,8 +185,6 @@ public final class Swapping {
         ItemStack focus = WandItem.focus(wand).copy();
         focus.set(ModDataComponents.PICKED_BLOCK.get(), looked.getBlock().builtInRegistryHolder());
         WandItem.setFocus(wand, focus);
-        caster.displayClientMessage(Component.translatable("item.alchemia.focus.copying",
-                looked.getBlock().getName()), true);
         return false;
     }
 
