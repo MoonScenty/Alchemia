@@ -22,8 +22,8 @@ public interface WarpingGear {
         if (stack.isEmpty()) {
             return 0;
         }
-        int warp = stack.getOrDefault(me.moonscenty.alchemia.registry.ModDataComponents.WARP.get(), 0)
-                + VoidGear.warp(stack);
+        // original getFinalWarp: only what the item itself says, no warp kept on the stack
+        int warp = VoidGear.warp(stack);
         if (stack.getItem() instanceof WarpingGear gear) {
             warp += gear.warp(stack, holder);
         }

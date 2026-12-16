@@ -93,11 +93,6 @@ public class ModDataComponents {
                     .networkSynchronized(ByteBufCodecs.BOOL)
                     .build());
 
-    public static final DeferredHolder<DataComponentType<?>, DataComponentType<Integer>> WARP =
-            COMPONENTS.register("warp", () -> DataComponentType.<Integer>builder()
-                    .persistent(Codec.INT)
-                    .networkSynchronized(ByteBufCodecs.VAR_INT)
-                    .build());
 
     public static final DeferredHolder<DataComponentType<?>,
             DataComponentType<me.moonscenty.alchemia.aura.node.JarredNode>> JARRED_NODE =

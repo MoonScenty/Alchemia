@@ -30,8 +30,9 @@ public final class ModArmorMaterials {
                     () -> Ingredient.of(ModItems.VOID_INGOT)));
 
     public static final DeferredHolder<ArmorMaterial, ArmorMaterial> TRAVELLER =
+            // original armorMatSpecial has no mending material, and the boots add none
             MATERIALS.register("traveller", () -> new ArmorMaterial(stops(1, 3, 2, 1), 25,
-                    SoundEvents.ARMOR_EQUIP_LEATHER, () -> Ingredient.of(net.minecraft.world.item.Items.LEATHER),
+                    SoundEvents.ARMOR_EQUIP_LEATHER, () -> Ingredient.EMPTY,
                     List.of(new ArmorMaterial.Layer(Alchemia.id("traveller_boots"))), 0.0F, 0.0F));
 
     // own material: the armour texture is named by the material, so sharing one shares the texture

@@ -201,7 +201,8 @@ public class WarpHandler {
     }
 
     public static void add(Player player, WarpData.Kind kind, int amount) {
-        if (amount == 0) {
+        // original addWarpToPlayer: permanent warp is never taken away, and none is taken from nothing
+        if (amount == 0 || amount < 0 && (kind == WarpData.Kind.PERMANENT || WarpData.of(player).of(kind) <= 0)) {
             return;
         }
         player.setData(ModAttachments.WARP, WarpData.of(player).add(kind, amount));

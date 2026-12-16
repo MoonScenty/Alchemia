@@ -72,7 +72,8 @@ public class SurfaceFeature extends Feature<NoneFeatureConfiguration> {
             int y = level.getHeight(Heightmap.Types.WORLD_SURFACE_WG, temple.getX(), temple.getZ()) + 3;
             NodeGeneration.createRandomNodeAt(level, new BlockPos(temple.getX(), y, temple.getZ()), random, false,
                     false, false);
-            return true;
+            // original: the wild-node step after it answers false, so a totem may still come of this chunk
+            return false;
         }
         return wild(level, random, origin);
     }

@@ -272,8 +272,9 @@ public class ModWorldgen {
                 List.of(new WorldgenSwitch(WorldgenSwitch.Setting.CINNABAR_ORE), CountPlacement.of(18), InSquarePlacement.spread(),
                         HeightRangePlacement.uniform(VerticalAnchor.absolute(0), VerticalAnchor.absolute(50)))));
 
+        // original generateVegetation: cinderpearl comes with the trees, under the same setting
         context.register(CINDERPEARL_PATCH_PLACED, new PlacedFeature(configured.getOrThrow(CINDERPEARL_PATCH),
-                List.of(RarityFilter.onAverageOnceEvery(30), InSquarePlacement.spread(), PlacementUtils.HEIGHTMAP, BiomeFilter.biome())));
+                List.of(new WorldgenSwitch(WorldgenSwitch.Setting.TREES), RarityFilter.onAverageOnceEvery(30), InSquarePlacement.spread(), PlacementUtils.HEIGHTMAP, BiomeFilter.biome())));
 
         // original's 1 in 25 chunks times the biome's greatwood chance (1, 0.5 or 0.2), silverwood 1 in 60
         context.register(GREATWOOD_TREE_PLACED, new PlacedFeature(configured.getOrThrow(WILD_GREATWOOD_TREE),

@@ -211,8 +211,9 @@ public class MirrorBlockEntity extends SyncedBlockEntity implements EssentiaHold
 
     private void spit(ServerLevel level, ItemStack stack) {
         Direction f = facing();
+        // original y + 0.5 was the middle of a 1.7.10 item; here the position is its foot, 0.125 lower
         ItemEntity item = new ItemEntity(level, worldPosition.getX() + 0.5 - f.getStepX() * 0.3,
-                worldPosition.getY() + 0.25 - f.getStepY() * 0.3, worldPosition.getZ() + 0.5 - f.getStepZ() * 0.3,
+                worldPosition.getY() + 0.375 - f.getStepY() * 0.3, worldPosition.getZ() + 0.5 - f.getStepZ() * 0.3,
                 stack);
         item.setDeltaMovement(f.getStepX() * 0.15, f.getStepY() * 0.15, f.getStepZ() * 0.15);
         item.setPortalCooldown(20);

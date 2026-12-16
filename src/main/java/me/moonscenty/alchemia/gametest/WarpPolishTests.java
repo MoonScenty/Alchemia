@@ -14,7 +14,6 @@ import me.moonscenty.alchemia.player.WarpData;
 import me.moonscenty.alchemia.player.WarpHandler;
 import me.moonscenty.alchemia.player.effect.ModEffects;
 import me.moonscenty.alchemia.registry.ModBlocks;
-import me.moonscenty.alchemia.registry.ModDataComponents;
 import me.moonscenty.alchemia.registry.ModItems;
 import me.moonscenty.alchemia.research.ResearchCompletion;
 import net.minecraft.core.BlockPos;
@@ -36,7 +35,6 @@ import net.neoforged.neoforge.common.EffectCures;
 import net.neoforged.neoforge.common.util.FakePlayerFactory;
 import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
-import top.theillusivec4.curios.api.CuriosApi;
 
 @GameTestHolder(Alchemia.MODID)
 @PrefixGameTestTemplate(false)
@@ -193,7 +191,7 @@ public class WarpPolishTests {
     }
 
     @GameTest(template = TEMPLATE)
-    public static void carriedWarpCountsVoidAndBaubles(GameTestHelper helper) {
+    public static void carriedWarpCountsVoidGear(GameTestHelper helper) {
         Player player = helper.makeMockPlayer(GameType.SURVIVAL);
         player.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(ModItems.SINISTER_STONE.get()));
         helper.assertValueEqual(WarpingGear.carried(player), 0, "the lodestone carries none");
@@ -201,11 +199,6 @@ public class WarpPolishTests {
         helper.assertValueEqual(WarpingGear.carried(player), 1, "a void sword carries one");
         player.setItemSlot(EquipmentSlot.CHEST, new ItemStack(ModItems.ROBES.get("void_robe_chest").get()));
         helper.assertValueEqual(WarpingGear.carried(player), 3, "a void robe two more");
-        ItemStack ring = new ItemStack(ModItems.RUNIC_RING.get());
-        ring.set(ModDataComponents.WARP.get(), 2);
-        CuriosApi.getCuriosInventory(player).orElseThrow().getStacksHandler("ring").orElseThrow().getStacks()
-                .setStackInSlot(0, ring);
-        helper.assertValueEqual(WarpingGear.carried(player), 5, "and a ring the altar left warp in, two");
         helper.succeed();
     }
 

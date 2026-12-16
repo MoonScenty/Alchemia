@@ -1224,7 +1224,7 @@ TC4 연구 글에는 있는데 우리 코드에는 없는 동작이다. 글에�
 - ~~[소] Focal Manipulator는 연구가 없으면 열리지 않는다. — `blocks/BlockStoneDevice.java:446` vs `block/FocalManipulatorBlock.java:55`~~ (2026-12-16 고침)
 - ~~[소] Arcane Pedestal·Recharge Pedestal 비교기 출력이 없다. — `BlockStoneDevice.java:260-282`~~ (2026-12-16 고침)
 - ~~[소] 맨손으로 Jar를 치면 우리만 액션바에 상과 양을 띄운다(TC4에 없음). — `block/JarBlock.java:144`~~ (2026-12-16 고침)
-- [소, 확인 못 함] Magic Mirror가 내보내는 높이 TC4 +0.5, 우리 +0.25로 보임.
+- ~~[소, 확인 못 함] Magic Mirror가 내보내는 높이 TC4 +0.5, 우리 +0.25로 보임.~~ (2026-12-16 고침)
 
 ### 아이템·완드
 - ~~[소~중] 대상 고르기(Shock·Hellbat·Equal Trade): TC4는 상자를 max(0.8, 테두리)만큼 넓힌다. 우리는 0.3이라 움직이는 몹이 잘 안 맞는다. — `lib/utils/EntityUtils.java:87,133` vs `wand/Casting.java:107`~~ (2026-12-16 고침)
@@ -1235,7 +1235,7 @@ TC4 연구 글에는 있는데 우리 코드에는 없는 동작이다. 글에�
 - ~~[소] Thaumometer 툴팁의 키 줄과 그 키 처리(서버가 받지 않아 아무 일도 안 함)는 TC4에 없다. — `client/ItemTooltips.java:80`, `client/WandKeys.java:55`~~ (2026-12-16 고침)
 - ~~[소] Equal Trade로 블록을 고를 때 액션바 문구는 TC4에 없다. — `wand/spell/Swapping.java:188`~~ (2026-12-16 고침)
 - ~~[소] Excavation 드롭은 TC4에서 도구와 상관없다(우리 다이아 곡괭이 기준). — `ItemFocusExcavation.java:256` vs `wand/spell/Excavation.java:118`~~ (2026-12-16 고침)
-- [소, 확인 못 함] Boots of the Traveller를 가죽으로 고칠 수 있다(TC4는 수리 재료가 없어 보임).
+- ~~[소, 확인 못 함] Boots of the Traveller를 가죽으로 고칠 수 있다(TC4는 수리 재료가 없어 보임).~~ (2026-12-16 고침)
 
 ### 엔티티·골렘
 - ~~[중] Golem은 참나무 문만 연다. TC4는 나무문(1.7.10엔 하나)과 울타리 문. 다른 나무문 앞에서 멈춘다. — `ai/misc/AIDoorInteract.java:84` vs `entity/golem/GolemDoorGoal.java:52`~~ (2026-12-16 고침)
@@ -1254,11 +1254,11 @@ TC4 연구 글에는 있는데 우리 코드에는 없는 동작이다. 글에�
 ### 월드 생성·이벤트
 - ~~[소~중] Tainted Land 바닥 섬유를 한 칸 높게 고른다. 그래서 거의 생기지 않는다. — `biomes/BiomeGenTaint.java:77` vs `worldgen/TaintedLandFloorFeature.java:55`~~ (2026-12-16 고침)
 - ~~[소] `/thaumcraft warp` 추가 때 TC4는 뒤틀림 알림(문구·소리)을 띄운다. — `CommandThaumcraft.java:171` vs `player/ThaumcraftCommand.java:199`~~ (2026-12-16 고침)
-- [소] Cinderpearl은 TC4에서 나무 생성 설정을 따른다. — `worldgen/ModWorldgen.java:275`
+- ~~[소] Cinderpearl은 TC4에서 나무 생성 설정을 따른다. — `worldgen/ModWorldgen.java:275`~~ (2026-12-16 고침)
 - ~~[소] 뒤틀림 Flux Phage만 ambient가 아니다. — `WarpEvents.java:133` vs `player/WarpHandler.java:342`~~ (2026-12-16 고침)
 - ~~[소] Eldritch Ring 땅: TC4는 돌·모래·얼음·풀·자갈·흙만(우리 태그라 심층암 위에도). — `worldgen/EldritchRingFeature.java:99`~~ (2026-12-16 고침)
-- [소, TC5 잔재] 장비 뒤틀림이 WARP 데이터 컴포넌트를 읽는다. — `item/WarpingGear.java:25`
-- [미미] 음수 영구 뒤틀림을 받는다. 신전 노드 청크에도 TC4는 Totem이 날 수 있다.
+- ~~[소, TC5 잔재] 장비 뒤틀림이 WARP 데이터 컴포넌트를 읽는다. — `item/WarpingGear.java:25`~~ (2026-12-16 고침)
+- ~~[미미] 음수 영구 뒤틀림을 받는다. 신전 노드 청크에도 TC4는 Totem이 날 수 있다.~~ (2026-12-16 고침)
 
 ### 화면·렌더·효과
 - ~~[대] Goggles of Revealing 표시: TC4는 Crucible·Recharge Pedestal·Mana Pod·Energized Node·Filter를 보이고, Alchemical Furnace·Arcane Bore Base·램프·Flux Scrubber는 보이지 않는다. 우리는 반대. — `RenderEventHandler.java:196-213` vs `client/GogglesTags.java:40`~~ (2026-12-16 고침)
