@@ -195,33 +195,6 @@ public final class EldritchEffects {
                 facing.getStepY() / 3.0F + vy, facing.getStepZ() / 3.0F + vz, 0x9988AA).scaled(2.0F));
     }
 
-    public static void voidDraw(net.minecraft.world.level.Level world, net.minecraft.core.BlockPos from,
-            net.minecraft.core.BlockPos to) {
-        if (!(world instanceof ClientLevel level)) {
-            return;
-        }
-        RandomSource random = level.random;
-        double x = from.getX() + random.nextFloat();
-        double y = from.getY() + random.nextFloat();
-        double z = from.getZ() + random.nextFloat();
-        double tx = to.getX() + 0.5;
-        double ty = to.getY() + 0.5;
-        double tz = to.getZ() + 0.5;
-        int lasts = 20 + (int) Math.sqrt(from.distSqr(to)) * 4;
-        Minecraft.getInstance().particleEngine.add(new GenericParticle(level, x, y, z, (tx - x) / lasts,
-                (ty - y) / lasts, (tz - z) / lasts, LegacySheet.COVER, 16)
-                .lasts(lasts)
-                .colour(0.0F, 0.0F, 0.0F)
-                .opacity(0.4F, 0.4F)
-                .cells(48, 14, 1)
-                .loops()
-                .size(3.0F, 3.0F));
-        if (random.nextInt(33) == 0) {
-            level.playLocalSound(from, me.moonscenty.alchemia.registry.ModSounds.WIND.get(),
-                    net.minecraft.sounds.SoundSource.AMBIENT, 0.33F, 1.0F, false);
-        }
-    }
-
     public static void burst(EldritchOrb orb) {
         if (!(orb.level() instanceof ClientLevel level)) {
             return;

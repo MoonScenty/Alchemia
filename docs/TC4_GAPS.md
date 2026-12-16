@@ -1478,4 +1478,4 @@ TC4 연구 글에는 있는데 우리 코드에는 없는 동작이다. 글에�
 - ~~[소] Thaumonomicon 연결선 굵기(TC4 화면 픽셀 3), 열 수 있는 연구 그림 아이콘 맥동, 난이도 −1 보조 판. — `GuiResearchBrowser.java:345-367,840`~~ (2026-12-16 고침)
 - ~~[소] Golem 화면 Fill·Use 글자색 0xFDFDFD, Liquid 코어 필터 툴팁. — `GuiGolem.java:140-182,441-452`~~ (2026-12-16 고침)
 - 확인 못 함(화면으로 판단): 기계 부술 때 입자 그림, Deconstruction Table 위 아이템 블렌드, Thaumatorium 출력 높이, Pech 손 아이템 자리, Infernal Furnace 용암 효과·Fire 포커스 FXScorch·FXBeamBore·FXBeamPower·FXBeamWand 수치·FXSonic·FXShieldRunes·FXBubbleAlt·soulTrail·hungryNodeFX.
-- 죽은 코드: `EldritchEffects.voidDraw`.
+- ~~죽은 코드: `EldritchEffects.voidDraw`.~~ (TC4에도 없는 효과라 지움, 2026-12-16)
