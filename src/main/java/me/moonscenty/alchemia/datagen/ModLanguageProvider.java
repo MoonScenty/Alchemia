@@ -585,8 +585,6 @@ public abstract class ModLanguageProvider extends LanguageProvider {
         add("item.alchemia.wand.named", pick("%s Capped %s Wand", "%s 씌운 %s 완드"));
         add("item.alchemia.staff.named", pick("%s Capped %s Staff", "%s 씌운 %s 지팡이"));
         add("item.alchemia.sceptre.named", pick("%s Capped %s Sceptre", "%s 씌운 %s 셉터"));
-        add("item.alchemia.wand.focus_fitted", pick("Fitted %s", "%s 끼움"));
-        add("item.alchemia.wand.focus_removed", pick("Took off %s", "%s 뺌"));
         add("key.categories.alchemia", "Alchemia");
         add("key.alchemia.change_focus", pick("Change Wand Focus", "완드 포커스 바꾸기"));
         add("key.alchemia.tool_setting", pick("Change Tool Setting", "도구 설정 바꾸기"));
@@ -1984,9 +1982,6 @@ public abstract class ModLanguageProvider extends LanguageProvider {
         add("block.alchemia.fertility_lamp", pick("Lamp of Fertility", "풍요의 램프"));
         add("block.alchemia.lamp_light", pick("Glimmer of Light", "희미한 빛"));
         add("block.alchemia.hungry_chest", pick("Hungry Chest", "굶주린 상자"));
-        add("item.alchemia.elemental_shovel.laying.0", pick("Laying flat against the face", "면에 납작하게 깐다"));
-        add("item.alchemia.elemental_shovel.laying.1", pick("Laying upright out of the face", "면에서 세로로 세운다"));
-        add("item.alchemia.elemental_shovel.laying.2", pick("Laying across out of the face", "면에서 가로로 뻗는다"));
     }
 
     private void addWandCap(String cap, String english, String korean) {

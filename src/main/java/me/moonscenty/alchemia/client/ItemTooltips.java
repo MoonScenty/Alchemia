@@ -89,8 +89,10 @@ public final class ItemTooltips {
             return;
         }
         var knowledge = me.moonscenty.alchemia.player.PlayerKnowledge.of(player);
-        for (Holder<Aspect> aspect : inside.sortedByAmount()) {
-            lines.add(knowledge.knows(aspect)
+        // original addInformation: by name, above the discount lines
+        int at = Math.min(1, lines.size());
+        for (Holder<Aspect> aspect : inside.sortedByName()) {
+            lines.add(at++, knowledge.knows(aspect)
                     ? Component.translatable("item.alchemia.thaumostatic_harness.holds", aspect.value().displayName(),
                             inside.get(aspect))
                     : Component.translatable("item.alchemia.unknown_aspect"));

@@ -102,7 +102,12 @@ public class WandItem extends Item implements VisHolder {
     }
 
     public static int capacity(ItemStack stack) {
-        return isSceptre(stack) ? rod(stack).capacity() * 3 / 2 : rod(stack).capacity();
+        return fineCapacity(stack) / FINE;
+    }
+
+    // original getMaxVis: counted in hundredths, so a wood sceptre holds 37.5
+    public static int fineCapacity(ItemStack stack) {
+        return rod(stack).capacity() * (isSceptre(stack) ? FINE * 3 / 2 : FINE);
     }
 
     public static AspectList fine(ItemStack stack) {
@@ -187,7 +192,7 @@ public class WandItem extends Item implements VisHolder {
     public static ItemStack brimming(ItemStack stack) {
         AspectList full = AspectList.EMPTY;
         for (Holder<Aspect> aspect : ModAspects.primals()) {
-            full = full.add(aspect, capacity(stack) * FINE);
+            full = full.add(aspect, fineCapacity(stack));
         }
         stack.set(ModDataComponents.VIS.get(), full);
         return stack;
@@ -203,7 +208,7 @@ public class WandItem extends Item implements VisHolder {
             return points;
         }
         int store = fine(stack).get(aspect) + points * FINE;
-        int leftover = Math.max(store - capacity(stack) * FINE, 0);
+        int leftover = Math.max(store - fineCapacity(stack), 0);
         if (doIt) {
             put(stack, aspect, points * FINE);
         }
@@ -212,12 +217,12 @@ public class WandItem extends Item implements VisHolder {
 
     public static java.util.List<Holder<Aspect>> withRoom(ItemStack stack) {
         return ModAspects.primals().stream()
-                .filter(aspect -> fine(stack).get(aspect) < capacity(stack) * FINE).toList();
+                .filter(aspect -> fine(stack).get(aspect) < fineCapacity(stack)).toList();
     }
 
     // in hundredths, as the vis net counts
     public static int room(ItemStack stack, Holder<Aspect> aspect) {
-        return Math.max(0, capacity(stack) * FINE - fine(stack).get(aspect));
+        return Math.max(0, fineCapacity(stack) - fine(stack).get(aspect));
     }
 
     public static void addFine(ItemStack stack, Holder<Aspect> aspect, int amount) {
@@ -228,7 +233,7 @@ public class WandItem extends Item implements VisHolder {
         if (!aspect.value().isPrimal()) {
             return amount;
         }
-        int room = capacity(stack) * FINE;
+        int room = fineCapacity(stack);
         AspectList stored = fine(stack);
         int after = Math.min(room, stored.get(aspect) + amount);
         stack.set(ModDataComponents.VIS.get(), stored.withAmount(aspect, after));
@@ -250,7 +255,7 @@ public class WandItem extends Item implements VisHolder {
             return;
         }
         java.util.List<Holder<Aspect>> low = trickles.stream()
-                .filter(aspect -> fine(stack).get(aspect) < capacity(stack) * FINE / TRICKLES_BELOW).toList();
+                .filter(aspect -> fine(stack).get(aspect) < fineCapacity(stack) / TRICKLES_BELOW).toList();
         if (!low.isEmpty()) {
             put(stack, low.get(player.getRandom().nextInt(low.size())), FINE);
         }

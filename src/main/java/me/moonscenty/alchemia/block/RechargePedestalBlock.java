@@ -125,8 +125,7 @@ public class RechargePedestalBlock extends BaseEntityBlock {
         }
         ItemStack wand = pedestal.getItem(0);
         float full = me.moonscenty.alchemia.item.WandItem.fine(wand).total()
-                / ((float) me.moonscenty.alchemia.item.WandItem.capacity(wand)
-                        * me.moonscenty.alchemia.item.WandItem.FINE * 6.0F);
+                / ((float) me.moonscenty.alchemia.item.WandItem.fineCapacity(wand) * 6.0F);
         return net.minecraft.util.Mth.floor(full * 14.0F) + 1;
     }
 }

@@ -10,7 +10,6 @@ import me.moonscenty.alchemia.item.Worn;
 import me.moonscenty.alchemia.registry.ModSounds;
 import me.moonscenty.alchemia.registry.ModTags;
 import net.minecraft.core.registries.BuiltInRegistries;
-import net.minecraft.network.chat.Component;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
@@ -42,11 +41,19 @@ public final class Foci {
 
     private static ItemStack swap(Player player, Inventory bag, Spot spot, ItemStack wand) {
         ItemStack taken = read(bag, spot).copy();
-        // the old focus goes into the slot just vacated
-        write(bag, spot, WandItem.focus(wand).copy());
-        WandItem.setFocus(wand, taken);
-        say(player, taken, true);
-        return taken;
+        write(bag, spot, ItemStack.EMPTY);
+        click(player, 1.0F);
+        // original changeFocus: the old focus goes to a pouch first, then the bag; if neither has room it stays on
+        ItemStack old = WandItem.focus(wand);
+        if (!old.isEmpty() && stow(bag, old.copy())) {
+            WandItem.setFocus(wand, ItemStack.EMPTY);
+        }
+        if (WandItem.focus(wand).isEmpty()) {
+            WandItem.setFocus(wand, taken);
+        } else {
+            stow(bag, taken);
+        }
+        return WandItem.focus(wand);
     }
 
     public static ItemStack remove(Player player, ItemStack wand) {
@@ -54,11 +61,11 @@ public final class Foci {
         if (fitted.isEmpty()) {
             return ItemStack.EMPTY;
         }
-        WandItem.setFocus(wand, ItemStack.EMPTY);
-        if (!intoPouch(player.getInventory(), fitted) && !player.getInventory().add(fitted)) {
-            player.drop(fitted, false);
+        if (!stow(player.getInventory(), fitted)) {
+            return ItemStack.EMPTY;
         }
-        say(player, fitted, false);
+        WandItem.setFocus(wand, ItemStack.EMPTY);
+        click(player, 0.9F);
         return fitted;
     }
 
@@ -162,12 +169,13 @@ public final class Foci {
         return written.toString();
     }
 
-    private static void say(Player player, ItemStack focus, boolean fitted) {
-        player.displayClientMessage(Component.translatable(
-                fitted ? "item.alchemia.wand.focus_fitted" : "item.alchemia.wand.focus_removed",
-                focus.getHoverName()), true);
+    private static void click(Player player, float pitch) {
         player.level().playSound(null, player.blockPosition(), ModSounds.CAMERA_TICKS.get(),
-                SoundSource.PLAYERS, 0.3F, fitted ? 1.0F : 0.9F);
+                SoundSource.PLAYERS, 0.3F, pitch);
+    }
+
+    private static boolean stow(Inventory bag, ItemStack focus) {
+        return intoPouch(bag, focus) || bag.add(focus);
     }
 
     public static List<ItemStack> carried(Player player) {

@@ -6,7 +6,6 @@ import java.util.List;
 import me.moonscenty.alchemia.registry.ModDataComponents;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
-import net.minecraft.network.chat.Component;
 import net.minecraft.util.Mth;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.player.Player;
@@ -28,7 +27,8 @@ public class ElementalShovelItem extends ShovelItem {
     @Override
     public InteractionResult useOn(UseOnContext context) {
         Player player = context.getPlayer();
-        if (player == null || player.isShiftKeyDown()) {
+        // original onItemUse lays whether sneaking or not
+        if (player == null) {
             return super.useOn(context);
         }
         Level level = context.getLevel();
@@ -51,6 +51,9 @@ public class ElementalShovelItem extends ShovelItem {
                 break;
             }
             level.setBlock(at, put, 3);
+            if (level instanceof net.minecraft.server.level.ServerLevel server) {
+                me.moonscenty.alchemia.network.BlockSparkle.send(server, at, put == laying ? 0x803200 : 3, 4);
+            }
             level.playSound(null, at, put.getSoundType().getPlaceSound(),
                     net.minecraft.sounds.SoundSource.BLOCKS, 0.6F, 0.9F + level.random.nextFloat() * 0.2F);
             context.getItemInHand().hurtAndBreak(1, player,
@@ -164,6 +167,5 @@ public class ElementalShovelItem extends ShovelItem {
     public static void turn(Player player, ItemStack shovel) {
         int next = (laying(shovel) + 1) % LAYINGS;
         shovel.set(ModDataComponents.SHOVEL_LAYING.get(), next);
-        player.displayClientMessage(Component.translatable("item.alchemia.elemental_shovel.laying." + next), true);
     }
 }

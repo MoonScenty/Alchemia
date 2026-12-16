@@ -1368,17 +1368,17 @@ TC4 연구 글에는 있는데 우리 코드에는 없는 동작이다. 글에�
 - ~~[소, 우리만] Infusion Matrix가 받침 재료를 먹을 때 마법부여대 소리를 낸다. — `block/entity/InfusionMatrixBlockEntity.java:533`~~ (2026-12-16 고침)
 - ~~[소] Arcane Bore 대상이 캐기 직전 공기가 되어도 TC4는 곡괭이 내구도·조명·시간을 그대로 쓴다. — `TileArcaneBore.java:306,398-437` vs `ArcaneBoreBlockEntity.java:241-245`~~ (TC4 버그로 보고 고친 채로 둠, 2026-12-16)
 - ~~[소] Arcane Spa 위쪽 면은 TC4에서 채우기도 막는다. — `TileSpa.java:283-289` vs `SpaBlockEntity.java:160,183`~~ (2026-12-16 고침)
-- [소, TC4 버그일 수 있음] Focal Manipulator 작업 중 포커스를 바꿔 끼우면 TC4는 칸만 비어 있으면 새 포커스에 강화를 넣는다. 우리는 진행을 버린다. — `TileFocalManipulator.java`, `ItemFocusBasic.java:143` vs `FocalManipulatorBlockEntity.java:78,105,190`
+- ~~[소, TC4 버그일 수 있음] Focal Manipulator 작업 중 포커스를 바꿔 끼우면 TC4는 칸만 비어 있으면 새 포커스에 강화를 넣는다. 우리는 진행을 버린다. — `TileFocalManipulator.java`, `ItemFocusBasic.java:143` vs `FocalManipulatorBlockEntity.java:78,105,190`~~ (TC4 버그로 보고 고친 채로 둠, 2026-12-16)
 
 ### 아이템·완드
 - ~~[중] Boots of the Traveller 공중 조종이 듣지 않는다. 1.21 공중 이동은 `getFlyingSpeed`만 쓰고 `setSpeed`는 덮인다. TC4는 0.05(떠 있으면 0.03). — `items/armor/ItemBootsTraveller.java:50-79` vs `item/TravellerBootsEvents.java:74-75`~~ (2026-12-16 고침)
-- [중, TC4 버그] 포커스 강화로 바뀐 비용을 TC4는 받지 않는다. 시전 때 `getVisCost`에 완드 스택을 넘기는데 강화는 포커스 스택에 있어서 늘 기본 비용이다(툴팁만 강화 값). Equal Trade만 포커스 스택을 넘겨 강화 비용을 받는다. 우리는 모두 강화 비용을 받는다. — `foci/ItemFocusFire.java:62,85`, `ItemFocusBasic.java:157` 등 vs `wand/FocusUpgrades.java:197-279`
-- [소] Elemental Shovel: TC4는 웅크림과 상관없이 놓고, 미리보기는 웅크릴 때만, 놓을 때 반짝인다. 우리는 반대이고 반짝임이 없다. — `ItemElementalShovel.java` vs `item/tool/ElementalShovelItem.java:81-113`, `client/ShovelPreview.java:26`
-- [소, 우리만] Elemental Shovel 방향 바꿀 때 액션바 문구. — `ElementalShovelItem.java:216`
-- [소] Sword of the Zephyr는 TC4에서 플레이어 말고 모든 엔티티(아이템·발사체 포함)를 민다. — `ItemElementalSword.java:~55-80` vs `item/ElementalSwordItem.java:179-187`
-- [소] 포커스를 바꾸면 TC4는 뺀 포커스를 Focus Pouch에 먼저 넣고, 문구 없이 소리만 낸다. — `WandManager.java:564-669` vs `wand/Foci.java:165-171`
-- [소] 셉터 용량을 TC4는 실수로 계산한다(Wood 37.5, 우리 37). — `ItemWandCasting.java:82-84` vs `item/WandItem.java:104-106`
-- [소] Thaumostatic Harness 툴팁에 TC4는 넣은 Jar의 상을 보인다. — `ItemHoverHarness.java:106-122`
+- ~~[중, TC4 버그] 포커스 강화로 바뀐 비용을 TC4는 받지 않는다. 시전 때 `getVisCost`에 완드 스택을 넘기는데 강화는 포커스 스택에 있어서 늘 기본 비용이다(툴팁만 강화 값). Equal Trade만 포커스 스택을 넘겨 강화 비용을 받는다. 우리는 모두 강화 비용을 받는다. — `foci/ItemFocusFire.java:62,85`, `ItemFocusBasic.java:157` 등 vs `wand/FocusUpgrades.java:197-279`~~ (TC4 버그로 보고 고친 채로 둠, 2026-12-16)
+- ~~[소] Elemental Shovel: TC4는 웅크림과 상관없이 놓고, 미리보기는 웅크릴 때만, 놓을 때 반짝인다. 우리는 반대이고 반짝임이 없다. — `ItemElementalShovel.java` vs `item/tool/ElementalShovelItem.java:81-113`, `client/ShovelPreview.java:26`~~ (2026-12-16 고침)
+- ~~[소, 우리만] Elemental Shovel 방향 바꿀 때 액션바 문구. — `ElementalShovelItem.java:216`~~ (2026-12-16 고침)
+- ~~[소] Sword of the Zephyr는 TC4에서 플레이어 말고 모든 엔티티(아이템·발사체 포함)를 민다. — `ItemElementalSword.java:~55-80` vs `item/ElementalSwordItem.java:179-187`~~ (2026-12-16 고침)
+- ~~[소] 포커스를 바꾸면 TC4는 뺀 포커스를 Focus Pouch에 먼저 넣고, 문구 없이 소리만 낸다. — `WandManager.java:564-669` vs `wand/Foci.java:165-171`~~ (2026-12-16 고침)
+- ~~[소] 셉터 용량을 TC4는 실수로 계산한다(Wood 37.5, 우리 37). — `ItemWandCasting.java:82-84` vs `item/WandItem.java:104-106`~~ (2026-12-16 고침)
+- ~~[소] Thaumostatic Harness 툴팁에 TC4는 넣은 Jar의 상을 보인다. — `ItemHoverHarness.java:106-122`~~ (상은 이미 보였고, 이름순·할인 줄 위로 맞춤, 2026-12-16)
 
 ### 엔티티·골렘
 - ~~[중] Visor 쓴 골렘이 죽인 몹이 플레이어 전용 드롭(Blaze Rod 등)을 내지 않는다. 우리는 `lastHurtByPlayer`를 비워 둔다. — `EntityGolemBase.java:1167` vs `entity/golem/Golem.java:872`~~ (2026-12-16 고침)

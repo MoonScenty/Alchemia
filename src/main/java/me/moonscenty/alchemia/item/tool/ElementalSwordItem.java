@@ -57,7 +57,6 @@ public class ElementalSwordItem extends SwordItem {
         return ElementalTools.HELD_FOREVER;
     }
 
-    // other players are not pushed, as in the original
     @Override
     public void onUseTick(Level level, LivingEntity holder, ItemStack stack, int left) {
         int held = getUseDuration(stack, holder) - left;
@@ -71,10 +70,9 @@ public class ElementalSwordItem extends SwordItem {
         holder.fallDistance /= (float) CUSHIONS;
         holder.hurtMarked = true;
 
-        for (LivingEntity near : level.getEntitiesOfClass(LivingEntity.class,
-                holder.getBoundingBox().inflate(REACHES),
-                other -> other != holder && !(other instanceof Player) && other.isAlive()
-                        && other != holder.getVehicle())) {
+        // original: everything but players, dropped items and arrows included
+        for (Entity near : level.getEntities(holder, holder.getBoundingBox().inflate(REACHES),
+                other -> !(other instanceof Player) && other.isAlive() && other != holder.getVehicle())) {
             Vec3 away = near.position().subtract(holder.position());
             double far = away.length() + 0.1;
             near.setDeltaMovement(near.getDeltaMovement().add(away.scale(1.0 / THROWS / far)));

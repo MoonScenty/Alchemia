@@ -36,6 +36,15 @@ public class SceptreTests {
     }
 
     @GameTest(template = TEMPLATE)
+    public static void aWoodSceptreHoldsThirtySevenAndAHalf(GameTestHelper helper) {
+        ItemStack wood = WandItem.sceptre(ModWandParts.WOOD,
+                ModWandParts.IRON);
+        helper.assertValueEqual(WandItem.fineCapacity(wood), 3750, "half again twenty-five, to the hundredth");
+        helper.assertValueEqual(WandItem.capacity(wood), 37, "shown as whole vis");
+        helper.succeed();
+    }
+
+    @GameTest(template = TEMPLATE)
     public static void aSceptreIsMadeAndPricedByWhatWentIn(GameTestHelper helper) {
         ItemStack gold = new ItemStack(ModItems.WAND_CAPS.get("gold").get());
         CraftingInput grid = bench(gold, new ItemStack(ModItems.WAND_RODS.get("greatwood").get()));

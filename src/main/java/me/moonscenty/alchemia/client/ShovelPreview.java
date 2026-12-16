@@ -23,7 +23,8 @@ public final class ShovelPreview {
     public static void onHighlight(RenderHighlightEvent.Block event) {
         Minecraft client = Minecraft.getInstance();
         var player = client.player;
-        if (player == null || client.level == null || player.isShiftKeyDown()
+        // original getArchitectBlocks: only while sneaking
+        if (player == null || client.level == null || !player.isShiftKeyDown()
                 || !(player.getMainHandItem().getItem() instanceof ElementalShovelItem)) {
             return;
         }

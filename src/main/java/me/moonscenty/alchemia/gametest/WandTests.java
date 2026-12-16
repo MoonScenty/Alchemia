@@ -136,6 +136,19 @@ public class WandTests {
     }
 
     @GameTest(template = TEMPLATE)
+    public static void aFocusWithNowhereToGoStaysOn(GameTestHelper helper) {
+        Player player = helper.makeMockPlayer(GameType.SURVIVAL);
+        ItemStack wand = WandItem.of(ModWandParts.WOOD, ModWandParts.IRON);
+        WandItem.setFocus(wand, new ItemStack(ModItems.FOCI.get("fire").get()));
+        for (int slot = 0; slot < player.getInventory().items.size(); slot++) {
+            player.getInventory().items.set(slot, new ItemStack(net.minecraft.world.item.Items.DIRT, 64));
+        }
+        Foci.remove(player, wand);
+        helper.assertTrue(WandItem.focus(wand).is(ModItems.FOCI.get("fire").get()), "a full bag leaves it fitted");
+        helper.succeed();
+    }
+
+    @GameTest(template = TEMPLATE)
     public static void twoOfAKindAreToldApartByWhatIsInThem(GameTestHelper helper) {
         Player player = helper.makeMockPlayer(GameType.SURVIVAL);
         ItemStack wand = WandItem.of(ModWandParts.WOOD, ModWandParts.IRON);

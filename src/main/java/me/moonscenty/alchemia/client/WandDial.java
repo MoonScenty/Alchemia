@@ -75,7 +75,7 @@ public final class WandDial {
         ItemStack fitted = WandItem.focus(stack);
         Focus focus = fitted.getItem() instanceof FocusItem item ? item.focus(fitted) : null;
         // original reads centivis, so sub-vis changes still show an arrow
-        int most = Math.max(1, WandItem.capacity(stack) * WandItem.FINE);
+        int most = Math.max(1, WandItem.fineCapacity(stack));
 
         RenderSystem.enableBlend();
         RenderSystem.defaultBlendFunc();
