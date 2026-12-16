@@ -1272,11 +1272,11 @@ TC4 연구 글에는 있는데 우리 코드에는 없는 동작이다. 글에�
 - ~~[중] 주입 마법부여 연구 페이지(인챈트 이름·단계 돌림, 경험치)가 없다. — `GuiResearchRecipe.java:1368-1500`~~ (2026-12-16 고침)
 - ~~[중] 연구 페이지에서 재료를 눌러 그 연구로 가기와 되돌아가기가 없다. — `GuiResearchRecipe.java:195-243,1513-1597`~~ (2026-12-16 고침)
 - [소] Arcane Bore가 캘 때 블록 조각이 굴착기로 날아오지 않는다. — `ClientProxy.java:883`
-- [소] 포커스 키: TC4는 누르면 곧장 바퀴가 뜨고 웅크리고 누르면 포커스를 뺀다. 짧게 눌러 다음으로 넘기기는 TC5식. — `lib/events/KeyHandler.java:48-60` vs `client/WandKeys.java:60`
+- ~~[소] 포커스 키: TC4는 누르면 곧장 바퀴가 뜨고 웅크리고 누르면 포커스를 뺀다. 짧게 눌러 다음으로 넘기기는 TC5식. — `lib/events/KeyHandler.java:48-60` vs `client/WandKeys.java:60`~~ (2026-12-16 고침)
 - [소] 인벤토리 상 표시 위치(마우스 옆)·배경 없음·숫자 테두리. — `ClientTickEventsFML.java:677-735` vs `client/AspectOverlay.java`
 - [소] 우리만 있는 툴팁: Alchemical Furnace 유리, Arcane Worktable 상 원·결과 칸, 모자란 값 빨간 숫자.
 - [소] Thaumatorium 출력 표시: TC4는 고를 수 있는 것을 회색으로 깜빡인다. — `GuiThaumatorium.java:192`
-- [소] 포커스 바퀴: 툴팁 왼쪽 위 고정, 닫힐 때 줄어듦, 처음 회전. — `REHWandHandler.java:53-285`
+- ~~[소] 포커스 바퀴: 툴팁 왼쪽 위 고정, 닫힐 때 줄어듦, 처음 회전. — `REHWandHandler.java:53-285`~~ (2026-12-16 고침)
 - [소] 연구 페이지 화살표 꿈틀거림, 비전 페이지 흐린 완드 그림. 화살표·PageUp 키는 우리만. — 화살표 꿈틀거림은 고침(2026-12-16).
 - [소] Focal Manipulator 준비 아이콘·반짝이·툴팁 자리. — 준비 아이콘·반짝이는 고침(2026-12-16). 툴팁 자리는 남음.
 - ~~[소] Note Block 음 표시가 두 번 그려진다(Goggles와 NoteSight).~~ (2026-12-16 고침)

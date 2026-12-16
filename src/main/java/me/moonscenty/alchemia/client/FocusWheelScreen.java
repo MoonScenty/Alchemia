@@ -8,9 +8,11 @@ import me.moonscenty.alchemia.Alchemia;
 import me.moonscenty.alchemia.item.WandItem;
 import me.moonscenty.alchemia.network.ChooseFocus;
 import me.moonscenty.alchemia.wand.Foci;
+import net.minecraft.ChatFormatting;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.network.chat.CommonComponents;
+import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.Mth;
 import net.minecraft.world.item.ItemStack;
@@ -25,22 +27,26 @@ public class FocusWheelScreen extends Screen {
     private static final float RING_SHADE = 0.5F;
     private static final float OUTER = 2.75F;
     private static final float INNER = 2.55F;
-    private static final float TURNS = 0.5F;
 
     private static final int HALF = 8;
-    private static final double OVER = 10.0;
+    private static final int OVER = 10;
     private static final float GROWS = 1.3F;
-    private static final float GROWS_BY = 0.05F;
-    private static final float OPENS_BY = 0.15F;
+    // original REHWandHandler: one step a frame, no faster than one each 5 ms
+    private static final long STEP_MS = 5L;
+    private static final float OPENS_BY = 0.05F;
+    private static final float GROWS_BY = 0.025F;
+    private static final int TIP_X = -4;
+    private static final int TIP_Y = 20;
 
     private final List<ItemStack> carried;
     private final ItemStack fitted;
     private final int key;
+    private final float[] grown;
 
     private float open;
-    private float grown;
+    private long nextStep;
     private int under = -1;
-    private boolean chosen;
+    private boolean closing;
 
     public FocusWheelScreen(List<ItemStack> carried, ItemStack fitted, int key) {
         super(CommonComponents.EMPTY);
@@ -49,6 +55,8 @@ public class FocusWheelScreen extends Screen {
         this.carried = List.copyOf(once.values());
         this.fitted = fitted;
         this.key = key;
+        this.grown = new float[this.carried.size()];
+        java.util.Arrays.fill(grown, 1.0F);
     }
 
     @Override
@@ -66,66 +74,86 @@ public class FocusWheelScreen extends Screen {
         }
         // a key release (e.g. a mouse button) may never reach a screen, so poll it too
         if (!WandKeys.CHANGE_FOCUS.isDown()) {
-            choose();
-            onClose();
+            shut(true);
         }
     }
 
     @Override
     public void render(GuiGraphics graphics, int mouseX, int mouseY, float partial) {
-        open = Math.min(1.0F, open + OPENS_BY);
+        step();
+        if (closing && open <= 0.0F) {
+            onClose();
+            return;
+        }
         int middleX = width / 2;
         int middleY = height / 2;
-        float room = (ROOM + carried.size() * ROOM_EACH) * open;
+        float room = ROOM + carried.size() * ROOM_EACH;
         float age = minecraft == null || minecraft.player == null ? 0.0F
-                : minecraft.player.tickCount + partial;
+                : minecraft.player.tickCount % 720 / 2.0F + partial;
 
-        rings(graphics, middleX, middleY, room, age);
+        rings(graphics, middleX, middleY, room * open, age);
+        ItemStack tip = null;
         if (!fitted.isEmpty()) {
             graphics.renderItem(fitted, middleX - HALF, middleY - HALF);
-        }
-
-        under = -1;
-        for (int which = 0; which < carried.size(); which++) {
-            int[] at = place(which, middleX, middleY, room);
-            if (Mth.square(mouseX - at[0]) + Mth.square(mouseY - at[1]) <= Mth.square(OVER)) {
-                under = which;
+            if (Math.abs(mouseX - middleX) <= OVER && Math.abs(mouseY - middleY) <= OVER) {
+                tip = fitted;
             }
         }
-        grown = under < 0 ? 1.0F : Math.min(GROWS, grown + GROWS_BY);
 
+        if (!closing) {
+            under = -1;
+        }
+        graphics.pose().pushPose();
+        graphics.pose().translate(middleX, middleY, 0.0F);
+        graphics.pose().scale(open, open, 1.0F);
         for (int which = 0; which < carried.size(); which++) {
-            int[] at = place(which, middleX, middleY, room);
+            // original: the foci swing a quarter turn into place as the wheel opens
+            float round = -90.0F * open + 360.0F * which / carried.size();
+            float x = Mth.cos(round * Mth.DEG_TO_RAD) * room;
+            float y = Mth.sin(round * Mth.DEG_TO_RAD) * room;
             graphics.pose().pushPose();
-            graphics.pose().translate(at[0], at[1], 0.0F);
-            if (which == under) {
-                graphics.pose().scale(grown, grown, 1.0F);
-            }
+            graphics.pose().translate(x, y, 100.0F);
+            graphics.pose().scale(grown[which], grown[which], 1.0F);
             graphics.pose().translate(-HALF, -HALF, 0.0F);
             graphics.renderItem(carried.get(which), 0, 0);
             graphics.pose().popPose();
+            if (!closing && Math.abs(mouseX - middleX - (int) x) <= OVER
+                    && Math.abs(mouseY - middleY - (int) y) <= OVER) {
+                under = which;
+            }
+        }
+        graphics.pose().popPose();
+        if (!closing && under >= 0) {
+            tip = carried.get(under);
         }
 
-        if (under >= 0) {
-            graphics.renderTooltip(font, carried.get(under), mouseX, mouseY);
-        } else if (!fitted.isEmpty() && Math.abs(mouseX - middleX) <= OVER && Math.abs(mouseY - middleY) <= OVER) {
-            graphics.renderTooltip(font, fitted, mouseX, mouseY);
+        if (tip != null && minecraft != null) {
+            List<Component> lines = new java.util.ArrayList<>(getTooltipFromItem(minecraft, tip));
+            lines.set(0, lines.get(0).copy().withStyle(ChatFormatting.AQUA));
+            // original: the tip sits in the top left corner, not by the mouse
+            graphics.renderComponentTooltip(font, lines, TIP_X, TIP_Y);
         }
     }
 
-    private int[] place(int which, int middleX, int middleY, float room) {
-        float round = -90.0F + 360.0F * which / Math.max(1, carried.size());
-        return new int[] {
-                middleX + (int) (Mth.cos(round * Mth.DEG_TO_RAD) * room),
-                middleY + (int) (Mth.sin(round * Mth.DEG_TO_RAD) * room)};
+    private void step() {
+        long now = net.minecraft.Util.getMillis();
+        if (now <= nextStep) {
+            return;
+        }
+        nextStep = now + STEP_MS;
+        open = closing ? Math.max(0.0F, open - OPENS_BY) : Math.min(1.0F, open + OPENS_BY);
+        for (int which = 0; which < grown.length; which++) {
+            grown[which] = which == under ? Math.min(GROWS, grown[which] + GROWS_BY)
+                    : Math.max(1.0F, grown[which] - GROWS_BY);
+        }
     }
 
     private void rings(GuiGraphics graphics, int middleX, int middleY, float room, float age) {
         RenderSystem.enableBlend();
         RenderSystem.defaultBlendFunc();
         graphics.setColor(RING_SHADE, RING_SHADE, RING_SHADE, RING_SHADE);
-        ring(graphics, RING, middleX, middleY, room * OUTER, age * TURNS);
-        ring(graphics, RING_BACK, middleX, middleY, room * INNER, -age * TURNS);
+        ring(graphics, RING, middleX, middleY, room * OUTER, age);
+        ring(graphics, RING_BACK, middleX, middleY, room * INNER, -age);
         graphics.setColor(1.0F, 1.0F, 1.0F, 1.0F);
     }
 
@@ -142,8 +170,7 @@ public class FocusWheelScreen extends Screen {
     @Override
     public boolean keyReleased(int pressed, int scancode, int modifiers) {
         if (pressed == key) {
-            choose();
-            onClose();
+            shut(true);
             return true;
         }
         return super.keyReleased(pressed, scancode, modifiers);
@@ -151,20 +178,23 @@ public class FocusWheelScreen extends Screen {
 
     @Override
     public boolean mouseClicked(double mouseX, double mouseY, int button) {
-        if (under >= 0) {
-            choose();
-            onClose();
+        if (!closing && under >= 0 && button == 0) {
+            shut(true);
             return true;
         }
         return super.mouseClicked(mouseX, mouseY, button);
     }
 
-    private void choose() {
-        if (chosen || under < 0) {
+    // original: the focus under the mouse is fitted, then the wheel shrinks away
+    private void shut(boolean choose) {
+        if (closing) {
             return;
         }
-        chosen = true;
-        PacketDistributor.sendToServer(new ChooseFocus(Foci.name(carried.get(under))));
+        closing = true;
+        WandKeys.lock();
+        if (choose && under >= 0) {
+            PacketDistributor.sendToServer(new ChooseFocus(Foci.name(carried.get(under))));
+        }
     }
 
     @Override

@@ -30,9 +30,9 @@ public final class WandKeys {
     public static final KeyMapping HOVER = new KeyMapping("key.alchemia.hover",
             KeyConflictContext.IN_GAME, InputConstants.Type.KEYSYM, InputConstants.KEY_H, CATEGORY);
 
-    private static final int HELD_FOR = 5;
-
-    private static int held;
+    // original KeyHandler.radialLock: once the wheel is shut, it waits for the key to come up
+    private static boolean locked;
+    private static boolean wasDown;
 
     private WandKeys() {
     }
@@ -66,29 +66,34 @@ public final class WandKeys {
                 || inHand instanceof me.moonscenty.alchemia.item.tool.ElementalShovelItem)) {
             PacketDistributor.sendToServer(new me.moonscenty.alchemia.network.ToolSetting());
         }
-        if (!(inHand instanceof WandItem) || WandItem.isSceptre(player.getMainHandItem()) || client.screen != null) {
-            held = 0;
+        boolean down = CHANGE_FOCUS.isDown();
+        boolean pressed = down && !wasDown;
+        wasDown = down;
+        if (pressed) {
+            locked = false;
+        }
+        if (!down || locked || client.screen != null || !(inHand instanceof WandItem)
+                || WandItem.isSceptre(player.getMainHandItem())) {
             return;
         }
+        // original: held down the wheel is up at once; held down crouching, the focus comes off
+        if (player.isShiftKeyDown()) {
+            if (pressed) {
+                PacketDistributor.sendToServer(new ChangeFocus());
+            }
+            return;
+        }
+        openWheel(client, player);
+    }
 
-        if (CHANGE_FOCUS.isDown()) {
-            held++;
-            if (held == HELD_FOR && !player.isShiftKeyDown()) {
-                openWheel(client, player);
-            }
-            return;
-        }
-        if (held > 0) {
-            if (held < HELD_FOR || player.isShiftKeyDown()) {
-                PacketDistributor.sendToServer(new ChangeFocus(player.isShiftKeyDown()));
-            }
-            held = 0;
-        }
+    public static void lock() {
+        locked = true;
     }
 
     private static void openWheel(Minecraft client, LocalPlayer player) {
         var carried = me.moonscenty.alchemia.wand.Foci.carried(player);
         if (carried.isEmpty()) {
+            locked = true;
             return;
         }
         client.setScreen(new FocusWheelScreen(carried,

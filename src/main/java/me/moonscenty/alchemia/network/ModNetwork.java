@@ -85,13 +85,8 @@ public class ModNetwork {
     // the wand comes from the server-side hand, not the packet, so a lagging client cannot target the wrong item
     private static void onChangeFocus(ChangeFocus payload, IPayloadContext context) {
         withWand(context, (player, wand) -> {
-            if (WandItem.isSceptre(wand)) {
-                return;
-            }
-            if (payload.remove()) {
+            if (!WandItem.isSceptre(wand)) {
                 Foci.remove(player, wand);
-            } else {
-                Foci.next(player, wand);
             }
         });
     }
