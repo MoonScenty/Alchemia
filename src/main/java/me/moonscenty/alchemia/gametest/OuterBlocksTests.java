@@ -14,6 +14,12 @@ import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.monster.Zombie;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.world.entity.ExperienceOrb;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
+import net.minecraft.world.item.enchantment.Enchantments;
+import net.minecraft.world.phys.AABB;
 import net.neoforged.neoforge.gametest.GameTestHolder;
 import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 
@@ -79,6 +85,36 @@ public class OuterBlocksTests {
                 .isEmpty(), "drops nothing");
         helper.assertValueEqual(state.getDestroySpeed(helper.getLevel(), pos), 15.0F, "hardness 15");
         helper.assertValueEqual(ModBlocks.RUNED_STONE.get().getExplosionResistance(), 30.0F, "resistance 30");
+        helper.succeed();
+    }
+
+    @GameTest(template = TEMPLATE)
+    public static void silkTouchStillGetsExperienceFromTrappedStone(GameTestHelper helper) {
+        var level = helper.getLevel();
+        ItemStack pick = new ItemStack(Items.DIAMOND_PICKAXE);
+        pick.enchant(level.registryAccess().lookupOrThrow(Registries.ENCHANTMENT).getOrThrow(Enchantments.SILK_TOUCH), 1);
+        var player = net.neoforged.neoforge.common.util.FakePlayerFactory.getMinecraft(level);
+        for (Block block : new Block[] {ModBlocks.RUNED_STONE.get(), ModBlocks.CRAB_SPAWNER.get()}) {
+            BlockPos at = new BlockPos(16, 2, 16);
+            helper.setBlock(at, block);
+            var pos = helper.absolutePos(at);
+            Block.dropResources(helper.getBlockState(at), level, pos, level.getBlockEntity(pos), player, pick);
+            int worth = level.getEntitiesOfClass(ExperienceOrb.class, new AABB(pos).inflate(2)).stream()
+                    .mapToInt(ExperienceOrb::getValue).sum();
+            helper.assertTrue(worth > 0, block + " still pays out under silk touch");
+            helper.killAllEntitiesOfClass(ExperienceOrb.class);
+            helper.setBlock(at, Blocks.AIR);
+        }
+        helper.succeed();
+    }
+
+    @GameTest(template = TEMPLATE)
+    public static void researchTableAndChargedTotemReadAsTheOriginal(GameTestHelper helper) {
+        var table = new me.moonscenty.alchemia.research.ScanTarget.OfBlock(helper.getLevel(), BlockPos.ZERO,
+                ModBlocks.RESEARCH_TABLE.get().defaultBlockState()).aspects();
+        helper.assertValueEqual(table.get(me.moonscenty.alchemia.registry.ModAspects.MIND), 4, "Mind 4");
+        helper.assertTrue(table.get(me.moonscenty.alchemia.registry.ModAspects.TOOL) >= 1, "over the table's Tool");
+        helper.assertTrue(ModBlocks.CHARGED_OBSIDIAN_TOTEM.get().asItem() != Items.AIR, "the charged totem has an item");
         helper.succeed();
     }
 

@@ -4,9 +4,7 @@ import com.mojang.serialization.MapCodec;
 
 import me.moonscenty.alchemia.registry.ModBlockEntities;
 import net.minecraft.core.BlockPos;
-import net.minecraft.server.level.ServerLevel;
 import net.minecraft.util.RandomSource;
-import net.minecraft.util.valueproviders.UniformInt;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.BaseEntityBlock;
@@ -45,13 +43,11 @@ public class RunedStoneBlock extends BaseEntityBlock {
                 : createTickerHelper(type, ModBlockEntities.RUNED_STONE.get(), RunedStoneBlockEntity::tick);
     }
 
+    // original getExpDrop: one to four
     @Override
-    protected void spawnAfterBreak(BlockState state, ServerLevel level, BlockPos pos, ItemStack tool,
-            boolean dropExperience) {
-        super.spawnAfterBreak(state, level, pos, tool, dropExperience);
-        if (dropExperience) {
-            tryDropExperience(level, pos, tool, UniformInt.of(1, 4));
-        }
+    public int getExpDrop(BlockState state, net.minecraft.world.level.LevelAccessor level, BlockPos pos,
+            BlockEntity blockEntity, net.minecraft.world.entity.Entity breaker, ItemStack tool) {
+        return 1 + level.getRandom().nextInt(4);
     }
 
     @Override

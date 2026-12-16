@@ -60,7 +60,7 @@ public class ModItems {
     public static final DeferredItem<Item> SCRIBING_TOOLS = ITEMS.register("scribing_tools",
             () -> new Item(new Item.Properties().stacksTo(1).durability(100)));
     public static final DeferredItem<Item> RESEARCH_NOTES = ITEMS.register("research_notes",
-            () -> new ResearchNoteItem(new Item.Properties().rarity(Rarity.RARE)));
+            () -> new ResearchNoteItem(new Item.Properties().stacksTo(1).rarity(Rarity.RARE)));
 
     public static final DeferredItem<Item> THAUMONOMICON = ITEMS.register("thaumonomicon",
             () -> new ThaumonomiconItem(new Item.Properties().stacksTo(1).rarity(Rarity.UNCOMMON), false));

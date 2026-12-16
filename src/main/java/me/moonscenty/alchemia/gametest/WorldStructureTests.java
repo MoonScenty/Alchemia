@@ -212,7 +212,7 @@ public class WorldStructureTests {
         StructureTemplate tower = level.getStructureManager().get(Alchemia.id("village/desert/wizard_tower"))
                 .orElse(null);
         helper.assertTrue(tower != null, "the desert tower is there");
-        helper.assertValueEqual(tower.getSize(), new net.minecraft.core.Vec3i(6, 12, 6), "its size");
+        helper.assertValueEqual(tower.getSize(), new net.minecraft.core.Vec3i(8, 12, 6), "its size, room for the wizard");
         BlockPos corner = helper.absolutePos(new BlockPos(4, 1, 4));
         tower.placeInWorld(level, corner, corner, new StructurePlaceSettings(), level.random, Block.UPDATE_CLIENTS);
         helper.assertBlockPresent(Blocks.SANDSTONE, new BlockPos(5, 1, 6));
@@ -221,6 +221,7 @@ public class WorldStructureTests {
         List<Villager> wizards = level.getEntitiesOfClass(Villager.class, new AABB(corner).inflate(8),
                 villager -> villager.getVillagerData().getProfession() == ModProfessions.WIZARD.get());
         helper.assertValueEqual(wizards.size(), 1, "one wizard");
+        helper.assertValueEqual(wizards.getFirst().blockPosition(), corner.offset(7, 1, 1), "standing outside");
         helper.assertTrue(wizards.getFirst().getVillagerData().getType() == net.minecraft.world.entity.npc.VillagerType.DESERT,
                 "a desert wizard");
         wizards.forEach(villager -> villager.discard());

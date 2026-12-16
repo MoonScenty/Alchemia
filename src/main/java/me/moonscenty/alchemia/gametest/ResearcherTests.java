@@ -171,13 +171,24 @@ public class ResearcherTests {
 
         ResearchTableMenu table = table(player, new ResearchNote(id, List.of(), true, 0));
         table.copy(player);
-        helper.assertValueEqual(table.noteStack().getCount(), 2, "one copy made");
+        helper.assertValueEqual(notesHeld(player), 1, "one copy made");
+        helper.assertValueEqual(table.noteStack().getCount(), 1, "the original stays on the table");
         helper.assertValueEqual(table.note().copies(), 1, "and counted");
         for (var aspect : entry.requirements().sortedByName()) {
             helper.assertValueEqual(PlayerKnowledge.of(player).points(aspect), 1, "paid in full");
         }
         table.copy(player);
-        helper.assertValueEqual(table.noteStack().getCount(), 2, "the second copy costs more than is left");
+        helper.assertValueEqual(notesHeld(player), 1, "the second copy costs more than is left");
         helper.succeed();
+    }
+
+    private static int notesHeld(Player player) {
+        int held = 0;
+        for (ItemStack stack : player.getInventory().items) {
+            if (stack.is(me.moonscenty.alchemia.registry.ModItems.RESEARCH_NOTES.get())) {
+                held += stack.getCount();
+            }
+        }
+        return held;
     }
 }

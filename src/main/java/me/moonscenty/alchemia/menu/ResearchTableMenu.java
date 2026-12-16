@@ -221,7 +221,11 @@ public class ResearchTableMenu extends AlchemiaMenu {
         ItemStack notes = noteStack();
         notes.set(ModDataComponents.RESEARCH_NOTE.get(),
                 new ResearchNote(note.research(), note.cells(), true, note.copies() + 1));
-        notes.grow(1);
+        // original grows the stack in the table past its size of one; here the copy goes to the copier
+        ItemStack copy = notes.copyWithCount(1);
+        if (!player.getInventory().add(copy)) {
+            player.drop(copy, false);
+        }
         access.execute((level, where) -> level.playSound(null, where, ModSounds.LEARN.get(), SoundSource.BLOCKS,
                 1.0F, 1.0F));
         table.setChanged();

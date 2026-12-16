@@ -60,7 +60,7 @@ public class ItemValueTests {
 
         helper.assertValueEqual(new ItemStack(ModItems.LOOT_BAG_COMMON.get()).getMaxStackSize(), 16, "bags stack to 16");
         helper.assertValueEqual(new ItemStack(ModItems.PRIMAL_CHARM.get()).getMaxStackSize(), 1, "a charm alone");
-        helper.assertValueEqual(new ItemStack(ModItems.RESEARCH_NOTES.get()).getMaxStackSize(), 64, "notes to 64");
+        helper.assertValueEqual(new ItemStack(ModItems.RESEARCH_NOTES.get()).getMaxStackSize(), 1, "notes alone, as the original");
         helper.succeed();
     }
 }

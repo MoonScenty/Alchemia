@@ -87,7 +87,8 @@ public class ModVillageHouseProvider implements DataProvider {
     }
 
     private static House wizardTower(Kind kind) {
-        House house = new House(kind, 6, 12, 6, 0);
+        // two empty columns to the east, so the wizard can stand outside as in the original
+        House house = new House(kind, 8, 12, 6, 0);
         BlockState cobble = Blocks.COBBLESTONE.defaultBlockState();
         BlockState planks = Blocks.OAK_PLANKS.defaultBlockState();
         house.fill(2, 1, 2, 4, 11, 4, Blocks.AIR.defaultBlockState());
@@ -125,7 +126,8 @@ public class ModVillageHouseProvider implements DataProvider {
         house.set(2, 6, 2, Blocks.CHEST.defaultBlockState().setValue(ChestBlock.FACING, Direction.SOUTH), loot);
         house.door(3, 1, 1);
         house.entrance(3, 0, 0);
-        house.villager(3, 1, 3, ModProfessions.WIZARD.getId().toString());
+        // original spawnVillagers(7, 1, 1): beside the tower, not in it
+        house.villager(7, 1, 1, ModProfessions.WIZARD.getId().toString());
         return house;
     }
 

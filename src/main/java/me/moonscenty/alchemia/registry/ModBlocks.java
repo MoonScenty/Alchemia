@@ -563,7 +563,8 @@ public class ModBlocks {
             register("obsidian_totem", () -> new me.moonscenty.alchemia.block.totem.ObsidianTotemBlock(
                     obsidianWork()));
     public static final DeferredBlock<me.moonscenty.alchemia.block.totem.ChargedObsidianTotemBlock>
-            CHARGED_OBSIDIAN_TOTEM = registerBlockOnly("charged_obsidian_totem",
+            // original getSubBlocks lists meta 8 too, so it has an item
+            CHARGED_OBSIDIAN_TOTEM = register("charged_obsidian_totem",
                     () -> new me.moonscenty.alchemia.block.totem.ChargedObsidianTotemBlock(obsidianWork()));
 
     public static final DeferredBlock<Block> ANCIENT_ROCK = register("ancient_rock",

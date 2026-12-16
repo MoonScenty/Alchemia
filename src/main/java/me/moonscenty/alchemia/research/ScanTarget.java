@@ -56,6 +56,11 @@ public sealed interface ScanTarget {
                 return Aspects.of(me.moonscenty.alchemia.block.taint.TaintFibreBlock.grown(
                         state.getValue(me.moonscenty.alchemia.block.taint.TaintFibreBlock.GROWTH)));
             }
+            // original blockTable 2: the table's own aspects and Mind 4; the two-part table has no item here
+            if (state.getBlock() instanceof me.moonscenty.alchemia.block.ResearchTableBlock) {
+                return Aspects.of(me.moonscenty.alchemia.registry.ModBlocks.WOODEN_TABLE.get().asItem())
+                        .add(me.moonscenty.alchemia.registry.ModAspects.MIND, 4);
+            }
             return Aspects.of(state.getBlock().asItem());
         }
 

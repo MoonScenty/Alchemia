@@ -116,6 +116,7 @@ public class ModBlockStateProvider extends BlockStateProvider {
                     .build());
         }
         simpleBlockItem(ModBlocks.OBSIDIAN_TOTEM.get(), tile);
+        simpleBlockItem(ModBlocks.CHARGED_OBSIDIAN_TOTEM.get(), tile);
     }
 
     // original render type 1: a crossed stem, the pod itself drawn by ManaPodRenderer

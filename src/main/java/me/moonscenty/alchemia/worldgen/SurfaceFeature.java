@@ -57,7 +57,8 @@ public class SurfaceFeature extends Feature<NoneFeatureConfiguration> {
         } else if (random.nextInt(40) == 0) {
             made |= ModFeatures.HILLTOP_STONES.get().place(none, level, generator, random, top);
         }
-        if (!made && random.nextInt(NodeGeneration.nodeRarity() * 10) == 0) {
+        // original generateTotem: only on new land
+        if (!made && !WorldgenSwitch.regenerating() && random.nextInt(NodeGeneration.nodeRarity() * 10) == 0) {
             int tx = origin.getX() + random.nextInt(16);
             int tz = origin.getZ() + random.nextInt(16);
             made = ModFeatures.OBSIDIAN_TOTEM.get().place(none, level, generator, random,

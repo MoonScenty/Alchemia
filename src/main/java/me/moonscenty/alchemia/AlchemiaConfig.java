@@ -50,6 +50,30 @@ public class AlchemiaConfig {
             .comment("Whether greatwood and silverwood grow wild.")
             .define("generateTrees", true);
 
+    // original World_Regeneration
+    public static final ModConfigSpec.ConfigValue<String> REGEN_KEY = COMMON_BUILDER
+            .comment("Marks the land already gone over. Land saved without this mark is gone over again with",
+                    "whatever is turned on below, so change it to run that once more.")
+            .define("regenKey", "DEFAULT");
+    public static final ModConfigSpec.BooleanValue REGEN_AURA_NODES = COMMON_BUILDER
+            .comment("Whether land made earlier gets aura nodes added.")
+            .define("regenAuraNodes", false);
+    public static final ModConfigSpec.BooleanValue REGEN_STRUCTURES = COMMON_BUILDER
+            .comment("Whether land made earlier gets mounds, eldritch rings and hilltop stones added.")
+            .define("regenStructures", false);
+    public static final ModConfigSpec.BooleanValue REGEN_CINNABAR_ORE = COMMON_BUILDER
+            .comment("Whether land made earlier gets cinnabar ore added.")
+            .define("regenCinnabarOre", false);
+    public static final ModConfigSpec.BooleanValue REGEN_AMBER_ORE = COMMON_BUILDER
+            .comment("Whether land made earlier gets amber ore added.")
+            .define("regenAmberOre", false);
+    public static final ModConfigSpec.BooleanValue REGEN_INFUSED_STONE = COMMON_BUILDER
+            .comment("Whether land made earlier gets infused stone added.")
+            .define("regenInfusedStone", false);
+    public static final ModConfigSpec.BooleanValue REGEN_TREES = COMMON_BUILDER
+            .comment("Whether land made earlier gets greatwood and silverwood added.")
+            .define("regenTrees", false);
+
     public static final ModConfigSpec.IntValue NODE_RARITY = COMMON_BUILDER
             .comment("About one chunk in this many gets an aura node. Totems are ten times rarer still.")
             .defineInRange("nodeRarity", 36, 1, 10000);

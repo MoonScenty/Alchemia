@@ -45,8 +45,10 @@ public class HilltopStonesFeature extends Feature<NoneFeatureConfiguration> {
             }
         }
         BlockState ground = level.getBlockState(o.below());
-        BlockState fill = ground.is(Blocks.GRASS_BLOCK) || ground.is(BlockTags.DIRT) || ground.is(Blocks.STONE)
-                ? ground : Blocks.DIRT.defaultBlockState();
+        // original: the biome's top block; 1.21 biomes have none, so the surface found here stands in for it,
+        // and bare stone or snow, which no 1.7.10 biome had on top, reads as grass
+        BlockState fill = ground.is(BlockTags.DIRT) || ground.is(BlockTags.SAND) || ground.is(BlockTags.TERRACOTTA)
+                ? ground : Blocks.GRASS_BLOCK.defaultBlockState();
         boolean vines = !level.getBiome(o).value().coldEnoughToSnow(o);
         for (int dx = -3; dx <= 3; dx++) {
             for (int dz = -3; dz <= 3; dz++) {

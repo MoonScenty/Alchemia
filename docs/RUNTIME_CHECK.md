@@ -175,6 +175,16 @@
   - 책을 닫으면 돌아가기 기록이 지워진다.
 - [ ] 페이지 넘김 화살표와 돌아가기 표시가 천천히 커졌다 작아진다.
 
+### 1차 대조 남은 메모 (2026-12-16)
+
+- [ ] Runed Stone과 Crab Spawner를 섬세한 손길 곡괭이로 캐도 경험치 구슬이 나온다.
+- [ ] 창작 탭에 Charged Obsidian Totem이 있다. 놓으면 노드가 든 토템이 되고, 부수면 터지면서 Obsidian Tile이 나온다.
+- [ ] Thaumometer로 Research Table을 살피면 Table의 상에 Mind가 더해져 보인다.
+- [ ] Research Notes가 1개씩만 쌓인다. 다 푼 노트를 복사하면 탁자의 원본은 그대로 있고, 복사본이 내 가방으로 온다.
+- [ ] Hilltop Stones 밑 메움이 모래 땅에서는 모래, 돌산에서는 Grass Block이다.
+- [ ] 새 마을의 Wizard Tower에서 Wizard가 탑 밖 문 옆에 서 있다.
+- [ ] 설정의 `regenKey`를 바꾸고 `regenCinnabarOre`를 켠 뒤 예전 세계를 열면 이미 만든 청크에 Cinnabar Ore가 더 생긴다. 로그에 다시 만든 청크 수가 찍힌다. 토템은 새로 생기지 않는다.
+
 ### 8장 마무리 (2026-12-16)
 
 - [ ] Magic Mirror가 내보내는 아이템이 거울 한가운데 높이에서 나온다.
