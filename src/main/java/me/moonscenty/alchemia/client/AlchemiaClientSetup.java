@@ -193,7 +193,7 @@ public class AlchemiaClientSetup {
     public static void registerItemColours(RegisterColorHandlersEvent.Item event) {
         ModBlocks.TALLOW_CANDLES.forEach((dye, candle) -> event.register((stack, tint) ->
                 tint == 0 ? FastColor.ARGB32.opaque(CANDLE[dye.getId()]) : -1, candle.get()));
-        event.register((stack, tint) -> tint == 0 ? named(stack) : PLAIN, ModItems.PHIAL.get());
+        event.register((stack, tint) -> tint == 1 ? named(stack) : PLAIN, ModItems.PHIAL.get());
         event.register((stack, tint) -> tint != 1 || Minecraft.getInstance().level == null ? -1
                 : FastColor.ARGB32.opaque(me.moonscenty.alchemia.item.ResearchNoteItem.colour(
                         me.moonscenty.alchemia.item.ResearchNoteItem.noteOn(stack),
@@ -528,6 +528,7 @@ public class AlchemiaClientSetup {
         event.registerBlockEntityRenderer(ModBlockEntities.ARCANE_PEDESTAL.get(), ArcanePedestalRenderer::new);
         event.registerBlockEntityRenderer(ModBlockEntities.RECHARGE_PEDESTAL.get(), RechargePedestalRenderer::new);
         event.registerBlockEntityRenderer(ModBlockEntities.INFUSION_MATRIX.get(), InfusionMatrixRenderer::new);
+        event.registerBlockEntityRenderer(ModBlockEntities.ARCANE_PILLAR.get(), ArcanePillarRenderer::new);
         event.registerBlockEntityRenderer(ModBlockEntities.TUBE_VALVE.get(), ValveHandleRenderer::new);
         event.registerBlockEntityRenderer(ModBlockEntities.TUBE.get(), OnewayMarkRenderer::new);
         event.registerBlockEntityRenderer(ModBlockEntities.TUBE_BUFFER.get(), BufferMarkRenderer::new);

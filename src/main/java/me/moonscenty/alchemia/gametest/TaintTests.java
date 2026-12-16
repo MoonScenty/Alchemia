@@ -156,7 +156,17 @@ public class TaintTests {
         var state = helper.getLevel().getBlockState(at);
         var pig = helper.spawnWithNoFreeWill(net.minecraft.world.entity.EntityType.PIG, ground.above());
         var zombie = helper.spawnWithNoFreeWill(net.minecraft.world.entity.EntityType.ZOMBIE, ground.above());
+        // original onEntityWalking: standing still is no step
         for (int step = 0; step < 10000; step++) {
+            pig.xo = pig.getX();
+            pig.zo = pig.getZ();
+            state.getBlock().stepOn(helper.getLevel(), at, state, pig);
+        }
+        helper.assertFalse(pig.hasEffect(me.moonscenty.alchemia.player.effect.ModEffects.TAINT_POISON),
+                "a pig standing still is not poisoned");
+        for (int step = 0; step < 10000; step++) {
+            GameTestSteps.stride(pig);
+            GameTestSteps.stride(zombie);
             state.getBlock().stepOn(helper.getLevel(), at, state, pig);
             state.getBlock().stepOn(helper.getLevel(), at, state, zombie);
         }

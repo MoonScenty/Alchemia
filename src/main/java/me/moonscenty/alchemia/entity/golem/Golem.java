@@ -865,11 +865,17 @@ public class Golem extends AbstractGolem {
         return Math.min(armour, 20);
     }
 
+    private static final com.mojang.authlib.GameProfile VISOR = new com.mojang.authlib.GameProfile(
+            java.util.UUID.fromString("3c1e7a52-9d4b-4f6e-b2a8-5e0c7d9f1a64"), "[Alchemia Golem]");
+
     @Override
     public boolean doHurtTarget(Entity target) {
         boolean hit = super.doHurtTarget(target);
         if (hit) {
-            if (wears(GolemParts.VISOR) && target instanceof LivingEntity living) {
+            // original setRecentlyHit: a player-kill as far as drops go; 1.21 drops need a player to name
+            if (wears(GolemParts.VISOR) && target instanceof LivingEntity living
+                    && level() instanceof net.minecraft.server.level.ServerLevel server) {
+                living.setLastHurtByPlayer(net.neoforged.neoforge.common.util.FakePlayerFactory.get(server, VISOR));
                 living.lastHurtByPlayerTime = 100;
             }
             int fire = upgradeAmount(GolemParts.FIRE);

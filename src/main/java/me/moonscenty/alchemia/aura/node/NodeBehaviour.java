@@ -123,7 +123,7 @@ public final class NodeBehaviour {
     }
 
     private static boolean discharge(ServerLevel level, BlockPos pos, AuraNodeBlockEntity node, boolean change) {
-        if (node.inLog() || node.lock == 1 || node.modifier == NodeModifier.FADING) {
+        if (!node.inAir() || node.lock == 1 || node.modifier == NodeModifier.FADING) {
             return change;
         }
         boolean shiny = node.type == NodeType.HUNGRY || node.modifier == NodeModifier.BRIGHT;
@@ -142,7 +142,7 @@ public final class NodeBehaviour {
             return change;
         }
         BlockPos at = pos.offset(x, y, z);
-        if (!(level.getBlockEntity(at) instanceof AuraNodeBlockEntity other) || other.inLog() || other.lock > 0) {
+        if (!(level.getBlockEntity(at) instanceof AuraNodeBlockEntity other) || !other.inAir() || other.lock > 0) {
             return change;
         }
         int theirs = (other.visSize() + other.baseVisSize()) / 2;
@@ -229,9 +229,10 @@ public final class NodeBehaviour {
                 node.nodeChange();
             }
             if (node.aspects.isEmpty()) {
+                // original: a totem keeps its block, only the node is spent
                 if (node.inLog()) {
                     level.setBlockAndUpdate(pos, ModBlocks.SILVERWOOD.log().get().defaultBlockState());
-                } else {
+                } else if (node.inAir()) {
                     level.removeBlock(pos, false);
                 }
                 return false;
@@ -410,7 +411,7 @@ public final class NodeBehaviour {
 
     // original checkLock: a stabilizer directly under, unpowered
     private static void checkLock(Level level, BlockPos pos, AuraNodeBlockEntity node) {
-        if ((node.count > 1 && node.count % 50 != 0) || node.inLog()) {
+        if ((node.count > 1 && node.count % 50 != 0) || !node.inAir()) {
             return;
         }
         int was = node.lock;

@@ -35,7 +35,7 @@ public final class BiomeLeanings {
             new Leaning(Tags.Biomes.IS_ICY, 100, ModAspects.ORDER),
             new Leaning(Tags.Biomes.IS_MUSHROOM, 140, ModAspects.ORDER),
             new Leaning(Tags.Biomes.IS_CONIFEROUS_TREE, 100, ModAspects.EARTH),
-            new Leaning(BiomeTags.IS_FOREST, 120, ModAspects.EARTH),
+            new Leaning(Tags.Biomes.IS_FOREST, 120, ModAspects.EARTH),
             new Leaning(Tags.Biomes.IS_SANDY, 80, ModAspects.EARTH),
             new Leaning(BiomeTags.IS_BEACH, 80, ModAspects.EARTH),
             new Leaning(BiomeTags.IS_SAVANNA, 80, ModAspects.AIR),

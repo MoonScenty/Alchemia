@@ -19,7 +19,7 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.VoxelShape;
 
-public class NitorBlock extends BaseEntityBlock {
+public class NitorBlock extends BaseEntityBlock implements FluidProof {
     public static final MapCodec<NitorBlock> CODEC =
             simpleCodec(NitorBlock::new);
 

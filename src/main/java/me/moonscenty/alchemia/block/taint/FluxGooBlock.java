@@ -17,7 +17,7 @@ import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.Shapes;
 import net.minecraft.world.phys.shapes.VoxelShape;
 
-public class FluxGooBlock extends SettlingLayerBlock {
+public class FluxGooBlock extends SettlingLayerBlock implements me.moonscenty.alchemia.block.FluidProof {
     public static final IntegerProperty LEVEL = IntegerProperty.create("level", 0, 7);
     public static final int FULL = 7;
 

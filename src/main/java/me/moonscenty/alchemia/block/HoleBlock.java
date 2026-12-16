@@ -13,7 +13,7 @@ import net.minecraft.world.level.block.entity.BlockEntityTicker;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
 
-public class HoleBlock extends BaseEntityBlock {
+public class HoleBlock extends BaseEntityBlock implements FluidProof {
     public static final MapCodec<HoleBlock> CODEC = simpleCodec(HoleBlock::new);
 
     public HoleBlock(Properties properties) {

@@ -22,6 +22,7 @@ public class TravelStoneTests {
         BlockPos stone = new BlockPos(4, 2, 4);
         helper.setBlock(stone, ModBlocks.TRAVEL_STONE.get());
         Pig pig = helper.spawn(EntityType.PIG, stone.above());
+        GameTestSteps.stride(pig);
         ModBlocks.TRAVEL_STONE.get().stepOn(helper.getLevel(), helper.absolutePos(stone),
                 helper.getBlockState(stone), pig);
         var speed = pig.getEffect(MobEffects.MOVEMENT_SPEED);

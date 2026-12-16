@@ -71,8 +71,13 @@ public final class TravellerBootsEvents {
         if (walker.onGround()) {
             walker.moveRelative(walker.isInWater() ? PUSHES / WADING : PUSHES, new Vec3(0.0, 0.0, 1.0));
         } else {
+            // original jumpMovementFactor; 1.21 steers in the air by getFlyingSpeed, so add the difference
             ItemStack harness = Hover.worn(walker);
-            walker.setSpeed(!harness.isEmpty() && ThaumostaticHarnessItem.hovering(harness) ? HOVERING : IN_AIR);
+            float wanted = !harness.isEmpty() && ThaumostaticHarnessItem.hovering(harness) ? HOVERING : IN_AIR;
+            float vanilla = walker.isSprinting() ? 0.026F : 0.02F;
+            if (wanted > vanilla) {
+                walker.moveRelative(wanted - vanilla, new Vec3(walker.xxa, 0.0, walker.zza));
+            }
         }
     }
 }

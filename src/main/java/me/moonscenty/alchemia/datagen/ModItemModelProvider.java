@@ -336,8 +336,9 @@ public class ModItemModelProvider extends ItemModelProvider {
         basicItem(ModItems.VOID_NUGGET.get());
 
         withExistingParent("phial_filled", mcLoc("item/generated"))
-                .texture("layer0", modLoc("item/phial_contents"))
-                .texture("layer1", modLoc("item/phial"));
+                // original ItemEssence: the glass first, the tinted essence over it
+                .texture("layer0", modLoc("item/phial"))
+                .texture("layer1", modLoc("item/phial_contents"));
         withExistingParent("jar_label_written", mcLoc("item/generated"))
                 .texture("layer0", modLoc("item/jar_label"))
                 .texture("layer1", modLoc("item/jar_label_overlay"));

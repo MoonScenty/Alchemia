@@ -252,10 +252,11 @@ public class InfusionMatrixBlockEntity extends SyncedBlockEntity implements me.m
 
     private void raise(Level level) {
         BlockState pillar = ModBlocks.ARCANE_PILLAR.get().defaultBlockState();
-        for (Vec3i corner : CORNERS) {
-            BlockPos foot = worldPosition.offset(corner);
-            level.setBlock(foot, pillar.setValue(ArcanePillarBlock.TOP, false), Block.UPDATE_ALL);
-            level.setBlock(foot.above(), pillar.setValue(ArcanePillarBlock.TOP, true), Block.UPDATE_ALL);
+        for (int i = 0; i < CORNERS.size(); i++) {
+            BlockPos foot = worldPosition.offset(CORNERS.get(i));
+            BlockState turned = pillar.setValue(ArcanePillarBlock.TURN, 3 - i);
+            level.setBlock(foot, turned.setValue(ArcanePillarBlock.TOP, false), Block.UPDATE_ALL);
+            level.setBlock(foot.above(), turned.setValue(ArcanePillarBlock.TOP, true), Block.UPDATE_ALL);
         }
     }
 

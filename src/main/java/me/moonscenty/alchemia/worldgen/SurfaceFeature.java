@@ -47,7 +47,8 @@ public class SurfaceFeature extends Feature<NoneFeatureConfiguration> {
         }
         int x = origin.getX() + random.nextInt(16);
         int z = origin.getZ() + random.nextInt(16);
-        BlockPos top = new BlockPos(x, level.getHeight(Heightmap.Types.WORLD_SURFACE_WG, x, z), z);
+        // original getHeightValue counts only light-blocking blocks, so grass, flowers and snow are skipped
+        BlockPos top = new BlockPos(x, level.getHeight(Heightmap.Types.MOTION_BLOCKING, x, z), z);
         ChunkGenerator generator = context.chunkGenerator();
         NoneFeatureConfiguration none = NoneFeatureConfiguration.INSTANCE;
         if (random.nextInt(150) == 0) {

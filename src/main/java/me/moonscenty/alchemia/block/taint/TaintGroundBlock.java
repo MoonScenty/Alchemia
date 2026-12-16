@@ -54,7 +54,7 @@ public class TaintGroundBlock extends Block implements Tainted, Fallable {
     @Override
     public void stepOn(Level level, BlockPos pos, BlockState state, net.minecraft.world.entity.Entity entity) {
         if (!level.isClientSide && entity instanceof net.minecraft.world.entity.LivingEntity living
-                && !living.isInvertedHealAndHarm()) {
+                && !living.isInvertedHealAndHarm() && me.moonscenty.alchemia.block.Steps.takesStep(entity)) {
             poisonSometimes(living, 100, 20);
         }
         super.stepOn(level, pos, state, entity);

@@ -130,7 +130,10 @@ public final class Scanning {
         }
         Alchemia.LOGGER.debug("{} gained {} from {}", player.getName().getString(), gained,
                 target.displayName().getString());
-        Clues.find(player, target, gained);
+        // original: a node scan leaves the clue unset, so it never hints at hidden research
+        if (!(target instanceof ScanTarget.OfNode)) {
+            Clues.find(player, target, gained);
+        }
         return gained;
     }
 

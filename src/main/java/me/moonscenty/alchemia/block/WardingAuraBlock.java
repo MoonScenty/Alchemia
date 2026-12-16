@@ -19,7 +19,7 @@ import net.minecraft.world.phys.shapes.EntityCollisionContext;
 import net.minecraft.world.phys.shapes.Shapes;
 import net.minecraft.world.phys.shapes.VoxelShape;
 
-public class WardingAuraBlock extends Block {
+public class WardingAuraBlock extends Block implements FluidProof {
     public WardingAuraBlock(Properties properties) {
         super(properties);
     }

@@ -1342,11 +1342,12 @@ TC4 연구 글에는 있는데 우리 코드에는 없는 동작이다. 글에�
 직접 다시 확인한 것:
 - 골렘이 일할 때 TC4보다 3배 빠르다는 보고는 틀렸다. TC4 `EntityGolemBase.getAIMoveSpeed`와 우리 `Golem.getSpeed`가 둘 다 재질 속도를 돌려주므로, 길 찾기에 넘기는 속도 값은 양쪽 모두 쓰이지 않는다(1.21 `LivingEntity.getFrictionInfluencedSpeed`). 같다.
 - 포커스 강화 비용(아래 아이템)과 채운 Glass Phial 그림 층 순서는 원본을 열어 맞다고 확인했다.
+- TC4 버그는 고친 채로 둔다(2026-12-16 결정). 포커스 강화 비용, 놓은 골렘 체력 20, Mind Spider 환영 수명, Warden 비명 동기화, Focal Manipulator 포커스 바꿔 끼우기가 해당한다. 아래에 "TC4 버그"로 적힌 항목은 할 일이 아니다.
 
 ### 월드 블록
-- [중] 물·용암이 Nitor, Glimmer of Light, Warding Aura, Fibrous Taint, Flux Goo, Flux Gas, Empty Space를 덮어쓴다. TC4는 이 재질이 움직임을 막아 유체가 들어오지 못한다. Empty Space는 물이 들어오면 원래 블록이 영영 사라진다(`HoleBlock.onRemove`는 공기일 때만 되돌림). — `config/MaterialAiry.java:27`, `MaterialTaint.java:27`, `blocks/BlockHole.java:28` vs `registry/ModBlocks.java`, `block/HoleBlock.java:49`
-- [중] Crusted Taint·Tainted Soil 독 판정이 매 틱 돈다. TC4 `onEntityWalking`은 걸음이 쌓일 때만 불린다(웅크림·정지·탄 것 제외). — `blocks/BlockTaint.java:289-302` vs `block/taint/TaintGroundBlock.java:54-61`
-- [소] Paving Stone of Travel도 같은 차이(서 있어도 효과·반짝이 매 틱). — `BlockCosmeticSolid.java:222-236` vs `block/TravelStoneBlock.java:19-30`
+- ~~[중] 물·용암이 Nitor, Glimmer of Light, Warding Aura, Fibrous Taint, Flux Goo, Flux Gas, Empty Space를 덮어쓴다. TC4는 이 재질이 움직임을 막아 유체가 들어오지 못한다. Empty Space는 물이 들어오면 원래 블록이 영영 사라진다(`HoleBlock.onRemove`는 공기일 때만 되돌림). — `config/MaterialAiry.java:27`, `MaterialTaint.java:27`, `blocks/BlockHole.java:28` vs `registry/ModBlocks.java`, `block/HoleBlock.java:49`~~ (2026-12-16 고침)
+- ~~[중] Crusted Taint·Tainted Soil 독 판정이 매 틱 돈다. TC4 `onEntityWalking`은 걸음이 쌓일 때만 불린다(웅크림·정지·탄 것 제외). — `blocks/BlockTaint.java:289-302` vs `block/taint/TaintGroundBlock.java:54-61`~~ (2026-12-16 고침)
+- ~~[소] Paving Stone of Travel도 같은 차이(서 있어도 효과·반짝이 매 틱). — `BlockCosmeticSolid.java:222-236` vs `block/TravelStoneBlock.java:19-30`~~ (2026-12-16 고침)
 - [소] Greatwood·Silverwood Planks: TC4는 피스톤에 부서지고, 레드스톤을 전하지 않고, 낀 몹이 질식하지 않는다. — `BlockWoodenDevice.java:199,675,679` vs `ModBlocks.java:779-781`
 - [소] Amber Block·Amber Bricks는 TC4에서 피스톤에 밀리지 않는다(BlockContainer). — `BlockCosmeticOpaque.java:32`
 - [소] Crystal 군집: TC4는 피스톤을 막고 곡괭이가 빠르지 않다. 우리는 피스톤에 부서지고 곡괭이 태그에 있다. — `BlockCrystal.java:30,98` vs `ModBlocks.java:812`, `ModBlockTagsProvider.java:46`
@@ -1370,7 +1371,7 @@ TC4 연구 글에는 있는데 우리 코드에는 없는 동작이다. 글에�
 - [소, TC4 버그일 수 있음] Focal Manipulator 작업 중 포커스를 바꿔 끼우면 TC4는 칸만 비어 있으면 새 포커스에 강화를 넣는다. 우리는 진행을 버린다. — `TileFocalManipulator.java`, `ItemFocusBasic.java:143` vs `FocalManipulatorBlockEntity.java:78,105,190`
 
 ### 아이템·완드
-- [중] Boots of the Traveller 공중 조종이 듣지 않는다. 1.21 공중 이동은 `getFlyingSpeed`만 쓰고 `setSpeed`는 덮인다. TC4는 0.05(떠 있으면 0.03). — `items/armor/ItemBootsTraveller.java:50-79` vs `item/TravellerBootsEvents.java:74-75`
+- ~~[중] Boots of the Traveller 공중 조종이 듣지 않는다. 1.21 공중 이동은 `getFlyingSpeed`만 쓰고 `setSpeed`는 덮인다. TC4는 0.05(떠 있으면 0.03). — `items/armor/ItemBootsTraveller.java:50-79` vs `item/TravellerBootsEvents.java:74-75`~~ (2026-12-16 고침)
 - [중, TC4 버그] 포커스 강화로 바뀐 비용을 TC4는 받지 않는다. 시전 때 `getVisCost`에 완드 스택을 넘기는데 강화는 포커스 스택에 있어서 늘 기본 비용이다(툴팁만 강화 값). Equal Trade만 포커스 스택을 넘겨 강화 비용을 받는다. 우리는 모두 강화 비용을 받는다. — `foci/ItemFocusFire.java:62,85`, `ItemFocusBasic.java:157` 등 vs `wand/FocusUpgrades.java:197-279`
 - [소] Elemental Shovel: TC4는 웅크림과 상관없이 놓고, 미리보기는 웅크릴 때만, 놓을 때 반짝인다. 우리는 반대이고 반짝임이 없다. — `ItemElementalShovel.java` vs `item/tool/ElementalShovelItem.java:81-113`, `client/ShovelPreview.java:26`
 - [소, 우리만] Elemental Shovel 방향 바꿀 때 액션바 문구. — `ElementalShovelItem.java:216`
@@ -1380,7 +1381,7 @@ TC4 연구 글에는 있는데 우리 코드에는 없는 동작이다. 글에�
 - [소] Thaumostatic Harness 툴팁에 TC4는 넣은 Jar의 상을 보인다. — `ItemHoverHarness.java:106-122`
 
 ### 엔티티·골렘
-- [중] Visor 쓴 골렘이 죽인 몹이 플레이어 전용 드롭(Blaze Rod 등)을 내지 않는다. 우리는 `lastHurtByPlayer`를 비워 둔다. — `EntityGolemBase.java:1167` vs `entity/golem/Golem.java:872`
+- ~~[중] Visor 쓴 골렘이 죽인 몹이 플레이어 전용 드롭(Blaze Rod 등)을 내지 않는다. 우리는 `lastHurtByPlayer`를 비워 둔다. — `EntityGolemBase.java:1167` vs `entity/golem/Golem.java:872`~~ (2026-12-16 고침)
 - [중] id가 홀수인 Crimson Cleric은 제단 의식에서 빠지지 못한다(2틱마다 도는 goal 안의 `tickCount % 40`). — `ai/misc/AIAltarFocus.java:33-45` vs `entity/cult/CultistCleric.java:198-208`
 - [소] Praetor가 교단을 부르는 범위 TC4 40, 우리 80. — `EntityCultistLeader.java:64` vs `entity/boss/CultistLeader.java:156`
 - [소] Cultist 장비 드롭 확률 TC4 0.085, 우리 0.05. — `entity/cult/Cultist.java:39-41`
@@ -1411,7 +1412,7 @@ TC4 연구 글에는 있는데 우리 코드에는 없는 동작이다. 글에�
 - [소] Primal Arrow 효과를 TC4는 피해 판정 전에 건다(무적 시간에도). — `EntityPrimalArrow.java:366-398` vs `entity/PrimalArrow.java:104-118`
 
 ### 연구·레시피
-- [중] 노드를 스캔해도 숨은 연구 단서가 나온다. TC4는 노드 스캔에서 단서를 만들지 않는다. — `lib/research/ScanManager.java:435-466` vs `research/Scanning.java:133`
+- ~~[중] 노드를 스캔해도 숨은 연구 단서가 나온다. TC4는 노드 스캔에서 단서를 만들지 않는다. — `lib/research/ScanManager.java:435-466` vs `research/Scanning.java:133`~~ (2026-12-16 고침)
 - [소] 막대·지팡이 핵 연구 12개의 상 순서: TC4는 Instrumentum, 주 상, 부 상, Praecantatio. 우리는 Instrumentum, Praecantatio가 앞. 노트 배치가 달라진다. — `ConfigResearch.java:289` 등 vs `datagen/ModResearchProvider.java:658-662`
 - [소] Primal Arrow·Ores·Advanced Golem 연구 아이콘이 TC4는 1초마다 바뀐다. — `GuiResearchBrowser.java:431` vs `ModResearchProvider.java:114,322,535`
 - [소] Banners 연구 아이콘이 TC4는 보라 깃발(color 10). — `ConfigResearch.java:1046` vs `ModResearchProvider.java:280`
@@ -1419,10 +1420,10 @@ TC4 연구 글에는 있는데 우리 코드에는 없는 동작이다. 글에�
 - [미미, 효과 없음] Warded Jar 레시피 연구 키 TC4 DISTILESSENTIA, 우리 jar_label(함께 열림).
 
 ### 월드 생성·노드·뒤틀림·상
-- [중] Magical Forest가 오라·노드 기울기에서 숲으로 치지 않는다(`c:is_forest`만 있고 `minecraft:is_forest`를 읽음). TC4 오라 110, 기울기 절반 Terra. — `Config.java:836`, `BiomeHandler.java:19-44` vs `datagen/ModBiomeTagsProvider.java:62`, `aura/BiomeLeanings.java:37`
-- [중] Mound·Eldritch Ring·Hilltop Stones가 풀·꽃·눈 위에서 한 칸 높게 선다(WORLD_SURFACE_WG, TC4 getHeightValue ≈ MOTION_BLOCKING). — `ThaumcraftWorldGenerator.java:452,464,478` vs `worldgen/SurfaceFeature.java:50`
-- [중] 노드가 비면 Charged Obsidian Totem이 드롭 없이 사라진다. TC4는 blockAiry만 지우고 토템은 둔다. — `TileNode.java:737-751` vs `aura/node/NodeBehaviour.java:231-237`
-- [소] 토템 노드가 방전과 Node Stabilizer 잠금에 낀다(TC4는 blockAiry만). — `TileNode.java:580,600,954` vs `NodeBehaviour.java:126,145,413`
+- ~~[중] Magical Forest가 오라·노드 기울기에서 숲으로 치지 않는다(`c:is_forest`만 있고 `minecraft:is_forest`를 읽음). TC4 오라 110, 기울기 절반 Terra. — `Config.java:836`, `BiomeHandler.java:19-44` vs `datagen/ModBiomeTagsProvider.java:62`, `aura/BiomeLeanings.java:37`~~ (2026-12-16 고침)
+- ~~[중] Mound·Eldritch Ring·Hilltop Stones가 풀·꽃·눈 위에서 한 칸 높게 선다(WORLD_SURFACE_WG, TC4 getHeightValue ≈ MOTION_BLOCKING). — `ThaumcraftWorldGenerator.java:452,464,478` vs `worldgen/SurfaceFeature.java:50`~~ (2026-12-16 고침)
+- ~~[중] 노드가 비면 Charged Obsidian Totem이 드롭 없이 사라진다. TC4는 blockAiry만 지우고 토템은 둔다. — `TileNode.java:737-751` vs `aura/node/NodeBehaviour.java:231-237`~~ (2026-12-16 고침)
+- ~~[소] 토템 노드가 방전과 Node Stabilizer 잠금에 낀다(TC4는 blockAiry만). — `TileNode.java:580,600,954` vs `NodeBehaviour.java:126,145,413`~~ (2026-12-16 고침)
 - [소] 하드 모드 Hungry 노드가 아이템을 먹어도 vis가 없다(`Aspects.of(Entity)`에 아이템 엔티티 처리 없음). — `TileNode.java:540-553` vs `aspect/Aspects.java:83-93`
 - [소] Hungry 노드가 풀·꽃·횃불을 지나친다(COLLIDER, TC4는 선택 상자). — `ThaumcraftApiHelper.java:336` vs `NodeBehaviour.java:380-397`
 - [소] Silverwood 둘레 Shimmerleaf가 4배쯤 많고 흙 위에도 놓인다(TC4 18번, 풀·모래). — `WorldGenCustomFlowers.java:19-27` vs `worldgen/UndergrowthDecorator.java:59-82`
@@ -1438,8 +1439,8 @@ TC4 연구 글에는 있는데 우리 코드에는 없는 동작이다. 글에�
 - [소] `c:dusts/copper`에 상이 없다(TC4 dustCopper Metallum 2·Perditio 1·Permutatio 1).
 
 ### 화면·렌더·효과
-- [중] Infusion Pillar가 Runic Matrix가 깨어 있을 때만 보인다(TC4는 기둥마다 늘 그림). — `TileInfusionPillarRenderer.java` vs `block/ArcanePillarBlock.java:42`, `client/InfusionMatrixRenderer.java:62`
-- [중] 채운 Glass Phial이 빈 것처럼 보인다. TC4는 유리 위에 색 입힌 내용물을 그린다. 우리 모델은 층 순서가 반대다. — `items/ItemEssence.java:45-63` vs `models/item/phial_filled.json`
+- ~~[중] Infusion Pillar가 Runic Matrix가 깨어 있을 때만 보인다(TC4는 기둥마다 늘 그림). — `TileInfusionPillarRenderer.java` vs `block/ArcanePillarBlock.java:42`, `client/InfusionMatrixRenderer.java:62`~~ (2026-12-16 고침)
+- ~~[중] 채운 Glass Phial이 빈 것처럼 보인다. TC4는 유리 위에 색 입힌 내용물을 그린다. 우리 모델은 층 순서가 반대다. — `items/ItemEssence.java:45-63` vs `models/item/phial_filled.json`~~ (2026-12-16 고침)
 - [중] Champion 입자를 modifier마다 다르게(Fire·Warp·Bold·Infested 등). — `mods/ChampionMod*.java` vs `client/ChampionEffects.java`
 - [중] 아크 번개(Eldritch Construct·Warden·Crimson Portal): TC4는 `beamh` 리본 호, 끝 반짝이, 엔티티→블록 방향. — `fx/beams/FXArc.java` vs `client/EldritchEffects.java:160-185`
 - [중] Eldritch Construct 목 불꽃이 10배 작고 그림이 다르다(FXSpark). — `EntityEldritchGolem.java:304` vs `EldritchEffects.java:139`

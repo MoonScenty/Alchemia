@@ -186,6 +186,11 @@ public class AuraNodeBlockEntity extends SyncedBlockEntity {
         return colour;
     }
 
+    // original getBlock() == blockAiry: a free node, not one in a knot or a totem
+    public boolean inAir() {
+        return getBlockState().is(ModBlocks.AURA_NODE.get());
+    }
+
     public boolean inLog() {
         return getBlockState().is(ModBlocks.SILVERWOOD_KNOT.get());
     }

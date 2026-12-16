@@ -12,7 +12,6 @@ import me.moonscenty.alchemia.block.entity.InfusionMatrixBlockEntity;
 import me.moonscenty.alchemia.client.legacy.LegacyAssets;
 import me.moonscenty.alchemia.client.legacy.LegacyCached;
 import me.moonscenty.alchemia.client.legacy.LegacyRenderTypes;
-import me.moonscenty.alchemia.client.legacy.model.LegacyMesh;
 import net.minecraft.client.model.geom.ModelPart;
 import net.minecraft.client.renderer.LightTexture;
 import net.minecraft.client.renderer.MultiBufferSource;
@@ -26,26 +25,16 @@ import net.minecraft.util.Mth;
 import net.minecraft.world.phys.AABB;
 
 public class InfusionMatrixRenderer implements BlockEntityRenderer<InfusionMatrixBlockEntity> {
-    // mesh leans to its south-east; these turns are counter-clockwise, unlike blockstate rotation
-    private static final float[][] PILLARS = {
-            {1, -2, -1, 270},
-            {1, -2, 1, 180},
-            {-1, -2, 1, 90},
-            {-1, -2, -1, 0},
-    };
-
     private static final float OUT = 0.25F;
     private static final float SMALL = 0.45F;
     private static final float TIP_X = 35.0F, TIP_Z = 45.0F;
     private static final float[] WANDERS_IN = {15.0F, 14.0F, 13.0F};
 
     private static final ResourceLocation STONE_TEXTURE = Alchemia.id("textures/entity/infusion_matrix.png");
-    private static final ResourceLocation PILLAR_TEXTURE = Alchemia.id("textures/entity/arcane_pillar.png");
     private static final float GLOW_R = 0.8F, GLOW_G = 0.1F, GLOW_B = 1.0F;
 
     private static final LegacyCached<ModelPart> STONE = LegacyCached.field(LegacyAssets.INFUSER, "cube");
     private static final LegacyCached<ModelPart> GLOW = LegacyCached.field(LegacyAssets.INFUSER_GLOW, "cube");
-    private static final LegacyCached<LegacyMesh> PILLAR = LegacyCached.mesh(LegacyAssets.PILLAR_MESH);
 
     public InfusionMatrixRenderer(BlockEntityRendererProvider.Context context) {
     }
@@ -53,24 +42,11 @@ public class InfusionMatrixRenderer implements BlockEntityRenderer<InfusionMatri
     @Override
     public void render(InfusionMatrixBlockEntity matrix, float partial, PoseStack pose, MultiBufferSource buffers,
             int light, int overlay) {
-        LegacyMesh pillarMesh = PILLAR.get();
-        if (matrix.getLevel() == null || pillarMesh == null) {
+        if (matrix.getLevel() == null) {
             return;
         }
         var viewer = Minecraft.getInstance().player;
         float ticks = (viewer == null ? 0 : viewer.tickCount) + partial;
-        if (matrix.awake()) {
-            for (float[] corner : PILLARS) {
-                pose.pushPose();
-                pose.translate(corner[0] + 0.5, corner[1], corner[2] + 0.5);
-                pose.mulPose(Axis.YP.rotationDegrees(corner[3]));
-                pose.translate(-0.5, 0.0, -0.5);
-                // mesh is modelled from the block's corner, two blocks tall
-                pillarMesh.render(pose.last(), buffers.getBuffer(RenderType.entityCutoutNoCull(PILLAR_TEXTURE)),
-                        0xFFFFFFFF, light, OverlayTexture.NO_OVERLAY);
-                pose.popPose();
-            }
-        }
         pose.pushPose();
         pose.translate(0.5, 0.5, 0.5);
         pose.mulPose(Axis.YP.rotationDegrees(ticks % 360.0F * matrix.startUp()));

@@ -371,6 +371,12 @@ public class ModBlockEntities {
                     .of(ArcanePedestalBlockEntity::new, ModBlocks.ARCANE_PEDESTAL.get())
                     .build(null));
 
+    public static final DeferredHolder<BlockEntityType<?>,
+            BlockEntityType<me.moonscenty.alchemia.block.entity.ArcanePillarBlockEntity>>
+            ARCANE_PILLAR = BLOCK_ENTITIES.register("arcane_pillar", () -> BlockEntityType.Builder
+                    .of(me.moonscenty.alchemia.block.entity.ArcanePillarBlockEntity::new, ModBlocks.ARCANE_PILLAR.get())
+                    .build(null));
+
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<InfusionMatrixBlockEntity>>
             INFUSION_MATRIX = BLOCK_ENTITIES.register("infusion_matrix", () -> BlockEntityType.Builder
                     .of(InfusionMatrixBlockEntity::new, ModBlocks.INFUSION_MATRIX.get())

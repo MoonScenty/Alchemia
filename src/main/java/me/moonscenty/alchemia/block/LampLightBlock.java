@@ -10,7 +10,7 @@ import net.minecraft.world.phys.shapes.Shapes;
 import net.minecraft.world.phys.shapes.VoxelShape;
 
 // separate from vanilla light so a lamp only removes lights it placed itself
-public class LampLightBlock extends Block {
+public class LampLightBlock extends Block implements FluidProof {
     public LampLightBlock(Properties properties) {
         super(properties);
     }

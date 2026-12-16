@@ -18,7 +18,7 @@ public class TravelStoneBlock extends Block {
 
     @Override
     public void stepOn(Level level, BlockPos pos, BlockState state, Entity entity) {
-        if (entity instanceof LivingEntity living) {
+        if (entity instanceof LivingEntity living && Steps.takesStep(entity)) {
             if (level.isClientSide) {
                 // original: a green block sparkle with every step
                 me.moonscenty.alchemia.client.BlockSparkles.at(level, pos, GREEN, SPARKLES);

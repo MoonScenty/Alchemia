@@ -12,7 +12,7 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.block.state.properties.BooleanProperty;
 
-public class ArcanePillarBlock extends Block {
+public class ArcanePillarBlock extends Block implements net.minecraft.world.level.block.EntityBlock {
     public static final MapCodec<ArcanePillarBlock> CODEC = simpleCodec(ArcanePillarBlock::new);
 
     // matrix is two above the foot or one above the head; either half may be broken
@@ -22,15 +22,24 @@ public class ArcanePillarBlock extends Block {
 
     // original: the lower half was arcane stone bricks, the upper half arcane stone
     public static final BooleanProperty TOP = BooleanProperty.create("top");
+    // original TileInfusionPillar.orientation, as quarter turns
+    public static final net.minecraft.world.level.block.state.properties.IntegerProperty TURN =
+            net.minecraft.world.level.block.state.properties.IntegerProperty.create("turn", 0, 3);
 
     public ArcanePillarBlock(Properties properties) {
         super(properties);
-        registerDefaultState(stateDefinition.any().setValue(TOP, false));
+        registerDefaultState(stateDefinition.any().setValue(TOP, false).setValue(TURN, 0));
     }
 
     @Override
     protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
-        builder.add(TOP);
+        builder.add(TOP, TURN);
+    }
+
+    @Override
+    public net.minecraft.world.level.block.entity.BlockEntity newBlockEntity(BlockPos pos, BlockState state) {
+        return state.getValue(TOP) ? null
+                : new me.moonscenty.alchemia.block.entity.ArcanePillarBlockEntity(pos, state);
     }
 
     @Override

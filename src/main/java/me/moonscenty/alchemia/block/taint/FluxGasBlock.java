@@ -21,7 +21,7 @@ import net.minecraft.world.phys.shapes.Shapes;
 import net.minecraft.world.phys.shapes.VoxelShape;
 
 // TC4 BlockFluxGas: a finite gas that rises and wears off on whoever breathes it
-public class FluxGasBlock extends SettlingLayerBlock {
+public class FluxGasBlock extends SettlingLayerBlock implements me.moonscenty.alchemia.block.FluidProof {
     public static final IntegerProperty LEVEL = FluxGooBlock.LEVEL;
     public static final int FULL = FluxGooBlock.FULL;
 
