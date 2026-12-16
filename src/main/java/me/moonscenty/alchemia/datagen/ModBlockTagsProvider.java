@@ -151,6 +151,8 @@ public class ModBlockTagsProvider extends BlockTagsProvider {
         tag(BlockTags.MINEABLE_WITH_AXE).add(ModBlocks.RESEARCH_TABLE.get(), ModBlocks.ARCANE_WORKBENCH.get());
 
         // original EnumPlantType.Desert: sand, hardened clay and dirt (with coarse dirt and podzol), not grass
+        // original WorldGenCustomFlowers: grass or sand
+        tag(ModTags.Blocks.SHIMMERLEAF_GROUND).add(Blocks.GRASS_BLOCK).addTag(BlockTags.SAND);
         tag(ModTags.Blocks.CINDERPEARL_PLACEABLE)
                 .addTag(BlockTags.SAND)
                 .addTag(BlockTags.TERRACOTTA)

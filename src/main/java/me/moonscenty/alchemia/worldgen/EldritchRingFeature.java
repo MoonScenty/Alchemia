@@ -75,6 +75,7 @@ public class EldritchRingFeature extends Feature<NoneFeatureConfiguration> {
             }
         }
         for (int[] cap : new int[][] {{3, 1}, {3, -1}, {-3, 1}, {-3, -1}, {1, 3}, {-1, 3}, {1, -3}, {-1, -3}}) {
+            set(level, o.offset(cap[0], 0, cap[1]), ModBlocks.OBSIDIAN_TILE.get().defaultBlockState());
             set(level, o.offset(cap[0], 1, cap[1]), ModBlocks.ELDRITCH_CAP.get().defaultBlockState());
         }
         NodeGeneration.createRandomNodeAt(level, o.above(2), random, false, true, false);
@@ -95,18 +96,27 @@ public class EldritchRingFeature extends Feature<NoneFeatureConfiguration> {
         level.setBlock(at, state, Block.UPDATE_CLIENTS);
     }
 
+    // original LocationIsValidSpawn: the first air at most two up; the block under it, or under snow or grass, must fit
     static boolean ground(WorldGenLevel level, BlockPos at) {
-        BlockState there = level.getBlockState(at);
-        BlockPos top = at;
-        if (there.canBeReplaced() && there.getFluidState().isEmpty()) {
-            top = at.below();
-            there = level.getBlockState(top);
+        int up = 0;
+        while (!level.getBlockState(at.above(up)).isAir()) {
+            if (++up > 2) {
+                return false;
+            }
         }
-        // original: stone, sand, packed ice, grass, gravel and dirt, the 1.7.10 blocks with their metadata kinds
-        boolean fit = there.is(Blocks.STONE) || there.is(Blocks.SAND) || there.is(Blocks.RED_SAND)
-                || there.is(Blocks.PACKED_ICE) || there.is(Blocks.GRASS_BLOCK) || there.is(Blocks.GRAVEL)
-                || there.is(Blocks.DIRT) || there.is(Blocks.COARSE_DIRT) || there.is(Blocks.PODZOL);
-        BlockState above = level.getBlockState(top.above());
-        return fit && (above.isAir() || above.canBeReplaced() && above.getFluidState().isEmpty());
+        BlockPos top = at.above(up - 1);
+        BlockState there = level.getBlockState(top);
+        if (fits(there)) {
+            return true;
+        }
+        return (there.is(Blocks.SNOW) || there.is(Blocks.SHORT_GRASS) || there.is(Blocks.FERN))
+                && fits(level.getBlockState(top.below()));
+    }
+
+    // stone, sand, packed ice, grass, gravel and dirt, the 1.7.10 blocks with their metadata kinds
+    private static boolean fits(BlockState state) {
+        return state.is(Blocks.STONE) || state.is(Blocks.SAND) || state.is(Blocks.RED_SAND)
+                || state.is(Blocks.PACKED_ICE) || state.is(Blocks.GRASS_BLOCK) || state.is(Blocks.GRAVEL)
+                || state.is(Blocks.DIRT) || state.is(Blocks.COARSE_DIRT) || state.is(Blocks.PODZOL);
     }
 }

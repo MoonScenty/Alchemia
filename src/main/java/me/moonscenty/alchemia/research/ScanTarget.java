@@ -61,7 +61,7 @@ public sealed interface ScanTarget {
                 return Aspects.of(me.moonscenty.alchemia.registry.ModBlocks.WOODEN_TABLE.get().asItem())
                         .add(me.moonscenty.alchemia.registry.ModAspects.MIND, 4);
             }
-            return Aspects.of(state.getBlock().asItem());
+            return Aspects.of(state.getBlock());
         }
 
         @Override

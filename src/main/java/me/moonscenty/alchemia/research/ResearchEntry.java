@@ -30,8 +30,7 @@ public record ResearchEntry(
         AspectList requirements,
         int column,
         int row,
-        Holder<Item> icon,
-        net.minecraft.core.component.DataComponentPatch iconComponents,
+        Icon icon,
         Optional<ResourceLocation> texture,
         List<ResourceLocation> parents,
         List<ResourceLocation> hiddenParents,
@@ -48,9 +47,7 @@ public record ResearchEntry(
             AspectList.ORDERED_CODEC.optionalFieldOf("requirements", AspectList.EMPTY).forGetter(ResearchEntry::requirements),
             Codec.INT.fieldOf("column").forGetter(ResearchEntry::column),
             Codec.INT.fieldOf("row").forGetter(ResearchEntry::row),
-            BuiltInRegistries.ITEM.holderByNameCodec().fieldOf("icon").forGetter(ResearchEntry::icon),
-            net.minecraft.core.component.DataComponentPatch.CODEC.optionalFieldOf("icon_components",
-                    net.minecraft.core.component.DataComponentPatch.EMPTY).forGetter(ResearchEntry::iconComponents),
+            Icon.CODEC.forGetter(ResearchEntry::icon),
             ResourceLocation.CODEC.optionalFieldOf("texture").forGetter(ResearchEntry::texture),
             ResourceLocation.CODEC.listOf().optionalFieldOf("parents", List.of()).forGetter(ResearchEntry::parents),
             ResourceLocation.CODEC.listOf().optionalFieldOf("hidden_parents", List.of())
@@ -64,6 +61,24 @@ public record ResearchEntry(
             net.minecraft.tags.TagKey.codec(net.minecraft.core.registries.Registries.ITEM).listOf()
                     .optionalFieldOf("needs", List.of()).forGetter(ResearchEntry::needs))
             .apply(instance, ResearchEntry::new));
+
+    // original cycleItemStack: an icon of many kinds shows the next one each second
+    public record Icon(Holder<Item> item, net.minecraft.core.component.DataComponentPatch components,
+            List<ItemStack> cycle) {
+        public static final MapCodec<Icon> CODEC = RecordCodecBuilder.mapCodec(instance -> instance.group(
+                BuiltInRegistries.ITEM.holderByNameCodec().fieldOf("icon").forGetter(Icon::item),
+                net.minecraft.core.component.DataComponentPatch.CODEC.optionalFieldOf("icon_components",
+                        net.minecraft.core.component.DataComponentPatch.EMPTY).forGetter(Icon::components),
+                ItemStack.CODEC.listOf().optionalFieldOf("icon_cycle", List.of()).forGetter(Icon::cycle))
+                .apply(instance, Icon::new));
+
+        public ItemStack now() {
+            if (cycle.isEmpty()) {
+                return new ItemStack(item, 1, components);
+            }
+            return cycle.get((int) (System.currentTimeMillis() / 1000L % cycle.size())).copy();
+        }
+    }
 
     public record Flags(boolean autoUnlock, boolean round, boolean special, boolean secondary, boolean concealed,
             boolean hidden, boolean lost) {
@@ -123,7 +138,7 @@ public record ResearchEntry(
     }
 
     public ItemStack iconStack() {
-        return new ItemStack(icon, 1, iconComponents);
+        return icon.now();
     }
 
     public static Component displayName(ResourceLocation id) {

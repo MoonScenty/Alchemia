@@ -42,7 +42,9 @@ public class SphereFoliagePlacer extends FoliagePlacer {
         int reach = radius + 2;
 
         BlockPos.MutableBlockPos pos = new BlockPos.MutableBlockPos();
-        for (int y = -reach; y <= reach + stretch; y++) {
+        // original WorldGenSilverwoodTrees: two rows under the capsule, the top row only two times in three
+        int top = stretch + radius + random.nextInt(3);
+        for (int y = -2; y <= top; y++) {
             double dy = y - Mth.clamp(y, 0, stretch);
             for (int x = -reach; x <= reach + 1; x++) {
                 for (int z = -reach; z <= reach + 1; z++) {

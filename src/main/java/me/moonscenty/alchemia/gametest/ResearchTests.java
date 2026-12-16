@@ -132,6 +132,17 @@ public class ResearchTests {
     }
 
     @GameTest(template = TEMPLATE)
+    public static void blocksWithNoItemStillReadAsSomething(GameTestHelper helper) {
+        BlockPos pos = helper.absolutePos(BlockPos.ZERO);
+        ScanTarget cap = new ScanTarget.OfBlock(helper.getLevel(), pos, ModBlocks.ELDRITCH_CAP.get().defaultBlockState());
+        helper.assertValueEqual(cap.aspects().get(ModAspects.VOID), 4, "a capstone reads as vacuos 4");
+        ScanTarget portal = new ScanTarget.OfBlock(helper.getLevel(), pos,
+                ModBlocks.ELDRITCH_PORTAL.get().defaultBlockState());
+        helper.assertValueEqual(portal.aspects().get(ModAspects.TRAVEL), 8, "the portal reads as iter 8");
+        helper.succeed();
+    }
+
+    @GameTest(template = TEMPLATE)
     public static void theDeskShowsWhatIsLeftOnIt(GameTestHelper helper) {
         BlockPos pos = new BlockPos(2, 1, 2);
         helper.setBlock(pos, ModBlocks.RESEARCH_TABLE.get());

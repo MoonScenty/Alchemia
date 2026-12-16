@@ -26,16 +26,16 @@
       "aspect": "alchemia:instrumentum"
     },
     {
-      "amount": 3,
-      "aspect": "alchemia:praecantatio"
-    },
-    {
       "amount": 6,
       "aspect": "alchemia:perditio"
     },
     {
       "amount": 3,
       "aspect": "alchemia:exanimis"
+    },
+    {
+      "amount": 3,
+      "aspect": "alchemia:praecantatio"
     }
   ],
   "row": -1,

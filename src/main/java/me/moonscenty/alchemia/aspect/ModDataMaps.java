@@ -26,10 +26,17 @@ public class ModDataMaps {
             .synced(AspectList.CODEC, false)
             .build();
 
+    // original getPickBlock: blocks with no item of their own are read by block
+    public static final DataMapType<net.minecraft.world.level.block.Block, AspectList> BLOCK_ASPECTS = DataMapType
+            .builder(Alchemia.id("aspects"), Registries.BLOCK, AspectList.CODEC)
+            .synced(AspectList.CODEC, false)
+            .build();
+
     @SubscribeEvent
     public static void register(RegisterDataMapTypesEvent event) {
         event.register(ITEM_ASPECTS);
         event.register(ITEM_ASPECT_RULES);
         event.register(ENTITY_ASPECTS);
+        event.register(BLOCK_ASPECTS);
     }
 }

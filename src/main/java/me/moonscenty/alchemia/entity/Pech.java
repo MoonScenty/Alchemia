@@ -622,8 +622,18 @@ public class Pech extends Monster implements RangedAttackMob, OwnAspects {
             setFlags(EnumSet.of(Flag.MOVE, Flag.LOOK));
         }
 
+        // original AIPechItemEntityGoto: looks every golemDelay ticks, its counters in single ticks
+        @Override
+        public boolean requiresUpdateEveryTick() {
+            return true;
+        }
+
         @Override
         public boolean canUse() {
+            if (pech.tickCount % me.moonscenty.alchemia.AlchemiaConfig.server(
+                    me.moonscenty.alchemia.AlchemiaConfig.GOLEM_DELAY) > 0) {
+                return false;
+            }
             if (--count > 0) {
                 return false;
             }

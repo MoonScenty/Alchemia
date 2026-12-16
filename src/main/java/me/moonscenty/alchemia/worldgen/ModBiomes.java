@@ -132,7 +132,8 @@ public final class ModBiomes {
                 placed.getOrThrow(ModWorldgen.TAINT_BLOB_PLACED));
         generation.addFeature(GenerationStep.Decoration.VEGETAL_DECORATION,
                 placed.getOrThrow(ModWorldgen.TAINTED_LAND_TREES_PLACED));
-        BiomeDefaultFeatures.addForestGrass(generation);
+        generation.addFeature(GenerationStep.Decoration.VEGETAL_DECORATION,
+                placed.getOrThrow(ModWorldgen.TAINTED_LAND_GRASS_PLACED));
         generation.addFeature(GenerationStep.Decoration.VEGETAL_DECORATION,
                 placed.getOrThrow(ModWorldgen.TAINTED_LAND_FIBRES_PLACED));
         MobSpawnSettings.Builder spawns = new MobSpawnSettings.Builder();

@@ -81,6 +81,13 @@ public class ModRecipeProvider extends RecipeProvider {
                 .define('K', ModItems.KNOWLEDGE_FRAGMENT)
                 .unlockedBy("has_fragment", has(ModItems.KNOWLEDGE_FRAGMENT))
                 .save(output, Alchemia.id("unknown_research_notes"));
+        // original: magical logs give charcoal and half a point of experience
+        for (me.moonscenty.alchemia.registry.WoodSet wood : ModBlocks.WOODS) {
+            SimpleCookingRecipeBuilder.smelting(Ingredient.of(wood.logsItemTag()), RecipeCategory.MISC, Items.CHARCOAL,
+                            0.5F, 200)
+                    .unlockedBy("has_log", has(wood.logsItemTag()))
+                    .save(output, Alchemia.id("charcoal_from_" + wood.name() + "_logs"));
+        }
         SimpleCookingRecipeBuilder.smelting(Ingredient.of(ModItems.COIN), RecipeCategory.MISC, Items.GOLD_NUGGET,
                         0.0F, 200)
                 .unlockedBy("has_coin", has(ModItems.COIN))

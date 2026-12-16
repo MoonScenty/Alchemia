@@ -35,7 +35,8 @@ public class NodeInTreeDecorator extends TreeDecorator {
         }
         RandomSource random = context.random();
         List<BlockPos> heart = heartwood(level, context.logs());
-        int height = heart.size();
+        // original: the cap log over the trunk is not counted and never a knot
+        int height = heart.size() - 1;
         int chance = (int) (height * 1.5);
         boolean last = false;
         for (int i = 0; i < height; i++) {

@@ -24,16 +24,16 @@
       "aspect": "alchemia:instrumentum"
     },
     {
-      "amount": 3,
-      "aspect": "alchemia:praecantatio"
-    },
-    {
       "amount": 6,
       "aspect": "alchemia:terra"
     },
     {
       "amount": 3,
       "aspect": "alchemia:ignis"
+    },
+    {
+      "amount": 3,
+      "aspect": "alchemia:praecantatio"
     }
   ],
   "row": 2,

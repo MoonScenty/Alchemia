@@ -4,6 +4,32 @@
   "complexity": 2,
   "concealed": true,
   "icon": "alchemia:primal_arrow_fire",
+  "icon_cycle": [
+    {
+      "count": 1,
+      "id": "alchemia:primal_arrow_air"
+    },
+    {
+      "count": 1,
+      "id": "alchemia:primal_arrow_fire"
+    },
+    {
+      "count": 1,
+      "id": "alchemia:primal_arrow_water"
+    },
+    {
+      "count": 1,
+      "id": "alchemia:primal_arrow_earth"
+    },
+    {
+      "count": 1,
+      "id": "alchemia:primal_arrow_order"
+    },
+    {
+      "count": 1,
+      "id": "alchemia:primal_arrow_entropy"
+    }
+  ],
   "pages": [
     {
       "type": "text",

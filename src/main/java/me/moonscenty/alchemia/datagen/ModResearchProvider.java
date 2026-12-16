@@ -112,6 +112,12 @@ public class ModResearchProvider {
                 .recipes("unknown_research_notes").in(c);
         r("thaumonomicon", at, ModItems.THAUMONOMICON.get(), 1, -2, 0).auto().round().parents("research").in(c);
         R ore = r("ore", at, ModBlocks.CINNABAR_ORE.get(), -2, -2, 0).auto().round();
+        // original blockCustomOre wildcard: cinnabar, the six infused stones, amber
+        ore.cycle(new net.minecraft.world.item.ItemStack(ModBlocks.CINNABAR_ORE.get()));
+        for (CrystalType type : CrystalType.values()) {
+            ore.cycle(new net.minecraft.world.item.ItemStack(ModBlocks.INFUSED_STONES.get(type).get()));
+        }
+        ore.cycle(new net.minecraft.world.item.ItemStack(ModBlocks.AMBER_ORE.get()));
         for (CrystalType type : CrystalType.values()) {
             ore.recipes(type.getName() + "_crystal");
         }
@@ -278,7 +284,8 @@ public class ModResearchProvider {
         rune(c, "runic_emergency", ModItems.EMERGENCY_RUNIC_AMULET.get(), 4, 5, "emergency_runic_amulet",
                 ModAspects.MAGIC, 3, ModAspects.ARMOR, 3, ModAspects.EARTH, 4, ModAspects.VOID, 4);
         R banners = r("banners", at, ModItems.BANNER.get(), 4, 8, 1, ModAspects.SENSES, 3, ModAspects.CLOTH, 3,
-                ModAspects.MAGIC, 1).hidden().secondary().items(ModItems.BANNER.get());
+                ModAspects.MAGIC, 1).hidden().secondary().items(ModItems.BANNER.get())
+                .icon(me.moonscenty.alchemia.block.BannerItem.of(net.minecraft.world.item.DyeColor.PURPLE, null));
         for (String colour : new String[] {"white", "orange", "magenta", "light_blue", "yellow", "lime", "pink",
                 "gray", "light_gray", "cyan", "purple", "blue", "brown", "green", "red", "black"}) {
             banners.recipes("banner_" + colour);
@@ -322,6 +329,9 @@ public class ModResearchProvider {
         r("primal_arrow", at, ModItems.PRIMAL_ARROWS.get(CrystalType.FIRE).get(), -9, 0, 2, ModAspects.WEAPON, 3,
                 ModAspects.AIR, 3, ModAspects.FIRE, 3, ModAspects.WATER, 3, ModAspects.EARTH, 3, ModAspects.ORDER, 3,
                 ModAspects.ENTROPY, 3).concealed().parents("bone_bow")
+                .cycle(java.util.Arrays.stream(CrystalType.values())
+                        .map(type -> new net.minecraft.world.item.ItemStack(ModItems.PRIMAL_ARROWS.get(type).get()))
+                        .toArray(net.minecraft.world.item.ItemStack[]::new))
                 .recipes("primal_arrow_air", "primal_arrow_fire", "primal_arrow_water", "primal_arrow_earth",
                         "primal_arrow_order", "primal_arrow_entropy").in(c);
         elemental(c, "axe", "elemental_axe", -7, 4, ModAspects.TOOL, 3, ModAspects.WATER, 3, ModAspects.MOTION, 3);
@@ -533,7 +543,7 @@ public class ModResearchProvider {
         advanced.set(me.moonscenty.alchemia.registry.ModDataComponents.GOLEM_BUILD.get(),
                 me.moonscenty.alchemia.golem.GolemBuild.PLAIN.asAdvanced());
         r("advanced_golem", at, placer(GolemType.STRAW), 8, 0, 2, ModAspects.LIFE, 3, ModAspects.ENERGY, 3,
-                ModAspects.MIND, 6, ModAspects.SENSES, 3).icon(advanced).concealed()
+                ModAspects.MIND, 6, ModAspects.SENSES, 3).icon(advanced).cycle(advancedGolems()).concealed()
                 .parents("infusion", "upgrade_air", "upgrade_earth", "upgrade_fire", "upgrade_water", "upgrade_order",
                         "upgrade_entropy").warp(5).recipes("advanced_golem").in(c);
         ItemLike[] wool = {Items.WHITE_WOOL, Items.ORANGE_WOOL, Items.MAGENTA_WOOL, Items.LIGHT_BLUE_WOOL,
@@ -562,6 +572,16 @@ public class ModResearchProvider {
             }
             entry.in(c);
         }
+    }
+
+    // original itemGolemPlacer wildcard with the advanced tag: every material in turn
+    private static net.minecraft.world.item.ItemStack[] advancedGolems() {
+        return java.util.Arrays.stream(GolemType.values()).map(type -> {
+            net.minecraft.world.item.ItemStack golem = new net.minecraft.world.item.ItemStack(placer(type));
+            golem.set(me.moonscenty.alchemia.registry.ModDataComponents.GOLEM_BUILD.get(),
+                    me.moonscenty.alchemia.golem.GolemBuild.PLAIN.asAdvanced());
+            return golem;
+        }).toArray(net.minecraft.world.item.ItemStack[]::new);
     }
 
     private static ItemLike placer(GolemType type) {
@@ -632,13 +652,13 @@ public class ModResearchProvider {
 
     private static R rod(BootstrapContext<ResearchEntry> c, String rod, int column, int row, Object... cost) {
         return r("rod_" + rod, ModResearch.THAUMATURGY, ModItems.WAND_RODS.get(rod).get(), column, row, 2,
-                with(cost, ModAspects.TOOL, 3, ModAspects.MAGIC, 3)).secondary().concealed()
+                rodCost(cost)).secondary().concealed()
                 .parents("rod_greatwood", "infusion").recipes("wand_rod_" + rod);
     }
 
     private static R staff(BootstrapContext<ResearchEntry> c, String rod, int column, int row, Object... cost) {
         return r("rod_" + rod + "_staff", ModResearch.THAUMATURGY, ModItems.WAND_RODS.get(rod + "_staff").get(),
-                column, row, 2, with(cost, ModAspects.TOOL, 3, ModAspects.MAGIC, 3)).secondary().concealed()
+                column, row, 2, rodCost(cost)).secondary().concealed()
                 .parents("rod_" + rod).hiddenParents("rod_greatwood_staff").recipes("wand_rod_" + rod + "_staff");
     }
 
@@ -654,10 +674,14 @@ public class ModResearchProvider {
                 .concealed().parents("thaumium", "infusion").recipes(item).in(c);
     }
 
-    // the original puts the tool and the magic first in a rod's cost
-    private static Object[] with(Object[] cost, Object... first) {
-        Object[] all = Arrays.copyOf(first, first.length + cost.length);
-        System.arraycopy(cost, 0, all, first.length, cost.length);
+    // original rod cost order: Instrumentum, the rod's own two, Praecantatio last
+    private static Object[] rodCost(Object[] cost) {
+        Object[] all = new Object[cost.length + 4];
+        all[0] = ModAspects.TOOL;
+        all[1] = 3;
+        System.arraycopy(cost, 0, all, 2, cost.length);
+        all[all.length - 2] = ModAspects.MAGIC;
+        all[all.length - 1] = 3;
         return all;
     }
 
@@ -676,6 +700,7 @@ public class ModResearchProvider {
         private ResourceKey<ResearchCategory> category;
         private final ItemLike icon;
         private net.minecraft.world.item.ItemStack iconStack;
+        private final List<net.minecraft.world.item.ItemStack> cycle = new java.util.ArrayList<>();
         private final int column;
         private final int row;
         private final int complexity;
@@ -721,6 +746,11 @@ public class ModResearchProvider {
 
         R icon(net.minecraft.world.item.ItemStack stack) {
             iconStack = stack;
+            return this;
+        }
+
+        R cycle(net.minecraft.world.item.ItemStack... stacks) {
+            cycle.addAll(List.of(stacks));
             return this;
         }
 
@@ -814,10 +844,11 @@ public class ModResearchProvider {
         void in(BootstrapContext<ResearchEntry> context) {
             context.register(ResourceKey.create(ModResearch.ENTRY_KEY, Alchemia.id(name)), new ResearchEntry(
                     category, requirements, column, row,
-                    iconStack != null ? iconStack.getItemHolder()
+                    new ResearchEntry.Icon(iconStack != null ? iconStack.getItemHolder()
                             : BuiltInRegistries.ITEM.wrapAsHolder(icon == null ? Items.AIR : icon.asItem()),
-                    iconStack != null ? iconStack.getComponentsPatch()
-                            : net.minecraft.core.component.DataComponentPatch.EMPTY,
+                            iconStack != null ? iconStack.getComponentsPatch()
+                                    : net.minecraft.core.component.DataComponentPatch.EMPTY,
+                            List.copyOf(cycle)),
                     picture ? Optional.of(Alchemia.id("textures/gui/research_icon/" + name + ".png"))
                             : Optional.empty(),
                     ids(parents), ids(hiddenParents), ids(siblings), pages(name, recipes), complexity, warp,

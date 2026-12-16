@@ -1386,20 +1386,20 @@ TC4 연구 글에는 있는데 우리 코드에는 없는 동작이다. 글에�
 - ~~[소] Praetor가 교단을 부르는 범위 TC4 40, 우리 80. — `EntityCultistLeader.java:64` vs `entity/boss/CultistLeader.java:156`~~ (2026-12-16 고침)
 - ~~[소] Cultist 장비 드롭 확률 TC4 0.085, 우리 0.05. — `entity/cult/Cultist.java:39-41`~~ (2026-12-16 고침)
 - ~~[소] 보스·Praetor의 Loot Bag이 TC4는 5분 뒤 사라진다. — `entity/boss/ThaumcraftBoss.java:288-295`~~ (2026-12-16 고침)
-- [소, TC4 버그일 수 있음] Eldritch Warden 비명이 TC4에서는 플레이어에게 동기화되지 않아 거의 밀지 않는다. — `EntityEldritchWarden.java:362` vs `EldritchWarden.java:253`
+- ~~[소, TC4 버그일 수 있음] Eldritch Warden 비명이 TC4에서는 플레이어에게 동기화되지 않아 거의 밀지 않는다. — `EntityEldritchWarden.java:362` vs `EldritchWarden.java:253`~~ (TC4 버그로 보고 고친 채로 둠, 2026-12-16)
 - ~~[소] Eldritch Warden 집 순간이동: TC4는 ±8에서 20번 시도, 수평 운동 유지. — `EntityEldritchWarden.java:247-306` vs `EldritchWarden.java:203-215`~~ (2026-12-16 고침)
 - [소] Eldritch Warden 필드 고리 연출(70% 쪽 반짝이). — `EntityEldritchWarden.java:224-236`
 - ~~[소] Eldritch Construct는 발밑 블록에서 걸음 입자를 내고 Old Urn·Abandoned Crate를 밟아 부순다. — `EntityEldritchGolem.java:135-167` vs `EldritchGolem.java:163-188`~~ (2026-12-16 고침)
 - ~~[소] Inhabited Zombie는 TC4에서 죽음 이벤트가 없다(오염 변환·Aspect Orb 없음). — `EntityInhabitedZombie.java:93` vs `entity/InhabitedZombie.java:87-104`~~ (2026-12-16 고침)
 - ~~[소, 1.21 적응일 수 있음] Angry·Furious·Inhabited Zombie 따름 범위 TC4 40, 우리 35.~~ (2026-12-16 고침)
 - ~~[소] Mind Spider는 TC4에서 밝기·시야와 상관없이 12칸 안 플레이어를 매 틱 다시 잡는다. 우리는 바닐라 거미 규칙(밝으면 놓음, 16칸). — `EntityMindSpider.java:61-64`~~ (2026-12-16 고침)
-- [소, TC4 버그] Mind Spider 환영 수명을 TC4는 저장하지 않는다(다시 불러오면 무한). 우리는 저장한다.
+- ~~[소, TC4 버그] Mind Spider 환영 수명을 TC4는 저장하지 않는다(다시 불러오면 무한). 우리는 저장한다.~~ (TC4 버그로 보고 고친 채로 둠, 2026-12-16)
 - ~~[소] Fire Bat·Wisp가 플레이어를 찾을 때 TC4는 웅크림 ×0.8, 투명 ×0.7. — `EntityFireBat.java:378`, `EntityWisp.java:185`~~ (2026-12-16 고침)
 - ~~[소] Fire Bat은 TC4에서 때린 이를 대상으로 삼는다. — `EntityFireBat.java:318-328`~~ (2026-12-16 고침)
 - ~~[소] Pech는 TC4에서 문을 열지 않는다. — `EntityPech.java:93,97` vs `entity/Pech.java:~112`~~ (2026-12-16 고침)
 - ~~[소] 화난 Pech는 TC4에서 때린 엔티티만 다시 노리고, 수다·돌진 소리는 대상이 없을 때 100틱마다. — `EntityPech.java:430,497-520` vs `Pech.java:139-145,347-366`~~ (TC4 버그로 보고 고친 채로 둠, 2026-12-16)
-- [소] Pech 아이템 줍기 훑기 간격 TC4 5틱, 길 다시 찾기 4~7틱. — `AIPechItemEntityGoto.java:27,75-110`
-- [소, TC4 버그일 수 있음] 놓은 골렘 체력이 TC4는 재질과 상관없이 20. 우리는 최대 체력. — `EntityGolemBase.java:131-140,208` vs `Golem.java:188`
+- ~~[소] Pech 아이템 줍기 훑기 간격 TC4 5틱, 길 다시 찾기 4~7틱. — `AIPechItemEntityGoto.java:27,75-110`~~ (2026-12-16 고침)
+- ~~[소, TC4 버그일 수 있음] 놓은 골렘 체력이 TC4는 재질과 상관없이 20. 우리는 최대 체력. — `EntityGolemBase.java:131-140,208` vs `Golem.java:188`~~ (TC4 버그로 보고 고친 채로 둠, 2026-12-16)
 - ~~[소] 골렘 Return Home 비켜서기·길 지연 시간이 2틱 goal 때문에 어긋난다. — `AIReturnHome.java:18-60` vs `GolemReturnHomeGoal.java:28-58`~~ (2026-12-16 고침)
 - ~~[소] 골렘이 연 문이 열려 있는 시간 TC4 20/100틱, 우리 두 배. — `AIDoorInteract.java:66,75` vs `GolemDoorGoal.java:59-75`~~ (2026-12-16 고침)
 - ~~[소] Taintacle·Giant Taintacle에 TC4의 힘·나약함 추가 피해 항이 없다. — `EntityTaintacle.java:166-182`, `EntityTaintacleGiant.java:108` vs `entity/Taintacle.java:234-240`~~ (TC4 버그로 보고 고친 채로 둠, 2026-12-16)
@@ -1413,30 +1413,30 @@ TC4 연구 글에는 있는데 우리 코드에는 없는 동작이다. 글에�
 
 ### 연구·레시피
 - ~~[중] 노드를 스캔해도 숨은 연구 단서가 나온다. TC4는 노드 스캔에서 단서를 만들지 않는다. — `lib/research/ScanManager.java:435-466` vs `research/Scanning.java:133`~~ (2026-12-16 고침)
-- [소] 막대·지팡이 핵 연구 12개의 상 순서: TC4는 Instrumentum, 주 상, 부 상, Praecantatio. 우리는 Instrumentum, Praecantatio가 앞. 노트 배치가 달라진다. — `ConfigResearch.java:289` 등 vs `datagen/ModResearchProvider.java:658-662`
-- [소] Primal Arrow·Ores·Advanced Golem 연구 아이콘이 TC4는 1초마다 바뀐다. — `GuiResearchBrowser.java:431` vs `ModResearchProvider.java:114,322,535`
-- [소] Banners 연구 아이콘이 TC4는 보라 깃발(color 10). — `ConfigResearch.java:1046` vs `ModResearchProvider.java:280`
-- [소] Greatwood·Silverwood 통나무 → 숯 경험치 TC4 0.5, 우리 바닐라 0.15. — `ConfigRecipes.java:4058`
-- [미미, 효과 없음] Warded Jar 레시피 연구 키 TC4 DISTILESSENTIA, 우리 jar_label(함께 열림).
+- ~~[소] 막대·지팡이 핵 연구 12개의 상 순서: TC4는 Instrumentum, 주 상, 부 상, Praecantatio. 우리는 Instrumentum, Praecantatio가 앞. 노트 배치가 달라진다. — `ConfigResearch.java:289` 등 vs `datagen/ModResearchProvider.java:658-662`~~ (2026-12-16 고침)
+- ~~[소] Primal Arrow·Ores·Advanced Golem 연구 아이콘이 TC4는 1초마다 바뀐다. — `GuiResearchBrowser.java:431` vs `ModResearchProvider.java:114,322,535`~~ (2026-12-16 고침)
+- ~~[소] Banners 연구 아이콘이 TC4는 보라 깃발(color 10). — `ConfigResearch.java:1046` vs `ModResearchProvider.java:280`~~ (2026-12-16 고침)
+- ~~[소] Greatwood·Silverwood 통나무 → 숯 경험치 TC4 0.5, 우리 바닐라 0.15. — `ConfigRecipes.java:4058`~~ (2026-12-16 고침)
+- ~~[미미, 효과 없음] Warded Jar 레시피 연구 키 TC4 DISTILESSENTIA, 우리 jar_label(함께 열림).~~ (함께 열려 차이가 없어 그대로 둠, 2026-12-16)
 
 ### 월드 생성·노드·뒤틀림·상
 - ~~[중] Magical Forest가 오라·노드 기울기에서 숲으로 치지 않는다(`c:is_forest`만 있고 `minecraft:is_forest`를 읽음). TC4 오라 110, 기울기 절반 Terra. — `Config.java:836`, `BiomeHandler.java:19-44` vs `datagen/ModBiomeTagsProvider.java:62`, `aura/BiomeLeanings.java:37`~~ (2026-12-16 고침)
 - ~~[중] Mound·Eldritch Ring·Hilltop Stones가 풀·꽃·눈 위에서 한 칸 높게 선다(WORLD_SURFACE_WG, TC4 getHeightValue ≈ MOTION_BLOCKING). — `ThaumcraftWorldGenerator.java:452,464,478` vs `worldgen/SurfaceFeature.java:50`~~ (2026-12-16 고침)
 - ~~[중] 노드가 비면 Charged Obsidian Totem이 드롭 없이 사라진다. TC4는 blockAiry만 지우고 토템은 둔다. — `TileNode.java:737-751` vs `aura/node/NodeBehaviour.java:231-237`~~ (2026-12-16 고침)
 - ~~[소] 토템 노드가 방전과 Node Stabilizer 잠금에 낀다(TC4는 blockAiry만). — `TileNode.java:580,600,954` vs `NodeBehaviour.java:126,145,413`~~ (2026-12-16 고침)
-- [소] 하드 모드 Hungry 노드가 아이템을 먹어도 vis가 없다(`Aspects.of(Entity)`에 아이템 엔티티 처리 없음). — `TileNode.java:540-553` vs `aspect/Aspects.java:83-93`
-- [소] Hungry 노드가 풀·꽃·횃불을 지나친다(COLLIDER, TC4는 선택 상자). — `ThaumcraftApiHelper.java:336` vs `NodeBehaviour.java:380-397`
-- [소] Silverwood 둘레 Shimmerleaf가 4배쯤 많고 흙 위에도 놓인다(TC4 18번, 풀·모래). — `WorldGenCustomFlowers.java:19-27` vs `worldgen/UndergrowthDecorator.java:59-82`
-- [소] Silverwood 잎 한 겹 더(dy −3), 꼭대기는 TC4 2/3 확률. — `WorldGenSilverwoodTrees.java:62-75` vs `SphereFoliagePlacer.java:43-52`
-- [소] Silverwood Knot 높이 범위·확률 바탕. — `WorldGenSilverwoodTrees.java:81-93` vs `NodeInTreeDecorator.java:36-72`
-- [소] Eldritch Ring 갓돌 밑을 TC4는 Obsidian Tile로 깐다. 땅 조건도 TC4가 너그럽다. — `WorldGenEldritchRing.java:26-57,138-142` vs `EldritchRingFeature.java:89-111`
-- [소, 1.21 적응일 수 있음] Hilltop Stones 덩굴 조건(바이옴 눈 여부 vs 높이 보정).
-- [소] Tainted Land 풀 시도 수(TC4 2×128). 1.7.10 기본 장식(사탕수수·호박·버섯)은 확인 못 함. — `BiomeGenTaint.java:26-40` vs `worldgen/ModBiomes.java:127-142`
-- [소] Unnatural Hunger가 다시 걸리면 HUD 아이콘이 사라진다. — `EventHandlerEntity.java:689` vs `player/WarpHandler.java:101-105`
-- [소] Ink Sac·Cocoa Beans·Bone Meal에 Sensus 1이 없다(TC4 염료 사전). — `ConfigAspects.java:16-33,151` vs `ModDataMapProvider.java:66`
-- [소] 아이템 없는 블록(Eldritch Altar·Obelisk·Capstone·Ancient Locking Mechanism·Crusted Opening·Eldritch Portal·Advanced Alchemical Furnace)을 스캔하면 상이 없다. TC4는 pick block으로 상을 준다. — `ConfigAspects.java:669,726-732` vs `research/ScanTarget.java:51-65`
-- [소, 1.21 적응에 가까움] Mushroom Stem에 상이 없다.
-- [소] `c:dusts/copper`에 상이 없다(TC4 dustCopper Metallum 2·Perditio 1·Permutatio 1).
+- ~~[소] 하드 모드 Hungry 노드가 아이템을 먹어도 vis가 없다(`Aspects.of(Entity)`에 아이템 엔티티 처리 없음). — `TileNode.java:540-553` vs `aspect/Aspects.java:83-93`~~ (2026-12-16 고침)
+- ~~[소] Hungry 노드가 풀·꽃·횃불을 지나친다(COLLIDER, TC4는 선택 상자). — `ThaumcraftApiHelper.java:336` vs `NodeBehaviour.java:380-397`~~ (2026-12-16 고침)
+- ~~[소] Silverwood 둘레 Shimmerleaf가 4배쯤 많고 흙 위에도 놓인다(TC4 18번, 풀·모래). — `WorldGenCustomFlowers.java:19-27` vs `worldgen/UndergrowthDecorator.java:59-82`~~ (2026-12-16 고침)
+- ~~[소] Silverwood 잎 한 겹 더(dy −3), 꼭대기는 TC4 2/3 확률. — `WorldGenSilverwoodTrees.java:62-75` vs `SphereFoliagePlacer.java:43-52`~~ (2026-12-16 고침)
+- ~~[소] Silverwood Knot 높이 범위·확률 바탕. — `WorldGenSilverwoodTrees.java:81-93` vs `NodeInTreeDecorator.java:36-72`~~ (2026-12-16 고침)
+- ~~[소] Eldritch Ring 갓돌 밑을 TC4는 Obsidian Tile로 깐다. 땅 조건도 TC4가 너그럽다. — `WorldGenEldritchRing.java:26-57,138-142` vs `EldritchRingFeature.java:89-111`~~ (2026-12-16 고침)
+- ~~[소, 1.21 적응일 수 있음] Hilltop Stones 덩굴 조건(바이옴 눈 여부 vs 높이 보정).~~ (2026-12-16 고침)
+- ~~[소] Tainted Land 풀 시도 수(TC4 2×128). 1.7.10 기본 장식(사탕수수·호박·버섯)은 확인 못 함. — `BiomeGenTaint.java:26-40` vs `worldgen/ModBiomes.java:127-142`~~ (풀은 2×128로 고침. 1.7.10 기본 장식은 바닐라 1.7.10 코드가 없어 확인하지 못해 넣지 않음, 2026-12-16)
+- ~~[소] Unnatural Hunger가 다시 걸리면 HUD 아이콘이 사라진다. — `EventHandlerEntity.java:689` vs `player/WarpHandler.java:101-105`~~ (2026-12-16 고침)
+- ~~[소] Ink Sac·Cocoa Beans·Bone Meal에 Sensus 1이 없다(TC4 염료 사전). — `ConfigAspects.java:16-33,151` vs `ModDataMapProvider.java:66`~~ (2026-12-16 고침)
+- ~~[소] 아이템 없는 블록(Eldritch Altar·Obelisk·Capstone·Ancient Locking Mechanism·Crusted Opening·Eldritch Portal·Advanced Alchemical Furnace)을 스캔하면 상이 없다. TC4는 pick block으로 상을 준다. — `ConfigAspects.java:669,726-732` vs `research/ScanTarget.java:51-65`~~ (2026-12-16 고침)
+- ~~[소, 1.21 적응에 가까움] Mushroom Stem에 상이 없다.~~ (2026-12-16 고침)
+- ~~[소] `c:dusts/copper`에 상이 없다(TC4 dustCopper Metallum 2·Perditio 1·Permutatio 1).~~ (2026-12-16 고침)
 
 ### 화면·렌더·효과
 - ~~[중] Infusion Pillar가 Runic Matrix가 깨어 있을 때만 보인다(TC4는 기둥마다 늘 그림). — `TileInfusionPillarRenderer.java` vs `block/ArcanePillarBlock.java:42`, `client/InfusionMatrixRenderer.java:62`~~ (2026-12-16 고침)

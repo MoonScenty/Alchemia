@@ -388,7 +388,8 @@ public final class NodeBehaviour {
 
     @Nullable
     private static BlockPos clipPast(BlockGetter level, Vec3 from, Vec3 to, BlockPos source) {
-        ClipContext context = new ClipContext(from, to, ClipContext.Block.COLLIDER, ClipContext.Fluid.ANY,
+        // original rayTraceIgnoringSource(true, false, false): selection boxes, still liquid only
+        ClipContext context = new ClipContext(from, to, ClipContext.Block.OUTLINE, ClipContext.Fluid.SOURCE_ONLY,
                 net.minecraft.world.phys.shapes.CollisionContext.empty());
         return BlockGetter.traverseBlocks(from, to, context, (ctx, at) -> {
             if (at.equals(source)) {

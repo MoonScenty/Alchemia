@@ -9,6 +9,80 @@
       "advanced": true
     }
   },
+  "icon_cycle": [
+    {
+      "components": {
+        "alchemia:golem_build": {
+          "advanced": true
+        }
+      },
+      "count": 1,
+      "id": "alchemia:straw_golem"
+    },
+    {
+      "components": {
+        "alchemia:golem_build": {
+          "advanced": true
+        }
+      },
+      "count": 1,
+      "id": "alchemia:wood_golem"
+    },
+    {
+      "components": {
+        "alchemia:golem_build": {
+          "advanced": true
+        }
+      },
+      "count": 1,
+      "id": "alchemia:tallow_golem"
+    },
+    {
+      "components": {
+        "alchemia:golem_build": {
+          "advanced": true
+        }
+      },
+      "count": 1,
+      "id": "alchemia:clay_golem"
+    },
+    {
+      "components": {
+        "alchemia:golem_build": {
+          "advanced": true
+        }
+      },
+      "count": 1,
+      "id": "alchemia:flesh_golem"
+    },
+    {
+      "components": {
+        "alchemia:golem_build": {
+          "advanced": true
+        }
+      },
+      "count": 1,
+      "id": "alchemia:stone_golem"
+    },
+    {
+      "components": {
+        "alchemia:golem_build": {
+          "advanced": true
+        }
+      },
+      "count": 1,
+      "id": "alchemia:iron_golem"
+    },
+    {
+      "components": {
+        "alchemia:golem_build": {
+          "advanced": true
+        }
+      },
+      "count": 1,
+      "id": "alchemia:thaumium_golem"
+    }
+  ],
   "pages": [
     {
       "type": "text",

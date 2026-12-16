@@ -3,6 +3,9 @@
   "column": 4,
   "hidden": true,
   "icon": "alchemia:banner",
+  "icon_components": {
+    "minecraft:base_color": "purple"
+  },
   "pages": [
     {
       "type": "text",

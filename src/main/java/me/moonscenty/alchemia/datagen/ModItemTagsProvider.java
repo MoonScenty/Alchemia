@@ -112,7 +112,10 @@ public class ModItemTagsProvider extends ItemTagsProvider {
         copy(BlockTags.STAIRS, ItemTags.STAIRS);
         copy(BlockTags.SLABS, ItemTags.SLABS);
 
-        copy(BlockTags.LOGS_THAT_BURN, ItemTags.LOGS_THAT_BURN);
+        // kept out of logs_that_burn so the vanilla charcoal recipe does not race ours
+        for (WoodSet wood : ModBlocks.WOODS) {
+            tag(ItemTags.LOGS).addTag(wood.logsItemTag());
+        }
         copy(BlockTags.PLANKS, ItemTags.PLANKS);
         copy(BlockTags.WOODEN_STAIRS, ItemTags.WOODEN_STAIRS);
         copy(BlockTags.WOODEN_SLABS, ItemTags.WOODEN_SLABS);

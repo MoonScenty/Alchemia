@@ -24,16 +24,16 @@
       "aspect": "alchemia:instrumentum"
     },
     {
-      "amount": 3,
-      "aspect": "alchemia:praecantatio"
-    },
-    {
       "amount": 6,
       "aspect": "alchemia:gelum"
     },
     {
       "amount": 3,
       "aspect": "alchemia:aqua"
+    },
+    {
+      "amount": 3,
+      "aspect": "alchemia:praecantatio"
     }
   ],
   "row": 4,

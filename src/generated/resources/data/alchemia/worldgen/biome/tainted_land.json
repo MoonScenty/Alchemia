@@ -76,7 +76,7 @@
     [
       "minecraft:glow_lichen",
       "alchemia:tainted_land_trees",
-      "minecraft:patch_grass_forest",
+      "alchemia:tainted_land_grass",
       "alchemia:tainted_land_fibres"
     ],
     [

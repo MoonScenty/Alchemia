@@ -17,6 +17,7 @@ public class ModTags {
         public static final TagKey<Block> CRYSTALS = mod("crystals");
 
         public static final TagKey<Block> CINDERPEARL_PLACEABLE = mod("cinderpearl_placeable");
+        public static final TagKey<Block> SHIMMERLEAF_GROUND = mod("shimmerleaf_ground");
 
         public static final TagKey<Block> TAINT = mod("taint");
         // original blockTaint: crust, soil and flesh

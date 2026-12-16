@@ -22,7 +22,6 @@ import net.minecraft.data.worldgen.features.FeatureUtils;
 import net.minecraft.data.worldgen.placement.PlacementUtils;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.tags.BiomeTags;
-import net.minecraft.tags.BlockTags;
 import net.minecraft.util.valueproviders.ConstantInt;
 import net.minecraft.world.level.biome.Biome;
 import net.minecraft.world.level.block.Block;
@@ -106,6 +105,8 @@ public class ModWorldgen {
     public static final ResourceKey<PlacedFeature> TAINT_BLOB_PLACED = placed("taint_blob");
     public static final ResourceKey<ConfiguredFeature<?, ?>> TAINTED_LAND_FIBRES = configured("tainted_land_fibres");
     public static final ResourceKey<PlacedFeature> TAINTED_LAND_FIBRES_PLACED = placed("tainted_land_fibres");
+    public static final ResourceKey<ConfiguredFeature<?, ?>> TAINTED_LAND_GRASS = configured("tainted_land_grass");
+    public static final ResourceKey<PlacedFeature> TAINTED_LAND_GRASS_PLACED = placed("tainted_land_grass");
     public static final ResourceKey<PlacedFeature> VISHROOMS_BY_TREES_PLACED = placed("vishrooms_by_trees");
 
     public static final ResourceKey<BiomeModifier> ADD_ORES = biomeModifier("add_ores");
@@ -228,6 +229,10 @@ public class ModWorldgen {
                         ModBlocks.TAINT_CRUST.get().defaultBlockState())));
         context.register(TAINTED_LAND_FIBRES, new ConfiguredFeature<>(ModFeatures.TAINTED_LAND_FIBRES.get(),
                 NoneFeatureConfiguration.INSTANCE));
+        // original grassPerChunk 2, each a 1.7.10 tall grass patch of 128 tries
+        context.register(TAINTED_LAND_GRASS, new ConfiguredFeature<>(Feature.RANDOM_PATCH,
+                FeatureUtils.simplePatchConfiguration(Feature.SIMPLE_BLOCK,
+                        new SimpleBlockConfiguration(BlockStateProvider.simple(Blocks.SHORT_GRASS)), List.of(), 128)));
 
         context.register(ORE_INFUSED_STONE, new ConfiguredFeature<>(ModFeatures.INFUSED_STONE.get(),
                 NoneFeatureConfiguration.INSTANCE));
@@ -248,7 +253,8 @@ public class ModWorldgen {
     private static ConfiguredFeature<?, ?> silverwood(SilverwoodTrunkPlacer trunk, boolean flowers) {
         List<net.minecraft.world.level.levelgen.feature.treedecorators.TreeDecorator> decorators = flowers
                 ? List.of(new UndergrowthDecorator(BlockStateProvider.simple(ModBlocks.SHIMMERLEAF.get()),
-                        BlockTags.DIRT, 18, 8), NodeInTreeDecorator.INSTANCE)
+                        me.moonscenty.alchemia.registry.ModTags.Blocks.SHIMMERLEAF_GROUND, 18, 8),
+                        NodeInTreeDecorator.INSTANCE)
                 : List.of(NodeInTreeDecorator.INSTANCE);
         return new ConfiguredFeature<>(Feature.TREE, new TreeConfiguration.TreeConfigurationBuilder(
                 BlockStateProvider.simple(ModBlocks.SILVERWOOD.log().get()),
@@ -335,6 +341,9 @@ public class ModWorldgen {
                         InSquarePlacement.spread(), PlacementUtils.HEIGHTMAP, BiomeFilter.biome())));
         context.register(TAINTED_LAND_FIBRES_PLACED, new PlacedFeature(configured.getOrThrow(TAINTED_LAND_FIBRES),
                 List.of(BiomeFilter.biome())));
+        context.register(TAINTED_LAND_GRASS_PLACED, new PlacedFeature(configured.getOrThrow(TAINTED_LAND_GRASS),
+                List.of(CountPlacement.of(2), InSquarePlacement.spread(), PlacementUtils.HEIGHTMAP_WORLD_SURFACE,
+                        BiomeFilter.biome())));
 
         context.register(ORE_INFUSED_STONE_PLACED, new PlacedFeature(configured.getOrThrow(ORE_INFUSED_STONE),
                 List.of(new WorldgenSwitch(WorldgenSwitch.Setting.INFUSED_STONE))));

@@ -14,9 +14,23 @@
       "alchemia:metallum": 2,
       "alchemia:perditio": 1
     },
+    "#c:dusts/copper": {
+      "alchemia:metallum": 2,
+      "alchemia:perditio": 1,
+      "alchemia:permutatio": 1
+    },
     "#c:dusts/glowstone": {
       "alchemia:lux": 2,
       "alchemia:sensus": 1
+    },
+    "#c:dusts/gold": {
+      "alchemia:lucrum": 1,
+      "alchemia:metallum": 2,
+      "alchemia:perditio": 1
+    },
+    "#c:dusts/iron": {
+      "alchemia:metallum": 3,
+      "alchemia:perditio": 1
     },
     "#c:dusts/lead": {
       "alchemia:metallum": 2,
@@ -751,6 +765,9 @@
       "alchemia:corpus": 1,
       "alchemia:mortuus": 2
     },
+    "minecraft:bone_meal": {
+      "alchemia:sensus": 1
+    },
     "minecraft:brick": {
       "alchemia:ignis": 1,
       "alchemia:terra": 1
@@ -832,6 +849,9 @@
     "minecraft:cobweb": {
       "alchemia:pannus": 1,
       "alchemia:vinculum": 2
+    },
+    "minecraft:cocoa_beans": {
+      "alchemia:sensus": 1
     },
     "minecraft:cod": {
       "alchemia:aqua": 1,
@@ -999,6 +1019,9 @@
       "alchemia:terra": 2,
       "alchemia:vinculum": 1
     },
+    "minecraft:ink_sac": {
+      "alchemia:sensus": 1
+    },
     "minecraft:iron_horse_armor": {
       "alchemia:bestia": 2,
       "alchemia:tutamen": 2
@@ -1052,6 +1075,11 @@
     },
     "minecraft:mossy_stone_bricks": {
       "alchemia:herba": 1,
+      "alchemia:terra": 1
+    },
+    "minecraft:mushroom_stem": {
+      "alchemia:herba": 2,
+      "alchemia:tenebrae": 1,
       "alchemia:terra": 1
     },
     "minecraft:music_disc_11": {

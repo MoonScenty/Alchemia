@@ -100,7 +100,7 @@ public class WarpHandler {
             player.removeEffect(ModEffects.UNNATURAL_HUNGER);
             if (hunger.getDuration() > 600 && hunger.getAmplifier() > 0) {
                 MobEffectInstance eased = new MobEffectInstance(ModEffects.UNNATURAL_HUNGER, hunger.getDuration() - 600,
-                        hunger.getAmplifier() - 1, true, false);
+                        hunger.getAmplifier() - 1, true, true);
                 eased.getCures().clear();
                 player.addEffect(eased);
             }

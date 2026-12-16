@@ -4,7 +4,7 @@
     "decorators": [
       {
         "type": "alchemia:undergrowth",
-        "can_grow_on": "minecraft:dirt",
+        "can_grow_on": "alchemia:shimmerleaf_ground",
         "plant": {
           "type": "minecraft:simple_state_provider",
           "state": {

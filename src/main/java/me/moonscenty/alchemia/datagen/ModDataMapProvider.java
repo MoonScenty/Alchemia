@@ -40,6 +40,7 @@ public class ModDataMapProvider extends DataMapProvider {
                 .add(ModItems.ALUMENTUM.getId(), new net.neoforged.neoforge.registries.datamaps.builtin.FurnaceFuel(6400), false);
         vanillaAspects();
         modAspects();
+        blockAspects();
         mobAspects();
     }
 
@@ -64,6 +65,10 @@ public class ModDataMapProvider extends DataMapProvider {
         tag(ItemTags.SAPLINGS, a(TREE, 1).add(PLANT, 2));
         tag(ItemTags.LEAVES, a(PLANT, 1));
         tag(Tags.Items.DYES, a(SENSES, 1));
+        // original dye dictionary: in 1.7.10 these were dyes too
+        item(Items.INK_SAC, a(SENSES, 1));
+        item(Items.COCOA_BEANS, a(SENSES, 1));
+        item(Items.BONE_MEAL, a(SENSES, 1));
         tag(Tags.Items.GEMS_LAPIS, a(SENSES, 1));
 
         tag(Tags.Items.ORES_LAPIS, a(EARTH, 1).add(SENSES, 3));
@@ -108,6 +113,10 @@ public class ModDataMapProvider extends DataMapProvider {
         for (String gem : MOD_GEMS) {
             tag(commonTag(gem), a(CRYSTAL, 2).add(GREED, 2));
         }
+        // original dustIron, dustGold, dustCopper from mods that grind ores
+        tag(commonTag(MOD_METAL_DUSTS[0]), a(METAL, 3).add(ENTROPY, 1));
+        tag(commonTag(MOD_METAL_DUSTS[1]), a(METAL, 2).add(ENTROPY, 1).add(GREED, 1));
+        tag(commonTag(MOD_METAL_DUSTS[2]), a(METAL, 2).add(ENTROPY, 1).add(EXCHANGE, 1));
         tag(commonTag(MOD_RUBBER_LOGS), a(TREE, 3).add(TOOL, 1));
         tag(commonTag(MOD_RUBBER), a(MOTION, 2).add(TOOL, 2));
         tag(commonTag(MOD_STEEL), a(METAL, 3).add(ORDER, 1));
@@ -164,6 +173,8 @@ public class ModDataMapProvider extends DataMapProvider {
         item(Items.RED_MUSHROOM, a(PLANT, 1).add(DARKNESS, 1).add(FIRE, 1));
         item(Items.BROWN_MUSHROOM_BLOCK, a(PLANT, 2).add(DARKNESS, 1).add(EARTH, 1));
         item(Items.RED_MUSHROOM_BLOCK, a(PLANT, 2).add(DARKNESS, 1).add(FIRE, 1));
+        // in 1.7.10 the stem was a state of either huge mushroom; read as the brown one, the first listed
+        item(Items.MUSHROOM_STEM, a(PLANT, 2).add(DARKNESS, 1).add(EARTH, 1));
         item(Items.SUGAR_CANE, a(PLANT, 1).add(WATER, 1).add(AIR, 1));
         item(Items.WHEAT, a(CROP, 2).add(HUNGER, 1));
         item(Items.APPLE, a(CROP, 2).add(HUNGER, 1));
@@ -474,6 +485,7 @@ public class ModDataMapProvider extends DataMapProvider {
     public static final String[] MOD_URANIUM = {"ores/uranium", "raw_materials/uranium", "ingots/uranium"};
     public static final String[] MOD_ALLOY_INGOTS = {"ingots/brass", "ingots/bronze"};
     public static final String[] MOD_ALLOY_DUSTS = {"dusts/brass", "dusts/bronze"};
+    public static final String[] MOD_METAL_DUSTS = {"dusts/iron", "dusts/gold", "dusts/copper"};
     public static final String[] MOD_GEMS = {"gems/ruby", "gems/green_sapphire", "gems/sapphire"};
     public static final String MOD_RUBBER_LOGS = "logs/rubber";
     public static final String MOD_RUBBER = "rubbers";
@@ -486,7 +498,7 @@ public class ModDataMapProvider extends DataMapProvider {
 
     public static java.util.List<String> modTags() {
         java.util.List<String> all = new java.util.ArrayList<>();
-        for (String[] group : new String[][] {MOD_URANIUM, MOD_ALLOY_INGOTS, MOD_ALLOY_DUSTS, MOD_GEMS}) {
+        for (String[] group : new String[][] {MOD_URANIUM, MOD_ALLOY_INGOTS, MOD_ALLOY_DUSTS, MOD_METAL_DUSTS, MOD_GEMS}) {
             all.addAll(java.util.List.of(group));
         }
         all.addAll(java.util.List.of(MOD_RUBBER_LOGS, MOD_RUBBER, MOD_STEEL));
@@ -526,6 +538,23 @@ public class ModDataMapProvider extends DataMapProvider {
     private void like(ItemLike item, ItemLike base, AspectList add, AspectList take) {
         builder(ModDataMaps.ITEM_ASPECT_RULES).add(item.asItem().builtInRegistryHolder(),
                 AspectRule.like(base.asItem(), add, take), false);
+    }
+
+    // original blockEldritch wildcard and the like, read through the pick block
+    private void blockAspects() {
+        AspectList eldritch = a(VOID, 8).add(ELDRITCH, 8).add(SENSES, 4);
+        block(ModBlocks.ELDRITCH_ALTAR.get(), eldritch);
+        block(ModBlocks.ELDRITCH_OBELISK.get(), eldritch);
+        block(ModBlocks.ELDRITCH_OBELISK_BODY.get(), eldritch);
+        block(ModBlocks.ELDRITCH_LOCK.get(), eldritch);
+        block(ModBlocks.CRAB_SPAWNER.get(), eldritch);
+        block(ModBlocks.ELDRITCH_CAP.get(), a(VOID, 4).add(ELDRITCH, 4));
+        block(ModBlocks.ELDRITCH_PORTAL.get(), a(VOID, 8).add(ELDRITCH, 8).add(TRAVEL, 8));
+        block(ModBlocks.ADVANCED_ALCHEMICAL_FURNACE.get(), a(MAGIC, 8).add(WATER, 8).add(CRAFT, 8));
+    }
+
+    private void block(net.minecraft.world.level.block.Block block, AspectList aspects) {
+        builder(ModDataMaps.BLOCK_ASPECTS).add(block.builtInRegistryHolder(), aspects, false);
     }
 
     private void mob(EntityType<?> type, AspectList aspects) {

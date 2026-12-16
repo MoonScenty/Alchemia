@@ -4,6 +4,40 @@
   "column": -2,
   "complexity": 0,
   "icon": "alchemia:cinnabar_ore",
+  "icon_cycle": [
+    {
+      "count": 1,
+      "id": "alchemia:cinnabar_ore"
+    },
+    {
+      "count": 1,
+      "id": "alchemia:air_infused_stone"
+    },
+    {
+      "count": 1,
+      "id": "alchemia:fire_infused_stone"
+    },
+    {
+      "count": 1,
+      "id": "alchemia:water_infused_stone"
+    },
+    {
+      "count": 1,
+      "id": "alchemia:earth_infused_stone"
+    },
+    {
+      "count": 1,
+      "id": "alchemia:order_infused_stone"
+    },
+    {
+      "count": 1,
+      "id": "alchemia:entropy_infused_stone"
+    },
+    {
+      "count": 1,
+      "id": "alchemia:amber_ore"
+    }
+  ],
   "pages": [
     {
       "type": "text",

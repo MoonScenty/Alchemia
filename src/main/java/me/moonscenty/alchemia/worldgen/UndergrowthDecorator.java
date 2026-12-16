@@ -22,9 +22,6 @@ public class UndergrowthDecorator extends TreeDecorator {
             Codec.intRange(1, 16).fieldOf("radius").forGetter(decorator -> decorator.radius))
             .apply(instance, UndergrowthDecorator::new));
 
-    // lets the plants follow sloping ground
-    private static final int VERTICAL_REACH = 3;
-
     private final BlockStateProvider plant;
     private final TagKey<Block> canGrowOn;
     private final int tries;
@@ -52,24 +49,14 @@ public class UndergrowthDecorator extends TreeDecorator {
         BlockPos base = context.logs().getFirst();
         RandomSource random = context.random();
         for (int i = 0; i < tries; i++) {
-            BlockPos sample = base.offset(
-                    random.nextInt(radius) - random.nextInt(radius),
-                    0,
-                    random.nextInt(radius) - random.nextInt(radius));
-            BlockPos pos = findSurface(context, sample);
-            if (pos != null) {
+            // original WorldGenCustomFlowers: a random height within four, kept only where it lands on the ground
+            int x = random.nextInt(radius) - random.nextInt(radius);
+            int y = random.nextInt(4) - random.nextInt(4);
+            int z = random.nextInt(radius) - random.nextInt(radius);
+            BlockPos pos = base.offset(x, y, z);
+            if (context.isAir(pos) && context.level().isStateAtPosition(pos.below(), state -> state.is(canGrowOn))) {
                 context.setBlock(pos, plant.getState(random, pos));
             }
         }
-    }
-
-    private BlockPos findSurface(TreeDecorator.Context context, BlockPos around) {
-        for (int y = VERTICAL_REACH; y >= -VERTICAL_REACH; y--) {
-            BlockPos pos = around.above(y);
-            if (context.isAir(pos) && context.level().isStateAtPosition(pos.below(), state -> state.is(canGrowOn))) {
-                return pos;
-            }
-        }
-        return null;
     }
 }

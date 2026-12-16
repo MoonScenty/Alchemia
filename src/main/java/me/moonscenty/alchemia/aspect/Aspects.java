@@ -84,6 +84,10 @@ public final class Aspects {
         if (entity instanceof net.minecraft.world.entity.player.Player player) {
             return ofPlayer(player.getGameProfile().getName());
         }
+        // original getScanAspects: a dropped item is read as one of its stack
+        if (entity instanceof net.minecraft.world.entity.item.ItemEntity item) {
+            return of(item.getItem().copyWithCount(1));
+        }
         // original: a powered creeper has its own entry
         if (entity instanceof net.minecraft.world.entity.monster.Creeper creeper && creeper.isPowered()) {
             return AspectList.of(ModAspects.PLANT, 3).add(ModAspects.FIRE, 3).add(ModAspects.ENERGY, 3);
@@ -114,6 +118,14 @@ public final class Aspects {
                 return man;
             }
         }
+    }
+
+    public static AspectList of(net.minecraft.world.level.block.Block block) {
+        if (block.asItem() != net.minecraft.world.item.Items.AIR) {
+            return of(block.asItem());
+        }
+        AspectList listed = block.builtInRegistryHolder().getData(ModDataMaps.BLOCK_ASPECTS);
+        return listed == null ? AspectList.EMPTY : listed;
     }
 
     public static AspectList of(EntityType<?> type) {
