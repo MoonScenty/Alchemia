@@ -86,8 +86,9 @@ public class AdvancedAlchemicalFurnaceNozzleBlockEntity extends BlockEntity impl
 
     @Nullable
     @Override
+    // original getAspects()[0]: whatever went in first
     public Holder<Aspect> essentiaType(@Nullable Direction face) {
-        var aspects = held().sortedByAmount();
+        var aspects = held().asMap().keySet().stream().toList();
         return aspects.isEmpty() ? null : aspects.get(0);
     }
 

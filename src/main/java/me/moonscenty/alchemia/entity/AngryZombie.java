@@ -19,6 +19,8 @@ public class AngryZombie extends Zombie {
 
     public static AttributeSupplier.Builder attributes() {
         return Zombie.createAttributes()
+                // original EntityZombie of 1.7.10 follows from 40
+                .add(Attributes.FOLLOW_RANGE, 40.0)
                 .add(Attributes.MAX_HEALTH, 25.0)
                 .add(Attributes.ATTACK_DAMAGE, 5.0)
                 .add(Attributes.ARMOR, 5.0)

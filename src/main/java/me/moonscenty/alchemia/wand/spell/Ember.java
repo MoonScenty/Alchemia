@@ -46,6 +46,25 @@ public class Ember extends Bolt {
         super(ModEntities.EMBER.get(), level, thrower);
     }
 
+    // original writeEntityToNBT: damage, fire and how long it lasts
+    @Override
+    public void addAdditionalSaveData(net.minecraft.nbt.CompoundTag tag) {
+        super.addAdditionalSaveData(tag);
+        tag.putFloat("damage", hurts);
+        tag.putInt("firey", burns);
+        tag.putInt("duration", entityData.get(LIFE));
+        tag.putInt("alchemists", alchemists);
+    }
+
+    @Override
+    public void readAdditionalSaveData(net.minecraft.nbt.CompoundTag tag) {
+        super.readAdditionalSaveData(tag);
+        hurts = tag.getFloat("damage");
+        burns = tag.getInt("firey");
+        entityData.set(LIFE, tag.getInt("duration"));
+        alchemists = tag.getInt("alchemists");
+    }
+
     @Override
     protected double getDefaultGravity() {
         return 0.0;

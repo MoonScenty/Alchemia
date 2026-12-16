@@ -224,6 +224,12 @@ public class TaintedSheep extends TaintedBeast implements IShearable {
             return left > 0;
         }
 
+        // original counts its forty ticks one by one
+        @Override
+        public boolean requiresUpdateEveryTick() {
+            return true;
+        }
+
         @Override
         public void tick() {
             left = Math.max(0, left - 1);

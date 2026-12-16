@@ -355,7 +355,6 @@ public class ModBlocks {
                     .lightLevel(TaintFibreBlock::lightOf)
                     .noCollission()
                     .noOcclusion()
-                    .replaceable()
                     .randomTicks()
                     .pushReaction(PushReaction.DESTROY)),
             // original BlockTaintFibresItem: each meta named apart
@@ -398,7 +397,7 @@ public class ModBlocks {
     public static final DeferredBlock<NitorBlock> NITOR = register("nitor", () -> new NitorBlock(
             BlockBehaviour.Properties.of()
                     .mapColor(DyeColor.YELLOW)
-                    .strength(0.1F)
+                    .instabreak()
                     .sound(SoundType.WOOL)
                     .lightLevel(state -> 15)
                     .noCollission()
@@ -413,7 +412,6 @@ public class ModBlocks {
                     .noCollission()
                     .noOcclusion()
                     .noLootTable()
-                    .air()
                     .pushReaction(net.minecraft.world.level.material.PushReaction.DESTROY)));
 
     // original BlockCosmeticSolid 4, 6 and 7: hardness 4, explosion resistance 20
@@ -634,12 +632,13 @@ public class ModBlocks {
                             .pushReaction(net.minecraft.world.level.material.PushReaction.BLOCK)));
     public static final DeferredBlock<me.moonscenty.alchemia.block.eldritch.SappingBlock> SAPPING = registerBlockOnly("sapping",
             () -> new me.moonscenty.alchemia.block.eldritch.SappingBlock(BlockBehaviour.Properties.of()
-                    .mapColor(MapColor.NONE).noCollission().replaceable().strength(-1.0F, 999.0F).noLootTable()
-                    .lightLevel(state -> 8).randomTicks().air()));
+                    // original blockAiry 11: hardness 100, explosion resistance 50
+                    .mapColor(MapColor.NONE).noCollission().replaceable().strength(100.0F, 50.0F).noLootTable()
+                    .lightLevel(state -> 8).randomTicks()));
     public static final DeferredBlock<me.moonscenty.alchemia.block.ShockBlock> SHOCK = registerBlockOnly("shock",
             () -> new me.moonscenty.alchemia.block.ShockBlock(BlockBehaviour.Properties.of()
                     .mapColor(MapColor.NONE).noCollission().replaceable().strength(100.0F, 50.0F).noLootTable()
-                    .lightLevel(state -> 8).randomTicks().air()));
+                    .lightLevel(state -> 8).randomTicks()));
     public static final DeferredBlock<me.moonscenty.alchemia.block.eldritch.CrabSpawnerBlock> CRAB_SPAWNER = registerBlockOnly("crab_spawner",
             () -> new me.moonscenty.alchemia.block.eldritch.CrabSpawnerBlock(eldritch().strength(15.0F, 30.0F)
                     .lightLevel(state -> 4)));
@@ -679,6 +678,11 @@ public class ModBlocks {
         return BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_BLACK).strength(50.0F, 12000.0F)
                 .sound(SoundType.STONE).lightLevel(state -> 8).noOcclusion().noLootTable()
                 .isValidSpawn(ModBlocks::never);
+    }
+
+    private static boolean nowhere(net.minecraft.world.level.block.state.BlockState state,
+            net.minecraft.world.level.BlockGetter level, net.minecraft.core.BlockPos pos) {
+        return false;
     }
 
     private static boolean never(net.minecraft.world.level.block.state.BlockState state,
@@ -756,6 +760,8 @@ public class ModBlocks {
         return BlockBehaviour.Properties.of()
                 .mapColor(MapColor.COLOR_ORANGE)
                 .requiresCorrectToolForDrops()
+                // original BlockCosmeticOpaque is a BlockContainer, which pistons leave alone
+                .pushReaction(PushReaction.BLOCK)
                 .strength(1.5F, 3.0F)
                 .sound(SoundType.STONE)
                 .noOcclusion()
@@ -776,9 +782,12 @@ public class ModBlocks {
     private static WoodSet registerWood(String name, Block logTemplate, MapColor plankColor, int logLight, ResourceKey<ConfiguredFeature<?, ?>> tree) {
         TreeGrower grower = new TreeGrower(Alchemia.MODID + ":" + name, Optional.empty(), Optional.of(tree), Optional.empty());
         boolean silver = name.equals("silverwood");
+        // original BlockWoodenDevice 6 and 7: a power source, so no redstone through it and no suffocating in it;
+        // pistons break it
         DeferredBlock<Block> planks = register(name + "_planks",
                 () -> new Block(BlockBehaviour.Properties.ofFullCopy(Blocks.OAK_PLANKS).mapColor(plankColor)
-                        .strength(2.5F, 6.0F)));
+                        .strength(2.5F, 6.0F).isRedstoneConductor(ModBlocks::nowhere).isSuffocating(ModBlocks::nowhere)
+                        .pushReaction(PushReaction.DESTROY)));
         return new WoodSet(name,
                 register(name + "_log", () -> new RotatedPillarBlock(BlockBehaviour.Properties.ofFullCopy(logTemplate).strength(2.5F, 2.5F).lightLevel(state -> logLight))),
                 planks,
@@ -788,9 +797,11 @@ public class ModBlocks {
                 register(name + "_sapling", () -> new me.moonscenty.alchemia.block.MagicalSaplingBlock(grower,
                         BlockBehaviour.Properties.ofFullCopy(Blocks.DARK_OAK_SAPLING).lightLevel(state -> silver ? 8 : 0),
                         silver ? 50 : 25)),
-                register(name + "_stairs", () -> new StairBlock(planks.get().defaultBlockState(), BlockBehaviour.Properties.ofFullCopy(planks.get()))),
-                register(name + "_slab", () -> new SlabBlock(BlockBehaviour.Properties.ofFullCopy(planks.get())
-                        .strength(2.0F, 3.0F))));
+                register(name + "_stairs", () -> new StairBlock(planks.get().defaultBlockState(),
+                        BlockBehaviour.Properties.ofFullCopy(Blocks.OAK_PLANKS).mapColor(plankColor)
+                                .strength(2.5F, 6.0F))),
+                register(name + "_slab", () -> new SlabBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.OAK_PLANKS)
+                        .mapColor(plankColor).strength(2.0F, 3.0F))));
     }
 
     private static BlockBehaviour.Properties tubing() {
@@ -817,7 +828,8 @@ public class ModBlocks {
                         ModSounds.CRYSTAL, ModSounds.CRYSTAL, ModSounds.CRYSTAL, ModSounds.CRYSTAL))
                 .lightLevel(state -> 7)
                 .noOcclusion()
-                .pushReaction(PushReaction.DESTROY);
+                // original: a tile entity on glass, so pistons stop at it
+                .pushReaction(PushReaction.BLOCK);
     }
 
     private static Map<CrystalType, DeferredBlock<me.moonscenty.alchemia.block.InfusedStoneBlock>> registerInfusedStones() {

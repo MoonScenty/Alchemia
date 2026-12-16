@@ -194,6 +194,12 @@ public class CultistCleric extends Cultist implements RangedAttackMob {
             return cleric.isRitualist() && cleric.altar().isPresent();
         }
 
+        // the forty-tick check needs every tick, or a cleric with an odd id never sees it
+        @Override
+        public boolean requiresUpdateEveryTick() {
+            return true;
+        }
+
         @Override
         public void tick() {
             if (cleric.tickCount % 40 != 0) {

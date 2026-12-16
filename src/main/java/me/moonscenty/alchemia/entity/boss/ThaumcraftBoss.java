@@ -33,7 +33,6 @@ import net.minecraft.world.entity.ai.attributes.AttributeInstance;
 import net.minecraft.world.entity.ai.attributes.AttributeModifier;
 import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
-import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.entity.monster.Monster;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
@@ -141,8 +140,8 @@ public abstract class ThaumcraftBoss extends Monster {
             goalSelector.setControlFlag(flag, !frozen);
             targetSelector.setControlFlag(flag, !frozen);
         }
+        // original: only the AI stops; what motion it had runs out on its own
         if (frozen) {
-            setDeltaMovement(getDeltaMovement().multiply(0.0, 1.0, 0.0));
             getNavigation().stop();
         }
         super.aiStep();
@@ -288,10 +287,7 @@ public abstract class ThaumcraftBoss extends Monster {
     protected void dropCustomDeathLoot(ServerLevel level, DamageSource source, boolean recentlyHit) {
         super.dropCustomDeathLoot(level, source, recentlyHit);
         dropPearl(this);
-        ItemEntity bag = spawnAtLocation(new ItemStack(ModItems.LOOT_BAG_RARE.get()), 1.5F);
-        if (bag != null) {
-            bag.setUnlimitedLifetime();
-        }
+        spawnAtLocation(new ItemStack(ModItems.LOOT_BAG_RARE.get()), 1.5F);
     }
 
     public static void dropPearl(LivingEntity from) {

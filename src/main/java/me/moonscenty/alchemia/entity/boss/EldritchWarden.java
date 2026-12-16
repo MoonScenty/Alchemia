@@ -204,14 +204,35 @@ public class EldritchWarden extends ThaumcraftBoss implements RangedAttackMob, E
         if (!hasRestriction()) {
             return;
         }
+        // original teleportHome: twenty tries within eight of home, on solid ground, clear of blocks
         BlockPos home = getRestrictCenter();
         double ox = getX();
         double oy = getY();
         double oz = getZ();
-        if (randomTeleport(home.getX() + 0.5, home.getY(), home.getZ() + 0.5, true)) {
-            level().playSound(null, ox, oy, oz, SoundEvents.ENDERMAN_TELEPORT, SoundSource.HOSTILE, 1.0F, 1.0F);
-            playSound(SoundEvents.ENDERMAN_TELEPORT, 1.0F, 1.0F);
+        int x = home.getX();
+        int z = home.getZ();
+        boolean footing = false;
+        for (int tries = 20; tries > 0 && !footing; ) {
+            BlockPos at = new BlockPos(x, home.getY(), z);
+            if (level().getBlockState(at.below()).blocksMotion() && !level().getBlockState(at).blocksMotion()) {
+                footing = true;
+            } else {
+                x = home.getX() + random.nextInt(8) - random.nextInt(8);
+                z = home.getZ() + random.nextInt(8) - random.nextInt(8);
+                tries--;
+            }
         }
+        if (!footing) {
+            return;
+        }
+        setPos(x + 0.5, home.getY() + 0.1, z + 0.5);
+        if (!level().noCollision(this)) {
+            setPos(ox, oy, oz);
+            return;
+        }
+        level().broadcastEntityEvent(this, (byte) 46);
+        level().playSound(null, ox, oy, oz, SoundEvents.ENDERMAN_TELEPORT, SoundSource.HOSTILE, 1.0F, 1.0F);
+        playSound(SoundEvents.ENDERMAN_TELEPORT, 1.0F, 1.0F);
     }
 
     @Override

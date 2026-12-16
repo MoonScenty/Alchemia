@@ -280,9 +280,14 @@ public class FireBat extends Monster {
         setYRot(getYRot() + Mth.wrapDegrees(facing - getYRot()));
     }
 
+    // original getClosestVulnerablePlayerToEntity: sneaking and invisible players are seen nearer, no sight needed
+    static net.minecraft.world.entity.ai.targeting.TargetingConditions vulnerable(double range) {
+        return net.minecraft.world.entity.ai.targeting.TargetingConditions.forCombat().range(range).ignoreLineOfSight();
+    }
+
     @Nullable
     private LivingEntity prey() {
-        return isSummoned() ? null : level().getNearestPlayer(this, HUNTS);
+        return isSummoned() ? null : level().getNearestPlayer(vulnerable(HUNTS), this);
     }
 
     private void bite(LivingEntity target) {
@@ -329,7 +334,13 @@ public class FireBat extends Monster {
         if (!level().isClientSide && isHanging()) {
             setHanging(false);
         }
-        return super.hurt(source, amount);
+        boolean hurt = super.hurt(source, amount);
+        // original EntityMob.attackEntityFrom: whatever struck it becomes the target
+        if (hurt && !level().isClientSide && source.getEntity() instanceof LivingEntity striker && striker != this
+                && striker != getVehicle() && !hasPassenger(striker)) {
+            setTarget(striker);
+        }
+        return hurt;
     }
 
     @Override

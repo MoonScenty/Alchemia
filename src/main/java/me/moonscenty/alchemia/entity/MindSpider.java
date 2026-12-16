@@ -70,6 +70,36 @@ public class MindSpider extends Spider {
         entityData.set(VIEWER, name);
     }
 
+    // original findPlayerToAttack: the nearest player in twelve, in light or dark, seen or not; no golems
+    @Override
+    protected void registerGoals() {
+        super.registerGoals();
+        targetSelector.removeAllGoals(goal -> goal instanceof net.minecraft.world.entity.ai.goal.target.NearestAttackableTargetGoal<?>);
+        targetSelector.addGoal(2, new Hunt(this));
+    }
+
+    private static final class Hunt extends net.minecraft.world.entity.ai.goal.target.TargetGoal {
+        private static final net.minecraft.world.entity.ai.targeting.TargetingConditions NEAR =
+                net.minecraft.world.entity.ai.targeting.TargetingConditions.forCombat().range(12.0).ignoreLineOfSight();
+        private net.minecraft.world.entity.player.Player found;
+
+        Hunt(MindSpider spider) {
+            super(spider, false);
+        }
+
+        @Override
+        public boolean canUse() {
+            found = mob.level().getNearestPlayer(NEAR, mob);
+            return found != null;
+        }
+
+        @Override
+        public void start() {
+            mob.setTarget(found);
+            super.start();
+        }
+    }
+
     @Override
     public void tick() {
         super.tick();

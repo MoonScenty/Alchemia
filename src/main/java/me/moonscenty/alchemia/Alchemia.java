@@ -99,6 +99,17 @@ public class Alchemia {
                     ModBlocks.ETHEREAL_BLOOM)) {
                 fire.setFlammable(plant.get(), 60, 100);
             }
+            // original BlockMagicalLog: every meta burns, the knot and its node with it
+            fire.setFlammable(ModBlocks.SILVERWOOD_KNOT.get(), 5, 5);
+            // original FLUIDPURE and FLUIDDEATH are water to lava: obsidian from a source, cobblestone otherwise
+            for (var type : java.util.List.of(me.moonscenty.alchemia.registry.ModFluids.PURIFYING_TYPE.get(),
+                    me.moonscenty.alchemia.registry.ModFluids.DEATH_TYPE.get())) {
+                net.neoforged.neoforge.fluids.FluidInteractionRegistry.addInteraction(
+                        net.neoforged.neoforge.common.NeoForgeMod.LAVA_TYPE.value(),
+                        new net.neoforged.neoforge.fluids.FluidInteractionRegistry.InteractionInformation(type,
+                                lava -> lava.isSource() ? Blocks.OBSIDIAN.defaultBlockState()
+                                        : Blocks.COBBLESTONE.defaultBlockState()));
+            }
         });
     }
 

@@ -29,7 +29,6 @@ import net.minecraft.world.entity.ai.goal.RandomLookAroundGoal;
 import net.minecraft.world.entity.ai.goal.WaterAvoidingRandomStrollGoal;
 import net.minecraft.world.entity.ai.goal.target.HurtByTargetGoal;
 import net.minecraft.world.entity.ai.goal.target.NearestAttackableTargetGoal;
-import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.entity.monster.RangedAttackMob;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
@@ -135,10 +134,7 @@ public class CultistLeader extends ThaumcraftBoss implements RangedAttackMob {
                 spawnAtLocation(worn.copy());
             }
         }
-        ItemEntity bag = spawnAtLocation(new ItemStack(ModItems.LOOT_BAG_RARE.get()), 1.5F);
-        if (bag != null) {
-            bag.setUnlimitedLifetime();
-        }
+        spawnAtLocation(new ItemStack(ModItems.LOOT_BAG_RARE.get()), 1.5F);
     }
 
     private static class CallsTheCult extends HurtByTargetGoal {
@@ -153,7 +149,7 @@ public class CultistLeader extends ThaumcraftBoss implements RangedAttackMob {
             if (attacker == null) {
                 return;
             }
-            Cultist.callTheCult(mob, attacker, mob.getAttributeValue(Attributes.FOLLOW_RANGE) * 2.0, 10.0);
+            Cultist.callTheCult(mob, attacker, mob.getAttributeValue(Attributes.FOLLOW_RANGE), 10.0);
         }
     }
 }

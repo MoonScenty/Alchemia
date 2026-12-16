@@ -1,7 +1,9 @@
 {
   "values": [
     "#minecraft:sand",
-    "#minecraft:dirt",
-    "#minecraft:terracotta"
+    "#minecraft:terracotta",
+    "minecraft:dirt",
+    "minecraft:coarse_dirt",
+    "minecraft:podzol"
   ]
 }

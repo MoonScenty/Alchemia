@@ -38,7 +38,9 @@ public class JarBlockItem extends BlockItem implements me.moonscenty.alchemia.as
         Holder<Aspect> kind = alembic.holding().orElseThrow();
         Holder<Aspect> label = stack.get(ModDataComponents.ESSENTIA.get());
         AspectList inside = stack.getOrDefault(ModDataComponents.CONTENTS.get(), AspectList.EMPTY);
-        int taken = Math.min(alembic.amount(), JarBlockEntity.CAPACITY - inside.total());
+        // original: a void jar takes all of it and lets the overflow go
+        boolean voids = stack.is(me.moonscenty.alchemia.registry.ModBlocks.VOID_JAR.get().asItem());
+        int taken = voids ? alembic.amount() : Math.min(alembic.amount(), JarBlockEntity.CAPACITY - inside.total());
         if (label != null && label.value() != kind.value() || !inside.isEmpty() && inside.get(kind) <= 0 || taken <= 0) {
             return InteractionResult.PASS;
         }
@@ -48,7 +50,8 @@ public class JarBlockItem extends BlockItem implements me.moonscenty.alchemia.as
 
         alembic.draw(taken);
         ItemStack filled = stack.copyWithCount(1);
-        filled.set(ModDataComponents.CONTENTS.get(), AspectList.of(kind, inside.total() + taken));
+        filled.set(ModDataComponents.CONTENTS.get(),
+                AspectList.of(kind, Math.min(JarBlockEntity.CAPACITY, inside.total() + taken)));
         if (stack.getCount() > 1) {
             stack.shrink(1);
             if (!player.getInventory().add(filled)) {

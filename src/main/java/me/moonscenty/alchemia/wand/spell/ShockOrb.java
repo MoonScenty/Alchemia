@@ -69,7 +69,8 @@ public class ShockOrb extends Bolt {
     }
 
     private boolean seen(ServerLevel level, Entity other) {
-        Vec3 to = new Vec3(other.getX(), other.getEyeY(), other.getZ());
+        // original canEntityBeSeen from the orb to the target's feet
+        Vec3 to = other.position();
         return level.clip(new net.minecraft.world.level.ClipContext(position(), to,
                 net.minecraft.world.level.ClipContext.Block.COLLIDER, net.minecraft.world.level.ClipContext.Fluid.NONE,
                 this)).getType() == HitResult.Type.MISS;

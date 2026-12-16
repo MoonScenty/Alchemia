@@ -11,7 +11,6 @@ import me.moonscenty.alchemia.registry.ModEntities;
 import me.moonscenty.alchemia.registry.ModSounds;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Holder;
-import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.syncher.EntityDataAccessor;
 import net.minecraft.network.syncher.EntityDataSerializers;
@@ -33,7 +32,6 @@ import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.FlyingMob;
 import net.minecraft.world.entity.monster.Enemy;
 import net.minecraft.world.entity.monster.Monster;
-import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.ServerLevelAccessor;
 import net.minecraft.world.phys.Vec3;
@@ -162,8 +160,7 @@ public class Wisp extends FlyingMob implements Enemy, OwnAspects {
         }
         grudge--;
         if (random.nextInt(1000) == 0 && (getTarget() == null || grudge-- <= 0)) {
-            Player nearest = level().getNearestPlayer(this, REACH);
-            setTarget(nearest != null && nearest.getAbilities().invulnerable ? null : nearest);
+            setTarget(level().getNearestPlayer(FireBat.vulnerable(REACH), this));
             if (getTarget() != null) {
                 grudge = 50;
             }

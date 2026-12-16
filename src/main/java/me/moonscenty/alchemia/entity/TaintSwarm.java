@@ -96,6 +96,16 @@ public class TaintSwarm extends Monster implements TaintedMob {
         }
     }
 
+    // original EntityMob.attackEntityFrom: whatever struck it becomes the target
+    @Override
+    public boolean hurt(net.minecraft.world.damagesource.DamageSource source, float amount) {
+        boolean hurt = super.hurt(source, amount);
+        if (hurt && !level().isClientSide && source.getEntity() instanceof LivingEntity striker && striker != this) {
+            setTarget(striker);
+        }
+        return hurt;
+    }
+
     @Override
     public void aiStep() {
         super.aiStep();
@@ -108,7 +118,7 @@ public class TaintSwarm extends Monster implements TaintedMob {
                 hurt(damageSources().generic(), WITHERS);
             }
             drift();
-            setTarget(isSummoned() ? null : level().getNearestPlayer(this, HUNTS));
+            setTarget(isSummoned() ? null : level().getNearestPlayer(FireBat.vulnerable(HUNTS), this));
         } else if (target.isAlive()) {
             steer(target.getX(), target.getY() + target.getEyeHeight(), target.getZ(), 0.025);
             if (hasLineOfSight(target)) {

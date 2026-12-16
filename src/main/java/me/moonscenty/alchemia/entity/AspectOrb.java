@@ -203,7 +203,8 @@ public class AspectOrb extends Entity {
         @net.neoforged.bus.api.SubscribeEvent
         public static void onDrops(net.neoforged.neoforge.event.entity.living.LivingDropsEvent event) {
             var dead = event.getEntity();
-            if (dead.level().isClientSide || !event.isRecentlyHit()) {
+            // original: else-if after the taint, so what rises tainted leaves no orbs
+            if (dead.level().isClientSide || !event.isRecentlyHit() || TaintConversion.rises(dead)) {
                 return;
             }
             var primals = me.moonscenty.alchemia.aspect.Aspects.of(dead).toPrimals();

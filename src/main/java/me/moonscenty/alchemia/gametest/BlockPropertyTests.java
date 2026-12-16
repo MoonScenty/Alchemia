@@ -43,7 +43,8 @@ public class BlockPropertyTests {
         check(helper, ModBlocks.JAR.get(), 0.3F, 12.0F);
         check(helper, ModBlocks.AMBER_ORE.get(), 1.5F, 3.0F);
         check(helper, ModBlocks.CINNABAR_ORE.get(), 1.5F, 3.0F);
-        check(helper, ModBlocks.NITOR.get(), 0.1F, 0.1F);
+        // original BlockAiry sets no hardness: Nitor breaks at a touch
+        check(helper, ModBlocks.NITOR.get(), 0.0F, 0.0F);
         check(helper, ModBlocks.FLESH_BLOCK.get(), 0.2F, 6.0F);
 
         helper.assertValueEqual(ModBlocks.INFUSION_MATRIX.get().defaultBlockState().getLightEmission(), 10,

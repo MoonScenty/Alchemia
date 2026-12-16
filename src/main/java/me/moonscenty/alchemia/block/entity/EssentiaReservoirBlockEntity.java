@@ -137,8 +137,9 @@ public class EssentiaReservoirBlockEntity extends SyncedBlockEntity implements m
     // original: only an unsided ask learns what is inside
     @Nullable
     @Override
+    // original getAspects()[0]: whatever went in first
     public Holder<Aspect> essentiaType(@Nullable Direction face) {
-        var aspects = essentia.sortedByAmount();
+        var aspects = essentia.asMap().keySet().stream().toList();
         return face == null && !aspects.isEmpty() ? aspects.get(0) : null;
     }
 

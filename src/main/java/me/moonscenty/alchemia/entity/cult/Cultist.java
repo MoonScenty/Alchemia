@@ -36,8 +36,9 @@ public abstract class Cultist extends Monster {
         if (getNavigation() instanceof GroundPathNavigation ground) {
             ground.setCanOpenDoors(true);
         }
+        // original keeps the 1.7.10 default
         for (EquipmentSlot slot : EquipmentSlot.values()) {
-            setDropChance(slot, 0.05F);
+            setDropChance(slot, 0.085F);
         }
     }
 

@@ -59,6 +59,12 @@ public class GolemDoorGoal extends Goal {
         return closeDelay > 0 && count > 0 && !passed;
     }
 
+    // original updateTask ran every tick; its counters are in ticks
+    @Override
+    public boolean requiresUpdateEveryTick() {
+        return true;
+    }
+
     @Override
     public void start() {
         count = 100;

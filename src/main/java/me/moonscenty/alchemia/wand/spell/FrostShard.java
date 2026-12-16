@@ -58,6 +58,29 @@ public class FrostShard extends Bolt {
         super(ModEntities.FROST_SHARD.get(), level, thrower);
     }
 
+    // original writeEntityToNBT: damage, fragility and frost
+    @Override
+    public void addAdditionalSaveData(net.minecraft.nbt.CompoundTag tag) {
+        super.addAdditionalSaveData(tag);
+        tag.putFloat("damage", entityData.get(HURT));
+        tag.putBoolean("fragile", splinter);
+        tag.putInt("frost", entityData.get(FROST));
+        tag.putInt("chills", chills);
+        tag.putInt("bounces", bounces);
+        tag.putDouble("keeps", keeps);
+    }
+
+    @Override
+    public void readAdditionalSaveData(net.minecraft.nbt.CompoundTag tag) {
+        super.readAdditionalSaveData(tag);
+        entityData.set(HURT, tag.getFloat("damage"));
+        splinter = tag.getBoolean("fragile");
+        entityData.set(FROST, tag.getInt("frost"));
+        chills = tag.getInt("chills");
+        bounces = tag.getInt("bounces");
+        keeps = tag.getDouble("keeps");
+    }
+
     @Override
     protected double getDefaultGravity() {
         return splinter ? DRIFTS : FALLS;

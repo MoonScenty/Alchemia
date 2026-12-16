@@ -26,7 +26,13 @@ public abstract class TaintedBeast extends Monster implements TaintedMob {
     protected void registerGoals() {
         int after = goalsAfter();
         goalSelector.addGoal(0, new FloatGoal(this));
-        goalSelector.addGoal(2 + after, new QuickMeleeGoal(this, 1.0, false));
+        // original AIAttackOnCollide: players are lost from sight, villagers and animals are not
+        goalSelector.addGoal(2 + after, new QuickMeleeGoal(this, 1.0, true) {
+            @Override
+            public boolean canContinueToUse() {
+                return !(mob.getTarget() instanceof Player && mob.getNavigation().isDone()) && super.canContinueToUse();
+            }
+        });
         goalSelector.addGoal(5 + after, new RandomStrollGoal(this, 1.0));
         goalSelector.addGoal(6 + after, new LookAtPlayerGoal(this, Player.class, 6.0F));
         goalSelector.addGoal(7 + after, new RandomLookAroundGoal(this));

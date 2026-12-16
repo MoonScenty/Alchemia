@@ -101,6 +101,16 @@ public class PrimalArrow extends AbstractArrow {
         if (burn > 0 && !(target instanceof EnderMan)) {
             target.igniteForSeconds(burn);
         }
+        // original: the arrow's own effect lands before the damage, even on a target that turns the blow
+        if (target instanceof LivingEntity struck) {
+            switch (kind) {
+                case WATER -> struck.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, SLOWS_FOR, 4), this);
+                case ORDER -> struck.addEffect(new MobEffectInstance(MobEffects.WEAKNESS, WEAKENS_FOR, 4), this);
+                case ENTROPY -> struck.addEffect(new MobEffectInstance(MobEffects.WITHER, WITHERS_FOR), this);
+                default -> {
+                }
+            }
+        }
         if (!target.hurt(source, damage)) {
             // turned aside: it bounces back off
             setDeltaMovement(getDeltaMovement().scale(-0.1));
@@ -109,13 +119,6 @@ public class PrimalArrow extends AbstractArrow {
             return;
         }
         if (target instanceof LivingEntity living) {
-            switch (kind) {
-                case WATER -> living.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, SLOWS_FOR, 4), this);
-                case ORDER -> living.addEffect(new MobEffectInstance(MobEffects.WEAKNESS, WEAKENS_FOR, 4), this);
-                case ENTROPY -> living.addEffect(new MobEffectInstance(MobEffects.WITHER, WITHERS_FOR), this);
-                default -> {
-                }
-            }
             doKnockback(living, source);
             if (kind == CrystalType.EARTH) {
                 // earth hits a step harder than the bow alone

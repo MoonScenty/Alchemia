@@ -29,8 +29,8 @@ public final class TaintConversion {
     @SubscribeEvent
     public static void onDeath(LivingDeathEvent event) {
         LivingEntity dead = event.getEntity();
-        if (!(dead.level() instanceof ServerLevel level) || dead instanceof TaintedMob
-                || !dead.hasEffect(ModEffects.TAINT_POISON)) {
+        // original EntityInhabitedZombie.onDeath is empty, so it never raises the death event
+        if (!(dead.level() instanceof ServerLevel level) || !rises(dead) || dead instanceof InhabitedZombie) {
             return;
         }
         Mob made = madeOver(level, dead);
@@ -44,6 +44,10 @@ public final class TaintConversion {
         if (!(dead instanceof Player)) {
             dead.addTag(RISEN);
         }
+    }
+
+    public static boolean rises(LivingEntity dead) {
+        return !(dead instanceof TaintedMob) && dead.hasEffect(ModEffects.TAINT_POISON);
     }
 
     // gone once its loot is out, before it can give experience

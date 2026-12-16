@@ -37,6 +37,12 @@ public class GolemReturnHomeGoal extends Goal {
         return pathingDelay <= 0 && count > 0 && !golem.getNavigation().isDone() && !atHome();
     }
 
+    // original updateTask ran every tick; its counters are in ticks
+    @Override
+    public boolean requiresUpdateEveryTick() {
+        return true;
+    }
+
     @Override
     public void start() {
         count = 20;

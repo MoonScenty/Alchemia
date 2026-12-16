@@ -179,9 +179,10 @@ public class SpaBlockEntity extends BlockEntity implements WorldlyContainer, Men
                 return tank.isFluidValid(which, stack);
             }
 
+            // original canFill and canDrain both shut the top
             @Override
             public int fill(FluidStack resource, FluidAction action) {
-                return tank.fill(resource, action);
+                return 0;
             }
 
             @Override

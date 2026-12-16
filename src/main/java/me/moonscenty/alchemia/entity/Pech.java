@@ -110,7 +110,8 @@ public class Pech extends Monster implements RangedAttackMob, OwnAspects {
 
     public Pech(EntityType<? extends Pech> type, Level level) {
         super(type, level);
-        ((GroundPathNavigation) getNavigation()).setCanOpenDoors(true);
+        // original setBreakDoors(false): closed doors are walls to its paths
+        ((GroundPathNavigation) getNavigation()).setCanOpenDoors(false);
         setPathfindingMalus(net.minecraft.world.level.pathfinder.PathType.WATER, -1.0F);
         setDropChance(EquipmentSlot.MAINHAND, 0.2F);
         if (!level.isClientSide) {

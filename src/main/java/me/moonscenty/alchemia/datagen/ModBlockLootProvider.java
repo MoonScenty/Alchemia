@@ -224,9 +224,9 @@ public class ModBlockLootProvider extends BlockLootSubProvider {
                 .apply(ApplyBonusCount.addUniformBonusCount(fortune))));
     }
 
-    // original BlockMagicalLeaves: shears take the leaves; only leaves left to rot drop a sapling
+    // original BlockMagicalLeaves: shears or silk touch take the leaves; only leaves left to rot drop a sapling
     private LootTable.Builder leaves(Block leaves, Block sapling, int oneIn) {
-        return createShearsDispatchTable(leaves, LootItem.lootTableItem(sapling)
+        return createSilkTouchOrShearsDispatchTable(leaves, LootItem.lootTableItem(sapling)
                 .when(LootItemBlockStatePropertyCondition.hasBlockStateProperties(leaves)
                         .setProperties(StatePropertiesPredicate.Builder.properties()
                                 .hasProperty(net.minecraft.world.level.block.LeavesBlock.DISTANCE, 7)

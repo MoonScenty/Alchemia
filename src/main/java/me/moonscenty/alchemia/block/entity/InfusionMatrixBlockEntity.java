@@ -531,8 +531,6 @@ public class InfusionMatrixBlockEntity extends SyncedBlockEntity implements me.m
                     List<Ingredient> rest = new ArrayList<>(remaining);
                     rest.remove(index);
                     remaining = List.copyOf(rest);
-                    level.playSound(null, at, SoundEvents.ENCHANTMENT_TABLE_USE, SoundSource.BLOCKS, 0.6F,
-                            1.2F + level.random.nextFloat() * 0.3F);
                 }
                 changed();
                 return;

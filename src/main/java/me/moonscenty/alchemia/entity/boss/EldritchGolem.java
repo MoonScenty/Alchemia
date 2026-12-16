@@ -166,7 +166,8 @@ public class EldritchGolem extends ThaumcraftBoss implements EldritchMob, Ranged
         if (attackTimer > 0) {
             attackTimer--;
         }
-        BlockPos under = blockPosition();
+        // original: the block just under its feet crumbles and shows the step
+        BlockPos under = BlockPos.containing(getX(), getY() - 0.2, getZ());
         BlockState there = level().getBlockState(under);
         if (getDeltaMovement().horizontalDistanceSqr() > 2.5E-7 && random.nextInt(5) == 0) {
             if (!there.isAir()) {
@@ -179,10 +180,14 @@ public class EldritchGolem extends ThaumcraftBoss implements EldritchMob, Ranged
                 level().destroyBlock(under, true);
             }
         }
+        // original: whatever soft thing it is about to walk into, at foot height
         if (!level().isClientSide) {
-            float hardness = there.getDestroySpeed(level(), under);
-            if (!there.isAir() && hardness >= 0.0F && hardness <= 0.15F) {
-                level().destroyBlock(under, true);
+            BlockPos ahead = BlockPos.containing(getX() + getDeltaMovement().x, getBoundingBox().minY,
+                    getZ() + getDeltaMovement().z);
+            BlockState soft = level().getBlockState(ahead);
+            float hardness = soft.getDestroySpeed(level(), ahead);
+            if (!soft.isAir() && hardness >= 0.0F && hardness <= 0.15F) {
+                level().destroyBlock(ahead, true);
             }
         }
     }

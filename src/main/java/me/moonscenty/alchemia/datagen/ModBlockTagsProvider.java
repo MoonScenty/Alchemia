@@ -47,7 +47,6 @@ public class ModBlockTagsProvider extends BlockTagsProvider {
                 .addTag(ModTags.Blocks.STORAGE_BLOCKS_THAUMIUM)
                 .addTag(ModTags.Blocks.ORES_AMBER)
                 .addTag(ModTags.Blocks.ORES_CINNABAR)
-                .addTag(ModTags.Blocks.CRYSTALS)
                 .add(ModBlocks.THAUMATORIUM.get(), ModBlocks.MNEMONIC_MATRIX.get(), ModBlocks.BRAIN_JAR.get())
                 .add(ModBlocks.INFERNAL_FURNACE.get(), ModBlocks.FURNACE_SHELL.get())
                 .add(ModBlocks.CRUCIBLE.get(), ModBlocks.ALCHEMICAL_FURNACE.get(), ModBlocks.ALEMBIC.get(),
@@ -71,10 +70,8 @@ public class ModBlockTagsProvider extends BlockTagsProvider {
         tag(BlockTags.MINEABLE_WITH_PICKAXE).add(ModBlocks.ESSENTIA_RESERVOIR.get(),
                 ModBlocks.ADVANCED_ALCHEMICAL_FURNACE.get());
         tag(BlockTags.MINEABLE_WITH_PICKAXE).add(ModBlocks.CRAB_SPAWNER.get());
-        tag(BlockTags.WITHER_IMMUNE).add(ModBlocks.ELDRITCH_NOTHING.get(), ModBlocks.ELDRITCH_LOCK.get(),
-                ModBlocks.IMPASSABLE.get());
-        tag(BlockTags.DRAGON_IMMUNE).add(ModBlocks.ELDRITCH_NOTHING.get(), ModBlocks.ELDRITCH_LOCK.get(),
-                ModBlocks.IMPASSABLE.get());
+        // original BlockAiry 3: trees grow through a glimmer as through leaves
+        tag(BlockTags.REPLACEABLE_BY_TREES).add(ModBlocks.LAMP_LIGHT.get());
 
         tag(ModTags.Blocks.MINEABLE_PRIMAL_CRUSHER)
                 .addTag(net.minecraft.tags.BlockTags.MINEABLE_WITH_PICKAXE)
@@ -153,10 +150,12 @@ public class ModBlockTagsProvider extends BlockTagsProvider {
         tag(BlockTags.MINEABLE_WITH_AXE).add(ModBlocks.WOODEN_TABLE.get(), ModBlocks.DECONSTRUCTION_TABLE.get());
         tag(BlockTags.MINEABLE_WITH_AXE).add(ModBlocks.RESEARCH_TABLE.get(), ModBlocks.ARCANE_WORKBENCH.get());
 
+        // original EnumPlantType.Desert: sand, hardened clay and dirt (with coarse dirt and podzol), not grass
         tag(ModTags.Blocks.CINDERPEARL_PLACEABLE)
                 .addTag(BlockTags.SAND)
-                .addTag(BlockTags.DIRT)
-                .addTag(BlockTags.TERRACOTTA);
+                .addTag(BlockTags.TERRACOTTA)
+                .add(net.minecraft.world.level.block.Blocks.DIRT, net.minecraft.world.level.block.Blocks.COARSE_DIRT,
+                        net.minecraft.world.level.block.Blocks.PODZOL);
         ModBlocks.PLANTS.forEach(plant -> tag(BlockTags.SWORD_EFFICIENT).add(plant.get()));
 
         ModBlocks.CRYSTALS.values().forEach(crystal -> tag(ModTags.Blocks.CRYSTALS).add(crystal.get()));

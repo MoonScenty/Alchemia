@@ -50,9 +50,14 @@ public class LootBlock extends Block {
         RandomSource random = level.getRandom();
         int rarity = state.getValue(RARITY);
         int count = 1 + rarity + random.nextInt(3);
+        // original dropBlockAsItemWithChance: a blast keeps each stack one time in its size
+        Float blast = params.getOptionalParameter(net.minecraft.world.level.storage.loot.parameters.LootContextParams.EXPLOSION_RADIUS);
         List<ItemStack> drops = new ArrayList<>();
         for (int i = 0; i < count; i++) {
             ItemStack thing = LootBagItem.loot(level, rarity, random);
+            if (blast != null && blast > 0.0F && random.nextFloat() > 1.0F / blast) {
+                continue;
+            }
             if (!thing.isEmpty()) {
                 drops.add(thing);
             }
