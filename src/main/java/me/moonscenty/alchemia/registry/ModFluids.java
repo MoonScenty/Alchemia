@@ -36,15 +36,15 @@ public final class ModFluids {
 
     public static final DeferredHolder<FluidType, FluidType> DEATH_TYPE = TYPES.register("liquid_death",
             () -> new FluidType(FluidType.Properties.create()
+                    // original FLUIDDEATH on Material.water: swum in, drowned in, puts out fire
                     .descriptionId("block.alchemia.liquid_death")
-                    .lightLevel(4)
-                    .density(2000)
-                    .viscosity(3000)
+                    .lightLevel(8)
+                    .viscosity(1500)
                     .rarity(Rarity.RARE)
-                    .canSwim(false)
-                    .canDrown(false)
-                    .sound(SoundActions.BUCKET_FILL, SoundEvents.BUCKET_FILL_LAVA)
-                    .sound(SoundActions.BUCKET_EMPTY, SoundEvents.BUCKET_EMPTY_LAVA)));
+                    .canExtinguish(true)
+                    .fallDistanceModifier(0.0F)
+                    .sound(SoundActions.BUCKET_FILL, SoundEvents.BUCKET_FILL)
+                    .sound(SoundActions.BUCKET_EMPTY, SoundEvents.BUCKET_EMPTY)));
     public static final DeferredHolder<Fluid, BaseFlowingFluid.Source> DEATH =
             FLUIDS.register("liquid_death",
                     () -> new me.moonscenty.alchemia.block.eldritch.LiquidDeathFluid.Source(death()));

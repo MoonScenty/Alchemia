@@ -435,7 +435,8 @@ public class ModItems {
         kinds.put("primal", () -> Focus.of(0xA5A1C1, primalCost())
                 .cooldown(500).casts(Thrown::primal));
         kinds.put("trade", () -> Focus.of(0x857B93, AspectList.of(ModAspects.ENTROPY, 5)
-                .add(ModAspects.EARTH, 5).add(ModAspects.ORDER, 5)).reaching(Casting.HAND, true).casts(Swapping::trade));
+                .add(ModAspects.EARTH, 5).add(ModAspects.ORDER, 5)).reaching(Casting.HAND, true).paidBySpell()
+                .casts(Swapping::trade));
         kinds.put("warding", () -> Focus.of(0xFFE7CF, AspectList.of(ModAspects.EARTH, 25)
                 .add(ModAspects.ORDER, 25).add(ModAspects.WATER, 10)).reaching(Casting.HAND, true)
                 .casts(me.moonscenty.alchemia.wand.spell.Wards::cast));

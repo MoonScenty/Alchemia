@@ -5,7 +5,6 @@ import com.mojang.serialization.MapCodec;
 import me.moonscenty.alchemia.registry.ModBlockEntities;
 import me.moonscenty.alchemia.registry.ModItems;
 import me.moonscenty.alchemia.registry.ModSounds;
-import me.moonscenty.alchemia.registry.ModTags;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundSource;
@@ -91,13 +90,13 @@ public class EldritchStoneworkBlock extends BaseEntityBlock {
 
     @Override
     protected void onRemove(BlockState state, Level level, BlockPos pos, BlockState replacement, boolean moving) {
-        boolean obelisk = part == Part.OBELISK || part == Part.OBELISK_BODY;
         super.onRemove(state, level, pos, replacement, moving);
-        if (!obelisk || state.is(replacement.getBlock()) || !(level instanceof ServerLevel served)) {
+        if (state.is(replacement.getBlock()) || !(level instanceof ServerLevel served)) {
             return;
         }
+        // original breakBlock, metas 0-3: altar, obelisk and capstone alike take the rest down and burst
         for (BlockPos at : BlockPos.betweenClosed(pos.offset(-3, -2, -3), pos.offset(3, 2, 3))) {
-            if (level.getBlockState(at).is(ModTags.Blocks.ELDRITCH_STONEWORK)) {
+            if (level.getBlockState(at).getBlock() instanceof EldritchStoneworkBlock) {
                 level.removeBlock(at, false);
             }
         }

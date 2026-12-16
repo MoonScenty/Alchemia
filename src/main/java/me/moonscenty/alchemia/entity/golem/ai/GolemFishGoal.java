@@ -13,7 +13,6 @@ import net.minecraft.core.Direction;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvents;
-import net.minecraft.sounds.SoundSource;
 import net.minecraft.util.Mth;
 import net.minecraft.util.RandomSource;
 import net.minecraft.util.random.WeightedEntry;
@@ -131,7 +130,9 @@ public class GolemFishGoal extends GolemGoal {
 
     @Override
     public boolean canContinueToUse() {
-        return bobber != null && bobber.isAlive() && target != null && count-- > 0;
+        // asked every other tick here, every tick in the original
+        count -= 2;
+        return bobber != null && bobber.isAlive() && target != null && count + 2 > 0;
     }
 
     @Override

@@ -135,7 +135,9 @@ public final class GolemReapGoals {
 
         @Override
         public boolean canContinueToUse() {
-            return golem.level().getBlockState(target) == state && count-- > 0 && (delay > 0 || stillWorth());
+            // asked every other tick here, every tick in the original
+            count -= 2;
+            return golem.level().getBlockState(target) == state && count + 2 > 0 && (delay > 0 || stillWorth());
         }
 
         @Override
@@ -347,8 +349,9 @@ public final class GolemReapGoals {
         protected void reap(ServerLevel level) {
             level.levelEvent(2001, target, Block.getId(state));
             BlockPos furthest = ElementalAxeItem.furthest(level, target, state.getBlock());
-            if (level.getBlockState(furthest).getDestroySpeed(level, furthest) >= 0.0F) {
-                level.destroyBlock(furthest, true);
+            if (level.getBlockState(furthest).getDestroySpeed(level, furthest) >= 0.0F
+                    && level.destroyBlock(furthest, true)) {
+                me.moonscenty.alchemia.block.LeafFall.after(level, furthest);
             }
         }
 

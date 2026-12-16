@@ -104,8 +104,10 @@ public class ElementalAxeItem extends AxeItem {
             }
             event.setCanceled(true);
             BlockPos at = event.getPos();
-            ElementalTools.harvest(server, player, furthest(server, at, event.getState().getBlock()), stack,
-                    FollowingItem.BUBBLES);
+            BlockPos felled = furthest(server, at, event.getState().getBlock());
+            if (ElementalTools.harvest(server, player, felled, stack, FollowingItem.BUBBLES)) {
+                me.moonscenty.alchemia.block.LeafFall.after(server, felled);
+            }
             me.moonscenty.alchemia.network.BlockBubble.send(server, at, BUBBLES);
             server.playSound(null, at, ModSounds.BUBBLE.get(), SoundSource.BLOCKS, 0.15F, 1.0F);
             stack.hurtAndBreak(1, player, EquipmentSlot.MAINHAND);

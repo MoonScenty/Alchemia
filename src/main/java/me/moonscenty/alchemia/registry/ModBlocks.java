@@ -643,7 +643,7 @@ public class ModBlocks {
             () -> new me.moonscenty.alchemia.block.eldritch.CrabSpawnerBlock(eldritch().strength(15.0F, 30.0F)
                     .lightLevel(state -> 4)));
     public static final DeferredBlock<me.moonscenty.alchemia.block.eldritch.LiquidDeathBlock> LIQUID_DEATH = registerBlockOnly("liquid_death",
-            () -> new me.moonscenty.alchemia.block.eldritch.LiquidDeathBlock(ModFluids.DEATH.get(), BlockBehaviour.Properties.ofFullCopy(Blocks.LAVA)
+            () -> new me.moonscenty.alchemia.block.eldritch.LiquidDeathBlock(ModFluids.DEATH.get(), BlockBehaviour.Properties.ofFullCopy(Blocks.WATER)
                     .mapColor(MapColor.COLOR_PURPLE).lightLevel(state -> 2 * me.moonscenty.alchemia.block.eldritch.LiquidDeathFluid
                             .atLevel(state.getValue(net.minecraft.world.level.block.LiquidBlock.LEVEL)))));
     public static final DeferredBlock<me.moonscenty.alchemia.block.BannerBlock> BANNER = registerBlockOnly("banner",

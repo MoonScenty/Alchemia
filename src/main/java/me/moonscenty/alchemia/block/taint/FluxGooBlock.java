@@ -109,14 +109,23 @@ public class FluxGooBlock extends SettlingLayerBlock {
             }
             return;
         }
-        // the original's: sideways speed falls with depth, to nothing in a full block
+        // the original's: sideways speed falls with depth, to nothing in a full block; the fall is not broken
         double held = 1.0 - (state.getValue(LEVEL) + 1) / (double) (FULL + 1);
-        entity.makeStuckInBlock(state, new Vec3(held, 1.0, held));
+        Vec3 moving = entity.getDeltaMovement();
+        entity.setDeltaMovement(moving.x * held, moving.y, moving.z * held);
         if (!level.isClientSide && entity instanceof net.minecraft.world.entity.LivingEntity living) {
-            living.addEffect(new net.minecraft.world.effect.MobEffectInstance(
+            var flu = new net.minecraft.world.effect.MobEffectInstance(
                     me.moonscenty.alchemia.player.effect.ModEffects.FLUX_FLU, 600, state.getValue(LEVEL) / 3, true,
-                    true));
+                    true);
+            flu.getCures().clear();
+            living.addEffect(flu);
         }
+    }
+
+    // original isReplaceable: only the two shallowest levels give way to a placed block
+    @Override
+    protected boolean canBeReplaced(BlockState state, net.minecraft.world.item.context.BlockPlaceContext context) {
+        return state.getValue(LEVEL) < 2 && super.canBeReplaced(state, context);
     }
 
     @Override

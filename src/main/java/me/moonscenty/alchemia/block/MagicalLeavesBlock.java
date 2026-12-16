@@ -16,6 +16,19 @@ public class MagicalLeavesBlock extends LeavesBlock {
         this.silver = silver;
     }
 
+    // original updateTick: a leaf more than four steps of leaves from a log rots, not seven
+    private static final int REACH = 4;
+
+    @Override
+    protected boolean isRandomlyTicking(BlockState state) {
+        return !state.getValue(PERSISTENT) && state.getValue(DISTANCE) > REACH;
+    }
+
+    @Override
+    protected boolean decaying(BlockState state) {
+        return !state.getValue(PERSISTENT) && state.getValue(DISTANCE) > REACH;
+    }
+
     @Override
     public void animateTick(BlockState state, Level level, BlockPos pos, RandomSource random) {
         super.animateTick(state, level, pos, random);

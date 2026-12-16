@@ -85,7 +85,7 @@ public final class Swapping {
         } else {
             queue(level, first, was, laying, spreads(wand), caster, slot);
         }
-        // original: the cast itself is paid for, then each block swapped
+        // original: nothing for the cast itself; each block is paid for as it is swapped
         return true;
     }
 

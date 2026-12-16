@@ -140,12 +140,8 @@ public class TaintFibreBlock extends Block implements Tainted {
     @Override
     protected BlockState updateShape(BlockState state, Direction direction, BlockState neighborState,
             LevelAccessor level, BlockPos pos, BlockPos neighborPos) {
+        // original onNeighborBlockChange: losing the faces it lies on does not end it, only being left among taint
         BlockState refitted = fitted(level, pos, state);
-        // a fibre with no face to draw would be invisible
-        if (!holdsOn(refitted)) {
-            return Blocks.AIR.defaultBlockState();
-        }
-        // original onNeighborBlockChange
         if (TaintSpread.onlyBesideTaint(level, pos)) {
             return Blocks.AIR.defaultBlockState();
         }

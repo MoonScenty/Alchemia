@@ -62,6 +62,8 @@ public final class Casting {
         if (focus == null || caster.getCooldowns().isOnCooldown(wand.getItem())) {
             return false;
         }
+        // original: the wait starts before the spell, so a cast that fails still waits
+        waitAfter(caster, wand, focus);
         if (!VisHolder.canPay(wand, focus.cost(), caster, VisHolder.Spending.WORKING)) {
             return false;
         }
@@ -73,7 +75,6 @@ public final class Casting {
         if (holder != null && !focus.paysItself()) {
             holder.take(wand, focus.cost(), caster, VisHolder.Spending.WORKING);
         }
-        waitAfter(caster, wand, focus);
         return true;
     }
 
