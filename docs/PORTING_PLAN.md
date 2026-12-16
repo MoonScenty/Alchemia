@@ -1630,7 +1630,7 @@ python tools/remap_tiny.py legacymappings/mappings tc4/decompiled/thaumcraft tc4
     - Infusion: 받침대 물건을 레시피 순서(룬 강화는 다이아몬드 먼저)대로, 그 재료에 맞기만 하면 가져간다. 추가 에센시아 확률 `1/(1+순서)`도 이 순서를 따른다.
     - Fibrous Taint: 창작 목록에 Tainted Grass·Tainted Plant·Spore Stalk 아이템이 있다(이름·그림·상이 따로). 살피기도 자란 정도별로 따로 친다. 아이템 색은 오염 바이옴 색 `0x6D4189`.
     - 그대로 둔 것: Warding이 레드스톤을 내는 블록을 거르는 것은 TC4 `isNormalCube`(Forge는 `canProvidePower`를 거름)와 같다.
-- [ ] **2단계: 빈 것 채우기**
+- [x] **2단계: 빈 것 채우기** (2026-12-15)
   - ~~TC5 JSON 블록 모양을 쓰던 블록(Research Table, Arcane Workbench, Crucible, 받침대, 양초, 램프, Arcane Ear, Focal Manipulator, Infernal Furnace, Mnemonic Matrix, 탁자 등): TC4 렌더러·블록 그림(`lamp_side/top`, `arcaneear*`, `crucible1~6`, `pipe_*`, `pedestal_*`, `metalbase` …)을 보고 우리 JSON을 새로 짓는다.~~ → 2026-12-15에 끝냈다. 위 "TC4 블록 모양" 참고.
   - ~~TC4가 코드로 그리던 것: 밸브 고리(밸브 그림을 두께 있게, 지금은 막대만 그린다), Research Table 몸체(TC4는 두 칸짜리라 지금은 잉크병·두루마리만), 완드·지팡이·관·결정 메시.~~ → 2026-12-15에 끝냈다. 아래 "TC4가 코드로 그리던 것" 참고.
   - ~~TC4 그림이 없는 것: Levitator·Recharge Pedestal, 깃발 아이템, 오염 성장, Eldritch Lock, 번개 고리. 게임플레이를 TC4로 옮기며 맞춘다.~~ → 2026-12-15에 확인했다. 위 "그림이 빠진 것 확인" 참고.
