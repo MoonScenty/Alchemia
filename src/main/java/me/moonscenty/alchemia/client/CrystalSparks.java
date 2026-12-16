@@ -92,10 +92,14 @@ public final class CrystalSparks {
     // original FXSparkle with somewhere to go: the way spread over its life, slowing as it goes
     public static void drift(ClientLevel level, double x, double y, double z, double toX, double toY, double toZ,
             float size, int type, int every, float gravity) {
+        drift(level, x, y, z, toX, toY, toZ, size, colour(level.random, type), every, gravity);
+    }
+
+    public static void drift(ClientLevel level, double x, double y, double z, double toX, double toY, double toZ,
+            float size, float[] rgb, int every, float gravity) {
         RandomSource random = level.random;
         int life = 3 * every;
         float scale = (random.nextFloat() * 0.5F + 0.5F) * 2.0F * size;
-        float[] rgb = colour(random, type);
         Minecraft.getInstance().particleEngine.add(new GenericParticle(level, x, y, z, (toX - x) / life,
                 (toY - y) / life, (toZ - z) / life, LegacySheet.GLOW, 16)
                 .lasts(life)

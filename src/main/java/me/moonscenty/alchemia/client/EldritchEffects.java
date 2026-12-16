@@ -18,25 +18,20 @@ public final class EldritchEffects {
     }
 
     public static void smoke(EldritchGuardian guardian) {
-        if (!(guardian.level() instanceof ClientLevel level)) {
+        shed(guardian, 0.22);
+    }
+
+    // original ClientProxy.wispFXEG
+    private static void shed(net.minecraft.world.entity.Entity from, double height) {
+        if (!(from.level() instanceof ClientLevel level)) {
             return;
         }
-        int count = ParticleBudget.scale(1);
-        RandomSource random = guardian.getRandom();
-        for (int i = 0; i < count; i++) {
-            float shade = random.nextFloat() * 0.05F;
-            Minecraft.getInstance().particleEngine.add(new GenericParticle(level,
-                    guardian.getX() + (random.nextFloat() - random.nextFloat()) * 0.2,
-                    guardian.getY() + 0.22 * guardian.getBbHeight(),
-                    guardian.getZ() + (random.nextFloat() - random.nextFloat()) * 0.2,
-                    random.nextGaussian() * 0.03, -0.05, random.nextGaussian() * 0.03, LegacySheet.COVER, 16)
-                    .lasts((int) (40 / (random.nextFloat() * 0.3F + 0.7F)))
-                    .colour(shade, shade, shade)
-                    .opacity(0.15F, 0.0F)
-                    .cells(WISP_CELLS, WISP_FRAMES, 1)
-                    .loops()
-                    .slows(0.98)
-                    .size(0.4F, 0.4F));
+        RandomSource random = level.random;
+        double x = from.getX() + (random.nextFloat() - random.nextFloat()) * 0.2F;
+        double z = from.getZ() + (random.nextFloat() - random.nextFloat()) * 0.2F;
+        for (int i = 0; i < ParticleBudget.scale(1); i++) {
+            Minecraft.getInstance().particleEngine.add(new me.moonscenty.alchemia.client.particle.WispEGParticle(level,
+                    x, from.getY() + height * from.getBbHeight(), z, from));
         }
     }
 
@@ -80,46 +75,46 @@ public final class EldritchEffects {
     }
 
     public static void wardenWisp(me.moonscenty.alchemia.entity.boss.EldritchWarden warden) {
-        if (!(warden.level() instanceof ClientLevel level)) {
-            return;
-        }
-        RandomSource random = level.random;
-        double x = warden.getX() + (random.nextFloat() - random.nextFloat()) * 0.2;
-        double z = warden.getZ() + (random.nextFloat() - random.nextFloat()) * 0.2;
-        float shade = random.nextFloat() * 0.1F;
-        Minecraft.getInstance().particleEngine.add(new GenericParticle(level, x, warden.getY()
-                + warden.getBbHeight() * 0.25, z, 0.0, 0.02, 0.0, LegacySheet.COVER, 16)
-                .lasts(20 + random.nextInt(10))
-                .colour(shade, shade, shade)
-                .opacity(0.5F, 0.0F)
-                .cells(WISP_CELLS, WISP_FRAMES, 1)
-                .loops()
-                .size(1.0F, 0.3F));
+        shed(warden, 0.25);
     }
 
     public static void wardenRise(me.moonscenty.alchemia.entity.boss.EldritchWarden warden) {
         if (!(warden.level() instanceof ClientLevel level)) {
             return;
         }
-        RandomSource random = level.random;
         float risen = Math.max(1.0F, warden.getBbHeight()
                 * ((me.moonscenty.alchemia.entity.boss.EldritchWarden.RISING - warden.spawnTimer())
                         / (float) me.moonscenty.alchemia.entity.boss.EldritchWarden.RISING));
+        double foot = warden.getBoundingBox().minY;
         for (int i = 0; i < 33; i++) {
-            double angle = Math.toRadians(random.nextInt(360));
-            double radius = risen / 2.0;
-            double x = warden.getX() + Math.cos(angle) * radius * random.nextFloat();
-            double z = warden.getZ() + Math.sin(angle) * radius * random.nextFloat();
-            double y = warden.getBoundingBox().minY + random.nextFloat() * risen;
-            Minecraft.getInstance().particleEngine.add(new GenericParticle(level, x, y, z,
-                    -Math.sin(angle) * 0.05, 0.01, Math.cos(angle) * 0.05, LegacySheet.COVER, 16)
-                    .lasts(15 + random.nextInt(10))
-                    .colour(0x22 / 255.0F, 0x11 / 255.0F, 0x2F / 255.0F)
-                    .opacity(0.6F, 0.0F)
-                    .cells(WISP_CELLS, WISP_FRAMES, 1)
-                    .loops()
-                    .size(1.5F, 0.5F));
+            smokeSpiral(level, warden.getX(), foot + risen / 2.0F, warden.getZ(), risen, level.random.nextInt(360),
+                    Mth.floor(foot) - 1, 0x22112F);
         }
+    }
+
+    // original ItemElementalSword.onUsingTick: pale smoke wound round the holder, puffs along the ground
+    public static void zephyr(net.minecraft.world.entity.LivingEntity holder) {
+        if (!(holder.level() instanceof ClientLevel level)) {
+            return;
+        }
+        double foot = holder.getBoundingBox().minY;
+        int floor = holder.onGround() ? Mth.floor(foot) : (int) (foot - 2.0);
+        for (int i = 0; i < 5; i++) {
+            smokeSpiral(level, holder.getX(), foot + holder.getBbHeight() / 2.0F, holder.getZ(), 1.5F,
+                    level.random.nextInt(360), floor, 0xDDDDDD);
+        }
+        if (holder.onGround()) {
+            float turn = level.random.nextFloat() * 360.0F * Mth.DEG_TO_RAD;
+            level.addParticle(net.minecraft.core.particles.ParticleTypes.SMOKE, holder.getX(), foot + 0.1F,
+                    holder.getZ(), -Mth.sin(turn) / 5.0F, 0.0, Mth.cos(turn) / 5.0F);
+        }
+    }
+
+    // original ClientProxy.smokeSpiral
+    public static void smokeSpiral(ClientLevel level, double x, double y, double z, float radius, int start, int floor,
+            int colour) {
+        Minecraft.getInstance().particleEngine.add(new me.moonscenty.alchemia.client.particle.SmokeSpiralParticle(level,
+                x, y, z, radius, start, floor, colour));
     }
 
     public static void golemNeck(me.moonscenty.alchemia.entity.boss.EldritchGolem golem) {
@@ -143,19 +138,9 @@ public final class EldritchEffects {
         if (golem.arcing > 0) {
             arc(level, golem.getX(), golem.getY() + golem.getBbHeight() / 2.0, golem.getZ(),
                     golem.arcTo.getX() + 0.5, golem.arcTo.getY() + 1.0, golem.arcTo.getZ() + 0.5,
-                    0.65F + random.nextFloat() * 0.1F, 1.0F, 1.0F);
+                    0.65F + random.nextFloat() * 0.1F, 1.0F, 1.0F, 1.0F - golem.arcing / 10.0F);
             golem.arcing--;
         }
-    }
-
-    private static void spark(ClientLevel level, double x, double y, double z, float r, float g, float b) {
-        Minecraft.getInstance().particleEngine.add(new GenericParticle(level, x, y, z, 0.0, 0.0, 0.0,
-                LegacySheet.GLOW, 16)
-                .lasts(6)
-                .colour(r, g, b)
-                .opacity(0.8F, 0.0F)
-                .cells(WISP_CELLS, WISP_FRAMES, 1)
-                .size(0.3F, 0.1F));
     }
 
     public static void blockArc(me.moonscenty.alchemia.network.BlockArc arc) {
@@ -167,21 +152,16 @@ public final class EldritchEffects {
         if (to == null) {
             return;
         }
-        arc(level, arc.from().getX() + 0.5, arc.from().getY() + 0.1, arc.from().getZ() + 0.5, to.getX(),
-                to.getY() + to.getBbHeight() / 2.0, to.getZ(), arc.r(), arc.g(), arc.b());
+        arc(level, to.getX(), to.getY() + to.getBbHeight() / 2.0, to.getZ(), arc.from().getX() + 0.5,
+                arc.from().getY() + 1.0, arc.from().getZ() + 0.5, arc.r(), arc.g(), arc.b(), 0.5F);
     }
 
     public static void arc(ClientLevel level, double x, double y, double z, double tx, double ty, double tz,
-            float r, float g, float b) {
-        RandomSource random = level.random;
-        int steps = Math.max(4, (int) (Math.sqrt((tx - x) * (tx - x) + (ty - y) * (ty - y) + (tz - z) * (tz - z)) * 4));
-        for (int i = 0; i <= steps; i++) {
-            double t = i / (double) steps;
-            double jitter = i == 0 || i == steps ? 0.0 : 0.2;
-            spark(level, x + (tx - x) * t + (random.nextFloat() - 0.5) * jitter,
-                    y + (ty - y) * t + (random.nextFloat() - 0.5) * jitter,
-                    z + (tz - z) * t + (random.nextFloat() - 0.5) * jitter, r, g, b);
-        }
+            float r, float g, float b, float height) {
+        // original ClientProxy.arcLightning
+        CrystalSparks.drift(level, tx, ty, tz, tx, ty, tz, 3.0F, new float[] {r, g, b}, 2, 0.0F);
+        Minecraft.getInstance().particleEngine.add(new me.moonscenty.alchemia.client.particle.ArcParticle(level, x, y,
+                z, tx, ty, tz, r, g, b, height));
     }
 
     public static void deathBubble(net.minecraft.world.level.Level world, net.minecraft.core.BlockPos pos, int meta,

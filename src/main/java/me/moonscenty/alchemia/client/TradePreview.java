@@ -8,12 +8,9 @@ import me.moonscenty.alchemia.wand.ArchitectArea;
 import me.moonscenty.alchemia.wand.spell.Swapping;
 import me.moonscenty.alchemia.wand.spell.Wards;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.renderer.LevelRenderer;
-import net.minecraft.client.renderer.RenderType;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.SubscribeEvent;
@@ -65,12 +62,28 @@ public final class TradePreview {
             return;
         }
         Vec3 camera = event.getCamera().getPosition();
-        var lines = event.getMultiBufferSource().getBuffer(RenderType.lines());
-        float pulse = 0.4F + 0.2F * (float) Math.sin(player.tickCount / 4.0);
-        for (BlockPos block : blocks) {
-            LevelRenderer.renderLineBox(event.getPoseStack(), lines,
-                    new AABB(block).inflate(0.002).move(-camera.x, -camera.y, -camera.z), 1.0F, 1.0F, 1.0F, pulse);
+        int dim = area.changing();
+        int side = face.get3DDataValue();
+        boolean ax;
+        boolean ay;
+        boolean az;
+        // original ItemFocusWarding.showAxis and ItemFocusTrade.showAxis
+        if (warding) {
+            boolean flat = side <= 1;
+            boolean upright = side == 2 || side == 3;
+            ax = dim == 0 || (flat ? dim == 1 : upright ? dim == 2 : dim == 3);
+            ay = dim == 0 || (flat ? dim == 3 : dim == 1);
+            az = dim == 0 || (flat ? dim == 2 : upright ? dim == 3 : dim == 2);
+        } else {
+            boolean wide = dim == 0 || dim == 1;
+            boolean tall = dim == 0 || dim == 2;
+            ax = side <= 1 ? wide : side <= 3 && tall;
+            ay = side >= 2 && wide;
+            az = side <= 1 ? tall : side >= 4 && tall;
         }
+        ArchitectOverlay.axes(event.getPoseStack(), event.getMultiBufferSource(), camera, at, player.tickCount, ax, ay,
+                az);
+        ArchitectOverlay.draw(event.getPoseStack(), event.getMultiBufferSource(), camera, blocks, player.tickCount);
         event.setCanceled(true);
     }
 }

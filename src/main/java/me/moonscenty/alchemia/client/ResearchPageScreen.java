@@ -72,7 +72,8 @@ public class ResearchPageScreen extends Screen {
     private Holder<Aspect> pointedAspect;
     private int pointedX;
     private int pointedY;
-    private static java.util.Map<Aspect, List<ItemStack>> carriers;
+    private static final ResourceLocation HALO = Alchemia.id("textures/aspect/background.png");
+    private java.util.Map<Aspect, List<ItemStack>> carriers;
     private final java.util.Map<ItemStack, Optional<Link>> links = new java.util.HashMap<>();
     private Link pointedLink;
 
@@ -87,11 +88,10 @@ public class ResearchPageScreen extends Screen {
         this.id = id;
         PlayerKnowledge knowledge = PlayerKnowledge.of(net.minecraft.client.Minecraft.getInstance().player);
         List<ResearchPage> shown = new java.util.ArrayList<>(entry.pagesFor(knowledge::hasResearch));
-        // original: the aspects entry ends with every aspect, four to a page
+        // original: the aspects entry ends with every aspect found so far, four to a page
         if (id.equals(Alchemia.id("aspects"))) {
-            List<ResourceLocation> all = me.moonscenty.alchemia.registry.ModAspects.REGISTRY.holders()
-                    .sorted(java.util.Comparator.comparing(holder -> holder.value().tag()))
-                    .map(holder -> holder.key().location()).toList();
+            List<ResourceLocation> all = knowledge.discovered().stream()
+                    .map(holder -> holder.unwrapKey().orElseThrow().location()).toList();
             for (int from = 0; from < all.size(); from += 4) {
                 shown.add(new ResearchPage.Aspects(all.subList(from, Math.min(all.size(), from + 4)), Optional.empty()));
             }
@@ -477,10 +477,18 @@ public class ResearchPageScreen extends Screen {
             }
             Holder<Aspect> aspect = found.get();
             int top = y + 8 + index * 50;
+            boolean pointed = over(x, top, 40);
+            if (pointed) {
+                RenderSystem.enableBlend();
+                RenderSystem.defaultBlendFunc();
+                graphics.blit(HALO, x - 5, top - 5, 0, 0, 40, 40, 40, 40);
+            }
             graphics.pose().pushPose();
             graphics.pose().translate(x, top, 0);
             graphics.pose().scale(2F, 2F, 1F);
             drawIcon(graphics, aspect, 0, 0);
+            graphics.pose().translate(0, 0, 200);
+            AspectOverlay.drawAmount(graphics, font, String.valueOf(knowledge().points(aspect)), 0, 0);
             graphics.pose().popPose();
             Component name = aspect.value().displayName();
             graphics.drawString(font, name, x + 16 - font.width(name) / 2, top + 33, HEADING_COLOUR, false);
@@ -503,7 +511,7 @@ public class ResearchPageScreen extends Screen {
                 graphics.drawString(font, Component.translatable("research.alchemia.primal_aspect"), x + 48, top + 12,
                         0xFF444444, false);
             }
-            if (over(x, top, 40)) {
+            if (pointed) {
                 pointedAspect = aspect;
                 pointedX = mouseX;
                 pointedY = mouseY;
@@ -520,18 +528,17 @@ public class ResearchPageScreen extends Screen {
         graphics.setColor(1F, 1F, 1F, 1F);
     }
 
-    // original: pointing at an aspect shows up to sixteen things that carry it
+    // original: pointing at an aspect shows every scanned thing that carries it, eight to a row
     private void drawCarriers(GuiGraphics graphics, Aspect aspect) {
         List<ItemStack> things = carriers().getOrDefault(aspect, List.of());
         if (things.isEmpty()) {
             return;
         }
-        int shown = Math.min(16, things.size());
-        int first = things.size() > 16 ? (int) (ticks / 5 % things.size()) : 0;
+        int shown = things.size();
         graphics.pose().pushPose();
         graphics.pose().translate(0, 0, 300);
         for (int index = 0; index < shown; index++) {
-            ItemStack thing = things.get((first + index) % things.size());
+            ItemStack thing = things.get(index);
             int at = pointedX + 8 + (index % 8) * 17;
             int down = pointedY - (4 + shown / 8 * 8) + (index / 8) * 17;
             graphics.renderItem(thing, at, down);
@@ -540,11 +547,14 @@ public class ResearchPageScreen extends Screen {
         graphics.pose().popPose();
     }
 
-    private static java.util.Map<Aspect, List<ItemStack>> carriers() {
+    private java.util.Map<Aspect, List<ItemStack>> carriers() {
         if (carriers == null) {
             java.util.Map<Aspect, List<ItemStack>> found = new java.util.HashMap<>();
-            for (var item : net.minecraft.core.registries.BuiltInRegistries.ITEM) {
-                ItemStack stack = new ItemStack(item);
+            for (String scan : knowledge().scanned().stream().sorted().toList()) {
+                ItemStack stack = scannedItem(scan);
+                if (stack.isEmpty()) {
+                    continue;
+                }
                 AspectList carried = me.moonscenty.alchemia.aspect.Aspects.of(stack);
                 for (Holder<Aspect> aspect : carried.sortedByName()) {
                     found.computeIfAbsent(aspect.value(), key -> new java.util.ArrayList<>())
@@ -554,6 +564,30 @@ public class ResearchPageScreen extends Screen {
             carriers = found;
         }
         return carriers;
+    }
+
+    private static PlayerKnowledge knowledge() {
+        return PlayerKnowledge.of(net.minecraft.client.Minecraft.getInstance().player);
+    }
+
+    // a scanned item key back to its item, as Scanning.itemKey wrote it
+    private static ItemStack scannedItem(String key) {
+        if (!key.startsWith("item:")) {
+            return ItemStack.EMPTY;
+        }
+        String[] parts = key.substring(5).split("#", 2);
+        ResourceLocation name = ResourceLocation.tryParse(parts[0]);
+        if (name == null || !net.minecraft.core.registries.BuiltInRegistries.ITEM.containsKey(name)) {
+            return ItemStack.EMPTY;
+        }
+        if (parts.length == 2) {
+            try {
+                return me.moonscenty.alchemia.block.taint.TaintFibreBlock.grown(Integer.parseInt(parts[1]));
+            } catch (NumberFormatException wrong) {
+                return ItemStack.EMPTY;
+            }
+        }
+        return new ItemStack(net.minecraft.core.registries.BuiltInRegistries.ITEM.get(name));
     }
 
     private void drawAspectRows(GuiGraphics graphics, AspectList aspects, int across, int x, int y) {

@@ -24,7 +24,7 @@ import net.neoforged.neoforge.client.model.data.ModelProperty;
 // original: each face picks one of 47 pieces from the eight warded glass blocks around it
 public class WardedGlassModel extends BakedModelWrapper<BakedModel> {
     private static final ModelProperty<int[]> PIECES = new ModelProperty<>();
-    private static final int[] PIECE_BY_NEIGHBOURS = {
+    static final int[] PIECE_BY_NEIGHBOURS = {
         0, 0, 6, 6, 0, 0, 6, 6, 3, 3, 19, 15, 3, 3, 19, 15, 1, 1, 18, 18, 1, 1, 13, 13, 2, 2, 23, 31, 2, 2, 27, 14,
         0, 0, 6, 6, 0, 0, 6, 6, 3, 3, 19, 15, 3, 3, 19, 15, 1, 1, 18, 18, 1, 1, 13, 13, 2, 2, 23, 31, 2, 2, 27, 14,
         4, 4, 5, 5, 4, 4, 5, 5, 17, 17, 22, 26, 17, 17, 22, 26, 16, 16, 20, 20, 16, 16, 28, 28, 21, 21, 46, 42, 21,
@@ -58,7 +58,7 @@ public class WardedGlassModel extends BakedModelWrapper<BakedModel> {
     }
 
     // the original's neighbour order for each face, top-left to bottom-right
-    private static int[][] around(Direction side) {
+    static int[][] around(Direction side) {
         return switch (side) {
             case DOWN, UP -> new int[][] {{-1, 0, -1}, {0, 0, -1}, {1, 0, -1}, {-1, 0, 0}, {1, 0, 0}, {-1, 0, 1},
                 {0, 0, 1}, {1, 0, 1}};

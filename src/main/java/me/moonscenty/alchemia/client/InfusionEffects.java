@@ -42,8 +42,8 @@ public final class InfusionEffects {
             }
             BlockPos matrix = stand.offset(ArcanePedestalBlockEntity.unpack(data));
             RandomSource random = client.random;
-            EldritchEffects.arc(client, matrix.getX() + 0.5, matrix.getY() + 0.5, matrix.getZ() + 0.5, x, y, z,
-                    0.3F - random.nextFloat() * 0.1F, 0.0F, 0.3F - random.nextFloat() * 0.1F);
+            me.moonscenty.alchemia.client.particle.LightningBolt.nodeBolt(client, matrix.getX() + 0.5,
+                    matrix.getY() + 0.5, matrix.getZ() + 0.5, x, y, z);
             client.playLocalSound(x, y, z, ModSounds.ZAP.get(), SoundSource.BLOCKS, 0.1F,
                     1.0F + random.nextFloat() * 0.2F, false);
         } else if (id == ArcanePedestalBlockEntity.DONE) {
@@ -135,13 +135,11 @@ public final class InfusionEffects {
         if (!(level instanceof ClientLevel client) || instability <= 0 || random.nextInt(200) > instability) {
             return;
         }
-        double x = matrix.getX() + 0.5 + (random.nextFloat() - random.nextFloat()) * 4.0F;
-        double z = matrix.getZ() + 0.5 + (random.nextFloat() - random.nextFloat()) * 4.0F;
-        int y = matrix.getY() - 2;
-        while (!client.isEmptyBlock(BlockPos.containing(x, y, z)) && y < matrix.getY() + 8) {
-            y++;
-        }
-        EldritchEffects.arc(client, matrix.getX() + 0.5, matrix.getY() + 0.5, matrix.getZ() + 0.5, x, y, z,
-                0.8F, 0.1F, 1.0F);
+        // original TileInfusionMatrix: a node bolt into the air around it
+        me.moonscenty.alchemia.client.particle.LightningBolt.nodeBolt(client, matrix.getX() + 0.5,
+                matrix.getY() + 0.5, matrix.getZ() + 0.5,
+                matrix.getX() + 0.5 + (random.nextFloat() - random.nextFloat()) * 2.0F,
+                matrix.getY() + 0.5 + (random.nextFloat() - random.nextFloat()) * 2.0F,
+                matrix.getZ() + 0.5 + (random.nextFloat() - random.nextFloat()) * 2.0F);
     }
 }

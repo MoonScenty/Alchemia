@@ -1,7 +1,6 @@
 package me.moonscenty.alchemia.item.tool;
 
 import me.moonscenty.alchemia.registry.ModSounds;
-import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.util.Mth;
 import net.minecraft.world.damagesource.DamageSource;
@@ -79,9 +78,9 @@ public class ElementalSwordItem extends SwordItem {
             near.hurtMarked = true;
         }
 
-        if (level instanceof ServerLevel served) {
-            served.sendParticles(ParticleTypes.CLOUD, holder.getX(), holder.getY() + 0.1, holder.getZ(),
-                    2, 0.6, 0.1, 0.6, 0.02);
+        if (level.isClientSide) {
+            me.moonscenty.alchemia.client.EldritchEffects.zephyr(holder);
+        } else if (level instanceof ServerLevel served) {
             if (held % EVERY == 0) {
                 served.playSound(null, holder.getX(), holder.getY(), holder.getZ(), ModSounds.WIND.get(),
                         SoundSource.PLAYERS, 0.5F, 0.9F + served.random.nextFloat() * 0.2F);

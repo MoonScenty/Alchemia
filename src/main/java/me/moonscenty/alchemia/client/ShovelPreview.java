@@ -3,11 +3,7 @@ package me.moonscenty.alchemia.client;
 import me.moonscenty.alchemia.Alchemia;
 import me.moonscenty.alchemia.item.tool.ElementalShovelItem;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.renderer.LevelRenderer;
-import net.minecraft.client.renderer.RenderType;
 import net.minecraft.core.BlockPos;
-import net.minecraft.world.phys.AABB;
-import net.minecraft.world.phys.Vec3;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
@@ -37,13 +33,8 @@ public final class ShovelPreview {
         if (squares.isEmpty()) {
             return;
         }
-        Vec3 camera = event.getCamera().getPosition();
-        var lines = event.getMultiBufferSource().getBuffer(RenderType.lines());
-        float pulse = 0.4F + 0.2F * (float) Math.sin(player.tickCount / 4.0);
-        for (BlockPos at : squares) {
-            LevelRenderer.renderLineBox(event.getPoseStack(), lines, new AABB(at).move(-camera.x, -camera.y, -camera.z),
-                    1.0F, 1.0F, 1.0F, pulse);
-        }
+        ArchitectOverlay.draw(event.getPoseStack(), event.getMultiBufferSource(), event.getCamera().getPosition(),
+                squares, player.tickCount);
         event.setCanceled(true);
     }
 }
