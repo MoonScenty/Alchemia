@@ -60,12 +60,13 @@ public class ManaPodRenderer implements BlockEntityRenderer<ManaPodBlockEntity> 
             float wave = Mth.sin((ticks + pod.hashCode() % 100) / 8.0F);
             float scale = wave * 0.1F + 0.9F;
             int glow = Math.min(15, (age * 10 + (int) (150.0F * scale)) / 16);
+            // original setLightmapTextureCoords(j, 0): no sky light, and it stays set for the body drawn next
+            light = LightTexture.pack(glow, 0);
             pose.pushPose();
             pose.translate(0.0, 0.1, 0.0);
             float size = 0.125F * age * scale;
             pose.scale(size, size, size);
-            parts[0].render(pose, buffers.getBuffer(RenderType.entityTranslucent(GLOW)),
-                    LightTexture.pack(glow, glow), overlay);
+            parts[0].render(pose, buffers.getBuffer(RenderType.entityTranslucent(GLOW)), light, overlay);
             pose.popPose();
         }
         float size = 0.15F * age;

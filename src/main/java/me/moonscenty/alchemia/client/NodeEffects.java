@@ -93,6 +93,7 @@ public final class NodeEffects {
                 .lasts(31)
                 .cells(31 * 32, 32, 1)
                 .loops()
+                .bright()
                 .size(scale, scale));
     }
 

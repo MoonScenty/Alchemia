@@ -26,7 +26,7 @@ public final class ResearchPopup {
     private static final List<Shown> QUEUE = new ArrayList<>();
     private static long started;
 
-    private record Shown(ResourceLocation research, ItemStack icon) {
+    private record Shown(ResourceLocation research, ItemStack icon, java.util.Optional<ResourceLocation> picture) {
     }
 
     private ResearchPopup() {
@@ -41,7 +41,8 @@ public final class ResearchPopup {
         if (QUEUE.isEmpty()) {
             started = Util.getMillis();
         }
-        QUEUE.add(new Shown(research, entry == null ? ItemStack.EMPTY : entry.iconStack()));
+        QUEUE.add(new Shown(research, entry == null ? ItemStack.EMPTY : entry.iconStack(),
+                entry == null ? java.util.Optional.empty() : entry.texture()));
         if (entry != null) {
             ThaumonomiconScreen.highlight(research, entry.category().location());
             ThaumonomiconScreen.lookAt(entry.column(), entry.row());
@@ -97,7 +98,13 @@ public final class ResearchPopup {
             graphics.drawString(font, name, 0, 0, 0xFFFFFFFF, false);
             graphics.pose().popPose();
         }
-        graphics.renderFakeItem(first.icon(), 8, top + 8);
+        if (first.picture().isPresent()) {
+            // original icon_resource: the research's own picture
+            com.mojang.blaze3d.systems.RenderSystem.enableBlend();
+            graphics.blit(first.picture().get(), 8, top + 8, 0, 0, 16, 16, 16, 16);
+        } else {
+            graphics.renderFakeItem(first.icon(), 8, top + 8);
+        }
         graphics.pose().popPose();
     }
 }

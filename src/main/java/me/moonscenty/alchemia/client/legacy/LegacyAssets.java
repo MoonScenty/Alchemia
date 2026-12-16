@@ -473,6 +473,9 @@ public final class LegacyAssets {
         }
         all.add(LegacyAsset.of("textures/entity/eldritch_portal.png").four("textures/misc/eldritch_portal.png"));
         all.add(LegacyAsset.of("textures/misc/wispy.png").four("textures/misc/wispy.png"));
+        all.add(LegacyAsset.of("textures/misc/beamh.png").four("textures/misc/beamh.png"));
+        all.add(LegacyAsset.of("textures/misc/vortex.png").four("textures/misc/vortex.png"));
+        all.add(LegacyAsset.of("textures/misc/architect_arrows.png").four("textures/misc/architect_arrows.png"));
         all.add(LegacyAsset.of("textures/misc/p_large.png").four("textures/misc/p_large.png"));
         all.add(LegacyAsset.of("textures/misc/p_small.png").four("textures/misc/p_small.png"));
         all.add(LegacyAsset.of("textures/entity/banner_cultist.png").four("textures/models/banner_cultist.png")

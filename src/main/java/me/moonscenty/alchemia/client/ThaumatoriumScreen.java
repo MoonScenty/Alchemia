@@ -63,6 +63,8 @@ public class ThaumatoriumScreen extends AbstractContainerScreen<ThaumatoriumMenu
         }
         List<Holder<Aspect>> aspects = shown.value().aspects().sortedByName();
         if (aspects.size() > SHOWN) {
+            // original: the scroll is kept from recipe to recipe
+            firstAspect = Math.min(firstAspect, aspects.size() - 1);
             graphics.blit(PANEL, leftPos + 32, topPos + 40, firstAspect > 0 ? 192 : 176, 32, 8, 16, SHEET, SHEET);
             graphics.blit(PANEL, leftPos + 136, topPos + 40, firstAspect < aspects.size() - 1 ? 200 : 184, 32, 8, 16,
                     SHEET, SHEET);
@@ -85,8 +87,7 @@ public class ThaumatoriumScreen extends AbstractContainerScreen<ThaumatoriumMenu
             Holder<Aspect> aspect = aspects.get(firstAspect + place);
             int x = leftPos + 40 + 16 * place;
             drawAspect(graphics, aspect, x, topPos + 40);
-            graphics.drawString(font, String.valueOf(wants.get(aspect)), x + ICON - font.width(
-                    String.valueOf(wants.get(aspect))), topPos + 40 + ICON - font.lineHeight + 1, 0xFFFFFF);
+            AspectOverlay.drawAmount(graphics, font, String.valueOf(wants.get(aspect)), x, topPos + 40);
             if (isChosen) {
                 RenderSystem.enableBlend();
                 graphics.blit(PANEL, leftPos + 41 + 16 * place, topPos + 57, 176, 8, 14, 6, SHEET, SHEET);
@@ -177,13 +178,11 @@ public class ThaumatoriumScreen extends AbstractContainerScreen<ThaumatoriumMenu
             }
             if (over(mouseX, mouseY, 128, 16, 16, 8) && index > 0) {
                 index--;
-                firstAspect = 0;
                 click(ModSounds.CAMERA_CLACK.get(), 0.4F);
                 return true;
             }
             if (over(mouseX, mouseY, 128, 24, 16, 8) && index < offered.size() - 1) {
                 index++;
-                firstAspect = 0;
                 click(ModSounds.CAMERA_CLACK.get(), 0.4F);
                 return true;
             }

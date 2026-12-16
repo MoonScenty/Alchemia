@@ -73,7 +73,8 @@ public abstract class TaintedBeast extends Monster implements TaintedMob {
     public void aiStep() {
         super.aiStep();
         if (level().isClientSide && tickCount < 5) {
-            me.moonscenty.alchemia.client.TaintEffects.sploosh(this);
+            me.moonscenty.alchemia.client.TaintEffects.sploosh(this,
+                    me.moonscenty.alchemia.client.particle.ParticleBudget.scale(10));
         }
     }
 

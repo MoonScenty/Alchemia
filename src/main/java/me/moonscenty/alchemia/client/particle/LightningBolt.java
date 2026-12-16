@@ -59,6 +59,9 @@ public class LightningBolt extends Particle {
     public LightningBolt(ClientLevel level, double x1, double y1, double z1, double x2, double y2, double z2,
             long seed, int duration, float multiplier, int speed) {
         super(level, x1, y1, z1);
+        if (ParticleBudget.outOfSight(x1, y1, z1)) {
+            remove();
+        }
         random = new Random(seed);
         start = new Vector3f((float) x1, (float) y1, (float) z1);
         Vector3f end = new Vector3f((float) x2, (float) y2, (float) z2);

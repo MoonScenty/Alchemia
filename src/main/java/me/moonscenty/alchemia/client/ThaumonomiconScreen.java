@@ -329,12 +329,15 @@ public class ThaumonomiconScreen extends Screen {
             RenderSystem.defaultBlendFunc();
             graphics.setColor(bright, bright, bright, 1.0F);
             int plate;
+            // original: on difficulty -1 every plate is the secondary one
+            boolean lesser = research.secondary() || me.moonscenty.alchemia.AlchemiaConfig.server(
+                    me.moonscenty.alchemia.AlchemiaConfig.RESEARCH_DIFFICULTY) == -1;
             if (research.flags().round()) {
                 plate = 54;
             } else if (research.flags().hidden()) {
-                plate = research.secondary() ? 230 : 86;
+                plate = lesser ? 230 : 86;
             } else {
-                plate = research.secondary() ? 110 : 0;
+                plate = lesser ? 110 : 0;
             }
             graphics.blit(SHEET, x - 2, y - 2, plate, PLATE_ROW, PLATE, PLATE, SHEET_SIZE, SHEET_SIZE);
             if (research.flags().special()) {
@@ -346,7 +349,8 @@ public class ThaumonomiconScreen extends Screen {
                 graphics.blit(SPARKLE, x - 5, y - 5, (int) (sparkle % 16L) * 16, 80, 16, 16, SHEET_SIZE, SHEET_SIZE);
             }
             if (research.texture().isPresent()) {
-                float shade = unlockable ? 1.0F : 0.2F;
+                // original: the plate's pulse carries over to the picture
+                float shade = unlockable ? bright : 0.2F;
                 RenderSystem.enableBlend();
                 graphics.setColor(shade, shade, shade, 1.0F);
                 graphics.blit(research.texture().get(), x + 3, y + 3, 0, 0, ICON, ICON, ICON, ICON);
@@ -609,9 +613,10 @@ public class ThaumonomiconScreen extends Screen {
             if (length < 1.0E-4F) {
                 continue;
             }
-            // three pixels wide, as the original's line width
-            float nx = -ey / length * 1.5F;
-            float ny = ex / length * 1.5F;
+            // original glLineWidth(3): three screen pixels, whatever the gui scale
+            float half = 1.5F / (float) net.minecraft.client.Minecraft.getInstance().getWindow().getGuiScale();
+            float nx = -ey / length * half;
+            float ny = ex / length * half;
             buffer.addVertex(matrix, from[0] + nx, from[1] + ny, 0).setColor(from[2], from[3], from[4], from[5]);
             buffer.addVertex(matrix, from[0] - nx, from[1] - ny, 0).setColor(from[2], from[3], from[4], from[5]);
             buffer.addVertex(matrix, to[0] - nx, to[1] - ny, 0).setColor(to[2], to[3], to[4], to[5]);

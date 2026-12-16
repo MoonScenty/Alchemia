@@ -68,11 +68,9 @@ public class EtherealBloomRenderer implements BlockEntityRenderer<EtherealBloomB
         cube.render(pose, buffers.getBuffer(LegacyRenderTypes.glow(CRYSTAL)), 0xF000F0, OverlayTexture.NO_OVERLAY);
         pose.popPose();
 
-        float r1 = Mth.sin((bloom.counter + partial) / 12.0F) * 2.0F;
-        float r2 = Mth.sin((bloom.counter + partial) / 11.0F) * 2.0F;
         VertexConsumer leaves = buffers.getBuffer(RenderType.entityTranslucent(LEAVES));
-        ring(pose, leaves, 0.25, 0.0F, scale3, scale1, scale3, r1, r2);
-        ring(pose, leaves, 0.6, 45.0F, scale4, scale1 * 0.7F, scale4, r2, r1);
+        ring(pose, leaves, 0.25, 0.0F, scale3, scale1, scale3);
+        ring(pose, leaves, 0.6, 45.0F, scale4, scale1 * 0.7F, scale4);
 
         VertexConsumer stalk = buffers.getBuffer(RenderType.entityTranslucent(STALK));
         pose.pushPose();
@@ -91,7 +89,7 @@ public class EtherealBloomRenderer implements BlockEntityRenderer<EtherealBloomB
     }
 
     private static void ring(PoseStack pose, VertexConsumer buffer, double height, float turn, float sx, float sy,
-            float sz, float first, float second) {
+            float sz) {
         pose.pushPose();
         pose.translate(0.5, height, 0.5);
         pose.mulPose(Axis.YP.rotationDegrees(turn));
@@ -101,8 +99,6 @@ public class EtherealBloomRenderer implements BlockEntityRenderer<EtherealBloomB
             pose.pushPose();
             pose.scale(sx, sy, sz);
             pose.mulPose(Axis.XP.rotationDegrees(90 * a));
-            pose.mulPose(Axis.YP.rotationDegrees(first));
-            pose.mulPose(Axis.ZP.rotationDegrees(second));
             centred(pose, buffer);
             pose.popPose();
         }

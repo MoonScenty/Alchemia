@@ -28,6 +28,8 @@ public class AspectOrbRenderer extends EntityRenderer<AspectOrb> {
 
     @Override
     public void render(AspectOrb orb, float yaw, float partial, PoseStack pose, MultiBufferSource buffers, int light) {
+        // original getBrightnessForRender: half of full block light on top of what is there
+        light = Math.min(240, (light & 0xFFFF) + 120) | (light & 0xFFFF0000);
         Holder<Aspect> aspect = orb.aspect();
         int frame = (int) (System.nanoTime() / 25000000L % 16L);
         float u0 = frame / 16.0F;

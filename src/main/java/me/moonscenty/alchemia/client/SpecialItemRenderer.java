@@ -59,6 +59,15 @@ public class SpecialItemRenderer extends ItemEntityRenderer {
         super.render(item, yaw, partial, pose, buffers, light);
     }
 
+    // original RenderFollowingItem: the same shadow, no rays
+    public static class Plain extends ItemEntityRenderer {
+        public Plain(EntityRendererProvider.Context context) {
+            super(context);
+            shadowRadius = 0.15F;
+            shadowStrength = 0.75F;
+        }
+    }
+
     private static void fan(VertexConsumer buffer, PoseStack.Pose at, Vector3f middle, Vector3f from, Vector3f to) {
         buffer.addVertex(at, middle).setColor(0xFFFFFFFF);
         buffer.addVertex(at, from).setColor(EDGE);

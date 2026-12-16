@@ -67,10 +67,7 @@ public class ThaumometerItem extends Item {
             return;
         }
         STARTED.remove(player.getUUID());
-        if (!Scanning.scan(player, target).isEmpty()) {
-            level.playSound(null, player.blockPosition(), ModSounds.LEARN.get(), SoundSource.PLAYERS, 0.3F,
-                    1.0F + level.random.nextFloat() * 0.1F);
-        }
+        Scanning.scan(player, target);
         player.stopUsingItem();
         player.getCooldowns().addCooldown(this, 10);
     }

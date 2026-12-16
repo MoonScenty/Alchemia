@@ -113,6 +113,16 @@ public class TaintedCreeper extends Monster implements TaintedMob {
         return hurt;
     }
 
+    // original onLivingUpdate: it comes up out of the goo for its first five ticks
+    @Override
+    public void aiStep() {
+        super.aiStep();
+        if (level().isClientSide && tickCount < 5) {
+            me.moonscenty.alchemia.client.TaintEffects.sploosh(this,
+                    me.moonscenty.alchemia.client.particle.ParticleBudget.scale(10));
+        }
+    }
+
     @Override
     public void tick() {
         if (isAlive()) {

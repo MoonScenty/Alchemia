@@ -8,7 +8,6 @@ import com.mojang.blaze3d.vertex.VertexConsumer;
 
 import me.moonscenty.alchemia.Alchemia;
 import me.moonscenty.alchemia.entity.EldritchOrb;
-import net.minecraft.client.renderer.LightTexture;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.RenderType;
 import net.minecraft.client.renderer.entity.EntityRenderer;
@@ -41,10 +40,11 @@ public class EldritchOrbRenderer extends EntityRenderer<EldritchOrb> {
         float u1 = u0 + 0.0624375F;
         VertexConsumer knot = buffers.getBuffer(RenderType.entityTranslucent(SHEET));
         Matrix4f matrix = pose.last().pose();
-        corner(knot, matrix, -0.5F, -0.5F, u0, 0.2499375F);
-        corner(knot, matrix, 0.5F, -0.5F, u1, 0.2499375F);
-        corner(knot, matrix, 0.5F, 0.5F, u1, 0.1875F);
-        corner(knot, matrix, -0.5F, 0.5F, u0, 0.1875F);
+        // original: the knot takes the light where it is
+        corner(knot, matrix, -0.5F, -0.5F, u0, 0.2499375F, light);
+        corner(knot, matrix, 0.5F, -0.5F, u1, 0.2499375F, light);
+        corner(knot, matrix, 0.5F, 0.5F, u1, 0.1875F, light);
+        corner(knot, matrix, -0.5F, 0.5F, u0, 0.1875F, light);
         pose.popPose();
         super.render(orb, yaw, partial, pose, buffers, light);
     }
@@ -57,7 +57,8 @@ public class EldritchOrbRenderer extends EntityRenderer<EldritchOrb> {
         float spin = age / 80.0F;
         RandomSource random = RandomSource.create(orb.getId());
         int centre = FastColor.ARGB32.color(255, 255, 255, 255);
-        int tip = FastColor.ARGB32.color(0, 192, 192, 192);
+        // original BlockCustomOreItem.colors[5]: the ordo shade, faded out
+        int tip = FastColor.ARGB32.color(0, 0xEE, 0xCC, 0xFF);
         Quaternionf turn = new Quaternionf();
         pose.pushPose();
         for (int i = 0; i < RAYS; i++) {
@@ -81,9 +82,10 @@ public class EldritchOrbRenderer extends EntityRenderer<EldritchOrb> {
         pose.popPose();
     }
 
-    private static void corner(VertexConsumer buffer, Matrix4f matrix, float x, float y, float u, float v) {
+    private static void corner(VertexConsumer buffer, Matrix4f matrix, float x, float y, float u, float v,
+            int light) {
         buffer.addVertex(matrix, x, y, 0.0F).setColor(1.0F, 1.0F, 1.0F, 1.0F).setUv(u, v)
-                .setOverlay(OverlayTexture.NO_OVERLAY).setLight(LightTexture.FULL_BRIGHT).setNormal(0.0F, 1.0F, 0.0F);
+                .setOverlay(OverlayTexture.NO_OVERLAY).setLight(light).setNormal(0.0F, 1.0F, 0.0F);
     }
 
     @Override

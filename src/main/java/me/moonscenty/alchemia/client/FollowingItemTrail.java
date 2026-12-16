@@ -41,6 +41,7 @@ public final class FollowingItemTrail {
                 .lasts(3 * SPARKLE_EVERY)
                 .colour(colour[0], colour[1], colour[2])
                 .cells(SPARKLE_FIRST, 3, SPARKLE_EVERY)
+                .bright()
                 .size(size, size / (3 * SPARKLE_EVERY)));
     }
 

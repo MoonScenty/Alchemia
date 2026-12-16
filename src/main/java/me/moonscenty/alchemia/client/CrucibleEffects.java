@@ -34,7 +34,8 @@ public final class CrucibleEffects {
         if (crucible.working()) {
             add(new BubbleParticle(client, pos.getX() + 0.2 + random.nextFloat() * 0.6, top,
                     pos.getZ() + 0.2 + random.nextFloat() * 0.6, FROTH, -4, 0.0, BubbleParticle.Kind.FROTH));
-            if (crucible.dissolved().total() >= CrucibleBlockEntity.CAPACITY) {
+            // original drawEffects: spills once past the brim, not at it
+            if (crucible.dissolved().total() > CrucibleBlockEntity.CAPACITY) {
                 for (int i = 0; i < 2; i++) {
                     rimFroth(client, pos.getX(), pos.getZ() + random.nextFloat(), pos.getY() + 1);
                     rimFroth(client, pos.getX() + 1, pos.getZ() + random.nextFloat(), pos.getY() + 1);

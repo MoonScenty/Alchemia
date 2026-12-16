@@ -1,6 +1,5 @@
 package me.moonscenty.alchemia.client;
 
-import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.HashSet;
 import java.util.List;
@@ -28,7 +27,6 @@ import me.moonscenty.alchemia.research.HexGrid;
 import me.moonscenty.alchemia.research.NoteSolving;
 import me.moonscenty.alchemia.research.ResearchEntry;
 import me.moonscenty.alchemia.research.ResearchNote;
-import net.minecraft.ChatFormatting;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
 import net.minecraft.client.renderer.GameRenderer;
@@ -145,13 +143,8 @@ public class ResearchTableScreen extends AbstractContainerScreen<ResearchTableMe
     protected void renderLabels(GuiGraphics graphics, int mouseX, int mouseY) {
     }
 
-    // original drawCustomTooltip(..., 11): first line aqua, the rest grey
     private void tooltip(GuiGraphics graphics, List<Component> lines, int x, int y) {
-        List<Component> coloured = new ArrayList<>();
-        for (int i = 0; i < lines.size(); i++) {
-            coloured.add(lines.get(i).copy().withStyle(i == 0 ? ChatFormatting.AQUA : ChatFormatting.GRAY));
-        }
-        graphics.renderComponentTooltip(font, coloured, x, y);
+        graphics.renderComponentTooltip(font, CustomTooltip.tinted(lines), x, y);
     }
 
     private void drawCopyCost(GuiGraphics graphics, ResearchNote note) {

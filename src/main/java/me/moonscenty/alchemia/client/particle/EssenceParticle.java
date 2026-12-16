@@ -26,6 +26,9 @@ public class EssenceParticle extends LegacyParticle {
 
     protected EssenceParticle(ClientLevel level, double x, double y, double z, EssenceOptions options) {
         super(level, x, y, z, LegacySheet.COVER);
+        if (ParticleBudget.outOfSight(x, y, z)) {
+            remove();
+        }
         this.target = options.target();
         this.count = options.count();
         this.scale = Mth.sin(count / 2.0F) * 0.1F + 1.0F;

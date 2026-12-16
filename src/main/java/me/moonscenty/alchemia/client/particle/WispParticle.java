@@ -16,6 +16,9 @@ public class WispParticle extends LegacyParticle {
     public WispParticle(ClientLevel level, double x, double y, double z, double xd, double yd, double zd,
             int lasts, float alpha) {
         super(level, x, y, z, LegacySheet.GLOW);
+        if (ParticleBudget.outOfSight(x, y, z)) {
+            remove();
+        }
         this.rCol = 0.25F + random.nextFloat() * 0.75F;
         this.gCol = 0.25F + random.nextFloat() * 0.75F;
         this.bCol = 0.25F + random.nextFloat() * 0.75F;

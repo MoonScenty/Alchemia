@@ -98,7 +98,7 @@ public final class TaintEffects {
             return;
         }
         RandomSource random = creeper.getRandom();
-        for (int gobbet = 0; gobbet < 100; gobbet++) {
+        for (int gobbet = 0; gobbet < me.moonscenty.alchemia.client.particle.ParticleBudget.scale(100); gobbet++) {
             double x = random.nextDouble() * 2.0 - 1.0;
             double y = random.nextDouble() * 2.0 - 1.0;
             double z = random.nextDouble() * 2.0 - 1.0;

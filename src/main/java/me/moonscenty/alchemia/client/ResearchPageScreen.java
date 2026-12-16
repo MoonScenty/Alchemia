@@ -42,6 +42,7 @@ public class ResearchPageScreen extends Screen {
     private static final int TEXT_W = 139;
     private static final java.util.regex.Pattern PICTURE = java.util.regex.Pattern.compile("<IMG>([^<]*)</IMG>");
     private static final int LINE = 9;
+    private static final int TITLE_DROP = 25;
     private static final int ICON = 16;
     private static final int CYCLE_TICKS = 20;
     private static final int TITLE_COLOUR = 0xFF303030;
@@ -135,7 +136,7 @@ public class ResearchPageScreen extends Screen {
             drawCarriers(graphics, pointedAspect.value());
         }
         if (tip != null) {
-            graphics.renderComponentTooltip(font, tip, mouseX, mouseY);
+            graphics.renderComponentTooltip(font, CustomTooltip.tinted(tip), mouseX, mouseY);
         }
         if (!HISTORY.isEmpty() && overBack(mouseX, mouseY)) {
             graphics.pose().pushPose();
@@ -161,14 +162,14 @@ public class ResearchPageScreen extends Screen {
         }
         int x = paneX();
         int y = paneY();
-        boolean first = index == 0 && side == 0;
-        if (first) {
+        if (index == 0 && side == 0) {
             drawTitle(graphics, x, y);
+            // original drawPage: the whole first page sits under the title
+            y += TITLE_DROP;
         }
         ResearchPage page = pages.get(index);
         switch (page.type()) {
-            case TEXT -> drawText(graphics, (ResearchPage.Text) page, x - 15 + side * SIDE_STEP,
-                    y - 10 + (first ? 2 * LINE : 0));
+            case TEXT -> drawText(graphics, (ResearchPage.Text) page, x - 15 + side * SIDE_STEP, y - 10);
             case RECIPE -> drawRecipe(graphics, (ResearchPage.Recipe) page, x - 4 + side * SIDE_STEP, y - 8);
             case CONSTRUCT -> drawConstruct(graphics, (ResearchPage.Construct) page, x - 4 + side * SIDE_STEP, y - 8);
             case ASPECTS -> drawAspects(graphics, (ResearchPage.Aspects) page, x - 4 + side * SIDE_STEP, y - 8);
@@ -556,7 +557,8 @@ public class ResearchPageScreen extends Screen {
     }
 
     private void drawAspectRows(GuiGraphics graphics, AspectList aspects, int across, int x, int y) {
-        drawAspectRows(graphics, aspects, aspects.sortedByAmount(), across, x, y);
+        // original getAspectsSorted: by tag name
+        drawAspectRows(graphics, aspects, aspects.sortedByName(), across, x, y);
     }
 
     private void drawAspectRows(GuiGraphics graphics, AspectList aspects, List<Holder<Aspect>> order, int across,
@@ -673,12 +675,10 @@ public class ResearchPageScreen extends Screen {
         graphics.setColor(1F, 1F, 1F, 1F);
         graphics.pose().pushPose();
         graphics.pose().translate(0, 0, 200);
-        String count = String.valueOf(amount);
-        graphics.drawString(font, count, x + ICON - font.width(count) + 1, y + ICON - 7, 0xFFFFFFFF, true);
+        AspectOverlay.drawAmount(graphics, font, String.valueOf(amount), x, y);
         graphics.pose().popPose();
         if (over(x, y, ICON)) {
-            tip = List.of(aspect.value().displayName(),
-                    aspect.value().description().copy().withStyle(net.minecraft.ChatFormatting.GRAY));
+            tip = List.of(aspect.value().displayName(), aspect.value().description());
         }
     }
 

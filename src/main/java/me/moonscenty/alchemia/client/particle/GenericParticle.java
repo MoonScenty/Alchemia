@@ -23,6 +23,7 @@ public class GenericParticle extends LegacyParticle {
     private double slows = 0.98;
     private float falls;
     private int waits;
+    private boolean bright;
 
     public GenericParticle(ClientLevel level, double x, double y, double z, double xd, double yd, double zd,
             LegacySheet sheet, int grid) {
@@ -118,6 +119,17 @@ public class GenericParticle extends LegacyParticle {
         return this;
     }
 
+    // original setBrightness(240): lit the same in the dark
+    public GenericParticle bright() {
+        bright = true;
+        return this;
+    }
+
+    @Override
+    protected int getLightColor(float partialTick) {
+        return bright ? FULL_BRIGHT : super.getLightColor(partialTick);
+    }
+
     @Override
     public void tick() {
         xo = x;
@@ -144,7 +156,8 @@ public class GenericParticle extends LegacyParticle {
             quadSize = 0.0F;
             return;
         }
-        float through = Math.min(1.0F, (age - waits) / (float) (lifetime - waits));
+        // original FXGeneric: the frames run from birth, so a late one shows up part way through
+        float through = Math.min(1.0F, age / (float) lifetime);
         int frame = loops ? first + (age / every) % frames
                 : (int) (first + Math.min(frames * through, frames - 1));
         numbered(frame, grid);
@@ -152,7 +165,7 @@ public class GenericParticle extends LegacyParticle {
         gCol = Mth.lerp(through, g0, g1);
         bCol = Mth.lerp(through, b0, b1);
         float faded = Mth.clamp(Mth.lerp(through, alpha0, alpha1), 0.0F, 1.0F);
-        alpha = age - waits <= 1 || age >= lifetime - 1 ? faded / 2.0F : faded;
+        alpha = age <= 1 || age >= lifetime - 1 ? faded / 2.0F : faded;
         quadSize = 0.1F * Math.max(0.0F, Mth.lerp(through, size0, size1));
     }
 }

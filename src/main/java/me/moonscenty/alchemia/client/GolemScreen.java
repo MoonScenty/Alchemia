@@ -75,7 +75,7 @@ public class GolemScreen extends AbstractContainerScreen<GolemMenu> {
             boolean precise = !golem.toggle(Golem.TOGGLE_FIRST);
             box(graphics, 62, 54, precise);
             small(graphics, Component.translatable(precise ? "gui.alchemia.golem.precise" : "gui.alchemia.golem.any"),
-                    66, 48, TEXT, true);
+                    66, 48, LIT, true);
         }
         if (core == GolemParts.USE) {
             String[][] labels = {{"block", "empty"}, {"right_click", "left_click"}, {"standing", "sneaking"}};
@@ -83,7 +83,7 @@ public class GolemScreen extends AbstractContainerScreen<GolemMenu> {
                 boolean first = !golem.toggle(row);
                 box(graphics, 42, 40 + row * 10, first);
                 small(graphics, Component.translatable("gui.alchemia.golem." + labels[row][first ? 0 : 1]), 53,
-                        42 + row * 10, TEXT, false);
+                        42 + row * 10, LIT, false);
             }
         }
         if (golem.upgradeAmount(GolemParts.ENTROPY) > 0 && GolemParts.canSort(core)) {
@@ -100,6 +100,20 @@ public class GolemScreen extends AbstractContainerScreen<GolemMenu> {
         }
         RenderSystem.disableBlend();
         drawGolem(graphics, golem, mouseX, mouseY);
+    }
+
+    // original renderToolTip: a liquid core's filter shows only the fluid's name
+    @Override
+    protected void renderTooltip(GuiGraphics graphics, int x, int y) {
+        if (menu.core() == GolemParts.LIQUID && hoveredSlot instanceof GolemMenu.FilterSlot
+                && hoveredSlot.hasItem() && menu.getCarried().isEmpty()) {
+            FluidStack fluid = FluidUtil.getFluidContained(hoveredSlot.getItem()).orElse(FluidStack.EMPTY);
+            if (!fluid.isEmpty()) {
+                graphics.renderTooltip(font, fluid.getHoverName(), x, y);
+            }
+            return;
+        }
+        super.renderTooltip(graphics, x, y);
     }
 
     private void filterBacks(GuiGraphics graphics, Golem golem) {

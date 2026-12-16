@@ -313,12 +313,15 @@ public class ModItemModelProvider extends ItemModelProvider {
                     .rotation(0, 45, 0).scale(0.2F).end()
                     .end();
         }
-        ModItems.FOCI.keySet().stream().filter(name -> !name.equals("warding")).forEach(name -> withExistingParent(
+        java.util.List<String> ornamented = java.util.List.of("hellbat", "trade", "warding");
+        ModItems.FOCI.keySet().stream().filter(name -> !ornamented.contains(name)).forEach(name -> withExistingParent(
                 "focus_" + name, mcLoc("item/generated")).texture("layer0", modLoc("item/wand/focus_" + name)));
-        // original draws the ornament under the focus
-        withExistingParent("focus_warding", mcLoc("item/generated"))
-                .texture("layer0", modLoc("item/wand/focus_warding_ornament"))
-                .texture("layer1", modLoc("item/wand/focus_warding"));
+        // original two render passes: the ornament under the focus
+        for (String name : ornamented) {
+            withExistingParent("focus_" + name, mcLoc("item/generated"))
+                    .texture("layer0", modLoc("item/wand/focus_" + name + "_ornament"))
+                    .texture("layer1", modLoc("item/wand/focus_" + name));
+        }
 
         // the wooden rod has no item; it is a plain stick
         for (String rod : ModItems.WAND_RODS.keySet()) {

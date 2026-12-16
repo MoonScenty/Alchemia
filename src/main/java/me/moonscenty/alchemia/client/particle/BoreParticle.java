@@ -38,6 +38,9 @@ public class BoreParticle extends TextureSheetParticle {
     private BoreParticle(ClientLevel level, double x, double y, double z, double tx, double ty, double tz,
             TextureAtlasSprite icon, int tint) {
         super(level, x, y, z, 0.0, 0.0, 0.0);
+        if (ParticleBudget.outOfSight(x, y, z)) {
+            remove();
+        }
         setSprite(icon);
         rCol = gCol = bCol = 0.6F;
         if (tint != -1) {

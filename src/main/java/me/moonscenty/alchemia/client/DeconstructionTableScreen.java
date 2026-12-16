@@ -75,7 +75,8 @@ public class DeconstructionTableScreen extends AbstractContainerScreen<Deconstru
         super.render(graphics, mouseX, mouseY, partial);
         Holder<Aspect> aspect = aspect();
         if (aspect != null && overAspect(mouseX, mouseY)) {
-            graphics.renderComponentTooltip(font, List.of(aspect.value().displayName(), aspect.value().description()),
+            graphics.renderComponentTooltip(font,
+                    CustomTooltip.tinted(List.of(aspect.value().displayName(), aspect.value().description())),
                     mouseX, mouseY);
         } else {
             renderTooltip(graphics, mouseX, mouseY);

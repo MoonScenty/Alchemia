@@ -6,9 +6,20 @@ public final class ParticleBudget {
     private ParticleBudget() {
     }
 
+    // original FXBubble and kin: born beyond 50 blocks of the viewer, 25 on fast graphics, they never show
+    public static boolean outOfSight(double x, double y, double z) {
+        Minecraft client = Minecraft.getInstance();
+        if (client.getCameraEntity() == null) {
+            return false;
+        }
+        double sight = client.options.graphicsMode().get() == net.minecraft.client.GraphicsStatus.FAST ? 25.0 : 50.0;
+        return client.getCameraEntity().distanceToSqr(x, y, z) > sight * sight;
+    }
+
+    // original particleCount: none on minimal, the base on decreased, twice it on all
     public static int scale(int n) {
         return switch (Minecraft.getInstance().options.particles().get()) {
-            case MINIMAL -> n / 2;
+            case MINIMAL -> 0;
             case DECREASED -> n;
             case ALL -> n * 2;
         };

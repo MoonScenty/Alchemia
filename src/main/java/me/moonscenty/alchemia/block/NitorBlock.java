@@ -44,6 +44,17 @@ public class NitorBlock extends BaseEntityBlock implements FluidProof {
         return RenderShape.INVISIBLE;
     }
 
+    // original BlockAiry.randomDisplayTick: a white glint drifting off the flame
+    @Override
+    public void animateTick(BlockState state, Level level, BlockPos pos, net.minecraft.util.RandomSource random) {
+        if (level instanceof net.minecraft.client.multiplayer.ClientLevel client) {
+            me.moonscenty.alchemia.client.CrystalSparks.drift(client, pos.getX() + 0.5, pos.getY() + 0.5,
+                    pos.getZ() + 0.5, pos.getX() + 0.5 + (random.nextFloat() - random.nextFloat()) / 3.0F,
+                    pos.getY() + 0.5 + (random.nextFloat() - random.nextFloat()) / 3.0F,
+                    pos.getZ() + 0.5 + (random.nextFloat() - random.nextFloat()) / 3.0F, 1.0F, 6, 3, 0.05F);
+        }
+    }
+
     @Override
     public BlockEntity newBlockEntity(BlockPos pos, BlockState state) {
         return new NitorBlockEntity(pos, state);

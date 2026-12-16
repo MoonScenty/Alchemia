@@ -8,7 +8,6 @@ import com.mojang.blaze3d.vertex.VertexConsumer;
 import me.moonscenty.alchemia.Alchemia;
 import me.moonscenty.alchemia.block.eldritch.EldritchPortalBlockEntity;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.renderer.LightTexture;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.RenderType;
 import net.minecraft.client.renderer.blockentity.BlockEntityRenderer;
@@ -32,10 +31,11 @@ public class EldritchPortalRenderer implements BlockEntityRenderer<EldritchPorta
         int frame = (int) (System.nanoTime() / 50_000_000L % FRAMES);
         float u0 = frame / (float) FRAMES;
         float u1 = u0 + 1.0F / FRAMES;
-        float open5 = Math.min(5.0F, portal.opened + partial);
-        float open30 = Math.min(30.0F, portal.opened + partial);
-        float across = open5 / 5.0F + 0.075F;
-        float up = open30 / 30.0F + 0.1F;
+        // original renderPortal: whole steps, opening to two by two
+        int open5 = (int) Math.min(5.0F, portal.opened + partial);
+        int open30 = (int) Math.min(30.0F, portal.opened + partial);
+        float across = open5 / 5.0F;
+        float up = open30 / 30.0F;
         pose.pushPose();
         pose.translate(0.5F, 0.5F, 0.5F);
         pose.mulPose(Minecraft.getInstance().getEntityRenderDispatcher().cameraOrientation());
@@ -48,8 +48,11 @@ public class EldritchPortalRenderer implements BlockEntityRenderer<EldritchPorta
         pose.popPose();
     }
 
+    // original setBrightness(220)
+    private static final int LIT = 220;
+
     private static void corner(VertexConsumer buffer, Matrix4f matrix, float x, float y, float u, float v) {
         buffer.addVertex(matrix, x, y, 0.0F).setColor(0xFFFFFFFF).setUv(u, v).setOverlay(OverlayTexture.NO_OVERLAY)
-                .setLight(LightTexture.FULL_BRIGHT).setNormal(0.0F, 0.0F, 1.0F);
+                .setLight(LIT).setNormal(0.0F, 0.0F, 1.0F);
     }
 }

@@ -15,6 +15,9 @@ public class BoreSparkleParticle extends LegacyParticle {
     public BoreSparkleParticle(ClientLevel level, double x, double y, double z, double tx, double ty, double tz,
             float r, float g, float b) {
         super(level, x, y, z, LegacySheet.GLOW);
+        if (ParticleBudget.outOfSight(x, y, z)) {
+            remove();
+        }
         targetX = tx;
         targetY = ty;
         targetZ = tz;

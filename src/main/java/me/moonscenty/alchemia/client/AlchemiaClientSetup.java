@@ -462,7 +462,8 @@ public class AlchemiaClientSetup {
         event.registerBlockEntityRenderer(ModBlockEntities.ELDRITCH_NOTHING.get(), EldritchNothingRenderer::new);
         event.registerBlockEntityRenderer(ModBlockEntities.HOLE.get(), HoleRenderer::new);
         event.registerEntityRenderer(ModEntities.ASPECT_ORB.get(), AspectOrbRenderer::new);
-        event.registerEntityRenderer(ModEntities.FOLLOWING_ITEM.get(), SpecialItemRenderer::new);
+        // original RenderFollowingItem: a plain item, no rays
+        event.registerEntityRenderer(ModEntities.FOLLOWING_ITEM.get(), SpecialItemRenderer.Plain::new);
         event.registerEntityRenderer(ModEntities.SPECIAL_ITEM.get(), SpecialItemRenderer::new);
         event.registerEntityRenderer(ModEntities.PERMANENT_ITEM.get(), SpecialItemRenderer::new);
         event.registerEntityRenderer(ModEntities.PRIMAL_ARROW.get(), PrimalArrowRenderer::new);
