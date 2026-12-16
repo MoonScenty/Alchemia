@@ -1227,6 +1227,13 @@ TC4 연구 글에는 있는데 우리 코드에는 없는 동작이다. 글에�
       - 레시피: 주괴 하나 → 조각 아홉, TC4 조각 아홉 → 주괴, 군집 굽기 → 주괴 둘. 결과 주괴는 TC4처럼 그 태그의 첫 아이템이다(`ForeignIngotRecipes`). 도가니 정제(Metallum·Ordo 1)와 변환(Metallum 2와 결정·탐욕·질서 1, 조각 셋).
       - 장치·몹: Pickaxe of the Core가 그 광석을 군집으로 바꾸고, Infernal Furnace가 광석·군집에서 그 조각을 보너스로 준다. 금속이 있으면 Pech가 군집을 판다.
       - 상: 주괴 Metallum 3+고유 1, 가루·광석(1.21의 원석 포함) Metallum 2~3·Perditio 1·고유 1, 조각 Metallum 1, 군집 Ordo 1·Metallum 5·Terra 1·고유 2. 고유 상은 주석 Vitreus, 은 Lucrum, 납 Ordo다.
+      - 같은 TC4 `initModCompatibility`의 나머지 상 값도 넣었다(2026-12-16). 다른 모드가 1.21 공통 태그로 넣은 재료에 붙는다.
+        - 우라늄(`c:ores/uranium`, `c:raw_materials/uranium`, `c:ingots/uranium`): Metallum 2·Venenum 2·Potentia 2.
+        - 황동·청동 주괴: Metallum 3·Instrumentum 1. 가루: Metallum 2·Perditio 1·Instrumentum 1.
+        - 루비·녹색 사파이어·사파이어(`c:gems/…`): Vitreus 2·Lucrum 2. 강철 주괴: Metallum 3·Ordo 1.
+        - 고무나무(`c:logs/rubber`): Arbor 3·Instrumentum 1. 고무(`c:rubbers`): Motus 2·Instrumentum 2. 이 둘은 1.21에 정해진 공통 태그 이름이 없어서 우리가 골랐다.
+        - TC4 `crystalQuartz`는 1.21에 대응하는 공통 태그가 분명하지 않아서 넣지 않았다.
+        - `woodLog`(Axe of the Stream이 알아보는 통나무)는 이미 1.21 통나무 태그(`BlockTags.LOGS`)로 다른 모드 통나무까지 알아본다.
       - 1.21 적응: 연구는 태그보다 먼저 불러와져서 태그 조건을 걸 수 없다(NeoForge가 막는다). 그래서 연구는 늘 등록해 두고, 필요한 태그(`needs`)가 비어 있으면 책에 보이지 않고 배울 수도 없게 했다. 레시피는 불러올 때 태그 조건으로 빠진다.
 - ~~단서(clue) 소리와 `tc.addclue` 알림.~~ 확인(2026-12-15): 초록 화면 알림과 `learn` 소리(0.2, 1.0–1.1)를 본인만 듣는다.
 

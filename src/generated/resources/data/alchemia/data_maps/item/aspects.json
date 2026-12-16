@@ -4,6 +4,16 @@
       "alchemia:perditio": 1,
       "alchemia:terra": 1
     },
+    "#c:dusts/brass": {
+      "alchemia:instrumentum": 1,
+      "alchemia:metallum": 2,
+      "alchemia:perditio": 1
+    },
+    "#c:dusts/bronze": {
+      "alchemia:instrumentum": 1,
+      "alchemia:metallum": 2,
+      "alchemia:perditio": 1
+    },
     "#c:dusts/glowstone": {
       "alchemia:lux": 2,
       "alchemia:sensus": 1
@@ -38,11 +48,31 @@
       "alchemia:lucrum": 5,
       "alchemia:vitreus": 4
     },
+    "#c:gems/green_sapphire": {
+      "alchemia:lucrum": 2,
+      "alchemia:vitreus": 2
+    },
     "#c:gems/lapis": {
       "alchemia:sensus": 1
     },
+    "#c:gems/ruby": {
+      "alchemia:lucrum": 2,
+      "alchemia:vitreus": 2
+    },
+    "#c:gems/sapphire": {
+      "alchemia:lucrum": 2,
+      "alchemia:vitreus": 2
+    },
     "#c:glass_blocks": {
       "alchemia:vitreus": 1
+    },
+    "#c:ingots/brass": {
+      "alchemia:instrumentum": 1,
+      "alchemia:metallum": 3
+    },
+    "#c:ingots/bronze": {
+      "alchemia:instrumentum": 1,
+      "alchemia:metallum": 3
     },
     "#c:ingots/copper": {
       "alchemia:metallum": 3,
@@ -56,9 +86,22 @@
       "alchemia:lucrum": 1,
       "alchemia:metallum": 3
     },
+    "#c:ingots/steel": {
+      "alchemia:metallum": 3,
+      "alchemia:ordo": 1
+    },
     "#c:ingots/tin": {
       "alchemia:metallum": 3,
       "alchemia:vitreus": 1
+    },
+    "#c:ingots/uranium": {
+      "alchemia:metallum": 2,
+      "alchemia:potentia": 2,
+      "alchemia:venenum": 2
+    },
+    "#c:logs/rubber": {
+      "alchemia:arbor": 3,
+      "alchemia:instrumentum": 1
     },
     "#c:nuggets/lead": {
       "alchemia:metallum": 1
@@ -137,6 +180,11 @@
       "alchemia:perditio": 1,
       "alchemia:vitreus": 1
     },
+    "#c:ores/uranium": {
+      "alchemia:metallum": 2,
+      "alchemia:potentia": 2,
+      "alchemia:venenum": 2
+    },
     "#c:raw_materials/copper": {
       "alchemia:metallum": 2,
       "alchemia:permutatio": 1,
@@ -165,6 +213,15 @@
       "alchemia:metallum": 3,
       "alchemia:perditio": 1,
       "alchemia:vitreus": 1
+    },
+    "#c:raw_materials/uranium": {
+      "alchemia:metallum": 2,
+      "alchemia:potentia": 2,
+      "alchemia:venenum": 2
+    },
+    "#c:rubbers": {
+      "alchemia:instrumentum": 2,
+      "alchemia:motus": 2
     },
     "#c:sands": {
       "alchemia:perditio": 1,

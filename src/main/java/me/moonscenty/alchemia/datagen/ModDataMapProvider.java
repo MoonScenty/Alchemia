@@ -95,6 +95,22 @@ public class ModDataMapProvider extends DataMapProvider {
         foreign(me.moonscenty.alchemia.item.ForeignMetal.TIN, CRYSTAL);
         foreign(me.moonscenty.alchemia.item.ForeignMetal.SILVER, GREED);
         foreign(me.moonscenty.alchemia.item.ForeignMetal.LEAD, ORDER);
+        // original Config.initModCompatibility: other mods' stuff, by its dictionary name
+        for (String uranium : MOD_URANIUM) {
+            tag(commonTag(uranium), a(METAL, 2).add(POISON, 2).add(ENERGY, 2));
+        }
+        for (String alloy : MOD_ALLOY_INGOTS) {
+            tag(commonTag(alloy), a(METAL, 3).add(TOOL, 1));
+        }
+        for (String alloy : MOD_ALLOY_DUSTS) {
+            tag(commonTag(alloy), a(METAL, 2).add(ENTROPY, 1).add(TOOL, 1));
+        }
+        for (String gem : MOD_GEMS) {
+            tag(commonTag(gem), a(CRYSTAL, 2).add(GREED, 2));
+        }
+        tag(commonTag(MOD_RUBBER_LOGS), a(TREE, 3).add(TOOL, 1));
+        tag(commonTag(MOD_RUBBER), a(MOTION, 2).add(TOOL, 2));
+        tag(commonTag(MOD_STEEL), a(METAL, 3).add(ORDER, 1));
 
         item(Items.BEDROCK, a(VOID, 16).add(ENTROPY, 16).add(EARTH, 16).add(DARKNESS, 16));
         item(Items.DIRT, a(EARTH, 2));
@@ -451,6 +467,30 @@ public class ModDataMapProvider extends DataMapProvider {
 
     private static AspectList a(Holder<Aspect> aspect, int amount) {
         return AspectList.of(aspect, amount);
+    }
+
+    // oreUranium, itemDropUranium, ingotUranium; ingotBrass, ingotBronze; dustBrass, dustBronze;
+    // gemRuby, gemGreenSapphire, gemSapphire; woodRubber, itemRubber; ingotSteel
+    public static final String[] MOD_URANIUM = {"ores/uranium", "raw_materials/uranium", "ingots/uranium"};
+    public static final String[] MOD_ALLOY_INGOTS = {"ingots/brass", "ingots/bronze"};
+    public static final String[] MOD_ALLOY_DUSTS = {"dusts/brass", "dusts/bronze"};
+    public static final String[] MOD_GEMS = {"gems/ruby", "gems/green_sapphire", "gems/sapphire"};
+    public static final String MOD_RUBBER_LOGS = "logs/rubber";
+    public static final String MOD_RUBBER = "rubbers";
+    public static final String MOD_STEEL = "ingots/steel";
+
+    public static TagKey<Item> commonTag(String path) {
+        return TagKey.create(net.minecraft.core.registries.Registries.ITEM,
+                net.minecraft.resources.ResourceLocation.fromNamespaceAndPath("c", path));
+    }
+
+    public static java.util.List<String> modTags() {
+        java.util.List<String> all = new java.util.ArrayList<>();
+        for (String[] group : new String[][] {MOD_URANIUM, MOD_ALLOY_INGOTS, MOD_ALLOY_DUSTS, MOD_GEMS}) {
+            all.addAll(java.util.List.of(group));
+        }
+        all.addAll(java.util.List.of(MOD_RUBBER_LOGS, MOD_RUBBER, MOD_STEEL));
+        return all;
     }
 
     private void foreign(me.moonscenty.alchemia.item.ForeignMetal metal, net.minecraft.core.Holder<me.moonscenty.alchemia.aspect.Aspect> own) {
