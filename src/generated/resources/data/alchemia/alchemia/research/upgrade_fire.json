@@ -16,10 +16,16 @@
   "parents": [
     "alchemia:golem_bell"
   ],
-  "requirements": {
-    "alchemia:ignis": 6,
-    "alchemia:potentia": 3
-  },
+  "requirements": [
+    {
+      "amount": 6,
+      "aspect": "alchemia:ignis"
+    },
+    {
+      "amount": 3,
+      "aspect": "alchemia:potentia"
+    }
+  ],
   "row": -1,
   "secondary": true
 }

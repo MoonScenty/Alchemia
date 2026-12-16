@@ -19,10 +19,19 @@
   "parents": [
     "alchemia:node_preserve"
   ],
-  "requirements": {
-    "alchemia:auram": 4,
-    "alchemia:ordo": 4,
-    "alchemia:potentia": 4
-  },
+  "requirements": [
+    {
+      "amount": 4,
+      "aspect": "alchemia:auram"
+    },
+    {
+      "amount": 4,
+      "aspect": "alchemia:ordo"
+    },
+    {
+      "amount": 4,
+      "aspect": "alchemia:potentia"
+    }
+  ],
   "row": -4
 }

@@ -185,6 +185,26 @@
 - [ ] 새 마을의 Wizard Tower에서 Wizard가 탑 밖 문 옆에 서 있다.
 - [ ] 설정의 `regenKey`를 바꾸고 `regenCinnabarOre`를 켠 뒤 예전 세계를 열면 이미 만든 청크에 Cinnabar Ore가 더 생긴다. 로그에 다시 만든 청크 수가 찍힌다. 토템은 새로 생기지 않는다.
 
+### 확인 못 한 항목 대조 (2026-12-16)
+
+- [ ] Portable Hole로 두께 3인 벽을 뚫으면 끝 층까지 3×3으로 뚫린다. 물을 겨눠도 쓸 수 있다.
+- [ ] Warding도 물을 겨눌 수 있다. Equal Trade는 물을 지나쳐 그 뒤 블록을 바꾼다.
+- [ ] Pech 포커스 구슬이 몹 가까이 지나기만 해도 터진다.
+- [ ] Shock 포커스가 남긴 전기 땅은 아주 오래 캐면 부서진다.
+- [ ] Excavation으로 진흙과 눈을 팔 때는 돌보다 느리다.
+- [ ] 던전 상자를 여러 개 열면 Thaumcraft 물건이 상자마다 두세 개쯤 들어 있다. 요새 서재에는 Knowledge Fragment가, 마을 대장간에는 Thaumium Ingot이 자주 나온다.
+- [ ] 상자에서 나온 Vis Stone에 비스가 조금 들어 있다(원초마다 0~4).
+- [ ] Runic Matrix 둘레에 블록이 하나라도 있으면 완드로 쳐도 Infusion Altar가 되지 않는다.
+- [ ] Goggles of Revealing의 상이 Aer·Bestia·Lucrum·Metallum·Pannus·Sensus다. 상이 일곱 개 이상인 아이템은 여섯 개만 보인다.
+- [ ] Research Table
+  - 같은 연구로 노트를 여러 번 만들면 시작 상의 자리가 매번 같다.
+  - 다 푼 노트는 깔때기로 탁자에 넣을 수 없다.
+  - 이미 배운 연구의 노트나 Crimson Rites를 쓰면 아무 일도 없다(메시지 없음).
+  - 노트를 만들 때 갑옷 칸이나 왼손에 든 Scribing Tools와 종이는 쓰지 않는다.
+  - 오버월드 y 129 이상에서 탁자가 공기 보너스를 받는다(y 169, 193 이상이면 더 자주).
+- [ ] Thaumonomicon의 Sceptre 페이지가 철+나무, 금+Greatwood, Thaumium+Silverwood를 1초마다 번갈아 보이고, 비용도 따라 바뀐다.
+- [ ] Runic Augmentation 페이지가 Thaumaturge's Robes 강화 0~4단계를 번갈아 보인다. 둘레의 Salis Mundus 수, 에센시아, 불안정도가 함께 바뀐다.
+
 ### 8장 마무리 (2026-12-16)
 
 - [ ] Magic Mirror가 내보내는 아이템이 거울 한가운데 높이에서 나온다.

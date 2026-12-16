@@ -173,8 +173,13 @@ public final class Excavation {
         return block.is(net.minecraft.world.level.block.Blocks.OBSIDIAN) ? bite * EATS_OBSIDIAN : bite;
     }
 
-    // the original's rock, ground, grass and sand materials; metal and ice were their own
+    // the original's rock, ground, grass and sand materials; metal, ice, clay and snow were their own
     private static boolean soft(BlockState block) {
+        if (block.is(net.minecraft.world.level.block.Blocks.CLAY) || block.is(net.minecraft.world.level.block.Blocks.SNOW)
+                || block.is(net.minecraft.world.level.block.Blocks.SNOW_BLOCK)
+                || block.is(net.minecraft.world.level.block.Blocks.POWDER_SNOW)) {
+            return false;
+        }
         if (block.is(BlockTags.MINEABLE_WITH_SHOVEL)) {
             return true;
         }

@@ -60,7 +60,7 @@ public class NoteTests {
         RandomSource random = RandomSource.create(1234L);
         for (int seed = 0; seed < SEEDS; seed++) {
             for (int count = 2; count <= 6; count++) {
-                List<HexGrid.Hex> ends = HexGrid.spaceAroundRing(3, count, random);
+                List<HexGrid.Hex> ends = HexGrid.spaceAroundRing(3, count);
                 helper.assertTrue(ends.size() == count, "asked for " + count + " ends, got " + ends.size());
                 helper.assertTrue(Set.copyOf(ends).size() == count,
                         "two ends landed on the same cell: " + ends);
@@ -186,8 +186,8 @@ public class NoteTests {
         helper.assertTrue(settled.complete(), "a settled note is worked out");
         helper.assertTrue(settled.cellAt(HexGrid.CENTRE).orElseThrow().aspect().isPresent(),
                 "the aspect the chain runs through should stay");
-        helper.assertTrue(settled.cellAt(stray).orElseThrow().isEmpty(),
-                "an aspect no chain runs through should be rubbed off");
+        helper.assertTrue(settled.cellAt(stray).isEmpty(),
+                "a cell no chain runs through should be dropped from the note");
         helper.succeed();
     }
 

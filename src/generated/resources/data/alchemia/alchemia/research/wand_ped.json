@@ -19,11 +19,23 @@
     "alchemia:node_preserve",
     "alchemia:node_stabilizer"
   ],
-  "requirements": {
-    "alchemia:auram": 6,
-    "alchemia:permutatio": 3,
-    "alchemia:potentia": 3,
-    "alchemia:praecantatio": 3
-  },
+  "requirements": [
+    {
+      "amount": 6,
+      "aspect": "alchemia:auram"
+    },
+    {
+      "amount": 3,
+      "aspect": "alchemia:praecantatio"
+    },
+    {
+      "amount": 3,
+      "aspect": "alchemia:permutatio"
+    },
+    {
+      "amount": 3,
+      "aspect": "alchemia:potentia"
+    }
+  ],
   "row": -6
 }

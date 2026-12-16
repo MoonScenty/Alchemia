@@ -431,14 +431,14 @@ public class ModItems {
                 .add(ModAspects.ENTROPY, 10).add(ModAspects.WATER, 10))
                 .cooldown(250).casts(Thrown::pech));
         kinds.put("hole", () -> Focus.of(0x091429, AspectList.of(ModAspects.ENTROPY, 10)
-                .add(ModAspects.AIR, 10)).reaching(Casting.HAND, true).paidBySpell().casts(Hole::cast));
+                .add(ModAspects.AIR, 10)).reaching(Casting.HAND, true).wet().paidBySpell().casts(Hole::cast));
         kinds.put("primal", () -> Focus.of(0xA5A1C1, primalCost())
                 .cooldown(500).casts(Thrown::primal));
         kinds.put("trade", () -> Focus.of(0x857B93, AspectList.of(ModAspects.ENTROPY, 5)
                 .add(ModAspects.EARTH, 5).add(ModAspects.ORDER, 5)).reaching(Casting.HAND, true).paidBySpell()
                 .casts(Swapping::trade));
         kinds.put("warding", () -> Focus.of(0xFFE7CF, AspectList.of(ModAspects.EARTH, 25)
-                .add(ModAspects.ORDER, 25).add(ModAspects.WATER, 10)).reaching(Casting.HAND, true)
+                .add(ModAspects.ORDER, 25).add(ModAspects.WATER, 10)).reaching(Casting.HAND, true).wet()
                 .casts(me.moonscenty.alchemia.wand.spell.Wards::cast));
 
         Map<String, DeferredItem<FocusItem>> made = new java.util.LinkedHashMap<>();

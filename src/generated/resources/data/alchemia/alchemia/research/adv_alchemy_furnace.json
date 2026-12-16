@@ -52,12 +52,24 @@
     "alchemia:distil_essentia",
     "alchemia:vis_power"
   ],
-  "requirements": {
-    "alchemia:auram": 1,
-    "alchemia:ordo": 1,
-    "alchemia:perditio": 1,
-    "alchemia:praecantatio": 1
-  },
+  "requirements": [
+    {
+      "amount": 1,
+      "aspect": "alchemia:auram"
+    },
+    {
+      "amount": 1,
+      "aspect": "alchemia:praecantatio"
+    },
+    {
+      "amount": 1,
+      "aspect": "alchemia:ordo"
+    },
+    {
+      "amount": 1,
+      "aspect": "alchemia:perditio"
+    }
+  ],
   "row": 6,
   "secondary": true
 }

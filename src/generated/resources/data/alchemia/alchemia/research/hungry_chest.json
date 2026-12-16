@@ -12,10 +12,16 @@
       "recipe": "alchemia:hungry_chest"
     }
   ],
-  "requirements": {
-    "alchemia:fames": 3,
-    "alchemia:vacuos": 3
-  },
+  "requirements": [
+    {
+      "amount": 3,
+      "aspect": "alchemia:fames"
+    },
+    {
+      "amount": 3,
+      "aspect": "alchemia:vacuos"
+    }
+  ],
   "row": 0,
   "secondary": true
 }

@@ -32,12 +32,27 @@
   "parents": [
     "alchemia:ench_fabric"
   ],
-  "requirements": {
-    "alchemia:aer": 3,
-    "alchemia:cognitio": 3,
-    "alchemia:potentia": 3,
-    "alchemia:praecantatio": 3,
-    "alchemia:tutamen": 6
-  },
+  "requirements": [
+    {
+      "amount": 6,
+      "aspect": "alchemia:tutamen"
+    },
+    {
+      "amount": 3,
+      "aspect": "alchemia:aer"
+    },
+    {
+      "amount": 3,
+      "aspect": "alchemia:praecantatio"
+    },
+    {
+      "amount": 3,
+      "aspect": "alchemia:potentia"
+    },
+    {
+      "amount": 3,
+      "aspect": "alchemia:cognitio"
+    }
+  ],
   "row": 4
 }

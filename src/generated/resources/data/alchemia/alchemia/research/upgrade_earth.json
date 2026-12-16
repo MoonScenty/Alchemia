@@ -16,10 +16,16 @@
   "parents": [
     "alchemia:golem_bell"
   ],
-  "requirements": {
-    "alchemia:terra": 6,
-    "alchemia:victus": 3
-  },
+  "requirements": [
+    {
+      "amount": 6,
+      "aspect": "alchemia:terra"
+    },
+    {
+      "amount": 3,
+      "aspect": "alchemia:victus"
+    }
+  ],
   "row": -2,
   "secondary": true
 }

@@ -16,11 +16,23 @@
   "parents": [
     "alchemia:tubes"
   ],
-  "requirements": {
-    "alchemia:aqua": 5,
-    "alchemia:permutatio": 3,
-    "alchemia:praecantatio": 5,
-    "alchemia:vitreus": 5
-  },
+  "requirements": [
+    {
+      "amount": 5,
+      "aspect": "alchemia:aqua"
+    },
+    {
+      "amount": 5,
+      "aspect": "alchemia:vitreus"
+    },
+    {
+      "amount": 3,
+      "aspect": "alchemia:permutatio"
+    },
+    {
+      "amount": 5,
+      "aspect": "alchemia:praecantatio"
+    }
+  ],
   "row": -2
 }

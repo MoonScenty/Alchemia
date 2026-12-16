@@ -17,12 +17,24 @@
   "parents": [
     "alchemia:entropic_processing"
   ],
-  "requirements": {
-    "alchemia:aqua": 1,
-    "alchemia:mortuus": 3,
-    "alchemia:perditio": 1,
-    "alchemia:venenum": 3
-  },
+  "requirements": [
+    {
+      "amount": 3,
+      "aspect": "alchemia:mortuus"
+    },
+    {
+      "amount": 3,
+      "aspect": "alchemia:venenum"
+    },
+    {
+      "amount": 1,
+      "aspect": "alchemia:perditio"
+    },
+    {
+      "amount": 1,
+      "aspect": "alchemia:aqua"
+    }
+  ],
   "row": 3,
   "triggers": {
     "aspects": [

@@ -28,10 +28,16 @@
       "recipe": "alchemia:cloth_boots"
     }
   ],
-  "requirements": {
-    "alchemia:pannus": 3,
-    "alchemia:praecantatio": 3
-  },
+  "requirements": [
+    {
+      "amount": 3,
+      "aspect": "alchemia:pannus"
+    },
+    {
+      "amount": 3,
+      "aspect": "alchemia:praecantatio"
+    }
+  ],
   "row": 3,
   "secondary": true
 }

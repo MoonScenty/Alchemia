@@ -13,11 +13,20 @@
       "recipe": "alchemia:golem_fez"
     }
   ],
-  "requirements": {
-    "alchemia:lucrum": 1,
-    "alchemia:pannus": 2,
-    "alchemia:potentia": 1
-  },
+  "requirements": [
+    {
+      "amount": 2,
+      "aspect": "alchemia:pannus"
+    },
+    {
+      "amount": 1,
+      "aspect": "alchemia:potentia"
+    },
+    {
+      "amount": 1,
+      "aspect": "alchemia:lucrum"
+    }
+  ],
   "row": 10,
   "secondary": true,
   "triggers": {

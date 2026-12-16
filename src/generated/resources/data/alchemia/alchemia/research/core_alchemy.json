@@ -22,12 +22,24 @@
     "alchemia:core_liquid",
     "alchemia:infusion"
   ],
-  "requirements": {
-    "alchemia:aqua": 3,
-    "alchemia:iter": 3,
-    "alchemia:potentia": 3,
-    "alchemia:praecantatio": 3
-  },
+  "requirements": [
+    {
+      "amount": 3,
+      "aspect": "alchemia:aqua"
+    },
+    {
+      "amount": 3,
+      "aspect": "alchemia:iter"
+    },
+    {
+      "amount": 3,
+      "aspect": "alchemia:praecantatio"
+    },
+    {
+      "amount": 3,
+      "aspect": "alchemia:potentia"
+    }
+  ],
   "row": 3,
   "secondary": true
 }

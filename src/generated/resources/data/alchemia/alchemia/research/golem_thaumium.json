@@ -22,12 +22,27 @@
     "alchemia:golem_iron",
     "alchemia:thaumium"
   ],
-  "requirements": {
-    "alchemia:metallum": 3,
-    "alchemia:motus": 10,
-    "alchemia:permutatio": 3,
-    "alchemia:praecantatio": 3,
-    "alchemia:spiritus": 10
-  },
+  "requirements": [
+    {
+      "amount": 10,
+      "aspect": "alchemia:spiritus"
+    },
+    {
+      "amount": 10,
+      "aspect": "alchemia:motus"
+    },
+    {
+      "amount": 3,
+      "aspect": "alchemia:metallum"
+    },
+    {
+      "amount": 3,
+      "aspect": "alchemia:praecantatio"
+    },
+    {
+      "amount": 3,
+      "aspect": "alchemia:permutatio"
+    }
+  ],
   "row": 10
 }

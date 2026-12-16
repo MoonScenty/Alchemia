@@ -22,11 +22,23 @@
     "alchemia:centrifuge",
     "alchemia:infusion"
   ],
-  "requirements": {
-    "alchemia:aqua": 5,
-    "alchemia:permutatio": 3,
-    "alchemia:praecantatio": 5,
-    "alchemia:vacuos": 8
-  },
+  "requirements": [
+    {
+      "amount": 5,
+      "aspect": "alchemia:aqua"
+    },
+    {
+      "amount": 8,
+      "aspect": "alchemia:vacuos"
+    },
+    {
+      "amount": 3,
+      "aspect": "alchemia:permutatio"
+    },
+    {
+      "amount": 5,
+      "aspect": "alchemia:praecantatio"
+    }
+  ],
   "row": -3
 }

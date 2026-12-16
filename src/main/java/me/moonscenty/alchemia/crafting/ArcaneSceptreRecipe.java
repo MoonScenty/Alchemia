@@ -72,7 +72,38 @@ public class ArcaneSceptreRecipe extends UnitArcaneRecipe {
         return new Parts(rod, cap);
     }
 
-    // iron on wood, for the book and recipe viewers
+    // original SCEPTRE page: iron on wood, gold on greatwood, thaumium on silverwood, in turn
+    public static final int SHOWN = 3;
+
+    private static Parts shownParts(int index) {
+        return switch (index % SHOWN) {
+            case 1 -> new Parts(ModWandParts.GREATWOOD, ModWandParts.GOLD);
+            case 2 -> new Parts(ModWandParts.SILVERWOOD, ModWandParts.THAUMIUM);
+            default -> new Parts(ModWandParts.WOOD, ModWandParts.IRON);
+        };
+    }
+
+    public static ItemStack shownResult(int index) {
+        Parts parts = shownParts(index);
+        return WandItem.sceptre(parts.rod(), parts.cap());
+    }
+
+    public static AspectList shownCost(int index) {
+        Parts parts = shownParts(index);
+        return price(parts.cap().value(), parts.rod().value());
+    }
+
+    public static NonNullList<Ingredient> shownGrid(int index) {
+        String[] caps = {"iron", "gold", "thaumium"};
+        Ingredient cap = Ingredient.of(ModItems.WAND_CAPS.get(caps[index % SHOWN]).get());
+        Ingredient rod = index % SHOWN == 0 ? Ingredient.of(net.minecraft.world.item.Items.STICK)
+                : Ingredient.of(ModItems.WAND_RODS.get(index % SHOWN == 1 ? "greatwood" : "silverwood").get());
+        return NonNullList.of(Ingredient.EMPTY, Ingredient.EMPTY, cap,
+                Ingredient.of(ModItems.PRIMAL_CHARM.get()), Ingredient.EMPTY, rod, cap, cap, Ingredient.EMPTY,
+                Ingredient.EMPTY);
+    }
+
+    // iron on wood, for recipe viewers
     @Override
     public ItemStack getResultItem(HolderLookup.Provider registries) {
         return WandItem.sceptre(ModWandParts.WOOD, ModWandParts.IRON);

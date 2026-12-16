@@ -44,7 +44,7 @@ public record ResearchEntry(
 
     public static final Codec<ResearchEntry> CODEC = RecordCodecBuilder.create(instance -> instance.group(
             ResourceKey.codec(ModResearch.CATEGORY_KEY).fieldOf("category").forGetter(ResearchEntry::category),
-            AspectList.CODEC.optionalFieldOf("requirements", AspectList.EMPTY).forGetter(ResearchEntry::requirements),
+            AspectList.ORDERED_CODEC.optionalFieldOf("requirements", AspectList.EMPTY).forGetter(ResearchEntry::requirements),
             Codec.INT.fieldOf("column").forGetter(ResearchEntry::column),
             Codec.INT.fieldOf("row").forGetter(ResearchEntry::row),
             BuiltInRegistries.ITEM.holderByNameCodec().fieldOf("icon").forGetter(ResearchEntry::icon),

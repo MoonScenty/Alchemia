@@ -18,11 +18,20 @@
     "alchemia:arcane_lamp",
     "alchemia:infusion"
   ],
-  "requirements": {
-    "alchemia:bestia": 6,
-    "alchemia:lux": 3,
-    "alchemia:victus": 6
-  },
+  "requirements": [
+    {
+      "amount": 6,
+      "aspect": "alchemia:bestia"
+    },
+    {
+      "amount": 6,
+      "aspect": "alchemia:victus"
+    },
+    {
+      "amount": 3,
+      "aspect": "alchemia:lux"
+    }
+  ],
   "row": 3,
   "triggers": {
     "aspects": [

@@ -109,14 +109,15 @@ public class DeviceTests {
             helper.setBlock(at, Blocks.STONE);
         }
         helper.setBlock(pocket, Blocks.AIR);
-        helper.runAfterDelay(10, () -> {
+        // the shut pocket goes dark only once the light engine has caught up
+        helper.startSequence().thenIdle(10).thenWaitUntil(() -> {
             me.moonscenty.alchemia.block.entity.ArcaneLampBlockEntity.light(helper.getLevel(),
                     helper.absolutePos(pocket));
             helper.assertBlockPresent(ModBlocks.LAMP_LIGHT.get(), pocket);
+        }).thenExecute(() -> {
             helper.setBlock(lampAt, Blocks.AIR);
             helper.assertValueEqual(lights(helper, lampAt), 0, "and breaking the lamp takes them all back");
-            helper.succeed();
-        });
+        }).thenSucceed();
     }
 
     private static int lights(GameTestHelper helper, BlockPos lampAt) {

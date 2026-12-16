@@ -18,10 +18,19 @@
     "alchemia:thaumium",
     "alchemia:infusion"
   ],
-  "requirements": {
-    "alchemia:aer": 3,
-    "alchemia:potentia": 3,
-    "alchemia:telum": 3
-  },
+  "requirements": [
+    {
+      "amount": 3,
+      "aspect": "alchemia:telum"
+    },
+    {
+      "amount": 3,
+      "aspect": "alchemia:aer"
+    },
+    {
+      "amount": 3,
+      "aspect": "alchemia:potentia"
+    }
+  ],
   "row": 5
 }

@@ -99,7 +99,8 @@ public final class GogglesTags {
             int red = (colour >> 16) & 0xFF;
             int green = (colour >> 8) & 0xFF;
             int blue = colour & 0xFF;
-            int light = LightTexture.FULL_BRIGHT;
+            // original bright 220: a touch under full
+            int light = 220;
             quad.addVertex(matrix, -0.5F, -0.5F, 0.0F).setColor(red, green, blue, 191).setUv(1, 1).setLight(light);
             quad.addVertex(matrix, 0.5F, -0.5F, 0.0F).setColor(red, green, blue, 191).setUv(0, 1).setLight(light);
             quad.addVertex(matrix, 0.5F, 0.5F, 0.0F).setColor(red, green, blue, 191).setUv(0, 0).setLight(light);
@@ -110,10 +111,10 @@ public final class GogglesTags {
                 pose.translate(0.0F, -6.0F, -0.1F);
                 int wide = font.width(amount);
                 font.drawInBatch(amount, 14 - wide, 1, 0x111111, false, pose.last().pose(), buffers,
-                        Font.DisplayMode.SEE_THROUGH, 0, light);
+                        Font.DisplayMode.SEE_THROUGH, 0, LightTexture.FULL_BRIGHT);
                 pose.translate(0.0F, 0.0F, -0.1F);
                 font.drawInBatch(amount, 13 - wide, 0, 0xFFFFFF, false, pose.last().pose(), buffers,
-                        Font.DisplayMode.SEE_THROUGH, 0, light);
+                        Font.DisplayMode.SEE_THROUGH, 0, LightTexture.FULL_BRIGHT);
             }
             pose.popPose();
             current++;

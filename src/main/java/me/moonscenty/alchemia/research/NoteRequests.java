@@ -89,7 +89,7 @@ public final class NoteRequests {
 
     private static boolean carriesNoteFor(ServerPlayer player, ResourceLocation id) {
         Inventory inventory = player.getInventory();
-        for (int slot = 0; slot < inventory.getContainerSize(); slot++) {
+        for (int slot = 0; slot < Inventory.INVENTORY_SIZE; slot++) {
             ItemStack stack = inventory.getItem(slot);
             ResearchNote note = stack.is(ModItems.RESEARCH_NOTES.get()) ? ResearchNoteItem.noteOn(stack) : null;
             if (note != null && note.research().equals(id)) {
@@ -101,7 +101,7 @@ public final class NoteRequests {
 
     private static int findPaper(ServerPlayer player) {
         Inventory inventory = player.getInventory();
-        for (int slot = 0; slot < inventory.getContainerSize(); slot++) {
+        for (int slot = 0; slot < Inventory.INVENTORY_SIZE; slot++) {
             if (inventory.getItem(slot).is(Items.PAPER)) {
                 return slot;
             }
@@ -111,7 +111,7 @@ public final class NoteRequests {
 
     private static int findScribingTools(ServerPlayer player) {
         Inventory inventory = player.getInventory();
-        for (int slot = 0; slot < inventory.getContainerSize(); slot++) {
+        for (int slot = 0; slot < Inventory.INVENTORY_SIZE; slot++) {
             ItemStack stack = inventory.getItem(slot);
             if (stack.is(ModItems.SCRIBING_TOOLS.get()) && stack.getDamageValue() < stack.getMaxDamage()) {
                 return slot;

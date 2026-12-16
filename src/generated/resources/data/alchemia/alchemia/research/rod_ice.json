@@ -18,12 +18,24 @@
     "alchemia:rod_greatwood",
     "alchemia:infusion"
   ],
-  "requirements": {
-    "alchemia:aqua": 3,
-    "alchemia:gelum": 6,
-    "alchemia:instrumentum": 3,
-    "alchemia:praecantatio": 3
-  },
+  "requirements": [
+    {
+      "amount": 3,
+      "aspect": "alchemia:instrumentum"
+    },
+    {
+      "amount": 3,
+      "aspect": "alchemia:praecantatio"
+    },
+    {
+      "amount": 6,
+      "aspect": "alchemia:gelum"
+    },
+    {
+      "amount": 3,
+      "aspect": "alchemia:aqua"
+    }
+  ],
   "row": 4,
   "secondary": true
 }

@@ -16,11 +16,20 @@
   "parents": [
     "alchemia:pure_iron"
   ],
-  "requirements": {
-    "alchemia:metallum": 3,
-    "alchemia:ordo": 2,
-    "alchemia:permutatio": 1
-  },
+  "requirements": [
+    {
+      "amount": 3,
+      "aspect": "alchemia:metallum"
+    },
+    {
+      "amount": 2,
+      "aspect": "alchemia:ordo"
+    },
+    {
+      "amount": 1,
+      "aspect": "alchemia:permutatio"
+    }
+  ],
   "row": 5,
   "secondary": true
 }

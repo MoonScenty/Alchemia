@@ -20,12 +20,24 @@
   "parents": [
     "alchemia:rod_obsidian"
   ],
-  "requirements": {
-    "alchemia:ignis": 3,
-    "alchemia:instrumentum": 3,
-    "alchemia:praecantatio": 3,
-    "alchemia:terra": 6
-  },
+  "requirements": [
+    {
+      "amount": 3,
+      "aspect": "alchemia:instrumentum"
+    },
+    {
+      "amount": 3,
+      "aspect": "alchemia:praecantatio"
+    },
+    {
+      "amount": 6,
+      "aspect": "alchemia:terra"
+    },
+    {
+      "amount": 3,
+      "aspect": "alchemia:ignis"
+    }
+  ],
   "row": 2,
   "secondary": true
 }

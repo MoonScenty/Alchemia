@@ -19,11 +19,20 @@
   "parents": [
     "alchemia:arcane_stone"
   ],
-  "requirements": {
-    "alchemia:bestia": 3,
-    "alchemia:motus": 3,
-    "alchemia:vinculum": 3
-  },
+  "requirements": [
+    {
+      "amount": 3,
+      "aspect": "alchemia:motus"
+    },
+    {
+      "amount": 3,
+      "aspect": "alchemia:vinculum"
+    },
+    {
+      "amount": 3,
+      "aspect": "alchemia:bestia"
+    }
+  ],
   "row": -4,
   "secondary": true
 }

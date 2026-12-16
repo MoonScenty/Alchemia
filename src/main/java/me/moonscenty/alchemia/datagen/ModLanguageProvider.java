@@ -739,7 +739,6 @@ public abstract class ModLanguageProvider extends LanguageProvider {
         add("death.attack.alchemia.tentacle", pick("%1$s was wrung out by %2$s", "%1$s이(가) %2$s에게 졸려 죽었다"));
         add("death.attack.alchemia.dissolve.player", pick("%1$s melted away while fighting %2$s",
                 "%1$s이(가) %2$s와(과) 싸우다 녹아 없어졌다"));
-        add("note.alchemia.already_known", pick("You already know that.", "이미 알고 있다."));
         add("note.alchemia.no_ink", pick("Your scribing tools have run dry.", "필기구의 잉크가 말랐다."));
 
         add("research.alchemia.take_note", pick("Click to draw up notes", "클릭해 연구 노트 그리기"));

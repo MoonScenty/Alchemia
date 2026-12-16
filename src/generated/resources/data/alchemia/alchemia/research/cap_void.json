@@ -22,13 +22,28 @@
     "alchemia:cap_thaumium",
     "alchemia:void_metal"
   ],
-  "requirements": {
-    "alchemia:alienis": 5,
-    "alchemia:auram": 3,
-    "alchemia:instrumentum": 3,
-    "alchemia:praecantatio": 3,
-    "alchemia:vacuos": 5
-  },
+  "requirements": [
+    {
+      "amount": 5,
+      "aspect": "alchemia:vacuos"
+    },
+    {
+      "amount": 5,
+      "aspect": "alchemia:alienis"
+    },
+    {
+      "amount": 3,
+      "aspect": "alchemia:instrumentum"
+    },
+    {
+      "amount": 3,
+      "aspect": "alchemia:praecantatio"
+    },
+    {
+      "amount": 3,
+      "aspect": "alchemia:auram"
+    }
+  ],
   "row": -1,
   "warp": 1
 }

@@ -20,11 +20,20 @@
   "parents": [
     "alchemia:alchemical_duplication"
   ],
-  "requirements": {
-    "alchemia:fabrico": 1,
-    "alchemia:perditio": 3,
-    "alchemia:praecantatio": 1
-  },
+  "requirements": [
+    {
+      "amount": 1,
+      "aspect": "alchemia:praecantatio"
+    },
+    {
+      "amount": 3,
+      "aspect": "alchemia:perditio"
+    },
+    {
+      "amount": 1,
+      "aspect": "alchemia:fabrico"
+    }
+  ],
   "row": 1,
   "secondary": true,
   "texture": "alchemia:textures/gui/research_icon/entropic_processing.png"

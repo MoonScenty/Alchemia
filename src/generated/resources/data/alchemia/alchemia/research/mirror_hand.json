@@ -23,12 +23,24 @@
   "parents": [
     "alchemia:mirror"
   ],
-  "requirements": {
-    "alchemia:alienis": 3,
-    "alchemia:instrumentum": 6,
-    "alchemia:iter": 3,
-    "alchemia:vitreus": 3
-  },
+  "requirements": [
+    {
+      "amount": 6,
+      "aspect": "alchemia:instrumentum"
+    },
+    {
+      "amount": 3,
+      "aspect": "alchemia:alienis"
+    },
+    {
+      "amount": 3,
+      "aspect": "alchemia:vitreus"
+    },
+    {
+      "amount": 3,
+      "aspect": "alchemia:iter"
+    }
+  ],
   "row": 9,
   "secondary": true
 }

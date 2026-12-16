@@ -56,7 +56,8 @@ public final class Aspects {
         if (stack.getItem() instanceof ContainedAspects holder) {
             base = base.add(holder.contained(stack));
         }
-        return AspectBonuses.ofStack(stack, base).capAt(MAX_PER_ASPECT).cull();
+        // original getBonusTags: the six strongest are kept only here, at the end
+        return AspectBonuses.ofStack(stack, base).cull();
     }
 
     public static AspectList of(Item item) {
@@ -64,7 +65,7 @@ public final class Aspects {
         if (known != null) {
             return known;
         }
-        AspectList bonused = AspectBonuses.ofItem(item, lookup(item, new HashSet<>())).capAt(MAX_PER_ASPECT).cull();
+        AspectList bonused = AspectBonuses.ofItem(item, lookup(item, new HashSet<>())).cull();
         CACHE.put(item, bonused);
         return bonused;
     }
@@ -74,7 +75,7 @@ public final class Aspects {
         if (known != null) {
             return known;
         }
-        AspectList resolved = resolve(item, visiting).capAt(MAX_PER_ASPECT).cull();
+        AspectList resolved = resolve(item, visiting);
         RAW.put(item, resolved);
         return resolved;
     }
@@ -127,7 +128,8 @@ public final class Aspects {
         }
 
         AspectRule rule = item.builtInRegistryHolder().getData(ModDataMaps.ITEM_ASPECT_RULES);
-        AspectList base = rule == null || rule.derive() ? derive(item, visiting) : AspectList.EMPTY;
+        // original generateTags: capAspects(64) on what recipes give
+        AspectList base = rule == null || rule.derive() ? derive(item, visiting).capAt(MAX_PER_ASPECT) : AspectList.EMPTY;
         if (rule == null) {
             return base;
         }
@@ -159,7 +161,7 @@ public final class Aspects {
         for (RecipeHolder<?> holder : recipes) {
             if (holder.value() instanceof CrucibleRecipe boiled && boiled.catalyst().getItems().length > 0) {
                 return lookup(boiled.catalyst().getItems()[0].getItem(), visiting)
-                        .add(rooted(boiled.aspects(), boiled.result().getCount())).cull();
+                        .add(rooted(boiled.aspects(), boiled.result().getCount()));
             }
         }
         AspectList arcane = null;
@@ -170,12 +172,12 @@ public final class Aspects {
             }
         }
         if (arcane != null) {
-            return arcane.cull();
+            return arcane;
         }
         for (RecipeHolder<?> holder : recipes) {
             if (holder.value() instanceof InfusionRecipe infused) {
                 int makes = infused.result().getCount();
-                return fromIngredients(infused, makes, true, visiting).add(rooted(infused.essentia(), makes)).cull();
+                return fromIngredients(infused, makes, true, visiting).add(rooted(infused.essentia(), makes));
             }
         }
         AspectList cheapest = AspectList.EMPTY;
@@ -235,6 +237,10 @@ public final class Aspects {
     private static Map<Item, List<RecipeHolder<?>>> indexByResult(RecipeManager recipes, HolderLookup.Provider lookup) {
         Map<Item, List<RecipeHolder<?>>> index = new HashMap<>();
         for (RecipeHolder<?> holder : recipes.getRecipes()) {
+            // original ArcaneWandRecipe and ArcaneSceptreRecipe have no output, so nothing is traced through them
+            if (holder.value() instanceof me.moonscenty.alchemia.crafting.UnitArcaneRecipe) {
+                continue;
+            }
             ItemStack result;
             try {
                 result = holder.value().getResultItem(lookup);

@@ -243,4 +243,29 @@ public class WorldgenTests {
         helper.assertTrue(count(helper, Blocks.COBWEB) > 0, "webs hang among the wood");
         helper.succeed();
     }
+
+    // original: eight picks from one list where the game's 108 stand beside Alchemia's 49, about 2.5 a chest
+    @GameTest(template = TEMPLATE)
+    public static void aDungeonChestHoldsAsMuchThaumcraftAsTheOriginal(GameTestHelper helper) {
+        var level = helper.getLevel();
+        var table = level.getServer().reloadableRegistries()
+                .getLootTable(net.minecraft.world.level.storage.loot.BuiltInLootTables.SIMPLE_DUNGEON);
+        var params = new net.minecraft.world.level.storage.loot.LootParams.Builder(level)
+                .withParameter(net.minecraft.world.level.storage.loot.parameters.LootContextParams.ORIGIN,
+                        helper.absolutePos(TREE_BASE).getCenter())
+                .create(net.minecraft.world.level.storage.loot.parameters.LootContextParamSets.CHEST);
+        int ours = 0;
+        int chests = 400;
+        for (int i = 0; i < chests; i++) {
+            for (var stack : table.getRandomItems(params)) {
+                if (net.minecraft.core.registries.BuiltInRegistries.ITEM.getKey(stack.getItem()).getNamespace()
+                        .equals(Alchemia.MODID)) {
+                    ours++;
+                }
+            }
+        }
+        float each = ours / (float) chests;
+        helper.assertTrue(each > 2.0F && each < 3.0F, "about 2.5 a chest, got " + each);
+        helper.succeed();
+    }
 }

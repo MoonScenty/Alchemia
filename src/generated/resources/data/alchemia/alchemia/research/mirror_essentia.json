@@ -27,12 +27,24 @@
   "parents": [
     "alchemia:mirror"
   ],
-  "requirements": {
-    "alchemia:alienis": 3,
-    "alchemia:aqua": 3,
-    "alchemia:iter": 6,
-    "alchemia:praecantatio": 3
-  },
+  "requirements": [
+    {
+      "amount": 6,
+      "aspect": "alchemia:iter"
+    },
+    {
+      "amount": 3,
+      "aspect": "alchemia:alienis"
+    },
+    {
+      "amount": 3,
+      "aspect": "alchemia:aqua"
+    },
+    {
+      "amount": 3,
+      "aspect": "alchemia:praecantatio"
+    }
+  ],
   "row": 10,
   "secondary": true
 }

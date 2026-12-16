@@ -13,11 +13,20 @@
       "recipe": "alchemia:golem_top_hat"
     }
   ],
-  "requirements": {
-    "alchemia:lucrum": 1,
-    "alchemia:pannus": 2,
-    "alchemia:victus": 1
-  },
+  "requirements": [
+    {
+      "amount": 2,
+      "aspect": "alchemia:pannus"
+    },
+    {
+      "amount": 1,
+      "aspect": "alchemia:victus"
+    },
+    {
+      "amount": 1,
+      "aspect": "alchemia:lucrum"
+    }
+  ],
   "row": 10,
   "secondary": true,
   "triggers": {

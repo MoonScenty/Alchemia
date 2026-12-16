@@ -19,9 +19,15 @@
   "parents": [
     "alchemia:crucible"
   ],
-  "requirements": {
-    "alchemia:corpus": 3,
-    "alchemia:praecantatio": 1
-  },
+  "requirements": [
+    {
+      "amount": 3,
+      "aspect": "alchemia:corpus"
+    },
+    {
+      "amount": 1,
+      "aspect": "alchemia:praecantatio"
+    }
+  ],
   "row": 0
 }

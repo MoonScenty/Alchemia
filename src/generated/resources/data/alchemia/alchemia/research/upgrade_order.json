@@ -16,10 +16,16 @@
   "parents": [
     "alchemia:golem_bell"
   ],
-  "requirements": {
-    "alchemia:cognitio": 3,
-    "alchemia:ordo": 6
-  },
+  "requirements": [
+    {
+      "amount": 6,
+      "aspect": "alchemia:ordo"
+    },
+    {
+      "amount": 3,
+      "aspect": "alchemia:cognitio"
+    }
+  ],
   "row": 2,
   "secondary": true
 }

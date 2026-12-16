@@ -28,6 +28,19 @@ public final class AspectList {
             .unboundedMap(ModAspects.REGISTRY.holderByNameCodec(), ExtraCodecs.POSITIVE_INT)
             .xmap(AspectList::new, list -> list.amounts);
 
+    // a list, not an object: written JSON sorts object keys, and the original keeps the order given
+    public static final Codec<AspectList> ORDERED_CODEC = com.mojang.serialization.codecs.RecordCodecBuilder
+            .<Map.Entry<Holder<Aspect>, Integer>>create(instance -> instance.group(
+                    ModAspects.REGISTRY.holderByNameCodec().fieldOf("aspect").forGetter(Map.Entry::getKey),
+                    ExtraCodecs.POSITIVE_INT.fieldOf("amount").forGetter(Map.Entry::getValue))
+                    .apply(instance, Map::entry))
+            .listOf()
+            .xmap(entries -> {
+                Map<Holder<Aspect>, Integer> amounts = new LinkedHashMap<>();
+                entries.forEach(entry -> amounts.merge(entry.getKey(), entry.getValue(), Integer::sum));
+                return new AspectList(amounts);
+            }, list -> List.copyOf(list.amounts.entrySet()));
+
     public static final StreamCodec<RegistryFriendlyByteBuf, AspectList> STREAM_CODEC = ByteBufCodecs
             .<RegistryFriendlyByteBuf, Holder<Aspect>, Integer, Map<Holder<Aspect>, Integer>>map(LinkedHashMap::new,
                     ByteBufCodecs.holderRegistry(ModAspects.KEY), ByteBufCodecs.VAR_INT)
@@ -184,7 +197,7 @@ public final class AspectList {
         return out;
     }
 
-    // weighted by compounding depth, so a little of a rare compound outranks a lot of a primal
+    // original ThaumcraftApiHelper.cullTags: drop the weakest until six are left
     public AspectList cull() {
         AspectList result = this;
         while (result.size() > MAX_ASPECTS) {
@@ -198,9 +211,23 @@ public final class AspectList {
         return result;
     }
 
+    // original: primals x0.9; each compound part x1.1, and each compound part of that x1.05
     private double weight(Holder<Aspect> aspect) {
-        int complexity = aspect.value().complexity();
-        return get(aspect) * (complexity == 0 ? 0.9 : Math.pow(1.1, complexity));
+        float weight = get(aspect);
+        if (aspect.value().isPrimal()) {
+            return weight * 0.9F;
+        }
+        for (Holder<Aspect> part : aspect.value().components().orElseThrow()) {
+            if (!part.value().isPrimal()) {
+                weight *= 1.1F;
+                for (Holder<Aspect> inner : part.value().components().orElseThrow()) {
+                    if (!inner.value().isPrimal()) {
+                        weight *= 1.05F;
+                    }
+                }
+            }
+        }
+        return weight;
     }
 
     @Override

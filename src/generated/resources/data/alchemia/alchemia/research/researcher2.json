@@ -12,12 +12,24 @@
   "parents": [
     "alchemia:researcher1"
   ],
-  "requirements": {
-    "alchemia:cognitio": 6,
-    "alchemia:ordo": 3,
-    "alchemia:praecantatio": 3,
-    "alchemia:sensus": 3
-  },
+  "requirements": [
+    {
+      "amount": 6,
+      "aspect": "alchemia:cognitio"
+    },
+    {
+      "amount": 3,
+      "aspect": "alchemia:ordo"
+    },
+    {
+      "amount": 3,
+      "aspect": "alchemia:sensus"
+    },
+    {
+      "amount": 3,
+      "aspect": "alchemia:praecantatio"
+    }
+  ],
   "round": true,
   "row": 3,
   "special": true,

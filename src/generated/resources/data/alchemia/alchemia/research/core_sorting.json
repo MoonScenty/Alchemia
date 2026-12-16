@@ -19,12 +19,24 @@
     "alchemia:core_fill",
     "alchemia:infusion"
   ],
-  "requirements": {
-    "alchemia:fames": 3,
-    "alchemia:lucrum": 3,
-    "alchemia:permutatio": 3,
-    "alchemia:vacuos": 3
-  },
+  "requirements": [
+    {
+      "amount": 3,
+      "aspect": "alchemia:vacuos"
+    },
+    {
+      "amount": 3,
+      "aspect": "alchemia:permutatio"
+    },
+    {
+      "amount": 3,
+      "aspect": "alchemia:lucrum"
+    },
+    {
+      "amount": 3,
+      "aspect": "alchemia:fames"
+    }
+  ],
   "row": 2,
   "secondary": true
 }

@@ -15,10 +15,19 @@
   "parents": [
     "alchemia:eldritch_minor"
   ],
-  "requirements": {
-    "alchemia:alienis": 3,
-    "alchemia:cognitio": 5,
-    "alchemia:sensus": 5
-  },
+  "requirements": [
+    {
+      "amount": 5,
+      "aspect": "alchemia:cognitio"
+    },
+    {
+      "amount": 3,
+      "aspect": "alchemia:alienis"
+    },
+    {
+      "amount": 5,
+      "aspect": "alchemia:sensus"
+    }
+  ],
   "row": 2
 }

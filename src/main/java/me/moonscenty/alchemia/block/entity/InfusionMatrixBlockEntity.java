@@ -149,12 +149,15 @@ public class InfusionMatrixBlockEntity extends SyncedBlockEntity implements me.m
         return standing(level, ModBlocks.ARCANE_PILLAR.get(), ModBlocks.ARCANE_PILLAR.get());
     }
 
-    // original: the cells between the corners are empty, bar the pedestal
+    // original: the cells between the corners are empty, bar the pedestal, and so is the ring round the matrix
     private boolean clear(Level level) {
         for (int x = -1; x <= 1; x++) {
             for (int z = -1; z <= 1; z++) {
-                for (int down = 1; down <= UNDER; down++) {
-                    boolean corner = x != 0 && z != 0;
+                for (int down = 0; down <= UNDER; down++) {
+                    if (down == 0 && x == 0 && z == 0) {
+                        continue;
+                    }
+                    boolean corner = down > 0 && x != 0 && z != 0;
                     boolean pedestal = x == 0 && z == 0 && down == UNDER;
                     if (!corner && !pedestal && !level.isEmptyBlock(worldPosition.offset(x, -down, z))) {
                         return false;

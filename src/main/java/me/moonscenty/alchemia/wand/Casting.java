@@ -91,17 +91,23 @@ public final class Casting {
     }
 
     public static HitResult aim(LivingEntity caster, Focus focus) {
-        return aim(caster, focus.reach(), SLACK, focus.blocksOnly() ? entity -> false : Casting::catchable);
+        return aim(caster, focus.reach(), SLACK, focus.blocksOnly() ? entity -> false : Casting::catchable,
+                focus.seesLiquids() ? ClipContext.Fluid.ANY : ClipContext.Fluid.NONE);
     }
 
     // slack: how far either side of the line of sight an entity is still caught
     public static HitResult aim(LivingEntity caster, double reach, double slack, Predicate<Entity> filter) {
+        return aim(caster, reach, slack, filter, ClipContext.Fluid.NONE);
+    }
+
+    public static HitResult aim(LivingEntity caster, double reach, double slack, Predicate<Entity> filter,
+            ClipContext.Fluid fluids) {
         Vec3 eye = caster.getEyePosition();
         Vec3 along = caster.getViewVector(1.0F).scale(reach);
         Vec3 far = eye.add(along);
 
         BlockHitResult blocks = caster.level().clip(new ClipContext(eye, far,
-                ClipContext.Block.COLLIDER, ClipContext.Fluid.NONE, caster));
+                ClipContext.Block.COLLIDER, fluids, caster));
         Vec3 stop = blocks.getType() == HitResult.Type.MISS ? far : blocks.getLocation();
 
         AABB swept = caster.getBoundingBox().expandTowards(along).inflate(slack);

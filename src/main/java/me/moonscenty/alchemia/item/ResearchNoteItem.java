@@ -48,8 +48,7 @@ public class ResearchNoteItem extends Item {
         if (!level.isClientSide && player instanceof ServerPlayer server) {
             PlayerKnowledge knowledge = PlayerKnowledge.of(server);
             if (knowledge.hasResearch(note.research())) {
-                server.displayClientMessage(Component.translatable("note.alchemia.already_known"), true);
-                return InteractionResultHolder.fail(held);
+                return InteractionResultHolder.pass(held);
             }
             ResearchEntry entry = server.registryAccess()
                     .registryOrThrow(me.moonscenty.alchemia.research.ModResearch.ENTRY_KEY).get(note.research());

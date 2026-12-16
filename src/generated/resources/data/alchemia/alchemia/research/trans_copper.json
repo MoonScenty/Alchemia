@@ -16,10 +16,16 @@
   "parents": [
     "alchemia:trans_iron"
   ],
-  "requirements": {
-    "alchemia:metallum": 3,
-    "alchemia:permutatio": 3
-  },
+  "requirements": [
+    {
+      "amount": 3,
+      "aspect": "alchemia:metallum"
+    },
+    {
+      "amount": 3,
+      "aspect": "alchemia:permutatio"
+    }
+  ],
   "row": 5,
   "secondary": true
 }

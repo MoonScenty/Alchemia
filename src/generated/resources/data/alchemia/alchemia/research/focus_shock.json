@@ -16,11 +16,20 @@
   "parents": [
     "alchemia:focus_fire"
   ],
-  "requirements": {
-    "alchemia:aer": 3,
-    "alchemia:potentia": 6,
-    "alchemia:praecantatio": 3
-  },
+  "requirements": [
+    {
+      "amount": 3,
+      "aspect": "alchemia:aer"
+    },
+    {
+      "amount": 6,
+      "aspect": "alchemia:potentia"
+    },
+    {
+      "amount": 3,
+      "aspect": "alchemia:praecantatio"
+    }
+  ],
   "row": -5,
   "secondary": true
 }

@@ -20,12 +20,24 @@
   "parents": [
     "alchemia:rod_quartz"
   ],
-  "requirements": {
-    "alchemia:instrumentum": 3,
-    "alchemia:ordo": 6,
-    "alchemia:praecantatio": 3,
-    "alchemia:vitreus": 3
-  },
+  "requirements": [
+    {
+      "amount": 3,
+      "aspect": "alchemia:instrumentum"
+    },
+    {
+      "amount": 3,
+      "aspect": "alchemia:praecantatio"
+    },
+    {
+      "amount": 6,
+      "aspect": "alchemia:ordo"
+    },
+    {
+      "amount": 3,
+      "aspect": "alchemia:vitreus"
+    }
+  ],
   "row": 6,
   "secondary": true
 }

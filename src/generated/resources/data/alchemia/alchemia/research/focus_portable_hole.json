@@ -18,11 +18,23 @@
     "alchemia:focus_trade",
     "alchemia:infusion"
   ],
-  "requirements": {
-    "alchemia:aer": 3,
-    "alchemia:alienis": 6,
-    "alchemia:iter": 3,
-    "alchemia:perditio": 3
-  },
+  "requirements": [
+    {
+      "amount": 3,
+      "aspect": "alchemia:iter"
+    },
+    {
+      "amount": 3,
+      "aspect": "alchemia:perditio"
+    },
+    {
+      "amount": 6,
+      "aspect": "alchemia:alienis"
+    },
+    {
+      "amount": 3,
+      "aspect": "alchemia:aer"
+    }
+  ],
   "row": -2
 }

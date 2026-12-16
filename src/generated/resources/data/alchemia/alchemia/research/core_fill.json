@@ -17,11 +17,20 @@
   "parents": [
     "alchemia:core_gather"
   ],
-  "requirements": {
-    "alchemia:fames": 3,
-    "alchemia:permutatio": 3,
-    "alchemia:vacuos": 3
-  },
+  "requirements": [
+    {
+      "amount": 3,
+      "aspect": "alchemia:fames"
+    },
+    {
+      "amount": 3,
+      "aspect": "alchemia:permutatio"
+    },
+    {
+      "amount": 3,
+      "aspect": "alchemia:vacuos"
+    }
+  ],
   "row": 3,
   "secondary": true
 }

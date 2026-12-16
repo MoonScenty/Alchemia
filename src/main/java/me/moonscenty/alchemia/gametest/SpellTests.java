@@ -179,6 +179,21 @@ public class SpellTests {
         helper.succeed();
     }
 
+    // original: the count is the depth plus one, so the far layer of the wall opens three by three too
+    @GameTest(template = TEMPLATE)
+    public static void aPortableHoleOpensTheLastLayerWhole(GameTestHelper helper) {
+        for (BlockPos at : BlockPos.betweenClosed(new BlockPos(10, 2, 9), new BlockPos(11, 4, 11))) {
+            helper.setBlock(at, Blocks.STONE);
+        }
+        BlockPos face = new BlockPos(10, 3, 10);
+        me.moonscenty.alchemia.block.entity.HoleBlockEntity.bore(helper.getLevel(), helper.absolutePos(face), 200, 3,
+                net.minecraft.core.Direction.EAST);
+        helper.succeedWhen(() -> {
+            helper.assertTrue(HoleBlock.isHole(helper.getBlockState(new BlockPos(11, 4, 10))), "the far ring opens");
+            helper.assertTrue(HoleBlock.isHole(helper.getBlockState(new BlockPos(11, 3, 9))), "all round");
+        });
+    }
+
     @GameTest(template = TEMPLATE)
     public static void someUpgradesHaveConditions(GameTestHelper helper) {
         helper.assertFalse(FocusUpgrades.offers(focus("shock"), 4).contains(FocusUpgrade.ENLARGE),

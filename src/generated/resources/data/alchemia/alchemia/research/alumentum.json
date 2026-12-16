@@ -15,9 +15,15 @@
   "parents": [
     "alchemia:crucible"
   ],
-  "requirements": {
-    "alchemia:ignis": 1,
-    "alchemia:potentia": 3
-  },
+  "requirements": [
+    {
+      "amount": 3,
+      "aspect": "alchemia:potentia"
+    },
+    {
+      "amount": 1,
+      "aspect": "alchemia:ignis"
+    }
+  ],
   "row": 1
 }

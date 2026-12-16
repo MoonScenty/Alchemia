@@ -14,11 +14,23 @@
       "recipe": "alchemia:bath_salts"
     }
   ],
-  "requirements": {
-    "alchemia:auram": 3,
-    "alchemia:cognitio": 3,
-    "alchemia:ordo": 3,
-    "alchemia:sano": 3
-  },
+  "requirements": [
+    {
+      "amount": 3,
+      "aspect": "alchemia:cognitio"
+    },
+    {
+      "amount": 3,
+      "aspect": "alchemia:auram"
+    },
+    {
+      "amount": 3,
+      "aspect": "alchemia:ordo"
+    },
+    {
+      "amount": 3,
+      "aspect": "alchemia:sano"
+    }
+  ],
   "row": -4
 }

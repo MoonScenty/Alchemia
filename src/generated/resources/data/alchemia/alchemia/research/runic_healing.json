@@ -17,12 +17,24 @@
   "parents": [
     "alchemia:runic_armor"
   ],
-  "requirements": {
-    "alchemia:aqua": 4,
-    "alchemia:praecantatio": 3,
-    "alchemia:sano": 4,
-    "alchemia:tutamen": 3
-  },
+  "requirements": [
+    {
+      "amount": 3,
+      "aspect": "alchemia:praecantatio"
+    },
+    {
+      "amount": 3,
+      "aspect": "alchemia:tutamen"
+    },
+    {
+      "amount": 4,
+      "aspect": "alchemia:sano"
+    },
+    {
+      "amount": 4,
+      "aspect": "alchemia:aqua"
+    }
+  ],
   "row": 3,
   "secondary": true
 }

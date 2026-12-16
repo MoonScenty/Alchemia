@@ -836,7 +836,6 @@
   "node_type.alchemia.tainted": "오염됨",
   "node_type.alchemia.unstable": "불안정함",
   "note.alchemia.already_carried": "이미 그 연구 노트를 지니고 있다.",
-  "note.alchemia.already_known": "이미 알고 있다.",
   "note.alchemia.copy": "이 노트를 베낀다",
   "note.alchemia.learned": "%s을(를) 알아냈다.",
   "note.alchemia.no_ink": "필기구의 잉크가 말랐다.",

@@ -17,11 +17,20 @@
   "parents": [
     "alchemia:runic_armor"
   ],
-  "requirements": {
-    "alchemia:potentia": 6,
-    "alchemia:praecantatio": 3,
-    "alchemia:tutamen": 3
-  },
+  "requirements": [
+    {
+      "amount": 3,
+      "aspect": "alchemia:praecantatio"
+    },
+    {
+      "amount": 3,
+      "aspect": "alchemia:tutamen"
+    },
+    {
+      "amount": 6,
+      "aspect": "alchemia:potentia"
+    }
+  ],
   "row": 3,
   "secondary": true
 }

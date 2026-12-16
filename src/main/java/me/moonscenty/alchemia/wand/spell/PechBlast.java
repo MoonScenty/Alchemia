@@ -12,7 +12,6 @@ import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.projectile.ThrowableProjectile;
 import net.minecraft.world.level.Level;
-import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.EntityHitResult;
 import net.minecraft.world.phys.HitResult;
 
@@ -88,7 +87,8 @@ public class PechBlast extends ThrowableProjectile {
 
         Entity thrower = getOwner();
         List<LivingEntity> caught = served.getEntitiesOfClass(LivingEntity.class,
-                new AABB(position(), position()).inflate(REACHES),
+                // original: the blast's own box grown by two
+                getBoundingBox().inflate(REACHES),
                 alive -> alive != thrower && !(alive instanceof Pech));
         int lasts = LASTS + longer * LONGER;
         for (LivingEntity hit : caught) {

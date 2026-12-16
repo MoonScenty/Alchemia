@@ -36,11 +36,20 @@
   "parents": [
     "alchemia:distil_essentia"
   ],
-  "requirements": {
-    "alchemia:aqua": 3,
-    "alchemia:permutatio": 3,
-    "alchemia:praecantatio": 3
-  },
+  "requirements": [
+    {
+      "amount": 3,
+      "aspect": "alchemia:aqua"
+    },
+    {
+      "amount": 3,
+      "aspect": "alchemia:praecantatio"
+    },
+    {
+      "amount": 3,
+      "aspect": "alchemia:permutatio"
+    }
+  ],
   "row": 0,
   "secondary": true
 }

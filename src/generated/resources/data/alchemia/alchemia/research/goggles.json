@@ -16,10 +16,19 @@
   "parents": [
     "alchemia:thaumometer"
   ],
-  "requirements": {
-    "alchemia:auram": 3,
-    "alchemia:praecantatio": 3,
-    "alchemia:sensus": 3
-  },
+  "requirements": [
+    {
+      "amount": 3,
+      "aspect": "alchemia:sensus"
+    },
+    {
+      "amount": 3,
+      "aspect": "alchemia:auram"
+    },
+    {
+      "amount": 3,
+      "aspect": "alchemia:praecantatio"
+    }
+  ],
   "row": 1
 }

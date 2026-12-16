@@ -20,11 +20,20 @@
   "parents": [
     "alchemia:rod_silverwood"
   ],
-  "requirements": {
-    "alchemia:arbor": 6,
-    "alchemia:instrumentum": 6,
-    "alchemia:praecantatio": 9
-  },
+  "requirements": [
+    {
+      "amount": 6,
+      "aspect": "alchemia:instrumentum"
+    },
+    {
+      "amount": 6,
+      "aspect": "alchemia:arbor"
+    },
+    {
+      "amount": 9,
+      "aspect": "alchemia:praecantatio"
+    }
+  ],
   "row": 5,
   "secondary": true
 }

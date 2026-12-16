@@ -12,12 +12,24 @@
   "parents": [
     "alchemia:node_tapper1"
   ],
-  "requirements": {
-    "alchemia:auram": 6,
-    "alchemia:motus": 3,
-    "alchemia:permutatio": 3,
-    "alchemia:praecantatio": 3
-  },
+  "requirements": [
+    {
+      "amount": 6,
+      "aspect": "alchemia:auram"
+    },
+    {
+      "amount": 3,
+      "aspect": "alchemia:praecantatio"
+    },
+    {
+      "amount": 3,
+      "aspect": "alchemia:motus"
+    },
+    {
+      "amount": 3,
+      "aspect": "alchemia:permutatio"
+    }
+  ],
   "round": true,
   "row": 3,
   "special": true,

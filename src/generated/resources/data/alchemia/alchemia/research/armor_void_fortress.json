@@ -27,13 +27,28 @@
     "alchemia:ench_fabric",
     "alchemia:eldritch_major"
   ],
-  "requirements": {
-    "alchemia:alienis": 3,
-    "alchemia:pannus": 3,
-    "alchemia:tenebrae": 3,
-    "alchemia:tutamen": 5,
-    "alchemia:vacuos": 5
-  },
+  "requirements": [
+    {
+      "amount": 5,
+      "aspect": "alchemia:tutamen"
+    },
+    {
+      "amount": 3,
+      "aspect": "alchemia:alienis"
+    },
+    {
+      "amount": 3,
+      "aspect": "alchemia:pannus"
+    },
+    {
+      "amount": 3,
+      "aspect": "alchemia:tenebrae"
+    },
+    {
+      "amount": 5,
+      "aspect": "alchemia:vacuos"
+    }
+  ],
   "row": -3,
   "secondary": true
 }

@@ -52,10 +52,16 @@
   "parents": [
     "alchemia:crucible"
   ],
-  "requirements": {
-    "alchemia:metallum": 3,
-    "alchemia:praecantatio": 3
-  },
+  "requirements": [
+    {
+      "amount": 3,
+      "aspect": "alchemia:metallum"
+    },
+    {
+      "amount": 3,
+      "aspect": "alchemia:praecantatio"
+    }
+  ],
   "row": 3,
   "triggers": {
     "aspects": [

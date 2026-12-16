@@ -24,12 +24,24 @@
   "parents": [
     "alchemia:hungry_chest"
   ],
-  "requirements": {
-    "alchemia:messis": 3,
-    "alchemia:motus": 3,
-    "alchemia:permutatio": 3,
-    "alchemia:spiritus": 3
-  },
+  "requirements": [
+    {
+      "amount": 3,
+      "aspect": "alchemia:spiritus"
+    },
+    {
+      "amount": 3,
+      "aspect": "alchemia:motus"
+    },
+    {
+      "amount": 3,
+      "aspect": "alchemia:messis"
+    },
+    {
+      "amount": 3,
+      "aspect": "alchemia:permutatio"
+    }
+  ],
   "row": 2,
   "siblings": [
     "alchemia:core_gather",

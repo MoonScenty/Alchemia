@@ -20,11 +20,20 @@
   "parents": [
     "alchemia:armor_fortress"
   ],
-  "requirements": {
-    "alchemia:auram": 3,
-    "alchemia:sensus": 5,
-    "alchemia:tutamen": 3
-  },
+  "requirements": [
+    {
+      "amount": 5,
+      "aspect": "alchemia:sensus"
+    },
+    {
+      "amount": 3,
+      "aspect": "alchemia:auram"
+    },
+    {
+      "amount": 3,
+      "aspect": "alchemia:tutamen"
+    }
+  ],
   "row": 7,
   "secondary": true
 }

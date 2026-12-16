@@ -17,12 +17,24 @@
   "parents": [
     "alchemia:node_stabilizer"
   ],
-  "requirements": {
-    "alchemia:auram": 9,
-    "alchemia:ordo": 6,
-    "alchemia:potentia": 6,
-    "alchemia:praecantatio": 6
-  },
+  "requirements": [
+    {
+      "amount": 9,
+      "aspect": "alchemia:auram"
+    },
+    {
+      "amount": 6,
+      "aspect": "alchemia:praecantatio"
+    },
+    {
+      "amount": 6,
+      "aspect": "alchemia:ordo"
+    },
+    {
+      "amount": 6,
+      "aspect": "alchemia:potentia"
+    }
+  ],
   "row": -3,
   "secondary": true
 }

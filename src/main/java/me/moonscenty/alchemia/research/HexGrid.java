@@ -11,7 +11,6 @@ import com.mojang.serialization.codecs.RecordCodecBuilder;
 import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.network.codec.StreamCodec;
-import net.minecraft.util.RandomSource;
 
 // Axial coordinates; the third (-q - r) is implied.
 public final class HexGrid {
@@ -81,17 +80,17 @@ public final class HexGrid {
     }
 
     // evenly rather than randomly spaced, so no two endpoints start next to each other
-    public static List<Hex> spaceAroundRing(int radius, int count, RandomSource random) {
+    // original distributeRingRandomly: rolls a start it never uses, so the first always sits at index 0
+    public static List<Hex> spaceAroundRing(int radius, int count) {
         List<Hex> ring = ring(radius);
         if (count <= 0 || ring.isEmpty()) {
             return List.of();
         }
 
         float spacing = (float) ring.size() / count;
-        int start = random.nextInt(ring.size());
         List<Hex> picked = new ArrayList<>(count);
         for (int index = 0; index < count; index++) {
-            picked.add(ring.get((start + Math.round(index * spacing)) % ring.size()));
+            picked.add(ring.get(Math.round(index * spacing) % ring.size()));
         }
         return picked;
     }

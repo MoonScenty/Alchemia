@@ -18,12 +18,24 @@
     "alchemia:core_harvest",
     "alchemia:elemental_axe"
   ],
-  "requirements": {
-    "alchemia:arbor": 6,
-    "alchemia:instrumentum": 3,
-    "alchemia:meto": 3,
-    "alchemia:potentia": 3
-  },
+  "requirements": [
+    {
+      "amount": 6,
+      "aspect": "alchemia:arbor"
+    },
+    {
+      "amount": 3,
+      "aspect": "alchemia:meto"
+    },
+    {
+      "amount": 3,
+      "aspect": "alchemia:instrumentum"
+    },
+    {
+      "amount": 3,
+      "aspect": "alchemia:potentia"
+    }
+  ],
   "row": 7,
   "secondary": true
 }

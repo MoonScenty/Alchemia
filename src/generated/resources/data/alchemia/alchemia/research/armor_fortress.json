@@ -30,11 +30,20 @@
     "alchemia:thaumium",
     "alchemia:infusion_enchantment"
   ],
-  "requirements": {
-    "alchemia:fabrico": 5,
-    "alchemia:metallum": 3,
-    "alchemia:tutamen": 5
-  },
+  "requirements": [
+    {
+      "amount": 3,
+      "aspect": "alchemia:metallum"
+    },
+    {
+      "amount": 5,
+      "aspect": "alchemia:tutamen"
+    },
+    {
+      "amount": 5,
+      "aspect": "alchemia:fabrico"
+    }
+  ],
   "row": 9,
   "triggers": {
     "aspects": [

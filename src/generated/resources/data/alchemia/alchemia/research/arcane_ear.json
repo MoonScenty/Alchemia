@@ -16,10 +16,19 @@
   "parents": [
     "alchemia:goggles"
   ],
-  "requirements": {
-    "alchemia:aer": 3,
-    "alchemia:potentia": 3,
-    "alchemia:sensus": 3
-  },
+  "requirements": [
+    {
+      "amount": 3,
+      "aspect": "alchemia:sensus"
+    },
+    {
+      "amount": 3,
+      "aspect": "alchemia:potentia"
+    },
+    {
+      "amount": 3,
+      "aspect": "alchemia:aer"
+    }
+  ],
   "row": 0
 }

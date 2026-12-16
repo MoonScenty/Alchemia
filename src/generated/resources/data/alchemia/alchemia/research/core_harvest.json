@@ -22,10 +22,19 @@
   "parents": [
     "alchemia:core_gather"
   ],
-  "requirements": {
-    "alchemia:iter": 3,
-    "alchemia:messis": 3,
-    "alchemia:meto": 6
-  },
+  "requirements": [
+    {
+      "amount": 6,
+      "aspect": "alchemia:meto"
+    },
+    {
+      "amount": 3,
+      "aspect": "alchemia:messis"
+    },
+    {
+      "amount": 3,
+      "aspect": "alchemia:iter"
+    }
+  ],
   "row": 5
 }

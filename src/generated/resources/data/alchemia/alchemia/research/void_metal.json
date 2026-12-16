@@ -57,11 +57,23 @@
     "alchemia:thaumium",
     "alchemia:eldritch_minor"
   ],
-  "requirements": {
-    "alchemia:alienis": 3,
-    "alchemia:metallum": 3,
-    "alchemia:tenebrae": 3,
-    "alchemia:vacuos": 5
-  },
+  "requirements": [
+    {
+      "amount": 3,
+      "aspect": "alchemia:metallum"
+    },
+    {
+      "amount": 3,
+      "aspect": "alchemia:alienis"
+    },
+    {
+      "amount": 3,
+      "aspect": "alchemia:tenebrae"
+    },
+    {
+      "amount": 5,
+      "aspect": "alchemia:vacuos"
+    }
+  ],
   "row": -2
 }

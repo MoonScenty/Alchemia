@@ -13,11 +13,20 @@
       "recipe": "alchemia:bone_bow"
     }
   ],
-  "requirements": {
-    "alchemia:aer": 3,
-    "alchemia:motus": 3,
-    "alchemia:telum": 3
-  },
+  "requirements": [
+    {
+      "amount": 3,
+      "aspect": "alchemia:telum"
+    },
+    {
+      "amount": 3,
+      "aspect": "alchemia:aer"
+    },
+    {
+      "amount": 3,
+      "aspect": "alchemia:motus"
+    }
+  ],
   "row": 1,
   "triggers": {
     "items": [

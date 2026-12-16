@@ -17,12 +17,24 @@
   "parents": [
     "alchemia:entropic_processing"
   ],
-  "requirements": {
-    "alchemia:aqua": 1,
-    "alchemia:perditio": 1,
-    "alchemia:praecantatio": 3,
-    "alchemia:vitium": 5
-  },
+  "requirements": [
+    {
+      "amount": 5,
+      "aspect": "alchemia:vitium"
+    },
+    {
+      "amount": 3,
+      "aspect": "alchemia:praecantatio"
+    },
+    {
+      "amount": 1,
+      "aspect": "alchemia:perditio"
+    },
+    {
+      "amount": 1,
+      "aspect": "alchemia:aqua"
+    }
+  ],
   "row": 1,
   "triggers": {
     "aspects": [

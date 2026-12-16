@@ -21,13 +21,28 @@
     "alchemia:crimson",
     "alchemia:eldritch_major"
   ],
-  "requirements": {
-    "alchemia:alienis": 6,
-    "alchemia:cognitio": 3,
-    "alchemia:iter": 6,
-    "alchemia:permutatio": 3,
-    "alchemia:tenebrae": 3
-  },
+  "requirements": [
+    {
+      "amount": 3,
+      "aspect": "alchemia:cognitio"
+    },
+    {
+      "amount": 3,
+      "aspect": "alchemia:tenebrae"
+    },
+    {
+      "amount": 3,
+      "aspect": "alchemia:permutatio"
+    },
+    {
+      "amount": 6,
+      "aspect": "alchemia:iter"
+    },
+    {
+      "amount": 6,
+      "aspect": "alchemia:alienis"
+    }
+  ],
   "round": true,
   "row": 2,
   "special": true,

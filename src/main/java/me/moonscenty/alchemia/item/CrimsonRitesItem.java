@@ -29,8 +29,7 @@ public class CrimsonRitesItem extends Item {
             Player server = player;
             PlayerKnowledge knowledge = PlayerKnowledge.of(server);
             if (knowledge.hasResearch(RESEARCH)) {
-                server.displayClientMessage(Component.translatable("note.alchemia.already_known"), true);
-                return InteractionResultHolder.fail(held);
+                return InteractionResultHolder.pass(held);
             }
             // completing the research grants the warp and the minor eldritch lore itself
             me.moonscenty.alchemia.research.ResearchCompletion.complete(server, RESEARCH);

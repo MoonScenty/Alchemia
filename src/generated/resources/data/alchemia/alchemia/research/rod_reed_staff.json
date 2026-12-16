@@ -20,12 +20,24 @@
   "parents": [
     "alchemia:rod_reed"
   ],
-  "requirements": {
-    "alchemia:aer": 6,
-    "alchemia:herba": 3,
-    "alchemia:instrumentum": 3,
-    "alchemia:praecantatio": 3
-  },
+  "requirements": [
+    {
+      "amount": 3,
+      "aspect": "alchemia:instrumentum"
+    },
+    {
+      "amount": 3,
+      "aspect": "alchemia:praecantatio"
+    },
+    {
+      "amount": 6,
+      "aspect": "alchemia:aer"
+    },
+    {
+      "amount": 3,
+      "aspect": "alchemia:herba"
+    }
+  ],
   "row": -2,
   "secondary": true
 }

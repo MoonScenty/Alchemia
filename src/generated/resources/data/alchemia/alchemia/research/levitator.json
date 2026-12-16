@@ -16,10 +16,19 @@
   "parents": [
     "alchemia:nitor"
   ],
-  "requirements": {
-    "alchemia:aer": 3,
-    "alchemia:motus": 3,
-    "alchemia:volatus": 3
-  },
+  "requirements": [
+    {
+      "amount": 3,
+      "aspect": "alchemia:motus"
+    },
+    {
+      "amount": 3,
+      "aspect": "alchemia:volatus"
+    },
+    {
+      "amount": 3,
+      "aspect": "alchemia:aer"
+    }
+  ],
   "row": -3
 }

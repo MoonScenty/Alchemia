@@ -18,12 +18,24 @@
     "alchemia:rod_greatwood",
     "alchemia:infusion"
   ],
-  "requirements": {
-    "alchemia:exanimis": 3,
-    "alchemia:instrumentum": 3,
-    "alchemia:perditio": 6,
-    "alchemia:praecantatio": 3
-  },
+  "requirements": [
+    {
+      "amount": 3,
+      "aspect": "alchemia:instrumentum"
+    },
+    {
+      "amount": 3,
+      "aspect": "alchemia:praecantatio"
+    },
+    {
+      "amount": 6,
+      "aspect": "alchemia:perditio"
+    },
+    {
+      "amount": 3,
+      "aspect": "alchemia:exanimis"
+    }
+  ],
   "row": 0,
   "secondary": true,
   "warp": 1

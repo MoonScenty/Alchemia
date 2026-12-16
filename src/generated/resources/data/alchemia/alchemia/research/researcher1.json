@@ -11,11 +11,20 @@
   "parents": [
     "alchemia:research"
   ],
-  "requirements": {
-    "alchemia:cognitio": 3,
-    "alchemia:ordo": 3,
-    "alchemia:sensus": 3
-  },
+  "requirements": [
+    {
+      "amount": 3,
+      "aspect": "alchemia:cognitio"
+    },
+    {
+      "amount": 3,
+      "aspect": "alchemia:sensus"
+    },
+    {
+      "amount": 3,
+      "aspect": "alchemia:ordo"
+    }
+  ],
   "round": true,
   "row": 1,
   "texture": "alchemia:textures/gui/research_icon/researcher1.png"

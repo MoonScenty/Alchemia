@@ -27,16 +27,40 @@
   "parents": [
     "alchemia:focus_primal"
   ],
-  "requirements": {
-    "alchemia:aer": 9,
-    "alchemia:aqua": 9,
-    "alchemia:ignis": 9,
-    "alchemia:instrumentum": 9,
-    "alchemia:ordo": 9,
-    "alchemia:perditio": 9,
-    "alchemia:praecantatio": 12,
-    "alchemia:terra": 9
-  },
+  "requirements": [
+    {
+      "amount": 9,
+      "aspect": "alchemia:aer"
+    },
+    {
+      "amount": 9,
+      "aspect": "alchemia:terra"
+    },
+    {
+      "amount": 9,
+      "aspect": "alchemia:ignis"
+    },
+    {
+      "amount": 9,
+      "aspect": "alchemia:aqua"
+    },
+    {
+      "amount": 9,
+      "aspect": "alchemia:ordo"
+    },
+    {
+      "amount": 9,
+      "aspect": "alchemia:perditio"
+    },
+    {
+      "amount": 9,
+      "aspect": "alchemia:instrumentum"
+    },
+    {
+      "amount": 12,
+      "aspect": "alchemia:praecantatio"
+    }
+  ],
   "row": 2,
   "triggers": {
     "entities": "alchemia:primal_orb",

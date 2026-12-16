@@ -258,10 +258,17 @@ public class ResearchPageScreen extends Screen {
             drawCrucible(graphics, crucible, result, x, y);
         } else if (recipe instanceof InfusionRecipe infusion && infusion.enchants().isPresent()) {
             drawEnchanting(graphics, infusion, x, y);
+        } else if (recipe instanceof InfusionRecipe infusion && infusion.augments()) {
+            drawAugmenting(graphics, infusion, x, y);
         } else if (recipe instanceof InfusionRecipe infusion) {
             drawInfusion(graphics, infusion, result, x, y);
+        } else if (recipe instanceof me.moonscenty.alchemia.crafting.ArcaneSceptreRecipe) {
+            int shown = (int) (Util.getMillis() / 1000L % me.moonscenty.alchemia.crafting.ArcaneSceptreRecipe.SHOWN);
+            drawArcane(graphics, me.moonscenty.alchemia.crafting.ArcaneSceptreRecipe.shownGrid(shown), 3,
+                    me.moonscenty.alchemia.crafting.ArcaneSceptreRecipe.shownCost(shown),
+                    me.moonscenty.alchemia.crafting.ArcaneSceptreRecipe.shownResult(shown), x, y);
         } else if (recipe instanceof ArcaneRecipe arcane) {
-            drawArcane(graphics, recipe, arcane, result, x, y);
+            drawArcane(graphics, recipe.getIngredients(), columns(recipe), arcane.cost(), result, x, y);
         } else if (recipe instanceof me.moonscenty.alchemia.crafting.LabelRecipe label) {
             drawLabelling(graphics, label, x, y);
         } else {
@@ -309,20 +316,20 @@ public class ResearchPageScreen extends Screen {
                 new ItemStack(me.moonscenty.alchemia.registry.ModItems.PHIAL.get()), one), x + 48, y + 76);
     }
 
-    private void drawArcane(GuiGraphics graphics, Recipe<?> recipe, ArcaneRecipe arcane, ItemStack result, int x,
-            int y) {
+    private void drawArcane(GuiGraphics graphics, List<Ingredient> grid, int columns, AspectList cost,
+            ItemStack result, int x, int y) {
         heading(graphics, "research.alchemia.arcane_crafting", x, y);
         plate(graphics, x + 4, y + 54, 224, 30, 104, 104);
         plate(graphics, x + 40, y + 14, 40, 6, 32, 32);
         drawStack(graphics, result, x + 48, y + 22);
-        drawGrid(graphics, recipe, x + 16, y + 66);
+        drawGrid(graphics, grid, columns, x + 16, y + 66);
         // original: a faint wand by the vis it asks for
         graphics.setColor(1.0F, 1.0F, 1.0F, 0.4F);
         plate(graphics, x, y + 164, 136, 152, 24, 24);
         graphics.setColor(1.0F, 1.0F, 1.0F, 1.0F);
-        List<Holder<Aspect>> asked = arcane.cost().sortedByAmount();
+        List<Holder<Aspect>> asked = cost.sortedByAmount();
         for (int index = 0; index < asked.size(); index++) {
-            drawAspect(graphics, asked.get(index), arcane.cost().get(asked.get(index)),
+            drawAspect(graphics, asked.get(index), cost.get(asked.get(index)),
                     x + 14 + 18 * index + (5 - asked.size()) * 8, y + 172);
         }
     }
@@ -365,6 +372,36 @@ public class ResearchPageScreen extends Screen {
         drawAspectRows(graphics, infusion.essentia(), 5, x + 8, y + 164);
         ItemStack[] centrals = infusion.central().getItems();
         int unstable = Math.min(5, infusion.instabilityFor(centrals.length > 0 ? centrals[0] : ItemStack.EMPTY) / 2);
+        Component instability = Component.translatable("research.alchemia.instability",
+                Component.translatable("research.alchemia.instability." + unstable));
+        graphics.drawString(font, instability, x + 56 - font.width(instability) / 2, y + 194, HEADING_COLOUR, false);
+    }
+
+    // original RUNICAUGMENTATION page: Thaumaturge's Robes hardened 0 to 4 in turn, cost and ring with them
+    private void drawAugmenting(GuiGraphics graphics, InfusionRecipe infusion, int x, int y) {
+        int level = (int) (Util.getMillis() / 1000L % 5);
+        ItemStack central = new ItemStack(me.moonscenty.alchemia.registry.ModItems.ROBES.get("cloth_chest").get());
+        if (level > 0) {
+            central.set(me.moonscenty.alchemia.registry.ModDataComponents.RUNIC_HARDENING.get(), level);
+        }
+        ItemStack result = central.copy();
+        result.set(me.moonscenty.alchemia.registry.ModDataComponents.RUNIC_HARDENING.get(), level + 1);
+        heading(graphics, "research.alchemia.in_matrix", x, y);
+        plate(graphics, x, y + 20, 0, 6, 112, 34);
+        plate(graphics, x, y + 58, 400, 154, 120, 88);
+        drawStack(graphics, result, x + 48, y + 28);
+        drawStack(graphics, central, x + 48, y + 94);
+        List<Ingredient> ring = infusion.components(central);
+        float step = 360 / ring.size();
+        float angle = -90F;
+        for (Ingredient part : ring) {
+            int at = (int) (Mth.cos(angle / 180F * Mth.PI) * 40F) - 8;
+            int down = (int) (Mth.sin(angle / 180F * Mth.PI) * 40F) - 8;
+            drawIngredient(graphics, part, x + 56 + at, y + 102 + down);
+            angle += step;
+        }
+        drawAspectRows(graphics, infusion.essentiaFor(central), 5, x + 8, y + 164);
+        int unstable = Math.min(5, infusion.instabilityFor(central) / 2);
         Component instability = Component.translatable("research.alchemia.instability",
                 Component.translatable("research.alchemia.instability." + unstable));
         graphics.drawString(font, instability, x + 56 - font.width(instability) / 2, y + 194, HEADING_COLOUR, false);
@@ -540,9 +577,15 @@ public class ResearchPageScreen extends Screen {
     }
 
     private void drawGrid(GuiGraphics graphics, Recipe<?> recipe, int x, int y) {
-        List<Ingredient> ingredients = recipe.getIngredients();
-        int columns = recipe instanceof ShapedRecipe shaped ? shaped.getWidth()
+        drawGrid(graphics, recipe.getIngredients(), columns(recipe), x, y);
+    }
+
+    private static int columns(Recipe<?> recipe) {
+        return recipe instanceof ShapedRecipe shaped ? shaped.getWidth()
                 : recipe instanceof ArcaneShapedRecipe arcane ? arcane.pattern().width() : 3;
+    }
+
+    private void drawGrid(GuiGraphics graphics, List<Ingredient> ingredients, int columns, int x, int y) {
         for (int index = 0; index < ingredients.size(); index++) {
             drawIngredient(graphics, ingredients.get(index), x + (index % columns) * 32, y + (index / columns) * 32);
         }

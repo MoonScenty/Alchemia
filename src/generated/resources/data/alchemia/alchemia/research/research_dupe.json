@@ -12,13 +12,28 @@
   "parents": [
     "alchemia:researcher2"
   ],
-  "requirements": {
-    "alchemia:cognitio": 6,
-    "alchemia:fabrico": 3,
-    "alchemia:lucrum": 3,
-    "alchemia:permutatio": 3,
-    "alchemia:sensus": 3
-  },
+  "requirements": [
+    {
+      "amount": 6,
+      "aspect": "alchemia:cognitio"
+    },
+    {
+      "amount": 3,
+      "aspect": "alchemia:permutatio"
+    },
+    {
+      "amount": 3,
+      "aspect": "alchemia:sensus"
+    },
+    {
+      "amount": 3,
+      "aspect": "alchemia:lucrum"
+    },
+    {
+      "amount": 3,
+      "aspect": "alchemia:fabrico"
+    }
+  ],
   "round": true,
   "row": 5,
   "texture": "alchemia:textures/gui/research_icon/research_dupe.png"

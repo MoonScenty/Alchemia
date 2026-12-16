@@ -26,14 +26,35 @@
   "parents": [
     "alchemia:prim_pearl"
   ],
-  "requirements": {
-    "alchemia:alienis": 6,
-    "alchemia:instrumentum": 6,
-    "alchemia:lucrum": 6,
-    "alchemia:perditio": 6,
-    "alchemia:perfodio": 6,
-    "alchemia:telum": 6,
-    "alchemia:vacuos": 6
-  },
+  "requirements": [
+    {
+      "amount": 6,
+      "aspect": "alchemia:perfodio"
+    },
+    {
+      "amount": 6,
+      "aspect": "alchemia:instrumentum"
+    },
+    {
+      "amount": 6,
+      "aspect": "alchemia:perditio"
+    },
+    {
+      "amount": 6,
+      "aspect": "alchemia:vacuos"
+    },
+    {
+      "amount": 6,
+      "aspect": "alchemia:telum"
+    },
+    {
+      "amount": 6,
+      "aspect": "alchemia:alienis"
+    },
+    {
+      "amount": 6,
+      "aspect": "alchemia:lucrum"
+    }
+  ],
   "row": 5
 }

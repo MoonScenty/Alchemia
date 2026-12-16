@@ -12,10 +12,16 @@
   "parents": [
     "alchemia:enter_outer"
   ],
-  "requirements": {
-    "alchemia:alienis": 4,
-    "alchemia:cognitio": 4
-  },
+  "requirements": [
+    {
+      "amount": 4,
+      "aspect": "alchemia:alienis"
+    },
+    {
+      "amount": 4,
+      "aspect": "alchemia:cognitio"
+    }
+  ],
   "row": 3,
   "secondary": true,
   "special": true,

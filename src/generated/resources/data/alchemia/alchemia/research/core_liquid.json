@@ -22,10 +22,19 @@
   "parents": [
     "alchemia:core_fill"
   ],
-  "requirements": {
-    "alchemia:aqua": 3,
-    "alchemia:iter": 3,
-    "alchemia:permutatio": 3
-  },
+  "requirements": [
+    {
+      "amount": 3,
+      "aspect": "alchemia:aqua"
+    },
+    {
+      "amount": 3,
+      "aspect": "alchemia:permutatio"
+    },
+    {
+      "amount": 3,
+      "aspect": "alchemia:iter"
+    }
+  ],
   "row": 4
 }

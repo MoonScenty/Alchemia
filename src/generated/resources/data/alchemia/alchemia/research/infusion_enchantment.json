@@ -117,13 +117,28 @@
   "parents": [
     "alchemia:jar_brain"
   ],
-  "requirements": {
-    "alchemia:cognitio": 3,
-    "alchemia:instrumentum": 3,
-    "alchemia:praecantatio": 6,
-    "alchemia:telum": 3,
-    "alchemia:tutamen": 3
-  },
+  "requirements": [
+    {
+      "amount": 6,
+      "aspect": "alchemia:praecantatio"
+    },
+    {
+      "amount": 3,
+      "aspect": "alchemia:cognitio"
+    },
+    {
+      "amount": 3,
+      "aspect": "alchemia:telum"
+    },
+    {
+      "amount": 3,
+      "aspect": "alchemia:tutamen"
+    },
+    {
+      "amount": 3,
+      "aspect": "alchemia:instrumentum"
+    }
+  ],
   "row": 11,
   "texture": "alchemia:textures/gui/research_icon/infusion_enchantment.png"
 }

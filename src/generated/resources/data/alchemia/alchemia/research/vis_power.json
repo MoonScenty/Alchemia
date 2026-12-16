@@ -36,11 +36,20 @@
   "parents": [
     "alchemia:node_stabilizer"
   ],
-  "requirements": {
-    "alchemia:auram": 3,
-    "alchemia:machina": 3,
-    "alchemia:potentia": 6
-  },
+  "requirements": [
+    {
+      "amount": 3,
+      "aspect": "alchemia:auram"
+    },
+    {
+      "amount": 3,
+      "aspect": "alchemia:machina"
+    },
+    {
+      "amount": 6,
+      "aspect": "alchemia:potentia"
+    }
+  ],
   "row": -6,
   "special": true
 }

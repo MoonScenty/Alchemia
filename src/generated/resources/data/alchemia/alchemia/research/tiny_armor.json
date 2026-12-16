@@ -13,11 +13,20 @@
       "recipe": "alchemia:golem_iron_plating"
     }
   ],
-  "requirements": {
-    "alchemia:lucrum": 1,
-    "alchemia:metallum": 1,
-    "alchemia:tutamen": 2
-  },
+  "requirements": [
+    {
+      "amount": 1,
+      "aspect": "alchemia:metallum"
+    },
+    {
+      "amount": 2,
+      "aspect": "alchemia:tutamen"
+    },
+    {
+      "amount": 1,
+      "aspect": "alchemia:lucrum"
+    }
+  ],
   "row": 11,
   "secondary": true,
   "triggers": {

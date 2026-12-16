@@ -16,12 +16,24 @@
   "parents": [
     "alchemia:golem_straw"
   ],
-  "requirements": {
-    "alchemia:arbor": 3,
-    "alchemia:motus": 4,
-    "alchemia:permutatio": 3,
-    "alchemia:spiritus": 4
-  },
+  "requirements": [
+    {
+      "amount": 4,
+      "aspect": "alchemia:spiritus"
+    },
+    {
+      "amount": 4,
+      "aspect": "alchemia:motus"
+    },
+    {
+      "amount": 3,
+      "aspect": "alchemia:arbor"
+    },
+    {
+      "amount": 3,
+      "aspect": "alchemia:permutatio"
+    }
+  ],
   "row": 4,
   "secondary": true
 }

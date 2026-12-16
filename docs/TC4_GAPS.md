@@ -176,7 +176,7 @@ Air/Fire/Water/Earth/Order/Entropy Infused Stone, Crystal Cluster(6색), Mixed C
 - ~~**blockEldritchNothing**(Outer Lands 경계)~~ — 고침(2026-12-14): 블록 추가(`eldritch_nothing`), 자세한 것은 아래 Eldritch Nothing 항목. 옛 설명: TC5 대체물 — TC4는 부서지지 않는 블록, 빛 3, 안쪽 1/8 들인 충돌 상자, 20틱 넘게 산 엔티티(크리에이티브 제외)에 outOfWorld 8(`BlockEldritchNothing.java:26-32,82-98`). 우리는 퍼져 나가는 공기 블록 Vacuum("Deadly Void")이 대신하고 피해 10/1(`eldritch/VacuumBlock.java:138`, `ModBlocks.java:578`) — 크기 중간 — 문서 기록 있음(1430, "Outer Lands 미로는 TC5식"으로만).
 - ~~**Old Urn**(blockLootUrn)~~ — 고침(2026-12-14): 이름 Old Urn, 섬세한 손길로도 전리품만, 밟기·부수기 모두 `urnbreak` 음높이 0.7. 옛 설명: 동작 다름 — 이름 "Ancient Urn". TC4는 섬세한 손길로도 전리품만 떨군다(renderAsNormalBlock false라 silk 불가). 우리 `LootBlock.java` getDrops는 섬세한 손길이면 항아리 자체. TC4 소리는 밟기·부수기 모두 `urnbreak` 음높이 0.7, 우리는 부수기만 1.0(`ModBlocks.java:549-556`) — 크기 작음 — 문서 기록 없음.
 - ~~**Abandoned Crate**(blockLootCrate)~~ — 고침(2026-12-14): 이름 Abandoned Crate, 섬세한 손길로도 전리품만. 옛 설명: 동작 다름 — 이름 "Old Crate", 섬세한 손길 차이는 위와 같다(`ModBlocks.java:557`) — 크기 작음 — 문서 기록 없음.
-- **blockEldritch 6**(`deco_1`, 이름 없음, 경도 4·저항 100·빛 5) — 확인 못 함 — TC4 세계 생성에서 이 메타를 놓는 곳을 찾지 못했다. 우리에게는 대응 블록이 없다.
+- ~~**blockEldritch 6**(`deco_1`, 이름 없음, 경도 4·저항 100·빛 5) — 확인 못 함 — TC4 세계 생성에서 이 메타를 놓는 곳을 찾지 못했다. 우리에게는 대응 블록이 없다.~~ 확인(2026-12-16): TC4에서도 쓰이지 않는다. `GenCommon`의 6은 Eldritch 계단의 방향 값이고, 이 메타를 놓는 코드는 없다. 창작 탭에도 없다(`getSubBlocks`는 4번만). 상 값만 등록되어 있다. 그래서 두지 않는다.
 
 #### 우리만 있는 것
 
@@ -348,7 +348,7 @@ Advanced Alchemical Furnace(+nozzle), Alchemical Centrifuge, Essentia Reservoir,
 
 ~~**Arcane Lamp·Lamp of Growth·Lamp of Fertility 모양**(blockMetalDevice 7/8/13)~~ — 고침(2026-12-14): 돌리지 않는 4~12×2~14 상자에 TC4 램프 그림(꺼지면 `_off`)을 입히고, 받친 쪽에 `Bore.png` 노즐을 그린다(받침이 Arcane Bore Base면 하나 더). 옛 설명: TC5 대체물
 - TC4는 W4~W12×W2~W14 상자 하나로 그린다(BlockMetalDeviceRenderer.java:154-157). 그림은 `lamp_side/top`, `lamp_grow_*(_off)`, `lamp_fert_*(_off)`이다(BlockMetalDevice.java:81-92). jar에 있지만 매핑되지 않았다.
-- 우리는 TC5 `legacy/lamp`·`lamp_stand` JSON과 TC5 그림을 쓴다. 모두 `withoutFour`에 있다. TC4 렌더러가 받침에 붙을 때 `Bore.png`로 무엇을 그리는지는 바이트코드만 남아 있어 확인 못 함.
+- 우리는 TC5 `legacy/lamp`·`lamp_stand` JSON과 TC5 그림을 쓴다. 모두 `withoutFour`에 있다. ~~TC4 렌더러가 받침에 붙을 때 `Bore.png`로 무엇을 그리는지는 바이트코드만 남아 있어 확인 못 함.~~ 위 제목 줄대로 2026-12-14에 노즐을 그렸다.
 - 크기 중간 — 문서 기록 있음(1561).
 
 ~~**Arcane Lamp**(TileArcaneLamp, blockMetalDevice 7)~~ — 고침(2026-12-14): 매 틱, 하늘빛까지 친 빛이 9 미만인 곳에 놓고, 시야 검사와 레드스톤 끄기를 걷어냈다. 옛 설명: 동작 다름
@@ -560,8 +560,15 @@ Alumentum, Thaumium Ingot, Quicksilver, Magic Tallow, Amber, Enchanted Fabric, V
 ### 참고 (확인 못 함)
 
 - ~~`ItemJarFilled`·`ItemJarNode`(단지 아이템)는 블록 감사 범위로 보고 깊이 대조하지 않았다.~~ 대조하고 고침(2026-12-15): 쌓이지 않음, 툴팁, 손에서 내용물·라벨 그리기, 노드 ID 보존.
-- Eldritch Eye·Primordial Pearl 그림의 `.mcmeta` 애니메이션을 가져오는지는 확인 못 함.
-- 포커스별 피해·사거리 수치는 우리 코드 주석상 원본 값이다. 하나씩 TC4 엔티티와 맞춰 보지는 않았다(확인 못 함).
+- ~~Eldritch Eye·Primordial Pearl 그림의 `.mcmeta` 애니메이션을 가져오는지는 확인 못 함.~~ 확인(2026-12-16): TC4에서 움직이는 것은 Runed Tablet(`eldritch_object_2`)과 Primordial Pearl(`eldritch_object_3`)이고, Eldritch Eye는 멈춘 그림이다. `LegacyAssetImporter`는 그림마다 `.mcmeta`를 함께 복사하므로 그대로 움직인다.
+- ~~포커스별 피해·사거리 수치는 우리 코드 주석상 원본 값이다. 하나씩 TC4 엔티티와 맞춰 보지는 않았다(확인 못 함).~~ 대조(2026-12-16): 열 가지 포커스와 그 엔티티의 피해·사거리·속도·지속·비용·재사용 대기·강화를 맞춰 봤다. 대부분 같고, 다른 것은 아래처럼 고쳤다.
+  - Portable Hole: TC4는 구멍 길이를 "두께 + 1"로 넘겨서 벽의 마지막 층까지 3×3으로 뚫는다. 우리는 마지막 층이 가운데 한 칸만 뚫렸다. 고침. 두께를 셀 때 타일 엔티티가 있는 블록과 바꿀 수 있는 블록(물·풀)도 TC4처럼 세고 값을 받는다. 구멍은 그 블록에서 멈춘다. 뚫을 수 없는 벽에도 기본 값은 낸다(TC4 `merge`).
+  - Portable Hole·Warding: TC4는 완드의 기본 광선이 액체에 맞는다. 우리도 이 둘만 액체를 겨눈다(`Focus.wet`). Equal Trade는 TC4도 자체 광선이라 액체를 무시한다. 사거리는 1.7.10 서버 기본값 5.0으로 같다.
+  - Pech: 터지는 범위는 블라스트 자신의 상자(0.25)를 2씩 키운 것이다. 전에는 한 점에서 2였다. 고침.
+  - Primal 추적: TC4는 반폭 16인 상자 안에서 가장 가까운 것을 쫓는다. 전에는 반지름 16인 구 안에서만 찾았다. 고침.
+  - Shock의 전기 땅: 경도 100, 폭발 저항 50이다. 전에는 부술 수 없고 저항이 999였다. 고침.
+  - Excavation: 빨리 파이는 재질은 TC4의 rock·grass·ground·sand다. 진흙과 눈은 빼야 해서 뺐다.
+  - 그대로 둔 것: 악마 박쥐 체력 15(아래 "버그가 아닌 것"). Excavation의 섬세한 손길과 Dowsing 값을 TC4가 한 static 칸에 함께 담아 먼저 계산된 쪽 값을 둘이 같이 쓰는 버그는 옮기지 않았다. Fire·Shock 구슬을 쳐서 되돌리는 TC4 코드는 구슬이 `canBeCollidedWith`를 열지 않아 거의 닿지 않으므로 넣지 않았다.
 
 ## 4. 엔티티 대조 (TC4 1.7.10-4.2.3.5 ↔ Alchemia)
 
@@ -945,7 +952,7 @@ TC4 연구 글에는 있는데 우리 코드에는 없는 동작이다. 글에�
 ### 확인 못 함
 
 - 순서만 다르다고 적은 원초 지팡이와 가면의 주입 고리: 확인함(2026-12-15). 놓는 자리에는 영향이 없지만, TC4는 레시피 순서대로 받침대에서 가져가고 빠진 것의 추가 에센시아 확률이 `1/(1+순서)`라 순서가 결과에 영향을 준다. 우리도 이제 레시피 순서대로 가져가며, 두 고리 순서는 이미 TC4대로 맞춰 두었다.
-- TC4 `fitInfusionAltar`에서 6과 7이 어느 층에 오는지는 이전 대조 결과를 그대로 옮겼다(WM:161–175).
+- ~~TC4 `fitInfusionAltar`에서 6과 7이 어느 층에 오는지는 이전 대조 결과를 그대로 옮겼다(WM:161–175).~~ 확인(2026-12-16): 아래가 7(Arcane Stone Bricks), 위가 6(Arcane Stone Block)으로 같다. 다른 것이 하나 있었다. TC4는 Runic Matrix 둘레 여덟 칸도 비어 있어야 만든다. 고침(`InfusionMatrixBlockEntity.clear`).
 
 ## 7. 상(Aspect)과 게임 체계 감사 — TC4 4.2.3.5 대 Alchemia
 
@@ -1069,11 +1076,12 @@ TC4 연구 글에는 있는데 우리 코드에는 없는 동작이다. 글에�
    | Dropper / Dispenser (계산값) | + Earth 5, Entropy 5, Energy 1 / + Earth 5, Entropy 5, Tree 1, Beast 1, Cloth 1, Energy 1 | 적은 값만 |
    | Daylight Detector (계산값) | + Crystal 4, Energy 2, Tree 2 | 적은 값만 |
    | Stone Button / Wooden Pressure Plate (계산값) | + Earth 1 / + Tree 1 | 적은 값만 |
-   | Triple Meat Treat, Primal Arrow, Goggles, Arcane Ear | CT(유도분 있음) | 확인 못 함 |
+   | Triple Meat Treat, Primal Arrow, Goggles, Arcane Ear | CT(유도분 있음) | 확인(2026-12-16): 손 계산과 같다 |
 
    - Paper, Arrow, Glass Bottle, Bowl, Lever, Wooden Button은 유도분이 0이라 같다.
    - 1.7.10에만 있는 것(켜진 redstone ore, 철·금 가루, 불·물·용암·포털 블록, 켜진 화로)은 1.21 적응으로 보고 뺐다.
-   - `blockCosmeticSolid` meta 0(Earth 4, Darkness 2, Eldritch 2)과 Taint Fibres meta 1–4: 확인 못 함.
+   - ~~`blockCosmeticSolid` meta 0(Earth 4, Darkness 2, Eldritch 2)과 Taint Fibres meta 1–4: 확인 못 함.~~ 확인(2026-12-16): 같다(`ModDataMapProvider`, `TaintFibreBlock.grownAspects`).
+   - 고침(2026-12-16): 위 네 아이템을 TC4 식으로 손 계산하다가 상 줄이기 규칙이 다른 것을 찾았다. TC4는 상을 여섯 개로 줄이는 `cullTags`를 `getBonusTags`, 곧 마지막 표시 단계에서만 쓴다. 재료 값은 줄이지 않은 채로 다음 레시피에 넘긴다. 우리는 재료 값과 도가니·아케인·주입 유도 결과마다 줄였고, 가중치도 TC5 식(1.1^깊이)이었다. 이제 마지막에만 줄인다. 가중치는 TC4 식이다: 원초 ×0.9, 원초가 아닌 구성 상마다 ×1.1, 그 아래 원초가 아닌 상마다 ×1.05. 64 상한은 TC4 `capAspects`처럼 레시피로 유도한 값에만 둔다. 그 결과 Goggles of Revealing은 Tutamen 대신 Bestia 3을 갖는다. 같은 대조에서 Wand가 특수 레시피 `arcane_wand`의 값(원초마다 3)을 받던 것도 고쳤다. TC4 `ArcaneWandRecipe`·`ArcaneSceptreRecipe`는 결과가 null이라 유도에 쓰이지 않는다.
 
 2. ~~**Charged Creeper의 entity aspect** — 없음~~ 고침(2026-12-15): 충전된 creeper는 Herba 3, Ignis 3, Potentia 3을 따로 갖는다(`aspect/Aspects.java`).
    - TC4: NBT `powered` 조건으로 Plant 3, Fire 3, Potentia 3을 준다.
@@ -1178,21 +1186,40 @@ TC4 연구 글에는 있는데 우리 코드에는 없는 동작이다. 글에�
     - 크기: 큼. 문서 기록: 없음.
 26. **키 F → V** — 1.21 적응
     - TC4 F는 1.21의 왼손 키와 겹친다(`client/WandKeys.java:24-31`).
-    - TC4의 sneak+F focus 해제와 radial menu는 확인 못 함.
+    - ~~TC4의 sneak+F focus 해제와 radial menu는 확인 못 함.~~ 고침(2026-12-16, 커밋 `ddd63e55`): 웅크리고 누르면 포커스를 빼고, 그냥 누르면 원형 메뉴를 연다.
     - 크기: 작음. 문서 기록: 없음.
 27. ~~**연구 완료 toast** — 1.21 적응~~ 고침(2026-12-15): toast를 걷어내고 TC4 GuiResearchPopup 동작으로 바꿨다. 배경은 1.21 vanilla `toast/advancement` 스프라이트다(TC4가 쓰던 vanilla 업적 배경의 1.21판). 옛 설명: vanilla advancement 틀을 쓴다. 크기: 작음. 문서 기록: 있음(계획 1346).
 28. **Advancement 108개** — 1.21 적응. 레시피 해금용이다. TC4에는 achievement가 없다. 크기: 작음. 문서 기록: 확인 못 함.
 29. **상자 전리품 가중치** — 1.21 적응
     - TC4 ChestGenHooks: 바닐라 품목과 섞인 가중치.
-    - 우리: 별도 pool에 NOTHING 90을 넣어 등장 빈도를 흉내 낸다(`item/ChestLoot.java`). 실제 확률이 같은지는 확인 못 함.
+    - ~~우리: 별도 pool에 NOTHING 90을 넣어 등장 빈도를 흉내 낸다(`item/ChestLoot.java`). 실제 확률이 같은지는 확인 못 함.~~ 고침(2026-12-16): 같지 않았다. 던전 상자에서 TC4 품목이 TC4는 평균 약 2.5개, 우리는 0.35개였다.
+    - TC4는 상자마다 정해진 횟수만큼 바닐라와 TC4가 섞인 한 목록에서 뽑는다.
+    - 이제 우리 pool도 그 횟수만큼 뽑는다(던전 8, 피라미드 2~6, 폐광 3~6, 요새 복도 2~3, 교차로·서재 1~4, 대장간 3~8). 빈 항목의 무게는 그 상자에 있던 1.7.10 바닐라 가중치의 합이다(Forge 마법 책 포함, 던전 108 등). 그래서 상자당 기대 개수가 TC4와 같다.
+    - 서재의 Knowledge Fragment(20, 3~6)와 대장간의 Thaumium Ingot(10, 1~3)도 같은 목록에 넣었다. 1.21의 대장간 상자 셋(무기·도구·갑옷)에 모두 넣는다.
+    - 희귀 품목의 Vis Stone은 TC4처럼 시작할 때 한 번 정한, 원초마다 0~4비스가 든 것이다.
+    - 1.7.10 바닐라 가중치는 참고 자료에 1.7.10 바닐라 소스가 없어서 알려진 값을 옮겼다. 게임에서 확인할 항목으로 남긴다.
     - 크기: 작음. 문서 기록: 없음.
 
 ### 확인 못 함 (요약)
 
-- CT 항목 중 Triple Meat Treat, Primal Arrow, Goggles, Arcane Ear의 유도값.
-- `blockCosmeticSolid` meta 0과 Taint Fibres meta 1–4.
-- Aspect 툴팁과 Goggles 표시의 세부 규칙, Sanity Checker HUD의 픽셀 위치.
-- Research table 퍼즐의 세부 규칙(계획은 끝냈다고 적음), Thaumonomicon 페이지 내용.
+- ~~CT 항목 중 Triple Meat Treat, Primal Arrow, Goggles, Arcane Ear의 유도값.~~ 확인(2026-12-16).
+- ~~`blockCosmeticSolid` meta 0과 Taint Fibres meta 1–4.~~ 확인(2026-12-16).
+- ~~Aspect 툴팁과 Goggles 표시의 세부 규칙, Sanity Checker HUD의 픽셀 위치.~~ 확인(2026-12-16): 상 툴팁은 TC4처럼 Shift(설정으로 반대)와 스캔한 아이템일 때만, 마우스 +9·−34에 뜬다. Sanity Checker HUD는 띠 위치·색·넘침 표시까지 같다. Goggles 표시는 줄 나눔·크기 변화·방향이 같고, 아이콘 밝기만 TC4의 220으로 맞췄다. TC4의 `blockTags` 갈래는 채우는 곳이 없는 죽은 코드다.
+- ~~Research table 퍼즐의 세부 규칙(계획은 끝냈다고 적음), Thaumonomicon 페이지 내용.~~ 대조(2026-12-16):
+  - 퍼즐: 판 크기, 찢는 칸 수, 놓기·지우기 값과 잉크, 잇는 규칙, 완료 판정, 섞기, 탁자 보너스 확률은 같았다. 다른 것은 고쳤다.
+    - 시작 상의 자리: TC4 `distributeRingRandomly`는 시작점을 뽑기만 하고 쓰지 않아서 늘 고리의 0번부터 놓는다. 우리는 시작점을 돌렸다. 이제 TC4처럼 자리가 늘 같다.
+    - 어느 상이 어느 자리에 오는지: TC4는 연구에 적은 순서다. 우리는 이름순이었다. 연구 JSON의 `requirements`를 순서가 남는 목록으로 바꿨다(JSON을 쓸 때 객체 키가 정렬되어 순서가 사라졌다).
+    - 칸 찢기: TC4는 정한 수만큼 다 찢고, 풀 수 있는지 보지 않는다. 우리는 시도 횟수에 한도를 두고, 풀 수 없으면 여덟 번까지 다시 만든 뒤 찢지 않은 판을 줬다. 이제 TC4처럼 다 찢는다. 더 찢을 칸이 없을 때만 멈춘다.
+    - 완료한 노트: TC4는 사슬에 쓰이지 않은 칸을 노트에서 지운다. 우리는 빈칸으로 남겼다. 고침.
+    - 공기 보너스 높이: TC4는 y 0부터 256(하늘이 없는 차원은 128)을 기준으로 0.5·0.66·0.75를 넘는지 본다. 우리는 1.21 세계 높이(−64~320)로 늘려 잡았다. TC4 값으로 고침.
+    - 다 푼 노트는 깔때기 등으로 탁자에 넣을 수 없다(TC4 `isItemValidForSlot`). 고침.
+    - 이미 배운 연구의 노트와 Crimson Rites: TC4는 아무 일도 하지 않는다. 우리는 "이미 알고 있다" 메시지를 띄웠다. 메시지와 그 번역을 지웠다.
+    - 노트를 만들 때 Scribing Tools·종이·같은 노트를 찾는 곳: TC4는 가방 36칸만 본다. 우리는 갑옷 칸과 왼손도 봤다. 고침.
+    - 테스트의 풀이기가 고정된 자리에서 몇몇 노트를 못 풀었다. 손으로는 풀린다(예: Alchemical Duplication). 그래서 풀이기가 시작 상을 바꿔 가며 가장 가까운 상부터 잇도록 고쳤다.
+  - Thaumonomicon: 양쪽에 다 있는 연구 192개의 페이지 구성(글 쪽 수, 레시피 쪽과 그 순서, 연구로 잠긴 쪽, 구조물 쪽)을 맞춰 봤다. 190개가 같았다. 다른 둘은 고쳤다.
+    - Sceptre: TC4 페이지는 철+나무, 금+Greatwood, Thaumium+Silverwood 세 가지를 비용과 함께 번갈아 보인다. 우리는 철+나무만 보였다.
+    - Runic Augmentation: TC4 페이지는 Thaumaturge's Robes의 강화 0~4단계를 번갈아 보인다. 단계마다 Salis Mundus 수, 에센시아(32×2^단계), 불안정도가 달라진다. 우리는 태그 하나와 기본값만 보였다.
+    - TC4에만 있는 것: CAP_iron·ROD_wood(페이지 없는 자동 연구)와, 광석 사전에 그 금속이 있을 때만 생기는 CAP_silver·PURETIN 등 주석·은·납 연구.
 - ~~단서(clue) 소리와 `tc.addclue` 알림.~~ 확인(2026-12-15): 초록 화면 알림과 `learn` 소리(0.2, 1.0–1.1)를 본인만 듣는다.
 
 ## 8. 2차 전체 대조 (2026-12-15)

@@ -1,5 +1,7 @@
 package me.moonscenty.alchemia.block.entity;
 
+import me.moonscenty.alchemia.item.ResearchNoteItem;
+import me.moonscenty.alchemia.research.ResearchNote;
 import me.moonscenty.alchemia.block.ResearchTableBlock;
 import me.moonscenty.alchemia.registry.ModBlockEntities;
 import me.moonscenty.alchemia.registry.ModItems;
@@ -76,9 +78,10 @@ public class ResearchTableBlockEntity extends SyncedBlockEntity implements Conta
                 && random.nextInt(20) == 0) {
             bonus.add(ModAspects.ENTROPY.value());
         }
-        int height = worldPosition.getY() - level.getMinBuildHeight();
+        // original getActualHeight: 256, or 128 where there is no sky (Nether, End), counted from y 0
+        int height = level.dimensionType().hasSkyLight() ? 256 : 128;
         for (float share : new float[] {0.5F, 0.66F, 0.75F}) {
-            if (height > level.getHeight() * share && random.nextInt(20) == 0) {
+            if (worldPosition.getY() > height * share && random.nextInt(20) == 0) {
                 bonus.add(ModAspects.AIR.value());
             }
         }
@@ -150,7 +153,9 @@ public class ResearchTableBlockEntity extends SyncedBlockEntity implements Conta
     public boolean accepts(int slot, ItemStack stack) {
         return switch (slot) {
             case SLOT_TOOLS -> stack.is(ModItems.SCRIBING_TOOLS.get());
-            case SLOT_NOTES -> stack.is(ModItems.RESEARCH_NOTES.get());
+            // original isItemValidForSlot: a finished note cannot be fed in
+            case SLOT_NOTES -> stack.is(ModItems.RESEARCH_NOTES.get())
+                    && !(ResearchNoteItem.noteOn(stack) instanceof ResearchNote note && note.complete());
             default -> false;
         };
     }

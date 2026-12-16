@@ -22,12 +22,27 @@
     "alchemia:golem_clay",
     "alchemia:tallow"
   ],
-  "requirements": {
-    "alchemia:corpus": 3,
-    "alchemia:motus": 3,
-    "alchemia:permutatio": 3,
-    "alchemia:praecantatio": 3,
-    "alchemia:spiritus": 3
-  },
+  "requirements": [
+    {
+      "amount": 3,
+      "aspect": "alchemia:spiritus"
+    },
+    {
+      "amount": 3,
+      "aspect": "alchemia:motus"
+    },
+    {
+      "amount": 3,
+      "aspect": "alchemia:corpus"
+    },
+    {
+      "amount": 3,
+      "aspect": "alchemia:praecantatio"
+    },
+    {
+      "amount": 3,
+      "aspect": "alchemia:permutatio"
+    }
+  ],
   "row": 6
 }

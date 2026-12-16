@@ -38,12 +38,24 @@
     "alchemia:core_harvest",
     "alchemia:infusion"
   ],
-  "requirements": {
-    "alchemia:aqua": 3,
-    "alchemia:bestia": 3,
-    "alchemia:fames": 3,
-    "alchemia:meto": 3
-  },
+  "requirements": [
+    {
+      "amount": 3,
+      "aspect": "alchemia:aqua"
+    },
+    {
+      "amount": 3,
+      "aspect": "alchemia:meto"
+    },
+    {
+      "amount": 3,
+      "aspect": "alchemia:bestia"
+    },
+    {
+      "amount": 3,
+      "aspect": "alchemia:fames"
+    }
+  ],
   "row": 7,
   "secondary": true
 }

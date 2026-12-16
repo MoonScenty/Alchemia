@@ -32,14 +32,35 @@
   "parents": [
     "alchemia:bone_bow"
   ],
-  "requirements": {
-    "alchemia:aer": 3,
-    "alchemia:aqua": 3,
-    "alchemia:ignis": 3,
-    "alchemia:ordo": 3,
-    "alchemia:perditio": 3,
-    "alchemia:telum": 3,
-    "alchemia:terra": 3
-  },
+  "requirements": [
+    {
+      "amount": 3,
+      "aspect": "alchemia:telum"
+    },
+    {
+      "amount": 3,
+      "aspect": "alchemia:aer"
+    },
+    {
+      "amount": 3,
+      "aspect": "alchemia:ignis"
+    },
+    {
+      "amount": 3,
+      "aspect": "alchemia:aqua"
+    },
+    {
+      "amount": 3,
+      "aspect": "alchemia:terra"
+    },
+    {
+      "amount": 3,
+      "aspect": "alchemia:ordo"
+    },
+    {
+      "amount": 3,
+      "aspect": "alchemia:perditio"
+    }
+  ],
   "row": 0
 }

@@ -15,11 +15,23 @@
   "parents": [
     "alchemia:bath_salts"
   ],
-  "requirements": {
-    "alchemia:alienis": 5,
-    "alchemia:cognitio": 5,
-    "alchemia:ordo": 5,
-    "alchemia:sano": 5
-  },
+  "requirements": [
+    {
+      "amount": 5,
+      "aspect": "alchemia:cognitio"
+    },
+    {
+      "amount": 5,
+      "aspect": "alchemia:ordo"
+    },
+    {
+      "amount": 5,
+      "aspect": "alchemia:sano"
+    },
+    {
+      "amount": 5,
+      "aspect": "alchemia:alienis"
+    }
+  ],
   "row": -6
 }

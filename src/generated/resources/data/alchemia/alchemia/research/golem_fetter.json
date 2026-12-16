@@ -15,10 +15,16 @@
   "parents": [
     "alchemia:golem_stone"
   ],
-  "requirements": {
-    "alchemia:machina": 3,
-    "alchemia:vinculum": 3
-  },
+  "requirements": [
+    {
+      "amount": 3,
+      "aspect": "alchemia:vinculum"
+    },
+    {
+      "amount": 3,
+      "aspect": "alchemia:machina"
+    }
+  ],
   "row": 8,
   "secondary": true
 }

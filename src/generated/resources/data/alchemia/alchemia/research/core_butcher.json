@@ -18,12 +18,24 @@
     "alchemia:core_guard",
     "alchemia:core_harvest"
   ],
-  "requirements": {
-    "alchemia:bestia": 3,
-    "alchemia:meto": 3,
-    "alchemia:sensus": 3,
-    "alchemia:telum": 3
-  },
+  "requirements": [
+    {
+      "amount": 3,
+      "aspect": "alchemia:telum"
+    },
+    {
+      "amount": 3,
+      "aspect": "alchemia:bestia"
+    },
+    {
+      "amount": 3,
+      "aspect": "alchemia:sensus"
+    },
+    {
+      "amount": 3,
+      "aspect": "alchemia:meto"
+    }
+  ],
   "row": 7,
   "secondary": true,
   "warp": 1

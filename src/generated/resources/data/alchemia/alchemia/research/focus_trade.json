@@ -17,10 +17,19 @@
   "parents": [
     "alchemia:focus_fire"
   ],
-  "requirements": {
-    "alchemia:permutatio": 6,
-    "alchemia:praecantatio": 3,
-    "alchemia:terra": 3
-  },
+  "requirements": [
+    {
+      "amount": 3,
+      "aspect": "alchemia:terra"
+    },
+    {
+      "amount": 6,
+      "aspect": "alchemia:permutatio"
+    },
+    {
+      "amount": 3,
+      "aspect": "alchemia:praecantatio"
+    }
+  ],
   "row": -3
 }

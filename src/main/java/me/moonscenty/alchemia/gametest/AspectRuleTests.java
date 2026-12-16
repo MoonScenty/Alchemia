@@ -95,6 +95,23 @@ public class AspectRuleTests {
         helper.succeed();
     }
 
+    // worked by hand from the original's derivation: parts are never cut to six, only the end result
+    @GameTest(template = TEMPLATE)
+    public static void derivedItemsMatchTheOriginalsSums(GameTestHelper helper) {
+        AspectList goggles = Aspects.of(ModItems.GOGGLES.get());
+        helper.assertValueEqual(goggles, AspectList.of(ModAspects.AIR, 6).add(ModAspects.BEAST, 3)
+                .add(ModAspects.GREED, 7).add(ModAspects.METAL, 10).add(ModAspects.CLOTH, 6)
+                .add(ModAspects.SENSES, 4), "goggles keep beast over armour");
+        AspectList ear = Aspects.of(ModBlocks.ARCANE_EAR.get().asItem());
+        helper.assertValueEqual(ear, AspectList.of(ModAspects.AIR, 3).add(ModAspects.MIND, 3).add(ModAspects.GREED, 6)
+                .add(ModAspects.METAL, 12).add(ModAspects.ORDER, 3).add(ModAspects.SENSES, 4), "the ear");
+        helper.assertValueEqual(Aspects.of(ModItems.TRIPLE_MEAT_TREAT.get()),
+                AspectList.of(ModAspects.HUNGER, 2).add(ModAspects.HEAL, 1), "the treat");
+        helper.assertValueEqual(Aspects.of(ModItems.WAND.get()), AspectList.of(ModAspects.METAL, 4),
+                "a bare wand is its caps and stick, not the assembly's price");
+        helper.succeed();
+    }
+
     @GameTest(template = TEMPLATE)
     public static void toolRanksMatchTheOriginal(GameTestHelper helper) {
         helper.assertValueEqual(Aspects.of(Items.SHEARS).get(ModAspects.HARVEST), 3, "shears");

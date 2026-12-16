@@ -16,11 +16,20 @@
   "parents": [
     "alchemia:jar_label"
   ],
-  "requirements": {
-    "alchemia:aqua": 3,
-    "alchemia:perditio": 3,
-    "alchemia:vacuos": 6
-  },
+  "requirements": [
+    {
+      "amount": 3,
+      "aspect": "alchemia:aqua"
+    },
+    {
+      "amount": 3,
+      "aspect": "alchemia:perditio"
+    },
+    {
+      "amount": 6,
+      "aspect": "alchemia:vacuos"
+    }
+  ],
   "row": -5,
   "secondary": true
 }

@@ -18,11 +18,23 @@
     "alchemia:ench_fabric",
     "alchemia:infusion"
   ],
-  "requirements": {
-    "alchemia:aqua": 3,
-    "alchemia:iter": 3,
-    "alchemia:terra": 3,
-    "alchemia:volatus": 3
-  },
+  "requirements": [
+    {
+      "amount": 3,
+      "aspect": "alchemia:iter"
+    },
+    {
+      "amount": 3,
+      "aspect": "alchemia:terra"
+    },
+    {
+      "amount": 3,
+      "aspect": "alchemia:volatus"
+    },
+    {
+      "amount": 3,
+      "aspect": "alchemia:aqua"
+    }
+  ],
   "row": 5
 }

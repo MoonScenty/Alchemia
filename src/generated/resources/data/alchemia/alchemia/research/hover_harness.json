@@ -21,11 +21,23 @@
   "parents": [
     "alchemia:boots_traveller"
   ],
-  "requirements": {
-    "alchemia:aer": 6,
-    "alchemia:iter": 6,
-    "alchemia:machina": 3,
-    "alchemia:volatus": 6
-  },
+  "requirements": [
+    {
+      "amount": 6,
+      "aspect": "alchemia:volatus"
+    },
+    {
+      "amount": 6,
+      "aspect": "alchemia:iter"
+    },
+    {
+      "amount": 6,
+      "aspect": "alchemia:aer"
+    },
+    {
+      "amount": 3,
+      "aspect": "alchemia:machina"
+    }
+  ],
   "row": 7
 }

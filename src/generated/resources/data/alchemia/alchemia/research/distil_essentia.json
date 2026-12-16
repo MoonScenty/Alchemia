@@ -32,11 +32,20 @@
     "alchemia:nitor",
     "alchemia:alumentum"
   ],
-  "requirements": {
-    "alchemia:aqua": 3,
-    "alchemia:limus": 3,
-    "alchemia:praecantatio": 3
-  },
+  "requirements": [
+    {
+      "amount": 3,
+      "aspect": "alchemia:praecantatio"
+    },
+    {
+      "amount": 3,
+      "aspect": "alchemia:aqua"
+    },
+    {
+      "amount": 3,
+      "aspect": "alchemia:limus"
+    }
+  ],
   "row": -1,
   "siblings": [
     "alchemia:jar_label"

@@ -91,9 +91,10 @@ public class PrimalOrb extends Bolt {
     private void steer() {
         LivingEntity mark = null;
         double nearest = Double.MAX_VALUE;
-        for (LivingEntity near : level().getEntitiesOfClass(LivingEntity.class, getBoundingBox().inflate(LOOKS))) {
+        for (LivingEntity near : level().getEntitiesOfClass(LivingEntity.class, new net.minecraft.world.phys.AABB(position(), position()).inflate(LOOKS))) {
             double away = distanceToSqr(near);
-            if (near != getOwner() && near.isAlive() && away <= LOOKS * LOOKS && away < nearest) {
+            // original getEntitiesInRange: the whole box, corners and all
+            if (near != getOwner() && near.isAlive() && away < nearest) {
                 nearest = away;
                 mark = near;
             }

@@ -73,7 +73,7 @@ public class HoleBlock extends BaseEntityBlock {
     }
 
     // original ThaumcraftApi.portableHoleBlackList, plus the config's
-    private static boolean refuses(BlockState state) {
+    public static boolean refuses(BlockState state) {
         return state.is(me.moonscenty.alchemia.registry.ModTags.Blocks.PORTABLE_HOLE_BLACKLIST)
                 || me.moonscenty.alchemia.AlchemiaConfig.holeRefuses(state);
     }

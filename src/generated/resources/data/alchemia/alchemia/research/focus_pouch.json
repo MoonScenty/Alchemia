@@ -15,11 +15,20 @@
   "parents": [
     "alchemia:focus_fire"
   ],
-  "requirements": {
-    "alchemia:instrumentum": 3,
-    "alchemia:praecantatio": 3,
-    "alchemia:vacuos": 6
-  },
+  "requirements": [
+    {
+      "amount": 6,
+      "aspect": "alchemia:vacuos"
+    },
+    {
+      "amount": 3,
+      "aspect": "alchemia:praecantatio"
+    },
+    {
+      "amount": 3,
+      "aspect": "alchemia:instrumentum"
+    }
+  ],
   "row": -1,
   "secondary": true
 }

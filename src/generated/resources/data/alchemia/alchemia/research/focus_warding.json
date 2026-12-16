@@ -24,11 +24,23 @@
     "alchemia:focus_excavation",
     "alchemia:infusion"
   ],
-  "requirements": {
-    "alchemia:cognitio": 3,
-    "alchemia:ordo": 3,
-    "alchemia:terra": 6,
-    "alchemia:tutamen": 3
-  },
+  "requirements": [
+    {
+      "amount": 6,
+      "aspect": "alchemia:terra"
+    },
+    {
+      "amount": 3,
+      "aspect": "alchemia:tutamen"
+    },
+    {
+      "amount": 3,
+      "aspect": "alchemia:ordo"
+    },
+    {
+      "amount": 3,
+      "aspect": "alchemia:cognitio"
+    }
+  ],
   "row": -4
 }

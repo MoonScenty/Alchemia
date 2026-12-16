@@ -52,11 +52,23 @@
     "alchemia:infusion",
     "alchemia:golem_wood"
   ],
-  "requirements": {
-    "alchemia:arbor": 3,
-    "alchemia:iter": 3,
-    "alchemia:spiritus": 3,
-    "alchemia:vacuos": 3
-  },
+  "requirements": [
+    {
+      "amount": 3,
+      "aspect": "alchemia:spiritus"
+    },
+    {
+      "amount": 3,
+      "aspect": "alchemia:iter"
+    },
+    {
+      "amount": 3,
+      "aspect": "alchemia:arbor"
+    },
+    {
+      "amount": 3,
+      "aspect": "alchemia:vacuos"
+    }
+  ],
   "row": 4
 }

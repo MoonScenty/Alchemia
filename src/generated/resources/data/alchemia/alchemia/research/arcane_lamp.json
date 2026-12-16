@@ -20,11 +20,20 @@
   "parents": [
     "alchemia:nitor"
   ],
-  "requirements": {
-    "alchemia:lux": 3,
-    "alchemia:sensus": 3,
-    "alchemia:tenebrae": 3
-  },
+  "requirements": [
+    {
+      "amount": 3,
+      "aspect": "alchemia:lux"
+    },
+    {
+      "amount": 3,
+      "aspect": "alchemia:sensus"
+    },
+    {
+      "amount": 3,
+      "aspect": "alchemia:tenebrae"
+    }
+  ],
   "row": 1,
   "secondary": true
 }

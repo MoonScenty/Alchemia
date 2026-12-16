@@ -21,12 +21,24 @@
   "parents": [
     "alchemia:golem_wood"
   ],
-  "requirements": {
-    "alchemia:corpus": 6,
-    "alchemia:motus": 7,
-    "alchemia:permutatio": 3,
-    "alchemia:spiritus": 7
-  },
+  "requirements": [
+    {
+      "amount": 7,
+      "aspect": "alchemia:spiritus"
+    },
+    {
+      "amount": 7,
+      "aspect": "alchemia:motus"
+    },
+    {
+      "amount": 6,
+      "aspect": "alchemia:corpus"
+    },
+    {
+      "amount": 3,
+      "aspect": "alchemia:permutatio"
+    }
+  ],
   "row": 4,
   "warp": 3
 }

@@ -15,10 +15,19 @@
   "parents": [
     "alchemia:basic_thaumaturgy"
   ],
-  "requirements": {
-    "alchemia:instrumentum": 3,
-    "alchemia:lucrum": 3,
-    "alchemia:metallum": 3
-  },
+  "requirements": [
+    {
+      "amount": 3,
+      "aspect": "alchemia:metallum"
+    },
+    {
+      "amount": 3,
+      "aspect": "alchemia:lucrum"
+    },
+    {
+      "amount": 3,
+      "aspect": "alchemia:instrumentum"
+    }
+  ],
   "row": 2
 }

@@ -12,12 +12,24 @@
   "parents": [
     "alchemia:nodes"
   ],
-  "requirements": {
-    "alchemia:auram": 3,
-    "alchemia:motus": 3,
-    "alchemia:permutatio": 3,
-    "alchemia:praecantatio": 3
-  },
+  "requirements": [
+    {
+      "amount": 3,
+      "aspect": "alchemia:auram"
+    },
+    {
+      "amount": 3,
+      "aspect": "alchemia:praecantatio"
+    },
+    {
+      "amount": 3,
+      "aspect": "alchemia:motus"
+    },
+    {
+      "amount": 3,
+      "aspect": "alchemia:permutatio"
+    }
+  ],
   "round": true,
   "row": 1,
   "texture": "alchemia:textures/gui/research_icon/node_tapper1.png"

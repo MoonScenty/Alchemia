@@ -24,12 +24,27 @@
   "parents": [
     "alchemia:vis_power"
   ],
-  "requirements": {
-    "alchemia:fabrico": 5,
-    "alchemia:instrumentum": 8,
-    "alchemia:potentia": 5,
-    "alchemia:praecantatio": 8,
-    "alchemia:vitreus": 5
-  },
+  "requirements": [
+    {
+      "amount": 8,
+      "aspect": "alchemia:praecantatio"
+    },
+    {
+      "amount": 8,
+      "aspect": "alchemia:instrumentum"
+    },
+    {
+      "amount": 5,
+      "aspect": "alchemia:fabrico"
+    },
+    {
+      "amount": 5,
+      "aspect": "alchemia:vitreus"
+    },
+    {
+      "amount": 5,
+      "aspect": "alchemia:potentia"
+    }
+  ],
   "row": -8
 }

@@ -22,10 +22,19 @@
     "alchemia:thaumium",
     "alchemia:infusion"
   ],
-  "requirements": {
-    "alchemia:ignis": 3,
-    "alchemia:instrumentum": 3,
-    "alchemia:sensus": 3
-  },
+  "requirements": [
+    {
+      "amount": 3,
+      "aspect": "alchemia:instrumentum"
+    },
+    {
+      "amount": 3,
+      "aspect": "alchemia:ignis"
+    },
+    {
+      "amount": 3,
+      "aspect": "alchemia:sensus"
+    }
+  ],
   "row": 3
 }

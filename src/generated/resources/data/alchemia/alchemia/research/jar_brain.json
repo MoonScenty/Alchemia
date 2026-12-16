@@ -17,12 +17,24 @@
   "parents": [
     "alchemia:infusion"
   ],
-  "requirements": {
-    "alchemia:cognitio": 3,
-    "alchemia:exanimis": 3,
-    "alchemia:fames": 3,
-    "alchemia:lucrum": 3
-  },
+  "requirements": [
+    {
+      "amount": 3,
+      "aspect": "alchemia:fames"
+    },
+    {
+      "amount": 3,
+      "aspect": "alchemia:cognitio"
+    },
+    {
+      "amount": 3,
+      "aspect": "alchemia:exanimis"
+    },
+    {
+      "amount": 3,
+      "aspect": "alchemia:lucrum"
+    }
+  ],
   "row": 9,
   "triggers": {
     "entities": [

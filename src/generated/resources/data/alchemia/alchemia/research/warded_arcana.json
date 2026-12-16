@@ -50,11 +50,23 @@
   "parents": [
     "alchemia:thaumium"
   ],
-  "requirements": {
-    "alchemia:cognitio": 3,
-    "alchemia:instrumentum": 6,
-    "alchemia:machina": 3,
-    "alchemia:tutamen": 3
-  },
+  "requirements": [
+    {
+      "amount": 6,
+      "aspect": "alchemia:instrumentum"
+    },
+    {
+      "amount": 3,
+      "aspect": "alchemia:cognitio"
+    },
+    {
+      "amount": 3,
+      "aspect": "alchemia:machina"
+    },
+    {
+      "amount": 3,
+      "aspect": "alchemia:tutamen"
+    }
+  ],
   "row": -4
 }

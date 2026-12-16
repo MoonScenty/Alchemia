@@ -20,12 +20,24 @@
   "parents": [
     "alchemia:runic_armor"
   ],
-  "requirements": {
-    "alchemia:lucrum": 4,
-    "alchemia:permutatio": 4,
-    "alchemia:praecantatio": 3,
-    "alchemia:tutamen": 3
-  },
+  "requirements": [
+    {
+      "amount": 3,
+      "aspect": "alchemia:praecantatio"
+    },
+    {
+      "amount": 3,
+      "aspect": "alchemia:tutamen"
+    },
+    {
+      "amount": 4,
+      "aspect": "alchemia:permutatio"
+    },
+    {
+      "amount": 4,
+      "aspect": "alchemia:lucrum"
+    }
+  ],
   "row": 4,
   "texture": "alchemia:textures/gui/research_icon/runic_augmentation.png"
 }

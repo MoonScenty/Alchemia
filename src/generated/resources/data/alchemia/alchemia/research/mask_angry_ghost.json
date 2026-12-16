@@ -17,11 +17,20 @@
   "parents": [
     "alchemia:armor_fortress"
   ],
-  "requirements": {
-    "alchemia:mortuus": 5,
-    "alchemia:perditio": 5,
-    "alchemia:tutamen": 3
-  },
+  "requirements": [
+    {
+      "amount": 5,
+      "aspect": "alchemia:perditio"
+    },
+    {
+      "amount": 5,
+      "aspect": "alchemia:mortuus"
+    },
+    {
+      "amount": 3,
+      "aspect": "alchemia:tutamen"
+    }
+  ],
   "row": 9,
   "secondary": true,
   "texture": "alchemia:textures/gui/research_icon/mask_angry_ghost.png",

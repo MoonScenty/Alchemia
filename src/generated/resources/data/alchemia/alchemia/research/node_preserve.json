@@ -12,11 +12,20 @@
   "parents": [
     "alchemia:node_tapper1"
   ],
-  "requirements": {
-    "alchemia:auram": 3,
-    "alchemia:lucrum": 3,
-    "alchemia:sensus": 3
-  },
+  "requirements": [
+    {
+      "amount": 3,
+      "aspect": "alchemia:auram"
+    },
+    {
+      "amount": 3,
+      "aspect": "alchemia:lucrum"
+    },
+    {
+      "amount": 3,
+      "aspect": "alchemia:sensus"
+    }
+  ],
   "round": true,
   "row": 2,
   "texture": "alchemia:textures/gui/research_icon/node_preserve.png"

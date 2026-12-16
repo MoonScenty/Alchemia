@@ -17,10 +17,19 @@
     "alchemia:rod_greatwood",
     "alchemia:infusion"
   ],
-  "requirements": {
-    "alchemia:arbor": 6,
-    "alchemia:instrumentum": 6,
-    "alchemia:praecantatio": 9
-  },
+  "requirements": [
+    {
+      "amount": 6,
+      "aspect": "alchemia:instrumentum"
+    },
+    {
+      "amount": 6,
+      "aspect": "alchemia:arbor"
+    },
+    {
+      "amount": 9,
+      "aspect": "alchemia:praecantatio"
+    }
+  ],
   "row": 5
 }

@@ -155,15 +155,37 @@ public final class NoteSolving {
         if (pinned.size() <= 1) {
             return Optional.of(List.of());
         }
+        Links links = Links.of(aspects);
+        Optional<List<Placement>> found = grow(links, note, pinned, 0, false);
+        // greedy legs in a fixed order can wall an end off; then grow from each end towards the nearest
+        for (int root = 0; found.isEmpty() && root < pinned.size(); root++) {
+            found = grow(links, note, pinned, root, true);
+        }
+        return found;
+    }
 
+    private static Optional<List<Placement>> grow(Links links, ResearchNote note, List<ResearchNote.Cell> pinned,
+            int root, boolean nearest) {
+        HexGrid.Hex from = pinned.get(root).at();
+        List<HexGrid.Hex> left = new ArrayList<>();
+        for (ResearchNote.Cell cell : pinned) {
+            if (!cell.at().equals(from)) {
+                left.add(cell.at());
+            }
+        }
         List<Placement> answer = new ArrayList<>();
         ResearchNote working = note;
-        Set<HexGrid.Hex> chain = new HashSet<>();
-        chain.add(pinned.getFirst().at());
-        Links links = Links.of(aspects);
-
-        for (int index = 1; index < pinned.size(); index++) {
-            List<Placement> leg = cheapestRun(links, working, chain, pinned.get(index).at());
+        Set<HexGrid.Hex> chain = new HashSet<>(Set.of(from));
+        while (!left.isEmpty()) {
+            HexGrid.Hex target = null;
+            List<Placement> leg = null;
+            for (HexGrid.Hex end : nearest ? left : left.subList(0, 1)) {
+                List<Placement> run = cheapestRun(links, working, chain, end);
+                if (run != null && (leg == null || run.size() < leg.size())) {
+                    leg = run;
+                    target = end;
+                }
+            }
             if (leg == null) {
                 return Optional.empty();
             }
@@ -171,10 +193,11 @@ public final class NoteSolving {
                 working = place(working, step.at(), Optional.of(step.aspect()));
             }
             answer.addAll(leg);
-            chain = reach(working, pinned.getFirst().at());
-            if (!chain.contains(pinned.get(index).at())) {
+            chain = reach(working, from);
+            if (!chain.contains(target)) {
                 return Optional.empty();
             }
+            left.removeIf(chain::contains);
         }
         return isSolved(working) ? Optional.of(List.copyOf(answer)) : Optional.empty();
     }
@@ -273,7 +296,7 @@ public final class NoteSolving {
         return run;
     }
 
-    // rubs off anything no chain runs through, as the original did
+    // original checkResearchCompletion: cells no chain runs through are dropped from the note
     public static ResearchNote settle(ResearchNote note, Predicate<Holder<Aspect>> knows) {
         Set<HexGrid.Hex> kept = note.pinnedCells().isEmpty()
                 ? Set.of()
@@ -281,7 +304,9 @@ public final class NoteSolving {
 
         List<ResearchNote.Cell> cells = new ArrayList<>(note.cells().size());
         for (ResearchNote.Cell cell : note.cells()) {
-            cells.add(cell.pinned() || kept.contains(cell.at()) ? cell : ResearchNote.Cell.blank(cell.at()));
+            if (cell.pinned() || kept.contains(cell.at())) {
+                cells.add(cell);
+            }
         }
         return new ResearchNote(note.research(), List.copyOf(cells), true, note.copies());
     }

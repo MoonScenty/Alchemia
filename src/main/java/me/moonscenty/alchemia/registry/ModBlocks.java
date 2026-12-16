@@ -638,7 +638,7 @@ public class ModBlocks {
                     .lightLevel(state -> 8).randomTicks().air()));
     public static final DeferredBlock<me.moonscenty.alchemia.block.ShockBlock> SHOCK = registerBlockOnly("shock",
             () -> new me.moonscenty.alchemia.block.ShockBlock(BlockBehaviour.Properties.of()
-                    .mapColor(MapColor.NONE).noCollission().replaceable().strength(-1.0F, 999.0F).noLootTable()
+                    .mapColor(MapColor.NONE).noCollission().replaceable().strength(100.0F, 50.0F).noLootTable()
                     .lightLevel(state -> 8).randomTicks().air()));
     public static final DeferredBlock<me.moonscenty.alchemia.block.eldritch.CrabSpawnerBlock> CRAB_SPAWNER = registerBlockOnly("crab_spawner",
             () -> new me.moonscenty.alchemia.block.eldritch.CrabSpawnerBlock(eldritch().strength(15.0F, 30.0F)

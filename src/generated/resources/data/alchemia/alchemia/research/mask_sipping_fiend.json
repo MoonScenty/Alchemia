@@ -17,11 +17,20 @@
   "parents": [
     "alchemia:armor_fortress"
   ],
-  "requirements": {
-    "alchemia:exanimis": 5,
-    "alchemia:tutamen": 3,
-    "alchemia:victus": 5
-  },
+  "requirements": [
+    {
+      "amount": 5,
+      "aspect": "alchemia:exanimis"
+    },
+    {
+      "amount": 5,
+      "aspect": "alchemia:victus"
+    },
+    {
+      "amount": 3,
+      "aspect": "alchemia:tutamen"
+    }
+  ],
   "row": 10,
   "secondary": true,
   "texture": "alchemia:textures/gui/research_icon/mask_sipping_fiend.png",

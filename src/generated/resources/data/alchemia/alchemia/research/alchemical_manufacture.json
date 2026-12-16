@@ -24,11 +24,20 @@
   "parents": [
     "alchemia:alchemical_duplication"
   ],
-  "requirements": {
-    "alchemia:fabrico": 3,
-    "alchemia:permutatio": 3,
-    "alchemia:praecantatio": 3
-  },
+  "requirements": [
+    {
+      "amount": 3,
+      "aspect": "alchemia:praecantatio"
+    },
+    {
+      "amount": 3,
+      "aspect": "alchemia:permutatio"
+    },
+    {
+      "amount": 3,
+      "aspect": "alchemia:fabrico"
+    }
+  ],
   "row": -2,
   "secondary": true,
   "texture": "alchemia:textures/gui/research_icon/alchemical_manufacture.png"

@@ -30,11 +30,23 @@
     "alchemia:focus_excavation",
     "alchemia:infusion"
   ],
-  "requirements": {
-    "alchemia:instrumentum": 3,
-    "alchemia:machina": 3,
-    "alchemia:motus": 3,
-    "alchemia:perfodio": 6
-  },
+  "requirements": [
+    {
+      "amount": 6,
+      "aspect": "alchemia:perfodio"
+    },
+    {
+      "amount": 3,
+      "aspect": "alchemia:motus"
+    },
+    {
+      "amount": 3,
+      "aspect": "alchemia:machina"
+    },
+    {
+      "amount": 3,
+      "aspect": "alchemia:instrumentum"
+    }
+  ],
   "row": 8
 }

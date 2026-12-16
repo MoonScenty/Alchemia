@@ -16,10 +16,16 @@
   "parents": [
     "alchemia:golem_bell"
   ],
-  "requirements": {
-    "alchemia:aqua": 6,
-    "alchemia:sensus": 3
-  },
+  "requirements": [
+    {
+      "amount": 6,
+      "aspect": "alchemia:aqua"
+    },
+    {
+      "amount": 3,
+      "aspect": "alchemia:sensus"
+    }
+  ],
   "row": 1,
   "secondary": true
 }

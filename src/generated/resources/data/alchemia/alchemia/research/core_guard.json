@@ -22,10 +22,19 @@
   "parents": [
     "alchemia:core_gather"
   ],
-  "requirements": {
-    "alchemia:sensus": 3,
-    "alchemia:telum": 3,
-    "alchemia:vinculum": 3
-  },
+  "requirements": [
+    {
+      "amount": 3,
+      "aspect": "alchemia:telum"
+    },
+    {
+      "amount": 3,
+      "aspect": "alchemia:vinculum"
+    },
+    {
+      "amount": 3,
+      "aspect": "alchemia:sensus"
+    }
+  ],
   "row": 5
 }

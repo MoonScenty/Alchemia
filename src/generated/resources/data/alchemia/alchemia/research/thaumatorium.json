@@ -41,12 +41,24 @@
   "parents": [
     "alchemia:centrifuge"
   ],
-  "requirements": {
-    "alchemia:aqua": 3,
-    "alchemia:fabrico": 3,
-    "alchemia:permutatio": 3,
-    "alchemia:praecantatio": 6
-  },
+  "requirements": [
+    {
+      "amount": 3,
+      "aspect": "alchemia:aqua"
+    },
+    {
+      "amount": 6,
+      "aspect": "alchemia:praecantatio"
+    },
+    {
+      "amount": 3,
+      "aspect": "alchemia:permutatio"
+    },
+    {
+      "amount": 3,
+      "aspect": "alchemia:fabrico"
+    }
+  ],
   "row": -2,
   "texture": "alchemia:textures/gui/research_icon/thaumatorium.png"
 }

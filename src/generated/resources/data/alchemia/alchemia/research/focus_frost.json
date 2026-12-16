@@ -16,11 +16,20 @@
   "parents": [
     "alchemia:focus_fire"
   ],
-  "requirements": {
-    "alchemia:aqua": 3,
-    "alchemia:gelum": 6,
-    "alchemia:praecantatio": 3
-  },
+  "requirements": [
+    {
+      "amount": 3,
+      "aspect": "alchemia:aqua"
+    },
+    {
+      "amount": 3,
+      "aspect": "alchemia:praecantatio"
+    },
+    {
+      "amount": 6,
+      "aspect": "alchemia:gelum"
+    }
+  ],
   "row": -5,
   "secondary": true
 }

@@ -17,12 +17,24 @@
   "parents": [
     "alchemia:golem_stone"
   ],
-  "requirements": {
-    "alchemia:metallum": 3,
-    "alchemia:motus": 9,
-    "alchemia:permutatio": 3,
-    "alchemia:spiritus": 9
-  },
+  "requirements": [
+    {
+      "amount": 9,
+      "aspect": "alchemia:spiritus"
+    },
+    {
+      "amount": 9,
+      "aspect": "alchemia:motus"
+    },
+    {
+      "amount": 3,
+      "aspect": "alchemia:metallum"
+    },
+    {
+      "amount": 3,
+      "aspect": "alchemia:permutatio"
+    }
+  ],
   "row": 10,
   "secondary": true
 }

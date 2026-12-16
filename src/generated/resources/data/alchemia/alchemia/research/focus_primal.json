@@ -17,15 +17,36 @@
   "parents": [
     "alchemia:eldritch_minor"
   ],
-  "requirements": {
-    "alchemia:aer": 6,
-    "alchemia:aqua": 6,
-    "alchemia:ignis": 6,
-    "alchemia:ordo": 6,
-    "alchemia:perditio": 6,
-    "alchemia:praecantatio": 6,
-    "alchemia:terra": 6
-  },
+  "requirements": [
+    {
+      "amount": 6,
+      "aspect": "alchemia:aer"
+    },
+    {
+      "amount": 6,
+      "aspect": "alchemia:aqua"
+    },
+    {
+      "amount": 6,
+      "aspect": "alchemia:ignis"
+    },
+    {
+      "amount": 6,
+      "aspect": "alchemia:terra"
+    },
+    {
+      "amount": 6,
+      "aspect": "alchemia:ordo"
+    },
+    {
+      "amount": 6,
+      "aspect": "alchemia:perditio"
+    },
+    {
+      "amount": 6,
+      "aspect": "alchemia:praecantatio"
+    }
+  ],
   "row": 1,
   "warp": 2
 }

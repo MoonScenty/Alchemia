@@ -28,12 +28,24 @@
     "alchemia:upgrade_order",
     "alchemia:upgrade_entropy"
   ],
-  "requirements": {
-    "alchemia:cognitio": 6,
-    "alchemia:potentia": 3,
-    "alchemia:sensus": 3,
-    "alchemia:victus": 3
-  },
+  "requirements": [
+    {
+      "amount": 3,
+      "aspect": "alchemia:victus"
+    },
+    {
+      "amount": 3,
+      "aspect": "alchemia:potentia"
+    },
+    {
+      "amount": 6,
+      "aspect": "alchemia:cognitio"
+    },
+    {
+      "amount": 3,
+      "aspect": "alchemia:sensus"
+    }
+  ],
   "row": 0,
   "warp": 5
 }

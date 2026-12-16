@@ -836,7 +836,6 @@
   "node_type.alchemia.tainted": "Tainted",
   "node_type.alchemia.unstable": "Unstable",
   "note.alchemia.already_carried": "You are already carrying those notes.",
-  "note.alchemia.already_known": "You already know that.",
   "note.alchemia.copy": "Copy these notes",
   "note.alchemia.learned": "You work out %s.",
   "note.alchemia.no_ink": "Your scribing tools have run dry.",

@@ -20,12 +20,24 @@
     "alchemia:bellows",
     "alchemia:tubes"
   ],
-  "requirements": {
-    "alchemia:aer": 3,
-    "alchemia:aqua": 3,
-    "alchemia:praecantatio": 3,
-    "alchemia:vinculum": 3
-  },
+  "requirements": [
+    {
+      "amount": 3,
+      "aspect": "alchemia:praecantatio"
+    },
+    {
+      "amount": 3,
+      "aspect": "alchemia:vinculum"
+    },
+    {
+      "amount": 3,
+      "aspect": "alchemia:aer"
+    },
+    {
+      "amount": 3,
+      "aspect": "alchemia:aqua"
+    }
+  ],
   "row": -3,
   "secondary": true
 }

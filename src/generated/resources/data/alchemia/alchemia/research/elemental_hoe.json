@@ -18,10 +18,19 @@
     "alchemia:thaumium",
     "alchemia:infusion"
   ],
-  "requirements": {
-    "alchemia:instrumentum": 3,
-    "alchemia:messis": 3,
-    "alchemia:victus": 3
-  },
+  "requirements": [
+    {
+      "amount": 3,
+      "aspect": "alchemia:instrumentum"
+    },
+    {
+      "amount": 3,
+      "aspect": "alchemia:victus"
+    },
+    {
+      "amount": 3,
+      "aspect": "alchemia:messis"
+    }
+  ],
   "row": 7
 }

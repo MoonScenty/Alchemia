@@ -19,11 +19,20 @@
   "parents": [
     "alchemia:researcher1"
   ],
-  "requirements": {
-    "alchemia:cognitio": 3,
-    "alchemia:fabrico": 3,
-    "alchemia:perditio": 3
-  },
+  "requirements": [
+    {
+      "amount": 3,
+      "aspect": "alchemia:cognitio"
+    },
+    {
+      "amount": 3,
+      "aspect": "alchemia:fabrico"
+    },
+    {
+      "amount": 3,
+      "aspect": "alchemia:perditio"
+    }
+  ],
   "round": true,
   "row": 2
 }

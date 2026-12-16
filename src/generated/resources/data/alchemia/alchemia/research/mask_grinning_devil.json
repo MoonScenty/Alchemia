@@ -17,11 +17,20 @@
   "parents": [
     "alchemia:armor_fortress"
   ],
-  "requirements": {
-    "alchemia:cognitio": 5,
-    "alchemia:sano": 5,
-    "alchemia:tutamen": 3
-  },
+  "requirements": [
+    {
+      "amount": 5,
+      "aspect": "alchemia:sano"
+    },
+    {
+      "amount": 5,
+      "aspect": "alchemia:cognitio"
+    },
+    {
+      "amount": 3,
+      "aspect": "alchemia:tutamen"
+    }
+  ],
   "row": 8,
   "secondary": true,
   "texture": "alchemia:textures/gui/research_icon/mask_grinning_devil.png"

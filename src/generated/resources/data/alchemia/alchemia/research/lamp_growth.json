@@ -18,12 +18,24 @@
     "alchemia:arcane_lamp",
     "alchemia:infusion"
   ],
-  "requirements": {
-    "alchemia:herba": 6,
-    "alchemia:lux": 3,
-    "alchemia:messis": 3,
-    "alchemia:victus": 3
-  },
+  "requirements": [
+    {
+      "amount": 3,
+      "aspect": "alchemia:lux"
+    },
+    {
+      "amount": 6,
+      "aspect": "alchemia:herba"
+    },
+    {
+      "amount": 3,
+      "aspect": "alchemia:victus"
+    },
+    {
+      "amount": 3,
+      "aspect": "alchemia:messis"
+    }
+  ],
   "row": 3,
   "triggers": {
     "aspects": [

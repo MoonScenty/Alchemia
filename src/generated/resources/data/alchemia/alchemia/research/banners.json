@@ -30,11 +30,20 @@
       ]
     }
   ],
-  "requirements": {
-    "alchemia:pannus": 3,
-    "alchemia:praecantatio": 1,
-    "alchemia:sensus": 3
-  },
+  "requirements": [
+    {
+      "amount": 3,
+      "aspect": "alchemia:sensus"
+    },
+    {
+      "amount": 3,
+      "aspect": "alchemia:pannus"
+    },
+    {
+      "amount": 1,
+      "aspect": "alchemia:praecantatio"
+    }
+  ],
   "row": 8,
   "secondary": true,
   "triggers": {

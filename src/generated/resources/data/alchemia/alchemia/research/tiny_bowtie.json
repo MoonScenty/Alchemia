@@ -13,11 +13,20 @@
       "recipe": "alchemia:golem_bowtie"
     }
   ],
-  "requirements": {
-    "alchemia:iter": 1,
-    "alchemia:lucrum": 1,
-    "alchemia:pannus": 2
-  },
+  "requirements": [
+    {
+      "amount": 2,
+      "aspect": "alchemia:pannus"
+    },
+    {
+      "amount": 1,
+      "aspect": "alchemia:iter"
+    },
+    {
+      "amount": 1,
+      "aspect": "alchemia:lucrum"
+    }
+  ],
   "row": 10,
   "secondary": true,
   "triggers": {

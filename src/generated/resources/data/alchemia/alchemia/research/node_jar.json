@@ -69,11 +69,23 @@
   "parents": [
     "alchemia:node_preserve"
   ],
-  "requirements": {
-    "alchemia:auram": 6,
-    "alchemia:lucrum": 3,
-    "alchemia:motus": 3,
-    "alchemia:permutatio": 3
-  },
+  "requirements": [
+    {
+      "amount": 6,
+      "aspect": "alchemia:auram"
+    },
+    {
+      "amount": 3,
+      "aspect": "alchemia:lucrum"
+    },
+    {
+      "amount": 3,
+      "aspect": "alchemia:permutatio"
+    },
+    {
+      "amount": 3,
+      "aspect": "alchemia:motus"
+    }
+  ],
   "row": 4
 }

@@ -16,9 +16,15 @@
   "parents": [
     "alchemia:thaumium"
   ],
-  "requirements": {
-    "alchemia:metallum": 3,
-    "alchemia:ordo": 3
-  },
+  "requirements": [
+    {
+      "amount": 3,
+      "aspect": "alchemia:metallum"
+    },
+    {
+      "amount": 3,
+      "aspect": "alchemia:ordo"
+    }
+  ],
   "row": 5
 }
