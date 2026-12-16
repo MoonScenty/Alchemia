@@ -1,9 +1,6 @@
 package me.moonscenty.alchemia.client;
 
-import org.joml.Matrix4f;
-
 import com.mojang.blaze3d.vertex.PoseStack;
-import com.mojang.blaze3d.vertex.VertexConsumer;
 
 import me.moonscenty.alchemia.Alchemia;
 import me.moonscenty.alchemia.entity.cult.Cultist;
@@ -12,13 +9,10 @@ import net.minecraft.client.model.HumanoidModel;
 import net.minecraft.client.model.geom.ModelLayers;
 import net.minecraft.client.model.geom.builders.CubeDeformation;
 import net.minecraft.client.model.geom.builders.LayerDefinition;
-import net.minecraft.client.renderer.LightTexture;
 import net.minecraft.client.renderer.MultiBufferSource;
-import net.minecraft.client.renderer.RenderType;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
 import net.minecraft.client.renderer.entity.HumanoidMobRenderer;
 import net.minecraft.client.renderer.entity.layers.HumanoidArmorLayer;
-import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.core.BlockPos;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.Mth;
@@ -28,6 +22,7 @@ import net.minecraft.world.phys.Vec3;
 public class CultistRenderer extends HumanoidMobRenderer<Cultist, HumanoidModel<Cultist>> {
     private static final ResourceLocation SKIN = Alchemia.id("textures/entity/cultist.png");
     private static final ResourceLocation THREAD = Alchemia.id("textures/misc/wispy.png");
+    private static final int THREAD_COLOUR = 0x110011;
 
     public CultistRenderer(EntityRendererProvider.Context context) {
         super(context, new HumanoidModel<>(
@@ -55,49 +50,17 @@ public class CultistRenderer extends HumanoidMobRenderer<Cultist, HumanoidModel<
         thread(cleric, cleric.altar().get(), bob, partial, pose, buffers);
     }
 
+    // original RenderCultist.drawFloatyLine: two crossed sheets to the altar, growing out over ten ticks
     private static void thread(CultistCleric cleric, BlockPos altar, float bob, float partial, PoseStack pose,
             MultiBufferSource buffers) {
         Vec3 here = cleric.getPosition(partial);
-        Vec3 from = new Vec3(0.0, cleric.getEyeHeight() * 1.2, 0.0);
-        Vec3 to = new Vec3(altar.getX() + 0.5 - here.x, altar.getY() + 1.5 - bob - here.y, altar.getZ() + 0.5 - here.z);
-        Vec3 along = to.subtract(from);
-        double length = along.length();
-        int segments = Math.max(2, (int) Math.round(length * 6.0));
-        float time = (cleric.tickCount + partial) * -0.03F;
-        float fade = Math.min(cleric.tickCount, 10) / 10.0F;
-        int alpha = (int) (0.8F * fade * 255);
-        VertexConsumer buffer = buffers.getBuffer(RenderType.entityTranslucent(THREAD));
-        Matrix4f matrix = pose.last().pose();
-        float width = 0.125F;
-        for (int i = 0; i < segments; i++) {
-            float a = (float) i / segments;
-            float b = (float) (i + 1) / segments;
-            Vec3 p = wobble(from.add(along.scale(a)), a, time);
-            Vec3 q = wobble(from.add(along.scale(b)), b, time);
-            float u0 = a * (float) length + time;
-            float u1 = b * (float) length + time;
-            quad(buffer, matrix, p, q, width, u0, u1, alpha);
-        }
-    }
-
-    private static Vec3 wobble(Vec3 at, float share, float time) {
-        float strength = Mth.sin(share * Mth.PI) * 0.5F;
-        float t = share * 10.0F + time;
-        return at.add(Mth.sin(t / 4.0F) * strength, Mth.sin(t / 3.0F) * strength, Mth.sin(t / 2.0F) * strength);
-    }
-
-    private static void quad(VertexConsumer buffer, Matrix4f matrix, Vec3 p, Vec3 q, float width, float u0, float u1,
-            int alpha) {
-        corner(buffer, matrix, p.x, p.y - width, p.z, u0, 1.0F, alpha);
-        corner(buffer, matrix, q.x, q.y - width, q.z, u1, 1.0F, alpha);
-        corner(buffer, matrix, q.x, q.y + width, q.z, u1, 0.0F, alpha);
-        corner(buffer, matrix, p.x, p.y + width, p.z, u0, 0.0F, alpha);
-    }
-
-    private static void corner(VertexConsumer buffer, Matrix4f matrix, double x, double y, double z, float u, float v,
-            int alpha) {
-        buffer.addVertex(matrix, (float) x, (float) y, (float) z).setColor(0x11, 0x00, 0x11, alpha).setUv(u, v)
-                .setOverlay(OverlayTexture.NO_OVERLAY).setLight(LightTexture.FULL_BRIGHT).setNormal(0.0F, 1.0F, 0.0F);
+        Vec3 from = here.add(0.0, cleric.getEyeHeight() * 1.2, 0.0);
+        Vec3 to = new Vec3(altar.getX() + 0.5, altar.getY() + 1.5 - bob, altar.getZ() + 0.5);
+        pose.pushPose();
+        pose.translate(to.x - here.x, to.y - here.y, to.z - here.z);
+        FloatyLine.draw(pose, buffers, from, to, THREAD_COLOUR, THREAD, -0.03F, Math.min(cleric.tickCount, 10) / 10.0F,
+                0.25F, 0.8F);
+        pose.popPose();
     }
 
     @Override

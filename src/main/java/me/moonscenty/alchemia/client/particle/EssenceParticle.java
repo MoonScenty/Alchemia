@@ -26,17 +26,17 @@ public class EssenceParticle extends LegacyParticle {
 
     protected EssenceParticle(ClientLevel level, double x, double y, double z, EssenceOptions options) {
         super(level, x, y, z, LegacySheet.COVER);
-        if (ParticleBudget.outOfSight(x, y, z)) {
+        if (ParticleBudget.outOfSight(x, y, z, 64)) {
             remove();
         }
         this.target = options.target();
         this.count = options.count();
-        this.scale = Mth.sin(count / 2.0F) * 0.1F + 1.0F;
+        this.scale = (Mth.sin(count / 2.0F) * 0.1F + 1.0F) * options.scale();
         double distance = Math.sqrt(distanceToSqr(target.x(), target.y(), target.z()));
         int span = Math.max(1, (int) (distance * 30.0F));
         this.lifetime = span / 2 + random.nextInt(span);
         this.xd = Mth.sin(count / 4.0F) * 0.015F + random.nextGaussian() * 0.002;
-        this.yd = Mth.sin(count / 3.0F) * 0.015F + random.nextGaussian() * 0.002;
+        this.yd = 0.1F + Mth.sin(count / 3.0F) * 0.01F;
         this.zd = Mth.sin(count / 2.0F) * 0.015F + random.nextGaussian() * 0.002;
         float r = ((options.colour() >> 16) & 0xFF) / 255.0F;
         float g = ((options.colour() >> 8) & 0xFF) / 255.0F;

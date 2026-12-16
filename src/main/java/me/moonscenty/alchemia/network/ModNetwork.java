@@ -61,6 +61,8 @@ public class ModNetwork {
         registrar.playToClient(TaintLanding.TYPE, TaintLanding.STREAM_CODEC, (payload, context) -> context.enqueueWork(
                 () -> me.moonscenty.alchemia.client.TaintEffects.landing(context.player().level(), payload.x(),
                         payload.y(), payload.z())));
+        registrar.playToClient(EssentiaSource.TYPE, EssentiaSource.STREAM_CODEC, (payload, context) -> context
+                .enqueueWork(() -> me.moonscenty.alchemia.client.EssentiaStreams.start(payload)));
         registrar.playToClient(BlockSparkle.TYPE, BlockSparkle.STREAM_CODEC, (payload, context) -> context.enqueueWork(
                 () -> me.moonscenty.alchemia.client.BlockSparkles.at(context.player().level(), payload.at(),
                         payload.colour(), payload.count())));

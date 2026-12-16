@@ -72,6 +72,13 @@ public final class TaintEffects {
         }
     }
 
+    // original dropletFX(0.3, 0.1, 0.8)
+    public static void drip(ClientLevel level, BlockPos pos) {
+        Minecraft.getInstance().particleEngine.add(new me.moonscenty.alchemia.client.particle.DropParticle(level,
+                pos.getX() + 0.1F + level.random.nextFloat() * 0.8F, pos.getY(),
+                pos.getZ() + 0.1F + level.random.nextFloat() * 0.8F, 0.3F, 0.1F, 0.8F));
+    }
+
     public static void sploosh(Entity creature) {
         sploosh(creature, 10);
     }

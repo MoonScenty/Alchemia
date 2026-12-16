@@ -21,7 +21,7 @@ public class BubbleParticle extends LegacyParticle {
     public BubbleParticle(ClientLevel level, double x, double y, double z, int colour, int lasts, double rise,
             Kind kind) {
         super(level, x, y, z, LegacySheet.GLOW);
-        if (ParticleBudget.outOfSight(x, y, z)) {
+        if (ParticleBudget.outOfSight(x, y, z, 50)) {
             remove();
         }
         this.rCol = ((colour >> 16) & 0xFF) / 255.0F;

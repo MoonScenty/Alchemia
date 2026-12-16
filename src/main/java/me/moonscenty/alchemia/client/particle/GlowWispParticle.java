@@ -19,7 +19,7 @@ public class GlowWispParticle extends LegacyParticle {
     private GlowWispParticle(ClientLevel level, double x, double y, double z, float size, float r, float g, float b,
             boolean dwindles, float sinks, LegacySheet sheet) {
         super(level, x, y, z, sheet);
-        if (ParticleBudget.outOfSight(x, y, z)) {
+        if (ParticleBudget.outOfSight(x, y, z, 50)) {
             remove();
         }
         this.rCol = r == 0.0F ? 1.0F : r;

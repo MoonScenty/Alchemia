@@ -1443,33 +1443,33 @@ TC4 연구 글에는 있는데 우리 코드에는 없는 동작이다. 글에�
 - ~~[중] 채운 Glass Phial이 빈 것처럼 보인다. TC4는 유리 위에 색 입힌 내용물을 그린다. 우리 모델은 층 순서가 반대다. — `items/ItemEssence.java:45-63` vs `models/item/phial_filled.json`~~ (2026-12-16 고침)
 - [중] Champion 입자를 modifier마다 다르게(Fire·Warp·Bold·Infested 등). — `mods/ChampionMod*.java` vs `client/ChampionEffects.java`
 - [중] 아크 번개(Eldritch Construct·Warden·Crimson Portal): TC4는 `beamh` 리본 호, 끝 반짝이, 엔티티→블록 방향. — `fx/beams/FXArc.java` vs `client/EldritchEffects.java:160-185`
-- [중] Eldritch Construct 목 불꽃이 10배 작고 그림이 다르다(FXSpark). — `EntityEldritchGolem.java:304` vs `EldritchEffects.java:139`
+- ~~[중] Eldritch Construct 목 불꽃이 10배 작고 그림이 다르다(FXSpark). — `EntityEldritchGolem.java:304` vs `EldritchEffects.java:139`~~ (2026-12-16 고침)
 - [중] Eldritch Guardian·Warden 연기(wispFXEG)가 5~10배 작다. — `FXWispEG.java` vs `EldritchEffects.java:20-98`
 - [중] Warden 등장 FXSmokeSpiral이 없다. — `EntityEldritchWarden.java:164-178`
 - [중] Sword of the Zephyr 사용 연출(smokeSpiral). — `ItemElementalSword.java:95-121` vs `ElementalSwordItem.java:84`
 - ~~[중] 반짝이 입자(Infused Stone, Silverwood 잎, Levitator, 발사체, 노드 burst)가 어두운 곳에서 흐리다. TC4는 늘 최대 밝기. — `FXSparkle.java:114`, `FXBurst.java:43` vs `client/CrystalSparks.java`, `NodeEffects.java:91`~~ (2026-12-16 고침)
-- [중] 에센시아 줄기: TC4는 15틱 동안 매 틱 하나, 끝 5틱 줄어듦. 우리는 한 번에 셋. — `ClientTickEventsFML.java:218-262` vs `essentia/EssentiaReach.java:67-76`
+- ~~[중] 에센시아 줄기: TC4는 15틱 동안 매 틱 하나, 끝 5틱 줄어듦. 우리는 한 번에 셋. — `ClientTickEventsFML.java:218-262` vs `essentia/EssentiaReach.java:67-76`~~ (2026-12-16 고침)
 - [중] Equal Trade·Warding·Elemental Shovel 범위 미리보기: TC4는 Warded Glass 이음 그림을 벽 너머로 칠하고 `architect_arrows`를 그린다. — `REHWandHandler.java:287-500` vs `client/TradePreview.java`, `ShovelPreview.java`
 - ~~[중] 연구 페이지 상 숫자가 TC4는 0.5배·검은 테두리. — `UtilsFX.java:846-863` vs `ResearchPageScreen.java:674`~~ (2026-12-16 고침)
 - [중] Aspects 연구 끝 상 쪽: TC4는 발견한 상만 양 숫자와 넷씩, 후광, 스캔한 아이템. — `GuiResearchRecipe.java:100-155,450-560` vs `ResearchPageScreen.java:89-97,471-556`
 - ~~[소] Following Item에 빛줄기가 없어야 한다(4갈래 D의 고침이 TC4와 어긋남). — `RenderFollowingItem.java:24-37` vs `AlchemiaClientSetup.java:465`~~ (2026-12-16 고침)
 - ~~[소, 우리만] Thaumometer 스캔 끝 `learn` 소리. — `item/ThaumometerItem.java:70`~~ (2026-12-16 고침)
-- [소] Arcane Alembic 라벨 크기·자리, 노즐 윗면. — `TileAlembicRenderer.java:169-225` vs `client/AlembicRenderer.java:64-80`
+- ~~[소] Arcane Alembic 라벨 크기·자리, 노즐 윗면. — `TileAlembicRenderer.java:169-225` vs `client/AlembicRenderer.java:64-80`~~ (2026-12-16 고침)
 - ~~[소] Eldritch Orb 빛줄기 끝 색 0xEECCFF, 가운데 밝기. — `RenderEldritchOrb.java:55`~~ (2026-12-16 고침)
 - ~~[소, 우리만] Ethereal Bloom 잎 흔들림. — `client/EtherealBloomRenderer.java:71-104`~~ (2026-12-16 고침)
 - ~~[소] Mana Pod 밝기(하늘빛 0, 3단계부터 몸통). — `TileManaPodRenderer.java:69-84`~~ (2026-12-16 고침)
 - ~~[소] Eldritch Portal 크기 2×2·단계 성장. — `TileEldritchPortalRenderer.java:27-31`~~ (2026-12-16 고침)
-- [소] Crimson Cleric 의식 실(두 장, 반폭 0.25, 길이 성장). — `RenderCultist.java:48-177`
-- [소] Magic Mirror 면 그리는 거리, 불안정 떨림, 틀 옆면. — `TileMirrorRenderer.java:581-639`
+- ~~[소] Crimson Cleric 의식 실(두 장, 반폭 0.25, 길이 성장). — `RenderCultist.java:48-177`~~ (2026-12-16 고침)
+- ~~[소] Magic Mirror 면 그리는 거리, 불안정 떨림, 틀 옆면. — `TileMirrorRenderer.java:581-639`~~ (2026-12-16 고침)
 - ~~[소] Aspect Orb 밝기(주변 빛 + 블록 빛 절반). — `EntityAspectOrb.java:63-81`~~ (2026-12-16 고침)
-- [소] Arcane Bore 노즐 소용돌이(`vortex.png`)가 없다. — `TileArcaneBoreRenderer.java:44-66`
+- ~~[소] Arcane Bore 노즐 소용돌이(`vortex.png`)가 없다. — `TileArcaneBoreRenderer.java:44-66`~~ (2026-12-16 고침)
 - ~~[소] Hellbat Focus 장식 층 `focus_hellbat_orn`이 없다. — `ItemFocusHellbat.java:64-77`~~ (2026-12-16 고침)
 - ~~[소] Nitor 반짝이(FXSparkle)가 없다. — `BlockAiry.java:242-258`~~ (2026-12-16 고침)
 - ~~[소] Tainted Creeper가 생긴 뒤 5틱 sploosh가 없다. — `EntityTaintCreeper.java:184-189`~~ (2026-12-16 고침)
 - ~~[소] 입자 설정 All에서 오염 입자 수가 TC4의 절반, Minimal에서 TC4는 0개. — `ClientProxy.java:955-961` vs `particle/ParticleBudget.java`~~ (2026-12-16 고침)
 - ~~[소] Crucible 넘침 기준 TC4 `> 100`. — `TileCrucible.java:149` vs `client/CrucibleEffects.java`~~ (2026-12-16 고침)
 - ~~[소] 늦게 시작하는 blockSparkle 프레임, 아이템 부스러기 크기 줄임, 입자 거리 컬링. — `FXGeneric.java`, `FXBreaking.java`~~ (2026-12-16 고침)
-- [소] Crusted Taint 밑면 물방울(FXDrop 보라, 40틱 매달림). — `BlockTaint.java:311-323` vs `TaintGroundBlock.java:128`
+- ~~[소] Crusted Taint 밑면 물방울(FXDrop 보라, 40틱 매달림). — `BlockTaint.java:311-323` vs `TaintGroundBlock.java:128`~~ (2026-12-16 고침)
 - ~~[소] 도가니·주입 쪽 상 순서 TC4는 태그 이름순. 주입 고리 각도는 정수 나눗셈. — `GuiResearchRecipe.java:1009,1205,1263`~~ (2026-12-16 고침)
 - ~~[소] Thaumatorium 화면 상 숫자 0.5배 테두리, 넘길 때 스크롤 유지. — `GuiThaumatorium.java:154-247`~~ (2026-12-16 고침)
 - ~~[소] 연구 첫 쪽 글 위치(TC4는 쪽 전체 25 내림). — `GuiResearchRecipe.java:269-283`~~ (2026-12-16 고침)

@@ -31,7 +31,7 @@ public class SwarmParticle extends LegacyParticle {
     public SwarmParticle(ClientLevel level, double x, double y, double z, Entity swarm, float red, float green,
             float blue, float speed, float turns, float lifts) {
         super(level, x, y, z, LegacySheet.COVER);
-        if (ParticleBudget.outOfSight(x, y, z)) {
+        if (ParticleBudget.outOfSight(x, y, z, 64)) {
             remove();
         }
         this.swarm = swarm;

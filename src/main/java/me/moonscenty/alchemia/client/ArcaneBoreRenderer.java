@@ -33,6 +33,9 @@ public class ArcaneBoreRenderer implements BlockEntityRenderer<ArcaneBoreBlockEn
     private static final ResourceLocation GLASS = Alchemia.id("textures/entity/jar.png");
     private static final ResourceLocation BEAM_GREEN = Alchemia.id("textures/misc/bore_beam_1.png");
     private static final ResourceLocation BEAM_ORANGE = Alchemia.id("textures/misc/bore_beam_2.png");
+    private static final ResourceLocation VORTEX = Alchemia.id("textures/misc/vortex.png");
+    // original setBrightness(200)
+    private static final int VORTEX_LIGHT = 200;
     private static final String[] BASE = {"Base", "Side1", "Side2", "NozCrossbar"};
     private static final String[] NOZZLE = {"NozFront", "NozMid"};
     private static final String[] EMITTER = {"Cross1", "Cross3", "Cross2", "Rod"};
@@ -66,6 +69,28 @@ public class ArcaneBoreRenderer implements BlockEntityRenderer<ArcaneBoreBlockEn
             beams(pose, buffers, bore.getBlockPos(), target, bore.getLevel() == null ? 0.0F
                     : bore.getLevel().getGameTime() + partial);
         }
+    }
+
+    private static void vortex(PoseStack pose, VertexConsumer buffer, float down, float spin, float tilt, float size,
+            float opacity) {
+        pose.pushPose();
+        pose.translate(0.0F, down, 0.0F);
+        pose.mulPose(Axis.XP.rotationDegrees(-90.0F));
+        pose.mulPose(Axis.ZP.rotationDegrees(spin));
+        pose.mulPose(Axis.YP.rotationDegrees(tilt));
+        pose.scale(size, size, size);
+        PoseStack.Pose at = pose.last();
+        swirlCorner(buffer, at, -0.5F, 0.5F, 0.0F, 1.0F, opacity);
+        swirlCorner(buffer, at, 0.5F, 0.5F, 1.0F, 1.0F, opacity);
+        swirlCorner(buffer, at, 0.5F, -0.5F, 1.0F, 0.0F, opacity);
+        swirlCorner(buffer, at, -0.5F, -0.5F, 0.0F, 0.0F, opacity);
+        pose.popPose();
+    }
+
+    private static void swirlCorner(VertexConsumer buffer, PoseStack.Pose at, float x, float y, float u, float v,
+            float opacity) {
+        buffer.addVertex(at, x, y, 0.0F).setColor(1.0F, 1.0F, 1.0F, opacity).setUv(u, v)
+                .setOverlay(OverlayTexture.NO_OVERLAY).setLight(VORTEX_LIGHT).setNormal(at, 0.0F, 0.0F, 1.0F);
     }
 
     private static float[] turns(Direction facing) {
@@ -140,6 +165,14 @@ public class ArcaneBoreRenderer implements BlockEntityRenderer<ArcaneBoreBlockEn
             part.render(pose, solid, light, overlay);
         }
         pose.popPose();
+        // original: three swirls in the nozzle mouth, turning against each other
+        net.minecraft.client.Minecraft minecraft = net.minecraft.client.Minecraft.getInstance();
+        float rotation = (minecraft.player == null ? 0 : minecraft.player.tickCount % 45)
+                + minecraft.getTimer().getGameTimeDeltaPartialTick(false);
+        VertexConsumer swirl = buffers.getBuffer(RenderType.entityTranslucent(VORTEX));
+        vortex(pose, swirl, -0.17F, -rotation * 8.0F, 10.0F, 0.4F, 1.0F);
+        vortex(pose, swirl, -0.21F, rotation * 8.0F, 10.0F, 0.3F, 0.8F);
+        vortex(pose, swirl, -0.25F, -rotation * 8.0F, -10.0F, 0.2F, 0.8F);
         pose.pushPose();
         pose.mulPose(Axis.ZP.rotationDegrees(180.0F));
         pose.translate(0.0F, 0.3F, 0.0F);

@@ -132,7 +132,8 @@ public class AlembicBlockEntity extends SyncedBlockEntity implements me.moonscen
 
     // original TileAlembicRenderer: a nozzle toward anything joined there but a plain tube
     public boolean feeds(Direction side) {
-        if (level == null || side.getAxis() == Direction.Axis.Y || !canOutputTo(side)) {
+        // original: a nozzle on any side it gives to, the top included
+        if (level == null || side == Direction.DOWN || !canOutputTo(side)) {
             return false;
         }
         EssentiaTransport there = EssentiaTransport.beside(level, worldPosition, side);

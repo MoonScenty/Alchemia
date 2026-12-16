@@ -136,8 +136,9 @@ public final class EldritchEffects {
         if (random.nextInt(20) == 0) {
             float a = (random.nextFloat() - random.nextFloat()) / 2.0F;
             float b = (random.nextFloat() - random.nextFloat()) / 2.0F;
-            spark(level, golem.getX() + nx + a, neckY + 0.5, golem.getZ() + nz + b, 0.65F + random.nextFloat() * 0.1F,
-                    1.0F, 1.0F);
+            // original proxy.spark: an FXSpark of size 0.3
+            CrystalSparks.spark(level, golem.getX() + nx + a, neckY + 0.5, golem.getZ() + nz + b, 0.3F,
+                    0.65F + random.nextFloat() * 0.1F, 1.0F, 1.0F, 0.8F);
         }
         if (golem.arcing > 0) {
             arc(level, golem.getX(), golem.getY() + golem.getBbHeight() / 2.0, golem.getZ(),

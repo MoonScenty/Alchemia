@@ -6,13 +6,14 @@ public final class ParticleBudget {
     private ParticleBudget() {
     }
 
-    // original FXBubble and kin: born beyond 50 blocks of the viewer, 25 on fast graphics, they never show
-    public static boolean outOfSight(double x, double y, double z) {
+    // original visibleDistance: born beyond this of the viewer, half on fast graphics, they never show
+    public static boolean outOfSight(double x, double y, double z, double fancy) {
         Minecraft client = Minecraft.getInstance();
         if (client.getCameraEntity() == null) {
             return false;
         }
-        double sight = client.options.graphicsMode().get() == net.minecraft.client.GraphicsStatus.FAST ? 25.0 : 50.0;
+        double sight = client.options.graphicsMode().get() == net.minecraft.client.GraphicsStatus.FAST
+                ? fancy / 2.0 : fancy;
         return client.getCameraEntity().distanceToSqr(x, y, z) > sight * sight;
     }
 

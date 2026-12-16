@@ -4,16 +4,12 @@ import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.List;
 
-import org.joml.Vector3f;
-
 import me.moonscenty.alchemia.aspect.Aspect;
-import me.moonscenty.alchemia.particle.EssenceOptions;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Holder;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.entity.BlockEntity;
-import net.minecraft.world.phys.Vec3;
 
 // Pipeless essentia draw for the matrix and similar.
 public final class EssentiaReach {
@@ -64,15 +60,9 @@ public final class EssentiaReach {
         return found;
     }
 
-    private static final int DROPS = 3;
-
+    // original PacketFXEssentiaSource: the clients near the sink run the stream themselves
     public static void thread(ServerLevel level, BlockPos source, BlockPos sink, int colour) {
-        Vec3 from = Vec3.atCenterOf(source);
-        Vector3f to = Vec3.atCenterOf(sink).toVector3f();
-        int first = level.random.nextInt(64);
-        for (int drop = 0; drop < DROPS; drop++) {
-            level.sendParticles(new EssenceOptions(colour, to, first + drop),
-                    from.x, from.y, from.z, 1, 0.0, 0.0, 0.0, 0.0);
-        }
+        net.neoforged.neoforge.network.PacketDistributor.sendToPlayersNear(level, null, sink.getX(), sink.getY(),
+                sink.getZ(), 32.0, new me.moonscenty.alchemia.network.EssentiaSource(source, sink, colour));
     }
 }

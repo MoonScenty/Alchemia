@@ -22,6 +22,8 @@ import org.joml.Matrix4f;
 
 // original TileJarRenderer: liquid rising with the amount, and a label with the aspect drawn on it
 public class JarRenderer implements BlockEntityRenderer<JarBlockEntity> {
+    // original drawTag(x, y, aspect): a label's aspect in dark ink
+    static final int INK = 0xCC1A1A1A;
     private static final ResourceLocation LABEL = Alchemia.id("textures/entity/label.png");
     private static final ResourceLocation LIQUID = Alchemia.id("block/legacy/animatedglow");
     private static final float BOTTOM = 0.0625F;
@@ -90,9 +92,9 @@ public class JarRenderer implements BlockEntityRenderer<JarBlockEntity> {
         pose.translate(0.5F, 0.41F, 0.5F);
         pose.mulPose(Axis.YP.rotationDegrees(180.0F - facing.toYRot()));
         pose.mulPose(Axis.ZP.rotationDegrees(tilt));
-        quad(buffers.getBuffer(RenderType.entityCutoutNoCull(LABEL)), pose, -0.315F, 0.25F, 0xFFFFFF, light, overlay);
-        quad(buffers.getBuffer(RenderType.entityTranslucent(aspect.icon())), pose, -0.316F, 0.168F, aspect.color(),
-                light, overlay);
+        quad(buffers.getBuffer(RenderType.entityCutoutNoCull(LABEL)), pose, -0.315F, 0.25F, 0xFFFFFFFF, light, overlay);
+        quad(buffers.getBuffer(RenderType.entityTranslucent(aspect.icon())), pose, -0.316F, 0.168F, INK, light,
+                overlay);
         pose.popPose();
     }
 
@@ -106,7 +108,7 @@ public class JarRenderer implements BlockEntityRenderer<JarBlockEntity> {
 
     private static void corner(VertexConsumer buffer, PoseStack pose, float x, float y, float z, float u, float v,
             int tint, int light, int overlay) {
-        buffer.addVertex(pose.last().pose(), x, y, z).setColor(tint >> 16 & 0xFF, tint >> 8 & 0xFF, tint & 0xFF, 255)
+        buffer.addVertex(pose.last().pose(), x, y, z).setColor(tint)
                 .setUv(u, v).setOverlay(overlay).setLight(light).setNormal(pose.last(), 0.0F, 0.0F, -1.0F);
     }
 }

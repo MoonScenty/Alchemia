@@ -94,12 +94,17 @@ public class MirrorBlockEntity extends SyncedBlockEntity implements EssentiaHold
 
     private void calm(int by) {
         instability = Math.max(0, instability - by);
-        setChanged();
+        changed();
         MirrorBlockEntity partner = partner();
         if (partner != null) {
             partner.instability = Math.max(0, partner.instability - by);
-            partner.setChanged();
+            partner.changed();
         }
+    }
+
+    // original: the pane shakes by this much while unsettled
+    public int instability() {
+        return instability;
     }
 
     public void remember(GlobalPos partner) {
@@ -140,6 +145,7 @@ public class MirrorBlockEntity extends SyncedBlockEntity implements EssentiaHold
         }
         if (mirror.instability > 0 && mirror.count % SETTLES_EVERY == 0) {
             mirror.instability--;
+            mirror.changed();
         }
         // original checkInstability: order from the vis net calms both ends
         if (mirror.instability > 0) {
@@ -169,7 +175,7 @@ public class MirrorBlockEntity extends SyncedBlockEntity implements EssentiaHold
         partner.receive(item.getItem().copy());
         instability += item.getItem().getCount();
         item.discard();
-        setChanged();
+        changed();
         level.blockEvent(worldPosition, getBlockState().getBlock(), SWIRL, 0);
         return true;
     }
@@ -182,7 +188,7 @@ public class MirrorBlockEntity extends SyncedBlockEntity implements EssentiaHold
         }
         partner.receive(stack.copy());
         instability += stack.getCount();
-        setChanged();
+        changed();
         level.blockEvent(worldPosition, getBlockState().getBlock(), SWIRL, 0);
     }
 
@@ -205,7 +211,7 @@ public class MirrorBlockEntity extends SyncedBlockEntity implements EssentiaHold
             queue.remove(pick);
         }
         instability++;
-        setChanged();
+        changed();
         level.blockEvent(worldPosition, getBlockState().getBlock(), SWIRL, 0);
     }
 
@@ -342,6 +348,7 @@ public class MirrorBlockEntity extends SyncedBlockEntity implements EssentiaHold
     public CompoundTag getUpdateTag(HolderLookup.Provider registries) {
         CompoundTag tag = new CompoundTag();
         tag.putBoolean("linked", linked);
+        tag.putInt("instability", instability);
         return tag;
     }
 

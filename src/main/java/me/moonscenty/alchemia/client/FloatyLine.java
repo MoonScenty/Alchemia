@@ -23,6 +23,12 @@ public final class FloatyLine {
 
     public static void draw(PoseStack pose, MultiBufferSource buffers, Vec3 from, Vec3 to, int colour,
             ResourceLocation texture, float speed, float distance, float width) {
+        draw(pose, buffers, from, to, colour, texture, speed, distance, width, -1.0F);
+    }
+
+    // opacity below zero fades the line out towards its ends
+    public static void draw(PoseStack pose, MultiBufferSource buffers, Vec3 from, Vec3 to, int colour,
+            ResourceLocation texture, float speed, float distance, float width, float opacity) {
         float time = System.nanoTime() / 30000000L;
         int red = (colour >> 16) & 0xFF;
         int green = (colour >> 8) & 0xFF;
@@ -47,7 +53,8 @@ public final class FloatyLine {
                 double dy = cy + Mth.sin((float) ((from.x % 16.0 + along) / 3.0)) * 0.5F * fade;
                 double dz = cz + Mth.sin((float) ((from.y % 16.0 + along) / 2.0)) * 0.5F * fade;
                 float u = (1.0F - share) * dist - time * speed;
-                float[] here = {(float) (dx * share), (float) (dy * share), (float) (dz * share), u, fade};
+                float[] here = {(float) (dx * share), (float) (dy * share), (float) (dz * share), u,
+                    opacity < 0.0F ? fade : opacity};
                 if (last != null) {
                     side(buffer, matrix, last, here, pass == 0, width, red, green, blue);
                 }

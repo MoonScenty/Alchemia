@@ -26,7 +26,7 @@ public class SparkleParticle extends LegacyParticle {
 
     protected SparkleParticle(ClientLevel level, double x, double y, double z, SparkleOptions options) {
         super(level, x, y, z, LegacySheet.GLOW);
-        if (ParticleBudget.outOfSight(x, y, z)) {
+        if (ParticleBudget.outOfSight(x, y, z, 64)) {
             remove();
         }
         this.target = options.target();

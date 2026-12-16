@@ -125,11 +125,10 @@ public class TaintGroundBlock extends Block implements Tainted, Fallable {
 
     @Override
     public void animateTick(BlockState state, Level level, BlockPos pos, RandomSource random) {
-        // original FXDrop in purple from the crust's underside; the obsidian tear is the game's own purple drip
-        if (kind == Kind.CRUST && level.isEmptyBlock(pos.below()) && random.nextInt(10) == 0) {
-            level.addParticle(net.minecraft.core.particles.ParticleTypes.DRIPPING_OBSIDIAN_TEAR,
-                    pos.getX() + 0.1 + random.nextFloat() * 0.8, pos.getY(), pos.getZ() + 0.1 + random.nextFloat() * 0.8,
-                    0.0, 0.0, 0.0);
+        // original dropletFX in purple from the crust's underside
+        if (kind == Kind.CRUST && level.isEmptyBlock(pos.below()) && random.nextInt(10) == 0
+                && level instanceof net.minecraft.client.multiplayer.ClientLevel client) {
+            me.moonscenty.alchemia.client.TaintEffects.drip(client, pos);
         }
     }
 

@@ -61,7 +61,7 @@ public class AlembicRenderer implements BlockEntityRenderer<AlembicBlockEntity> 
         legacy.render("Pot", pose.last(), buffer, -1, light, overlay);
         legacy.render("Panel", pose.last(), buffer, -1, light, overlay);
         pose.popPose();
-        for (Direction side : Direction.Plane.HORIZONTAL) {
+        for (Direction side : Direction.values()) {
             if (alembic.feeds(side)) {
                 ArcaneBoreBaseRenderer.drawNozzle(pose,
                         buffers.getBuffer(RenderType.entityCutoutNoCull(ArcaneBoreRenderer.TEXTURE)), side, light,
@@ -74,10 +74,10 @@ public class AlembicRenderer implements BlockEntityRenderer<AlembicBlockEntity> 
     private static void label(AlembicBlockEntity alembic, me.moonscenty.alchemia.aspect.Aspect aspect, PoseStack pose,
             MultiBufferSource buffers, int light, int overlay) {
         pose.pushPose();
-        pose.translate(0.5F, 0.5F, 0.5F);
+        pose.translate(0.5F, 0.468F, 0.5F);
         pose.mulPose(Axis.YP.rotationDegrees(180.0F - alembic.labelFace().toYRot()));
-        quad(buffers.getBuffer(RenderType.entityCutoutNoCull(LABEL)), pose, -0.376F, 0.22F, 0xFFFFFF, light, overlay);
-        quad(buffers.getBuffer(RenderType.entityTranslucent(aspect.icon())), pose, -0.377F, 0.16F, aspect.color(), light,
+        quad(buffers.getBuffer(RenderType.entityCutoutNoCull(LABEL)), pose, -0.409F, 0.135F, 0xFFFFFFFF, light, overlay);
+        quad(buffers.getBuffer(RenderType.entityTranslucent(aspect.icon())), pose, -0.41F, 0.104F, JarRenderer.INK, light,
                 overlay);
         pose.popPose();
     }
@@ -92,7 +92,7 @@ public class AlembicRenderer implements BlockEntityRenderer<AlembicBlockEntity> 
 
     private static void corner(com.mojang.blaze3d.vertex.VertexConsumer buffer, PoseStack pose, float x, float y, float z,
             float u, float v, int tint, int light, int overlay) {
-        buffer.addVertex(pose.last().pose(), x, y, z).setColor(tint >> 16 & 0xFF, tint >> 8 & 0xFF, tint & 0xFF, 255)
+        buffer.addVertex(pose.last().pose(), x, y, z).setColor(tint)
                 .setUv(u, v).setOverlay(overlay).setLight(light).setNormal(pose.last(), 0.0F, 0.0F, -1.0F);
     }
 }

@@ -23,8 +23,8 @@ public class MirrorRenderer implements BlockEntityRenderer<MirrorBlockEntity> {
     private static final ResourceLocation FRAME_ESSENTIA = Alchemia.id("textures/block/legacy/mirrorframe2.png");
     private static final ResourceLocation PANE = Alchemia.id("textures/block/legacy/mirrorpane.png");
     private static final ResourceLocation PANE_CLEAR = Alchemia.id("textures/block/legacy/mirrorpanetrans.png");
-    private static final double SEES_WITHIN = 32.0 * 32.0;
     private static final float INSET = 0.1875F;
+    private static final int PIXELS = 16;
 
     public MirrorRenderer(BlockEntityRendererProvider.Context context) {
     }
@@ -34,8 +34,11 @@ public class MirrorRenderer implements BlockEntityRenderer<MirrorBlockEntity> {
             int overlay) {
         Direction facing = mirror.getBlockState().getValue(MirrorBlock.FACING);
         var player = Minecraft.getInstance().player;
-        boolean open = mirror.linked() && player != null
-                && player.distanceToSqr(mirror.getBlockPos().getCenter()) < SEES_WITHIN;
+        // original isVisibleTo: in practice always, out to 400 blocks
+        boolean open = mirror.linked() && player != null;
+        // original: an unsettled pane shakes forward and back
+        float shake = mirror.instability() > 0 && mirror.getLevel() != null
+                ? mirror.getLevel().random.nextFloat() * (mirror.instability() / 10000.0F) : 0.0F;
 
         pose.pushPose();
         pose.translate(0.5F, 0.5F, 0.5F);
@@ -43,15 +46,36 @@ public class MirrorRenderer implements BlockEntityRenderer<MirrorBlockEntity> {
                 facing.getStepZ()));
         if (open) {
             quad(pose, buffers.getBuffer(LegacyRenderTypes.mirrorPortal()), -0.5F + 0.01F, INSET, false, light);
-            quad(pose, buffers.getBuffer(RenderType.entityTranslucent(PANE_CLEAR)), -0.5F + 0.02F, 0.0F, true, light);
+            quad(pose, buffers.getBuffer(RenderType.entityTranslucent(PANE_CLEAR)), -0.5F + 0.02F + shake, 0.0F, true,
+                    light);
         } else {
-            quad(pose, buffers.getBuffer(RenderType.entityCutoutNoCull(PANE)), -0.5F + 0.02F, 0.0F, true, light);
+            quad(pose, buffers.getBuffer(RenderType.entityCutoutNoCull(PANE)), -0.5F + 0.02F + shake, 0.0F, true,
+                    light);
         }
         VertexConsumer frame = buffers.getBuffer(RenderType.entityCutoutNoCull(mirror.essentia() ? FRAME_ESSENTIA
                 : FRAME));
         quad(pose, frame, -0.5F + 0.01F, 0.0F, true, light);
         quad(pose, frame, -0.5F + 0.01F + 0.0625F, 0.0F, true, light);
+        edges(pose, frame, -0.5F + 0.01F, -0.5F + 0.01F + 0.0625F, light);
         pose.popPose();
+    }
+
+    // original renderItemIn2D: a strip for every row and column of pixels gives the frame its sides
+    private static void edges(PoseStack pose, VertexConsumer buffer, float y0, float y1, int light) {
+        Matrix4f matrix = pose.last().pose();
+        for (int i = 0; i < PIXELS; i++) {
+            float u = (i + 0.5F) / PIXELS;
+            for (float at : new float[] {-0.5F + i / (float) PIXELS, -0.5F + (i + 1) / (float) PIXELS}) {
+                corner(buffer, pose, matrix, at, y0, -0.5F, u, 0.0F, true, light);
+                corner(buffer, pose, matrix, at, y1, -0.5F, u, 0.0F, true, light);
+                corner(buffer, pose, matrix, at, y1, 0.5F, u, 1.0F, true, light);
+                corner(buffer, pose, matrix, at, y0, 0.5F, u, 1.0F, true, light);
+                corner(buffer, pose, matrix, -0.5F, y0, at, 0.0F, u, true, light);
+                corner(buffer, pose, matrix, 0.5F, y0, at, 1.0F, u, true, light);
+                corner(buffer, pose, matrix, 0.5F, y1, at, 1.0F, u, true, light);
+                corner(buffer, pose, matrix, -0.5F, y1, at, 0.0F, u, true, light);
+            }
+        }
     }
 
     private static void quad(PoseStack pose, VertexConsumer buffer, float y, float inset, boolean textured,

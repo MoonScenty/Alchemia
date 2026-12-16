@@ -14,7 +14,7 @@ public class VentParticle extends LegacyParticle {
 
     public VentParticle(ClientLevel level, double x, double y, double z, double xd, double yd, double zd, int colour) {
         super(level, x, y, z, LegacySheet.COVER);
-        if (ParticleBudget.outOfSight(x, y, z)) {
+        if (ParticleBudget.outOfSight(x, y, z, 50)) {
             remove();
         }
         this.scale = random.nextFloat() * 0.1F + 0.05F;
