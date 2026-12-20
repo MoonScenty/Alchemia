@@ -311,7 +311,6 @@ public final class LegacyAssets {
             all.add(block("legacy/" + grown, grown));
         }
         all.add(block("flux_goo_still", "fluxgoo"));
-        all.add(block("flux_goo_flow", "fluxgoo"));
     }
 
     // ours: plain is the loose part, _mat the picture laid on the wand
@@ -440,8 +439,6 @@ public final class LegacyAssets {
         all.add(block("alchemical_furnace_top_filled", "al_furnace_top_filled"));
         all.add(LegacyAsset.of("textures/gui/alchemical_furnace.png").four("textures/gui/gui_alchemyfurnace.png"));
         all.add(LegacyAsset.of("textures/block/nitor.png").four("textures/items/nitor.png"));
-        all.add(LegacyAsset.of("textures/particle/mote.png").four("textures/misc/particles.png")
-                .cropped(0, 224, 32, 32));
         all.add(LegacyAsset.of("textures/misc/legacy_particles.png").four("textures/misc/particles.png"));
         all.add(LegacyAsset.of("textures/misc/legacy_particles2.png").four("textures/misc/particles2.png"));
 
@@ -493,7 +490,6 @@ public final class LegacyAssets {
             all.add(block("ancient_stone_" + i, "es_" + i));
         }
         all.add(block("ancient_tile", "es_p"));
-        all.add(LegacyAsset.of("textures/block/legacy/ancient_tile.png").four("textures/blocks/es_p.png"));
         for (int i = 1; i <= 4; i++) {
             all.add(block("ancient_rock_" + i, "er_" + i));
         }

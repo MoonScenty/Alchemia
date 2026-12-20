@@ -1,9 +1,6 @@
 {
   "render_type": "minecraft:translucent",
   "textures": {
-    "liquid": "alchemia:block/legacy/animatedglow",
-    "paper": "alchemia:item/jar_label",
-    "writing": "alchemia:item/jar_label_overlay",
     "particle": "alchemia:block/legacy/jar_side",
     "side": "alchemia:block/legacy/jar_side",
     "top": "alchemia:block/legacy/jar_top",

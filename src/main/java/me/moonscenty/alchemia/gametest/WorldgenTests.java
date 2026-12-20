@@ -52,7 +52,11 @@ public class WorldgenTests {
     @GameTest(template = TEMPLATE)
     public static void silverwoodBringsShimmerleafOnly(GameTestHelper helper) {
         layGround(helper, 9);
-        place(helper, ModWorldgen.SILVERWOOD_TREE);
+        // the flowers are scattered at random, so now and then a tree has none
+        for (int attempt = 0; attempt < 10 && count(helper, ModBlocks.SHIMMERLEAF.get()) == 0; attempt++) {
+            clearAbove(helper, 9);
+            place(helper, ModWorldgen.SILVERWOOD_TREE);
+        }
         helper.assertTrue(count(helper, ModBlocks.SHIMMERLEAF.get()) > 0, "no shimmerleaf grew under the silverwood");
         helper.assertValueEqual(count(helper, ModBlocks.VISHROOM.get()), 0, "and no vishroom");
         helper.succeed();

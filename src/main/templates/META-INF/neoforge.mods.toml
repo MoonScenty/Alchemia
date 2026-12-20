@@ -1,17 +1,19 @@
 modLoader="javafml"
 loaderVersion="${loader_version_range}"
 license="${mod_license}"
+issueTrackerURL="https://github.com/MoonScenty/Alchemia/issues"
 
 [[mods]]
 modId="${mod_id}"
 version="${mod_version}"
 displayName="${mod_name}"
 authors="MoonScenty"
-credits="Aspect icons by Lorc (game-icons.net, CC BY 3.0)"
+credits="Azanor, who made Thaumcraft"
+displayURL="https://github.com/MoonScenty/Alchemia"
 description='''
 An addon for Thaumcraft that gets it running on Minecraft 1.21.1.
-Needs the player's own Thaumcraft 4 (1.7.10) and Thaumcraft 5 (1.8.9) jars in the mods folder:
-the gameplay follows Thaumcraft 5.2.4, and the pictures, models and sounds are read from the two jars.
+Needs the player's own Thaumcraft 4 jar (Thaumcraft-1.7.10-4.2.3.5.jar) in the mods folder:
+the gameplay follows Thaumcraft 4.2.3.5, and the pictures, models and sounds are read from that jar.
 '''
 
 [[dependencies.${mod_id}]]
