@@ -1,0 +1,29 @@
+{
+  "type": "thaumicrekindled:arcane_shaped",
+  "key": {
+    "C": {
+      "tag": "minecraft:wool"
+    },
+    "S": {
+      "item": "minecraft:string"
+    }
+  },
+  "pattern": [
+    " S ",
+    "SCS",
+    " S "
+  ],
+  "research": "thaumicrekindled:ench_fabric",
+  "result": {
+    "count": 1,
+    "id": "thaumicrekindled:enchanted_fabric"
+  },
+  "vis": {
+    "thaumicrekindled:aer": 1,
+    "thaumicrekindled:aqua": 1,
+    "thaumicrekindled:ignis": 1,
+    "thaumicrekindled:ordo": 1,
+    "thaumicrekindled:perditio": 1,
+    "thaumicrekindled:terra": 1
+  }
+}

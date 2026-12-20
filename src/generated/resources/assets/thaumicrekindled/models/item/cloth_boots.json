@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "thaumicrekindled:item/cloth_boots",
+    "layer1": "thaumicrekindled:item/cloth_boots_overlay"
+  }
+}

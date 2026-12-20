@@ -1,0 +1,40 @@
+{
+  "category": "thaumicrekindled:artifice",
+  "column": -1,
+  "complexity": 2,
+  "concealed": true,
+  "icon": "thaumicrekindled:traveller_boots",
+  "pages": [
+    {
+      "type": "text",
+      "key": "research.thaumicrekindled.boots_traveller.page"
+    },
+    {
+      "type": "recipe",
+      "recipe": "thaumicrekindled:traveller_boots"
+    }
+  ],
+  "parents": [
+    "thaumicrekindled:ench_fabric",
+    "thaumicrekindled:infusion"
+  ],
+  "requirements": [
+    {
+      "amount": 3,
+      "aspect": "thaumicrekindled:iter"
+    },
+    {
+      "amount": 3,
+      "aspect": "thaumicrekindled:terra"
+    },
+    {
+      "amount": 3,
+      "aspect": "thaumicrekindled:volatus"
+    },
+    {
+      "amount": 3,
+      "aspect": "thaumicrekindled:aqua"
+    }
+  ],
+  "row": 5
+}

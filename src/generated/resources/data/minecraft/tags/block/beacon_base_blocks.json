@@ -1,19 +1,19 @@
 {
   "values": [
-    "alchemia:thaumium_block",
-    "alchemia:travel_stone",
-    "alchemia:barrier_stone",
-    "alchemia:arcane_stone",
-    "alchemia:arcane_stone_bricks",
-    "alchemia:ancient_stone",
-    "alchemia:ancient_stone_no_spawn",
-    "alchemia:ancient_rock",
-    "alchemia:ancient_tile",
-    "alchemia:crusted_stone",
-    "alchemia:tallow_block",
-    "alchemia:golem_fetter",
-    "alchemia:obsidian_tile",
-    "alchemia:obsidian_totem",
-    "alchemia:charged_obsidian_totem"
+    "thaumicrekindled:thaumium_block",
+    "thaumicrekindled:travel_stone",
+    "thaumicrekindled:barrier_stone",
+    "thaumicrekindled:arcane_stone",
+    "thaumicrekindled:arcane_stone_bricks",
+    "thaumicrekindled:ancient_stone",
+    "thaumicrekindled:ancient_stone_no_spawn",
+    "thaumicrekindled:ancient_rock",
+    "thaumicrekindled:ancient_tile",
+    "thaumicrekindled:crusted_stone",
+    "thaumicrekindled:tallow_block",
+    "thaumicrekindled:golem_fetter",
+    "thaumicrekindled:obsidian_tile",
+    "thaumicrekindled:obsidian_totem",
+    "thaumicrekindled:charged_obsidian_totem"
   ]
 }

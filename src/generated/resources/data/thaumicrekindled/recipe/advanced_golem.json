@@ -1,0 +1,63 @@
+{
+  "type": "thaumicrekindled:infusion",
+  "advances": true,
+  "central": [
+    {
+      "item": "thaumicrekindled:straw_golem"
+    },
+    {
+      "item": "thaumicrekindled:wood_golem"
+    },
+    {
+      "item": "thaumicrekindled:tallow_golem"
+    },
+    {
+      "item": "thaumicrekindled:clay_golem"
+    },
+    {
+      "item": "thaumicrekindled:flesh_golem"
+    },
+    {
+      "item": "thaumicrekindled:stone_golem"
+    },
+    {
+      "item": "thaumicrekindled:iron_golem"
+    },
+    {
+      "item": "thaumicrekindled:thaumium_golem"
+    }
+  ],
+  "essentia": {
+    "thaumicrekindled:cognitio": 8,
+    "thaumicrekindled:sensus": 8,
+    "thaumicrekindled:victus": 8
+  },
+  "instability": 3,
+  "research": "thaumicrekindled:advanced_golem",
+  "result": {
+    "components": {
+      "thaumicrekindled:golem_build": {
+        "advanced": true
+      }
+    },
+    "count": 1,
+    "id": "thaumicrekindled:straw_golem"
+  },
+  "ring": [
+    {
+      "item": "minecraft:redstone"
+    },
+    {
+      "item": "minecraft:glowstone_dust"
+    },
+    {
+      "item": "minecraft:gunpowder"
+    },
+    {
+      "item": "thaumicrekindled:jar"
+    },
+    {
+      "item": "thaumicrekindled:zombie_brain"
+    }
+  ]
+}

@@ -1,0 +1,55 @@
+{
+  "auto_unlock": true,
+  "category": "thaumicrekindled:alchemy",
+  "column": 0,
+  "complexity": 0,
+  "icon": "thaumicrekindled:crucible",
+  "pages": [
+    {
+      "type": "text",
+      "key": "research.thaumicrekindled.crucible.page"
+    },
+    {
+      "type": "text",
+      "key": "research.thaumicrekindled.crucible.page.2"
+    },
+    {
+      "type": "text",
+      "key": "research.thaumicrekindled.crucible.page.3"
+    },
+    {
+      "type": "construct",
+      "blocks": [
+        "thaumicrekindled:wand",
+        "minecraft:cauldron"
+      ],
+      "deep": 1,
+      "tall": 2,
+      "wide": 1
+    },
+    {
+      "type": "text",
+      "key": "research.thaumicrekindled.crucible.page.4"
+    },
+    {
+      "type": "recipe",
+      "recipe": [
+        "thaumicrekindled:balanced_shard_from_air",
+        "thaumicrekindled:balanced_shard_from_fire",
+        "thaumicrekindled:balanced_shard_from_water",
+        "thaumicrekindled:balanced_shard_from_earth",
+        "thaumicrekindled:balanced_shard_from_order",
+        "thaumicrekindled:balanced_shard_from_entropy"
+      ]
+    },
+    {
+      "type": "text",
+      "key": "research.thaumicrekindled.crucible.page.5"
+    },
+    {
+      "type": "recipe",
+      "recipe": "thaumicrekindled:salis_mundus_smelting"
+    }
+  ],
+  "row": 0
+}

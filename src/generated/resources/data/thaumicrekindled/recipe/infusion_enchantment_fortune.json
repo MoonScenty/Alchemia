@@ -1,0 +1,25 @@
+{
+  "type": "thaumicrekindled:infusion",
+  "central": {
+    "tag": "minecraft:enchantable/mining_loot"
+  },
+  "enchants": "minecraft:fortune",
+  "essentia": {
+    "thaumicrekindled:instrumentum": 4,
+    "thaumicrekindled:lucrum": 8,
+    "thaumicrekindled:praecantatio": 4
+  },
+  "instability": 3,
+  "research": "thaumicrekindled:infusion_enchantment",
+  "ring": [
+    {
+      "item": "minecraft:iron_pickaxe"
+    },
+    {
+      "item": "minecraft:diamond"
+    },
+    {
+      "item": "thaumicrekindled:salis_mundus"
+    }
+  ]
+}

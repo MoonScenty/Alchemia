@@ -1,0 +1,29 @@
+{
+  "type": "thaumicrekindled:arcane_shaped",
+  "key": {
+    "#": {
+      "item": "minecraft:potato"
+    },
+    "C": {
+      "item": "thaumicrekindled:air_shard"
+    },
+    "Q": {
+      "item": "minecraft:quartz"
+    }
+  },
+  "pattern": [
+    "CQC",
+    "Q#Q",
+    "CQC"
+  ],
+  "research": "thaumicrekindled:focus_shock",
+  "result": {
+    "count": 1,
+    "id": "thaumicrekindled:focus_shock"
+  },
+  "vis": {
+    "thaumicrekindled:aer": 10,
+    "thaumicrekindled:ordo": 10,
+    "thaumicrekindled:perditio": 10
+  }
+}

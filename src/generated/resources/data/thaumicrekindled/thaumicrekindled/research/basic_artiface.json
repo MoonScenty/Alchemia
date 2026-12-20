@@ -1,0 +1,35 @@
+{
+  "auto_unlock": true,
+  "category": "thaumicrekindled:artifice",
+  "column": 0,
+  "complexity": 0,
+  "icon": "thaumicrekindled:primal_charm",
+  "pages": [
+    {
+      "type": "text",
+      "key": "research.thaumicrekindled.basic_artiface.page"
+    },
+    {
+      "type": "recipe",
+      "recipe": "thaumicrekindled:primal_charm"
+    },
+    {
+      "type": "recipe",
+      "recipe": "thaumicrekindled:mundane_amulet"
+    },
+    {
+      "type": "recipe",
+      "recipe": "thaumicrekindled:mundane_ring"
+    },
+    {
+      "type": "recipe",
+      "recipe": "thaumicrekindled:mundane_belt"
+    },
+    {
+      "type": "recipe",
+      "recipe": "thaumicrekindled:mirrored_glass"
+    }
+  ],
+  "round": true,
+  "row": 1
+}

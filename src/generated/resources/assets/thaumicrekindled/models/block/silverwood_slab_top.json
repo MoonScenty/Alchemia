@@ -1,0 +1,8 @@
+{
+  "parent": "thaumicrekindled:block/tc4/slab_top",
+  "textures": {
+    "bottom": "thaumicrekindled:block/silverwood_planks",
+    "side": "thaumicrekindled:block/silverwood_planks",
+    "top": "thaumicrekindled:block/silverwood_planks"
+  }
+}

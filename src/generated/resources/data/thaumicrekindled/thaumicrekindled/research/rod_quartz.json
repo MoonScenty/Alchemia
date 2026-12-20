@@ -1,0 +1,41 @@
+{
+  "category": "thaumicrekindled:thaumaturgy",
+  "column": -5,
+  "complexity": 2,
+  "concealed": true,
+  "icon": "thaumicrekindled:wand_rod_quartz",
+  "pages": [
+    {
+      "type": "text",
+      "key": "research.thaumicrekindled.rod_quartz.page"
+    },
+    {
+      "type": "recipe",
+      "recipe": "thaumicrekindled:wand_rod_quartz"
+    }
+  ],
+  "parents": [
+    "thaumicrekindled:rod_greatwood",
+    "thaumicrekindled:infusion"
+  ],
+  "requirements": [
+    {
+      "amount": 3,
+      "aspect": "thaumicrekindled:instrumentum"
+    },
+    {
+      "amount": 6,
+      "aspect": "thaumicrekindled:ordo"
+    },
+    {
+      "amount": 3,
+      "aspect": "thaumicrekindled:vitreus"
+    },
+    {
+      "amount": 3,
+      "aspect": "thaumicrekindled:praecantatio"
+    }
+  ],
+  "row": 5,
+  "secondary": true
+}

@@ -1,0 +1,12 @@
+{
+  "remove": [
+    "thaumicrekindled:magical_forest",
+    "thaumicrekindled:tainted_land",
+    "thaumicrekindled:eldritch"
+  ],
+  "values": [
+    "#c:is_magical",
+    "minecraft:forest",
+    "minecraft:birch_forest"
+  ]
+}

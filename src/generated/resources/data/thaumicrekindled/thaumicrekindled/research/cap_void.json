@@ -1,0 +1,49 @@
+{
+  "category": "thaumicrekindled:eldritch",
+  "column": 5,
+  "complexity": 3,
+  "concealed": true,
+  "icon": "thaumicrekindled:wand_cap_void",
+  "pages": [
+    {
+      "type": "text",
+      "key": "research.thaumicrekindled.cap_void.page"
+    },
+    {
+      "type": "recipe",
+      "recipe": "thaumicrekindled:wand_cap_void_inert"
+    },
+    {
+      "type": "recipe",
+      "recipe": "thaumicrekindled:wand_cap_void"
+    }
+  ],
+  "parents": [
+    "thaumicrekindled:cap_thaumium",
+    "thaumicrekindled:void_metal"
+  ],
+  "requirements": [
+    {
+      "amount": 5,
+      "aspect": "thaumicrekindled:vacuos"
+    },
+    {
+      "amount": 5,
+      "aspect": "thaumicrekindled:alienis"
+    },
+    {
+      "amount": 3,
+      "aspect": "thaumicrekindled:instrumentum"
+    },
+    {
+      "amount": 3,
+      "aspect": "thaumicrekindled:praecantatio"
+    },
+    {
+      "amount": 3,
+      "aspect": "thaumicrekindled:auram"
+    }
+  ],
+  "row": -1,
+  "warp": 1
+}

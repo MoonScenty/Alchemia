@@ -1,0 +1,29 @@
+{
+  "type": "thaumicrekindled:arcane_shaped",
+  "key": {
+    "#": {
+      "tag": "c:gems/emerald"
+    },
+    "C": {
+      "item": "thaumicrekindled:earth_shard"
+    },
+    "Q": {
+      "item": "minecraft:quartz"
+    }
+  },
+  "pattern": [
+    "CQC",
+    "Q#Q",
+    "CQC"
+  ],
+  "research": "thaumicrekindled:focus_excavation",
+  "result": {
+    "count": 1,
+    "id": "thaumicrekindled:focus_excavation"
+  },
+  "vis": {
+    "thaumicrekindled:ordo": 5,
+    "thaumicrekindled:perditio": 5,
+    "thaumicrekindled:terra": 20
+  }
+}

@@ -1,0 +1,57 @@
+{
+  "multipart": [
+    {
+      "apply": {
+        "model": "thaumicrekindled:block/mnemonic_matrix"
+      }
+    },
+    {
+      "apply": {
+        "model": "thaumicrekindled:block/mnemonic_matrix_down"
+      },
+      "when": {
+        "facing": "down"
+      }
+    },
+    {
+      "apply": {
+        "model": "thaumicrekindled:block/mnemonic_matrix_up"
+      },
+      "when": {
+        "facing": "up"
+      }
+    },
+    {
+      "apply": {
+        "model": "thaumicrekindled:block/mnemonic_matrix_north"
+      },
+      "when": {
+        "facing": "north"
+      }
+    },
+    {
+      "apply": {
+        "model": "thaumicrekindled:block/mnemonic_matrix_south"
+      },
+      "when": {
+        "facing": "south"
+      }
+    },
+    {
+      "apply": {
+        "model": "thaumicrekindled:block/mnemonic_matrix_west"
+      },
+      "when": {
+        "facing": "west"
+      }
+    },
+    {
+      "apply": {
+        "model": "thaumicrekindled:block/mnemonic_matrix_east"
+      },
+      "when": {
+        "facing": "east"
+      }
+    }
+  ]
+}

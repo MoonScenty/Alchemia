@@ -1,0 +1,24 @@
+{
+  "type": "thaumicrekindled:arcane_shaped",
+  "key": {
+    "G": {
+      "item": "thaumicrekindled:wand_rod_quartz"
+    },
+    "S": {
+      "item": "thaumicrekindled:primal_charm"
+    }
+  },
+  "pattern": [
+    "  S",
+    " G ",
+    "G  "
+  ],
+  "research": "thaumicrekindled:rod_quartz_staff",
+  "result": {
+    "count": 1,
+    "id": "thaumicrekindled:wand_rod_quartz_staff"
+  },
+  "vis": {
+    "thaumicrekindled:ordo": 14
+  }
+}

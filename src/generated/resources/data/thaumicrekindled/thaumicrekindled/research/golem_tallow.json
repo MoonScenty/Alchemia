@@ -1,0 +1,48 @@
+{
+  "category": "thaumicrekindled:golemancy",
+  "column": 4,
+  "complexity": 2,
+  "concealed": true,
+  "icon": "thaumicrekindled:tallow_golem",
+  "pages": [
+    {
+      "type": "text",
+      "key": "research.thaumicrekindled.golem_tallow.page"
+    },
+    {
+      "type": "recipe",
+      "recipe": "thaumicrekindled:tallow_block"
+    },
+    {
+      "type": "recipe",
+      "recipe": "thaumicrekindled:tallow_golem"
+    }
+  ],
+  "parents": [
+    "thaumicrekindled:golem_clay",
+    "thaumicrekindled:tallow"
+  ],
+  "requirements": [
+    {
+      "amount": 3,
+      "aspect": "thaumicrekindled:spiritus"
+    },
+    {
+      "amount": 3,
+      "aspect": "thaumicrekindled:motus"
+    },
+    {
+      "amount": 3,
+      "aspect": "thaumicrekindled:corpus"
+    },
+    {
+      "amount": 3,
+      "aspect": "thaumicrekindled:praecantatio"
+    },
+    {
+      "amount": 3,
+      "aspect": "thaumicrekindled:permutatio"
+    }
+  ],
+  "row": 6
+}

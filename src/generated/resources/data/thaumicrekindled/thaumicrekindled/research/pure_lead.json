@@ -1,0 +1,35 @@
+{
+  "category": "thaumicrekindled:alchemy",
+  "column": -2,
+  "concealed": true,
+  "icon": "thaumicrekindled:lead_cluster",
+  "needs": [
+    "c:ores/lead",
+    "c:ingots/lead"
+  ],
+  "pages": [
+    {
+      "type": "text",
+      "key": "research.thaumicrekindled.pure_lead.page"
+    },
+    {
+      "type": "recipe",
+      "recipe": "thaumicrekindled:lead_cluster_from_ore"
+    }
+  ],
+  "parents": [
+    "thaumicrekindled:pure_iron"
+  ],
+  "requirements": [
+    {
+      "amount": 3,
+      "aspect": "thaumicrekindled:metallum"
+    },
+    {
+      "amount": 3,
+      "aspect": "thaumicrekindled:ordo"
+    }
+  ],
+  "row": 9,
+  "secondary": true
+}

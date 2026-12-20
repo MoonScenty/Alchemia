@@ -1,0 +1,15 @@
+{
+  "type": "thaumicrekindled:crucible",
+  "aspects": {
+    "thaumicrekindled:pannus": 2,
+    "thaumicrekindled:vinculum": 2
+  },
+  "catalyst": {
+    "item": "minecraft:string"
+  },
+  "research": "thaumicrekindled:alchemical_manufacture",
+  "result": {
+    "count": 1,
+    "id": "minecraft:cobweb"
+  }
+}

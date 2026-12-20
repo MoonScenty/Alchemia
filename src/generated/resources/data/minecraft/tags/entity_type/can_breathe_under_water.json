@@ -1,8 +1,8 @@
 {
   "values": [
-    "alchemia:eldritch_warden",
-    "alchemia:eldritch_golem",
-    "alchemia:cultist_leader",
-    "alchemia:taintacle_giant"
+    "thaumicrekindled:eldritch_warden",
+    "thaumicrekindled:eldritch_golem",
+    "thaumicrekindled:cultist_leader",
+    "thaumicrekindled:taintacle_giant"
   ]
 }

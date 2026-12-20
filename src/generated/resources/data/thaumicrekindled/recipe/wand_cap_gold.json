@@ -1,0 +1,22 @@
+{
+  "type": "thaumicrekindled:arcane_shaped",
+  "key": {
+    "N": {
+      "tag": "c:nuggets/gold"
+    }
+  },
+  "pattern": [
+    "NNN",
+    "N N"
+  ],
+  "research": "thaumicrekindled:cap_gold",
+  "result": {
+    "count": 1,
+    "id": "thaumicrekindled:wand_cap_gold"
+  },
+  "vis": {
+    "thaumicrekindled:aer": 3,
+    "thaumicrekindled:ignis": 3,
+    "thaumicrekindled:ordo": 3
+  }
+}

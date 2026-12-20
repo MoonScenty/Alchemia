@@ -1,0 +1,25 @@
+{
+  "type": "thaumicrekindled:infusion",
+  "central": {
+    "item": "minecraft:bone"
+  },
+  "essentia": {
+    "thaumicrekindled:exanimis": 6,
+    "thaumicrekindled:perditio": 12,
+    "thaumicrekindled:praecantatio": 6
+  },
+  "instability": 3,
+  "research": "thaumicrekindled:rod_bone",
+  "result": {
+    "count": 1,
+    "id": "thaumicrekindled:wand_rod_bone"
+  },
+  "ring": [
+    {
+      "item": "thaumicrekindled:balanced_shard"
+    },
+    {
+      "item": "thaumicrekindled:entropy_shard"
+    }
+  ]
+}

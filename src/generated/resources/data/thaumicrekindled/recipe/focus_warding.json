@@ -1,0 +1,50 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "thaumicrekindled:config",
+      "option": "allow_warded_stone"
+    }
+  ],
+  "type": "thaumicrekindled:infusion",
+  "central": {
+    "item": "minecraft:nether_star"
+  },
+  "essentia": {
+    "thaumicrekindled:cognitio": 10,
+    "thaumicrekindled:ordo": 25,
+    "thaumicrekindled:terra": 25,
+    "thaumicrekindled:tutamen": 25
+  },
+  "instability": 4,
+  "research": "thaumicrekindled:focus_warding",
+  "result": {
+    "count": 1,
+    "id": "thaumicrekindled:focus_warding"
+  },
+  "ring": [
+    {
+      "item": "thaumicrekindled:quicksilver"
+    },
+    {
+      "item": "thaumicrekindled:earth_shard"
+    },
+    {
+      "item": "minecraft:quartz"
+    },
+    {
+      "item": "thaumicrekindled:order_shard"
+    },
+    {
+      "item": "thaumicrekindled:quicksilver"
+    },
+    {
+      "item": "thaumicrekindled:earth_shard"
+    },
+    {
+      "item": "minecraft:quartz"
+    },
+    {
+      "item": "thaumicrekindled:order_shard"
+    }
+  ]
+}

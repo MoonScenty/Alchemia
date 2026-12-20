@@ -1,0 +1,14 @@
+{
+  "type": "thaumicrekindled:crucible",
+  "aspects": {
+    "thaumicrekindled:praecantatio": 4
+  },
+  "catalyst": {
+    "tag": "c:ingots/iron"
+  },
+  "research": "thaumicrekindled:thaumium",
+  "result": {
+    "count": 1,
+    "id": "thaumicrekindled:thaumium_ingot"
+  }
+}

@@ -1,0 +1,125 @@
+{
+  "category": "thaumicrekindled:golemancy",
+  "column": 8,
+  "complexity": 2,
+  "concealed": true,
+  "icon": "thaumicrekindled:straw_golem",
+  "icon_components": {
+    "thaumicrekindled:golem_build": {
+      "advanced": true
+    }
+  },
+  "icon_cycle": [
+    {
+      "components": {
+        "thaumicrekindled:golem_build": {
+          "advanced": true
+        }
+      },
+      "count": 1,
+      "id": "thaumicrekindled:straw_golem"
+    },
+    {
+      "components": {
+        "thaumicrekindled:golem_build": {
+          "advanced": true
+        }
+      },
+      "count": 1,
+      "id": "thaumicrekindled:wood_golem"
+    },
+    {
+      "components": {
+        "thaumicrekindled:golem_build": {
+          "advanced": true
+        }
+      },
+      "count": 1,
+      "id": "thaumicrekindled:tallow_golem"
+    },
+    {
+      "components": {
+        "thaumicrekindled:golem_build": {
+          "advanced": true
+        }
+      },
+      "count": 1,
+      "id": "thaumicrekindled:clay_golem"
+    },
+    {
+      "components": {
+        "thaumicrekindled:golem_build": {
+          "advanced": true
+        }
+      },
+      "count": 1,
+      "id": "thaumicrekindled:flesh_golem"
+    },
+    {
+      "components": {
+        "thaumicrekindled:golem_build": {
+          "advanced": true
+        }
+      },
+      "count": 1,
+      "id": "thaumicrekindled:stone_golem"
+    },
+    {
+      "components": {
+        "thaumicrekindled:golem_build": {
+          "advanced": true
+        }
+      },
+      "count": 1,
+      "id": "thaumicrekindled:iron_golem"
+    },
+    {
+      "components": {
+        "thaumicrekindled:golem_build": {
+          "advanced": true
+        }
+      },
+      "count": 1,
+      "id": "thaumicrekindled:thaumium_golem"
+    }
+  ],
+  "pages": [
+    {
+      "type": "text",
+      "key": "research.thaumicrekindled.advanced_golem.page"
+    },
+    {
+      "type": "recipe",
+      "recipe": "thaumicrekindled:advanced_golem"
+    }
+  ],
+  "parents": [
+    "thaumicrekindled:infusion",
+    "thaumicrekindled:upgrade_air",
+    "thaumicrekindled:upgrade_earth",
+    "thaumicrekindled:upgrade_fire",
+    "thaumicrekindled:upgrade_water",
+    "thaumicrekindled:upgrade_order",
+    "thaumicrekindled:upgrade_entropy"
+  ],
+  "requirements": [
+    {
+      "amount": 3,
+      "aspect": "thaumicrekindled:victus"
+    },
+    {
+      "amount": 3,
+      "aspect": "thaumicrekindled:potentia"
+    },
+    {
+      "amount": 6,
+      "aspect": "thaumicrekindled:cognitio"
+    },
+    {
+      "amount": 3,
+      "aspect": "thaumicrekindled:sensus"
+    }
+  ],
+  "row": 0,
+  "warp": 5
+}

@@ -1,0 +1,27 @@
+{
+  "type": "thaumicrekindled:infusion",
+  "central": {
+    "item": "thaumicrekindled:wand_cap_thaumium_inert"
+  },
+  "essentia": {
+    "thaumicrekindled:auram": 6,
+    "thaumicrekindled:potentia": 12
+  },
+  "instability": 5,
+  "research": "thaumicrekindled:cap_thaumium",
+  "result": {
+    "count": 1,
+    "id": "thaumicrekindled:wand_cap_thaumium"
+  },
+  "ring": [
+    {
+      "item": "thaumicrekindled:salis_mundus"
+    },
+    {
+      "item": "thaumicrekindled:salis_mundus"
+    },
+    {
+      "item": "thaumicrekindled:salis_mundus"
+    }
+  ]
+}

@@ -1,8 +1,8 @@
-# Alchemia
+# Thaumic Rekindled
 
 **Thaumcraft 4를 Minecraft 1.21.1에서 돌아가게 해 주는 애드온입니다.**
 
-Alchemia는 홀로 서는 모드가 아닙니다. 플레이어가 가진 **Thaumcraft 4** jar가 있어야 하고, 그것을 Minecraft 1.21.1 / NeoForge에서 구동되도록 이어 줍니다.
+Thaumic Rekindled는 홀로 서는 모드가 아닙니다. 플레이어가 가진 **Thaumcraft 4** jar가 있어야 하고, 그것을 Minecraft 1.21.1 / NeoForge에서 구동되도록 이어 줍니다.
 
 - **게임플레이**는 Thaumcraft 4.2.3.5(Minecraft 1.7.10)를 따릅니다. 원본의 기능과 동작을 분석해 1.21.1의 방식(데이터 컴포넌트, 데이터팩, 어태치먼트, 캐퍼빌리티 등)으로 다시 작성했습니다. 원본 코드를 옮겨 적지 않습니다.
 - **그림·모델·소리·파티클**은 원본 Thaumcraft 4 jar에서 실행할 때 읽어 옵니다. 이 저장소와 배포본에는 원본 에셋이 들어 있지 않습니다.
@@ -18,17 +18,17 @@ Alchemia는 홀로 서는 모드가 아닙니다. 플레이어가 가진 **Thaum
 | [TerraBlender](https://modrinth.com/mod/terrablender) | 1.21.1용 4.1.0.8 이상 (Magical Forest와 Tainted Land 생성) |
 | [Curios](https://modrinth.com/mod/curios) | 1.21.1용 9 이상 (장신구 칸) |
 | **[Thaumcraft 4](https://www.curseforge.com/minecraft/mc-mods/thaumcraft/files/2227552)** | `Thaumcraft-1.7.10-4.2.3.5.jar` (클라이언트만) |
-| JEI | 선택. 있으면 Alchemia의 조합법도 보입니다 |
+| JEI | 선택. 있으면 Thaumic Rekindled의 조합법도 보입니다 |
 
 ## 설치
 
 1. Minecraft 1.21.1에 NeoForge를 설치합니다.
-2. `mods/` 폴더에 Alchemia, TerraBlender, Curios를 넣습니다.
+2. `mods/` 폴더에 Thaumic Rekindled, TerraBlender, Curios를 넣습니다.
 3. 같은 `mods/` 폴더에 Thaumcraft 4 jar를 넣습니다. 파일 이름은 상관없습니다.
 
-게임은 Thaumcraft 4 jar를 옛 Forge용이라며 모드로 불러오지 않습니다. 그때 뜨는 경고 화면은 Alchemia가 건너뛰고(다른 경고가 섞여 있으면 그대로 보입니다), jar에서는 그림·모델·소리만 읽습니다. **jar가 없으면 타이틀 화면 대신 안내 화면이 뜹니다.** 거기에 내려받는 페이지를 여는 버튼과 `mods` 폴더를 여는 버튼이 있습니다. 원본 라이선스는 작성자만 배포할 수 있게 하므로, 배포본에 포함하지 않고 자동으로 내려받지도 않습니다.
+게임은 Thaumcraft 4 jar를 옛 Forge용이라며 모드로 불러오지 않습니다. 그때 뜨는 경고 화면은 Thaumic Rekindled가 건너뛰고(다른 경고가 섞여 있으면 그대로 보입니다), jar에서는 그림·모델·소리만 읽습니다. **jar가 없으면 타이틀 화면 대신 안내 화면이 뜹니다.** 거기에 내려받는 페이지를 여는 버튼과 `mods` 폴더를 여는 버튼이 있습니다. 원본 라이선스는 작성자만 배포할 수 있게 하므로, 배포본에 포함하지 않고 자동으로 내려받지도 않습니다.
 
-전용 서버에는 Alchemia, TerraBlender, Curios만 있으면 됩니다. Thaumcraft 4 jar는 접속하는 클라이언트마다 필요합니다.
+전용 서버에는 Thaumic Rekindled, TerraBlender, Curios만 있으면 됩니다. Thaumcraft 4 jar는 접속하는 클라이언트마다 필요합니다.
 
 ## 조작
 
@@ -62,9 +62,9 @@ Alchemia는 홀로 서는 모드가 아닙니다. 플레이어가 가진 **Thaum
 ```
 
 ```
-src/main/java/me/moonscenty/alchemia/
-  Alchemia.java          모드 진입점
-  AlchemiaConfig.java    설정
+src/main/java/me/moonscenty/thaumicrekindled/
+  ThaumicRekindled.java          모드 진입점
+  ThaumicRekindledConfig.java    설정
   client/                클라이언트 전용 코드
   client/legacy/         원본 jar에서 에셋을 읽어 오는 곳
   gametest/              게임 테스트 (배포본에는 들어가지 않음)

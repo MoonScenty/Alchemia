@@ -1,0 +1,47 @@
+{
+  "type": "thaumicrekindled:infusion",
+  "central": {
+    "item": "minecraft:leather_chestplate"
+  },
+  "essentia": {
+    "thaumicrekindled:iter": 16,
+    "thaumicrekindled:machina": 32,
+    "thaumicrekindled:potentia": 32,
+    "thaumicrekindled:volatus": 32
+  },
+  "instability": 6,
+  "research": "thaumicrekindled:hover_harness",
+  "result": {
+    "count": 1,
+    "id": "thaumicrekindled:thaumostatic_harness"
+  },
+  "ring": [
+    {
+      "item": "thaumicrekindled:air_shard"
+    },
+    {
+      "item": "thaumicrekindled:air_shard"
+    },
+    {
+      "item": "thaumicrekindled:greatwood_planks"
+    },
+    {
+      "item": "thaumicrekindled:greatwood_planks"
+    },
+    {
+      "item": "minecraft:comparator"
+    },
+    {
+      "item": "minecraft:gold_ingot"
+    },
+    {
+      "item": "minecraft:gold_ingot"
+    },
+    {
+      "tag": "c:ingots/iron"
+    },
+    {
+      "tag": "c:ingots/iron"
+    }
+  ]
+}

@@ -1,0 +1,34 @@
+{
+  "category": "thaumicrekindled:thaumaturgy",
+  "column": 4,
+  "icon": "thaumicrekindled:focus_pouch",
+  "pages": [
+    {
+      "type": "text",
+      "key": "research.thaumicrekindled.focus_pouch.page"
+    },
+    {
+      "type": "recipe",
+      "recipe": "thaumicrekindled:focus_pouch"
+    }
+  ],
+  "parents": [
+    "thaumicrekindled:focus_fire"
+  ],
+  "requirements": [
+    {
+      "amount": 6,
+      "aspect": "thaumicrekindled:vacuos"
+    },
+    {
+      "amount": 3,
+      "aspect": "thaumicrekindled:praecantatio"
+    },
+    {
+      "amount": 3,
+      "aspect": "thaumicrekindled:instrumentum"
+    }
+  ],
+  "row": -1,
+  "secondary": true
+}

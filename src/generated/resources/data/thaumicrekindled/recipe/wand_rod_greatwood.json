@@ -1,0 +1,20 @@
+{
+  "type": "thaumicrekindled:arcane_shaped",
+  "key": {
+    "G": {
+      "item": "thaumicrekindled:greatwood_log"
+    }
+  },
+  "pattern": [
+    " G",
+    "G "
+  ],
+  "research": "thaumicrekindled:rod_greatwood",
+  "result": {
+    "count": 1,
+    "id": "thaumicrekindled:wand_rod_greatwood"
+  },
+  "vis": {
+    "thaumicrekindled:perditio": 3
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "K": {
+      "item": "thaumicrekindled:knowledge_fragment"
+    }
+  },
+  "pattern": [
+    "KKK",
+    "KKK",
+    "KKK"
+  ],
+  "result": {
+    "components": {
+      "thaumicrekindled:unknown_note": {}
+    },
+    "count": 1,
+    "id": "thaumicrekindled:research_notes"
+  }
+}

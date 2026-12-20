@@ -1,0 +1,35 @@
+{
+  "category": "thaumicrekindled:alchemy",
+  "column": -4,
+  "concealed": true,
+  "icon": "thaumicrekindled:copper_cluster",
+  "pages": [
+    {
+      "type": "text",
+      "key": "research.thaumicrekindled.pure_copper.page"
+    },
+    {
+      "type": "recipe",
+      "recipe": "thaumicrekindled:copper_cluster_from_ore"
+    }
+  ],
+  "parents": [
+    "thaumicrekindled:pure_iron"
+  ],
+  "requirements": [
+    {
+      "amount": 3,
+      "aspect": "thaumicrekindled:metallum"
+    },
+    {
+      "amount": 2,
+      "aspect": "thaumicrekindled:ordo"
+    },
+    {
+      "amount": 1,
+      "aspect": "thaumicrekindled:permutatio"
+    }
+  ],
+  "row": 5,
+  "secondary": true
+}

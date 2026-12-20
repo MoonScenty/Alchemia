@@ -1,0 +1,37 @@
+{
+  "type": "thaumicrekindled:infusion",
+  "central": {
+    "item": "thaumicrekindled:arcane_lamp"
+  },
+  "essentia": {
+    "thaumicrekindled:herba": 16,
+    "thaumicrekindled:lux": 8,
+    "thaumicrekindled:victus": 16
+  },
+  "instability": 4,
+  "research": "thaumicrekindled:lamp_growth",
+  "result": {
+    "count": 1,
+    "id": "thaumicrekindled:growth_lamp"
+  },
+  "ring": [
+    {
+      "item": "minecraft:gold_ingot"
+    },
+    {
+      "item": "minecraft:bone_meal"
+    },
+    {
+      "item": "thaumicrekindled:earth_shard"
+    },
+    {
+      "item": "minecraft:gold_ingot"
+    },
+    {
+      "item": "minecraft:bone_meal"
+    },
+    {
+      "item": "thaumicrekindled:earth_shard"
+    }
+  ]
+}

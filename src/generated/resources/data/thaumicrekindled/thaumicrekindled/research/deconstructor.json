@@ -1,0 +1,38 @@
+{
+  "category": "thaumicrekindled:basics",
+  "column": 6,
+  "icon": "thaumicrekindled:deconstruction_table",
+  "pages": [
+    {
+      "type": "text",
+      "key": "research.thaumicrekindled.deconstructor.page"
+    },
+    {
+      "type": "recipe",
+      "recipe": "thaumicrekindled:deconstruction_table"
+    },
+    {
+      "type": "text",
+      "key": "research.thaumicrekindled.deconstructor.page.2"
+    }
+  ],
+  "parents": [
+    "thaumicrekindled:researcher1"
+  ],
+  "requirements": [
+    {
+      "amount": 3,
+      "aspect": "thaumicrekindled:cognitio"
+    },
+    {
+      "amount": 3,
+      "aspect": "thaumicrekindled:fabrico"
+    },
+    {
+      "amount": 3,
+      "aspect": "thaumicrekindled:perditio"
+    }
+  ],
+  "round": true,
+  "row": 2
+}

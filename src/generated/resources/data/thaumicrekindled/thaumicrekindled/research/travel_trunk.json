@@ -1,0 +1,74 @@
+{
+  "category": "thaumicrekindled:golemancy",
+  "column": 0,
+  "complexity": 2,
+  "concealed": true,
+  "icon": "thaumicrekindled:traveling_trunk",
+  "pages": [
+    {
+      "type": "text",
+      "key": "research.thaumicrekindled.travel_trunk.page"
+    },
+    {
+      "type": "recipe",
+      "recipe": "thaumicrekindled:traveling_trunk"
+    },
+    {
+      "type": "text",
+      "key": "research.thaumicrekindled.travel_trunk.page.2"
+    },
+    {
+      "type": "text",
+      "gate": "thaumicrekindled:upgrade_air",
+      "key": "research.thaumicrekindled.travel_trunk.page.3"
+    },
+    {
+      "type": "text",
+      "gate": "thaumicrekindled:upgrade_earth",
+      "key": "research.thaumicrekindled.travel_trunk.page.4"
+    },
+    {
+      "type": "text",
+      "gate": "thaumicrekindled:upgrade_fire",
+      "key": "research.thaumicrekindled.travel_trunk.page.5"
+    },
+    {
+      "type": "text",
+      "gate": "thaumicrekindled:upgrade_water",
+      "key": "research.thaumicrekindled.travel_trunk.page.6"
+    },
+    {
+      "type": "text",
+      "gate": "thaumicrekindled:upgrade_order",
+      "key": "research.thaumicrekindled.travel_trunk.page.7"
+    },
+    {
+      "type": "text",
+      "gate": "thaumicrekindled:upgrade_entropy",
+      "key": "research.thaumicrekindled.travel_trunk.page.8"
+    }
+  ],
+  "parents": [
+    "thaumicrekindled:infusion",
+    "thaumicrekindled:golem_wood"
+  ],
+  "requirements": [
+    {
+      "amount": 3,
+      "aspect": "thaumicrekindled:spiritus"
+    },
+    {
+      "amount": 3,
+      "aspect": "thaumicrekindled:iter"
+    },
+    {
+      "amount": 3,
+      "aspect": "thaumicrekindled:arbor"
+    },
+    {
+      "amount": 3,
+      "aspect": "thaumicrekindled:vacuos"
+    }
+  ],
+  "row": 4
+}

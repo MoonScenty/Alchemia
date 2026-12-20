@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "building",
+  "group": "planks",
+  "ingredients": [
+    {
+      "tag": "thaumicrekindled:greatwood_logs"
+    }
+  ],
+  "result": {
+    "count": 4,
+    "id": "thaumicrekindled:greatwood_planks"
+  }
+}

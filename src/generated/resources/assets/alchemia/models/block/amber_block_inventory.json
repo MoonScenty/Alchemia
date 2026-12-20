@@ -1,7 +1,0 @@
-{
-  "parent": "alchemia:block/tc4/cube_all",
-  "render_type": "minecraft:translucent",
-  "textures": {
-    "all": "alchemia:block/amber_block_top"
-  }
-}

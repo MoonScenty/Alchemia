@@ -1,0 +1,22 @@
+{
+  "type": "thaumicrekindled:infusion",
+  "central": {
+    "tag": "thaumicrekindled:enchantable/haste"
+  },
+  "enchants": "thaumicrekindled:haste",
+  "essentia": {
+    "thaumicrekindled:iter": 8,
+    "thaumicrekindled:praecantatio": 4,
+    "thaumicrekindled:volatus": 8
+  },
+  "instability": 3,
+  "research": "thaumicrekindled:infusion_enchantment",
+  "ring": [
+    {
+      "item": "thaumicrekindled:nitor"
+    },
+    {
+      "item": "thaumicrekindled:salis_mundus"
+    }
+  ]
+}

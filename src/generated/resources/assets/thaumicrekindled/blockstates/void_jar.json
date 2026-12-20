@@ -1,0 +1,16 @@
+{
+  "variants": {
+    "facing=east": {
+      "model": "thaumicrekindled:block/void_jar/jar"
+    },
+    "facing=north": {
+      "model": "thaumicrekindled:block/void_jar/jar"
+    },
+    "facing=south": {
+      "model": "thaumicrekindled:block/void_jar/jar"
+    },
+    "facing=west": {
+      "model": "thaumicrekindled:block/void_jar/jar"
+    }
+  }
+}

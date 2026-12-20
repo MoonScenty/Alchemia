@@ -1,0 +1,36 @@
+{
+  "category": "thaumicrekindled:artifice",
+  "column": -7,
+  "complexity": 2,
+  "concealed": true,
+  "icon": "thaumicrekindled:elemental_hoe",
+  "pages": [
+    {
+      "type": "text",
+      "key": "research.thaumicrekindled.elemental_hoe.page"
+    },
+    {
+      "type": "recipe",
+      "recipe": "thaumicrekindled:elemental_hoe"
+    }
+  ],
+  "parents": [
+    "thaumicrekindled:thaumium",
+    "thaumicrekindled:infusion"
+  ],
+  "requirements": [
+    {
+      "amount": 3,
+      "aspect": "thaumicrekindled:instrumentum"
+    },
+    {
+      "amount": 3,
+      "aspect": "thaumicrekindled:victus"
+    },
+    {
+      "amount": 3,
+      "aspect": "thaumicrekindled:messis"
+    }
+  ],
+  "row": 7
+}

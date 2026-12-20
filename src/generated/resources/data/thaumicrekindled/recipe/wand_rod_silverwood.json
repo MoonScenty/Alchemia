@@ -1,0 +1,44 @@
+{
+  "type": "thaumicrekindled:infusion",
+  "central": {
+    "item": "thaumicrekindled:silverwood_log"
+  },
+  "essentia": {
+    "thaumicrekindled:aer": 9,
+    "thaumicrekindled:aqua": 9,
+    "thaumicrekindled:ignis": 9,
+    "thaumicrekindled:ordo": 9,
+    "thaumicrekindled:perditio": 9,
+    "thaumicrekindled:praecantatio": 9,
+    "thaumicrekindled:terra": 9
+  },
+  "instability": 5,
+  "research": "thaumicrekindled:rod_silverwood",
+  "result": {
+    "count": 1,
+    "id": "thaumicrekindled:wand_rod_silverwood"
+  },
+  "ring": [
+    {
+      "item": "thaumicrekindled:balanced_shard"
+    },
+    {
+      "item": "thaumicrekindled:air_shard"
+    },
+    {
+      "item": "thaumicrekindled:fire_shard"
+    },
+    {
+      "item": "thaumicrekindled:water_shard"
+    },
+    {
+      "item": "thaumicrekindled:earth_shard"
+    },
+    {
+      "item": "thaumicrekindled:order_shard"
+    },
+    {
+      "item": "thaumicrekindled:entropy_shard"
+    }
+  ]
+}

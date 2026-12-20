@@ -1,0 +1,43 @@
+{
+  "auto_unlock": true,
+  "category": "thaumicrekindled:basics",
+  "column": -2,
+  "complexity": 0,
+  "icon": "thaumicrekindled:greatwood_sapling",
+  "pages": [
+    {
+      "type": "text",
+      "key": "research.thaumicrekindled.plants.page"
+    },
+    {
+      "type": "recipe",
+      "recipe": "thaumicrekindled:greatwood_planks"
+    },
+    {
+      "type": "text",
+      "key": "research.thaumicrekindled.plants.page.2"
+    },
+    {
+      "type": "recipe",
+      "recipe": "thaumicrekindled:silverwood_planks"
+    },
+    {
+      "type": "text",
+      "key": "research.thaumicrekindled.plants.page.3"
+    },
+    {
+      "type": "text",
+      "key": "research.thaumicrekindled.plants.page.4"
+    },
+    {
+      "type": "text",
+      "key": "research.thaumicrekindled.plants.page.5"
+    },
+    {
+      "type": "text",
+      "key": "research.thaumicrekindled.plants.page.6"
+    }
+  ],
+  "round": true,
+  "row": -4
+}

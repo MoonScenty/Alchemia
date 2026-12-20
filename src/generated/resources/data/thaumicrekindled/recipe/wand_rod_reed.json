@@ -1,0 +1,25 @@
+{
+  "type": "thaumicrekindled:infusion",
+  "central": {
+    "item": "minecraft:sugar_cane"
+  },
+  "essentia": {
+    "thaumicrekindled:aer": 12,
+    "thaumicrekindled:motus": 6,
+    "thaumicrekindled:praecantatio": 6
+  },
+  "instability": 3,
+  "research": "thaumicrekindled:rod_reed",
+  "result": {
+    "count": 1,
+    "id": "thaumicrekindled:wand_rod_reed"
+  },
+  "ring": [
+    {
+      "item": "thaumicrekindled:balanced_shard"
+    },
+    {
+      "item": "thaumicrekindled:air_shard"
+    }
+  ]
+}

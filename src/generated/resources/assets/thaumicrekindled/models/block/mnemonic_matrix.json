@@ -1,0 +1,58 @@
+{
+  "elements": [
+    {
+      "faces": {
+        "down": {
+          "texture": "#all",
+          "uv": [
+            3,
+            13,
+            13,
+            3
+          ]
+        },
+        "east": {
+          "texture": "#all",
+          "uv": [
+            3,
+            3,
+            13,
+            13
+          ]
+        },
+        "north": {
+          "texture": "#all",
+          "uv": [
+            3,
+            3,
+            13,
+            13
+          ]
+        },
+        "south": {
+          "texture": "#all"
+        },
+        "up": {
+          "texture": "#all"
+        },
+        "west": {
+          "texture": "#all"
+        }
+      },
+      "from": [
+        3,
+        3,
+        3
+      ],
+      "to": [
+        13,
+        13,
+        13
+      ]
+    }
+  ],
+  "textures": {
+    "all": "thaumicrekindled:block/legacy/brain_box",
+    "particle": "thaumicrekindled:block/legacy/brain_box"
+  }
+}

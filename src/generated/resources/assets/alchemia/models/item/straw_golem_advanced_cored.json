@@ -1,8 +1,0 @@
-{
-  "parent": "minecraft:item/generated",
-  "textures": {
-    "layer0": "alchemia:item/straw_golem",
-    "layer1": "alchemia:item/golem_over_adv",
-    "layer2": "alchemia:item/golem_over_core"
-  }
-}

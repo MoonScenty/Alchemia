@@ -1,0 +1,29 @@
+{
+  "category": "thaumicrekindled:alchemy",
+  "column": 2,
+  "icon": "thaumicrekindled:nitor",
+  "pages": [
+    {
+      "type": "text",
+      "key": "research.thaumicrekindled.nitor.page"
+    },
+    {
+      "type": "recipe",
+      "recipe": "thaumicrekindled:nitor"
+    }
+  ],
+  "parents": [
+    "thaumicrekindled:crucible"
+  ],
+  "requirements": [
+    {
+      "amount": 3,
+      "aspect": "thaumicrekindled:lux"
+    },
+    {
+      "amount": 1,
+      "aspect": "thaumicrekindled:ignis"
+    }
+  ],
+  "row": -1
+}

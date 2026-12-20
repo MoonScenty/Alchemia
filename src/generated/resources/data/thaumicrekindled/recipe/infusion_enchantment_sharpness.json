@@ -1,0 +1,21 @@
+{
+  "type": "thaumicrekindled:infusion",
+  "central": {
+    "tag": "minecraft:enchantable/sharp_weapon"
+  },
+  "enchants": "minecraft:sharpness",
+  "essentia": {
+    "thaumicrekindled:praecantatio": 4,
+    "thaumicrekindled:telum": 8
+  },
+  "instability": 2,
+  "research": "thaumicrekindled:infusion_enchantment",
+  "ring": [
+    {
+      "item": "minecraft:iron_sword"
+    },
+    {
+      "item": "thaumicrekindled:salis_mundus"
+    }
+  ]
+}

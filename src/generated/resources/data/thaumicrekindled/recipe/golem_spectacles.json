@@ -1,0 +1,23 @@
+{
+  "type": "thaumicrekindled:arcane_shaped",
+  "key": {
+    "G": {
+      "item": "minecraft:glass"
+    },
+    "I": {
+      "item": "minecraft:iron_ingot"
+    }
+  },
+  "pattern": [
+    "GIG"
+  ],
+  "research": "thaumicrekindled:tiny_glasses",
+  "result": {
+    "count": 1,
+    "id": "thaumicrekindled:golem_spectacles"
+  },
+  "vis": {
+    "thaumicrekindled:aer": 4,
+    "thaumicrekindled:aqua": 4
+  }
+}

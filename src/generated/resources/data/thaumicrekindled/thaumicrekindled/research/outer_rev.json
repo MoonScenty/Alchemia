@@ -1,0 +1,35 @@
+{
+  "category": "thaumicrekindled:eldritch",
+  "column": -5,
+  "icon": "minecraft:air",
+  "lost": true,
+  "pages": [
+    {
+      "type": "text",
+      "key": "research.thaumicrekindled.outer_rev.page"
+    }
+  ],
+  "parents": [
+    "thaumicrekindled:enter_outer"
+  ],
+  "requirements": [
+    {
+      "amount": 4,
+      "aspect": "thaumicrekindled:alienis"
+    },
+    {
+      "amount": 4,
+      "aspect": "thaumicrekindled:cognitio"
+    }
+  ],
+  "row": 3,
+  "secondary": true,
+  "special": true,
+  "texture": "thaumicrekindled:textures/gui/research_icon/outer_rev.png",
+  "triggers": {
+    "blocks": [
+      "thaumicrekindled:glyphed_stone",
+      "thaumicrekindled:runed_stone"
+    ]
+  }
+}

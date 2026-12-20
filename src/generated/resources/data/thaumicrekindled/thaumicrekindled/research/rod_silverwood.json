@@ -1,0 +1,35 @@
+{
+  "category": "thaumicrekindled:thaumaturgy",
+  "column": -2,
+  "complexity": 3,
+  "icon": "thaumicrekindled:wand_rod_silverwood",
+  "pages": [
+    {
+      "type": "text",
+      "key": "research.thaumicrekindled.rod_silverwood.page"
+    },
+    {
+      "type": "recipe",
+      "recipe": "thaumicrekindled:wand_rod_silverwood"
+    }
+  ],
+  "parents": [
+    "thaumicrekindled:rod_greatwood",
+    "thaumicrekindled:infusion"
+  ],
+  "requirements": [
+    {
+      "amount": 6,
+      "aspect": "thaumicrekindled:instrumentum"
+    },
+    {
+      "amount": 6,
+      "aspect": "thaumicrekindled:arbor"
+    },
+    {
+      "amount": 9,
+      "aspect": "thaumicrekindled:praecantatio"
+    }
+  ],
+  "row": 5
+}

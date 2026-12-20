@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "thaumicrekindled:block/greatwood_slab"
+    },
+    "type=double": {
+      "model": "thaumicrekindled:block/greatwood_planks"
+    },
+    "type=top": {
+      "model": "thaumicrekindled:block/greatwood_slab_top"
+    }
+  }
+}

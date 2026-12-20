@@ -1,0 +1,49 @@
+{
+  "category": "thaumicrekindled:golemancy",
+  "column": -7,
+  "complexity": 3,
+  "concealed": true,
+  "icon": "thaumicrekindled:golem_core_use",
+  "pages": [
+    {
+      "type": "text",
+      "key": "research.thaumicrekindled.core_use.page"
+    },
+    {
+      "type": "text",
+      "key": "research.thaumicrekindled.core_use.page.2"
+    },
+    {
+      "type": "recipe",
+      "recipe": "thaumicrekindled:golem_core_use"
+    },
+    {
+      "type": "text",
+      "gate": "thaumicrekindled:upgrade_air",
+      "key": "research.thaumicrekindled.core_use.page.3"
+    }
+  ],
+  "parents": [
+    "thaumicrekindled:core_empty",
+    "thaumicrekindled:infusion"
+  ],
+  "requirements": [
+    {
+      "amount": 3,
+      "aspect": "thaumicrekindled:instrumentum"
+    },
+    {
+      "amount": 3,
+      "aspect": "thaumicrekindled:permutatio"
+    },
+    {
+      "amount": 3,
+      "aspect": "thaumicrekindled:machina"
+    },
+    {
+      "amount": 3,
+      "aspect": "thaumicrekindled:humanus"
+    }
+  ],
+  "row": 0
+}

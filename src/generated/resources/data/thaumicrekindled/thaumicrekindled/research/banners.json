@@ -1,0 +1,55 @@
+{
+  "category": "thaumicrekindled:artifice",
+  "column": 4,
+  "hidden": true,
+  "icon": "thaumicrekindled:banner",
+  "icon_components": {
+    "minecraft:base_color": "purple"
+  },
+  "pages": [
+    {
+      "type": "text",
+      "key": "research.thaumicrekindled.banners.page"
+    },
+    {
+      "type": "recipe",
+      "recipe": [
+        "thaumicrekindled:banner_white",
+        "thaumicrekindled:banner_orange",
+        "thaumicrekindled:banner_magenta",
+        "thaumicrekindled:banner_light_blue",
+        "thaumicrekindled:banner_yellow",
+        "thaumicrekindled:banner_lime",
+        "thaumicrekindled:banner_pink",
+        "thaumicrekindled:banner_gray",
+        "thaumicrekindled:banner_light_gray",
+        "thaumicrekindled:banner_cyan",
+        "thaumicrekindled:banner_purple",
+        "thaumicrekindled:banner_blue",
+        "thaumicrekindled:banner_brown",
+        "thaumicrekindled:banner_green",
+        "thaumicrekindled:banner_red",
+        "thaumicrekindled:banner_black"
+      ]
+    }
+  ],
+  "requirements": [
+    {
+      "amount": 3,
+      "aspect": "thaumicrekindled:sensus"
+    },
+    {
+      "amount": 3,
+      "aspect": "thaumicrekindled:pannus"
+    },
+    {
+      "amount": 1,
+      "aspect": "thaumicrekindled:praecantatio"
+    }
+  ],
+  "row": 8,
+  "secondary": true,
+  "triggers": {
+    "items": "thaumicrekindled:banner"
+  }
+}

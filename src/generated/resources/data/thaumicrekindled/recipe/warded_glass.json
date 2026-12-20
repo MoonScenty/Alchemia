@@ -1,0 +1,36 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "thaumicrekindled:config",
+      "option": "allow_warded_stone"
+    }
+  ],
+  "type": "thaumicrekindled:arcane_shaped",
+  "key": {
+    "B": {
+      "item": "thaumicrekindled:zombie_brain"
+    },
+    "G": {
+      "item": "minecraft:glass"
+    },
+    "W": {
+      "item": "thaumicrekindled:greatwood_planks"
+    }
+  },
+  "pattern": [
+    "GGG",
+    "WBW",
+    "GGG"
+  ],
+  "research": "thaumicrekindled:warded_arcana",
+  "result": {
+    "count": 8,
+    "id": "thaumicrekindled:warded_glass"
+  },
+  "vis": {
+    "thaumicrekindled:aqua": 5,
+    "thaumicrekindled:ignis": 5,
+    "thaumicrekindled:ordo": 10,
+    "thaumicrekindled:terra": 5
+  }
+}

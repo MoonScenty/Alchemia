@@ -1,0 +1,144 @@
+{
+  "category": "thaumicrekindled:artifice",
+  "column": -6,
+  "complexity": 3,
+  "concealed": true,
+  "icon": "minecraft:air",
+  "pages": [
+    {
+      "type": "text",
+      "key": "research.thaumicrekindled.infusion_enchantment.page"
+    },
+    {
+      "type": "text",
+      "key": "research.thaumicrekindled.infusion_enchantment.page.2"
+    },
+    {
+      "type": "text",
+      "key": "research.thaumicrekindled.infusion_enchantment.page.3"
+    },
+    {
+      "type": "recipe",
+      "recipe": "thaumicrekindled:infusion_enchantment_repair"
+    },
+    {
+      "type": "recipe",
+      "recipe": "thaumicrekindled:infusion_enchantment_haste"
+    },
+    {
+      "type": "recipe",
+      "recipe": "thaumicrekindled:infusion_enchantment_protection"
+    },
+    {
+      "type": "recipe",
+      "recipe": "thaumicrekindled:infusion_enchantment_fire_protection"
+    },
+    {
+      "type": "recipe",
+      "recipe": "thaumicrekindled:infusion_enchantment_blast_protection"
+    },
+    {
+      "type": "recipe",
+      "recipe": "thaumicrekindled:infusion_enchantment_projectile_protection"
+    },
+    {
+      "type": "recipe",
+      "recipe": "thaumicrekindled:infusion_enchantment_feather_falling"
+    },
+    {
+      "type": "recipe",
+      "recipe": "thaumicrekindled:infusion_enchantment_respiration"
+    },
+    {
+      "type": "recipe",
+      "recipe": "thaumicrekindled:infusion_enchantment_aqua_affinity"
+    },
+    {
+      "type": "recipe",
+      "recipe": "thaumicrekindled:infusion_enchantment_thorns"
+    },
+    {
+      "type": "recipe",
+      "recipe": "thaumicrekindled:infusion_enchantment_sharpness"
+    },
+    {
+      "type": "recipe",
+      "recipe": "thaumicrekindled:infusion_enchantment_smite"
+    },
+    {
+      "type": "recipe",
+      "recipe": "thaumicrekindled:infusion_enchantment_bane_of_arthropods"
+    },
+    {
+      "type": "recipe",
+      "recipe": "thaumicrekindled:infusion_enchantment_knockback"
+    },
+    {
+      "type": "recipe",
+      "recipe": "thaumicrekindled:infusion_enchantment_fire_aspect"
+    },
+    {
+      "type": "recipe",
+      "recipe": "thaumicrekindled:infusion_enchantment_looting"
+    },
+    {
+      "type": "recipe",
+      "recipe": "thaumicrekindled:infusion_enchantment_efficiency"
+    },
+    {
+      "type": "recipe",
+      "recipe": "thaumicrekindled:infusion_enchantment_silk_touch"
+    },
+    {
+      "type": "recipe",
+      "recipe": "thaumicrekindled:infusion_enchantment_unbreaking"
+    },
+    {
+      "type": "recipe",
+      "recipe": "thaumicrekindled:infusion_enchantment_fortune"
+    },
+    {
+      "type": "recipe",
+      "recipe": "thaumicrekindled:infusion_enchantment_power"
+    },
+    {
+      "type": "recipe",
+      "recipe": "thaumicrekindled:infusion_enchantment_punch"
+    },
+    {
+      "type": "recipe",
+      "recipe": "thaumicrekindled:infusion_enchantment_flame"
+    },
+    {
+      "type": "recipe",
+      "recipe": "thaumicrekindled:infusion_enchantment_infinity"
+    }
+  ],
+  "parents": [
+    "thaumicrekindled:jar_brain"
+  ],
+  "requirements": [
+    {
+      "amount": 6,
+      "aspect": "thaumicrekindled:praecantatio"
+    },
+    {
+      "amount": 3,
+      "aspect": "thaumicrekindled:cognitio"
+    },
+    {
+      "amount": 3,
+      "aspect": "thaumicrekindled:telum"
+    },
+    {
+      "amount": 3,
+      "aspect": "thaumicrekindled:tutamen"
+    },
+    {
+      "amount": 3,
+      "aspect": "thaumicrekindled:instrumentum"
+    }
+  ],
+  "row": 11,
+  "texture": "thaumicrekindled:textures/gui/research_icon/infusion_enchantment.png"
+}

@@ -1,0 +1,29 @@
+{
+  "type": "thaumicrekindled:arcane_shaped",
+  "key": {
+    "A": {
+      "item": "thaumicrekindled:alchemical_construct"
+    },
+    "P": {
+      "item": "thaumicrekindled:primordial_pearl"
+    },
+    "V": {
+      "item": "thaumicrekindled:void_ingot"
+    }
+  },
+  "pattern": [
+    "VAV",
+    "APA",
+    "VAV"
+  ],
+  "research": "thaumicrekindled:adv_alchemy_furnace",
+  "result": {
+    "count": 4,
+    "id": "thaumicrekindled:advanced_alchemical_construct"
+  },
+  "vis": {
+    "thaumicrekindled:aqua": 10,
+    "thaumicrekindled:ordo": 30,
+    "thaumicrekindled:terra": 10
+  }
+}

@@ -1,0 +1,38 @@
+{
+  "category": "thaumicrekindled:artifice",
+  "column": -10,
+  "complexity": 2,
+  "concealed": true,
+  "icon": "minecraft:air",
+  "pages": [
+    {
+      "type": "text",
+      "key": "research.thaumicrekindled.mask_sipping_fiend.page"
+    },
+    {
+      "type": "recipe",
+      "recipe": "thaumicrekindled:mask_sipping_fiend"
+    }
+  ],
+  "parents": [
+    "thaumicrekindled:armor_fortress"
+  ],
+  "requirements": [
+    {
+      "amount": 5,
+      "aspect": "thaumicrekindled:exanimis"
+    },
+    {
+      "amount": 5,
+      "aspect": "thaumicrekindled:victus"
+    },
+    {
+      "amount": 3,
+      "aspect": "thaumicrekindled:tutamen"
+    }
+  ],
+  "row": 10,
+  "secondary": true,
+  "texture": "thaumicrekindled:textures/gui/research_icon/mask_sipping_fiend.png",
+  "warp": 1
+}

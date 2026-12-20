@@ -1,0 +1,48 @@
+{
+  "category": "thaumicrekindled:golemancy",
+  "column": 2,
+  "complexity": 2,
+  "concealed": true,
+  "icon": "thaumicrekindled:thaumium_golem",
+  "pages": [
+    {
+      "type": "text",
+      "key": "research.thaumicrekindled.golem_thaumium.page"
+    },
+    {
+      "type": "recipe",
+      "recipe": "thaumicrekindled:thaumium_block_from_thaumium_ingot"
+    },
+    {
+      "type": "recipe",
+      "recipe": "thaumicrekindled:thaumium_golem"
+    }
+  ],
+  "parents": [
+    "thaumicrekindled:golem_iron",
+    "thaumicrekindled:thaumium"
+  ],
+  "requirements": [
+    {
+      "amount": 10,
+      "aspect": "thaumicrekindled:spiritus"
+    },
+    {
+      "amount": 10,
+      "aspect": "thaumicrekindled:motus"
+    },
+    {
+      "amount": 3,
+      "aspect": "thaumicrekindled:metallum"
+    },
+    {
+      "amount": 3,
+      "aspect": "thaumicrekindled:praecantatio"
+    },
+    {
+      "amount": 3,
+      "aspect": "thaumicrekindled:permutatio"
+    }
+  ],
+  "row": 10
+}

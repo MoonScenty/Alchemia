@@ -1,0 +1,6 @@
+{
+  "parent": "thaumicrekindled:block/tc4/pressure_plate_up",
+  "textures": {
+    "texture": "thaumicrekindled:block/arcane_pressure_plate_1"
+  }
+}

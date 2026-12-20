@@ -1,0 +1,46 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "thaumicrekindled:config",
+      "option": "allow_mirrors"
+    }
+  ],
+  "category": "thaumicrekindled:artifice",
+  "column": 1,
+  "complexity": 2,
+  "concealed": true,
+  "icon": "thaumicrekindled:hand_mirror",
+  "pages": [
+    {
+      "type": "text",
+      "key": "research.thaumicrekindled.mirror_hand.page"
+    },
+    {
+      "type": "recipe",
+      "recipe": "thaumicrekindled:hand_mirror"
+    }
+  ],
+  "parents": [
+    "thaumicrekindled:mirror"
+  ],
+  "requirements": [
+    {
+      "amount": 6,
+      "aspect": "thaumicrekindled:instrumentum"
+    },
+    {
+      "amount": 3,
+      "aspect": "thaumicrekindled:alienis"
+    },
+    {
+      "amount": 3,
+      "aspect": "thaumicrekindled:vitreus"
+    },
+    {
+      "amount": 3,
+      "aspect": "thaumicrekindled:iter"
+    }
+  ],
+  "row": 9,
+  "secondary": true
+}

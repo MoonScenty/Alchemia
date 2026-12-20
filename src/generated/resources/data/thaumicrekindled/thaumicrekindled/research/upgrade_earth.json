@@ -1,0 +1,31 @@
+{
+  "category": "thaumicrekindled:golemancy",
+  "column": 6,
+  "concealed": true,
+  "icon": "thaumicrekindled:golem_upgrade_earth",
+  "pages": [
+    {
+      "type": "text",
+      "key": "research.thaumicrekindled.upgrade_earth.page"
+    },
+    {
+      "type": "recipe",
+      "recipe": "thaumicrekindled:golem_upgrade_earth"
+    }
+  ],
+  "parents": [
+    "thaumicrekindled:golem_bell"
+  ],
+  "requirements": [
+    {
+      "amount": 6,
+      "aspect": "thaumicrekindled:terra"
+    },
+    {
+      "amount": 3,
+      "aspect": "thaumicrekindled:victus"
+    }
+  ],
+  "row": -2,
+  "secondary": true
+}

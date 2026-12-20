@@ -1,0 +1,43 @@
+{
+  "category": "thaumicrekindled:artifice",
+  "column": 1,
+  "complexity": 3,
+  "concealed": true,
+  "icon": "thaumicrekindled:thaumostatic_harness",
+  "pages": [
+    {
+      "type": "text",
+      "key": "research.thaumicrekindled.hover_harness.page"
+    },
+    {
+      "type": "recipe",
+      "recipe": "thaumicrekindled:thaumostatic_harness"
+    },
+    {
+      "type": "text",
+      "key": "research.thaumicrekindled.hover_harness.page.2"
+    }
+  ],
+  "parents": [
+    "thaumicrekindled:boots_traveller"
+  ],
+  "requirements": [
+    {
+      "amount": 6,
+      "aspect": "thaumicrekindled:volatus"
+    },
+    {
+      "amount": 6,
+      "aspect": "thaumicrekindled:iter"
+    },
+    {
+      "amount": 6,
+      "aspect": "thaumicrekindled:aer"
+    },
+    {
+      "amount": 3,
+      "aspect": "thaumicrekindled:machina"
+    }
+  ],
+  "row": 7
+}

@@ -1,0 +1,28 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "thaumicrekindled:earth_shard"
+    },
+    {
+      "item": "thaumicrekindled:earth_shard"
+    },
+    {
+      "item": "thaumicrekindled:earth_shard"
+    },
+    {
+      "item": "thaumicrekindled:earth_shard"
+    },
+    {
+      "item": "thaumicrekindled:earth_shard"
+    },
+    {
+      "item": "thaumicrekindled:earth_shard"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "thaumicrekindled:earth_crystal"
+  }
+}

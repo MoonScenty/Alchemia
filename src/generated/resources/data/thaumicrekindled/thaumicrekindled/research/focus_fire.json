@@ -1,0 +1,33 @@
+{
+  "category": "thaumicrekindled:thaumaturgy",
+  "column": 2,
+  "icon": "thaumicrekindled:focus_fire",
+  "pages": [
+    {
+      "type": "text",
+      "key": "research.thaumicrekindled.focus_fire.page"
+    },
+    {
+      "type": "text",
+      "key": "research.thaumicrekindled.focus_fire.page.2"
+    },
+    {
+      "type": "recipe",
+      "recipe": "thaumicrekindled:focus_fire"
+    }
+  ],
+  "parents": [
+    "thaumicrekindled:basic_thaumaturgy"
+  ],
+  "requirements": [
+    {
+      "amount": 3,
+      "aspect": "thaumicrekindled:ignis"
+    },
+    {
+      "amount": 3,
+      "aspect": "thaumicrekindled:praecantatio"
+    }
+  ],
+  "row": -2
+}

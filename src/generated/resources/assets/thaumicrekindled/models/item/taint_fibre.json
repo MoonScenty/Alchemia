@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:item/generated",
+  "overrides": [
+    {
+      "model": "thaumicrekindled:item/taint_fibre_1",
+      "predicate": {
+        "thaumicrekindled:growth": 1.0
+      }
+    },
+    {
+      "model": "thaumicrekindled:item/taint_fibre_2",
+      "predicate": {
+        "thaumicrekindled:growth": 2.0
+      }
+    },
+    {
+      "model": "thaumicrekindled:item/taint_fibre_3",
+      "predicate": {
+        "thaumicrekindled:growth": 3.0
+      }
+    },
+    {
+      "model": "thaumicrekindled:item/taint_fibre_4",
+      "predicate": {
+        "thaumicrekindled:growth": 4.0
+      }
+    }
+  ],
+  "textures": {
+    "layer0": "thaumicrekindled:block/legacy/taint_fibres"
+  }
+}

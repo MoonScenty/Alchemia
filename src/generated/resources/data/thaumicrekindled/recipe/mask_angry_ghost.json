@@ -1,0 +1,34 @@
+{
+  "type": "thaumicrekindled:infusion",
+  "central": {
+    "item": "thaumicrekindled:fortress_helm"
+  },
+  "essentia": {
+    "thaumicrekindled:mortuus": 64,
+    "thaumicrekindled:perditio": 64,
+    "thaumicrekindled:tutamen": 16
+  },
+  "fits": "angry_ghost",
+  "instability": 8,
+  "research": "thaumicrekindled:mask_angry_ghost",
+  "ring": [
+    {
+      "item": "minecraft:bone_meal"
+    },
+    {
+      "item": "minecraft:iron_ingot"
+    },
+    {
+      "item": "minecraft:leather"
+    },
+    {
+      "item": "minecraft:poisonous_potato"
+    },
+    {
+      "item": "minecraft:wither_skeleton_skull"
+    },
+    {
+      "item": "minecraft:iron_ingot"
+    }
+  ]
+}

@@ -1,0 +1,36 @@
+{
+  "category": "thaumicrekindled:golemancy",
+  "column": -5,
+  "complexity": 2,
+  "concealed": true,
+  "icon": "thaumicrekindled:golem_core_empty",
+  "pages": [
+    {
+      "type": "text",
+      "key": "research.thaumicrekindled.core_empty.page"
+    },
+    {
+      "type": "recipe",
+      "recipe": "thaumicrekindled:golem_core_empty"
+    }
+  ],
+  "parents": [
+    "thaumicrekindled:core_gather"
+  ],
+  "requirements": [
+    {
+      "amount": 3,
+      "aspect": "thaumicrekindled:vacuos"
+    },
+    {
+      "amount": 3,
+      "aspect": "thaumicrekindled:permutatio"
+    },
+    {
+      "amount": 3,
+      "aspect": "thaumicrekindled:lucrum"
+    }
+  ],
+  "row": 1,
+  "secondary": true
+}

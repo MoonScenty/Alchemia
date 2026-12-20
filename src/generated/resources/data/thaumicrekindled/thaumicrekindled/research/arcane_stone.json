@@ -1,0 +1,31 @@
+{
+  "auto_unlock": true,
+  "category": "thaumicrekindled:artifice",
+  "column": 5,
+  "complexity": 0,
+  "icon": "thaumicrekindled:arcane_stone",
+  "pages": [
+    {
+      "type": "text",
+      "key": "research.thaumicrekindled.arcane_stone.page"
+    },
+    {
+      "type": "recipe",
+      "recipe": "thaumicrekindled:arcane_stone"
+    },
+    {
+      "type": "recipe",
+      "recipe": "thaumicrekindled:arcane_stone_bricks_from_arcane_stone"
+    },
+    {
+      "type": "recipe",
+      "recipe": "thaumicrekindled:arcane_stone_bricks_stairs"
+    },
+    {
+      "type": "recipe",
+      "recipe": "thaumicrekindled:arcane_stone_bricks_slab"
+    }
+  ],
+  "round": true,
+  "row": -2
+}

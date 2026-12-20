@@ -1,0 +1,46 @@
+{
+  "category": "thaumicrekindled:thaumaturgy",
+  "column": 5,
+  "concealed": true,
+  "icon": "thaumicrekindled:wand_cap_silver",
+  "needs": [
+    "c:ingots/silver"
+  ],
+  "pages": [
+    {
+      "type": "text",
+      "key": "research.thaumicrekindled.cap_silver.page"
+    },
+    {
+      "type": "recipe",
+      "recipe": "thaumicrekindled:wand_cap_silver_inert"
+    },
+    {
+      "type": "recipe",
+      "recipe": "thaumicrekindled:wand_cap_silver"
+    }
+  ],
+  "parents": [
+    "thaumicrekindled:cap_gold",
+    "thaumicrekindled:infusion"
+  ],
+  "requirements": [
+    {
+      "amount": 3,
+      "aspect": "thaumicrekindled:metallum"
+    },
+    {
+      "amount": 3,
+      "aspect": "thaumicrekindled:lucrum"
+    },
+    {
+      "amount": 3,
+      "aspect": "thaumicrekindled:instrumentum"
+    },
+    {
+      "amount": 3,
+      "aspect": "thaumicrekindled:auram"
+    }
+  ],
+  "row": 1
+}

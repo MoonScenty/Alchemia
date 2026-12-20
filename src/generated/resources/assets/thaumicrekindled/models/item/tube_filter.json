@@ -1,0 +1,165 @@
+{
+  "parent": "minecraft:block/block",
+  "elements": [
+    {
+      "faces": {
+        "down": {
+          "texture": "#arm",
+          "uv": [
+            7,
+            9,
+            9,
+            7
+          ]
+        },
+        "east": {
+          "texture": "#arm",
+          "uv": [
+            7,
+            0,
+            9,
+            16
+          ]
+        },
+        "north": {
+          "texture": "#arm",
+          "uv": [
+            7,
+            0,
+            9,
+            16
+          ]
+        },
+        "south": {
+          "texture": "#arm"
+        },
+        "up": {
+          "texture": "#arm"
+        },
+        "west": {
+          "texture": "#arm"
+        }
+      },
+      "from": [
+        7,
+        0,
+        7
+      ],
+      "to": [
+        9,
+        16,
+        9
+      ]
+    },
+    {
+      "faces": {
+        "down": {
+          "texture": "#filter",
+          "uv": [
+            5.5,
+            10.5,
+            10.5,
+            5.5
+          ]
+        },
+        "east": {
+          "texture": "#filter",
+          "uv": [
+            5.5,
+            5.5,
+            10.5,
+            10.5
+          ]
+        },
+        "north": {
+          "texture": "#filter",
+          "uv": [
+            5.5,
+            5.5,
+            10.5,
+            10.5
+          ]
+        },
+        "south": {
+          "texture": "#filter"
+        },
+        "up": {
+          "texture": "#filter"
+        },
+        "west": {
+          "texture": "#filter"
+        }
+      },
+      "from": [
+        5.5,
+        5.5,
+        5.5
+      ],
+      "to": [
+        10.5,
+        10.5,
+        10.5
+      ]
+    },
+    {
+      "faces": {
+        "down": {
+          "texture": "#core",
+          "uv": [
+            5.49,
+            10.51,
+            10.51,
+            5.49
+          ]
+        },
+        "east": {
+          "texture": "#core",
+          "uv": [
+            5.49,
+            5.49,
+            10.51,
+            10.51
+          ]
+        },
+        "north": {
+          "texture": "#core",
+          "uv": [
+            5.49,
+            5.49,
+            10.51,
+            10.51
+          ]
+        },
+        "south": {
+          "texture": "#core"
+        },
+        "up": {
+          "texture": "#core"
+        },
+        "west": {
+          "texture": "#core"
+        }
+      },
+      "from": [
+        5.49,
+        5.49,
+        5.49
+      ],
+      "to": [
+        10.51,
+        10.51,
+        10.51
+      ]
+    }
+  ],
+  "render_type": "minecraft:cutout",
+  "textures": {
+    "arm": "thaumicrekindled:block/legacy/pipe_1",
+    "arrow": "thaumicrekindled:block/legacy/pipe_oneway",
+    "box": "thaumicrekindled:block/legacy/pipe_2",
+    "core": "thaumicrekindled:block/legacy/pipe_filter_core",
+    "filter": "thaumicrekindled:block/legacy/pipe_filter",
+    "joint": "thaumicrekindled:block/legacy/pipe_3",
+    "particle": "thaumicrekindled:block/legacy/pipe_1"
+  }
+}

@@ -1,0 +1,180 @@
+{
+  "elements": [
+    {
+      "faces": {
+        "down": {
+          "cullface": "down",
+          "texture": "#bottom",
+          "uv": [
+            0,
+            16,
+            16,
+            0
+          ]
+        },
+        "east": {
+          "cullface": "east",
+          "texture": "#side",
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ]
+        },
+        "north": {
+          "cullface": "north",
+          "texture": "#side",
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ]
+        },
+        "south": {
+          "cullface": "south",
+          "texture": "#side"
+        },
+        "up": {
+          "cullface": "up",
+          "texture": "#top"
+        },
+        "west": {
+          "cullface": "west",
+          "texture": "#side"
+        }
+      },
+      "from": [
+        0,
+        0,
+        0
+      ],
+      "to": [
+        16,
+        16,
+        16
+      ]
+    },
+    {
+      "faces": {
+        "east": {
+          "texture": "#inside",
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ]
+        }
+      },
+      "from": [
+        1.968,
+        0,
+        0
+      ],
+      "shade": false,
+      "to": [
+        1.968,
+        16,
+        16
+      ]
+    },
+    {
+      "faces": {
+        "west": {
+          "texture": "#inside"
+        }
+      },
+      "from": [
+        14.032,
+        0,
+        0
+      ],
+      "shade": false,
+      "to": [
+        14.032,
+        16,
+        16
+      ]
+    },
+    {
+      "faces": {
+        "south": {
+          "texture": "#inside"
+        }
+      },
+      "from": [
+        0,
+        0,
+        1.968
+      ],
+      "shade": false,
+      "to": [
+        16,
+        16,
+        1.968
+      ]
+    },
+    {
+      "faces": {
+        "north": {
+          "texture": "#inside",
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ]
+        }
+      },
+      "from": [
+        0,
+        0,
+        14.032
+      ],
+      "shade": false,
+      "to": [
+        16,
+        16,
+        14.032
+      ]
+    },
+    {
+      "faces": {
+        "down": {
+          "texture": "#floor",
+          "uv": [
+            0,
+            16,
+            16,
+            0
+          ]
+        },
+        "up": {
+          "texture": "#floor"
+        }
+      },
+      "from": [
+        0,
+        4,
+        0
+      ],
+      "shade": false,
+      "to": [
+        16,
+        4,
+        16
+      ]
+    }
+  ],
+  "render_type": "minecraft:cutout",
+  "textures": {
+    "bottom": "thaumicrekindled:block/legacy/crucible2",
+    "floor": "thaumicrekindled:block/legacy/crucible6",
+    "inside": "thaumicrekindled:block/legacy/crucible5",
+    "particle": "thaumicrekindled:block/legacy/crucible3",
+    "side": "thaumicrekindled:block/legacy/crucible3",
+    "top": "thaumicrekindled:block/legacy/crucible1"
+  }
+}

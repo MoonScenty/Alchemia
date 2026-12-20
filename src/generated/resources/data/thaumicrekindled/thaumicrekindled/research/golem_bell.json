@@ -1,0 +1,24 @@
+{
+  "category": "thaumicrekindled:golemancy",
+  "column": 3,
+  "complexity": 0,
+  "icon": "thaumicrekindled:golemancers_bell",
+  "pages": [
+    {
+      "type": "text",
+      "key": "research.thaumicrekindled.golem_bell.page"
+    },
+    {
+      "type": "text",
+      "key": "research.thaumicrekindled.golem_bell.page.2"
+    },
+    {
+      "type": "recipe",
+      "recipe": "thaumicrekindled:golemancers_bell"
+    }
+  ],
+  "parents": [
+    "thaumicrekindled:golem_straw"
+  ],
+  "row": 0
+}

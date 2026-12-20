@@ -1,0 +1,31 @@
+{
+  "type": "thaumicrekindled:arcane_shaped",
+  "key": {
+    "F": {
+      "item": "thaumicrekindled:filter"
+    },
+    "T": {
+      "item": "thaumicrekindled:tube"
+    },
+    "V": {
+      "item": "thaumicrekindled:tube_valve"
+    },
+    "W": {
+      "item": "thaumicrekindled:greatwood_planks"
+    }
+  },
+  "pattern": [
+    "VTF",
+    "TWT",
+    "FTV"
+  ],
+  "research": "thaumicrekindled:distil_essentia",
+  "result": {
+    "count": 1,
+    "id": "thaumicrekindled:alchemical_construct"
+  },
+  "vis": {
+    "thaumicrekindled:aqua": 5,
+    "thaumicrekindled:ordo": 5
+  }
+}

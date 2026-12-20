@@ -1,0 +1,27 @@
+{
+  "type": "thaumicrekindled:arcane_shaped",
+  "key": {
+    "A": {
+      "item": "thaumicrekindled:air_shard"
+    },
+    "B": {
+      "item": "thaumicrekindled:earth_shard"
+    },
+    "S": {
+      "item": "thaumicrekindled:arcane_stone_bricks"
+    }
+  },
+  "pattern": [
+    "SAS",
+    "SBS"
+  ],
+  "research": "thaumicrekindled:pave_travel",
+  "result": {
+    "count": 4,
+    "id": "thaumicrekindled:travel_stone"
+  },
+  "vis": {
+    "thaumicrekindled:aer": 10,
+    "thaumicrekindled:terra": 10
+  }
+}

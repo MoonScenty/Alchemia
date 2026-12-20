@@ -1,0 +1,12 @@
+{
+  "parent": "thaumicrekindled:block/tc4/cube",
+  "textures": {
+    "down": "thaumicrekindled:block/obsidian_tile",
+    "east": "thaumicrekindled:block/obsidian_totem_3",
+    "north": "thaumicrekindled:block/obsidian_totem_4",
+    "particle": "thaumicrekindled:block/obsidian_tile",
+    "south": "thaumicrekindled:block/obsidian_totem_1",
+    "up": "thaumicrekindled:block/obsidian_tile",
+    "west": "thaumicrekindled:block/obsidian_totem_2"
+  }
+}

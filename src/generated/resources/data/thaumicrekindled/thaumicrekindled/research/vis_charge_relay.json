@@ -1,0 +1,44 @@
+{
+  "category": "thaumicrekindled:thaumaturgy",
+  "column": -7,
+  "complexity": 2,
+  "concealed": true,
+  "hidden_parents": [
+    "thaumicrekindled:rod_greatwood"
+  ],
+  "icon": "thaumicrekindled:workbench_charger",
+  "pages": [
+    {
+      "type": "text",
+      "key": "research.thaumicrekindled.vis_charge_relay.page"
+    },
+    {
+      "type": "recipe",
+      "recipe": "thaumicrekindled:workbench_charger"
+    }
+  ],
+  "parents": [
+    "thaumicrekindled:vis_power",
+    "thaumicrekindled:wand_ped"
+  ],
+  "requirements": [
+    {
+      "amount": 3,
+      "aspect": "thaumicrekindled:praecantatio"
+    },
+    {
+      "amount": 3,
+      "aspect": "thaumicrekindled:auram"
+    },
+    {
+      "amount": 3,
+      "aspect": "thaumicrekindled:machina"
+    },
+    {
+      "amount": 6,
+      "aspect": "thaumicrekindled:potentia"
+    }
+  ],
+  "row": -6,
+  "secondary": true
+}

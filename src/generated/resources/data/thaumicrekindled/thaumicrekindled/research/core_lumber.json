@@ -1,0 +1,41 @@
+{
+  "category": "thaumicrekindled:golemancy",
+  "column": -1,
+  "complexity": 2,
+  "concealed": true,
+  "icon": "thaumicrekindled:golem_core_lumber",
+  "pages": [
+    {
+      "type": "text",
+      "key": "research.thaumicrekindled.core_lumber.page"
+    },
+    {
+      "type": "recipe",
+      "recipe": "thaumicrekindled:golem_core_lumber"
+    }
+  ],
+  "parents": [
+    "thaumicrekindled:core_harvest",
+    "thaumicrekindled:elemental_axe"
+  ],
+  "requirements": [
+    {
+      "amount": 6,
+      "aspect": "thaumicrekindled:arbor"
+    },
+    {
+      "amount": 3,
+      "aspect": "thaumicrekindled:meto"
+    },
+    {
+      "amount": 3,
+      "aspect": "thaumicrekindled:instrumentum"
+    },
+    {
+      "amount": 3,
+      "aspect": "thaumicrekindled:potentia"
+    }
+  ],
+  "row": 7,
+  "secondary": true
+}

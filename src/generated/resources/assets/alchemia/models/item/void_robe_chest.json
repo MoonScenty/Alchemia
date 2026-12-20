@@ -1,7 +1,0 @@
-{
-  "parent": "minecraft:item/generated",
-  "textures": {
-    "layer0": "alchemia:item/void_robe_chest",
-    "layer1": "alchemia:item/void_robe_chest_overlay"
-  }
-}

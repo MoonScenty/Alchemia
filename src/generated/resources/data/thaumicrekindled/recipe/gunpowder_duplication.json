@@ -1,0 +1,15 @@
+{
+  "type": "thaumicrekindled:crucible",
+  "aspects": {
+    "thaumicrekindled:ignis": 4,
+    "thaumicrekindled:perditio": 4
+  },
+  "catalyst": {
+    "item": "minecraft:gunpowder"
+  },
+  "research": "thaumicrekindled:alchemical_duplication",
+  "result": {
+    "count": 2,
+    "id": "minecraft:gunpowder"
+  }
+}

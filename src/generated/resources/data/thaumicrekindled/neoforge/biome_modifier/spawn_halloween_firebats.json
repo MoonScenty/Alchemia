@@ -1,0 +1,10 @@
+{
+  "type": "thaumicrekindled:halloween_spawns",
+  "biomes": "#thaumicrekindled:has_angry_zombies",
+  "spawner": {
+    "type": "thaumicrekindled:firebat",
+    "maxCount": 2,
+    "minCount": 1,
+    "weight": 5
+  }
+}

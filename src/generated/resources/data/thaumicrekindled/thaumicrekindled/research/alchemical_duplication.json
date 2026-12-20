@@ -1,0 +1,52 @@
+{
+  "category": "thaumicrekindled:alchemy",
+  "column": -4,
+  "concealed": true,
+  "icon": "minecraft:air",
+  "pages": [
+    {
+      "type": "text",
+      "key": "research.thaumicrekindled.alchemical_duplication.page"
+    },
+    {
+      "type": "recipe",
+      "recipe": "thaumicrekindled:gunpowder_duplication"
+    },
+    {
+      "type": "recipe",
+      "recipe": "thaumicrekindled:slime_ball_duplication"
+    },
+    {
+      "type": "recipe",
+      "recipe": "thaumicrekindled:clay_ball_duplication"
+    },
+    {
+      "type": "recipe",
+      "recipe": "thaumicrekindled:glowstone_dust_duplication"
+    },
+    {
+      "type": "recipe",
+      "recipe": "thaumicrekindled:ink_sac_duplication"
+    }
+  ],
+  "parents": [
+    "thaumicrekindled:tallow"
+  ],
+  "requirements": [
+    {
+      "amount": 3,
+      "aspect": "thaumicrekindled:praecantatio"
+    },
+    {
+      "amount": 3,
+      "aspect": "thaumicrekindled:lucrum"
+    },
+    {
+      "amount": 3,
+      "aspect": "thaumicrekindled:fabrico"
+    }
+  ],
+  "row": 0,
+  "secondary": true,
+  "texture": "thaumicrekindled:textures/gui/research_icon/alchemical_duplication.png"
+}

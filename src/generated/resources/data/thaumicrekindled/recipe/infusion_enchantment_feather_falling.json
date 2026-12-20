@@ -1,0 +1,22 @@
+{
+  "type": "thaumicrekindled:infusion",
+  "central": {
+    "tag": "minecraft:enchantable/foot_armor"
+  },
+  "enchants": "minecraft:feather_falling",
+  "essentia": {
+    "thaumicrekindled:aer": 4,
+    "thaumicrekindled:praecantatio": 4,
+    "thaumicrekindled:volatus": 4
+  },
+  "instability": 1,
+  "research": "thaumicrekindled:infusion_enchantment",
+  "ring": [
+    {
+      "item": "minecraft:feather"
+    },
+    {
+      "item": "thaumicrekindled:salis_mundus"
+    }
+  ]
+}

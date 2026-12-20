@@ -1,0 +1,16 @@
+{
+  "type": "thaumicrekindled:crucible",
+  "aspects": {
+    "thaumicrekindled:humanus": 8,
+    "thaumicrekindled:motus": 8,
+    "thaumicrekindled:spiritus": 8
+  },
+  "catalyst": {
+    "item": "thaumicrekindled:tallow_block"
+  },
+  "research": "thaumicrekindled:golem_tallow",
+  "result": {
+    "count": 1,
+    "id": "thaumicrekindled:tallow_golem"
+  }
+}

@@ -1,0 +1,42 @@
+{
+  "category": "thaumicrekindled:golemancy",
+  "column": -3,
+  "complexity": 2,
+  "concealed": true,
+  "icon": "thaumicrekindled:golem_core_butcher",
+  "pages": [
+    {
+      "type": "text",
+      "key": "research.thaumicrekindled.core_butcher.page"
+    },
+    {
+      "type": "recipe",
+      "recipe": "thaumicrekindled:golem_core_butcher"
+    }
+  ],
+  "parents": [
+    "thaumicrekindled:core_guard",
+    "thaumicrekindled:core_harvest"
+  ],
+  "requirements": [
+    {
+      "amount": 3,
+      "aspect": "thaumicrekindled:telum"
+    },
+    {
+      "amount": 3,
+      "aspect": "thaumicrekindled:bestia"
+    },
+    {
+      "amount": 3,
+      "aspect": "thaumicrekindled:sensus"
+    },
+    {
+      "amount": 3,
+      "aspect": "thaumicrekindled:meto"
+    }
+  ],
+  "row": 7,
+  "secondary": true,
+  "warp": 1
+}

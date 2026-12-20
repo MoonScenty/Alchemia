@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "particle": "thaumicrekindled:item/legacy/node_stabilizer"
+  }
+}

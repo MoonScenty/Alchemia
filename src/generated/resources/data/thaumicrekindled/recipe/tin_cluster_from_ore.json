@@ -1,0 +1,36 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:and",
+      "values": [
+        {
+          "type": "neoforge:not",
+          "value": {
+            "type": "neoforge:tag_empty",
+            "tag": "c:ores/tin"
+          }
+        },
+        {
+          "type": "neoforge:not",
+          "value": {
+            "type": "neoforge:tag_empty",
+            "tag": "c:ingots/tin"
+          }
+        }
+      ]
+    }
+  ],
+  "type": "thaumicrekindled:crucible",
+  "aspects": {
+    "thaumicrekindled:metallum": 1,
+    "thaumicrekindled:ordo": 1
+  },
+  "catalyst": {
+    "tag": "c:ores/tin"
+  },
+  "research": "thaumicrekindled:pure_tin",
+  "result": {
+    "count": 1,
+    "id": "thaumicrekindled:tin_cluster"
+  }
+}

@@ -1,9 +1,9 @@
 {
   "values": [
-    "alchemia:mundane_amulet",
-    "alchemia:runic_amulet",
-    "alchemia:emergency_runic_amulet",
-    "alchemia:vis_stone",
-    "alchemia:vis_amulet"
+    "thaumicrekindled:mundane_amulet",
+    "thaumicrekindled:runic_amulet",
+    "thaumicrekindled:emergency_runic_amulet",
+    "thaumicrekindled:vis_stone",
+    "thaumicrekindled:vis_amulet"
   ]
 }

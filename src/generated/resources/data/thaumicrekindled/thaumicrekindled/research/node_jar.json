@@ -1,0 +1,91 @@
+{
+  "category": "thaumicrekindled:basics",
+  "column": -7,
+  "complexity": 3,
+  "concealed": true,
+  "icon": "thaumicrekindled:node_jar",
+  "pages": [
+    {
+      "type": "text",
+      "key": "research.thaumicrekindled.node_jar.page"
+    },
+    {
+      "type": "construct",
+      "blocks": [
+        "minecraft:oak_slab",
+        "minecraft:oak_slab",
+        "minecraft:oak_slab",
+        "minecraft:oak_slab",
+        "minecraft:oak_slab",
+        "minecraft:oak_slab",
+        "minecraft:oak_slab",
+        "minecraft:oak_slab",
+        "minecraft:oak_slab",
+        "minecraft:glass",
+        "minecraft:glass",
+        "minecraft:glass",
+        "minecraft:glass",
+        "minecraft:glass",
+        "minecraft:glass",
+        "minecraft:glass",
+        "minecraft:glass",
+        "minecraft:glass",
+        "minecraft:glass",
+        "minecraft:glass",
+        "minecraft:glass",
+        "minecraft:glass",
+        "thaumicrekindled:aura_node",
+        "minecraft:glass",
+        "minecraft:glass",
+        "minecraft:glass",
+        "minecraft:glass",
+        "minecraft:glass",
+        "minecraft:glass",
+        "minecraft:glass",
+        "minecraft:glass",
+        "minecraft:glass",
+        "minecraft:glass",
+        "minecraft:glass",
+        "minecraft:glass",
+        "minecraft:glass"
+      ],
+      "cost": {
+        "thaumicrekindled:aer": 70,
+        "thaumicrekindled:aqua": 70,
+        "thaumicrekindled:ignis": 70,
+        "thaumicrekindled:ordo": 70,
+        "thaumicrekindled:perditio": 70,
+        "thaumicrekindled:terra": 70
+      },
+      "deep": 3,
+      "tall": 4,
+      "wide": 3
+    },
+    {
+      "type": "text",
+      "key": "research.thaumicrekindled.node_jar.page.2"
+    }
+  ],
+  "parents": [
+    "thaumicrekindled:node_preserve"
+  ],
+  "requirements": [
+    {
+      "amount": 6,
+      "aspect": "thaumicrekindled:auram"
+    },
+    {
+      "amount": 3,
+      "aspect": "thaumicrekindled:lucrum"
+    },
+    {
+      "amount": 3,
+      "aspect": "thaumicrekindled:permutatio"
+    },
+    {
+      "amount": 3,
+      "aspect": "thaumicrekindled:motus"
+    }
+  ],
+  "row": 4
+}

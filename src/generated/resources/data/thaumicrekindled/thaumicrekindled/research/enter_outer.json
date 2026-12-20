@@ -1,0 +1,18 @@
+{
+  "category": "thaumicrekindled:eldritch",
+  "column": -3,
+  "hidden": true,
+  "icon": "minecraft:air",
+  "pages": [
+    {
+      "type": "text",
+      "key": "research.thaumicrekindled.enter_outer.page"
+    }
+  ],
+  "parents": [
+    "thaumicrekindled:oculus"
+  ],
+  "round": true,
+  "row": 4,
+  "texture": "thaumicrekindled:textures/gui/research_icon/enter_outer.png"
+}

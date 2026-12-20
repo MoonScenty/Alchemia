@@ -1,0 +1,43 @@
+{
+  "values": {
+    "thaumicrekindled:advanced_alchemical_furnace": {
+      "thaumicrekindled:aqua": 8,
+      "thaumicrekindled:fabrico": 8,
+      "thaumicrekindled:praecantatio": 8
+    },
+    "thaumicrekindled:crab_spawner": {
+      "thaumicrekindled:alienis": 8,
+      "thaumicrekindled:sensus": 4,
+      "thaumicrekindled:vacuos": 8
+    },
+    "thaumicrekindled:eldritch_altar": {
+      "thaumicrekindled:alienis": 8,
+      "thaumicrekindled:sensus": 4,
+      "thaumicrekindled:vacuos": 8
+    },
+    "thaumicrekindled:eldritch_cap": {
+      "thaumicrekindled:alienis": 4,
+      "thaumicrekindled:vacuos": 4
+    },
+    "thaumicrekindled:eldritch_lock": {
+      "thaumicrekindled:alienis": 8,
+      "thaumicrekindled:sensus": 4,
+      "thaumicrekindled:vacuos": 8
+    },
+    "thaumicrekindled:eldritch_obelisk": {
+      "thaumicrekindled:alienis": 8,
+      "thaumicrekindled:sensus": 4,
+      "thaumicrekindled:vacuos": 8
+    },
+    "thaumicrekindled:eldritch_obelisk_body": {
+      "thaumicrekindled:alienis": 8,
+      "thaumicrekindled:sensus": 4,
+      "thaumicrekindled:vacuos": 8
+    },
+    "thaumicrekindled:eldritch_portal": {
+      "thaumicrekindled:alienis": 8,
+      "thaumicrekindled:iter": 8,
+      "thaumicrekindled:vacuos": 8
+    }
+  }
+}

@@ -1,12 +1,12 @@
 {
   "values": [
-    "alchemia:fortress_helm",
-    "alchemia:crimson_robe_helm",
-    "alchemia:crimson_plate_helm",
-    "alchemia:crimson_praetor_helm",
-    "alchemia:void_robe_helm",
-    "alchemia:thaumium_helmet",
-    "alchemia:void_helmet",
-    "alchemia:goggles_of_revealing"
+    "thaumicrekindled:fortress_helm",
+    "thaumicrekindled:crimson_robe_helm",
+    "thaumicrekindled:crimson_plate_helm",
+    "thaumicrekindled:crimson_praetor_helm",
+    "thaumicrekindled:void_robe_helm",
+    "thaumicrekindled:thaumium_helmet",
+    "thaumicrekindled:void_helmet",
+    "thaumicrekindled:goggles_of_revealing"
   ]
 }

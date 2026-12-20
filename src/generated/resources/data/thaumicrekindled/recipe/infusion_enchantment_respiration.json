@@ -1,0 +1,22 @@
+{
+  "type": "thaumicrekindled:infusion",
+  "central": {
+    "tag": "minecraft:enchantable/head_armor"
+  },
+  "enchants": "minecraft:respiration",
+  "essentia": {
+    "thaumicrekindled:aer": 8,
+    "thaumicrekindled:aqua": 8,
+    "thaumicrekindled:praecantatio": 4
+  },
+  "instability": 2,
+  "research": "thaumicrekindled:infusion_enchantment",
+  "ring": [
+    {
+      "item": "minecraft:sugar_cane"
+    },
+    {
+      "item": "thaumicrekindled:salis_mundus"
+    }
+  ]
+}

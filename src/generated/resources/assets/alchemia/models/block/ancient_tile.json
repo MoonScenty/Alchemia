@@ -1,7 +1,0 @@
-{
-  "parent": "alchemia:block/tc4/cube_column",
-  "textures": {
-    "end": "alchemia:block/ancient_stone",
-    "side": "alchemia:block/ancient_tile"
-  }
-}

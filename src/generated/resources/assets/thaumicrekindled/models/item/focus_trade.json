@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "thaumicrekindled:item/wand/focus_trade_ornament",
+    "layer1": "thaumicrekindled:item/wand/focus_trade"
+  }
+}

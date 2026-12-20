@@ -1,0 +1,32 @@
+{
+  "type": "thaumicrekindled:infusion",
+  "central": {
+    "item": "thaumicrekindled:zombie_brain"
+  },
+  "essentia": {
+    "thaumicrekindled:fames": 16,
+    "thaumicrekindled:lucrum": 16,
+    "thaumicrekindled:permutatio": 16,
+    "thaumicrekindled:vacuos": 16
+  },
+  "instability": 3,
+  "research": "thaumicrekindled:core_sorting",
+  "result": {
+    "count": 1,
+    "id": "thaumicrekindled:golem_core_sorting"
+  },
+  "ring": [
+    {
+      "item": "thaumicrekindled:golem_core_fill"
+    },
+    {
+      "item": "minecraft:comparator"
+    },
+    {
+      "item": "thaumicrekindled:golem_core_empty"
+    },
+    {
+      "item": "minecraft:paper"
+    }
+  ]
+}

@@ -1,0 +1,38 @@
+{
+  "type": "thaumicrekindled:infusion",
+  "central": {
+    "item": "minecraft:magma_cream"
+  },
+  "essentia": {
+    "thaumicrekindled:aer": 15,
+    "thaumicrekindled:bestia": 15,
+    "thaumicrekindled:ignis": 25,
+    "thaumicrekindled:perditio": 25
+  },
+  "instability": 3,
+  "research": "thaumicrekindled:focus_hellbat",
+  "result": {
+    "count": 1,
+    "id": "thaumicrekindled:focus_hellbat"
+  },
+  "ring": [
+    {
+      "item": "minecraft:quartz"
+    },
+    {
+      "item": "thaumicrekindled:fire_shard"
+    },
+    {
+      "item": "minecraft:quartz"
+    },
+    {
+      "item": "thaumicrekindled:air_shard"
+    },
+    {
+      "item": "minecraft:quartz"
+    },
+    {
+      "item": "thaumicrekindled:entropy_shard"
+    }
+  ]
+}

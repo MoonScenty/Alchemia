@@ -1,0 +1,65 @@
+{
+  "parent": "minecraft:block/block",
+  "elements": [
+    {
+      "faces": {
+        "down": {
+          "texture": "#gas",
+          "uv": [
+            0,
+            16,
+            16,
+            0
+          ]
+        },
+        "east": {
+          "cullface": "east",
+          "texture": "#gas",
+          "uv": [
+            0,
+            0,
+            16,
+            12
+          ]
+        },
+        "north": {
+          "cullface": "north",
+          "texture": "#gas",
+          "uv": [
+            0,
+            0,
+            16,
+            12
+          ]
+        },
+        "south": {
+          "cullface": "south",
+          "texture": "#gas"
+        },
+        "up": {
+          "cullface": "up",
+          "texture": "#gas"
+        },
+        "west": {
+          "cullface": "west",
+          "texture": "#gas"
+        }
+      },
+      "from": [
+        0,
+        4,
+        0
+      ],
+      "to": [
+        16,
+        16,
+        16
+      ]
+    }
+  ],
+  "render_type": "minecraft:translucent",
+  "textures": {
+    "gas": "thaumicrekindled:block/flux_gas",
+    "particle": "thaumicrekindled:block/flux_gas"
+  }
+}

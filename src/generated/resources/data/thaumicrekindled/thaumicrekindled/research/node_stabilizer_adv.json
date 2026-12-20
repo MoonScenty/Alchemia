@@ -1,0 +1,40 @@
+{
+  "category": "thaumicrekindled:thaumaturgy",
+  "column": -8,
+  "complexity": 2,
+  "concealed": true,
+  "icon": "thaumicrekindled:node_stabilizer",
+  "pages": [
+    {
+      "type": "text",
+      "key": "research.thaumicrekindled.node_stabilizer_adv.page"
+    },
+    {
+      "type": "recipe",
+      "recipe": "thaumicrekindled:advanced_node_stabilizer"
+    }
+  ],
+  "parents": [
+    "thaumicrekindled:node_stabilizer"
+  ],
+  "requirements": [
+    {
+      "amount": 9,
+      "aspect": "thaumicrekindled:auram"
+    },
+    {
+      "amount": 6,
+      "aspect": "thaumicrekindled:praecantatio"
+    },
+    {
+      "amount": 6,
+      "aspect": "thaumicrekindled:ordo"
+    },
+    {
+      "amount": 6,
+      "aspect": "thaumicrekindled:potentia"
+    }
+  ],
+  "row": -3,
+  "secondary": true
+}

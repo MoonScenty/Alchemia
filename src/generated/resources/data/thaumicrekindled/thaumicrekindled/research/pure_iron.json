@@ -1,0 +1,30 @@
+{
+  "category": "thaumicrekindled:alchemy",
+  "column": -2,
+  "concealed": true,
+  "icon": "thaumicrekindled:iron_cluster",
+  "pages": [
+    {
+      "type": "text",
+      "key": "research.thaumicrekindled.pure_iron.page"
+    },
+    {
+      "type": "recipe",
+      "recipe": "thaumicrekindled:iron_cluster_from_ore"
+    }
+  ],
+  "parents": [
+    "thaumicrekindled:thaumium"
+  ],
+  "requirements": [
+    {
+      "amount": 3,
+      "aspect": "thaumicrekindled:metallum"
+    },
+    {
+      "amount": 3,
+      "aspect": "thaumicrekindled:ordo"
+    }
+  ],
+  "row": 5
+}

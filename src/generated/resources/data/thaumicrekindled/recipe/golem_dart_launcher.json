@@ -1,0 +1,28 @@
+{
+  "type": "thaumicrekindled:arcane_shaped",
+  "key": {
+    "A": {
+      "item": "minecraft:arrow"
+    },
+    "D": {
+      "item": "minecraft:dispenser"
+    },
+    "I": {
+      "item": "minecraft:iron_ingot"
+    }
+  },
+  "pattern": [
+    "AIA",
+    "ADA",
+    "AIA"
+  ],
+  "research": "thaumicrekindled:tiny_dart",
+  "result": {
+    "count": 1,
+    "id": "thaumicrekindled:golem_dart_launcher"
+  },
+  "vis": {
+    "thaumicrekindled:aer": 4,
+    "thaumicrekindled:ignis": 4
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "type": "thaumicrekindled:infusion",
+  "central": {
+    "tag": "minecraft:enchantable/bow"
+  },
+  "enchants": "minecraft:infinity",
+  "essentia": {
+    "thaumicrekindled:permutatio": 16,
+    "thaumicrekindled:praecantatio": 8,
+    "thaumicrekindled:telum": 16,
+    "thaumicrekindled:vacuos": 16
+  },
+  "instability": 5,
+  "research": "thaumicrekindled:infusion_enchantment",
+  "ring": [
+    {
+      "item": "minecraft:bow"
+    },
+    {
+      "item": "minecraft:arrow"
+    },
+    {
+      "item": "thaumicrekindled:salis_mundus"
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "type": "thaumicrekindled:arcane_shaped",
+  "key": {
+    "I": {
+      "item": "minecraft:iron_ingot"
+    }
+  },
+  "pattern": [
+    "III",
+    "III",
+    " I "
+  ],
+  "research": "thaumicrekindled:tiny_hammer",
+  "result": {
+    "count": 1,
+    "id": "thaumicrekindled:golem_mace_arm"
+  },
+  "vis": {
+    "thaumicrekindled:ignis": 4,
+    "thaumicrekindled:terra": 4
+  }
+}

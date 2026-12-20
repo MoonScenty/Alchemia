@@ -1,0 +1,43 @@
+{
+  "category": "thaumicrekindled:artifice",
+  "column": 6,
+  "concealed": true,
+  "icon": "minecraft:air",
+  "pages": [
+    {
+      "type": "text",
+      "key": "research.thaumicrekindled.runic_augmentation.page"
+    },
+    {
+      "type": "recipe",
+      "recipe": "thaumicrekindled:runic_augmentation"
+    },
+    {
+      "type": "text",
+      "key": "research.thaumicrekindled.runic_augmentation.page.2"
+    }
+  ],
+  "parents": [
+    "thaumicrekindled:runic_armor"
+  ],
+  "requirements": [
+    {
+      "amount": 3,
+      "aspect": "thaumicrekindled:praecantatio"
+    },
+    {
+      "amount": 3,
+      "aspect": "thaumicrekindled:tutamen"
+    },
+    {
+      "amount": 4,
+      "aspect": "thaumicrekindled:permutatio"
+    },
+    {
+      "amount": 4,
+      "aspect": "thaumicrekindled:lucrum"
+    }
+  ],
+  "row": 4,
+  "texture": "thaumicrekindled:textures/gui/research_icon/runic_augmentation.png"
+}

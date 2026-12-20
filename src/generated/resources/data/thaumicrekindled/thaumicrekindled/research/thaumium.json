@@ -1,0 +1,71 @@
+{
+  "category": "thaumicrekindled:alchemy",
+  "column": -1,
+  "hidden": true,
+  "icon": "thaumicrekindled:thaumium_ingot",
+  "pages": [
+    {
+      "type": "text",
+      "key": "research.thaumicrekindled.thaumium.page"
+    },
+    {
+      "type": "recipe",
+      "recipe": "thaumicrekindled:thaumium_ingot_from_iron"
+    },
+    {
+      "type": "recipe",
+      "recipe": "thaumicrekindled:thaumium_axe"
+    },
+    {
+      "type": "recipe",
+      "recipe": "thaumicrekindled:thaumium_sword"
+    },
+    {
+      "type": "recipe",
+      "recipe": "thaumicrekindled:thaumium_pickaxe"
+    },
+    {
+      "type": "recipe",
+      "recipe": "thaumicrekindled:thaumium_shovel"
+    },
+    {
+      "type": "recipe",
+      "recipe": "thaumicrekindled:thaumium_hoe"
+    },
+    {
+      "type": "recipe",
+      "recipe": "thaumicrekindled:thaumium_helmet"
+    },
+    {
+      "type": "recipe",
+      "recipe": "thaumicrekindled:thaumium_chestplate"
+    },
+    {
+      "type": "recipe",
+      "recipe": "thaumicrekindled:thaumium_leggings"
+    },
+    {
+      "type": "recipe",
+      "recipe": "thaumicrekindled:thaumium_boots"
+    }
+  ],
+  "parents": [
+    "thaumicrekindled:crucible"
+  ],
+  "requirements": [
+    {
+      "amount": 3,
+      "aspect": "thaumicrekindled:metallum"
+    },
+    {
+      "amount": 3,
+      "aspect": "thaumicrekindled:praecantatio"
+    }
+  ],
+  "row": 3,
+  "triggers": {
+    "aspects": [
+      "thaumicrekindled:metallum"
+    ]
+  }
+}

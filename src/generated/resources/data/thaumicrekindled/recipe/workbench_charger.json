@@ -1,0 +1,29 @@
+{
+  "type": "thaumicrekindled:arcane_shaped",
+  "key": {
+    "I": {
+      "item": "minecraft:iron_ingot"
+    },
+    "R": {
+      "item": "thaumicrekindled:vis_relay"
+    },
+    "W": {
+      "item": "thaumicrekindled:wand_rod_greatwood"
+    }
+  },
+  "pattern": [
+    " R ",
+    "W W",
+    "I I"
+  ],
+  "research": "thaumicrekindled:vis_charge_relay",
+  "result": {
+    "count": 1,
+    "id": "thaumicrekindled:workbench_charger"
+  },
+  "vis": {
+    "thaumicrekindled:aer": 16,
+    "thaumicrekindled:ignis": 16,
+    "thaumicrekindled:ordo": 16
+  }
+}

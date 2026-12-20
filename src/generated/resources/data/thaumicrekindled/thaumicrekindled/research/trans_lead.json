@@ -1,0 +1,38 @@
+{
+  "category": "thaumicrekindled:alchemy",
+  "column": 0,
+  "concealed": true,
+  "icon": "thaumicrekindled:lead_nugget",
+  "needs": [
+    "c:ingots/lead"
+  ],
+  "pages": [
+    {
+      "type": "text",
+      "key": "research.thaumicrekindled.trans_lead.page"
+    },
+    {
+      "type": "recipe",
+      "recipe": "thaumicrekindled:lead_nugget_transmutation"
+    }
+  ],
+  "parents": [
+    "thaumicrekindled:trans_iron"
+  ],
+  "requirements": [
+    {
+      "amount": 3,
+      "aspect": "thaumicrekindled:metallum"
+    },
+    {
+      "amount": 2,
+      "aspect": "thaumicrekindled:permutatio"
+    },
+    {
+      "amount": 1,
+      "aspect": "thaumicrekindled:ordo"
+    }
+  ],
+  "row": 9,
+  "secondary": true
+}

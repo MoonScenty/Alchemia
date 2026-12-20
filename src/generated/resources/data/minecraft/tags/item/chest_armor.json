@@ -1,12 +1,12 @@
 {
   "values": [
-    "alchemia:fortress_chest",
-    "alchemia:crimson_robe_chest",
-    "alchemia:crimson_plate_chest",
-    "alchemia:crimson_praetor_chest",
-    "alchemia:cloth_chest",
-    "alchemia:void_robe_chest",
-    "alchemia:thaumium_chestplate",
-    "alchemia:void_chestplate"
+    "thaumicrekindled:fortress_chest",
+    "thaumicrekindled:crimson_robe_chest",
+    "thaumicrekindled:crimson_plate_chest",
+    "thaumicrekindled:crimson_praetor_chest",
+    "thaumicrekindled:cloth_chest",
+    "thaumicrekindled:void_robe_chest",
+    "thaumicrekindled:thaumium_chestplate",
+    "thaumicrekindled:void_chestplate"
   ]
 }

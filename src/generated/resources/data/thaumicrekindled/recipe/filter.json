@@ -1,0 +1,23 @@
+{
+  "type": "thaumicrekindled:arcane_shaped",
+  "key": {
+    "G": {
+      "tag": "c:ingots/gold"
+    },
+    "W": {
+      "item": "thaumicrekindled:silverwood_planks"
+    }
+  },
+  "pattern": [
+    "GWG"
+  ],
+  "research": "thaumicrekindled:distil_essentia",
+  "result": {
+    "count": 2,
+    "id": "thaumicrekindled:filter"
+  },
+  "vis": {
+    "thaumicrekindled:aqua": 5,
+    "thaumicrekindled:ordo": 5
+  }
+}

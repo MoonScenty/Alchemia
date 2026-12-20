@@ -1,0 +1,32 @@
+{
+  "type": "thaumicrekindled:infusion",
+  "central": {
+    "item": "thaumicrekindled:wand_cap_void_inert"
+  },
+  "essentia": {
+    "thaumicrekindled:alienis": 18,
+    "thaumicrekindled:auram": 18,
+    "thaumicrekindled:potentia": 18,
+    "thaumicrekindled:vacuos": 18
+  },
+  "instability": 8,
+  "research": "thaumicrekindled:cap_void",
+  "result": {
+    "count": 1,
+    "id": "thaumicrekindled:wand_cap_void"
+  },
+  "ring": [
+    {
+      "item": "thaumicrekindled:salis_mundus"
+    },
+    {
+      "item": "thaumicrekindled:salis_mundus"
+    },
+    {
+      "item": "thaumicrekindled:salis_mundus"
+    },
+    {
+      "item": "thaumicrekindled:salis_mundus"
+    }
+  ]
+}

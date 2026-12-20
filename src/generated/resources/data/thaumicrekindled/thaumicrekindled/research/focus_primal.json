@@ -1,0 +1,52 @@
+{
+  "category": "thaumicrekindled:eldritch",
+  "column": 4,
+  "complexity": 2,
+  "concealed": true,
+  "icon": "thaumicrekindled:focus_primal",
+  "pages": [
+    {
+      "type": "text",
+      "key": "research.thaumicrekindled.focus_primal.page"
+    },
+    {
+      "type": "recipe",
+      "recipe": "thaumicrekindled:focus_primal"
+    }
+  ],
+  "parents": [
+    "thaumicrekindled:eldritch_minor"
+  ],
+  "requirements": [
+    {
+      "amount": 6,
+      "aspect": "thaumicrekindled:aer"
+    },
+    {
+      "amount": 6,
+      "aspect": "thaumicrekindled:aqua"
+    },
+    {
+      "amount": 6,
+      "aspect": "thaumicrekindled:ignis"
+    },
+    {
+      "amount": 6,
+      "aspect": "thaumicrekindled:terra"
+    },
+    {
+      "amount": 6,
+      "aspect": "thaumicrekindled:ordo"
+    },
+    {
+      "amount": 6,
+      "aspect": "thaumicrekindled:perditio"
+    },
+    {
+      "amount": 6,
+      "aspect": "thaumicrekindled:praecantatio"
+    }
+  ],
+  "row": 1,
+  "warp": 2
+}

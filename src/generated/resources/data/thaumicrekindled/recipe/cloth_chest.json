@@ -1,0 +1,21 @@
+{
+  "type": "thaumicrekindled:arcane_shaped",
+  "key": {
+    "I": {
+      "item": "thaumicrekindled:enchanted_fabric"
+    }
+  },
+  "pattern": [
+    "I I",
+    "III",
+    "III"
+  ],
+  "research": "thaumicrekindled:ench_fabric",
+  "result": {
+    "count": 1,
+    "id": "thaumicrekindled:cloth_chest"
+  },
+  "vis": {
+    "thaumicrekindled:aer": 5
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "type": "neoforge:add_spawns",
+  "biomes": "#thaumicrekindled:has_pechs",
+  "spawners": {
+    "type": "thaumicrekindled:pech",
+    "maxCount": 1,
+    "minCount": 1,
+    "weight": 10
+  }
+}

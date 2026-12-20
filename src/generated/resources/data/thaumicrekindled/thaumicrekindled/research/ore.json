@@ -1,0 +1,73 @@
+{
+  "auto_unlock": true,
+  "category": "thaumicrekindled:basics",
+  "column": -2,
+  "complexity": 0,
+  "icon": "thaumicrekindled:cinnabar_ore",
+  "icon_cycle": [
+    {
+      "count": 1,
+      "id": "thaumicrekindled:cinnabar_ore"
+    },
+    {
+      "count": 1,
+      "id": "thaumicrekindled:air_infused_stone"
+    },
+    {
+      "count": 1,
+      "id": "thaumicrekindled:fire_infused_stone"
+    },
+    {
+      "count": 1,
+      "id": "thaumicrekindled:water_infused_stone"
+    },
+    {
+      "count": 1,
+      "id": "thaumicrekindled:earth_infused_stone"
+    },
+    {
+      "count": 1,
+      "id": "thaumicrekindled:order_infused_stone"
+    },
+    {
+      "count": 1,
+      "id": "thaumicrekindled:entropy_infused_stone"
+    },
+    {
+      "count": 1,
+      "id": "thaumicrekindled:amber_ore"
+    }
+  ],
+  "pages": [
+    {
+      "type": "text",
+      "key": "research.thaumicrekindled.ore.page"
+    },
+    {
+      "type": "text",
+      "key": "research.thaumicrekindled.ore.page.2"
+    },
+    {
+      "type": "recipe",
+      "recipe": [
+        "thaumicrekindled:air_crystal",
+        "thaumicrekindled:fire_crystal",
+        "thaumicrekindled:water_crystal",
+        "thaumicrekindled:earth_crystal",
+        "thaumicrekindled:order_crystal",
+        "thaumicrekindled:entropy_crystal",
+        "thaumicrekindled:mixed_crystal"
+      ]
+    },
+    {
+      "type": "text",
+      "key": "research.thaumicrekindled.ore.page.3"
+    },
+    {
+      "type": "text",
+      "key": "research.thaumicrekindled.ore.page.4"
+    }
+  ],
+  "round": true,
+  "row": -2
+}

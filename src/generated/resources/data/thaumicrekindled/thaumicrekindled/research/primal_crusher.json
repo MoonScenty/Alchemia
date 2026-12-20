@@ -1,0 +1,60 @@
+{
+  "category": "thaumicrekindled:eldritch",
+  "column": 2,
+  "complexity": 2,
+  "concealed": true,
+  "hidden_parents": [
+    "thaumicrekindled:void_metal",
+    "thaumicrekindled:elemental_pick",
+    "thaumicrekindled:elemental_shovel"
+  ],
+  "icon": "thaumicrekindled:primal_crusher",
+  "pages": [
+    {
+      "type": "text",
+      "key": "research.thaumicrekindled.primal_crusher.page"
+    },
+    {
+      "type": "recipe",
+      "recipe": "thaumicrekindled:primal_crusher"
+    },
+    {
+      "type": "text",
+      "key": "research.thaumicrekindled.primal_crusher.page.2"
+    }
+  ],
+  "parents": [
+    "thaumicrekindled:prim_pearl"
+  ],
+  "requirements": [
+    {
+      "amount": 6,
+      "aspect": "thaumicrekindled:perfodio"
+    },
+    {
+      "amount": 6,
+      "aspect": "thaumicrekindled:instrumentum"
+    },
+    {
+      "amount": 6,
+      "aspect": "thaumicrekindled:perditio"
+    },
+    {
+      "amount": 6,
+      "aspect": "thaumicrekindled:vacuos"
+    },
+    {
+      "amount": 6,
+      "aspect": "thaumicrekindled:telum"
+    },
+    {
+      "amount": 6,
+      "aspect": "thaumicrekindled:alienis"
+    },
+    {
+      "amount": 6,
+      "aspect": "thaumicrekindled:lucrum"
+    }
+  ],
+  "row": 5
+}

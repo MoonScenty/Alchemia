@@ -1,0 +1,45 @@
+{
+  "type": "thaumicrekindled:infusion",
+  "central": {
+    "item": "minecraft:piston"
+  },
+  "essentia": {
+    "thaumicrekindled:machina": 32,
+    "thaumicrekindled:motus": 16,
+    "thaumicrekindled:perfodio": 32,
+    "thaumicrekindled:potentia": 16,
+    "thaumicrekindled:vacuos": 16
+  },
+  "instability": 4,
+  "research": "thaumicrekindled:arcane_bore",
+  "result": {
+    "count": 1,
+    "id": "thaumicrekindled:arcane_bore"
+  },
+  "ring": [
+    {
+      "item": "thaumicrekindled:greatwood_planks"
+    },
+    {
+      "item": "thaumicrekindled:greatwood_planks"
+    },
+    {
+      "item": "minecraft:gold_ingot"
+    },
+    {
+      "item": "minecraft:gold_ingot"
+    },
+    {
+      "item": "minecraft:diamond_pickaxe"
+    },
+    {
+      "item": "minecraft:diamond_shovel"
+    },
+    {
+      "item": "thaumicrekindled:air_shard"
+    },
+    {
+      "item": "thaumicrekindled:earth_shard"
+    }
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "type": "thaumicrekindled:arcane_shaped",
+  "key": {
+    "#": {
+      "item": "thaumicrekindled:primal_charm"
+    },
+    "C": {
+      "item": "minecraft:diamond"
+    },
+    "Q": {
+      "item": "minecraft:quartz"
+    }
+  },
+  "pattern": [
+    "CQC",
+    "Q#Q",
+    "CQC"
+  ],
+  "research": "thaumicrekindled:focus_primal",
+  "result": {
+    "count": 1,
+    "id": "thaumicrekindled:focus_primal"
+  },
+  "vis": {
+    "thaumicrekindled:aer": 25,
+    "thaumicrekindled:aqua": 25,
+    "thaumicrekindled:ignis": 25,
+    "thaumicrekindled:ordo": 25,
+    "thaumicrekindled:perditio": 25,
+    "thaumicrekindled:terra": 25
+  }
+}

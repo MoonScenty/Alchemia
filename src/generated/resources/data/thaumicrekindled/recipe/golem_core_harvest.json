@@ -1,0 +1,15 @@
+{
+  "type": "thaumicrekindled:crucible",
+  "aspects": {
+    "thaumicrekindled:messis": 5,
+    "thaumicrekindled:meto": 5
+  },
+  "catalyst": {
+    "item": "thaumicrekindled:golem_core_blank"
+  },
+  "research": "thaumicrekindled:core_harvest",
+  "result": {
+    "count": 1,
+    "id": "thaumicrekindled:golem_core_harvest"
+  }
+}

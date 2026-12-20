@@ -1,0 +1,14 @@
+{
+  "type": "thaumicrekindled:crucible",
+  "aspects": {
+    "thaumicrekindled:praecantatio": 2
+  },
+  "catalyst": {
+    "item": "minecraft:rotten_flesh"
+  },
+  "research": "thaumicrekindled:tallow",
+  "result": {
+    "count": 1,
+    "id": "thaumicrekindled:tallow"
+  }
+}

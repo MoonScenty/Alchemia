@@ -1,0 +1,8 @@
+{
+  "parent": "thaumicrekindled:block/tc4/cube_bottom_top",
+  "textures": {
+    "bottom": "thaumicrekindled:block/obsidian_tile",
+    "side": "thaumicrekindled:block/obsidian_totem_shaded",
+    "top": "thaumicrekindled:block/obsidian_tile"
+  }
+}

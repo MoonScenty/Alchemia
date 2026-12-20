@@ -1,0 +1,37 @@
+{
+  "category": "thaumicrekindled:golemancy",
+  "column": 8,
+  "hidden": true,
+  "icon": "thaumicrekindled:golem_mace_arm",
+  "pages": [
+    {
+      "type": "text",
+      "key": "research.thaumicrekindled.tiny_hammer.page"
+    },
+    {
+      "type": "recipe",
+      "recipe": "thaumicrekindled:golem_mace_arm"
+    }
+  ],
+  "requirements": [
+    {
+      "amount": 1,
+      "aspect": "thaumicrekindled:metallum"
+    },
+    {
+      "amount": 2,
+      "aspect": "thaumicrekindled:telum"
+    },
+    {
+      "amount": 1,
+      "aspect": "thaumicrekindled:lucrum"
+    }
+  ],
+  "row": 11,
+  "secondary": true,
+  "triggers": {
+    "aspects": [
+      "thaumicrekindled:telum"
+    ]
+  }
+}

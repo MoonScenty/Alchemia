@@ -1,8 +1,0 @@
-{
-  "parent": "alchemia:block/tc4/cube_bottom_top",
-  "textures": {
-    "bottom": "alchemia:block/arcane_stone_bricks",
-    "side": "alchemia:block/golem_fetter_side",
-    "top": "alchemia:block/golem_fetter_top_active"
-  }
-}

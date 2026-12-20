@@ -1,0 +1,10 @@
+{
+  "type": "neoforge:add_spawns",
+  "biomes": "#thaumicrekindled:has_angry_zombies",
+  "spawners": {
+    "type": "thaumicrekindled:angry_zombie",
+    "maxCount": 1,
+    "minCount": 1,
+    "weight": 10
+  }
+}

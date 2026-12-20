@@ -1,0 +1,28 @@
+{
+  "type": "thaumicrekindled:arcane_shaped",
+  "key": {
+    "D": {
+      "item": "minecraft:dispenser"
+    },
+    "I": {
+      "tag": "c:ingots/iron"
+    },
+    "W": {
+      "item": "thaumicrekindled:greatwood_planks"
+    }
+  },
+  "pattern": [
+    "WIW",
+    "IDI",
+    "WIW"
+  ],
+  "research": "thaumicrekindled:arcane_bore",
+  "result": {
+    "count": 1,
+    "id": "thaumicrekindled:arcane_bore_base"
+  },
+  "vis": {
+    "thaumicrekindled:aer": 10,
+    "thaumicrekindled:ordo": 10
+  }
+}

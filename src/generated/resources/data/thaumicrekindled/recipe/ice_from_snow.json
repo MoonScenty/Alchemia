@@ -1,0 +1,15 @@
+{
+  "type": "thaumicrekindled:crucible",
+  "aspects": {
+    "thaumicrekindled:gelum": 1,
+    "thaumicrekindled:ordo": 1
+  },
+  "catalyst": {
+    "item": "minecraft:snow_block"
+  },
+  "research": "thaumicrekindled:alchemical_manufacture",
+  "result": {
+    "count": 1,
+    "id": "minecraft:ice"
+  }
+}

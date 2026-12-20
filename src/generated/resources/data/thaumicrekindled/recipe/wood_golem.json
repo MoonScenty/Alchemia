@@ -1,0 +1,16 @@
+{
+  "type": "thaumicrekindled:crucible",
+  "aspects": {
+    "thaumicrekindled:humanus": 4,
+    "thaumicrekindled:motus": 4,
+    "thaumicrekindled:spiritus": 4
+  },
+  "catalyst": {
+    "item": "thaumicrekindled:greatwood_log"
+  },
+  "research": "thaumicrekindled:golem_wood",
+  "result": {
+    "count": 1,
+    "id": "thaumicrekindled:wood_golem"
+  }
+}

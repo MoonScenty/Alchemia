@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "thaumicrekindled:item/thaumium_golem",
+    "layer1": "thaumicrekindled:item/golem_over_adv",
+    "layer2": "thaumicrekindled:item/golem_over_core"
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "type": "thaumicrekindled:arcane_shaped",
+  "key": {
+    "C": {
+      "tag": "thaumicrekindled:shards"
+    },
+    "S": {
+      "tag": "c:stones"
+    }
+  },
+  "pattern": [
+    "SSS",
+    "SCS",
+    "SSS"
+  ],
+  "research": "thaumicrekindled:arcane_stone",
+  "result": {
+    "count": 9,
+    "id": "thaumicrekindled:arcane_stone"
+  },
+  "vis": {
+    "thaumicrekindled:ignis": 1,
+    "thaumicrekindled:terra": 1
+  }
+}

@@ -1,0 +1,39 @@
+{
+  "category": "thaumicrekindled:golemancy",
+  "column": 2,
+  "complexity": 2,
+  "icon": "thaumicrekindled:wood_golem",
+  "pages": [
+    {
+      "type": "text",
+      "key": "research.thaumicrekindled.golem_wood.page"
+    },
+    {
+      "type": "recipe",
+      "recipe": "thaumicrekindled:wood_golem"
+    }
+  ],
+  "parents": [
+    "thaumicrekindled:golem_straw"
+  ],
+  "requirements": [
+    {
+      "amount": 4,
+      "aspect": "thaumicrekindled:spiritus"
+    },
+    {
+      "amount": 4,
+      "aspect": "thaumicrekindled:motus"
+    },
+    {
+      "amount": 3,
+      "aspect": "thaumicrekindled:arbor"
+    },
+    {
+      "amount": 3,
+      "aspect": "thaumicrekindled:permutatio"
+    }
+  ],
+  "row": 4,
+  "secondary": true
+}

@@ -1,0 +1,39 @@
+{
+  "category": "thaumicrekindled:artifice",
+  "column": 6,
+  "concealed": true,
+  "icon": "thaumicrekindled:sinister_stone",
+  "pages": [
+    {
+      "type": "text",
+      "key": "research.thaumicrekindled.sin_stone.page"
+    },
+    {
+      "type": "recipe",
+      "recipe": "thaumicrekindled:sinister_stone"
+    }
+  ],
+  "parents": [
+    "thaumicrekindled:goggles"
+  ],
+  "requirements": [
+    {
+      "amount": 3,
+      "aspect": "thaumicrekindled:sensus"
+    },
+    {
+      "amount": 3,
+      "aspect": "thaumicrekindled:tenebrae"
+    },
+    {
+      "amount": 3,
+      "aspect": "thaumicrekindled:alienis"
+    },
+    {
+      "amount": 3,
+      "aspect": "thaumicrekindled:auram"
+    }
+  ],
+  "row": 2,
+  "warp": 2
+}

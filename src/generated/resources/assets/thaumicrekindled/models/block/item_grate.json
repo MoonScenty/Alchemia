@@ -1,0 +1,235 @@
+{
+  "parent": "minecraft:block/block",
+  "elements": [
+    {
+      "faces": {
+        "down": {
+          "texture": "#grate",
+          "uv": [
+            0,
+            16,
+            16,
+            0
+          ]
+        },
+        "east": {
+          "cullface": "east",
+          "texture": "#grate",
+          "uv": [
+            0,
+            0,
+            16,
+            3
+          ]
+        },
+        "north": {
+          "cullface": "north",
+          "texture": "#grate",
+          "uv": [
+            0,
+            0,
+            16,
+            3
+          ]
+        },
+        "south": {
+          "cullface": "south",
+          "texture": "#grate"
+        },
+        "up": {
+          "cullface": "up",
+          "texture": "#grate"
+        },
+        "west": {
+          "cullface": "west",
+          "texture": "#grate"
+        }
+      },
+      "from": [
+        0,
+        13,
+        0
+      ],
+      "to": [
+        16,
+        16,
+        16
+      ]
+    },
+    {
+      "faces": {
+        "east": {
+          "texture": "#bars",
+          "uv": [
+            0,
+            0,
+            16,
+            3
+          ]
+        }
+      },
+      "from": [
+        2.968,
+        13,
+        0
+      ],
+      "shade": false,
+      "to": [
+        2.968,
+        16,
+        16
+      ]
+    },
+    {
+      "faces": {
+        "west": {
+          "texture": "#bars"
+        }
+      },
+      "from": [
+        13.032,
+        13,
+        0
+      ],
+      "shade": false,
+      "to": [
+        13.032,
+        16,
+        16
+      ]
+    },
+    {
+      "faces": {
+        "south": {
+          "texture": "#bars"
+        }
+      },
+      "from": [
+        0,
+        13,
+        2.968
+      ],
+      "shade": false,
+      "to": [
+        16,
+        16,
+        2.968
+      ]
+    },
+    {
+      "faces": {
+        "north": {
+          "texture": "#bars",
+          "uv": [
+            0,
+            0,
+            16,
+            3
+          ]
+        }
+      },
+      "from": [
+        0,
+        13,
+        13.032
+      ],
+      "shade": false,
+      "to": [
+        16,
+        16,
+        13.032
+      ]
+    },
+    {
+      "faces": {
+        "east": {
+          "texture": "#bars",
+          "uv": [
+            0,
+            0,
+            16,
+            3
+          ]
+        }
+      },
+      "from": [
+        8.968,
+        13,
+        0
+      ],
+      "shade": false,
+      "to": [
+        8.968,
+        16,
+        16
+      ]
+    },
+    {
+      "faces": {
+        "west": {
+          "texture": "#bars"
+        }
+      },
+      "from": [
+        7.032,
+        13,
+        0
+      ],
+      "shade": false,
+      "to": [
+        7.032,
+        16,
+        16
+      ]
+    },
+    {
+      "faces": {
+        "south": {
+          "texture": "#bars"
+        }
+      },
+      "from": [
+        0,
+        13,
+        8.968
+      ],
+      "shade": false,
+      "to": [
+        16,
+        16,
+        8.968
+      ]
+    },
+    {
+      "faces": {
+        "north": {
+          "texture": "#bars",
+          "uv": [
+            0,
+            0,
+            16,
+            3
+          ]
+        }
+      },
+      "from": [
+        0,
+        13,
+        7.032
+      ],
+      "shade": false,
+      "to": [
+        16,
+        16,
+        7.032
+      ]
+    }
+  ],
+  "render_type": "minecraft:cutout",
+  "textures": {
+    "bars": "thaumicrekindled:block/advanced_alchemical_furnace",
+    "grate": "thaumicrekindled:block/item_grate",
+    "hatch": "thaumicrekindled:block/item_grate_hatch",
+    "particle": "thaumicrekindled:block/item_grate"
+  }
+}

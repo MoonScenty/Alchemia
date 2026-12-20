@@ -1,0 +1,38 @@
+{
+  "type": "thaumicrekindled:infusion",
+  "central": {
+    "item": "thaumicrekindled:mundane_belt"
+  },
+  "essentia": {
+    "thaumicrekindled:aer": 32,
+    "thaumicrekindled:iter": 16,
+    "thaumicrekindled:potentia": 32,
+    "thaumicrekindled:volatus": 16
+  },
+  "instability": 8,
+  "research": "thaumicrekindled:hover_girdle",
+  "result": {
+    "count": 1,
+    "id": "thaumicrekindled:thaumostatic_girdle"
+  },
+  "ring": [
+    {
+      "item": "thaumicrekindled:air_shard"
+    },
+    {
+      "item": "minecraft:feather"
+    },
+    {
+      "item": "minecraft:gold_ingot"
+    },
+    {
+      "item": "thaumicrekindled:earth_shard"
+    },
+    {
+      "item": "minecraft:feather"
+    },
+    {
+      "item": "minecraft:gold_ingot"
+    }
+  ]
+}

@@ -1,0 +1,41 @@
+{
+  "category": "thaumicrekindled:alchemy",
+  "column": 4,
+  "complexity": 0,
+  "icon": "thaumicrekindled:jar",
+  "pages": [
+    {
+      "type": "text",
+      "key": "research.thaumicrekindled.jar_label.page"
+    },
+    {
+      "type": "recipe",
+      "recipe": "thaumicrekindled:jar"
+    },
+    {
+      "type": "text",
+      "key": "research.thaumicrekindled.jar_label.page.2"
+    },
+    {
+      "type": "recipe",
+      "recipe": "thaumicrekindled:jar_label"
+    },
+    {
+      "type": "text",
+      "key": "research.thaumicrekindled.jar_label.page.3"
+    },
+    {
+      "type": "recipe",
+      "recipe": "thaumicrekindled:jar_label_writing"
+    },
+    {
+      "type": "recipe",
+      "recipe": "thaumicrekindled:jar_label_wiping"
+    }
+  ],
+  "parents": [
+    "thaumicrekindled:distil_essentia"
+  ],
+  "round": true,
+  "row": -3
+}

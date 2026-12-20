@@ -1,0 +1,7 @@
+{
+  "parent": "thaumicrekindled:block/tc4/cube_column",
+  "textures": {
+    "end": "thaumicrekindled:block/ancient_stone",
+    "side": "thaumicrekindled:block/ancient_tile"
+  }
+}

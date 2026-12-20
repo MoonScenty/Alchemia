@@ -1,0 +1,12 @@
+{
+  "parent": "thaumicrekindled:block/tc4/cube",
+  "textures": {
+    "down": "thaumicrekindled:block/alchemical_furnace_side",
+    "east": "thaumicrekindled:block/alchemical_furnace_front_on",
+    "north": "thaumicrekindled:block/alchemical_furnace_front_on",
+    "particle": "thaumicrekindled:block/alchemical_furnace_side",
+    "south": "thaumicrekindled:block/alchemical_furnace_front_on",
+    "up": "thaumicrekindled:block/alchemical_furnace_top",
+    "west": "thaumicrekindled:block/alchemical_furnace_front_on"
+  }
+}

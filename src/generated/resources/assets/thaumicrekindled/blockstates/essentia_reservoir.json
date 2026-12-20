@@ -1,0 +1,22 @@
+{
+  "variants": {
+    "facing=down": {
+      "model": "thaumicrekindled:block/essentia_reservoir"
+    },
+    "facing=east": {
+      "model": "thaumicrekindled:block/essentia_reservoir"
+    },
+    "facing=north": {
+      "model": "thaumicrekindled:block/essentia_reservoir"
+    },
+    "facing=south": {
+      "model": "thaumicrekindled:block/essentia_reservoir"
+    },
+    "facing=up": {
+      "model": "thaumicrekindled:block/essentia_reservoir"
+    },
+    "facing=west": {
+      "model": "thaumicrekindled:block/essentia_reservoir"
+    }
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "type": "thaumicrekindled:arcane_shaped",
+  "key": {
+    "A": {
+      "item": "thaumicrekindled:amber"
+    },
+    "B": {
+      "item": "thaumicrekindled:zombie_brain"
+    },
+    "I": {
+      "tag": "c:ingots/iron"
+    }
+  },
+  "pattern": [
+    "IAI",
+    "ABA",
+    "IAI"
+  ],
+  "research": "thaumicrekindled:thaumatorium",
+  "result": {
+    "count": 1,
+    "id": "thaumicrekindled:mnemonic_matrix"
+  },
+  "vis": {
+    "thaumicrekindled:aqua": 5,
+    "thaumicrekindled:ignis": 5,
+    "thaumicrekindled:ordo": 5
+  }
+}

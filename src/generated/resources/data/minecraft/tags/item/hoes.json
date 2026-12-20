@@ -1,7 +1,7 @@
 {
   "values": [
-    "alchemia:thaumium_hoe",
-    "alchemia:void_hoe",
-    "alchemia:elemental_hoe"
+    "thaumicrekindled:thaumium_hoe",
+    "thaumicrekindled:void_hoe",
+    "thaumicrekindled:elemental_hoe"
   ]
 }

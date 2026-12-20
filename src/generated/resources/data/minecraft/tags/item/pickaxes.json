@@ -1,8 +1,8 @@
 {
   "values": [
-    "alchemia:thaumium_pickaxe",
-    "alchemia:void_pickaxe",
-    "alchemia:elemental_pickaxe",
-    "alchemia:primal_crusher"
+    "thaumicrekindled:thaumium_pickaxe",
+    "thaumicrekindled:void_pickaxe",
+    "thaumicrekindled:elemental_pickaxe",
+    "thaumicrekindled:primal_crusher"
   ]
 }

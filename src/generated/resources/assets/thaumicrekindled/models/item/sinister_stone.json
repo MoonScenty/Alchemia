@@ -1,0 +1,14 @@
+{
+  "parent": "minecraft:item/generated",
+  "overrides": [
+    {
+      "model": "thaumicrekindled:item/sinister_stone_on",
+      "predicate": {
+        "thaumicrekindled:active": 1.0
+      }
+    }
+  ],
+  "textures": {
+    "layer0": "thaumicrekindled:item/sinister_stone"
+  }
+}

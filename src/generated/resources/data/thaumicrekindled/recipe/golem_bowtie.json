@@ -1,0 +1,24 @@
+{
+  "type": "thaumicrekindled:arcane_shaped",
+  "key": {
+    "C": {
+      "item": "minecraft:black_wool"
+    },
+    "S": {
+      "item": "minecraft:string"
+    }
+  },
+  "pattern": [
+    "CSC",
+    "C C"
+  ],
+  "research": "thaumicrekindled:tiny_bowtie",
+  "result": {
+    "count": 1,
+    "id": "thaumicrekindled:golem_bowtie"
+  },
+  "vis": {
+    "thaumicrekindled:aer": 4,
+    "thaumicrekindled:ordo": 4
+  }
+}

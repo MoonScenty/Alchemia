@@ -1,9 +1,9 @@
 {
   "values": [
-    "alchemia:mundane_belt",
-    "alchemia:runic_girdle",
-    "alchemia:kinetic_runic_girdle",
-    "alchemia:thaumostatic_girdle",
-    "alchemia:focus_pouch"
+    "thaumicrekindled:mundane_belt",
+    "thaumicrekindled:runic_girdle",
+    "thaumicrekindled:kinetic_runic_girdle",
+    "thaumicrekindled:thaumostatic_girdle",
+    "thaumicrekindled:focus_pouch"
   ]
 }

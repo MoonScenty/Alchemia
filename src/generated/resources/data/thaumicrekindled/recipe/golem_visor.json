@@ -1,0 +1,23 @@
+{
+  "type": "thaumicrekindled:arcane_shaped",
+  "key": {
+    "H": {
+      "item": "minecraft:iron_helmet"
+    },
+    "I": {
+      "item": "minecraft:iron_ingot"
+    }
+  },
+  "pattern": [
+    "IHI"
+  ],
+  "research": "thaumicrekindled:tiny_visor",
+  "result": {
+    "count": 1,
+    "id": "thaumicrekindled:golem_visor"
+  },
+  "vis": {
+    "thaumicrekindled:aqua": 4,
+    "thaumicrekindled:terra": 4
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "category": "thaumicrekindled:alchemy",
+  "column": 2,
+  "icon": "thaumicrekindled:alumentum",
+  "pages": [
+    {
+      "type": "text",
+      "key": "research.thaumicrekindled.alumentum.page"
+    },
+    {
+      "type": "recipe",
+      "recipe": "thaumicrekindled:alumentum"
+    }
+  ],
+  "parents": [
+    "thaumicrekindled:crucible"
+  ],
+  "requirements": [
+    {
+      "amount": 3,
+      "aspect": "thaumicrekindled:potentia"
+    },
+    {
+      "amount": 1,
+      "aspect": "thaumicrekindled:ignis"
+    }
+  ],
+  "row": 1
+}

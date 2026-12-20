@@ -1,0 +1,65 @@
+{
+  "type": "minecraft:tree",
+  "config": {
+    "decorators": [],
+    "dirt_provider": {
+      "type": "minecraft:simple_state_provider",
+      "state": {
+        "Name": "minecraft:dirt"
+      }
+    },
+    "foliage_placer": {
+      "type": "minecraft:fancy_foliage_placer",
+      "height": 3,
+      "offset": 3,
+      "radius": 2
+    },
+    "foliage_provider": {
+      "type": "minecraft:simple_state_provider",
+      "state": {
+        "Name": "thaumicrekindled:greatwood_leaves",
+        "Properties": {
+          "distance": "7",
+          "persistent": "false",
+          "waterlogged": "false"
+        }
+      }
+    },
+    "force_dirt": false,
+    "ignore_vines": true,
+    "minimum_size": {
+      "type": "minecraft:two_layers_feature_size",
+      "limit": 1,
+      "lower_size": 1,
+      "upper_size": 2
+    },
+    "trunk_placer": {
+      "type": "thaumicrekindled:big_tree",
+      "base_height": 11,
+      "height_rand_a": 10,
+      "height_rand_b": 0,
+      "shape": {
+        "branch_slope": 0.38,
+        "crown": 0,
+        "leaf_density": 0.9,
+        "leaf_depth": 4,
+        "loose": false,
+        "trunk_share": 0.618,
+        "trunk_size": 2,
+        "widths": [
+          1.2,
+          1.66
+        ]
+      }
+    },
+    "trunk_provider": {
+      "type": "minecraft:simple_state_provider",
+      "state": {
+        "Name": "thaumicrekindled:greatwood_log",
+        "Properties": {
+          "axis": "y"
+        }
+      }
+    }
+  }
+}

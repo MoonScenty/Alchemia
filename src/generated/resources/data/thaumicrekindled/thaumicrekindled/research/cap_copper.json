@@ -1,0 +1,33 @@
+{
+  "category": "thaumicrekindled:thaumaturgy",
+  "column": 2,
+  "icon": "thaumicrekindled:wand_cap_copper",
+  "pages": [
+    {
+      "type": "text",
+      "key": "research.thaumicrekindled.cap_copper.page"
+    },
+    {
+      "type": "recipe",
+      "recipe": "thaumicrekindled:wand_cap_copper"
+    }
+  ],
+  "parents": [
+    "thaumicrekindled:basic_thaumaturgy"
+  ],
+  "requirements": [
+    {
+      "amount": 3,
+      "aspect": "thaumicrekindled:metallum"
+    },
+    {
+      "amount": 3,
+      "aspect": "thaumicrekindled:permutatio"
+    },
+    {
+      "amount": 3,
+      "aspect": "thaumicrekindled:instrumentum"
+    }
+  ],
+  "row": 0
+}

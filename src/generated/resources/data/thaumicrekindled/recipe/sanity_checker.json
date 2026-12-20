@@ -1,0 +1,28 @@
+{
+  "type": "thaumicrekindled:infusion",
+  "central": {
+    "item": "thaumicrekindled:thaumometer"
+  },
+  "essentia": {
+    "thaumicrekindled:alienis": 8,
+    "thaumicrekindled:cognitio": 24,
+    "thaumicrekindled:sensus": 24
+  },
+  "instability": 4,
+  "research": "thaumicrekindled:sanity_check",
+  "result": {
+    "count": 1,
+    "id": "thaumicrekindled:sanity_checker"
+  },
+  "ring": [
+    {
+      "item": "thaumicrekindled:mirrored_glass"
+    },
+    {
+      "item": "thaumicrekindled:zombie_brain"
+    },
+    {
+      "item": "minecraft:diamond"
+    }
+  ]
+}

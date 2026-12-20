@@ -1,0 +1,97 @@
+package me.moonscenty.thaumicrekindled.research;
+
+import java.util.ArrayList;
+import java.util.LinkedHashSet;
+import java.util.List;
+import java.util.Set;
+
+import com.mojang.serialization.Codec;
+import com.mojang.serialization.codecs.RecordCodecBuilder;
+
+import net.minecraft.network.RegistryFriendlyByteBuf;
+import net.minecraft.network.codec.ByteBufCodecs;
+import net.minecraft.network.codec.StreamCodec;
+
+// Axial coordinates; the third (-q - r) is implied.
+public final class HexGrid {
+    // in ring-walking order
+    private static final int[][] NEIGHBOURS = {{1, 0}, {1, -1}, {0, -1}, {-1, 0}, {-1, 1}, {0, 1}};
+    public static final int SIDES = 6;
+
+    private HexGrid() {
+    }
+
+    public record Hex(int q, int r) {
+        public static final Codec<Hex> CODEC = RecordCodecBuilder.create(instance -> instance.group(
+                Codec.INT.fieldOf("q").forGetter(Hex::q),
+                Codec.INT.fieldOf("r").forGetter(Hex::r))
+                .apply(instance, Hex::new));
+
+        public static final StreamCodec<RegistryFriendlyByteBuf, Hex> STREAM_CODEC = StreamCodec.composite(
+                ByteBufCodecs.VAR_INT, Hex::q,
+                ByteBufCodecs.VAR_INT, Hex::r,
+                Hex::new);
+
+        public Hex neighbour(int side) {
+            int[] step = NEIGHBOURS[Math.floorMod(side, SIDES)];
+            return new Hex(q + step[0], r + step[1]);
+        }
+
+        public List<Hex> neighbours() {
+            List<Hex> around = new ArrayList<>(SIDES);
+            for (int side = 0; side < SIDES; side++) {
+                around.add(neighbour(side));
+            }
+            return around;
+        }
+
+        public int distanceTo(Hex other) {
+            return (Math.abs(q - other.q) + Math.abs(r - other.r) + Math.abs(q + r - other.q - other.r)) / 2;
+        }
+    }
+
+    public static final Hex CENTRE = new Hex(0, 0);
+
+    public static List<Hex> ring(int radius) {
+        if (radius <= 0) {
+            return List.of(CENTRE);
+        }
+        Hex walker = CENTRE;
+        for (int step = 0; step < radius; step++) {
+            walker = walker.neighbour(4);
+        }
+
+        List<Hex> ring = new ArrayList<>(SIDES * radius);
+        for (int side = 0; side < SIDES; side++) {
+            for (int step = 0; step < radius; step++) {
+                ring.add(walker);
+                walker = walker.neighbour(side);
+            }
+        }
+        return ring;
+    }
+
+    public static Set<Hex> filled(int radius) {
+        Set<Hex> cells = new LinkedHashSet<>();
+        for (int step = 0; step <= radius; step++) {
+            cells.addAll(ring(step));
+        }
+        return cells;
+    }
+
+    // evenly rather than randomly spaced, so no two endpoints start next to each other
+    // original distributeRingRandomly: rolls a start it never uses, so the first always sits at index 0
+    public static List<Hex> spaceAroundRing(int radius, int count) {
+        List<Hex> ring = ring(radius);
+        if (count <= 0 || ring.isEmpty()) {
+            return List.of();
+        }
+
+        float spacing = (float) ring.size() / count;
+        List<Hex> picked = new ArrayList<>(count);
+        for (int index = 0; index < count; index++) {
+            picked.add(ring.get(Math.round(index * spacing) % ring.size()));
+        }
+        return picked;
+    }
+}

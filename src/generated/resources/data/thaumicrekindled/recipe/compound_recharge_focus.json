@@ -1,0 +1,43 @@
+{
+  "type": "thaumicrekindled:infusion",
+  "central": {
+    "item": "minecraft:comparator"
+  },
+  "essentia": {
+    "thaumicrekindled:ordo": 10,
+    "thaumicrekindled:permutatio": 10,
+    "thaumicrekindled:praecantatio": 15
+  },
+  "instability": 4,
+  "research": "thaumicrekindled:wand_ped_foc",
+  "result": {
+    "count": 1,
+    "id": "thaumicrekindled:compound_recharge_focus"
+  },
+  "ring": [
+    {
+      "item": "thaumicrekindled:earth_shard"
+    },
+    {
+      "item": "thaumicrekindled:filter"
+    },
+    {
+      "item": "thaumicrekindled:earth_shard"
+    },
+    {
+      "item": "thaumicrekindled:filter"
+    },
+    {
+      "item": "thaumicrekindled:earth_shard"
+    },
+    {
+      "item": "thaumicrekindled:filter"
+    },
+    {
+      "item": "thaumicrekindled:earth_shard"
+    },
+    {
+      "item": "thaumicrekindled:filter"
+    }
+  ]
+}

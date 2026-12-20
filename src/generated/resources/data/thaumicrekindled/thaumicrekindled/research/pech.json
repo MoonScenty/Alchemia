@@ -1,0 +1,20 @@
+{
+  "auto_unlock": true,
+  "category": "thaumicrekindled:basics",
+  "column": -4,
+  "complexity": 0,
+  "icon": "minecraft:air",
+  "pages": [
+    {
+      "type": "text",
+      "key": "research.thaumicrekindled.pech.page"
+    },
+    {
+      "type": "text",
+      "key": "research.thaumicrekindled.pech.page.2"
+    }
+  ],
+  "round": true,
+  "row": -4,
+  "texture": "thaumicrekindled:textures/gui/research_icon/pech.png"
+}

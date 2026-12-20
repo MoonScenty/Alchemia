@@ -1,0 +1,1370 @@
+{
+  "values": {
+    "#c:cobblestones": {
+      "thaumicrekindled:perditio": 1,
+      "thaumicrekindled:terra": 1
+    },
+    "#c:dusts/brass": {
+      "thaumicrekindled:instrumentum": 1,
+      "thaumicrekindled:metallum": 2,
+      "thaumicrekindled:perditio": 1
+    },
+    "#c:dusts/bronze": {
+      "thaumicrekindled:instrumentum": 1,
+      "thaumicrekindled:metallum": 2,
+      "thaumicrekindled:perditio": 1
+    },
+    "#c:dusts/copper": {
+      "thaumicrekindled:metallum": 2,
+      "thaumicrekindled:perditio": 1,
+      "thaumicrekindled:permutatio": 1
+    },
+    "#c:dusts/glowstone": {
+      "thaumicrekindled:lux": 2,
+      "thaumicrekindled:sensus": 1
+    },
+    "#c:dusts/gold": {
+      "thaumicrekindled:lucrum": 1,
+      "thaumicrekindled:metallum": 2,
+      "thaumicrekindled:perditio": 1
+    },
+    "#c:dusts/iron": {
+      "thaumicrekindled:metallum": 3,
+      "thaumicrekindled:perditio": 1
+    },
+    "#c:dusts/lead": {
+      "thaumicrekindled:metallum": 2,
+      "thaumicrekindled:ordo": 1,
+      "thaumicrekindled:perditio": 1
+    },
+    "#c:dusts/redstone": {
+      "thaumicrekindled:machina": 1,
+      "thaumicrekindled:potentia": 2
+    },
+    "#c:dusts/silver": {
+      "thaumicrekindled:lucrum": 1,
+      "thaumicrekindled:metallum": 2,
+      "thaumicrekindled:perditio": 1
+    },
+    "#c:dusts/tin": {
+      "thaumicrekindled:metallum": 2,
+      "thaumicrekindled:perditio": 1,
+      "thaumicrekindled:vitreus": 1
+    },
+    "#c:dyes": {
+      "thaumicrekindled:sensus": 1
+    },
+    "#c:gems/diamond": {
+      "thaumicrekindled:lucrum": 4,
+      "thaumicrekindled:vitreus": 4
+    },
+    "#c:gems/emerald": {
+      "thaumicrekindled:lucrum": 5,
+      "thaumicrekindled:vitreus": 4
+    },
+    "#c:gems/green_sapphire": {
+      "thaumicrekindled:lucrum": 2,
+      "thaumicrekindled:vitreus": 2
+    },
+    "#c:gems/lapis": {
+      "thaumicrekindled:sensus": 1
+    },
+    "#c:gems/ruby": {
+      "thaumicrekindled:lucrum": 2,
+      "thaumicrekindled:vitreus": 2
+    },
+    "#c:gems/sapphire": {
+      "thaumicrekindled:lucrum": 2,
+      "thaumicrekindled:vitreus": 2
+    },
+    "#c:glass_blocks": {
+      "thaumicrekindled:vitreus": 1
+    },
+    "#c:ingots/brass": {
+      "thaumicrekindled:instrumentum": 1,
+      "thaumicrekindled:metallum": 3
+    },
+    "#c:ingots/bronze": {
+      "thaumicrekindled:instrumentum": 1,
+      "thaumicrekindled:metallum": 3
+    },
+    "#c:ingots/copper": {
+      "thaumicrekindled:metallum": 3,
+      "thaumicrekindled:permutatio": 1
+    },
+    "#c:ingots/lead": {
+      "thaumicrekindled:metallum": 3,
+      "thaumicrekindled:ordo": 1
+    },
+    "#c:ingots/silver": {
+      "thaumicrekindled:lucrum": 1,
+      "thaumicrekindled:metallum": 3
+    },
+    "#c:ingots/steel": {
+      "thaumicrekindled:metallum": 3,
+      "thaumicrekindled:ordo": 1
+    },
+    "#c:ingots/tin": {
+      "thaumicrekindled:metallum": 3,
+      "thaumicrekindled:vitreus": 1
+    },
+    "#c:ingots/uranium": {
+      "thaumicrekindled:metallum": 2,
+      "thaumicrekindled:potentia": 2,
+      "thaumicrekindled:venenum": 2
+    },
+    "#c:logs/rubber": {
+      "thaumicrekindled:arbor": 3,
+      "thaumicrekindled:instrumentum": 1
+    },
+    "#c:nuggets/lead": {
+      "thaumicrekindled:metallum": 1
+    },
+    "#c:nuggets/silver": {
+      "thaumicrekindled:metallum": 1
+    },
+    "#c:nuggets/tin": {
+      "thaumicrekindled:metallum": 1
+    },
+    "#c:ores/amber": {
+      "thaumicrekindled:terra": 1,
+      "thaumicrekindled:vinculum": 3,
+      "thaumicrekindled:vitreus": 2
+    },
+    "#c:ores/cinnabar": {
+      "thaumicrekindled:metallum": 2,
+      "thaumicrekindled:permutatio": 2,
+      "thaumicrekindled:terra": 1,
+      "thaumicrekindled:venenum": 1
+    },
+    "#c:ores/coal": {
+      "thaumicrekindled:ignis": 1,
+      "thaumicrekindled:potentia": 2,
+      "thaumicrekindled:terra": 1
+    },
+    "#c:ores/copper": {
+      "thaumicrekindled:metallum": 2,
+      "thaumicrekindled:permutatio": 1,
+      "thaumicrekindled:terra": 1
+    },
+    "#c:ores/diamond": {
+      "thaumicrekindled:lucrum": 3,
+      "thaumicrekindled:terra": 1,
+      "thaumicrekindled:vitreus": 3
+    },
+    "#c:ores/emerald": {
+      "thaumicrekindled:lucrum": 4,
+      "thaumicrekindled:terra": 1,
+      "thaumicrekindled:vitreus": 3
+    },
+    "#c:ores/gold": {
+      "thaumicrekindled:lucrum": 1,
+      "thaumicrekindled:metallum": 2,
+      "thaumicrekindled:terra": 1
+    },
+    "#c:ores/iron": {
+      "thaumicrekindled:metallum": 3,
+      "thaumicrekindled:terra": 1
+    },
+    "#c:ores/lapis": {
+      "thaumicrekindled:sensus": 3,
+      "thaumicrekindled:terra": 1
+    },
+    "#c:ores/lead": {
+      "thaumicrekindled:metallum": 3,
+      "thaumicrekindled:ordo": 1,
+      "thaumicrekindled:perditio": 1
+    },
+    "#c:ores/quartz": {
+      "thaumicrekindled:terra": 1,
+      "thaumicrekindled:vitreus": 3
+    },
+    "#c:ores/redstone": {
+      "thaumicrekindled:machina": 2,
+      "thaumicrekindled:potentia": 2,
+      "thaumicrekindled:terra": 1
+    },
+    "#c:ores/silver": {
+      "thaumicrekindled:lucrum": 1,
+      "thaumicrekindled:metallum": 3,
+      "thaumicrekindled:perditio": 1
+    },
+    "#c:ores/tin": {
+      "thaumicrekindled:metallum": 3,
+      "thaumicrekindled:perditio": 1,
+      "thaumicrekindled:vitreus": 1
+    },
+    "#c:ores/uranium": {
+      "thaumicrekindled:metallum": 2,
+      "thaumicrekindled:potentia": 2,
+      "thaumicrekindled:venenum": 2
+    },
+    "#c:raw_materials/copper": {
+      "thaumicrekindled:metallum": 2,
+      "thaumicrekindled:permutatio": 1,
+      "thaumicrekindled:terra": 1
+    },
+    "#c:raw_materials/gold": {
+      "thaumicrekindled:lucrum": 1,
+      "thaumicrekindled:metallum": 2,
+      "thaumicrekindled:terra": 1
+    },
+    "#c:raw_materials/iron": {
+      "thaumicrekindled:metallum": 3,
+      "thaumicrekindled:terra": 1
+    },
+    "#c:raw_materials/lead": {
+      "thaumicrekindled:metallum": 3,
+      "thaumicrekindled:ordo": 1,
+      "thaumicrekindled:perditio": 1
+    },
+    "#c:raw_materials/silver": {
+      "thaumicrekindled:lucrum": 1,
+      "thaumicrekindled:metallum": 3,
+      "thaumicrekindled:perditio": 1
+    },
+    "#c:raw_materials/tin": {
+      "thaumicrekindled:metallum": 3,
+      "thaumicrekindled:perditio": 1,
+      "thaumicrekindled:vitreus": 1
+    },
+    "#c:raw_materials/uranium": {
+      "thaumicrekindled:metallum": 2,
+      "thaumicrekindled:potentia": 2,
+      "thaumicrekindled:venenum": 2
+    },
+    "#c:rubbers": {
+      "thaumicrekindled:instrumentum": 2,
+      "thaumicrekindled:motus": 2
+    },
+    "#c:sands": {
+      "thaumicrekindled:perditio": 1,
+      "thaumicrekindled:terra": 1
+    },
+    "#c:stones": {
+      "thaumicrekindled:terra": 2
+    },
+    "#minecraft:leaves": {
+      "thaumicrekindled:herba": 1
+    },
+    "#minecraft:logs": {
+      "thaumicrekindled:arbor": 4
+    },
+    "#minecraft:planks": {
+      "thaumicrekindled:arbor": 1
+    },
+    "#minecraft:saplings": {
+      "thaumicrekindled:arbor": 1,
+      "thaumicrekindled:herba": 2
+    },
+    "#minecraft:small_flowers": {
+      "thaumicrekindled:herba": 1,
+      "thaumicrekindled:sensus": 1,
+      "thaumicrekindled:victus": 1
+    },
+    "#minecraft:terracotta": {
+      "thaumicrekindled:ignis": 1,
+      "thaumicrekindled:sensus": 1,
+      "thaumicrekindled:terra": 3
+    },
+    "#minecraft:wooden_slabs": {
+      "thaumicrekindled:arbor": 1
+    },
+    "#minecraft:wooden_stairs": {
+      "thaumicrekindled:arbor": 1
+    },
+    "#minecraft:wool": {
+      "thaumicrekindled:fabrico": 1,
+      "thaumicrekindled:pannus": 4
+    },
+    "minecraft:anvil": {
+      "thaumicrekindled:fabrico": 2,
+      "thaumicrekindled:instrumentum": 2,
+      "thaumicrekindled:metallum": 64
+    },
+    "minecraft:apple": {
+      "thaumicrekindled:fames": 1,
+      "thaumicrekindled:messis": 2
+    },
+    "minecraft:baked_potato": {
+      "thaumicrekindled:fames": 2,
+      "thaumicrekindled:messis": 1
+    },
+    "minecraft:bedrock": {
+      "thaumicrekindled:perditio": 16,
+      "thaumicrekindled:tenebrae": 16,
+      "thaumicrekindled:terra": 16,
+      "thaumicrekindled:vacuos": 16
+    },
+    "minecraft:beef": {
+      "thaumicrekindled:bestia": 1,
+      "thaumicrekindled:corpus": 4,
+      "thaumicrekindled:victus": 2
+    },
+    "minecraft:blaze_rod": {
+      "thaumicrekindled:ignis": 4,
+      "thaumicrekindled:praecantatio": 2
+    },
+    "minecraft:bone": {
+      "thaumicrekindled:corpus": 1,
+      "thaumicrekindled:mortuus": 2
+    },
+    "minecraft:bone_meal": {
+      "thaumicrekindled:sensus": 1
+    },
+    "minecraft:brick": {
+      "thaumicrekindled:ignis": 1,
+      "thaumicrekindled:terra": 1
+    },
+    "minecraft:brown_mushroom": {
+      "thaumicrekindled:herba": 1,
+      "thaumicrekindled:tenebrae": 1,
+      "thaumicrekindled:terra": 1
+    },
+    "minecraft:brown_mushroom_block": {
+      "thaumicrekindled:herba": 2,
+      "thaumicrekindled:tenebrae": 1,
+      "thaumicrekindled:terra": 1
+    },
+    "minecraft:bucket": {
+      "thaumicrekindled:metallum": 8,
+      "thaumicrekindled:vacuos": 1
+    },
+    "minecraft:cactus": {
+      "thaumicrekindled:aqua": 1,
+      "thaumicrekindled:herba": 3,
+      "thaumicrekindled:perditio": 1
+    },
+    "minecraft:cake": {
+      "thaumicrekindled:aqua": 4,
+      "thaumicrekindled:fames": 4,
+      "thaumicrekindled:victus": 4
+    },
+    "minecraft:carrot": {
+      "thaumicrekindled:fames": 1,
+      "thaumicrekindled:messis": 1,
+      "thaumicrekindled:sensus": 1
+    },
+    "minecraft:chainmail_boots": {
+      "thaumicrekindled:metallum": 7
+    },
+    "minecraft:chainmail_chestplate": {
+      "thaumicrekindled:metallum": 12
+    },
+    "minecraft:chainmail_helmet": {
+      "thaumicrekindled:metallum": 8
+    },
+    "minecraft:chainmail_leggings": {
+      "thaumicrekindled:metallum": 11
+    },
+    "minecraft:charcoal": {
+      "thaumicrekindled:ignis": 2,
+      "thaumicrekindled:potentia": 2
+    },
+    "minecraft:chicken": {
+      "thaumicrekindled:bestia": 1,
+      "thaumicrekindled:corpus": 3,
+      "thaumicrekindled:victus": 2
+    },
+    "minecraft:chipped_anvil": {
+      "thaumicrekindled:fabrico": 2,
+      "thaumicrekindled:instrumentum": 2,
+      "thaumicrekindled:metallum": 64
+    },
+    "minecraft:chiseled_stone_bricks": {
+      "thaumicrekindled:ordo": 1,
+      "thaumicrekindled:terra": 1
+    },
+    "minecraft:clay": {
+      "thaumicrekindled:aqua": 3,
+      "thaumicrekindled:terra": 3
+    },
+    "minecraft:clay_ball": {
+      "thaumicrekindled:aqua": 1,
+      "thaumicrekindled:terra": 1
+    },
+    "minecraft:coal": {
+      "thaumicrekindled:ignis": 2,
+      "thaumicrekindled:potentia": 2
+    },
+    "minecraft:coarse_dirt": {
+      "thaumicrekindled:terra": 2
+    },
+    "minecraft:cobweb": {
+      "thaumicrekindled:pannus": 1,
+      "thaumicrekindled:vinculum": 2
+    },
+    "minecraft:cocoa_beans": {
+      "thaumicrekindled:sensus": 1
+    },
+    "minecraft:cod": {
+      "thaumicrekindled:aqua": 1,
+      "thaumicrekindled:corpus": 3,
+      "thaumicrekindled:victus": 1
+    },
+    "minecraft:cooked_beef": {
+      "thaumicrekindled:corpus": 4,
+      "thaumicrekindled:fabrico": 1,
+      "thaumicrekindled:fames": 4
+    },
+    "minecraft:cooked_chicken": {
+      "thaumicrekindled:corpus": 4,
+      "thaumicrekindled:fabrico": 1,
+      "thaumicrekindled:fames": 3
+    },
+    "minecraft:cooked_cod": {
+      "thaumicrekindled:corpus": 4,
+      "thaumicrekindled:fabrico": 1,
+      "thaumicrekindled:fames": 3
+    },
+    "minecraft:cooked_porkchop": {
+      "thaumicrekindled:corpus": 3,
+      "thaumicrekindled:fabrico": 1,
+      "thaumicrekindled:fames": 3
+    },
+    "minecraft:cooked_salmon": {
+      "thaumicrekindled:corpus": 4,
+      "thaumicrekindled:fabrico": 1,
+      "thaumicrekindled:fames": 3
+    },
+    "minecraft:cookie": {
+      "thaumicrekindled:fames": 1
+    },
+    "minecraft:cracked_stone_bricks": {
+      "thaumicrekindled:perditio": 1,
+      "thaumicrekindled:terra": 1
+    },
+    "minecraft:crafting_table": {
+      "thaumicrekindled:fabrico": 4
+    },
+    "minecraft:creeper_head": {
+      "thaumicrekindled:ignis": 2,
+      "thaumicrekindled:mortuus": 4,
+      "thaumicrekindled:perditio": 2,
+      "thaumicrekindled:spiritus": 4
+    },
+    "minecraft:damaged_anvil": {
+      "thaumicrekindled:fabrico": 2,
+      "thaumicrekindled:instrumentum": 2,
+      "thaumicrekindled:metallum": 64
+    },
+    "minecraft:dead_bush": {
+      "thaumicrekindled:herba": 1,
+      "thaumicrekindled:perditio": 1
+    },
+    "minecraft:diamond_horse_armor": {
+      "thaumicrekindled:bestia": 2,
+      "thaumicrekindled:tutamen": 6
+    },
+    "minecraft:dirt": {
+      "thaumicrekindled:terra": 2
+    },
+    "minecraft:dragon_egg": {
+      "thaumicrekindled:alienis": 8,
+      "thaumicrekindled:bestia": 8,
+      "thaumicrekindled:praecantatio": 8
+    },
+    "minecraft:egg": {
+      "thaumicrekindled:bestia": 1,
+      "thaumicrekindled:limus": 1,
+      "thaumicrekindled:victus": 1
+    },
+    "minecraft:end_portal_frame": {
+      "thaumicrekindled:alienis": 4,
+      "thaumicrekindled:iter": 4,
+      "thaumicrekindled:machina": 4
+    },
+    "minecraft:end_stone": {
+      "thaumicrekindled:tenebrae": 1,
+      "thaumicrekindled:terra": 1
+    },
+    "minecraft:ender_pearl": {
+      "thaumicrekindled:alienis": 4,
+      "thaumicrekindled:iter": 4,
+      "thaumicrekindled:praecantatio": 2
+    },
+    "minecraft:farmland": {
+      "thaumicrekindled:meto": 2,
+      "thaumicrekindled:terra": 1
+    },
+    "minecraft:feather": {
+      "thaumicrekindled:aer": 1,
+      "thaumicrekindled:volatus": 2
+    },
+    "minecraft:fern": {
+      "thaumicrekindled:aer": 1,
+      "thaumicrekindled:herba": 1
+    },
+    "minecraft:flint": {
+      "thaumicrekindled:instrumentum": 1,
+      "thaumicrekindled:terra": 1
+    },
+    "minecraft:ghast_tear": {
+      "thaumicrekindled:aqua": 1,
+      "thaumicrekindled:exanimis": 4,
+      "thaumicrekindled:spiritus": 4
+    },
+    "minecraft:glowstone": {
+      "thaumicrekindled:lux": 10,
+      "thaumicrekindled:sensus": 3
+    },
+    "minecraft:gold_ingot": {
+      "thaumicrekindled:lucrum": 2,
+      "thaumicrekindled:metallum": 3
+    },
+    "minecraft:gold_nugget": {
+      "thaumicrekindled:metallum": 1
+    },
+    "minecraft:golden_horse_armor": {
+      "thaumicrekindled:bestia": 2,
+      "thaumicrekindled:tutamen": 4
+    },
+    "minecraft:grass_block": {
+      "thaumicrekindled:herba": 1,
+      "thaumicrekindled:terra": 1
+    },
+    "minecraft:gravel": {
+      "thaumicrekindled:terra": 2
+    },
+    "minecraft:gunpowder": {
+      "thaumicrekindled:ignis": 4,
+      "thaumicrekindled:perditio": 4
+    },
+    "minecraft:ice": {
+      "thaumicrekindled:gelum": 4
+    },
+    "minecraft:infested_chiseled_stone_bricks": {
+      "thaumicrekindled:bestia": 1,
+      "thaumicrekindled:terra": 2,
+      "thaumicrekindled:vinculum": 1
+    },
+    "minecraft:infested_cobblestone": {
+      "thaumicrekindled:bestia": 1,
+      "thaumicrekindled:terra": 2,
+      "thaumicrekindled:vinculum": 1
+    },
+    "minecraft:infested_cracked_stone_bricks": {
+      "thaumicrekindled:bestia": 1,
+      "thaumicrekindled:terra": 2,
+      "thaumicrekindled:vinculum": 1
+    },
+    "minecraft:infested_mossy_stone_bricks": {
+      "thaumicrekindled:bestia": 1,
+      "thaumicrekindled:terra": 2,
+      "thaumicrekindled:vinculum": 1
+    },
+    "minecraft:infested_stone": {
+      "thaumicrekindled:bestia": 1,
+      "thaumicrekindled:terra": 2,
+      "thaumicrekindled:vinculum": 1
+    },
+    "minecraft:infested_stone_bricks": {
+      "thaumicrekindled:bestia": 1,
+      "thaumicrekindled:terra": 2,
+      "thaumicrekindled:vinculum": 1
+    },
+    "minecraft:ink_sac": {
+      "thaumicrekindled:sensus": 1
+    },
+    "minecraft:iron_horse_armor": {
+      "thaumicrekindled:bestia": 2,
+      "thaumicrekindled:tutamen": 2
+    },
+    "minecraft:iron_ingot": {
+      "thaumicrekindled:metallum": 4
+    },
+    "minecraft:iron_nugget": {
+      "thaumicrekindled:metallum": 1
+    },
+    "minecraft:large_fern": {
+      "thaumicrekindled:aer": 1,
+      "thaumicrekindled:herba": 1
+    },
+    "minecraft:lava_bucket": {
+      "thaumicrekindled:ignis": 4,
+      "thaumicrekindled:metallum": 8,
+      "thaumicrekindled:terra": 1,
+      "thaumicrekindled:vacuos": 1
+    },
+    "minecraft:leather": {
+      "thaumicrekindled:bestia": 1,
+      "thaumicrekindled:pannus": 2,
+      "thaumicrekindled:tutamen": 1
+    },
+    "minecraft:lilac": {
+      "thaumicrekindled:aer": 1,
+      "thaumicrekindled:herba": 1
+    },
+    "minecraft:lily_pad": {
+      "thaumicrekindled:aqua": 1,
+      "thaumicrekindled:herba": 2
+    },
+    "minecraft:melon_seeds": {
+      "thaumicrekindled:herba": 1
+    },
+    "minecraft:melon_slice": {
+      "thaumicrekindled:fames": 1
+    },
+    "minecraft:milk_bucket": {
+      "thaumicrekindled:aqua": 2,
+      "thaumicrekindled:fames": 2,
+      "thaumicrekindled:metallum": 8,
+      "thaumicrekindled:sano": 2,
+      "thaumicrekindled:vacuos": 1
+    },
+    "minecraft:mossy_cobblestone": {
+      "thaumicrekindled:herba": 1,
+      "thaumicrekindled:praecantatio": 1,
+      "thaumicrekindled:terra": 1
+    },
+    "minecraft:mossy_stone_bricks": {
+      "thaumicrekindled:herba": 1,
+      "thaumicrekindled:terra": 1
+    },
+    "minecraft:mushroom_stem": {
+      "thaumicrekindled:herba": 2,
+      "thaumicrekindled:tenebrae": 1,
+      "thaumicrekindled:terra": 1
+    },
+    "minecraft:music_disc_11": {
+      "thaumicrekindled:aer": 4,
+      "thaumicrekindled:lucrum": 4,
+      "thaumicrekindled:sensus": 4
+    },
+    "minecraft:music_disc_13": {
+      "thaumicrekindled:aer": 4,
+      "thaumicrekindled:aqua": 4,
+      "thaumicrekindled:lucrum": 4,
+      "thaumicrekindled:sensus": 4
+    },
+    "minecraft:music_disc_blocks": {
+      "thaumicrekindled:aer": 4,
+      "thaumicrekindled:instrumentum": 4,
+      "thaumicrekindled:lucrum": 4,
+      "thaumicrekindled:sensus": 4
+    },
+    "minecraft:music_disc_cat": {
+      "thaumicrekindled:aer": 4,
+      "thaumicrekindled:bestia": 4,
+      "thaumicrekindled:lucrum": 4,
+      "thaumicrekindled:sensus": 4
+    },
+    "minecraft:music_disc_chirp": {
+      "thaumicrekindled:aer": 4,
+      "thaumicrekindled:lucrum": 4,
+      "thaumicrekindled:sensus": 4,
+      "thaumicrekindled:terra": 4
+    },
+    "minecraft:music_disc_far": {
+      "thaumicrekindled:aer": 4,
+      "thaumicrekindled:alienis": 4,
+      "thaumicrekindled:lucrum": 4,
+      "thaumicrekindled:sensus": 4
+    },
+    "minecraft:music_disc_mall": {
+      "thaumicrekindled:aer": 4,
+      "thaumicrekindled:humanus": 4,
+      "thaumicrekindled:lucrum": 4,
+      "thaumicrekindled:sensus": 4
+    },
+    "minecraft:music_disc_mellohi": {
+      "thaumicrekindled:aer": 4,
+      "thaumicrekindled:fabrico": 4,
+      "thaumicrekindled:lucrum": 4,
+      "thaumicrekindled:sensus": 4
+    },
+    "minecraft:music_disc_stal": {
+      "thaumicrekindled:aer": 4,
+      "thaumicrekindled:lucrum": 4,
+      "thaumicrekindled:sensus": 4,
+      "thaumicrekindled:tenebrae": 4
+    },
+    "minecraft:music_disc_strad": {
+      "thaumicrekindled:aer": 4,
+      "thaumicrekindled:lucrum": 4,
+      "thaumicrekindled:machina": 4,
+      "thaumicrekindled:sensus": 4
+    },
+    "minecraft:music_disc_wait": {
+      "thaumicrekindled:aer": 4,
+      "thaumicrekindled:lucrum": 4,
+      "thaumicrekindled:sensus": 4,
+      "thaumicrekindled:vinculum": 4
+    },
+    "minecraft:music_disc_ward": {
+      "thaumicrekindled:aer": 4,
+      "thaumicrekindled:lucrum": 4,
+      "thaumicrekindled:praecantatio": 4,
+      "thaumicrekindled:sensus": 4
+    },
+    "minecraft:mycelium": {
+      "thaumicrekindled:herba": 1,
+      "thaumicrekindled:terra": 1
+    },
+    "minecraft:name_tag": {
+      "thaumicrekindled:bestia": 2,
+      "thaumicrekindled:cognitio": 2
+    },
+    "minecraft:nether_brick": {
+      "thaumicrekindled:ignis": 1
+    },
+    "minecraft:nether_bricks": {
+      "thaumicrekindled:ignis": 1,
+      "thaumicrekindled:terra": 2
+    },
+    "minecraft:nether_star": {
+      "thaumicrekindled:alienis": 8,
+      "thaumicrekindled:lux": 8,
+      "thaumicrekindled:ordo": 8,
+      "thaumicrekindled:praecantatio": 8
+    },
+    "minecraft:nether_wart": {
+      "thaumicrekindled:herba": 1,
+      "thaumicrekindled:praecantatio": 1
+    },
+    "minecraft:netherrack": {
+      "thaumicrekindled:ignis": 1,
+      "thaumicrekindled:terra": 2
+    },
+    "minecraft:obsidian": {
+      "thaumicrekindled:ignis": 2,
+      "thaumicrekindled:tenebrae": 1,
+      "thaumicrekindled:terra": 2
+    },
+    "minecraft:packed_ice": {
+      "thaumicrekindled:gelum": 3,
+      "thaumicrekindled:terra": 1
+    },
+    "minecraft:peony": {
+      "thaumicrekindled:aer": 1,
+      "thaumicrekindled:herba": 1
+    },
+    "minecraft:player_head": {
+      "thaumicrekindled:humanus": 4,
+      "thaumicrekindled:mortuus": 4,
+      "thaumicrekindled:spiritus": 4
+    },
+    "minecraft:podzol": {
+      "thaumicrekindled:herba": 1,
+      "thaumicrekindled:terra": 1
+    },
+    "minecraft:poisonous_potato": {
+      "thaumicrekindled:messis": 1,
+      "thaumicrekindled:venenum": 2
+    },
+    "minecraft:porkchop": {
+      "thaumicrekindled:bestia": 1,
+      "thaumicrekindled:corpus": 3,
+      "thaumicrekindled:victus": 1
+    },
+    "minecraft:potato": {
+      "thaumicrekindled:fames": 1,
+      "thaumicrekindled:messis": 1,
+      "thaumicrekindled:terra": 1
+    },
+    "minecraft:potion": {
+      "thaumicrekindled:aqua": 1,
+      "thaumicrekindled:vitreus": 1
+    },
+    "minecraft:pufferfish": {
+      "thaumicrekindled:aqua": 1,
+      "thaumicrekindled:corpus": 3,
+      "thaumicrekindled:victus": 1
+    },
+    "minecraft:pumpkin": {
+      "thaumicrekindled:messis": 2
+    },
+    "minecraft:pumpkin_seeds": {
+      "thaumicrekindled:herba": 1
+    },
+    "minecraft:quartz": {
+      "thaumicrekindled:potentia": 1,
+      "thaumicrekindled:vitreus": 1
+    },
+    "minecraft:red_mushroom": {
+      "thaumicrekindled:herba": 1,
+      "thaumicrekindled:ignis": 1,
+      "thaumicrekindled:tenebrae": 1
+    },
+    "minecraft:red_mushroom_block": {
+      "thaumicrekindled:herba": 2,
+      "thaumicrekindled:ignis": 1,
+      "thaumicrekindled:tenebrae": 1
+    },
+    "minecraft:rose_bush": {
+      "thaumicrekindled:aer": 1,
+      "thaumicrekindled:herba": 1
+    },
+    "minecraft:rotten_flesh": {
+      "thaumicrekindled:corpus": 2,
+      "thaumicrekindled:humanus": 1
+    },
+    "minecraft:saddle": {
+      "thaumicrekindled:bestia": 2,
+      "thaumicrekindled:iter": 3,
+      "thaumicrekindled:pannus": 3
+    },
+    "minecraft:salmon": {
+      "thaumicrekindled:aqua": 1,
+      "thaumicrekindled:corpus": 3,
+      "thaumicrekindled:victus": 1
+    },
+    "minecraft:short_grass": {
+      "thaumicrekindled:aer": 1,
+      "thaumicrekindled:herba": 1
+    },
+    "minecraft:skeleton_skull": {
+      "thaumicrekindled:exanimis": 4,
+      "thaumicrekindled:mortuus": 4,
+      "thaumicrekindled:spiritus": 4
+    },
+    "minecraft:slime_ball": {
+      "thaumicrekindled:limus": 2
+    },
+    "minecraft:snowball": {
+      "thaumicrekindled:gelum": 1
+    },
+    "minecraft:soul_sand": {
+      "thaumicrekindled:spiritus": 1,
+      "thaumicrekindled:terra": 1,
+      "thaumicrekindled:vinculum": 1
+    },
+    "minecraft:spawner": {
+      "thaumicrekindled:bestia": 4,
+      "thaumicrekindled:exanimis": 4,
+      "thaumicrekindled:iter": 4,
+      "thaumicrekindled:praecantatio": 4
+    },
+    "minecraft:spider_eye": {
+      "thaumicrekindled:bestia": 2,
+      "thaumicrekindled:sensus": 2,
+      "thaumicrekindled:venenum": 2
+    },
+    "minecraft:splash_potion": {
+      "thaumicrekindled:aqua": 1,
+      "thaumicrekindled:vitreus": 1
+    },
+    "minecraft:stick": {
+      "thaumicrekindled:arbor": 1
+    },
+    "minecraft:stone_bricks": {
+      "thaumicrekindled:terra": 2
+    },
+    "minecraft:string": {
+      "thaumicrekindled:bestia": 1,
+      "thaumicrekindled:pannus": 1
+    },
+    "minecraft:sugar_cane": {
+      "thaumicrekindled:aer": 1,
+      "thaumicrekindled:aqua": 1,
+      "thaumicrekindled:herba": 1
+    },
+    "minecraft:sunflower": {
+      "thaumicrekindled:aer": 1,
+      "thaumicrekindled:herba": 1
+    },
+    "minecraft:tall_grass": {
+      "thaumicrekindled:aer": 1,
+      "thaumicrekindled:herba": 1
+    },
+    "minecraft:terracotta": {
+      "thaumicrekindled:ignis": 1,
+      "thaumicrekindled:terra": 4
+    },
+    "minecraft:torch": {
+      "thaumicrekindled:lux": 1
+    },
+    "minecraft:tripwire_hook": {
+      "thaumicrekindled:machina": 1,
+      "thaumicrekindled:sensus": 1,
+      "thaumicrekindled:vinculum": 1
+    },
+    "minecraft:tropical_fish": {
+      "thaumicrekindled:aqua": 1,
+      "thaumicrekindled:corpus": 3,
+      "thaumicrekindled:victus": 1
+    },
+    "minecraft:vine": {
+      "thaumicrekindled:herba": 1
+    },
+    "minecraft:water_bucket": {
+      "thaumicrekindled:aqua": 4,
+      "thaumicrekindled:metallum": 8,
+      "thaumicrekindled:vacuos": 1
+    },
+    "minecraft:wheat": {
+      "thaumicrekindled:fames": 1,
+      "thaumicrekindled:messis": 2
+    },
+    "minecraft:wheat_seeds": {
+      "thaumicrekindled:herba": 1
+    },
+    "minecraft:wither_skeleton_skull": {
+      "thaumicrekindled:exanimis": 4,
+      "thaumicrekindled:mortuus": 4,
+      "thaumicrekindled:spiritus": 4,
+      "thaumicrekindled:venenum": 4
+    },
+    "minecraft:zombie_head": {
+      "thaumicrekindled:corpus": 4,
+      "thaumicrekindled:mortuus": 4,
+      "thaumicrekindled:spiritus": 4
+    },
+    "thaumicrekindled:air_infused_stone": {
+      "thaumicrekindled:aer": 3,
+      "thaumicrekindled:terra": 1,
+      "thaumicrekindled:vitreus": 2
+    },
+    "thaumicrekindled:air_shard": {
+      "thaumicrekindled:aer": 2,
+      "thaumicrekindled:praecantatio": 1,
+      "thaumicrekindled:vitreus": 1
+    },
+    "thaumicrekindled:amber": {
+      "thaumicrekindled:vinculum": 2,
+      "thaumicrekindled:vitreus": 2
+    },
+    "thaumicrekindled:ancient_doorway": {
+      "thaumicrekindled:alienis": 8,
+      "thaumicrekindled:sensus": 4,
+      "thaumicrekindled:vacuos": 8
+    },
+    "thaumicrekindled:ancient_rock": {
+      "thaumicrekindled:alienis": 1,
+      "thaumicrekindled:terra": 1
+    },
+    "thaumicrekindled:ancient_stone": {
+      "thaumicrekindled:alienis": 1,
+      "thaumicrekindled:terra": 1
+    },
+    "thaumicrekindled:apprentice_ring_air": {
+      "thaumicrekindled:praecantatio": 5
+    },
+    "thaumicrekindled:apprentice_ring_earth": {
+      "thaumicrekindled:praecantatio": 5
+    },
+    "thaumicrekindled:apprentice_ring_entropy": {
+      "thaumicrekindled:praecantatio": 5
+    },
+    "thaumicrekindled:apprentice_ring_fire": {
+      "thaumicrekindled:praecantatio": 5
+    },
+    "thaumicrekindled:apprentice_ring_order": {
+      "thaumicrekindled:praecantatio": 5
+    },
+    "thaumicrekindled:apprentice_ring_water": {
+      "thaumicrekindled:praecantatio": 5
+    },
+    "thaumicrekindled:arcane_stone": {
+      "thaumicrekindled:praecantatio": 1,
+      "thaumicrekindled:terra": 1
+    },
+    "thaumicrekindled:arcane_stone_bricks": {
+      "thaumicrekindled:praecantatio": 1,
+      "thaumicrekindled:terra": 1
+    },
+    "thaumicrekindled:banner": {
+      "thaumicrekindled:alienis": 1,
+      "thaumicrekindled:arbor": 2,
+      "thaumicrekindled:pannus": 3
+    },
+    "thaumicrekindled:beef_chunk": {
+      "thaumicrekindled:fames": 1
+    },
+    "thaumicrekindled:black_tallow_candle": {
+      "thaumicrekindled:corpus": 1,
+      "thaumicrekindled:lux": 2,
+      "thaumicrekindled:praecantatio": 1
+    },
+    "thaumicrekindled:blue_tallow_candle": {
+      "thaumicrekindled:corpus": 1,
+      "thaumicrekindled:lux": 2,
+      "thaumicrekindled:praecantatio": 1
+    },
+    "thaumicrekindled:brown_tallow_candle": {
+      "thaumicrekindled:corpus": 1,
+      "thaumicrekindled:lux": 2,
+      "thaumicrekindled:praecantatio": 1
+    },
+    "thaumicrekindled:chicken_chunk": {
+      "thaumicrekindled:fames": 1
+    },
+    "thaumicrekindled:cinderpearl": {
+      "thaumicrekindled:herba": 2,
+      "thaumicrekindled:ignis": 2,
+      "thaumicrekindled:praecantatio": 2
+    },
+    "thaumicrekindled:cinnabar_cluster": {
+      "thaumicrekindled:metallum": 4,
+      "thaumicrekindled:ordo": 1,
+      "thaumicrekindled:permutatio": 4,
+      "thaumicrekindled:terra": 1,
+      "thaumicrekindled:venenum": 2
+    },
+    "thaumicrekindled:coin": {
+      "thaumicrekindled:lucrum": 1
+    },
+    "thaumicrekindled:copper_cluster": {
+      "thaumicrekindled:metallum": 5,
+      "thaumicrekindled:ordo": 1,
+      "thaumicrekindled:permutatio": 2,
+      "thaumicrekindled:terra": 1
+    },
+    "thaumicrekindled:copper_nugget": {
+      "thaumicrekindled:metallum": 1
+    },
+    "thaumicrekindled:crimson_banner": {
+      "thaumicrekindled:alienis": 1,
+      "thaumicrekindled:arbor": 2,
+      "thaumicrekindled:pannus": 3
+    },
+    "thaumicrekindled:crimson_boots": {
+      "thaumicrekindled:alienis": 1,
+      "thaumicrekindled:metallum": 4
+    },
+    "thaumicrekindled:crimson_plate_chest": {
+      "thaumicrekindled:alienis": 1,
+      "thaumicrekindled:metallum": 5
+    },
+    "thaumicrekindled:crimson_plate_helm": {
+      "thaumicrekindled:alienis": 1,
+      "thaumicrekindled:metallum": 5
+    },
+    "thaumicrekindled:crimson_plate_legs": {
+      "thaumicrekindled:alienis": 1,
+      "thaumicrekindled:metallum": 5
+    },
+    "thaumicrekindled:crimson_praetor_chest": {
+      "thaumicrekindled:alienis": 2,
+      "thaumicrekindled:metallum": 5
+    },
+    "thaumicrekindled:crimson_praetor_helm": {
+      "thaumicrekindled:alienis": 2,
+      "thaumicrekindled:metallum": 5
+    },
+    "thaumicrekindled:crimson_praetor_legs": {
+      "thaumicrekindled:alienis": 2,
+      "thaumicrekindled:metallum": 5
+    },
+    "thaumicrekindled:crimson_rites": {
+      "thaumicrekindled:alienis": 3,
+      "thaumicrekindled:cognitio": 5,
+      "thaumicrekindled:praecantatio": 3,
+      "thaumicrekindled:spiritus": 3
+    },
+    "thaumicrekindled:crimson_robe_chest": {
+      "thaumicrekindled:alienis": 1,
+      "thaumicrekindled:metallum": 3,
+      "thaumicrekindled:pannus": 2
+    },
+    "thaumicrekindled:crimson_robe_helm": {
+      "thaumicrekindled:alienis": 1,
+      "thaumicrekindled:metallum": 3,
+      "thaumicrekindled:pannus": 2
+    },
+    "thaumicrekindled:crimson_robe_legs": {
+      "thaumicrekindled:alienis": 1,
+      "thaumicrekindled:metallum": 3,
+      "thaumicrekindled:pannus": 2
+    },
+    "thaumicrekindled:crucible": {
+      "thaumicrekindled:fabrico": 4,
+      "thaumicrekindled:metallum": 21,
+      "thaumicrekindled:praecantatio": 4
+    },
+    "thaumicrekindled:cyan_tallow_candle": {
+      "thaumicrekindled:corpus": 1,
+      "thaumicrekindled:lux": 2,
+      "thaumicrekindled:praecantatio": 1
+    },
+    "thaumicrekindled:earth_infused_stone": {
+      "thaumicrekindled:terra": 4,
+      "thaumicrekindled:vitreus": 2
+    },
+    "thaumicrekindled:earth_shard": {
+      "thaumicrekindled:praecantatio": 1,
+      "thaumicrekindled:terra": 2,
+      "thaumicrekindled:vitreus": 1
+    },
+    "thaumicrekindled:eldritch_eye": {
+      "thaumicrekindled:alienis": 5,
+      "thaumicrekindled:auram": 3,
+      "thaumicrekindled:praecantatio": 3,
+      "thaumicrekindled:sensus": 3,
+      "thaumicrekindled:spiritus": 3
+    },
+    "thaumicrekindled:entropy_infused_stone": {
+      "thaumicrekindled:perditio": 3,
+      "thaumicrekindled:terra": 1,
+      "thaumicrekindled:vitreus": 2
+    },
+    "thaumicrekindled:entropy_shard": {
+      "thaumicrekindled:perditio": 2,
+      "thaumicrekindled:praecantatio": 1,
+      "thaumicrekindled:vitreus": 1
+    },
+    "thaumicrekindled:fire_infused_stone": {
+      "thaumicrekindled:ignis": 3,
+      "thaumicrekindled:terra": 1,
+      "thaumicrekindled:vitreus": 2
+    },
+    "thaumicrekindled:fire_shard": {
+      "thaumicrekindled:ignis": 2,
+      "thaumicrekindled:praecantatio": 1,
+      "thaumicrekindled:vitreus": 1
+    },
+    "thaumicrekindled:fish_chunk": {
+      "thaumicrekindled:fames": 1
+    },
+    "thaumicrekindled:focus_pech": {
+      "thaumicrekindled:alienis": 5,
+      "thaumicrekindled:perditio": 5,
+      "thaumicrekindled:praecantatio": 5,
+      "thaumicrekindled:telum": 5,
+      "thaumicrekindled:venenum": 5
+    },
+    "thaumicrekindled:glowing_crusted_stone": {
+      "thaumicrekindled:alienis": 1,
+      "thaumicrekindled:lux": 1,
+      "thaumicrekindled:terra": 1
+    },
+    "thaumicrekindled:glyphed_stone": {
+      "thaumicrekindled:alienis": 1,
+      "thaumicrekindled:cognitio": 2,
+      "thaumicrekindled:terra": 1
+    },
+    "thaumicrekindled:gold_cluster": {
+      "thaumicrekindled:lucrum": 2,
+      "thaumicrekindled:metallum": 4,
+      "thaumicrekindled:ordo": 1,
+      "thaumicrekindled:terra": 1
+    },
+    "thaumicrekindled:gray_tallow_candle": {
+      "thaumicrekindled:corpus": 1,
+      "thaumicrekindled:lux": 2,
+      "thaumicrekindled:praecantatio": 1
+    },
+    "thaumicrekindled:greatwood_log": {
+      "thaumicrekindled:arbor": 3,
+      "thaumicrekindled:praecantatio": 1
+    },
+    "thaumicrekindled:greatwood_sapling": {
+      "thaumicrekindled:arbor": 1,
+      "thaumicrekindled:herba": 2,
+      "thaumicrekindled:praecantatio": 1
+    },
+    "thaumicrekindled:green_tallow_candle": {
+      "thaumicrekindled:corpus": 1,
+      "thaumicrekindled:lux": 2,
+      "thaumicrekindled:praecantatio": 1
+    },
+    "thaumicrekindled:iron_cluster": {
+      "thaumicrekindled:metallum": 6,
+      "thaumicrekindled:ordo": 1,
+      "thaumicrekindled:terra": 1
+    },
+    "thaumicrekindled:knowledge_fragment": {
+      "thaumicrekindled:cognitio": 8
+    },
+    "thaumicrekindled:lead_cluster": {
+      "thaumicrekindled:metallum": 5,
+      "thaumicrekindled:ordo": 3,
+      "thaumicrekindled:terra": 1
+    },
+    "thaumicrekindled:light_blue_tallow_candle": {
+      "thaumicrekindled:corpus": 1,
+      "thaumicrekindled:lux": 2,
+      "thaumicrekindled:praecantatio": 1
+    },
+    "thaumicrekindled:light_gray_tallow_candle": {
+      "thaumicrekindled:corpus": 1,
+      "thaumicrekindled:lux": 2,
+      "thaumicrekindled:praecantatio": 1
+    },
+    "thaumicrekindled:lime_tallow_candle": {
+      "thaumicrekindled:corpus": 1,
+      "thaumicrekindled:lux": 2,
+      "thaumicrekindled:praecantatio": 1
+    },
+    "thaumicrekindled:loot_bag_common": {
+      "thaumicrekindled:lucrum": 8
+    },
+    "thaumicrekindled:loot_bag_rare": {
+      "thaumicrekindled:lucrum": 32
+    },
+    "thaumicrekindled:loot_bag_uncommon": {
+      "thaumicrekindled:lucrum": 16
+    },
+    "thaumicrekindled:magenta_tallow_candle": {
+      "thaumicrekindled:corpus": 1,
+      "thaumicrekindled:lux": 2,
+      "thaumicrekindled:praecantatio": 1
+    },
+    "thaumicrekindled:obsidian_totem": {
+      "thaumicrekindled:alienis": 2,
+      "thaumicrekindled:tenebrae": 2,
+      "thaumicrekindled:terra": 4
+    },
+    "thaumicrekindled:orange_tallow_candle": {
+      "thaumicrekindled:corpus": 1,
+      "thaumicrekindled:lux": 2,
+      "thaumicrekindled:praecantatio": 1
+    },
+    "thaumicrekindled:order_infused_stone": {
+      "thaumicrekindled:ordo": 3,
+      "thaumicrekindled:terra": 1,
+      "thaumicrekindled:vitreus": 2
+    },
+    "thaumicrekindled:order_shard": {
+      "thaumicrekindled:ordo": 2,
+      "thaumicrekindled:praecantatio": 1,
+      "thaumicrekindled:vitreus": 1
+    },
+    "thaumicrekindled:phial": {
+      "thaumicrekindled:vacuos": 1
+    },
+    "thaumicrekindled:pink_tallow_candle": {
+      "thaumicrekindled:corpus": 1,
+      "thaumicrekindled:lux": 2,
+      "thaumicrekindled:praecantatio": 1
+    },
+    "thaumicrekindled:pork_chunk": {
+      "thaumicrekindled:fames": 1
+    },
+    "thaumicrekindled:primordial_pearl": {
+      "thaumicrekindled:aer": 16,
+      "thaumicrekindled:aqua": 16,
+      "thaumicrekindled:ignis": 16,
+      "thaumicrekindled:ordo": 16,
+      "thaumicrekindled:perditio": 16,
+      "thaumicrekindled:terra": 16
+    },
+    "thaumicrekindled:purple_tallow_candle": {
+      "thaumicrekindled:corpus": 1,
+      "thaumicrekindled:lux": 2,
+      "thaumicrekindled:praecantatio": 1
+    },
+    "thaumicrekindled:quicksilver": {
+      "thaumicrekindled:metallum": 3,
+      "thaumicrekindled:permutatio": 2,
+      "thaumicrekindled:venenum": 1
+    },
+    "thaumicrekindled:quicksilver_drop": {
+      "thaumicrekindled:metallum": 1
+    },
+    "thaumicrekindled:raw_cinnabar": {
+      "thaumicrekindled:metallum": 2,
+      "thaumicrekindled:permutatio": 2,
+      "thaumicrekindled:terra": 1,
+      "thaumicrekindled:venenum": 1
+    },
+    "thaumicrekindled:red_tallow_candle": {
+      "thaumicrekindled:corpus": 1,
+      "thaumicrekindled:lux": 2,
+      "thaumicrekindled:praecantatio": 1
+    },
+    "thaumicrekindled:runed_stone": {
+      "thaumicrekindled:alienis": 8,
+      "thaumicrekindled:sensus": 4,
+      "thaumicrekindled:vacuos": 8
+    },
+    "thaumicrekindled:runed_tablet": {
+      "thaumicrekindled:cognitio": 4,
+      "thaumicrekindled:machina": 4,
+      "thaumicrekindled:vinculum": 4
+    },
+    "thaumicrekindled:salis_mundus": {
+      "thaumicrekindled:aer": 2,
+      "thaumicrekindled:aqua": 1,
+      "thaumicrekindled:ignis": 1,
+      "thaumicrekindled:ordo": 1,
+      "thaumicrekindled:perditio": 1,
+      "thaumicrekindled:praecantatio": 3,
+      "thaumicrekindled:terra": 1
+    },
+    "thaumicrekindled:shimmerleaf": {
+      "thaumicrekindled:herba": 2,
+      "thaumicrekindled:permutatio": 2,
+      "thaumicrekindled:praecantatio": 2
+    },
+    "thaumicrekindled:silver_cluster": {
+      "thaumicrekindled:lucrum": 2,
+      "thaumicrekindled:metallum": 5,
+      "thaumicrekindled:ordo": 1,
+      "thaumicrekindled:terra": 1
+    },
+    "thaumicrekindled:silverwood_log": {
+      "thaumicrekindled:arbor": 3,
+      "thaumicrekindled:ordo": 1,
+      "thaumicrekindled:praecantatio": 1
+    },
+    "thaumicrekindled:silverwood_sapling": {
+      "thaumicrekindled:arbor": 1,
+      "thaumicrekindled:herba": 2,
+      "thaumicrekindled:praecantatio": 1
+    },
+    "thaumicrekindled:taint_crust": {
+      "thaumicrekindled:arbor": 1,
+      "thaumicrekindled:vitium": 3
+    },
+    "thaumicrekindled:taint_fibre": {
+      "thaumicrekindled:victus": 1,
+      "thaumicrekindled:vitium": 2
+    },
+    "thaumicrekindled:taint_soil": {
+      "thaumicrekindled:terra": 1,
+      "thaumicrekindled:vitium": 3
+    },
+    "thaumicrekindled:taint_tendril": {
+      "thaumicrekindled:fames": 1,
+      "thaumicrekindled:lucrum": 1,
+      "thaumicrekindled:vitium": 2
+    },
+    "thaumicrekindled:tainted_goo": {
+      "thaumicrekindled:limus": 1,
+      "thaumicrekindled:vitium": 3
+    },
+    "thaumicrekindled:thaumium_nugget": {
+      "thaumicrekindled:metallum": 1
+    },
+    "thaumicrekindled:tin_cluster": {
+      "thaumicrekindled:metallum": 5,
+      "thaumicrekindled:ordo": 1,
+      "thaumicrekindled:terra": 1,
+      "thaumicrekindled:vitreus": 2
+    },
+    "thaumicrekindled:vishroom": {
+      "thaumicrekindled:herba": 2,
+      "thaumicrekindled:praecantatio": 2,
+      "thaumicrekindled:venenum": 1
+    },
+    "thaumicrekindled:water_infused_stone": {
+      "thaumicrekindled:aqua": 3,
+      "thaumicrekindled:terra": 1,
+      "thaumicrekindled:vitreus": 2
+    },
+    "thaumicrekindled:water_shard": {
+      "thaumicrekindled:aqua": 2,
+      "thaumicrekindled:praecantatio": 1,
+      "thaumicrekindled:vitreus": 1
+    },
+    "thaumicrekindled:white_tallow_candle": {
+      "thaumicrekindled:corpus": 1,
+      "thaumicrekindled:lux": 2,
+      "thaumicrekindled:praecantatio": 1
+    },
+    "thaumicrekindled:wispy_essence": {
+      "thaumicrekindled:auram": 2
+    },
+    "thaumicrekindled:yellow_tallow_candle": {
+      "thaumicrekindled:corpus": 1,
+      "thaumicrekindled:lux": 2,
+      "thaumicrekindled:praecantatio": 1
+    },
+    "thaumicrekindled:zombie_brain": {
+      "thaumicrekindled:cognitio": 4,
+      "thaumicrekindled:corpus": 2,
+      "thaumicrekindled:exanimis": 2
+    }
+  }
+}

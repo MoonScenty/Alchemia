@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "particle": "thaumicrekindled:block/runed_stone"
+  }
+}

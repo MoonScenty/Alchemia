@@ -1,0 +1,15 @@
+{
+  "type": "thaumicrekindled:crucible",
+  "aspects": {
+    "thaumicrekindled:telum": 5,
+    "thaumicrekindled:vinculum": 5
+  },
+  "catalyst": {
+    "item": "thaumicrekindled:golem_core_blank"
+  },
+  "research": "thaumicrekindled:core_guard",
+  "result": {
+    "count": 1,
+    "id": "thaumicrekindled:golem_core_guard"
+  }
+}

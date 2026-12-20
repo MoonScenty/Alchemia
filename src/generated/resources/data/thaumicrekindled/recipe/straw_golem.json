@@ -1,0 +1,16 @@
+{
+  "type": "thaumicrekindled:crucible",
+  "aspects": {
+    "thaumicrekindled:humanus": 4,
+    "thaumicrekindled:motus": 4,
+    "thaumicrekindled:spiritus": 4
+  },
+  "catalyst": {
+    "item": "minecraft:hay_block"
+  },
+  "research": "thaumicrekindled:golem_straw",
+  "result": {
+    "count": 1,
+    "id": "thaumicrekindled:straw_golem"
+  }
+}

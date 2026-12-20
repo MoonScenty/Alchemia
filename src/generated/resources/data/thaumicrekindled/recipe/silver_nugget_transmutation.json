@@ -1,0 +1,24 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:not",
+      "value": {
+        "type": "neoforge:tag_empty",
+        "tag": "c:ingots/silver"
+      }
+    }
+  ],
+  "type": "thaumicrekindled:crucible",
+  "aspects": {
+    "thaumicrekindled:lucrum": 1,
+    "thaumicrekindled:metallum": 2
+  },
+  "catalyst": {
+    "tag": "c:nuggets/silver"
+  },
+  "research": "thaumicrekindled:trans_silver",
+  "result": {
+    "count": 3,
+    "id": "thaumicrekindled:silver_nugget"
+  }
+}

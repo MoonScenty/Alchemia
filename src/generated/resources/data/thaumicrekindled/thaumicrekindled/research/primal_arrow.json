@@ -1,0 +1,92 @@
+{
+  "category": "thaumicrekindled:artifice",
+  "column": -9,
+  "complexity": 2,
+  "concealed": true,
+  "icon": "thaumicrekindled:primal_arrow_fire",
+  "icon_cycle": [
+    {
+      "count": 1,
+      "id": "thaumicrekindled:primal_arrow_air"
+    },
+    {
+      "count": 1,
+      "id": "thaumicrekindled:primal_arrow_fire"
+    },
+    {
+      "count": 1,
+      "id": "thaumicrekindled:primal_arrow_water"
+    },
+    {
+      "count": 1,
+      "id": "thaumicrekindled:primal_arrow_earth"
+    },
+    {
+      "count": 1,
+      "id": "thaumicrekindled:primal_arrow_order"
+    },
+    {
+      "count": 1,
+      "id": "thaumicrekindled:primal_arrow_entropy"
+    }
+  ],
+  "pages": [
+    {
+      "type": "text",
+      "key": "research.thaumicrekindled.primal_arrow.page"
+    },
+    {
+      "type": "recipe",
+      "recipe": [
+        "thaumicrekindled:primal_arrow_air",
+        "thaumicrekindled:primal_arrow_fire",
+        "thaumicrekindled:primal_arrow_water",
+        "thaumicrekindled:primal_arrow_earth",
+        "thaumicrekindled:primal_arrow_order",
+        "thaumicrekindled:primal_arrow_entropy"
+      ]
+    },
+    {
+      "type": "text",
+      "key": "research.thaumicrekindled.primal_arrow.page.2"
+    },
+    {
+      "type": "text",
+      "key": "research.thaumicrekindled.primal_arrow.page.3"
+    }
+  ],
+  "parents": [
+    "thaumicrekindled:bone_bow"
+  ],
+  "requirements": [
+    {
+      "amount": 3,
+      "aspect": "thaumicrekindled:telum"
+    },
+    {
+      "amount": 3,
+      "aspect": "thaumicrekindled:aer"
+    },
+    {
+      "amount": 3,
+      "aspect": "thaumicrekindled:ignis"
+    },
+    {
+      "amount": 3,
+      "aspect": "thaumicrekindled:aqua"
+    },
+    {
+      "amount": 3,
+      "aspect": "thaumicrekindled:terra"
+    },
+    {
+      "amount": 3,
+      "aspect": "thaumicrekindled:ordo"
+    },
+    {
+      "amount": 3,
+      "aspect": "thaumicrekindled:perditio"
+    }
+  ],
+  "row": 0
+}

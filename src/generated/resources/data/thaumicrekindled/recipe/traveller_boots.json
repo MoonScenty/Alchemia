@@ -1,0 +1,47 @@
+{
+  "type": "thaumicrekindled:infusion",
+  "central": {
+    "item": "minecraft:leather_boots"
+  },
+  "essentia": {
+    "thaumicrekindled:iter": 25,
+    "thaumicrekindled:volatus": 25
+  },
+  "instability": 1,
+  "research": "thaumicrekindled:boots_traveller",
+  "result": {
+    "count": 1,
+    "id": "thaumicrekindled:traveller_boots"
+  },
+  "ring": [
+    {
+      "item": "thaumicrekindled:air_shard"
+    },
+    {
+      "item": "thaumicrekindled:air_shard"
+    },
+    {
+      "item": "thaumicrekindled:enchanted_fabric"
+    },
+    {
+      "item": "thaumicrekindled:enchanted_fabric"
+    },
+    {
+      "item": "minecraft:feather"
+    },
+    [
+      {
+        "item": "minecraft:cod"
+      },
+      {
+        "item": "minecraft:salmon"
+      },
+      {
+        "item": "minecraft:tropical_fish"
+      },
+      {
+        "item": "minecraft:pufferfish"
+      }
+    ]
+  ]
+}

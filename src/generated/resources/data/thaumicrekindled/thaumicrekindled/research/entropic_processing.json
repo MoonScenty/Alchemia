@@ -1,0 +1,40 @@
+{
+  "category": "thaumicrekindled:alchemy",
+  "column": -6,
+  "concealed": true,
+  "icon": "minecraft:air",
+  "pages": [
+    {
+      "type": "text",
+      "key": "research.thaumicrekindled.entropic_processing.page"
+    },
+    {
+      "type": "recipe",
+      "recipe": "thaumicrekindled:cracked_stone_bricks_from_stone_bricks"
+    },
+    {
+      "type": "recipe",
+      "recipe": "thaumicrekindled:bone_meal_from_bone"
+    }
+  ],
+  "parents": [
+    "thaumicrekindled:alchemical_duplication"
+  ],
+  "requirements": [
+    {
+      "amount": 1,
+      "aspect": "thaumicrekindled:praecantatio"
+    },
+    {
+      "amount": 3,
+      "aspect": "thaumicrekindled:perditio"
+    },
+    {
+      "amount": 1,
+      "aspect": "thaumicrekindled:fabrico"
+    }
+  ],
+  "row": 1,
+  "secondary": true,
+  "texture": "thaumicrekindled:textures/gui/research_icon/entropic_processing.png"
+}

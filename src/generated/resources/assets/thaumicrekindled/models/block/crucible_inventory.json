@@ -1,0 +1,13 @@
+{
+  "parent": "thaumicrekindled:block/tc4/cube",
+  "render_type": "minecraft:cutout",
+  "textures": {
+    "down": "thaumicrekindled:block/legacy/crucible2",
+    "east": "thaumicrekindled:block/legacy/crucible3",
+    "north": "thaumicrekindled:block/legacy/crucible3",
+    "particle": "thaumicrekindled:block/legacy/crucible3",
+    "south": "thaumicrekindled:block/legacy/crucible3",
+    "up": "thaumicrekindled:block/legacy/crucible4",
+    "west": "thaumicrekindled:block/legacy/crucible3"
+  }
+}

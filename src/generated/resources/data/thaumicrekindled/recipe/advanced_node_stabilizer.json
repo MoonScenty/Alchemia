@@ -1,0 +1,44 @@
+{
+  "type": "thaumicrekindled:infusion",
+  "central": {
+    "item": "thaumicrekindled:node_stabilizer"
+  },
+  "essentia": {
+    "thaumicrekindled:auram": 32,
+    "thaumicrekindled:ordo": 16,
+    "thaumicrekindled:potentia": 16,
+    "thaumicrekindled:praecantatio": 16
+  },
+  "instability": 10,
+  "research": "thaumicrekindled:node_stabilizer_adv",
+  "result": {
+    "count": 1,
+    "id": "thaumicrekindled:advanced_node_stabilizer"
+  },
+  "ring": [
+    {
+      "tag": "thaumicrekindled:nitor"
+    },
+    {
+      "item": "minecraft:redstone_block"
+    },
+    {
+      "item": "thaumicrekindled:alumentum"
+    },
+    {
+      "item": "minecraft:redstone_block"
+    },
+    {
+      "tag": "thaumicrekindled:nitor"
+    },
+    {
+      "item": "minecraft:redstone_block"
+    },
+    {
+      "item": "thaumicrekindled:alumentum"
+    },
+    {
+      "item": "minecraft:redstone_block"
+    }
+  ]
+}

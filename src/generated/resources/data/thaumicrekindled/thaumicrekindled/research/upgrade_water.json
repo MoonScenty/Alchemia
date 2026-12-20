@@ -1,0 +1,31 @@
+{
+  "category": "thaumicrekindled:golemancy",
+  "column": 5,
+  "concealed": true,
+  "icon": "thaumicrekindled:golem_upgrade_water",
+  "pages": [
+    {
+      "type": "text",
+      "key": "research.thaumicrekindled.upgrade_water.page"
+    },
+    {
+      "type": "recipe",
+      "recipe": "thaumicrekindled:golem_upgrade_water"
+    }
+  ],
+  "parents": [
+    "thaumicrekindled:golem_bell"
+  ],
+  "requirements": [
+    {
+      "amount": 6,
+      "aspect": "thaumicrekindled:aqua"
+    },
+    {
+      "amount": 3,
+      "aspect": "thaumicrekindled:sensus"
+    }
+  ],
+  "row": 1,
+  "secondary": true
+}

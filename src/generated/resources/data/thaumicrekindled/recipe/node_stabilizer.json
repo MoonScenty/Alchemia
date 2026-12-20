@@ -1,0 +1,35 @@
+{
+  "type": "thaumicrekindled:arcane_shaped",
+  "key": {
+    "G": {
+      "item": "minecraft:gold_ingot"
+    },
+    "N": {
+      "tag": "thaumicrekindled:nitor"
+    },
+    "P": {
+      "item": "minecraft:piston"
+    },
+    "Q": {
+      "item": "minecraft:quartz_block"
+    },
+    "S": {
+      "item": "thaumicrekindled:arcane_stone_bricks"
+    }
+  },
+  "pattern": [
+    " G ",
+    "QPQ",
+    "SNS"
+  ],
+  "research": "thaumicrekindled:node_stabilizer",
+  "result": {
+    "count": 1,
+    "id": "thaumicrekindled:node_stabilizer"
+  },
+  "vis": {
+    "thaumicrekindled:aqua": 32,
+    "thaumicrekindled:ordo": 32,
+    "thaumicrekindled:terra": 32
+  }
+}

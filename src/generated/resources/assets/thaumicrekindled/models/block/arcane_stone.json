@@ -1,0 +1,12 @@
+{
+  "parent": "thaumicrekindled:block/tc4/cube",
+  "textures": {
+    "down": "thaumicrekindled:block/arcane_stone",
+    "east": "thaumicrekindled:block/arcane_stone_2",
+    "north": "thaumicrekindled:block/arcane_stone_3",
+    "particle": "thaumicrekindled:block/arcane_stone",
+    "south": "thaumicrekindled:block/arcane_stone_3",
+    "up": "thaumicrekindled:block/arcane_stone",
+    "west": "thaumicrekindled:block/arcane_stone_2"
+  }
+}

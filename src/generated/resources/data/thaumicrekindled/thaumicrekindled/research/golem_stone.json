@@ -1,0 +1,40 @@
+{
+  "category": "thaumicrekindled:golemancy",
+  "column": 2,
+  "complexity": 2,
+  "concealed": true,
+  "icon": "thaumicrekindled:stone_golem",
+  "pages": [
+    {
+      "type": "text",
+      "key": "research.thaumicrekindled.golem_stone.page"
+    },
+    {
+      "type": "recipe",
+      "recipe": "thaumicrekindled:stone_golem"
+    }
+  ],
+  "parents": [
+    "thaumicrekindled:golem_clay"
+  ],
+  "requirements": [
+    {
+      "amount": 6,
+      "aspect": "thaumicrekindled:spiritus"
+    },
+    {
+      "amount": 6,
+      "aspect": "thaumicrekindled:motus"
+    },
+    {
+      "amount": 3,
+      "aspect": "thaumicrekindled:terra"
+    },
+    {
+      "amount": 3,
+      "aspect": "thaumicrekindled:permutatio"
+    }
+  ],
+  "row": 8,
+  "secondary": true
+}

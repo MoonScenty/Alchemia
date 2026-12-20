@@ -1,0 +1,51 @@
+package me.moonscenty.thaumicrekindled.block;
+
+import me.moonscenty.thaumicrekindled.block.entity.Spills;
+import com.mojang.serialization.MapCodec;
+
+import me.moonscenty.thaumicrekindled.block.entity.CentrifugeBlockEntity;
+import me.moonscenty.thaumicrekindled.registry.ModBlockEntities;
+import net.minecraft.core.BlockPos;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.BaseEntityBlock;
+import net.minecraft.world.level.block.RenderShape;
+import net.minecraft.world.level.block.entity.BlockEntity;
+import net.minecraft.world.level.block.entity.BlockEntityTicker;
+import net.minecraft.world.level.block.entity.BlockEntityType;
+import net.minecraft.world.level.block.state.BlockState;
+
+public class CentrifugeBlock extends BaseEntityBlock {
+    public static final MapCodec<CentrifugeBlock> CODEC = simpleCodec(CentrifugeBlock::new);
+
+    public CentrifugeBlock(Properties properties) {
+        super(properties);
+    }
+
+    @Override
+    protected MapCodec<CentrifugeBlock> codec() {
+        return CODEC;
+    }
+
+    @Override
+    protected RenderShape getRenderShape(BlockState state) {
+        return RenderShape.ENTITYBLOCK_ANIMATED;
+    }
+
+    @Override
+    public BlockEntity newBlockEntity(BlockPos pos, BlockState state) {
+        return new CentrifugeBlockEntity(pos, state);
+    }
+
+    @Override
+    public <T extends BlockEntity> BlockEntityTicker<T> getTicker(Level level, BlockState state,
+            BlockEntityType<T> type) {
+        return createTickerHelper(type, ModBlockEntities.CENTRIFUGE.get(), level.isClientSide
+                ? CentrifugeBlockEntity::clientTick : CentrifugeBlockEntity::serverTick);
+    }
+
+    @Override
+    protected void onRemove(BlockState state, Level level, BlockPos pos, BlockState replacement, boolean moving) {
+        Spills.onRemove(state, replacement, level, pos);
+        super.onRemove(state, level, pos, replacement, moving);
+    }
+}

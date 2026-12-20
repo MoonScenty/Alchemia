@@ -1,0 +1,22 @@
+{
+  "type": "thaumicrekindled:arcane_shaped",
+  "key": {
+    "N": {
+      "tag": "c:nuggets/copper"
+    }
+  },
+  "pattern": [
+    "NNN",
+    "N N"
+  ],
+  "research": "thaumicrekindled:cap_copper",
+  "result": {
+    "count": 1,
+    "id": "thaumicrekindled:wand_cap_copper"
+  },
+  "vis": {
+    "thaumicrekindled:aer": 2,
+    "thaumicrekindled:ignis": 2,
+    "thaumicrekindled:ordo": 2
+  }
+}

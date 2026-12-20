@@ -1,0 +1,8 @@
+{
+  "parent": "thaumicrekindled:block/jar/jar",
+  "textures": {
+    "particle": "thaumicrekindled:block/legacy/jar_side_void",
+    "side": "thaumicrekindled:block/legacy/jar_side_void",
+    "top": "thaumicrekindled:block/legacy/jar_top_void"
+  }
+}

@@ -1,0 +1,37 @@
+{
+  "type": "thaumicrekindled:infusion",
+  "central": {
+    "item": "thaumicrekindled:arcane_lamp"
+  },
+  "essentia": {
+    "thaumicrekindled:bestia": 16,
+    "thaumicrekindled:lux": 8,
+    "thaumicrekindled:victus": 16
+  },
+  "instability": 4,
+  "research": "thaumicrekindled:lamp_fertility",
+  "result": {
+    "count": 1,
+    "id": "thaumicrekindled:fertility_lamp"
+  },
+  "ring": [
+    {
+      "item": "minecraft:gold_ingot"
+    },
+    {
+      "item": "minecraft:wheat"
+    },
+    {
+      "item": "thaumicrekindled:fire_shard"
+    },
+    {
+      "item": "minecraft:gold_ingot"
+    },
+    {
+      "item": "minecraft:carrot"
+    },
+    {
+      "item": "thaumicrekindled:fire_shard"
+    }
+  ]
+}

@@ -1,0 +1,38 @@
+{
+  "category": "thaumicrekindled:artifice",
+  "column": 6,
+  "icon": "thaumicrekindled:barrier_stone",
+  "pages": [
+    {
+      "type": "text",
+      "key": "research.thaumicrekindled.pave_ward.page"
+    },
+    {
+      "type": "recipe",
+      "recipe": "thaumicrekindled:barrier_stone"
+    },
+    {
+      "type": "text",
+      "key": "research.thaumicrekindled.pave_ward.page.2"
+    }
+  ],
+  "parents": [
+    "thaumicrekindled:arcane_stone"
+  ],
+  "requirements": [
+    {
+      "amount": 3,
+      "aspect": "thaumicrekindled:motus"
+    },
+    {
+      "amount": 3,
+      "aspect": "thaumicrekindled:vinculum"
+    },
+    {
+      "amount": 3,
+      "aspect": "thaumicrekindled:bestia"
+    }
+  ],
+  "row": -4,
+  "secondary": true
+}

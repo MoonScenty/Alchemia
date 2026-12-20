@@ -1,0 +1,22 @@
+{
+  "type": "thaumicrekindled:infusion",
+  "central": {
+    "tag": "minecraft:enchantable/mining"
+  },
+  "enchants": "minecraft:efficiency",
+  "essentia": {
+    "thaumicrekindled:instrumentum": 4,
+    "thaumicrekindled:ordo": 4,
+    "thaumicrekindled:praecantatio": 4
+  },
+  "instability": 2,
+  "research": "thaumicrekindled:infusion_enchantment",
+  "ring": [
+    {
+      "item": "minecraft:iron_pickaxe"
+    },
+    {
+      "item": "thaumicrekindled:salis_mundus"
+    }
+  ]
+}

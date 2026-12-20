@@ -1,0 +1,98 @@
+{
+  "category": "thaumicrekindled:artifice",
+  "column": -4,
+  "complexity": 2,
+  "concealed": true,
+  "icon": "thaumicrekindled:infusion_matrix",
+  "pages": [
+    {
+      "type": "text",
+      "key": "research.thaumicrekindled.infusion.page"
+    },
+    {
+      "type": "recipe",
+      "recipe": "thaumicrekindled:infusion_matrix"
+    },
+    {
+      "type": "recipe",
+      "recipe": "thaumicrekindled:arcane_pedestal"
+    },
+    {
+      "type": "text",
+      "key": "research.thaumicrekindled.infusion.page.2"
+    },
+    {
+      "type": "construct",
+      "blocks": [
+        "minecraft:air",
+        "minecraft:air",
+        "minecraft:air",
+        "minecraft:air",
+        "thaumicrekindled:infusion_matrix",
+        "minecraft:air",
+        "minecraft:air",
+        "minecraft:air",
+        "minecraft:air",
+        "thaumicrekindled:arcane_stone",
+        "minecraft:air",
+        "thaumicrekindled:arcane_stone",
+        "minecraft:air",
+        "minecraft:air",
+        "minecraft:air",
+        "thaumicrekindled:arcane_stone",
+        "minecraft:air",
+        "thaumicrekindled:arcane_stone",
+        "thaumicrekindled:arcane_stone_bricks",
+        "minecraft:air",
+        "thaumicrekindled:arcane_stone_bricks",
+        "minecraft:air",
+        "thaumicrekindled:arcane_pedestal",
+        "minecraft:air",
+        "thaumicrekindled:arcane_stone_bricks",
+        "minecraft:air",
+        "thaumicrekindled:arcane_stone_bricks"
+      ],
+      "cost": {
+        "thaumicrekindled:aer": 25,
+        "thaumicrekindled:aqua": 25,
+        "thaumicrekindled:ignis": 25,
+        "thaumicrekindled:ordo": 25,
+        "thaumicrekindled:perditio": 25,
+        "thaumicrekindled:terra": 25
+      },
+      "deep": 3,
+      "tall": 3,
+      "wide": 3
+    },
+    {
+      "type": "text",
+      "key": "research.thaumicrekindled.infusion.page.3"
+    },
+    {
+      "type": "text",
+      "key": "research.thaumicrekindled.infusion.page.4"
+    },
+    {
+      "type": "text",
+      "key": "research.thaumicrekindled.infusion.page.5"
+    }
+  ],
+  "parents": [
+    "thaumicrekindled:distil_essentia"
+  ],
+  "requirements": [
+    {
+      "amount": 6,
+      "aspect": "thaumicrekindled:praecantatio"
+    },
+    {
+      "amount": 3,
+      "aspect": "thaumicrekindled:machina"
+    },
+    {
+      "amount": 6,
+      "aspect": "thaumicrekindled:fabrico"
+    }
+  ],
+  "row": 5
+}

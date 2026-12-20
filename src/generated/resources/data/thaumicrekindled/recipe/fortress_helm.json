@@ -1,0 +1,34 @@
+{
+  "type": "thaumicrekindled:infusion",
+  "central": {
+    "item": "thaumicrekindled:thaumium_helmet"
+  },
+  "essentia": {
+    "thaumicrekindled:metallum": 24,
+    "thaumicrekindled:praecantatio": 16,
+    "thaumicrekindled:tutamen": 16
+  },
+  "instability": 3,
+  "research": "thaumicrekindled:armor_fortress",
+  "result": {
+    "count": 1,
+    "id": "thaumicrekindled:fortress_helm"
+  },
+  "ring": [
+    {
+      "item": "thaumicrekindled:thaumium_ingot"
+    },
+    {
+      "item": "thaumicrekindled:thaumium_ingot"
+    },
+    {
+      "item": "minecraft:gold_ingot"
+    },
+    {
+      "item": "minecraft:gold_ingot"
+    },
+    {
+      "item": "minecraft:emerald"
+    }
+  ]
+}

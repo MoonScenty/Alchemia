@@ -1,0 +1,37 @@
+{
+  "category": "thaumicrekindled:alchemy",
+  "column": -3,
+  "icon": "thaumicrekindled:sanity_soap",
+  "pages": [
+    {
+      "type": "text",
+      "key": "research.thaumicrekindled.sane_soap.page"
+    },
+    {
+      "type": "recipe",
+      "recipe": "thaumicrekindled:sanity_soap"
+    }
+  ],
+  "parents": [
+    "thaumicrekindled:bath_salts"
+  ],
+  "requirements": [
+    {
+      "amount": 5,
+      "aspect": "thaumicrekindled:cognitio"
+    },
+    {
+      "amount": 5,
+      "aspect": "thaumicrekindled:ordo"
+    },
+    {
+      "amount": 5,
+      "aspect": "thaumicrekindled:sano"
+    },
+    {
+      "amount": 5,
+      "aspect": "thaumicrekindled:alienis"
+    }
+  ],
+  "row": -6
+}

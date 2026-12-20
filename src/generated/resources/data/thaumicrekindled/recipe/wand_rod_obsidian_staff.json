@@ -1,0 +1,24 @@
+{
+  "type": "thaumicrekindled:arcane_shaped",
+  "key": {
+    "G": {
+      "item": "thaumicrekindled:wand_rod_obsidian"
+    },
+    "S": {
+      "item": "thaumicrekindled:primal_charm"
+    }
+  },
+  "pattern": [
+    "  S",
+    " G ",
+    "G  "
+  ],
+  "research": "thaumicrekindled:rod_obsidian_staff",
+  "result": {
+    "count": 1,
+    "id": "thaumicrekindled:wand_rod_obsidian_staff"
+  },
+  "vis": {
+    "thaumicrekindled:ordo": 14
+  }
+}

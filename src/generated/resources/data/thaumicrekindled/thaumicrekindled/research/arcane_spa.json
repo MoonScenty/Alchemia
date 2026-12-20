@@ -1,0 +1,34 @@
+{
+  "category": "thaumicrekindled:alchemy",
+  "column": -6,
+  "icon": "thaumicrekindled:spa",
+  "pages": [
+    {
+      "type": "text",
+      "key": "research.thaumicrekindled.arcane_spa.page"
+    },
+    {
+      "type": "recipe",
+      "recipe": "thaumicrekindled:spa"
+    }
+  ],
+  "parents": [
+    "thaumicrekindled:bath_salts"
+  ],
+  "requirements": [
+    {
+      "amount": 3,
+      "aspect": "thaumicrekindled:aqua"
+    },
+    {
+      "amount": 3,
+      "aspect": "thaumicrekindled:machina"
+    },
+    {
+      "amount": 3,
+      "aspect": "thaumicrekindled:ordo"
+    }
+  ],
+  "row": -5,
+  "secondary": true
+}

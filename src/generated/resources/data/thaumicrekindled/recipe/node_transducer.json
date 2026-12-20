@@ -1,0 +1,35 @@
+{
+  "type": "thaumicrekindled:arcane_shaped",
+  "key": {
+    "A": {
+      "tag": "thaumicrekindled:nitor"
+    },
+    "C": {
+      "item": "minecraft:comparator"
+    },
+    "I": {
+      "item": "minecraft:iron_ingot"
+    },
+    "R": {
+      "item": "minecraft:redstone_block"
+    },
+    "S": {
+      "item": "thaumicrekindled:node_stabilizer"
+    }
+  },
+  "pattern": [
+    "RCR",
+    "ISI",
+    "RAR"
+  ],
+  "research": "thaumicrekindled:vis_power",
+  "result": {
+    "count": 1,
+    "id": "thaumicrekindled:node_transducer"
+  },
+  "vis": {
+    "thaumicrekindled:aer": 32,
+    "thaumicrekindled:ignis": 32,
+    "thaumicrekindled:perditio": 32
+  }
+}

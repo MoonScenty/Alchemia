@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "enabled=false": {
+      "model": "thaumicrekindled:block/arcane_ear_off"
+    },
+    "enabled=true": {
+      "model": "thaumicrekindled:block/arcane_ear_on"
+    }
+  }
+}

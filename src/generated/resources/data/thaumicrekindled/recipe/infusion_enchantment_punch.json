@@ -1,0 +1,22 @@
+{
+  "type": "thaumicrekindled:infusion",
+  "central": {
+    "tag": "minecraft:enchantable/bow"
+  },
+  "enchants": "minecraft:punch",
+  "essentia": {
+    "thaumicrekindled:motus": 3,
+    "thaumicrekindled:praecantatio": 4,
+    "thaumicrekindled:telum": 3
+  },
+  "instability": 2,
+  "research": "thaumicrekindled:infusion_enchantment",
+  "ring": [
+    {
+      "item": "minecraft:piston"
+    },
+    {
+      "item": "thaumicrekindled:salis_mundus"
+    }
+  ]
+}

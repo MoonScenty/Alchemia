@@ -1,0 +1,58 @@
+{
+  "category": "thaumicrekindled:artifice",
+  "column": 3,
+  "complexity": 3,
+  "concealed": true,
+  "hidden_parents": [
+    "thaumicrekindled:infusion"
+  ],
+  "icon": "thaumicrekindled:runic_ring",
+  "pages": [
+    {
+      "type": "text",
+      "key": "research.thaumicrekindled.runic_armor.page"
+    },
+    {
+      "type": "text",
+      "key": "research.thaumicrekindled.runic_armor.page.2"
+    },
+    {
+      "type": "recipe",
+      "recipe": "thaumicrekindled:runic_ring"
+    },
+    {
+      "type": "recipe",
+      "recipe": "thaumicrekindled:runic_amulet"
+    },
+    {
+      "type": "recipe",
+      "recipe": "thaumicrekindled:runic_girdle"
+    }
+  ],
+  "parents": [
+    "thaumicrekindled:ench_fabric"
+  ],
+  "requirements": [
+    {
+      "amount": 6,
+      "aspect": "thaumicrekindled:tutamen"
+    },
+    {
+      "amount": 3,
+      "aspect": "thaumicrekindled:aer"
+    },
+    {
+      "amount": 3,
+      "aspect": "thaumicrekindled:praecantatio"
+    },
+    {
+      "amount": 3,
+      "aspect": "thaumicrekindled:potentia"
+    },
+    {
+      "amount": 3,
+      "aspect": "thaumicrekindled:cognitio"
+    }
+  ],
+  "row": 4
+}

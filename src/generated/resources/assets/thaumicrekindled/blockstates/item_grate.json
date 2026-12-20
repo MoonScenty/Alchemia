@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "open=false": {
+      "model": "thaumicrekindled:block/item_grate_closed"
+    },
+    "open=true": {
+      "model": "thaumicrekindled:block/item_grate"
+    }
+  }
+}

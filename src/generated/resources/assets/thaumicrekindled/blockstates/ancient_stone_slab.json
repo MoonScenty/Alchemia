@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "thaumicrekindled:block/ancient_stone_slab"
+    },
+    "type=double": {
+      "model": "thaumicrekindled:block/ancient_stone"
+    },
+    "type=top": {
+      "model": "thaumicrekindled:block/ancient_stone_slab_top"
+    }
+  }
+}

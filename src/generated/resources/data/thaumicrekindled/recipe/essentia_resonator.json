@@ -1,0 +1,28 @@
+{
+  "type": "thaumicrekindled:arcane_shaped",
+  "key": {
+    "I": {
+      "tag": "c:ingots/iron"
+    },
+    "N": {
+      "tag": "c:gems/quartz"
+    },
+    "S": {
+      "tag": "c:rods/wooden"
+    }
+  },
+  "pattern": [
+    "I I",
+    "INI",
+    " S "
+  ],
+  "research": "thaumicrekindled:tubes",
+  "result": {
+    "count": 1,
+    "id": "thaumicrekindled:essentia_resonator"
+  },
+  "vis": {
+    "thaumicrekindled:aer": 5,
+    "thaumicrekindled:aqua": 5
+  }
+}

@@ -1,0 +1,50 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "thaumicrekindled:config",
+      "option": "allow_mirrors"
+    }
+  ],
+  "category": "thaumicrekindled:artifice",
+  "column": -1,
+  "complexity": 2,
+  "concealed": true,
+  "icon": "thaumicrekindled:mirror_essentia",
+  "pages": [
+    {
+      "type": "text",
+      "key": "research.thaumicrekindled.mirror_essentia.page"
+    },
+    {
+      "type": "recipe",
+      "recipe": "thaumicrekindled:mirror_essentia"
+    },
+    {
+      "type": "text",
+      "key": "research.thaumicrekindled.mirror_essentia.page.2"
+    }
+  ],
+  "parents": [
+    "thaumicrekindled:mirror"
+  ],
+  "requirements": [
+    {
+      "amount": 6,
+      "aspect": "thaumicrekindled:iter"
+    },
+    {
+      "amount": 3,
+      "aspect": "thaumicrekindled:alienis"
+    },
+    {
+      "amount": 3,
+      "aspect": "thaumicrekindled:aqua"
+    },
+    {
+      "amount": 3,
+      "aspect": "thaumicrekindled:praecantatio"
+    }
+  ],
+  "row": 10,
+  "secondary": true
+}

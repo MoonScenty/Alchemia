@@ -1,0 +1,14 @@
+{
+  "type": "thaumicrekindled:crucible",
+  "aspects": {
+    "thaumicrekindled:perditio": 2
+  },
+  "catalyst": {
+    "item": "minecraft:stone_bricks"
+  },
+  "research": "thaumicrekindled:entropic_processing",
+  "result": {
+    "count": 1,
+    "id": "minecraft:cracked_stone_bricks"
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "type": "thaumicrekindled:arcane_shaped",
+  "key": {
+    "Q": {
+      "item": "minecraft:quartz"
+    },
+    "S": {
+      "tag": "c:rods/wooden"
+    }
+  },
+  "pattern": [
+    " QQ",
+    " QQ",
+    "S  "
+  ],
+  "research": "thaumicrekindled:golem_bell",
+  "result": {
+    "count": 1,
+    "id": "thaumicrekindled:golemancers_bell"
+  },
+  "vis": {
+    "thaumicrekindled:ordo": 5
+  }
+}

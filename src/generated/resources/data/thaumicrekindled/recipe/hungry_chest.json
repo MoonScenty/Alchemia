@@ -1,0 +1,26 @@
+{
+  "type": "thaumicrekindled:arcane_shaped",
+  "key": {
+    "T": {
+      "tag": "minecraft:wooden_trapdoors"
+    },
+    "W": {
+      "tag": "minecraft:planks"
+    }
+  },
+  "pattern": [
+    "WTW",
+    "W W",
+    "WWW"
+  ],
+  "research": "thaumicrekindled:hungry_chest",
+  "result": {
+    "count": 1,
+    "id": "thaumicrekindled:hungry_chest"
+  },
+  "vis": {
+    "thaumicrekindled:aer": 5,
+    "thaumicrekindled:ordo": 3,
+    "thaumicrekindled:perditio": 3
+  }
+}

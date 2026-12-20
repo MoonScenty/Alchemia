@@ -1,0 +1,31 @@
+{
+  "type": "thaumicrekindled:arcane_shaped",
+  "key": {
+    "B": {
+      "tag": "minecraft:wooden_slabs"
+    },
+    "S": {
+      "item": "minecraft:stick"
+    },
+    "W": {
+      "item": "minecraft:gray_wool"
+    }
+  },
+  "pattern": [
+    "WS",
+    "WS",
+    "WB"
+  ],
+  "research": "thaumicrekindled:banners",
+  "result": {
+    "components": {
+      "minecraft:base_color": "gray"
+    },
+    "count": 1,
+    "id": "thaumicrekindled:banner"
+  },
+  "vis": {
+    "thaumicrekindled:aqua": 5,
+    "thaumicrekindled:terra": 5
+  }
+}

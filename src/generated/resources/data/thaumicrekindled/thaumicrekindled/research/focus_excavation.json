@@ -1,0 +1,35 @@
+{
+  "category": "thaumicrekindled:thaumaturgy",
+  "column": 0,
+  "complexity": 2,
+  "concealed": true,
+  "icon": "thaumicrekindled:focus_excavation",
+  "pages": [
+    {
+      "type": "text",
+      "key": "research.thaumicrekindled.focus_excavation.page"
+    },
+    {
+      "type": "recipe",
+      "recipe": "thaumicrekindled:focus_excavation"
+    }
+  ],
+  "parents": [
+    "thaumicrekindled:focus_fire"
+  ],
+  "requirements": [
+    {
+      "amount": 3,
+      "aspect": "thaumicrekindled:terra"
+    },
+    {
+      "amount": 3,
+      "aspect": "thaumicrekindled:perditio"
+    },
+    {
+      "amount": 3,
+      "aspect": "thaumicrekindled:praecantatio"
+    }
+  ],
+  "row": -3
+}

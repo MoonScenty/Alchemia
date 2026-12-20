@@ -1,0 +1,53 @@
+{
+  "category": "thaumicrekindled:alchemy",
+  "column": 5,
+  "icon": "thaumicrekindled:alembic",
+  "pages": [
+    {
+      "type": "text",
+      "key": "research.thaumicrekindled.distil_essentia.page"
+    },
+    {
+      "type": "recipe",
+      "recipe": "thaumicrekindled:alchemical_furnace"
+    },
+    {
+      "type": "text",
+      "key": "research.thaumicrekindled.distil_essentia.page.2"
+    },
+    {
+      "type": "recipe",
+      "recipe": "thaumicrekindled:filter"
+    },
+    {
+      "type": "recipe",
+      "recipe": "thaumicrekindled:alembic"
+    },
+    {
+      "type": "recipe",
+      "recipe": "thaumicrekindled:alchemical_construct"
+    }
+  ],
+  "parents": [
+    "thaumicrekindled:nitor",
+    "thaumicrekindled:alumentum"
+  ],
+  "requirements": [
+    {
+      "amount": 3,
+      "aspect": "thaumicrekindled:praecantatio"
+    },
+    {
+      "amount": 3,
+      "aspect": "thaumicrekindled:aqua"
+    },
+    {
+      "amount": 3,
+      "aspect": "thaumicrekindled:limus"
+    }
+  ],
+  "row": -1,
+  "siblings": [
+    "thaumicrekindled:jar_label"
+  ]
+}

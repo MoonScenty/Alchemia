@@ -1,0 +1,81 @@
+{
+  "category": "thaumicrekindled:artifice",
+  "column": -4,
+  "complexity": 2,
+  "concealed": true,
+  "icon": "minecraft:air",
+  "pages": [
+    {
+      "type": "text",
+      "key": "research.thaumicrekindled.infernal_furnace.page"
+    },
+    {
+      "type": "construct",
+      "blocks": [
+        "minecraft:nether_bricks",
+        "minecraft:obsidian",
+        "minecraft:nether_bricks",
+        "minecraft:obsidian",
+        "minecraft:air",
+        "minecraft:obsidian",
+        "minecraft:nether_bricks",
+        "minecraft:obsidian",
+        "minecraft:nether_bricks",
+        "minecraft:nether_bricks",
+        "minecraft:obsidian",
+        "minecraft:nether_bricks",
+        "minecraft:obsidian",
+        "minecraft:lava_bucket",
+        "minecraft:iron_bars",
+        "minecraft:nether_bricks",
+        "minecraft:obsidian",
+        "minecraft:nether_bricks",
+        "minecraft:nether_bricks",
+        "minecraft:obsidian",
+        "minecraft:nether_bricks",
+        "minecraft:obsidian",
+        "minecraft:obsidian",
+        "minecraft:obsidian",
+        "minecraft:nether_bricks",
+        "minecraft:obsidian",
+        "minecraft:nether_bricks"
+      ],
+      "cost": {
+        "thaumicrekindled:ignis": 50,
+        "thaumicrekindled:terra": 50
+      },
+      "deep": 3,
+      "tall": 3,
+      "wide": 3
+    },
+    {
+      "type": "text",
+      "key": "research.thaumicrekindled.infernal_furnace.page.2"
+    }
+  ],
+  "parents": [
+    "thaumicrekindled:nitor",
+    "thaumicrekindled:alumentum"
+  ],
+  "requirements": [
+    {
+      "amount": 6,
+      "aspect": "thaumicrekindled:ignis"
+    },
+    {
+      "amount": 3,
+      "aspect": "thaumicrekindled:metallum"
+    },
+    {
+      "amount": 3,
+      "aspect": "thaumicrekindled:fabrico"
+    },
+    {
+      "amount": 3,
+      "aspect": "thaumicrekindled:auram"
+    }
+  ],
+  "row": -1,
+  "texture": "thaumicrekindled:textures/gui/research_icon/infernal_furnace.png",
+  "warp": 2
+}

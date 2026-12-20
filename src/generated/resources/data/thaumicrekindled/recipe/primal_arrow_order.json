@@ -1,0 +1,24 @@
+{
+  "type": "thaumicrekindled:arcane_shaped",
+  "key": {
+    "A": {
+      "item": "minecraft:arrow"
+    },
+    "S": {
+      "item": "thaumicrekindled:order_shard"
+    }
+  },
+  "pattern": [
+    "AAA",
+    "ASA",
+    "AAA"
+  ],
+  "research": "thaumicrekindled:primal_arrow",
+  "result": {
+    "count": 8,
+    "id": "thaumicrekindled:primal_arrow_order"
+  },
+  "vis": {
+    "thaumicrekindled:ordo": 8
+  }
+}

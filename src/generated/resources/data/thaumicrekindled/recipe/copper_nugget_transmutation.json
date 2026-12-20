@@ -1,0 +1,15 @@
+{
+  "type": "thaumicrekindled:crucible",
+  "aspects": {
+    "thaumicrekindled:metallum": 2,
+    "thaumicrekindled:permutatio": 1
+  },
+  "catalyst": {
+    "tag": "c:nuggets/copper"
+  },
+  "research": "thaumicrekindled:trans_copper",
+  "result": {
+    "count": 3,
+    "id": "thaumicrekindled:copper_nugget"
+  }
+}

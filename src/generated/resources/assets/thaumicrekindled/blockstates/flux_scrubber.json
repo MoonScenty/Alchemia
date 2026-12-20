@@ -1,0 +1,22 @@
+{
+  "variants": {
+    "facing=down": {
+      "model": "thaumicrekindled:block/flux_scrubber"
+    },
+    "facing=east": {
+      "model": "thaumicrekindled:block/flux_scrubber"
+    },
+    "facing=north": {
+      "model": "thaumicrekindled:block/flux_scrubber"
+    },
+    "facing=south": {
+      "model": "thaumicrekindled:block/flux_scrubber"
+    },
+    "facing=up": {
+      "model": "thaumicrekindled:block/flux_scrubber"
+    },
+    "facing=west": {
+      "model": "thaumicrekindled:block/flux_scrubber"
+    }
+  }
+}

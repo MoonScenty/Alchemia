@@ -1,0 +1,45 @@
+{
+  "category": "thaumicrekindled:artifice",
+  "column": 2,
+  "complexity": 3,
+  "hidden": true,
+  "icon": "thaumicrekindled:thaumostatic_girdle",
+  "pages": [
+    {
+      "type": "text",
+      "key": "research.thaumicrekindled.hover_girdle.page"
+    },
+    {
+      "type": "recipe",
+      "recipe": "thaumicrekindled:thaumostatic_girdle"
+    }
+  ],
+  "parents": [
+    "thaumicrekindled:hover_harness"
+  ],
+  "requirements": [
+    {
+      "amount": 6,
+      "aspect": "thaumicrekindled:volatus"
+    },
+    {
+      "amount": 3,
+      "aspect": "thaumicrekindled:iter"
+    },
+    {
+      "amount": 3,
+      "aspect": "thaumicrekindled:aer"
+    },
+    {
+      "amount": 6,
+      "aspect": "thaumicrekindled:motus"
+    }
+  ],
+  "row": 7,
+  "secondary": true,
+  "triggers": {
+    "aspects": [
+      "thaumicrekindled:volatus"
+    ]
+  }
+}

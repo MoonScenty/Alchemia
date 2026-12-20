@@ -1,6 +1,0 @@
-{
-  "parent": "alchemia:block/tc4/cube_all",
-  "textures": {
-    "all": "alchemia:block/amber_ore"
-  }
-}

@@ -1,0 +1,28 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "thaumicrekindled:water_shard"
+    },
+    {
+      "item": "thaumicrekindled:water_shard"
+    },
+    {
+      "item": "thaumicrekindled:water_shard"
+    },
+    {
+      "item": "thaumicrekindled:water_shard"
+    },
+    {
+      "item": "thaumicrekindled:water_shard"
+    },
+    {
+      "item": "thaumicrekindled:water_shard"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "thaumicrekindled:water_crystal"
+  }
+}

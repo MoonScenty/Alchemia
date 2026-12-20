@@ -1,0 +1,36 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:and",
+      "values": [
+        {
+          "type": "neoforge:not",
+          "value": {
+            "type": "neoforge:tag_empty",
+            "tag": "c:ores/silver"
+          }
+        },
+        {
+          "type": "neoforge:not",
+          "value": {
+            "type": "neoforge:tag_empty",
+            "tag": "c:ingots/silver"
+          }
+        }
+      ]
+    }
+  ],
+  "type": "thaumicrekindled:crucible",
+  "aspects": {
+    "thaumicrekindled:metallum": 1,
+    "thaumicrekindled:ordo": 1
+  },
+  "catalyst": {
+    "tag": "c:ores/silver"
+  },
+  "research": "thaumicrekindled:pure_silver",
+  "result": {
+    "count": 1,
+    "id": "thaumicrekindled:silver_cluster"
+  }
+}

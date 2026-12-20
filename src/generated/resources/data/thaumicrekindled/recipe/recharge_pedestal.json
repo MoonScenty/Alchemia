@@ -1,0 +1,31 @@
+{
+  "type": "thaumicrekindled:infusion",
+  "central": {
+    "item": "thaumicrekindled:arcane_pedestal"
+  },
+  "essentia": {
+    "thaumicrekindled:auram": 10,
+    "thaumicrekindled:permutatio": 15,
+    "thaumicrekindled:praecantatio": 15
+  },
+  "instability": 3,
+  "research": "thaumicrekindled:wand_ped",
+  "result": {
+    "count": 1,
+    "id": "thaumicrekindled:recharge_pedestal"
+  },
+  "ring": [
+    {
+      "item": "minecraft:gold_ingot"
+    },
+    {
+      "item": "minecraft:diamond"
+    },
+    {
+      "item": "thaumicrekindled:primal_charm"
+    },
+    {
+      "item": "minecraft:diamond"
+    }
+  ]
+}

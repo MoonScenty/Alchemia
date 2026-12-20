@@ -1,0 +1,38 @@
+{
+  "category": "thaumicrekindled:artifice",
+  "column": -10,
+  "complexity": 2,
+  "concealed": true,
+  "icon": "minecraft:air",
+  "pages": [
+    {
+      "type": "text",
+      "key": "research.thaumicrekindled.mask_angry_ghost.page"
+    },
+    {
+      "type": "recipe",
+      "recipe": "thaumicrekindled:mask_angry_ghost"
+    }
+  ],
+  "parents": [
+    "thaumicrekindled:armor_fortress"
+  ],
+  "requirements": [
+    {
+      "amount": 5,
+      "aspect": "thaumicrekindled:perditio"
+    },
+    {
+      "amount": 5,
+      "aspect": "thaumicrekindled:mortuus"
+    },
+    {
+      "amount": 3,
+      "aspect": "thaumicrekindled:tutamen"
+    }
+  ],
+  "row": 9,
+  "secondary": true,
+  "texture": "thaumicrekindled:textures/gui/research_icon/mask_angry_ghost.png",
+  "warp": 1
+}

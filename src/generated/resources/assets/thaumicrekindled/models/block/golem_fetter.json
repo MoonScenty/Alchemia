@@ -1,0 +1,8 @@
+{
+  "parent": "thaumicrekindled:block/tc4/cube_bottom_top",
+  "textures": {
+    "bottom": "thaumicrekindled:block/arcane_stone_bricks",
+    "side": "thaumicrekindled:block/golem_fetter_side",
+    "top": "thaumicrekindled:block/golem_fetter_top"
+  }
+}

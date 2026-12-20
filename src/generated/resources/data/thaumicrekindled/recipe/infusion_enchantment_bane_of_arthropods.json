@@ -1,0 +1,25 @@
+{
+  "type": "thaumicrekindled:infusion",
+  "central": {
+    "tag": "minecraft:enchantable/weapon"
+  },
+  "enchants": "minecraft:bane_of_arthropods",
+  "essentia": {
+    "thaumicrekindled:bestia": 4,
+    "thaumicrekindled:praecantatio": 4,
+    "thaumicrekindled:telum": 4
+  },
+  "instability": 2,
+  "research": "thaumicrekindled:infusion_enchantment",
+  "ring": [
+    {
+      "item": "minecraft:iron_sword"
+    },
+    {
+      "item": "thaumicrekindled:amber"
+    },
+    {
+      "item": "thaumicrekindled:salis_mundus"
+    }
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "type": "thaumicrekindled:arcane_shaped",
+  "key": {
+    "G": {
+      "item": "minecraft:gold_ingot"
+    },
+    "L": {
+      "item": "minecraft:leather"
+    },
+    "T": {
+      "item": "thaumicrekindled:thaumometer"
+    }
+  },
+  "pattern": [
+    "LGL",
+    "L L",
+    "TGT"
+  ],
+  "research": "thaumicrekindled:goggles",
+  "result": {
+    "count": 1,
+    "id": "thaumicrekindled:goggles_of_revealing"
+  },
+  "vis": {
+    "thaumicrekindled:aer": 5,
+    "thaumicrekindled:aqua": 5,
+    "thaumicrekindled:ignis": 5,
+    "thaumicrekindled:ordo": 3,
+    "thaumicrekindled:perditio": 3,
+    "thaumicrekindled:terra": 5
+  }
+}

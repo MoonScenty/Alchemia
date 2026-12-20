@@ -1,0 +1,25 @@
+{
+  "type": "thaumicrekindled:infusion",
+  "central": {
+    "tag": "minecraft:enchantable/weapon"
+  },
+  "enchants": "minecraft:smite",
+  "essentia": {
+    "thaumicrekindled:exanimis": 4,
+    "thaumicrekindled:praecantatio": 4,
+    "thaumicrekindled:telum": 4
+  },
+  "instability": 2,
+  "research": "thaumicrekindled:infusion_enchantment",
+  "ring": [
+    {
+      "item": "minecraft:iron_sword"
+    },
+    {
+      "item": "minecraft:glowstone_dust"
+    },
+    {
+      "item": "thaumicrekindled:salis_mundus"
+    }
+  ]
+}

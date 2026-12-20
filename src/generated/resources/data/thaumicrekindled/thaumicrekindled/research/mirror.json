@@ -1,0 +1,65 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "thaumicrekindled:config",
+      "option": "allow_mirrors"
+    }
+  ],
+  "category": "thaumicrekindled:artifice",
+  "column": -1,
+  "complexity": 2,
+  "hidden": true,
+  "icon": "thaumicrekindled:mirror",
+  "pages": [
+    {
+      "type": "text",
+      "key": "research.thaumicrekindled.mirror.page"
+    },
+    {
+      "type": "text",
+      "key": "research.thaumicrekindled.mirror.page.2"
+    },
+    {
+      "type": "recipe",
+      "recipe": "thaumicrekindled:mirror"
+    },
+    {
+      "type": "text",
+      "key": "research.thaumicrekindled.mirror.page.3"
+    }
+  ],
+  "parents": [
+    "thaumicrekindled:infusion"
+  ],
+  "requirements": [
+    {
+      "amount": 6,
+      "aspect": "thaumicrekindled:iter"
+    },
+    {
+      "amount": 3,
+      "aspect": "thaumicrekindled:alienis"
+    },
+    {
+      "amount": 3,
+      "aspect": "thaumicrekindled:tenebrae"
+    },
+    {
+      "amount": 3,
+      "aspect": "thaumicrekindled:vitreus"
+    }
+  ],
+  "row": 8,
+  "triggers": {
+    "blocks": [
+      "minecraft:nether_portal",
+      "minecraft:end_portal",
+      "minecraft:end_portal_frame"
+    ],
+    "entities": "minecraft:enderman",
+    "items": [
+      "minecraft:ender_pearl",
+      "minecraft:end_portal_frame"
+    ]
+  }
+}

@@ -1,0 +1,46 @@
+{
+  "category": "thaumicrekindled:artifice",
+  "column": -4,
+  "complexity": 2,
+  "hidden": true,
+  "icon": "thaumicrekindled:growth_lamp",
+  "pages": [
+    {
+      "type": "text",
+      "key": "research.thaumicrekindled.lamp_growth.page"
+    },
+    {
+      "type": "recipe",
+      "recipe": "thaumicrekindled:growth_lamp"
+    }
+  ],
+  "parents": [
+    "thaumicrekindled:arcane_lamp",
+    "thaumicrekindled:infusion"
+  ],
+  "requirements": [
+    {
+      "amount": 3,
+      "aspect": "thaumicrekindled:lux"
+    },
+    {
+      "amount": 6,
+      "aspect": "thaumicrekindled:herba"
+    },
+    {
+      "amount": 3,
+      "aspect": "thaumicrekindled:victus"
+    },
+    {
+      "amount": 3,
+      "aspect": "thaumicrekindled:messis"
+    }
+  ],
+  "row": 3,
+  "triggers": {
+    "aspects": [
+      "thaumicrekindled:lux",
+      "thaumicrekindled:messis"
+    ]
+  }
+}

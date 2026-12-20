@@ -1,0 +1,37 @@
+{
+  "category": "thaumicrekindled:golemancy",
+  "column": 5,
+  "hidden": true,
+  "icon": "thaumicrekindled:golem_dart_launcher",
+  "pages": [
+    {
+      "type": "text",
+      "key": "research.thaumicrekindled.tiny_dart.page"
+    },
+    {
+      "type": "recipe",
+      "recipe": "thaumicrekindled:golem_dart_launcher"
+    }
+  ],
+  "requirements": [
+    {
+      "amount": 1,
+      "aspect": "thaumicrekindled:volatus"
+    },
+    {
+      "amount": 2,
+      "aspect": "thaumicrekindled:telum"
+    },
+    {
+      "amount": 1,
+      "aspect": "thaumicrekindled:lucrum"
+    }
+  ],
+  "row": 11,
+  "secondary": true,
+  "triggers": {
+    "aspects": [
+      "thaumicrekindled:telum"
+    ]
+  }
+}

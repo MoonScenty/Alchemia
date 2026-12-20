@@ -1,0 +1,32 @@
+{
+  "type": "thaumicrekindled:infusion",
+  "central": {
+    "item": "thaumicrekindled:hungry_chest"
+  },
+  "essentia": {
+    "thaumicrekindled:iter": 4,
+    "thaumicrekindled:motus": 4,
+    "thaumicrekindled:spiritus": 4,
+    "thaumicrekindled:vacuos": 16
+  },
+  "instability": 3,
+  "research": "thaumicrekindled:travel_trunk",
+  "result": {
+    "count": 1,
+    "id": "thaumicrekindled:traveling_trunk"
+  },
+  "ring": [
+    {
+      "item": "minecraft:iron_ingot"
+    },
+    {
+      "item": "thaumicrekindled:greatwood_planks"
+    },
+    {
+      "item": "thaumicrekindled:wood_golem"
+    },
+    {
+      "item": "thaumicrekindled:greatwood_planks"
+    }
+  ]
+}

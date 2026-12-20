@@ -1,0 +1,15 @@
+{
+  "type": "thaumicrekindled:crucible",
+  "aspects": {
+    "thaumicrekindled:metallum": 1,
+    "thaumicrekindled:ordo": 1
+  },
+  "catalyst": {
+    "tag": "c:ores/copper"
+  },
+  "research": "thaumicrekindled:pure_copper",
+  "result": {
+    "count": 1,
+    "id": "thaumicrekindled:copper_cluster"
+  }
+}

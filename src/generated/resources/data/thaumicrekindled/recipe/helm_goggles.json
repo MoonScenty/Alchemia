@@ -1,0 +1,22 @@
+{
+  "type": "thaumicrekindled:infusion",
+  "central": {
+    "item": "thaumicrekindled:fortress_helm"
+  },
+  "essentia": {
+    "thaumicrekindled:auram": 16,
+    "thaumicrekindled:sensus": 32,
+    "thaumicrekindled:tutamen": 16
+  },
+  "fits": "goggles",
+  "instability": 5,
+  "research": "thaumicrekindled:helm_goggles",
+  "ring": [
+    {
+      "item": "minecraft:slime_ball"
+    },
+    {
+      "item": "thaumicrekindled:goggles_of_revealing"
+    }
+  ]
+}

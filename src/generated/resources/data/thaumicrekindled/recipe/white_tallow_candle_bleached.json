@@ -1,0 +1,63 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    [
+      {
+        "item": "thaumicrekindled:white_tallow_candle"
+      },
+      {
+        "item": "thaumicrekindled:orange_tallow_candle"
+      },
+      {
+        "item": "thaumicrekindled:magenta_tallow_candle"
+      },
+      {
+        "item": "thaumicrekindled:light_blue_tallow_candle"
+      },
+      {
+        "item": "thaumicrekindled:yellow_tallow_candle"
+      },
+      {
+        "item": "thaumicrekindled:lime_tallow_candle"
+      },
+      {
+        "item": "thaumicrekindled:pink_tallow_candle"
+      },
+      {
+        "item": "thaumicrekindled:gray_tallow_candle"
+      },
+      {
+        "item": "thaumicrekindled:light_gray_tallow_candle"
+      },
+      {
+        "item": "thaumicrekindled:cyan_tallow_candle"
+      },
+      {
+        "item": "thaumicrekindled:purple_tallow_candle"
+      },
+      {
+        "item": "thaumicrekindled:blue_tallow_candle"
+      },
+      {
+        "item": "thaumicrekindled:brown_tallow_candle"
+      },
+      {
+        "item": "thaumicrekindled:green_tallow_candle"
+      },
+      {
+        "item": "thaumicrekindled:red_tallow_candle"
+      },
+      {
+        "item": "thaumicrekindled:black_tallow_candle"
+      }
+    ],
+    {
+      "item": "minecraft:bone_meal"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "thaumicrekindled:white_tallow_candle"
+  }
+}

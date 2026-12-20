@@ -1,0 +1,17 @@
+{
+  "type": "thaumicrekindled:crucible",
+  "aspects": {
+    "thaumicrekindled:alienis": 16,
+    "thaumicrekindled:cognitio": 16,
+    "thaumicrekindled:ordo": 16,
+    "thaumicrekindled:sano": 16
+  },
+  "catalyst": {
+    "item": "thaumicrekindled:tallow_block"
+  },
+  "research": "thaumicrekindled:sane_soap",
+  "result": {
+    "count": 1,
+    "id": "thaumicrekindled:sanity_soap"
+  }
+}

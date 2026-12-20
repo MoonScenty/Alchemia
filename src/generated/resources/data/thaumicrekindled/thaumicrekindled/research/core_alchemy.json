@@ -1,0 +1,45 @@
+{
+  "category": "thaumicrekindled:golemancy",
+  "column": -9,
+  "complexity": 2,
+  "concealed": true,
+  "icon": "thaumicrekindled:golem_core_essentia",
+  "pages": [
+    {
+      "type": "text",
+      "key": "research.thaumicrekindled.core_alchemy.page"
+    },
+    {
+      "type": "recipe",
+      "recipe": "thaumicrekindled:golem_core_essentia"
+    },
+    {
+      "type": "text",
+      "key": "research.thaumicrekindled.core_alchemy.page.2"
+    }
+  ],
+  "parents": [
+    "thaumicrekindled:core_liquid",
+    "thaumicrekindled:infusion"
+  ],
+  "requirements": [
+    {
+      "amount": 3,
+      "aspect": "thaumicrekindled:aqua"
+    },
+    {
+      "amount": 3,
+      "aspect": "thaumicrekindled:iter"
+    },
+    {
+      "amount": 3,
+      "aspect": "thaumicrekindled:praecantatio"
+    },
+    {
+      "amount": 3,
+      "aspect": "thaumicrekindled:potentia"
+    }
+  ],
+  "row": 3,
+  "secondary": true
+}

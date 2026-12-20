@@ -1,0 +1,9 @@
+{
+  "feature": "thaumicrekindled:ore_infused_stone",
+  "placement": [
+    {
+      "type": "thaumicrekindled:worldgen_switch",
+      "setting": "infused_stone"
+    }
+  ]
+}

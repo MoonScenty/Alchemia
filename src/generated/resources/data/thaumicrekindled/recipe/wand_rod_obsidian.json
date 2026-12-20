@@ -1,0 +1,25 @@
+{
+  "type": "thaumicrekindled:infusion",
+  "central": {
+    "item": "minecraft:obsidian"
+  },
+  "essentia": {
+    "thaumicrekindled:praecantatio": 6,
+    "thaumicrekindled:tenebrae": 6,
+    "thaumicrekindled:terra": 12
+  },
+  "instability": 3,
+  "research": "thaumicrekindled:rod_obsidian",
+  "result": {
+    "count": 1,
+    "id": "thaumicrekindled:wand_rod_obsidian"
+  },
+  "ring": [
+    {
+      "item": "thaumicrekindled:balanced_shard"
+    },
+    {
+      "item": "thaumicrekindled:earth_shard"
+    }
+  ]
+}

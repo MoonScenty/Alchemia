@@ -1,0 +1,41 @@
+{
+  "category": "thaumicrekindled:thaumaturgy",
+  "column": -5,
+  "complexity": 2,
+  "concealed": true,
+  "icon": "thaumicrekindled:wand_rod_reed",
+  "pages": [
+    {
+      "type": "text",
+      "key": "research.thaumicrekindled.rod_reed.page"
+    },
+    {
+      "type": "recipe",
+      "recipe": "thaumicrekindled:wand_rod_reed"
+    }
+  ],
+  "parents": [
+    "thaumicrekindled:rod_greatwood",
+    "thaumicrekindled:infusion"
+  ],
+  "requirements": [
+    {
+      "amount": 3,
+      "aspect": "thaumicrekindled:instrumentum"
+    },
+    {
+      "amount": 6,
+      "aspect": "thaumicrekindled:aer"
+    },
+    {
+      "amount": 3,
+      "aspect": "thaumicrekindled:herba"
+    },
+    {
+      "amount": 3,
+      "aspect": "thaumicrekindled:praecantatio"
+    }
+  ],
+  "row": -1,
+  "secondary": true
+}

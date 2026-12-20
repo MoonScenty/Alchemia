@@ -1,0 +1,38 @@
+{
+  "category": "thaumicrekindled:basics",
+  "column": 3,
+  "complexity": 2,
+  "icon": "minecraft:air",
+  "pages": [
+    {
+      "type": "text",
+      "key": "research.thaumicrekindled.researcher2.page"
+    }
+  ],
+  "parents": [
+    "thaumicrekindled:researcher1"
+  ],
+  "requirements": [
+    {
+      "amount": 6,
+      "aspect": "thaumicrekindled:cognitio"
+    },
+    {
+      "amount": 3,
+      "aspect": "thaumicrekindled:ordo"
+    },
+    {
+      "amount": 3,
+      "aspect": "thaumicrekindled:sensus"
+    },
+    {
+      "amount": 3,
+      "aspect": "thaumicrekindled:praecantatio"
+    }
+  ],
+  "round": true,
+  "row": 3,
+  "special": true,
+  "texture": "thaumicrekindled:textures/gui/research_icon/researcher2.png",
+  "warp": 1
+}

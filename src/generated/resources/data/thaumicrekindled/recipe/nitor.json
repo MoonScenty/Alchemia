@@ -1,0 +1,16 @@
+{
+  "type": "thaumicrekindled:crucible",
+  "aspects": {
+    "thaumicrekindled:ignis": 3,
+    "thaumicrekindled:lux": 3,
+    "thaumicrekindled:potentia": 3
+  },
+  "catalyst": {
+    "item": "minecraft:glowstone_dust"
+  },
+  "research": "thaumicrekindled:nitor",
+  "result": {
+    "count": 1,
+    "id": "thaumicrekindled:nitor"
+  }
+}

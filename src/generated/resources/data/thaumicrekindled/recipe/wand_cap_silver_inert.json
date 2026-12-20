@@ -1,0 +1,31 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:not",
+      "value": {
+        "type": "neoforge:tag_empty",
+        "tag": "c:ingots/silver"
+      }
+    }
+  ],
+  "type": "thaumicrekindled:arcane_shaped",
+  "key": {
+    "N": {
+      "tag": "c:nuggets/silver"
+    }
+  },
+  "pattern": [
+    "NNN",
+    "N N"
+  ],
+  "research": "thaumicrekindled:cap_silver",
+  "result": {
+    "count": 1,
+    "id": "thaumicrekindled:wand_cap_silver_inert"
+  },
+  "vis": {
+    "thaumicrekindled:aer": 4,
+    "thaumicrekindled:ignis": 4,
+    "thaumicrekindled:ordo": 4
+  }
+}

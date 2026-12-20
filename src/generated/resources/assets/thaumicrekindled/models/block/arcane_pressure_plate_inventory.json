@@ -1,0 +1,77 @@
+{
+  "parent": "minecraft:block/block",
+  "elements": [
+    {
+      "faces": {
+        "down": {
+          "texture": "#plate",
+          "uv": [
+            1.0,
+            15.0,
+            15.0,
+            1.0
+          ]
+        },
+        "east": {
+          "texture": "#plate",
+          "uv": [
+            1.0,
+            14.0,
+            15.0,
+            16.0
+          ]
+        },
+        "north": {
+          "texture": "#plate",
+          "uv": [
+            1.0,
+            14.0,
+            15.0,
+            16.0
+          ]
+        },
+        "south": {
+          "texture": "#plate",
+          "uv": [
+            1.0,
+            14.0,
+            15.0,
+            16.0
+          ]
+        },
+        "up": {
+          "texture": "#plate",
+          "uv": [
+            1.0,
+            1.0,
+            15.0,
+            15.0
+          ]
+        },
+        "west": {
+          "texture": "#plate",
+          "uv": [
+            1.0,
+            14.0,
+            15.0,
+            16.0
+          ]
+        }
+      },
+      "from": [
+        -1.1,
+        7.2,
+        -1.1
+      ],
+      "to": [
+        17.1,
+        9.8,
+        17.1
+      ]
+    }
+  ],
+  "textures": {
+    "particle": "thaumicrekindled:block/arcane_pressure_plate_0",
+    "plate": "thaumicrekindled:block/arcane_pressure_plate_0"
+  }
+}

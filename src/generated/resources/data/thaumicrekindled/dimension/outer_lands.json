@@ -1,0 +1,10 @@
+{
+  "type": "thaumicrekindled:outer_lands",
+  "generator": {
+    "type": "thaumicrekindled:outer_lands",
+    "biome_source": {
+      "type": "minecraft:fixed",
+      "biome": "thaumicrekindled:eldritch"
+    }
+  }
+}

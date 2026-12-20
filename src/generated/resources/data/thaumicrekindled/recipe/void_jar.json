@@ -1,0 +1,28 @@
+{
+  "type": "thaumicrekindled:arcane_shaped",
+  "key": {
+    "J": {
+      "item": "thaumicrekindled:jar"
+    },
+    "O": {
+      "item": "minecraft:obsidian"
+    },
+    "P": {
+      "item": "minecraft:blaze_powder"
+    }
+  },
+  "pattern": [
+    "O",
+    "J",
+    "P"
+  ],
+  "research": "thaumicrekindled:jar_void",
+  "result": {
+    "count": 1,
+    "id": "thaumicrekindled:void_jar"
+  },
+  "vis": {
+    "thaumicrekindled:aqua": 5,
+    "thaumicrekindled:perditio": 15
+  }
+}

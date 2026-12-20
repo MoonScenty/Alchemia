@@ -1,0 +1,32 @@
+{
+  "category": "thaumicrekindled:basics",
+  "column": -6,
+  "complexity": 2,
+  "icon": "minecraft:air",
+  "pages": [
+    {
+      "type": "text",
+      "key": "research.thaumicrekindled.node_preserve.page"
+    }
+  ],
+  "parents": [
+    "thaumicrekindled:node_tapper1"
+  ],
+  "requirements": [
+    {
+      "amount": 3,
+      "aspect": "thaumicrekindled:auram"
+    },
+    {
+      "amount": 3,
+      "aspect": "thaumicrekindled:lucrum"
+    },
+    {
+      "amount": 3,
+      "aspect": "thaumicrekindled:sensus"
+    }
+  ],
+  "round": true,
+  "row": 2,
+  "texture": "thaumicrekindled:textures/gui/research_icon/node_preserve.png"
+}

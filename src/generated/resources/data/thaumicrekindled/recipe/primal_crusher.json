@@ -1,0 +1,41 @@
+{
+  "type": "thaumicrekindled:infusion",
+  "central": {
+    "item": "thaumicrekindled:primordial_pearl"
+  },
+  "essentia": {
+    "thaumicrekindled:alienis": 16,
+    "thaumicrekindled:instrumentum": 24,
+    "thaumicrekindled:lucrum": 16,
+    "thaumicrekindled:perditio": 16,
+    "thaumicrekindled:perfodio": 24,
+    "thaumicrekindled:telum": 16,
+    "thaumicrekindled:vacuos": 16
+  },
+  "instability": 6,
+  "research": "thaumicrekindled:primal_crusher",
+  "result": {
+    "count": 1,
+    "id": "thaumicrekindled:primal_crusher"
+  },
+  "ring": [
+    {
+      "item": "thaumicrekindled:primal_charm"
+    },
+    {
+      "item": "thaumicrekindled:void_pickaxe"
+    },
+    {
+      "item": "thaumicrekindled:void_shovel"
+    },
+    {
+      "item": "thaumicrekindled:primal_charm"
+    },
+    {
+      "item": "thaumicrekindled:elemental_pickaxe"
+    },
+    {
+      "item": "thaumicrekindled:elemental_shovel"
+    }
+  ]
+}

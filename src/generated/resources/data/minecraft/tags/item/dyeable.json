@@ -1,10 +1,10 @@
 {
   "values": [
-    "alchemia:cloth_chest",
-    "alchemia:cloth_legs",
-    "alchemia:cloth_boots",
-    "alchemia:void_robe_helm",
-    "alchemia:void_robe_chest",
-    "alchemia:void_robe_legs"
+    "thaumicrekindled:cloth_chest",
+    "thaumicrekindled:cloth_legs",
+    "thaumicrekindled:cloth_boots",
+    "thaumicrekindled:void_robe_helm",
+    "thaumicrekindled:void_robe_chest",
+    "thaumicrekindled:void_robe_legs"
   ]
 }

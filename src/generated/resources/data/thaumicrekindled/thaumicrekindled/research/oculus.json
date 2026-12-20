@@ -1,0 +1,50 @@
+{
+  "category": "thaumicrekindled:eldritch",
+  "column": -2,
+  "concealed": true,
+  "icon": "thaumicrekindled:eldritch_eye",
+  "pages": [
+    {
+      "type": "text",
+      "key": "research.thaumicrekindled.oculus.page"
+    },
+    {
+      "type": "recipe",
+      "recipe": "thaumicrekindled:eldritch_eye"
+    },
+    {
+      "type": "text",
+      "key": "research.thaumicrekindled.oculus.page.2"
+    }
+  ],
+  "parents": [
+    "thaumicrekindled:crimson",
+    "thaumicrekindled:eldritch_major"
+  ],
+  "requirements": [
+    {
+      "amount": 3,
+      "aspect": "thaumicrekindled:cognitio"
+    },
+    {
+      "amount": 3,
+      "aspect": "thaumicrekindled:tenebrae"
+    },
+    {
+      "amount": 3,
+      "aspect": "thaumicrekindled:permutatio"
+    },
+    {
+      "amount": 6,
+      "aspect": "thaumicrekindled:iter"
+    },
+    {
+      "amount": 6,
+      "aspect": "thaumicrekindled:alienis"
+    }
+  ],
+  "round": true,
+  "row": 2,
+  "special": true,
+  "warp": 6
+}

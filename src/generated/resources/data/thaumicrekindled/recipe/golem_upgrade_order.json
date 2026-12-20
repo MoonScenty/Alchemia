@@ -1,0 +1,24 @@
+{
+  "type": "thaumicrekindled:arcane_shaped",
+  "key": {
+    "C": {
+      "item": "thaumicrekindled:order_shard"
+    },
+    "N": {
+      "item": "minecraft:gold_nugget"
+    }
+  },
+  "pattern": [
+    "NNN",
+    "NCN",
+    "NNN"
+  ],
+  "research": "thaumicrekindled:upgrade_order",
+  "result": {
+    "count": 1,
+    "id": "thaumicrekindled:golem_upgrade_order"
+  },
+  "vis": {
+    "thaumicrekindled:ordo": 10
+  }
+}

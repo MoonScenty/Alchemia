@@ -1,0 +1,41 @@
+{
+  "type": "thaumicrekindled:infusion",
+  "central": {
+    "item": "thaumicrekindled:void_helmet"
+  },
+  "essentia": {
+    "thaumicrekindled:alienis": 16,
+    "thaumicrekindled:metallum": 16,
+    "thaumicrekindled:pannus": 16,
+    "thaumicrekindled:praecantatio": 16,
+    "thaumicrekindled:sensus": 16,
+    "thaumicrekindled:tutamen": 16,
+    "thaumicrekindled:vacuos": 16
+  },
+  "instability": 6,
+  "research": "thaumicrekindled:armor_void_fortress",
+  "result": {
+    "count": 1,
+    "id": "thaumicrekindled:void_robe_helm"
+  },
+  "ring": [
+    {
+      "item": "thaumicrekindled:goggles_of_revealing"
+    },
+    {
+      "item": "thaumicrekindled:enchanted_fabric"
+    },
+    {
+      "item": "thaumicrekindled:enchanted_fabric"
+    },
+    {
+      "item": "thaumicrekindled:salis_mundus"
+    },
+    {
+      "item": "thaumicrekindled:enchanted_fabric"
+    },
+    {
+      "item": "thaumicrekindled:enchanted_fabric"
+    }
+  ]
+}

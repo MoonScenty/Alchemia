@@ -1,0 +1,46 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "thaumicrekindled:config",
+      "option": "allow_warded_stone"
+    }
+  ],
+  "category": "thaumicrekindled:thaumaturgy",
+  "column": -2,
+  "complexity": 3,
+  "concealed": true,
+  "icon": "thaumicrekindled:focus_warding",
+  "pages": [
+    {
+      "type": "text",
+      "key": "research.thaumicrekindled.focus_warding.page"
+    },
+    {
+      "type": "recipe",
+      "recipe": "thaumicrekindled:focus_warding"
+    }
+  ],
+  "parents": [
+    "thaumicrekindled:focus_excavation",
+    "thaumicrekindled:infusion"
+  ],
+  "requirements": [
+    {
+      "amount": 6,
+      "aspect": "thaumicrekindled:terra"
+    },
+    {
+      "amount": 3,
+      "aspect": "thaumicrekindled:tutamen"
+    },
+    {
+      "amount": 3,
+      "aspect": "thaumicrekindled:ordo"
+    },
+    {
+      "amount": 3,
+      "aspect": "thaumicrekindled:cognitio"
+    }
+  ],
+  "row": -4
+}

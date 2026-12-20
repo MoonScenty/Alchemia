@@ -1,0 +1,7 @@
+{
+  "parent": "thaumicrekindled:block/tc4/cube_all",
+  "render_type": "minecraft:translucent",
+  "textures": {
+    "all": "thaumicrekindled:block/amber_bricks"
+  }
+}

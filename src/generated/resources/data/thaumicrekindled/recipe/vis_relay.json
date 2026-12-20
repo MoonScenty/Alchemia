@@ -1,0 +1,25 @@
+{
+  "type": "thaumicrekindled:arcane_shaped",
+  "key": {
+    "I": {
+      "item": "minecraft:iron_ingot"
+    },
+    "S": {
+      "item": "thaumicrekindled:balanced_shard"
+    }
+  },
+  "pattern": [
+    " I ",
+    "ISI",
+    " I "
+  ],
+  "research": "thaumicrekindled:vis_power",
+  "result": {
+    "count": 2,
+    "id": "thaumicrekindled:vis_relay"
+  },
+  "vis": {
+    "thaumicrekindled:ignis": 8,
+    "thaumicrekindled:ordo": 8
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "auto_unlock": true,
+  "category": "thaumicrekindled:artifice",
+  "column": 0,
+  "complexity": 0,
+  "icon": "thaumicrekindled:wooden_table",
+  "pages": [
+    {
+      "type": "text",
+      "key": "research.thaumicrekindled.table.page"
+    },
+    {
+      "type": "recipe",
+      "recipe": "thaumicrekindled:wooden_table"
+    }
+  ],
+  "round": true,
+  "row": -1
+}

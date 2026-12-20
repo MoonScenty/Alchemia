@@ -1,0 +1,36 @@
+{
+  "category": "thaumicrekindled:alchemy",
+  "column": -4,
+  "complexity": 2,
+  "hidden": true,
+  "icon": "thaumicrekindled:bath_salts",
+  "pages": [
+    {
+      "type": "text",
+      "key": "research.thaumicrekindled.bath_salts.page"
+    },
+    {
+      "type": "recipe",
+      "recipe": "thaumicrekindled:bath_salts"
+    }
+  ],
+  "requirements": [
+    {
+      "amount": 3,
+      "aspect": "thaumicrekindled:cognitio"
+    },
+    {
+      "amount": 3,
+      "aspect": "thaumicrekindled:auram"
+    },
+    {
+      "amount": 3,
+      "aspect": "thaumicrekindled:ordo"
+    },
+    {
+      "amount": 3,
+      "aspect": "thaumicrekindled:sano"
+    }
+  ],
+  "row": -4
+}

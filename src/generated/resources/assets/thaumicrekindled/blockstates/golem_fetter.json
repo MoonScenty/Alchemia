@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "powered=false": {
+      "model": "thaumicrekindled:block/golem_fetter"
+    },
+    "powered=true": {
+      "model": "thaumicrekindled:block/golem_fetter_active"
+    }
+  }
+}

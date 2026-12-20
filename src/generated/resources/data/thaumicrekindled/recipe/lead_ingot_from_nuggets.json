@@ -1,0 +1,23 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:not",
+      "value": {
+        "type": "neoforge:tag_empty",
+        "tag": "c:ingots/lead"
+      }
+    }
+  ],
+  "type": "thaumicrekindled:foreign_ingot",
+  "key": {
+    "#": {
+      "item": "thaumicrekindled:lead_nugget"
+    }
+  },
+  "metal": "lead",
+  "pattern": [
+    "###",
+    "###",
+    "###"
+  ]
+}

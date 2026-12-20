@@ -1,0 +1,25 @@
+{
+  "type": "thaumicrekindled:infusion",
+  "central": {
+    "tag": "minecraft:enchantable/armor"
+  },
+  "enchants": "minecraft:projectile_protection",
+  "essentia": {
+    "thaumicrekindled:praecantatio": 4,
+    "thaumicrekindled:tutamen": 4,
+    "thaumicrekindled:volatus": 4
+  },
+  "instability": 1,
+  "research": "thaumicrekindled:infusion_enchantment",
+  "ring": [
+    {
+      "item": "minecraft:iron_ingot"
+    },
+    {
+      "item": "minecraft:arrow"
+    },
+    {
+      "item": "thaumicrekindled:salis_mundus"
+    }
+  ]
+}

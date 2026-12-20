@@ -1,0 +1,44 @@
+{
+  "category": "thaumicrekindled:golemancy",
+  "column": 4,
+  "complexity": 2,
+  "concealed": true,
+  "icon": "thaumicrekindled:flesh_golem",
+  "pages": [
+    {
+      "type": "text",
+      "key": "research.thaumicrekindled.golem_flesh.page"
+    },
+    {
+      "type": "recipe",
+      "recipe": "thaumicrekindled:flesh_block"
+    },
+    {
+      "type": "recipe",
+      "recipe": "thaumicrekindled:flesh_golem"
+    }
+  ],
+  "parents": [
+    "thaumicrekindled:golem_wood"
+  ],
+  "requirements": [
+    {
+      "amount": 7,
+      "aspect": "thaumicrekindled:spiritus"
+    },
+    {
+      "amount": 7,
+      "aspect": "thaumicrekindled:motus"
+    },
+    {
+      "amount": 6,
+      "aspect": "thaumicrekindled:corpus"
+    },
+    {
+      "amount": 3,
+      "aspect": "thaumicrekindled:permutatio"
+    }
+  ],
+  "row": 4,
+  "warp": 3
+}

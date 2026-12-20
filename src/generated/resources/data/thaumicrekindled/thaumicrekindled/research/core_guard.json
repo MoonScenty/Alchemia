@@ -1,0 +1,40 @@
+{
+  "category": "thaumicrekindled:golemancy",
+  "column": -4,
+  "complexity": 2,
+  "concealed": true,
+  "icon": "thaumicrekindled:golem_core_guard",
+  "pages": [
+    {
+      "type": "text",
+      "key": "research.thaumicrekindled.core_guard.page"
+    },
+    {
+      "type": "recipe",
+      "recipe": "thaumicrekindled:golem_core_guard"
+    },
+    {
+      "type": "text",
+      "gate": "thaumicrekindled:upgrade_order",
+      "key": "research.thaumicrekindled.core_guard.page.2"
+    }
+  ],
+  "parents": [
+    "thaumicrekindled:core_gather"
+  ],
+  "requirements": [
+    {
+      "amount": 3,
+      "aspect": "thaumicrekindled:telum"
+    },
+    {
+      "amount": 3,
+      "aspect": "thaumicrekindled:vinculum"
+    },
+    {
+      "amount": 3,
+      "aspect": "thaumicrekindled:sensus"
+    }
+  ],
+  "row": 5
+}

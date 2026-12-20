@@ -1,0 +1,55 @@
+{
+  "category": "thaumicrekindled:alchemy",
+  "column": 7,
+  "concealed": true,
+  "icon": "thaumicrekindled:tube",
+  "pages": [
+    {
+      "type": "text",
+      "key": "research.thaumicrekindled.tubes.page"
+    },
+    {
+      "type": "recipe",
+      "recipe": "thaumicrekindled:tube"
+    },
+    {
+      "type": "text",
+      "key": "research.thaumicrekindled.tubes.page.2"
+    },
+    {
+      "type": "recipe",
+      "recipe": "thaumicrekindled:tube_valve"
+    },
+    {
+      "type": "text",
+      "key": "research.thaumicrekindled.tubes.page.3"
+    },
+    {
+      "type": "recipe",
+      "recipe": "thaumicrekindled:essentia_resonator"
+    },
+    {
+      "type": "text",
+      "key": "research.thaumicrekindled.tubes.page.4"
+    }
+  ],
+  "parents": [
+    "thaumicrekindled:distil_essentia"
+  ],
+  "requirements": [
+    {
+      "amount": 3,
+      "aspect": "thaumicrekindled:aqua"
+    },
+    {
+      "amount": 3,
+      "aspect": "thaumicrekindled:praecantatio"
+    },
+    {
+      "amount": 3,
+      "aspect": "thaumicrekindled:permutatio"
+    }
+  ],
+  "row": 0,
+  "secondary": true
+}

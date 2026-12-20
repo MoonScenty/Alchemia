@@ -1,0 +1,19 @@
+{
+  "auto_unlock": true,
+  "category": "thaumicrekindled:artifice",
+  "column": 2,
+  "complexity": 0,
+  "icon": "thaumicrekindled:item_grate",
+  "pages": [
+    {
+      "type": "text",
+      "key": "research.thaumicrekindled.grate.page"
+    },
+    {
+      "type": "recipe",
+      "recipe": "thaumicrekindled:item_grate"
+    }
+  ],
+  "round": true,
+  "row": -1
+}

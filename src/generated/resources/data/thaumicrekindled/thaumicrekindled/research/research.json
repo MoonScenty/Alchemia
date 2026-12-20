@@ -1,0 +1,75 @@
+{
+  "auto_unlock": true,
+  "category": "thaumicrekindled:basics",
+  "column": 2,
+  "complexity": 0,
+  "icon": "thaumicrekindled:scribing_tools",
+  "pages": [
+    {
+      "type": "text",
+      "key": "research.thaumicrekindled.research.page"
+    },
+    {
+      "type": "text",
+      "key": "research.thaumicrekindled.research.page.2"
+    },
+    {
+      "type": "recipe",
+      "recipe": "thaumicrekindled:thaumometer"
+    },
+    {
+      "type": "text",
+      "key": "research.thaumicrekindled.research.page.3"
+    },
+    {
+      "type": "text",
+      "key": "research.thaumicrekindled.research.page.4"
+    },
+    {
+      "type": "recipe",
+      "recipe": "thaumicrekindled:scribing_tools"
+    },
+    {
+      "type": "recipe",
+      "recipe": "thaumicrekindled:scribing_tools_from_bottle"
+    },
+    {
+      "type": "recipe",
+      "recipe": "thaumicrekindled:scribing_tools_refill"
+    },
+    {
+      "type": "text",
+      "key": "research.thaumicrekindled.research.page.5"
+    },
+    {
+      "type": "text",
+      "key": "research.thaumicrekindled.research.page.6"
+    },
+    {
+      "type": "text",
+      "key": "research.thaumicrekindled.research.page.7"
+    },
+    {
+      "type": "text",
+      "key": "research.thaumicrekindled.research.page.8"
+    },
+    {
+      "type": "text",
+      "key": "research.thaumicrekindled.research.page.9"
+    },
+    {
+      "type": "text",
+      "key": "research.thaumicrekindled.research.page.10"
+    },
+    {
+      "type": "text",
+      "key": "research.thaumicrekindled.research.page.11"
+    },
+    {
+      "type": "text",
+      "key": "research.thaumicrekindled.research.page.12"
+    }
+  ],
+  "round": true,
+  "row": 0
+}

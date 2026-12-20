@@ -21,4 +21,4 @@
 - TerraBlender와 Curios가 필요합니다.
 - 포커스 바꾸기 키는 F가 아니라 V입니다. F는 바닐라의 손 바꾸기 키입니다.
 - 주석·은·납에 딸린 연구와 아이템은 다른 모드가 그 금속을 넣었을 때만 나타납니다.
-- 1.0.0 전의 개발판 월드는 호환을 보장하지 않습니다.
+- 처음에는 Alchemia라는 이름이었습니다. 같은 이름과 mod ID(`alchemia`)를 쓰는 다른 모드가 먼저 있어서 Thaumic Rekindled(`thaumicrekindled`)로 바꿨습니다. Alchemia 이름으로 만든 월드와 설정은 이어지지 않습니다.

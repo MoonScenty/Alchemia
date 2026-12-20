@@ -1,0 +1,40 @@
+{
+  "category": "thaumicrekindled:artifice",
+  "column": 4,
+  "complexity": 2,
+  "concealed": true,
+  "icon": "thaumicrekindled:emergency_runic_amulet",
+  "pages": [
+    {
+      "type": "text",
+      "key": "research.thaumicrekindled.runic_emergency.page"
+    },
+    {
+      "type": "recipe",
+      "recipe": "thaumicrekindled:emergency_runic_amulet"
+    }
+  ],
+  "parents": [
+    "thaumicrekindled:runic_armor"
+  ],
+  "requirements": [
+    {
+      "amount": 3,
+      "aspect": "thaumicrekindled:praecantatio"
+    },
+    {
+      "amount": 3,
+      "aspect": "thaumicrekindled:tutamen"
+    },
+    {
+      "amount": 4,
+      "aspect": "thaumicrekindled:terra"
+    },
+    {
+      "amount": 4,
+      "aspect": "thaumicrekindled:vacuos"
+    }
+  ],
+  "row": 5,
+  "secondary": true
+}

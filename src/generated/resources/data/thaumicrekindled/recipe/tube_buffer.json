@@ -1,0 +1,31 @@
+{
+  "type": "thaumicrekindled:arcane_shaped",
+  "key": {
+    "P": {
+      "item": "thaumicrekindled:phial"
+    },
+    "R": {
+      "item": "thaumicrekindled:tube_restrict"
+    },
+    "T": {
+      "item": "thaumicrekindled:tube"
+    },
+    "V": {
+      "item": "thaumicrekindled:tube_valve"
+    }
+  },
+  "pattern": [
+    "PVP",
+    "T T",
+    "PRP"
+  ],
+  "research": "thaumicrekindled:centrifuge",
+  "result": {
+    "count": 1,
+    "id": "thaumicrekindled:tube_buffer"
+  },
+  "vis": {
+    "thaumicrekindled:aqua": 5,
+    "thaumicrekindled:ordo": 5
+  }
+}

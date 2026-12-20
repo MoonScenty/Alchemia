@@ -1,0 +1,30 @@
+{
+  "type": "thaumicrekindled:infusion",
+  "central": {
+    "item": "thaumicrekindled:thaumium_axe"
+  },
+  "essentia": {
+    "thaumicrekindled:aqua": 16,
+    "thaumicrekindled:arbor": 8
+  },
+  "instability": 1,
+  "research": "thaumicrekindled:elemental_axe",
+  "result": {
+    "count": 1,
+    "id": "thaumicrekindled:elemental_axe"
+  },
+  "ring": [
+    {
+      "item": "thaumicrekindled:water_shard"
+    },
+    {
+      "item": "thaumicrekindled:water_shard"
+    },
+    {
+      "item": "minecraft:diamond"
+    },
+    {
+      "item": "thaumicrekindled:greatwood_log"
+    }
+  ]
+}

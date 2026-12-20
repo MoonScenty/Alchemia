@@ -1,0 +1,31 @@
+{
+  "type": "thaumicrekindled:infusion",
+  "central": {
+    "item": "thaumicrekindled:golem_core_harvest"
+  },
+  "essentia": {
+    "thaumicrekindled:arbor": 16,
+    "thaumicrekindled:instrumentum": 16,
+    "thaumicrekindled:meto": 16
+  },
+  "instability": 2,
+  "research": "thaumicrekindled:core_lumber",
+  "result": {
+    "count": 1,
+    "id": "thaumicrekindled:golem_core_lumber"
+  },
+  "ring": [
+    {
+      "item": "thaumicrekindled:elemental_axe"
+    },
+    {
+      "item": "minecraft:iron_axe"
+    },
+    {
+      "item": "minecraft:iron_axe"
+    },
+    {
+      "item": "minecraft:iron_axe"
+    }
+  ]
+}

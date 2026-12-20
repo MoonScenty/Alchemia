@@ -1,0 +1,31 @@
+{
+  "type": "thaumicrekindled:infusion",
+  "central": {
+    "item": "thaumicrekindled:thaumium_hoe"
+  },
+  "essentia": {
+    "thaumicrekindled:herba": 8,
+    "thaumicrekindled:meto": 8,
+    "thaumicrekindled:terra": 8
+  },
+  "instability": 1,
+  "research": "thaumicrekindled:elemental_hoe",
+  "result": {
+    "count": 1,
+    "id": "thaumicrekindled:elemental_hoe"
+  },
+  "ring": [
+    {
+      "item": "thaumicrekindled:order_shard"
+    },
+    {
+      "item": "thaumicrekindled:entropy_shard"
+    },
+    {
+      "item": "minecraft:diamond"
+    },
+    {
+      "item": "thaumicrekindled:greatwood_log"
+    }
+  ]
+}

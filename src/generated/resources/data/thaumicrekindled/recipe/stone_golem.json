@@ -1,0 +1,16 @@
+{
+  "type": "thaumicrekindled:crucible",
+  "aspects": {
+    "thaumicrekindled:humanus": 4,
+    "thaumicrekindled:motus": 4,
+    "thaumicrekindled:spiritus": 4
+  },
+  "catalyst": {
+    "item": "minecraft:stone_bricks"
+  },
+  "research": "thaumicrekindled:golem_stone",
+  "result": {
+    "count": 1,
+    "id": "thaumicrekindled:stone_golem"
+  }
+}

@@ -1,0 +1,36 @@
+{
+  "category": "thaumicrekindled:artifice",
+  "column": -7,
+  "complexity": 2,
+  "concealed": true,
+  "icon": "thaumicrekindled:elemental_sword",
+  "pages": [
+    {
+      "type": "text",
+      "key": "research.thaumicrekindled.elemental_sword.page"
+    },
+    {
+      "type": "recipe",
+      "recipe": "thaumicrekindled:elemental_sword"
+    }
+  ],
+  "parents": [
+    "thaumicrekindled:thaumium",
+    "thaumicrekindled:infusion"
+  ],
+  "requirements": [
+    {
+      "amount": 3,
+      "aspect": "thaumicrekindled:telum"
+    },
+    {
+      "amount": 3,
+      "aspect": "thaumicrekindled:aer"
+    },
+    {
+      "amount": 3,
+      "aspect": "thaumicrekindled:potentia"
+    }
+  ],
+  "row": 5
+}

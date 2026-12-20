@@ -1,0 +1,35 @@
+{
+  "category": "thaumicrekindled:alchemy",
+  "column": -4,
+  "concealed": true,
+  "icon": "thaumicrekindled:gold_cluster",
+  "pages": [
+    {
+      "type": "text",
+      "key": "research.thaumicrekindled.pure_gold.page"
+    },
+    {
+      "type": "recipe",
+      "recipe": "thaumicrekindled:gold_cluster_from_ore"
+    }
+  ],
+  "parents": [
+    "thaumicrekindled:pure_iron"
+  ],
+  "requirements": [
+    {
+      "amount": 3,
+      "aspect": "thaumicrekindled:metallum"
+    },
+    {
+      "amount": 2,
+      "aspect": "thaumicrekindled:ordo"
+    },
+    {
+      "amount": 1,
+      "aspect": "thaumicrekindled:lucrum"
+    }
+  ],
+  "row": 3,
+  "secondary": true
+}

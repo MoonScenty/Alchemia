@@ -74,7 +74,7 @@ TC4(1.7.10-4.2.3.5) 원본 코드와 우리 코드를 일곱 갈래로 나눠 �
 
 ## 1. 월드·장식 블록 (타일 엔티티 장치가 아닌 것) 대조
 
-참고: 경도·저항은 1.21 값으로 환산했다(1.7.10 `setResistance(r)`는 폭발 계산에서 0.6r, `setHardness(h)`는 저항을 최소 h로 올림, `getExplosionResistance` 재정의 값은 그대로). TC4 파일은 `tc4/src/thaumcraft/common/blocks/` 기준, 우리 파일은 `src/main/java/me/moonscenty/alchemia/` 기준. 문서 줄 번호는 `docs/PORTING_PLAN.md`.
+참고: 경도·저항은 1.21 값으로 환산했다(1.7.10 `setResistance(r)`는 폭발 계산에서 0.6r, `setHardness(h)`는 저항을 최소 h로 올림, `getExplosionResistance` 재정의 값은 그대로). TC4 파일은 `tc4/src/thaumcraft/common/blocks/` 기준, 우리 파일은 `src/main/java/me/moonscenty/thaumicrekindled/` 기준. 문서 줄 번호는 `docs/PORTING_PLAN.md`.
 
 ### 1. 한 줄 요약
 
@@ -121,8 +121,8 @@ Air/Fire/Water/Earth/Order/Entropy Infused Stone, Crystal Cluster(6색), Mixed C
 - ~~**Greatwood Leaves**(blockMagicalLeaves 0)~~ — 고침(2026-12-14): 손으로 부수면 아무것도 없고, 가위는 잎을 준다. 썩어 사라질 때(거리 7, 손으로 놓지 않은 잎)만 1/200로 묘목. 옛 설명: 동작 다름 — TC4는 썩는 표시가 있을 때만 1/200로 묘목, 손으로 부수면 아무것도 없다(`BlockMagicalLeaves.java:225-249`). 우리는 부술 때마다 1/44(행운 1/28)(`datagen/ModBlockLootProvider.java:73-74,237-241`) — 크기 작음 — 문서 기록 있음(77, TC5 값으로).
 - ~~**Silverwood Leaves**(blockMagicalLeaves 1)~~ — 고침(2026-12-14): 빛 7, 1/500 반짝이(`block/MagicalLeavesBlock.java`), 썩어 사라질 때만 1/250 묘목, Quicksilver 드롭을 걷어냈다. 옛 설명: 동작 다름 — TC4 빛 7(`:100-101`), 1/500 반짝이(`:207-218`), 썩을 때만 1/250 묘목. 우리는 빛 0(`ModBlocks.java:701` 어두운 참나무 잎 복사), 반짝이 없음, 1/200 묘목 + Quicksilver 1/300(TC5)(`ModBlockLootProvider.java:227-234`) — 크기 중간 — 문서 기록 있음(77, TC5 값으로).
 - ~~**Greatwood Planks / Silverwood Planks**(blockWoodenDevice 6·7)~~ — 고침(2026-12-14): 판자 경도 2.5·저항 6, 계단은 판자를 따르고 반 블록은 2/3. 계단·반 블록은 불에 타지 않는다. 옛 설명: 동작 다름 — TC4 경도 2.5·저항 6(`BlockWoodenDevice.java:53-54`). 우리 `ModBlocks.java:696`은 참나무 판자 복사 2/3. 불 5/20은 같다 — 크기 작음 — 문서 기록 없음.
-- ~~**Greatwood Stairs / Silverwood Stairs**~~ — 고침(2026-12-14): 계단은 판자 값 2.5/6을 받고 불에 타지 않는다. 옛 설명: 동작 다름 — TC4 계단은 원 블록 값을 받아 2.5/6이고 불에 타지 않는다(TC4에 `setFireInfo` 없음). 우리는 2/3, 불 5/20(`Alchemia.java:86`) — 크기 작음 — 문서 기록 없음.
-- ~~**Greatwood Slab / Silverwood Slab**~~ — 고침(2026-12-14): 불에 타지 않는다. 옛 설명: 동작 다름 — 수치(2/3)·그림은 같고, 우리만 불에 탄다(`Alchemia.java:87`) — 크기 작음 — 문서 기록 없음.
+- ~~**Greatwood Stairs / Silverwood Stairs**~~ — 고침(2026-12-14): 계단은 판자 값 2.5/6을 받고 불에 타지 않는다. 옛 설명: 동작 다름 — TC4 계단은 원 블록 값을 받아 2.5/6이고 불에 타지 않는다(TC4에 `setFireInfo` 없음). 우리는 2/3, 불 5/20(`ThaumicRekindled.java:86`) — 크기 작음 — 문서 기록 없음.
+- ~~**Greatwood Slab / Silverwood Slab**~~ — 고침(2026-12-14): 불에 타지 않는다. 옛 설명: 동작 다름 — 수치(2/3)·그림은 같고, 우리만 불에 탄다(`ThaumicRekindled.java:87`) — 크기 작음 — 문서 기록 없음.
 - ~~**Arcane Stone Stairs / Arcane Stone Slab**~~ — 고침(2026-12-14): 이름 Arcane Stone Stairs/Slab, 아무 곡괭이. 옛 설명: 동작 다름 — TC4 이름 "Arcane Stone Stairs/Slab"(lang 295,301), 우리 "Arcane Stone Bricks Stairs/Slab". 수치·그림은 같다. 돌 곡괭이 이상 필요(TC4는 아무 곡괭이) — 크기 작음 — 문서 기록 없음.
 
 #### blockCustomPlant
@@ -162,7 +162,7 @@ Air/Fire/Water/Earth/Order/Entropy Infused Stone, Crystal Cluster(6색), Mixed C
 
 #### blockCandle
 
-- ~~**Tallow Candle**(blockCandle 0~15)~~ — 고침(2026-12-14): 몸통·심지와 위치 난수 촛농 1~5개를 그리고, 색은 불꽃놀이 색, 놓기는 윗면이 단단할 때. 옛 설명: 그림 다름 — TC4 렌더러는 몸통 6~10×0.5 + 심지 `candlestub` + 위치 난수로 1~5개 촛농을 그린다(`client/renderers/block/BlockCandleRenderer.java`). 우리 모델 `block/candle`은 `withoutFour`(`LegacyAssets.java:790`)라 빠진 모델로 보인다. 색도 TC4 `Utils.colors`(=바닐라 불꽃놀이 색)가 아니라 `DyeColor.getMapColor()`(`client/AlchemiaClientSetup.java:162-163,229-230`)라 블록·아이템 색이 다르다. 놓기 조건은 TC4 "윗면이 단단함", 우리 `canSupportCenter` — 크기 중간 — 문서 기록 있음(1561, 모양만; 색은 없음).
+- ~~**Tallow Candle**(blockCandle 0~15)~~ — 고침(2026-12-14): 몸통·심지와 위치 난수 촛농 1~5개를 그리고, 색은 불꽃놀이 색, 놓기는 윗면이 단단할 때. 옛 설명: 그림 다름 — TC4 렌더러는 몸통 6~10×0.5 + 심지 `candlestub` + 위치 난수로 1~5개 촛농을 그린다(`client/renderers/block/BlockCandleRenderer.java`). 우리 모델 `block/candle`은 `withoutFour`(`LegacyAssets.java:790`)라 빠진 모델로 보인다. 색도 TC4 `Utils.colors`(=바닐라 불꽃놀이 색)가 아니라 `DyeColor.getMapColor()`(`client/ThaumicRekindledClientSetup.java:162-163,229-230`)라 블록·아이템 색이 다르다. 놓기 조건은 TC4 "윗면이 단단함", 우리 `canSupportCenter` — 크기 중간 — 문서 기록 있음(1561, 모양만; 색은 없음).
 
 #### blockEldritch (타일 아닌 것)
 
@@ -326,7 +326,7 @@ Advanced Alchemical Furnace(+nozzle), Alchemical Centrifuge, Essentia Reservoir,
 - 크기 작음 — 문서 기록 있음.
 
 ~~**Focal Manipulator**(TileFocalManipulator, blockStoneDevice 13)~~ — 고침(2026-12-15): 작업 중이면 클라이언트가 매 틱 +1.25 높이에 112번 칸 9프레임 입자를 낸다(`client/DeviceEffects.java`). 옛 설명: 그림 다름(일부 고침)
-- 고침(2026-12-14): `ModelArcaneWorkbench`에 `wandtable.png`를 입혀 그리고, 위에서 포커스가 돈다. ~~남은 것: 작업 중 입자.~~ 고침(2026-12-15): 위 줄의 `client/DeviceEffects`가 낸다. 옛 설명: 블록 엔티티 렌더러가 없고(AlchemiaClientSetup에 등록 없음), `block/focal_manipulator`는 `withoutFour`에 있다. TC4는 `ModelArcaneWorkbench`에 `wandtable.png`(매핑 없음)를 입혀 그리고, 위에서 포커스가 돈다(TileFocalManipulatorRenderer:26-44). 작업 중 +1.25 높이의 입자도 우리에게 없다.
+- 고침(2026-12-14): `ModelArcaneWorkbench`에 `wandtable.png`를 입혀 그리고, 위에서 포커스가 돈다. ~~남은 것: 작업 중 입자.~~ 고침(2026-12-15): 위 줄의 `client/DeviceEffects`가 낸다. 옛 설명: 블록 엔티티 렌더러가 없고(ThaumicRekindledClientSetup에 등록 없음), `block/focal_manipulator`는 `withoutFour`에 있다. TC4는 `ModelArcaneWorkbench`에 `wandtable.png`(매핑 없음)를 입혀 그리고, 위에서 포커스가 돈다(TileFocalManipulatorRenderer:26-44). 작업 중 +1.25 높이의 입자도 우리에게 없다.
 - 화면(192×233, 칸 88,60)과 동작(5틱마다 최대 100, 레벨 = 단계×8)은 같다.
 - 크기 중간 — 문서 기록 일부(모양만 있음).
 
@@ -423,7 +423,7 @@ Advanced Alchemical Furnace(+nozzle), Alchemical Centrifuge, Essentia Reservoir,
 - 크기 작음 — 문서 기록 없음.
 
 ~~**Ancient Locking Mechanism**(TileEldritchLock, blockEldritch 8)~~ — 고침(2026-12-15): 문을 지울 때 `PacketFXBlockSparkle`(0x400040)을 보낸다. 옛 설명: 동작 다름
-- ~~보스 알림 문구가 나오지 않는다.~~ 고침(2026-12-14): 네 키와, 같이 빠져 있던 `entity.alchemia.boss.enraged`에 우리 문구를 넣었다. 옛 설명: 우리는 `boss.alchemia.golem/warden/crimson/taint` 키를 보낸다(BossRooms.java:80). 이 키는 lang(`en_us.json`)에 없어 키 문자열이 그대로 뜬다. TC4는 `tc.boss.*` 문구를 300 거리² 안의 플레이어에게 보낸다(TileEldritchLock.java:218-222).
+- ~~보스 알림 문구가 나오지 않는다.~~ 고침(2026-12-14): 네 키와, 같이 빠져 있던 `entity.thaumicrekindled.boss.enraged`에 우리 문구를 넣었다. 옛 설명: 우리는 `boss.thaumicrekindled.golem/warden/crimson/taint` 키를 보낸다(BossRooms.java:80). 이 키는 lang(`en_us.json`)에 없어 키 문자열이 그대로 뜬다. TC4는 `tc.boss.*` 문구를 300 거리² 안의 플레이어에게 보낸다(TileEldritchLock.java:218-222).
 - 문을 지울 때 TC4는 `PacketFXBlockSparkle`(0x400040)이다(:110-124). 우리는 바닐라 보라 Dust다(BossRooms.java:83-89). 서판 끼우기·5틱 pump·100틱 뒤 ice와 보스 고르기는 같다.
 - 크기 작음 — 문서 기록 없음.
 
@@ -439,7 +439,7 @@ Advanced Alchemical Furnace(+nozzle), Alchemical Centrifuge, Essentia Reservoir,
 
 ## 3. 아이템 대조 (TC4 `ConfigItems` 전 아이템·메타)
 
-경로 줄임: TC4 = `C:\Users\im\Desktop\thaumref\tc4\src\thaumcraft\`, 우리 = `src/main/java/me/moonscenty/alchemia/`.
+경로 줄임: TC4 = `C:\Users\im\Desktop\thaumref\tc4\src\thaumcraft\`, 우리 = `src/main/java/me/moonscenty/thaumicrekindled/`.
 같은 메타 묶음(예: 파편 여섯, 고기 너깃 넷, 갑옷 한 벌)은 한 항목으로 셌다.
 
 ### 1. 한 줄 요약
@@ -505,7 +505,7 @@ Alumentum, Thaumium Ingot, Quicksilver, Magic Tallow, Amber, Enchanted Fabric, V
 
 ~~**Knowledge Fragment** (`ItemResource` 메타 9)~~ — 고침(2026-12-14): 도움말 줄을 걷어냈다. 옛 설명: 동작 다름 — TC4는 툴팁이 없다. 우리는 금색 도움말 줄을 붙인다(`item/KnowledgeFragmentItem.java` `appendHoverText`). 원시마다 1~2점을 주는 것은 같다. — 크기 작음 — 문서 기록 없음.
 
-~~**Common/Uncommon/Rare Treasure** (`ItemLootBag`)~~ — 고침(2026-12-14): 우리 말로 쓴 툴팁 줄은 전부터 있었다(`item.alchemia.loot_bag.use`). 옛 설명: 동작 다름 — TC4 툴팁 `tc.lootbag`이 우리에게 없다. 내용 표, 8~12개, 2.5%×희귀도 장비, 소리는 같다(`common/config/Config.java:526-581` 대 `item/LootBagItem.java`). — 크기 작음 — 문서 기록 없음.
+~~**Common/Uncommon/Rare Treasure** (`ItemLootBag`)~~ — 고침(2026-12-14): 우리 말로 쓴 툴팁 줄은 전부터 있었다(`item.thaumicrekindled.loot_bag.use`). 옛 설명: 동작 다름 — TC4 툴팁 `tc.lootbag`이 우리에게 없다. 내용 표, 8~12개, 2.5%×희귀도 장비, 소리는 같다(`common/config/Config.java:526-581` 대 `item/LootBagItem.java`). — 크기 작음 — 문서 기록 없음.
 
 ~~**Bucket of Liquid Death / Bucket of Purifying Fluid**~~ — 고침(2026-12-14): 둘 다 일반. 옛 설명: 동작 다름 — TC4 희귀도는 일반이다. 우리는 둘 다 RARE이다(`registry/ModItems.java:229,322`). — 크기 작음 — 문서 기록 없음.
 
@@ -543,7 +543,7 @@ Alumentum, Thaumium Ingot, Quicksilver, Magic Tallow, Amber, Enchanted Fabric, V
 
 ~~**Runic Shielding(룬 보호막 전체)** (`EventHandlerRunic`)~~ — 고침(2026-12-15): 흡수 체력 대신 제 충전값을 두고 `network/RunicCharge`로 보낸다. 핫바 위 HUD 막대(`client/RunicShieldBar.java`, particles.png 칸 그대로). 익사·시듦·공허·굶주림은 막지 않고, 0이 되면 Kinetic·Healing·Emergency가 터지며 깨진 뒤 80틱 기다린다. 몹(Warded 챔피언·엘드리치)은 그대로 흡수 체력이다. 옛 설명: 동작 다름 — TC4는 제 충전 수치(`runicCharge`)를 따로 두고 HUD 막대로 보인다(`PacketRunicCharge`, `EventHandlerRunic.java:208-266`). 우리는 바닐라 흡수 체력(노란 하트)으로 구현했다(`item/bauble/RunicShield.java:99`). 값, 쿨다운 400/400/1200틱, 공기·흙 각 0.5는 같다. — 크기 중간 — 문서 기록 있음(987·995줄).
 
-~~**Boots of the Traveller** (`ItemBootsTraveller`)~~ — 고침(2026-12-15): 앞으로 걷고 웅크리지 않을 때만 일시 STEP_HEIGHT +0.4(`alchemia:traveller_stride`), 웅크리거나 벗으면 뺀다. 공중 조작은 하네스로 떠 있으면 0.03, 아니면 0.05. 옛 설명: 동작 다름 — TC4는 앞으로 걷고 웅크리지 않을 때만 발걸음을 1.0으로 올린다. 공중 조작은 하네스로 떠 있으면 0.03, 아니면 0.05이다(`ItemBootsTraveller.java:50-71`). 우리는 신고 있으면 늘 +0.4(곧 1.0)이고 공중은 늘 0.05이다(`item/TravellerBootsItem.java:16`, `item/TravellerBootsEvents.java`). — 크기 작음 — 문서 기록 없음.
+~~**Boots of the Traveller** (`ItemBootsTraveller`)~~ — 고침(2026-12-15): 앞으로 걷고 웅크리지 않을 때만 일시 STEP_HEIGHT +0.4(`thaumicrekindled:traveller_stride`), 웅크리거나 벗으면 뺀다. 공중 조작은 하네스로 떠 있으면 0.03, 아니면 0.05. 옛 설명: 동작 다름 — TC4는 앞으로 걷고 웅크리지 않을 때만 발걸음을 1.0으로 올린다. 공중 조작은 하네스로 떠 있으면 0.03, 아니면 0.05이다(`ItemBootsTraveller.java:50-71`). 우리는 신고 있으면 늘 +0.4(곧 1.0)이고 공중은 늘 0.05이다(`item/TravellerBootsItem.java:16`, `item/TravellerBootsEvents.java`). — 크기 작음 — 문서 기록 없음.
 
 #### 없는 체계
 
@@ -570,7 +570,7 @@ Alumentum, Thaumium Ingot, Quicksilver, Magic Tallow, Amber, Enchanted Fabric, V
   - Excavation: 빨리 파이는 재질은 TC4의 rock·grass·ground·sand다. 진흙과 눈은 빼야 해서 뺐다.
   - 그대로 둔 것: 악마 박쥐 체력 15(아래 "버그가 아닌 것"). Excavation의 섬세한 손길과 Dowsing 값을 TC4가 한 static 칸에 함께 담아 먼저 계산된 쪽 값을 둘이 같이 쓰는 버그는 옮기지 않았다. Fire·Shock 구슬을 쳐서 되돌리는 TC4 코드는 구슬이 `canBeCollidedWith`를 열지 않아 거의 닿지 않으므로 넣지 않았다.
 
-## 4. 엔티티 대조 (TC4 1.7.10-4.2.3.5 ↔ Alchemia)
+## 4. 엔티티 대조 (TC4 1.7.10-4.2.3.5 ↔ Thaumic Rekindled)
 
 **한 줄 요약**: 70가지를 대조했다. 같은 것은 13가지, 차이가 있는 것은 57가지다. 상태별로는 동작 다름 31, 그림 다름 10, 없음 5, TC5 대체물 5, TC4에 없음(우리만 있음) 2, 1.21 적응 4이다. Golemancy는 한 항목으로 묶었다.
 
@@ -685,7 +685,7 @@ Alumentum, Thaumium Ingot, Quicksilver, Magic Tallow, Amber, Enchanted Fabric, V
 
 #### D. 발사체·특수 아이템 엔티티
 
-참고(전체 공통): **그림은 고침(2026-12-14)** — `client/FocusBoltRenderers.java`가 TC4 렌더러 다섯을 따른다(Ember 수명과 Frost Shard 피해는 클라이언트로 보낸다). 아래 각 항목의 "그림" 외 차이는 남았다. 옛 설명: 우리 포커스 발사체(Ember·Explosive Fireball·Frost Shard·Shocking Orb·Orb of Primal Energy)는 모두 `NoopRenderer`로 그림이 없고(AlchemiaClientSetup.java:409-413) 바닐라 파티클 자취만 남긴다. TC4는 각자 렌더러가 있다(ClientProxy.java:419-431). 문서 541줄에 "넷 다 그릴 것이 없다"로 적혀 있으나 TC5 대조 때의 기록이다. 또 우리 `Bolt`는 던진 이를 끝까지 맞히지 않는데(Bolt.java:65), TC4 `EntityThrowable`은 처음 5틱만 던진 이를 비켜 간다.
+참고(전체 공통): **그림은 고침(2026-12-14)** — `client/FocusBoltRenderers.java`가 TC4 렌더러 다섯을 따른다(Ember 수명과 Frost Shard 피해는 클라이언트로 보낸다). 아래 각 항목의 "그림" 외 차이는 남았다. 옛 설명: 우리 포커스 발사체(Ember·Explosive Fireball·Frost Shard·Shocking Orb·Orb of Primal Energy)는 모두 `NoopRenderer`로 그림이 없고(ThaumicRekindledClientSetup.java:409-413) 바닐라 파티클 자취만 남긴다. TC4는 각자 렌더러가 있다(ClientProxy.java:419-431). 문서 541줄에 "넷 다 그릴 것이 없다"로 적혀 있으나 TC5 대조 때의 기록이다. 또 우리 `Bolt`는 던진 이를 끝까지 맞히지 않는데(Bolt.java:65), TC4 `EntityThrowable`은 처음 5틱만 던진 이를 비켜 간다.
 
 ~~**Alumentum**(EntityAlumentum)~~ — 고침(2026-12-15): 자취를 `wispFX2` 두 줄과 sparkle로 바꿨다(`client/ProjectileEffects.java`). 옛 설명: 상태 [그림 다름] — 속도 0.75, 폭발 1.66, mobGriefing에 따른 블록 파괴, 디스펜서 모두 같다. TC4는 `wispFX2` 두 줄과 `sparkle`을 자취로 남기는데(EntityAlumentum.java:31-55), 우리는 바닐라 SMOKE·END_ROD를 쓴다(ThrownAlumentum.java:40-48). 렌더러는 양쪽 다 그리지 않는다. — 크기 [작음] — 문서 기록 [없음]
 
@@ -730,9 +730,9 @@ Alumentum, Thaumium Ingot, Quicksilver, Magic Tallow, Amber, Enchanted Fabric, V
 
 우리 `wand/spell/*`(Bolt·Excavation·Hellbat·Hole·Shock·Swapping·Thrown·Wards)는 모두 TC4 포커스(Excavation·Hellbat·PortableHole·Shock·Trade·Warding…)에 대응한다. 엔티티로 TC4에 없는 것은 없다. TC5 Vis Shard·Grapple 발사체는 이미 지웠다.
 
-## 5. 월드 생성·차원 대조 (TC4 1.7.10-4.2.3.5 ↔ Alchemia)
+## 5. 월드 생성·차원 대조 (TC4 1.7.10-4.2.3.5 ↔ Thaumic Rekindled)
 
-약어: TC4 = `C:\Users\im\Desktop\thaumref\tc4\src\thaumcraft\common\lib\world\...`(따로 적지 않으면 `world/` 아래), 우리 = `src/main/java/me/moonscenty/alchemia/...`. TWG = `ThaumcraftWorldGenerator.java`, MW = `worldgen/ModWorldgen.java`, BTP = `datagen/ModBiomeTagsProvider.java`.
+약어: TC4 = `C:\Users\im\Desktop\thaumref\tc4\src\thaumcraft\common\lib\world\...`(따로 적지 않으면 `world/` 아래), 우리 = `src/main/java/me/moonscenty/thaumicrekindled/...`. TWG = `ThaumcraftWorldGenerator.java`, MW = `worldgen/ModWorldgen.java`, BTP = `datagen/ModBiomeTagsProvider.java`.
 
 ### 1. 한 줄 요약
 
@@ -750,7 +750,7 @@ Cinnabar ore(청크당 18, Y 0~50, 한 블록씩, 맨 돌), Amber ore(청크당 
 
 ~~**Obsidian Totem 생성**(`TWG.generateTotem`)~~ — 고침(2026-12-14): `worldgen/ObsidianTotemFeature`. 오버월드 1/360, 잎을 지나 풀까지 내려가고 눈·풀 한 칸 무시, 풀·모래·흙·돌·네더랙 위 두 칸이 비어야 함, 타일 받침 위 토템 최대 4칸, 2칸부터 1/4로 Charged와 Dark 노드, 없으면 +5칸이 Charged. 고침(2026-12-15): 위 한 줄 고르기에서 노드·구조물이 난 청크는 뺀다. 옛 설명: 없음 — TC4는 앞의 구조물과 노드가 하나도 나지 않은 오버월드 청크에서 1/(nodeRarity×10)=1/360로 놓는다. Obsidian Tile 받침 위에 Obsidian Totem을 최대 4칸 세우고, 높이 2부터는 1/4로 Charged Obsidian Totem을 넣는다. 그 안에 Dark 노드가 있다(`ThaumcraftWorldGenerator.java:111-170`, `:487`). 우리에게는 없다. — 크기 작음 — 문서 기록 없음.
 
-~~**Wizard Tower**(`ComponentWizardTower`, `VillageWizardManager`)~~ — 고침(2026-12-14): TC4 조각을 그대로 옮긴 구조물 틀(`data/alchemia/structure/village/<마을>/wizard_tower.nbt`, datagen `ModVillageHouseProvider`)을 다섯 마을 집 풀에 무게 3으로 넣는다(`village/VillageHouses`). 사막은 TC4처럼 조약돌·원목 → 사암, 판자 → 깎은 사암, 돌 계단 → 사암 계단. 상자는 `towerChestContents`(4~9번 뽑기), Wizard 직업(일터 없음)과 15가지 거래, `wizard.png` 겉모습. ~~남은 것: TC4 주민은 탑 밖 (7,1,1)에 나오지만 우리는 1층 안에 둔다(조각 경계 밖 엔티티는 놓이지 않음).~~ 고침(2026-12-16): 틀을 동쪽으로 빈 두 칸 넓혀(8×12×6) TC4처럼 (7,1,1), 탑 밖에 둔다. 빈 칸은 블록을 놓지 않으므로 땅을 바꾸지 않고, 다른 집과 겹치지 않게만 막는다. 1.21 적응(2026-12-15 확인): 마을마다 0~1개 제한은 jigsaw 풀에 개수 제한이 없어 무게로만 맞추고, 밑기둥 채우기(`fillColumnDown`)는 마을의 `beard_thin` 지형 받침이 대신한다. 옛 설명: 없음 — TC4는 마을 조각으로 무게 15, 마을마다 0~1개를 짓고 Wizard 주민과 그 거래를 둔다(`VillageWizardManager.java:47`, `Thaumcraft.java:138,160`). 우리에게는 마을 구조물(jigsaw·template pool)도 직업도 없다. — 크기 중간 — 문서 기록 없음.
+~~**Wizard Tower**(`ComponentWizardTower`, `VillageWizardManager`)~~ — 고침(2026-12-14): TC4 조각을 그대로 옮긴 구조물 틀(`data/thaumicrekindled/structure/village/<마을>/wizard_tower.nbt`, datagen `ModVillageHouseProvider`)을 다섯 마을 집 풀에 무게 3으로 넣는다(`village/VillageHouses`). 사막은 TC4처럼 조약돌·원목 → 사암, 판자 → 깎은 사암, 돌 계단 → 사암 계단. 상자는 `towerChestContents`(4~9번 뽑기), Wizard 직업(일터 없음)과 15가지 거래, `wizard.png` 겉모습. ~~남은 것: TC4 주민은 탑 밖 (7,1,1)에 나오지만 우리는 1층 안에 둔다(조각 경계 밖 엔티티는 놓이지 않음).~~ 고침(2026-12-16): 틀을 동쪽으로 빈 두 칸 넓혀(8×12×6) TC4처럼 (7,1,1), 탑 밖에 둔다. 빈 칸은 블록을 놓지 않으므로 땅을 바꾸지 않고, 다른 집과 겹치지 않게만 막는다. 1.21 적응(2026-12-15 확인): 마을마다 0~1개 제한은 jigsaw 풀에 개수 제한이 없어 무게로만 맞추고, 밑기둥 채우기(`fillColumnDown`)는 마을의 `beard_thin` 지형 받침이 대신한다. 옛 설명: 없음 — TC4는 마을 조각으로 무게 15, 마을마다 0~1개를 짓고 Wizard 주민과 그 거래를 둔다(`VillageWizardManager.java:47`, `Thaumcraft.java:138,160`). 우리에게는 마을 구조물(jigsaw·template pool)도 직업도 없다. — 크기 중간 — 문서 기록 없음.
 
 ~~**Banker Home**(`ComponentBankerHome`, `VillageBankerManager`)~~ — 고침(2026-12-14): TC4 조각(높은·낮은 지붕 × 탁자 없음·1·2 여섯 가지)을 각 무게 1로 다섯 마을에 넣는다. Banker 직업과 동전 12가지 거래, `moneychanger.png` 겉모습. ~~남은 것: Wizard Tower와 같다.~~ 확인(2026-12-16): TC4 `spawnVillagers(1, 1, 2)`는 집 안이고, 우리도 같은 칸이라 다르지 않다. 옛 설명: 없음 — TC4는 마을에 Banker 집과 동전 거래 주민을 둔다(`Thaumcraft.java:139,161`). 우리에게는 없다. 주민이 죽을 때 동전을 떨구는 것만 있다(`entity/VillagerCoins.java`). — 크기 중간 — 문서 기록 없음.
 
@@ -799,9 +799,9 @@ Cinnabar ore(청크당 18, Y 0~50, 한 블록씩, 맨 돌), Amber ore(청크당 
 
 ~~**Eldritch 바이옴 사전 갈래**~~ — 고침(2026-12-15): `eldritch`를 `c:is_magical`·`c:is_spooky`·`minecraft:is_end`에 넣어 오라 86, 상 SOUL·VOID. Silverwood 태그에서는 뺐다. 옛 설명: 동작 다름 — TC4는 Eldritch Lands에 MAGICAL·SPOOKY·END를 붙인다. 그래서 바이옴 오라는 (100+80+80)/3=86이고 상은 SOUL·VOID다(`config/Config.java:835`). 우리 `eldritch`는 어느 태그에도 없어 `BiomeLeanings`가 100과 상 없음을 돌려준다(`datagen/ModBiomeTagsProvider.java:62-67`). — 크기 작음 — 문서 기록 없음.
 
-~~**월드 생성 설정**(`Config` World_Generation·World_Regeneration, `addDimBlacklist`·`addBiomeBlacklist`)~~ — 고침(2026-12-15): 켜기·끄기 여섯(`generateAuraNodes`·`generateStructures`·`generateCinnabarOre`·`generateAmberOre`·`generateInfusedStone`·`generateTrees`, 배치 필터 `worldgen/WorldgenSwitch.java`). 차원·바이옴 블랙리스트는 1.21에서 바이옴 태그(`alchemia:has_nodes`·`has_ores` 등)를 데이터팩으로 바꾸는 것으로 대신한다. ~~남은 것: 이미 만든 청크를 다시 생성하는 regen*·regenKey는 없다.~~ 고침(2026-12-16): `regenKey`와 여섯 가지 `regen*` 설정을 두었다(모두 꺼짐). 청크를 저장할 때 키를 적어 두고, 키 없이 저장된 청크를 불러오면 줄에 넣는다. 그 뒤 차원마다 한 틱에 열 개씩, 켜진 종류만 다시 놓는다(`worldgen/Regeneration`). TC4처럼 토템은 새 땅에만 나온다. 옛 설명: 없음 — TC4에는 genAura·genStructure·genCinnibar·genAmber·genInfusedStone·genTrees 켜기·끄기, regen*·regenKey 재생성, 차원·바이옴 블랙리스트 API가 있다(`config/Config.java:105-119`, `ThaumcraftWorldGenerator.java:72-86`). 우리 설정은 `magicalForestWeight`뿐이다(`AlchemiaConfig.java:20`). — 크기 작음 — 문서 기록 없음.
+~~**월드 생성 설정**(`Config` World_Generation·World_Regeneration, `addDimBlacklist`·`addBiomeBlacklist`)~~ — 고침(2026-12-15): 켜기·끄기 여섯(`generateAuraNodes`·`generateStructures`·`generateCinnabarOre`·`generateAmberOre`·`generateInfusedStone`·`generateTrees`, 배치 필터 `worldgen/WorldgenSwitch.java`). 차원·바이옴 블랙리스트는 1.21에서 바이옴 태그(`thaumicrekindled:has_nodes`·`has_ores` 등)를 데이터팩으로 바꾸는 것으로 대신한다. ~~남은 것: 이미 만든 청크를 다시 생성하는 regen*·regenKey는 없다.~~ 고침(2026-12-16): `regenKey`와 여섯 가지 `regen*` 설정을 두었다(모두 꺼짐). 청크를 저장할 때 키를 적어 두고, 키 없이 저장된 청크를 불러오면 줄에 넣는다. 그 뒤 차원마다 한 틱에 열 개씩, 켜진 종류만 다시 놓는다(`worldgen/Regeneration`). TC4처럼 토템은 새 땅에만 나온다. 옛 설명: 없음 — TC4에는 genAura·genStructure·genCinnibar·genAmber·genInfusedStone·genTrees 켜기·끄기, regen*·regenKey 재생성, 차원·바이옴 블랙리스트 API가 있다(`config/Config.java:105-119`, `ThaumcraftWorldGenerator.java:72-86`). 우리 설정은 `magicalForestWeight`뿐이다(`ThaumicRekindledConfig.java:20`). — 크기 작음 — 문서 기록 없음.
 
-**Magical Forest 배치**(`TWG.initialize`, `BiomeGenMagicalForest.setHeight`) — 1.21 적응 — TC4는 자체 바이옴으로 WARM·COOL에 무게 5씩 넣고, 높이는 0.2/0.2다(`ThaumcraftWorldGenerator.java:66-67`, `config/Config.java:87`). 우리는 TerraBlender 지역에서 바닐라 Forest 자리만 바꾸고 지역 무게 기본값은 2다(`worldgen/MagicalForestRegion.java:25`, `AlchemiaConfig.java:20`). — 크기 중간 — 문서 기록 있음(893행. 다만 "원본 무게 3"은 TC5 값이고 TC4는 5).
+**Magical Forest 배치**(`TWG.initialize`, `BiomeGenMagicalForest.setHeight`) — 1.21 적응 — TC4는 자체 바이옴으로 WARM·COOL에 무게 5씩 넣고, 높이는 0.2/0.2다(`ThaumcraftWorldGenerator.java:66-67`, `config/Config.java:87`). 우리는 TerraBlender 지역에서 바닐라 Forest 자리만 바꾸고 지역 무게 기본값은 2다(`worldgen/MagicalForestRegion.java:25`, `ThaumicRekindledConfig.java:20`). — 크기 중간 — 문서 기록 있음(893행. 다만 "원본 무게 3"은 TC5 값이고 TC4는 5).
 
 **Deepslate Amber·Cinnabar ore** — 1.21 적응 — TC4에 없는 심층암 변형으로 같은 배치를 쓴다(`worldgen/ModWorldgen.java:112-119`). — 크기 작음 — 문서 기록 있음(1432행).
 
@@ -809,11 +809,11 @@ Cinnabar ore(청크당 18, Y 0~50, 한 블록씩, 맨 돌), Amber ore(청크당 
 
 **Eerie 박쥐** — 1.21 적응 — TC4는 creature 목록을 Bat(3, 1)로 바꾼다(`biomes/BiomeGenEerie.java:20-21`). 우리는 Bat이 주변 생물이라 ambient(10, 8)에 둔다(`worldgen/ModBiomes.java:103`). — 크기 작음 — 문서 기록 있음(888행).
 
-## 6. 레시피·연구 대조 (TC4 4.2.3.5 ↔ Alchemia)
+## 6. 레시피·연구 대조 (TC4 4.2.3.5 ↔ Thaumic Rekindled)
 
 기준 파일
 - TC4: `thaumcraft/common/config/ConfigRecipes.java`(이하 CRc), `ConfigResearch.java`(CRs), `Config.java`, `items/wands/WandManager.java`(WM), `lib/crafting/ArcaneWandRecipe.java`·`ArcaneSceptreRecipe.java`
-- 우리: `datagen/ModRecipeProvider.java`(MRP), `datagen/ModResearchProvider.java`(MRsP), 생성물 `src/generated/resources/data/alchemia/recipe/*.json`(315개), `.../alchemia/research/*.json`(154개)
+- 우리: `datagen/ModRecipeProvider.java`(MRP), `datagen/ModResearchProvider.java`(MRsP), 생성물 `src/generated/resources/data/thaumicrekindled/recipe/*.json`(315개), `.../thaumicrekindled/research/*.json`(154개)
 
 ### 1. 한 줄 요약
 
@@ -954,9 +954,9 @@ TC4 연구 글에는 있는데 우리 코드에는 없는 동작이다. 글에�
 - 순서만 다르다고 적은 원초 지팡이와 가면의 주입 고리: 확인함(2026-12-15). 놓는 자리에는 영향이 없지만, TC4는 레시피 순서대로 받침대에서 가져가고 빠진 것의 추가 에센시아 확률이 `1/(1+순서)`라 순서가 결과에 영향을 준다. 우리도 이제 레시피 순서대로 가져가며, 두 고리 순서는 이미 TC4대로 맞춰 두었다.
 - ~~TC4 `fitInfusionAltar`에서 6과 7이 어느 층에 오는지는 이전 대조 결과를 그대로 옮겼다(WM:161–175).~~ 확인(2026-12-16): 아래가 7(Arcane Stone Bricks), 위가 6(Arcane Stone Block)으로 같다. 다른 것이 하나 있었다. TC4는 Runic Matrix 둘레 여덟 칸도 비어 있어야 만든다. 고침(`InfusionMatrixBlockEntity.clear`).
 
-## 7. 상(Aspect)과 게임 체계 감사 — TC4 4.2.3.5 대 Alchemia
+## 7. 상(Aspect)과 게임 체계 감사 — TC4 4.2.3.5 대 Thaumic Rekindled
 
-경로 약칭: TC4 = `thaumref/tc4/src/thaumcraft/`, 우리 = `src/main/java/me/moonscenty/alchemia/`, 계획 = `docs/PORTING_PLAN.md`.
+경로 약칭: TC4 = `thaumref/tc4/src/thaumcraft/`, 우리 = `src/main/java/me/moonscenty/thaumicrekindled/`, 계획 = `docs/PORTING_PLAN.md`.
 
 ### 한 줄 요약
 
@@ -1031,7 +1031,7 @@ TC4 연구 글에는 있는데 우리 코드에는 없는 동작이다. 글에�
 
 ### 차이 목록
 
-1. ~~**ConfigAspects complex tag(CT)의 레시피 유도분** — 값 다름~~ 고침(2026-12-14): 새 데이터 맵 `alchemia:aspect_rules`(`aspect/AspectRule.java`)가 "레시피 유도 + 더할 값"과 "다른 항목 값에서 더하고 빼기"(`new AspectList(new ItemStack(x))`)를 담는다. Redstone Torch와 Stone Pressure Plate는 순서 특이점대로 적은 값 없이 유도값만 쓴다. 아래 표의 유도값은 우리 레시피 유도 규칙을 따른다.
+1. ~~**ConfigAspects complex tag(CT)의 레시피 유도분** — 값 다름~~ 고침(2026-12-14): 새 데이터 맵 `thaumicrekindled:aspect_rules`(`aspect/AspectRule.java`)가 "레시피 유도 + 더할 값"과 "다른 항목 값에서 더하고 빼기"(`new AspectList(new ItemStack(x))`)를 담는다. Redstone Torch와 Stone Pressure Plate는 순서 특이점대로 적은 값 없이 유도값만 쓴다. 아래 표의 유도값은 우리 레시피 유도 규칙을 따른다.
    - TC4: `registerComplexObjectTag`는 레시피에서 얻은 값에 적어 둔 값을 더한다.
    - 우리: 데이터 맵에 값이 있으면(빈 `{}`도) 유도를 아예 하지 않는다(`aspect/Aspects.java:82-85`). 그래서 TC4가 CT로 적은 모든 항목에 적어 둔 값만 남는다(`datagen/ModDataMapProvider.java:125-127, 216-218, 250, 254` 등).
    - TC4의 순서 의존 특이점도 빠졌다. CT 줄 이전에 재료로 쓰여 유도값이 먼저 등록된 항목은 유도값만 남는다(redstone torch, stone pressure plate).
@@ -1109,20 +1109,20 @@ TC4 연구 글에는 있는데 우리 코드에는 없는 동작이다. 글에�
    | Sun Scorned | 0xF8D86A | 0xE0A020 |
    | Thaumarhia | 0x664477 | 0x7030A0 |
 
-8. ~~**Taint Poison 피해원** — 동작 다름~~ 고침(2026-12-14): 피해 종류 `alchemia:taint`(방어 무시, 마녀 저항)와 우리 사망 문구.
+8. ~~**Taint Poison 피해원** — 동작 다름~~ 고침(2026-12-14): 피해 종류 `thaumicrekindled:taint`(방어 무시, 마녀 저항)와 우리 사망 문구.
    - TC4: `DamageSourceThaumcraft.taint`(방어 무시, 마법). 사망 문구는 "was corrupted by Taint"이다.
    - 우리: vanilla magic 피해를 쓴다(`player/effect/TaintPoisonEffect.java`). 그래서 사망 문구가 다르다.
    - 크기: 작음. 문서 기록: 없음.
 9. ~~**Unnatural Hunger, Sun Scorned 셰이더** — 동작 다름~~ 고침(2026-12-15): Unnatural Hunger는 알파를 지키는 자체 패스, Sun Scorned는 HSL 색 패스와 bloom 패스 둘이다. 셰이더는 TC4 계산을 따라 GLSL 150으로 새로 썼다.
    - TC4: Unnatural Hunger는 자체 `color_convolve2`를 쓰고, Sun Scorned는 `bloomColor`와 `bloom2` 두 패스를 쓴다.
-   - 우리: Unnatural Hunger는 vanilla `color_convolve`를 쓰고, Sun Scorned는 자체 패스 하나다(`assets/alchemia/shaders/post`).
+   - 우리: Unnatural Hunger는 vanilla `color_convolve`를 쓰고, Sun Scorned는 자체 패스 하나다(`assets/thaumicrekindled/shaders/post`).
    - 크기: 작음. 문서 기록: 없음.
 10. ~~**Warp counter 감소에서 장비를 뺌** — 동작 다름~~ 고침(2026-12-14).
     - TC4 WarpEvents.java:48: 감소량은 `max(5, √counter·2)`이고 장비를 쓰지 않는다.
     - 우리 `player/WarpHandler.java:204-206`: `max(5, √counter·2 − gear·2)`이므로 장비가 있으면 사건이 더 자주 난다.
     - 크기: 중간. 문서 기록: 없음.
 11. ~~**Warp 사건 문구** — 값 다름~~ 고침(2026-12-15): 문구를 TC4 `warp.text` 번호 1–15에 맞추고 뜻을 우리 말로 새로 썼다. 사건마다 TC4와 같은 번호를 낸다(안개 6, 거미 7, 두통 8, 비밀 3). 옛 설명:
-    - 우리 `warp.alchemia.text.0-15`는 새로 지은 영어 문장이다. TC4 `warp.text.1-15`를 쓰지 않고, 사건과 문구의 대응도 다르다.
+    - 우리 `warp.thaumicrekindled.text.0-15`는 새로 지은 영어 문장이다. TC4 `warp.text.1-15`를 쓰지 않고, 사건과 문구의 대응도 다르다.
     - TC4 대응: 1–4→3, 9–12→11, 13–16→1, 17–20→15, 21–24→2, 25–28→12, mist→6, 37–40→5, 41–44→9, 45–48→1, 49–52→10, 53–56→4, spiders→7, 61–64→13, 76→14, 77–80→2, 81–84→3.
     - 크기: 중간. 문서 기록: 없음.
 12. ~~**Warp 증감 알림 경로** — 동작 다름~~ 고침(2026-12-15): 화면 알림으로 보낸다. 얻으면 세 종류 모두, 잃으면 sticky만 알린다. 영구·sticky를 얻을 때 `whispers` 소리. 옛 설명:
@@ -1151,12 +1151,12 @@ TC4 연구 글에는 있는데 우리 코드에는 없는 동작이다. 글에�
     - server(접속하면 받는다): researchDifficulty, aspectTotalCap, hardModeNodes, wussMode, runicRechargeSpeed·Delay·Cost.
     - client: wandDialBottom, colorBlind, shaders, crooked, glowingTaint.
     - 옛 `taintSpreads`는 fibre 번짐까지 막았지만 TC4에는 그런 옵션이 없어 지웠다.
-    - startup(시작할 때 한 번 읽는다): allowMirrors, allowWardedStone. 끄면 해당 연구·레시피가 `alchemia:config` 조건으로 빠진다. allowWardedStone을 끄면 Arcane Door 15, Arcane Pressure Plate 2, Warded Glass 5 경도로 부서지고 제 아이템을 떨구며, 누구의 완드로도 거둘 수 있다. 서버 값은 접속할 때 보낸다(TC4 `PacketConfig`). 고침(2026-12-15).
-    - common: portableHoleBlacklist(기본 iron_door). TC4 API 목록은 블록 태그 `alchemia:portable_hole_blacklist`다(침대, 문, 피스톤, 엘드리치 블록, Flux Goo·Gas, Infernal Furnace). 고침(2026-12-15).
+    - startup(시작할 때 한 번 읽는다): allowMirrors, allowWardedStone. 끄면 해당 연구·레시피가 `thaumicrekindled:config` 조건으로 빠진다. allowWardedStone을 끄면 Arcane Door 15, Arcane Pressure Plate 2, Warded Glass 5 경도로 부서지고 제 아이템을 떨구며, 누구의 완드로도 거둘 수 있다. 서버 값은 접속할 때 보낸다(TC4 `PacketConfig`). 고침(2026-12-15).
+    - common: portableHoleBlacklist(기본 iron_door). TC4 API 목록은 블록 태그 `thaumicrekindled:portable_hole_blacklist`다(침대, 문, 피스톤, 엘드리치 블록, Flux Goo·Gas, Infernal Furnace). 고침(2026-12-15).
     - client: notificationDelay(5000), notificationMax(15). 고침(2026-12-15).
     - server: golemDelay(5), golemIgnoreDelay(10000ms), golemChestInteract. client: golemLinkQuality(16, 4 미만이면 선을 그리지 않음). 고침(2026-12-15).
     - 옛 설명:
-    - TC4에는 옵션이 약 60개 있다. 우리 `AlchemiaConfig.java`에는 4개뿐이다.
+    - TC4에는 옵션이 약 60개 있다. 우리 `ThaumicRekindledConfig.java`에는 4개뿐이다.
     - 빠진 예: wuss_mode, color_blind, shaders, hard_mode_nodes, node_rarity, special_node_rarity, research_difficulty, aspect_total_cap, 생성·스폰 토글, allow_mirrors, allow_cheat_sheet, allow_warded_stone, glowing_taint, runic 설정, notification delay/max, taint biome weight, blue_magical_forest, biome_taint_from_flux.
     - 이 가운데 상당수는 1.21과 무관하다.
     - 크기: 중간. 문서 기록: 일부(soilToDirt만).
@@ -1356,7 +1356,7 @@ TC4 연구 글에는 있는데 우리 코드에는 없는 동작이다. 글에�
 - ~~[소] Fibrous Taint는 TC4에서 블록을 놓아 덮어쓸 수 없다. — `MaterialTaint.java:19` vs `ModBlocks.java:358`~~ (2026-12-16 고침)
 - ~~[소] Cinderpearl을 TC4는 모래·테라코타·흙(굵은 흙·포드졸)에만 심는다. 우리 `#dirt`는 잔디·균사체·이끼·진흙도 받는다. — `BlockCustomPlant.java:88-95` vs `ModBlockTagsProvider.java:156`~~ (2026-12-16 고침)
 - ~~[소] Greatwood·Silverwood 잎을 섬세한 손길로 캐면 TC4는 잎이 나온다. 우리는 가위만. — `ModBlockLootProvider.java:227-236`~~ (2026-12-16 고침)
-- ~~[소] Silverwood Knot은 TC4에서 불에 탄다(5/5). — `BlockMagicalLog.java:156-162` vs `Alchemia.java:90-101`~~ (2026-12-16 고침)
+- ~~[소] Silverwood Knot은 TC4에서 불에 탄다(5/5). — `BlockMagicalLog.java:156-162` vs `ThaumicRekindled.java:90-101`~~ (2026-12-16 고침)
 - ~~[소] Purifying Fluid·Liquid Death가 용암과 만나도 흑요석·조약돌·돌이 생기지 않는다(TC4 물 재질). 흑요석·조약돌은 넣었고, 용암이 위에서 흘러들 때의 돌은 1.21 물 태그가 있어야 해서 조약돌이 된다. — `BlockFluidPure.java:25`, `BlockFluidDeath.java:24` vs `registry/ModFluids.java`~~ (2026-12-16 고침)
 - ~~[소] Old Urn·Abandoned Crate가 폭발로 부서지면 TC4는 칸마다 1/위력 확률로만 떨군다. — `BlockLoot.java` vs `block/LootBlock.java:47-61`~~ (2026-12-16 고침)
 - ~~[소, 우리만] Eldritch Nothing·Eldritch Lock·Impassable이 wither_immune·dragon_immune 태그에 있다. — `ModBlockTagsProvider.java:74-77`~~ (2026-12-16 고침)
@@ -1452,7 +1452,7 @@ TC4 연구 글에는 있는데 우리 코드에는 없는 동작이다. 글에�
 - ~~[중] Equal Trade·Warding·Elemental Shovel 범위 미리보기: TC4는 Warded Glass 이음 그림을 벽 너머로 칠하고 `architect_arrows`를 그린다. — `REHWandHandler.java:287-500` vs `client/TradePreview.java`, `ShovelPreview.java`~~ (2026-12-16 고침)
 - ~~[중] 연구 페이지 상 숫자가 TC4는 0.5배·검은 테두리. — `UtilsFX.java:846-863` vs `ResearchPageScreen.java:674`~~ (2026-12-16 고침)
 - ~~[중] Aspects 연구 끝 상 쪽: TC4는 발견한 상만 양 숫자와 넷씩, 후광, 스캔한 아이템. — `GuiResearchRecipe.java:100-155,450-560` vs `ResearchPageScreen.java:89-97,471-556`~~ (2026-12-16 고침)
-- ~~[소] Following Item에 빛줄기가 없어야 한다(4갈래 D의 고침이 TC4와 어긋남). — `RenderFollowingItem.java:24-37` vs `AlchemiaClientSetup.java:465`~~ (2026-12-16 고침)
+- ~~[소] Following Item에 빛줄기가 없어야 한다(4갈래 D의 고침이 TC4와 어긋남). — `RenderFollowingItem.java:24-37` vs `ThaumicRekindledClientSetup.java:465`~~ (2026-12-16 고침)
 - ~~[소, 우리만] Thaumometer 스캔 끝 `learn` 소리. — `item/ThaumometerItem.java:70`~~ (2026-12-16 고침)
 - ~~[소] Arcane Alembic 라벨 크기·자리, 노즐 윗면. — `TileAlembicRenderer.java:169-225` vs `client/AlembicRenderer.java:64-80`~~ (2026-12-16 고침)
 - ~~[소] Eldritch Orb 빛줄기 끝 색 0xEECCFF, 가운데 밝기. — `RenderEldritchOrb.java:55`~~ (2026-12-16 고침)

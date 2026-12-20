@@ -1,0 +1,61 @@
+{
+  "category": "thaumicrekindled:golemancy",
+  "column": -2,
+  "complexity": 2,
+  "concealed": true,
+  "icon": "thaumicrekindled:golem_core_fish",
+  "pages": [
+    {
+      "type": "text",
+      "key": "research.thaumicrekindled.core_fishing.page"
+    },
+    {
+      "type": "recipe",
+      "recipe": "thaumicrekindled:golem_core_fish"
+    },
+    {
+      "type": "text",
+      "gate": "thaumicrekindled:upgrade_air",
+      "key": "research.thaumicrekindled.core_fishing.page.2"
+    },
+    {
+      "type": "text",
+      "gate": "thaumicrekindled:upgrade_fire",
+      "key": "research.thaumicrekindled.core_fishing.page.3"
+    },
+    {
+      "type": "text",
+      "gate": "thaumicrekindled:upgrade_order",
+      "key": "research.thaumicrekindled.core_fishing.page.4"
+    },
+    {
+      "type": "text",
+      "gate": "thaumicrekindled:upgrade_entropy",
+      "key": "research.thaumicrekindled.core_fishing.page.5"
+    }
+  ],
+  "parents": [
+    "thaumicrekindled:core_harvest",
+    "thaumicrekindled:infusion"
+  ],
+  "requirements": [
+    {
+      "amount": 3,
+      "aspect": "thaumicrekindled:aqua"
+    },
+    {
+      "amount": 3,
+      "aspect": "thaumicrekindled:meto"
+    },
+    {
+      "amount": 3,
+      "aspect": "thaumicrekindled:bestia"
+    },
+    {
+      "amount": 3,
+      "aspect": "thaumicrekindled:fames"
+    }
+  ],
+  "row": 7,
+  "secondary": true
+}

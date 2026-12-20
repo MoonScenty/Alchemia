@@ -1,0 +1,31 @@
+{
+  "type": "thaumicrekindled:arcane_shaped",
+  "key": {
+    "B": {
+      "tag": "c:nuggets/gold"
+    },
+    "G": {
+      "tag": "c:glass_blocks"
+    },
+    "I": {
+      "tag": "c:ingots/iron"
+    },
+    "Q": {
+      "tag": "c:nuggets/quicksilver"
+    }
+  },
+  "pattern": [
+    " Q ",
+    "IGI",
+    " B "
+  ],
+  "research": "thaumicrekindled:tubes",
+  "result": {
+    "count": 8,
+    "id": "thaumicrekindled:tube"
+  },
+  "vis": {
+    "thaumicrekindled:aqua": 5,
+    "thaumicrekindled:ordo": 5
+  }
+}

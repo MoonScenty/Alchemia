@@ -1,0 +1,47 @@
+package me.moonscenty.thaumicrekindled.item;
+
+import java.util.List;
+
+import me.moonscenty.thaumicrekindled.ThaumicRekindled;
+import me.moonscenty.thaumicrekindled.player.PlayerKnowledge;
+import net.minecraft.ChatFormatting;
+import net.minecraft.network.chat.Component;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.sounds.SoundSource;
+import net.minecraft.world.InteractionHand;
+import net.minecraft.world.InteractionResultHolder;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.TooltipFlag;
+import net.minecraft.world.level.Level;
+
+public class CrimsonRitesItem extends Item {
+    public static final ResourceLocation RESEARCH = ThaumicRekindled.id("crimson");
+    public CrimsonRitesItem(Properties properties) {
+        super(properties);
+    }
+
+    @Override
+    public InteractionResultHolder<ItemStack> use(Level level, Player player, InteractionHand hand) {
+        ItemStack held = player.getItemInHand(hand);
+        if (!level.isClientSide) {
+            Player server = player;
+            PlayerKnowledge knowledge = PlayerKnowledge.of(server);
+            if (knowledge.hasResearch(RESEARCH)) {
+                return InteractionResultHolder.pass(held);
+            }
+            // completing the research grants the warp and the minor eldritch lore itself
+            me.moonscenty.thaumicrekindled.research.ResearchCompletion.complete(server, RESEARCH);
+            level.playSound(null, server.blockPosition(), me.moonscenty.thaumicrekindled.registry.ModSounds.LEARN.get(),
+                    SoundSource.PLAYERS, 0.75F, 1.0F);
+        }
+        return InteractionResultHolder.sidedSuccess(held, level.isClientSide);
+    }
+
+    @Override
+    public void appendHoverText(ItemStack stack, TooltipContext context, List<Component> lines, TooltipFlag flag) {
+        lines.add(Component.translatable("item.thaumicrekindled.crimson_rites.text.0").withStyle(ChatFormatting.DARK_PURPLE));
+        lines.add(Component.translatable("item.thaumicrekindled.crimson_rites.text.1").withStyle(ChatFormatting.DARK_BLUE));
+    }
+}

@@ -1,0 +1,35 @@
+{
+  "category": "thaumicrekindled:thaumaturgy",
+  "column": 3,
+  "concealed": true,
+  "icon": "thaumicrekindled:focus_shock",
+  "pages": [
+    {
+      "type": "text",
+      "key": "research.thaumicrekindled.focus_shock.page"
+    },
+    {
+      "type": "recipe",
+      "recipe": "thaumicrekindled:focus_shock"
+    }
+  ],
+  "parents": [
+    "thaumicrekindled:focus_fire"
+  ],
+  "requirements": [
+    {
+      "amount": 3,
+      "aspect": "thaumicrekindled:aer"
+    },
+    {
+      "amount": 6,
+      "aspect": "thaumicrekindled:potentia"
+    },
+    {
+      "amount": 3,
+      "aspect": "thaumicrekindled:praecantatio"
+    }
+  ],
+  "row": -5,
+  "secondary": true
+}

@@ -1,0 +1,40 @@
+{
+  "category": "thaumicrekindled:golemancy",
+  "column": -7,
+  "complexity": 2,
+  "concealed": true,
+  "icon": "thaumicrekindled:golem_core_liquid",
+  "pages": [
+    {
+      "type": "text",
+      "key": "research.thaumicrekindled.core_liquid.page"
+    },
+    {
+      "type": "recipe",
+      "recipe": "thaumicrekindled:golem_core_liquid"
+    },
+    {
+      "type": "text",
+      "gate": "thaumicrekindled:upgrade_entropy",
+      "key": "research.thaumicrekindled.core_liquid.page.2"
+    }
+  ],
+  "parents": [
+    "thaumicrekindled:core_fill"
+  ],
+  "requirements": [
+    {
+      "amount": 3,
+      "aspect": "thaumicrekindled:aqua"
+    },
+    {
+      "amount": 3,
+      "aspect": "thaumicrekindled:permutatio"
+    },
+    {
+      "amount": 3,
+      "aspect": "thaumicrekindled:iter"
+    }
+  ],
+  "row": 4
+}

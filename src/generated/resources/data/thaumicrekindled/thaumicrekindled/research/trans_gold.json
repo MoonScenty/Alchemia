@@ -1,0 +1,31 @@
+{
+  "category": "thaumicrekindled:alchemy",
+  "column": 2,
+  "concealed": true,
+  "icon": "minecraft:gold_nugget",
+  "pages": [
+    {
+      "type": "text",
+      "key": "research.thaumicrekindled.trans_gold.page"
+    },
+    {
+      "type": "recipe",
+      "recipe": "thaumicrekindled:gold_nugget_transmutation"
+    }
+  ],
+  "parents": [
+    "thaumicrekindled:trans_iron"
+  ],
+  "requirements": [
+    {
+      "amount": 3,
+      "aspect": "thaumicrekindled:metallum"
+    },
+    {
+      "amount": 3,
+      "aspect": "thaumicrekindled:permutatio"
+    }
+  ],
+  "row": 3,
+  "secondary": true
+}

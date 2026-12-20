@@ -1,0 +1,33 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:not",
+      "value": {
+        "type": "neoforge:tag_empty",
+        "tag": "c:ingots/silver"
+      }
+    }
+  ],
+  "type": "thaumicrekindled:infusion",
+  "central": {
+    "item": "thaumicrekindled:wand_cap_silver_inert"
+  },
+  "essentia": {
+    "thaumicrekindled:auram": 4,
+    "thaumicrekindled:potentia": 8
+  },
+  "instability": 4,
+  "research": "thaumicrekindled:cap_silver",
+  "result": {
+    "count": 1,
+    "id": "thaumicrekindled:wand_cap_silver"
+  },
+  "ring": [
+    {
+      "item": "thaumicrekindled:salis_mundus"
+    },
+    {
+      "item": "thaumicrekindled:salis_mundus"
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "type": "thaumicrekindled:infusion",
+  "central": {
+    "item": "thaumicrekindled:thaumium_shovel"
+  },
+  "essentia": {
+    "thaumicrekindled:fabrico": 8,
+    "thaumicrekindled:terra": 16
+  },
+  "instability": 1,
+  "research": "thaumicrekindled:elemental_shovel",
+  "result": {
+    "count": 1,
+    "id": "thaumicrekindled:elemental_shovel"
+  },
+  "ring": [
+    {
+      "item": "thaumicrekindled:earth_shard"
+    },
+    {
+      "item": "thaumicrekindled:earth_shard"
+    },
+    {
+      "item": "minecraft:diamond"
+    },
+    {
+      "item": "thaumicrekindled:greatwood_log"
+    }
+  ]
+}

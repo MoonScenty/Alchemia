@@ -1,0 +1,59 @@
+{
+  "elements": [
+    {
+      "faces": {
+        "down": {
+          "texture": "#top",
+          "uv": [
+            4,
+            12,
+            12,
+            4
+          ]
+        },
+        "east": {
+          "texture": "#side",
+          "uv": [
+            4,
+            2,
+            12,
+            14
+          ]
+        },
+        "north": {
+          "texture": "#side",
+          "uv": [
+            4,
+            2,
+            12,
+            14
+          ]
+        },
+        "south": {
+          "texture": "#side"
+        },
+        "up": {
+          "texture": "#top"
+        },
+        "west": {
+          "texture": "#side"
+        }
+      },
+      "from": [
+        4,
+        2,
+        4
+      ],
+      "to": [
+        12,
+        14,
+        12
+      ]
+    }
+  ],
+  "textures": {
+    "particle": "thaumicrekindled:block/legacy/lamp_grow_side_off",
+    "side": "thaumicrekindled:block/legacy/lamp_grow_side_off",
+    "top": "thaumicrekindled:block/legacy/lamp_grow_top_off"
+  }
+}

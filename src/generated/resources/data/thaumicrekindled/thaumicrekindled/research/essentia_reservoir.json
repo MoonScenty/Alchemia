@@ -1,0 +1,44 @@
+{
+  "category": "thaumicrekindled:eldritch",
+  "column": 4,
+  "complexity": 2,
+  "icon": "thaumicrekindled:essentia_reservoir",
+  "pages": [
+    {
+      "type": "text",
+      "key": "research.thaumicrekindled.essentia_reservoir.page"
+    },
+    {
+      "type": "recipe",
+      "recipe": "thaumicrekindled:essentia_reservoir"
+    },
+    {
+      "type": "text",
+      "key": "research.thaumicrekindled.essentia_reservoir.page.2"
+    }
+  ],
+  "parents": [
+    "thaumicrekindled:void_metal",
+    "thaumicrekindled:centrifuge",
+    "thaumicrekindled:infusion"
+  ],
+  "requirements": [
+    {
+      "amount": 5,
+      "aspect": "thaumicrekindled:aqua"
+    },
+    {
+      "amount": 8,
+      "aspect": "thaumicrekindled:vacuos"
+    },
+    {
+      "amount": 3,
+      "aspect": "thaumicrekindled:permutatio"
+    },
+    {
+      "amount": 5,
+      "aspect": "thaumicrekindled:praecantatio"
+    }
+  ],
+  "row": -3
+}

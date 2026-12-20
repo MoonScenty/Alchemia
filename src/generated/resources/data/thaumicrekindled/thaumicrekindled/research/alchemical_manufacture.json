@@ -1,0 +1,44 @@
+{
+  "category": "thaumicrekindled:alchemy",
+  "column": -5,
+  "concealed": true,
+  "icon": "minecraft:air",
+  "pages": [
+    {
+      "type": "text",
+      "key": "research.thaumicrekindled.alchemical_manufacture.page"
+    },
+    {
+      "type": "recipe",
+      "recipe": "thaumicrekindled:cobweb_from_string"
+    },
+    {
+      "type": "recipe",
+      "recipe": "thaumicrekindled:mossy_cobblestone_from_cobblestone"
+    },
+    {
+      "type": "recipe",
+      "recipe": "thaumicrekindled:ice_from_snow"
+    }
+  ],
+  "parents": [
+    "thaumicrekindled:alchemical_duplication"
+  ],
+  "requirements": [
+    {
+      "amount": 3,
+      "aspect": "thaumicrekindled:praecantatio"
+    },
+    {
+      "amount": 3,
+      "aspect": "thaumicrekindled:permutatio"
+    },
+    {
+      "amount": 3,
+      "aspect": "thaumicrekindled:fabrico"
+    }
+  ],
+  "row": -2,
+  "secondary": true,
+  "texture": "thaumicrekindled:textures/gui/research_icon/alchemical_manufacture.png"
+}

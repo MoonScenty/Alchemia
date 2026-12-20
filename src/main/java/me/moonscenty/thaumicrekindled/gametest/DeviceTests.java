@@ -1,0 +1,421 @@
+package me.moonscenty.thaumicrekindled.gametest;
+
+import me.moonscenty.thaumicrekindled.ThaumicRekindled;
+import me.moonscenty.thaumicrekindled.block.BellowsBlock;
+import me.moonscenty.thaumicrekindled.block.entity.BellowsBlockEntity;
+import me.moonscenty.thaumicrekindled.registry.ModBlocks;
+import me.moonscenty.thaumicrekindled.registry.ModItems;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
+import net.minecraft.gametest.framework.GameTest;
+import net.minecraft.gametest.framework.GameTestHelper;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.entity.AbstractFurnaceBlockEntity;
+import net.minecraft.world.level.block.state.BlockState;
+import net.neoforged.neoforge.gametest.GameTestHolder;
+import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
+
+@GameTestHolder(ThaumicRekindled.MODID)
+@PrefixGameTestTemplate(false)
+public class DeviceTests {
+    private static final String TEMPLATE = "empty_32x40x32";
+
+    private static void bellows(GameTestHelper helper, BlockPos at, Direction facing) {
+        helper.setBlock(at, ModBlocks.BELLOWS.get().defaultBlockState().setValue(BellowsBlock.FACING, facing));
+    }
+
+    @GameTest(template = TEMPLATE)
+    public static void bellowsHurryAFurnace(GameTestHelper helper) {
+        BlockPos furnaceAt = new BlockPos(2, 2, 2);
+        helper.setBlock(furnaceAt, Blocks.FURNACE);
+        BlockPos bellowsAt = furnaceAt.east();
+        bellows(helper, bellowsAt, Direction.WEST);
+
+        AbstractFurnaceBlockEntity furnace = (AbstractFurnaceBlockEntity) helper.getBlockEntity(furnaceAt);
+        furnace.cookingTotalTime = 200;
+        furnace.cookingProgress = 10;
+        BellowsBlockEntity pumping = (BellowsBlockEntity) helper.getBlockEntity(bellowsAt);
+        BlockState state = helper.getBlockState(bellowsAt);
+        for (int tick = 0; tick < 10; tick++) {
+            BellowsBlockEntity.serverTick(helper.getLevel(), helper.absolutePos(bellowsAt), state, pumping);
+        }
+        helper.assertValueEqual(furnace.cookingProgress, 15, "ten ticks of blowing is five ticks of cooking");
+        helper.succeed();
+    }
+
+    @GameTest(template = TEMPLATE)
+    public static void bellowsDoNotStartOrFinishTheWork(GameTestHelper helper) {
+        BlockPos furnaceAt = new BlockPos(2, 2, 2);
+        helper.setBlock(furnaceAt, Blocks.FURNACE);
+        BlockPos bellowsAt = furnaceAt.east();
+        bellows(helper, bellowsAt, Direction.WEST);
+        AbstractFurnaceBlockEntity furnace = (AbstractFurnaceBlockEntity) helper.getBlockEntity(furnaceAt);
+        BellowsBlockEntity pumping = (BellowsBlockEntity) helper.getBlockEntity(bellowsAt);
+        BlockState state = helper.getBlockState(bellowsAt);
+
+        furnace.cookingTotalTime = 200;
+        furnace.cookingProgress = 0;
+        for (int tick = 0; tick < 4; tick++) {
+            BellowsBlockEntity.serverTick(helper.getLevel(), helper.absolutePos(bellowsAt), state, pumping);
+        }
+        helper.assertValueEqual(furnace.cookingProgress, 0, "an idle furnace stays idle");
+
+        furnace.cookingProgress = 199;
+        for (int tick = 0; tick < 4; tick++) {
+            BellowsBlockEntity.serverTick(helper.getLevel(), helper.absolutePos(bellowsAt), state, pumping);
+        }
+        helper.assertValueEqual(furnace.cookingProgress, 199, "and the furnace finishes its own work");
+        helper.succeed();
+    }
+
+    @GameTest(template = TEMPLATE)
+    public static void redstoneHoldsTheBellowsStill(GameTestHelper helper) {
+        BlockPos bellowsAt = new BlockPos(2, 2, 2);
+        bellows(helper, bellowsAt, Direction.WEST);
+        helper.setBlock(bellowsAt.above(), Blocks.REDSTONE_BLOCK);
+        helper.runAfterDelay(2, () -> {
+            helper.assertBlockProperty(bellowsAt, BellowsBlock.ENABLED, false);
+            helper.setBlock(bellowsAt.above(), Blocks.AIR);
+            helper.runAfterDelay(2, () -> {
+                helper.assertBlockProperty(bellowsAt, BellowsBlock.ENABLED, true);
+                helper.succeed();
+            });
+        });
+    }
+
+    @GameTest(template = TEMPLATE)
+    public static void onlyBellowsFacingInAreCounted(GameTestHelper helper) {
+        BlockPos middle = new BlockPos(4, 2, 4);
+        helper.setBlock(middle, Blocks.STONE);
+        bellows(helper, middle.east(), Direction.WEST);
+        bellows(helper, middle.west(), Direction.EAST);
+        bellows(helper, middle.north(), Direction.NORTH);
+        BlockPos at = helper.absolutePos(middle);
+        helper.assertValueEqual(BellowsBlock.blowingOn(helper.getLevel(), at,
+                Direction.EAST, Direction.WEST, Direction.NORTH), 2, "the one facing away does not count");
+        helper.succeed();
+    }
+
+    @GameTest(template = TEMPLATE)
+    public static void anArcaneLampLightsTheDark(GameTestHelper helper) {
+        BlockPos ceiling = new BlockPos(8, 6, 8);
+        helper.setBlock(ceiling, Blocks.STONE);
+        BlockPos lampAt = ceiling.below();
+        helper.setBlock(lampAt, ModBlocks.ARCANE_LAMP.get().defaultBlockState()
+                .setValue(me.moonscenty.thaumicrekindled.block.LampBlock.FACING, Direction.UP));
+        BlockPos pocket = new BlockPos(3, 3, 3);
+        for (BlockPos at : BlockPos.betweenClosed(pocket.offset(-1, -1, -1), pocket.offset(1, 1, 1))) {
+            helper.setBlock(at, Blocks.STONE);
+        }
+        helper.setBlock(pocket, Blocks.AIR);
+        // the shut pocket goes dark only once the light engine has caught up
+        helper.startSequence().thenIdle(10).thenWaitUntil(() -> {
+            me.moonscenty.thaumicrekindled.block.entity.ArcaneLampBlockEntity.light(helper.getLevel(),
+                    helper.absolutePos(pocket));
+            helper.assertBlockPresent(ModBlocks.LAMP_LIGHT.get(), pocket);
+        }).thenExecute(() -> {
+            helper.setBlock(lampAt, Blocks.AIR);
+            helper.assertValueEqual(lights(helper, lampAt), 0, "and breaking the lamp takes them all back");
+        }).thenSucceed();
+    }
+
+    private static int lights(GameTestHelper helper, BlockPos lampAt) {
+        int found = 0;
+        BlockPos middle = helper.absolutePos(lampAt);
+        for (BlockPos at : BlockPos.betweenClosed(middle.offset(-15, -15, -15), middle.offset(15, 15, 15))) {
+            if (helper.getLevel().getBlockState(at).is(ModBlocks.LAMP_LIGHT.get())) {
+                found++;
+            }
+        }
+        return found;
+    }
+
+    @GameTest(template = TEMPLATE)
+    public static void aLampFallsWithoutItsSupport(GameTestHelper helper) {
+        BlockPos ceiling = new BlockPos(3, 4, 3);
+        helper.setBlock(ceiling, Blocks.STONE);
+        helper.setBlock(ceiling.below(), ModBlocks.ARCANE_LAMP.get().defaultBlockState()
+                .setValue(me.moonscenty.thaumicrekindled.block.LampBlock.FACING, Direction.UP));
+        helper.setBlock(ceiling, Blocks.AIR);
+        helper.assertBlockNotPresent(ModBlocks.ARCANE_LAMP.get(), ceiling.below());
+        helper.succeed();
+    }
+
+    @GameTest(template = TEMPLATE)
+    public static void theGrowthLampIsFedThroughItsBack(GameTestHelper helper) {
+        BlockPos at = new BlockPos(3, 2, 3);
+        helper.setBlock(at.below(), Blocks.STONE);
+        helper.setBlock(at, ModBlocks.GROWTH_LAMP.get().defaultBlockState()
+                .setValue(me.moonscenty.thaumicrekindled.block.LampBlock.FACING, Direction.DOWN));
+        var lamp = (me.moonscenty.thaumicrekindled.block.entity.GrowthLampBlockEntity) helper.getBlockEntity(at);
+        helper.assertTrue(lamp.connectable(Direction.DOWN), "fed from the face it hangs from");
+        helper.assertFalse(lamp.connectable(Direction.UP), "and from nowhere else");
+        helper.assertValueEqual(lamp.suctionAmount(Direction.DOWN), 128, "pulling hard");
+        helper.assertFalse(lamp.wants(me.moonscenty.thaumicrekindled.registry.ModAspects.FIRE), "and only herba");
+        helper.assertTrue(lamp.accept(me.moonscenty.thaumicrekindled.registry.ModAspects.PLANT), "takes a point");
+        helper.assertFalse(lamp.wants(me.moonscenty.thaumicrekindled.registry.ModAspects.PLANT), "but only one in hand");
+        helper.succeed();
+    }
+
+    @GameTest(template = TEMPLATE)
+    public static void theGrowthLampReachesACrop(GameTestHelper helper) {
+        BlockPos lampAt = new BlockPos(4, 4, 4);
+        helper.setBlock(lampAt.above(), Blocks.STONE);
+        helper.setBlock(lampAt, ModBlocks.GROWTH_LAMP.get().defaultBlockState()
+                .setValue(me.moonscenty.thaumicrekindled.block.LampBlock.FACING, Direction.UP));
+        BlockPos crop = new BlockPos(4, 2, 5);
+        helper.setBlock(crop.below(), Blocks.FARMLAND);
+        helper.setBlock(crop, Blocks.WHEAT);
+        var lamp = (me.moonscenty.thaumicrekindled.block.entity.GrowthLampBlockEntity) helper.getBlockEntity(lampAt);
+        lamp.accept(me.moonscenty.thaumicrekindled.registry.ModAspects.PLANT);
+
+        BlockPos where = helper.absolutePos(lampAt);
+        for (int tick = 0; tick < 13 * 13 + 1; tick++) {
+            me.moonscenty.thaumicrekindled.block.entity.GrowthLampBlockEntity.tick(helper.getLevel(), where,
+                    helper.getLevel().getBlockState(where), lamp);
+        }
+        helper.assertTrue(lamp.charges() < 100, "it spent a turn of growing on the wheat");
+        helper.succeed();
+    }
+
+    @GameTest(template = TEMPLATE)
+    public static void theFertilityLampMakesAMatch(GameTestHelper helper) {
+        BlockPos at = new BlockPos(4, 4, 4);
+        helper.setBlock(at.above(), Blocks.STONE);
+        helper.setBlock(at, ModBlocks.FERTILITY_LAMP.get().defaultBlockState()
+                .setValue(me.moonscenty.thaumicrekindled.block.LampBlock.FACING, Direction.UP));
+        var one = helper.spawn(net.minecraft.world.entity.EntityType.COW, new BlockPos(3, 2, 3));
+        var two = helper.spawn(net.minecraft.world.entity.EntityType.COW, new BlockPos(5, 2, 5));
+        var lamp = (me.moonscenty.thaumicrekindled.block.entity.FertilityLampBlockEntity) helper.getBlockEntity(at);
+        lamp.accept(me.moonscenty.thaumicrekindled.registry.ModAspects.LIFE);
+        lamp.accept(me.moonscenty.thaumicrekindled.registry.ModAspects.LIFE);
+        lamp.matchmake(helper.getLevel());
+        helper.assertTrue(one.isInLove() && two.isInLove(), "both are courting");
+        helper.assertValueEqual(lamp.charges(), 0, "at two points the pair");
+        helper.succeed();
+    }
+
+    @GameTest(template = TEMPLATE, timeoutTicks = 100)
+    public static void aHungryChestEatsWhatFallsOnIt(GameTestHelper helper) {
+        BlockPos at = new BlockPos(3, 2, 3);
+        helper.setBlock(at, ModBlocks.HUNGRY_CHEST.get());
+        helper.spawnItem(net.minecraft.world.item.Items.DIAMOND, 3.5F, 3.2F, 3.5F);
+        helper.runAfterDelay(40, () -> {
+            var chest = (me.moonscenty.thaumicrekindled.block.entity.HungryChestBlockEntity) helper.getBlockEntity(at);
+            helper.assertTrue(chest.countItem(net.minecraft.world.item.Items.DIAMOND) == 1, "it ate the diamond");
+            helper.succeed();
+        });
+    }
+
+    @GameTest(template = TEMPLATE, timeoutTicks = 100)
+    public static void aLevitatorLiftsWhatIsOverIt(GameTestHelper helper) {
+        BlockPos at = new BlockPos(3, 2, 3);
+        helper.setBlock(at, ModBlocks.LEVITATOR.get());
+        var item = helper.spawnItem(net.minecraft.world.item.Items.FEATHER, 3.5F, 3.2F, 3.5F);
+        double from = item.getY();
+        helper.runAfterDelay(30, () -> {
+            helper.assertTrue(item.getY() > from + 1.0, "the feather has risen, to " + (item.getY() - from));
+            helper.succeed();
+        });
+    }
+
+    @GameTest(template = TEMPLATE, timeoutTicks = 100)
+    public static void aLevitatorStopsShortOfASolidBlock(GameTestHelper helper) {
+        BlockPos at = new BlockPos(3, 2, 3);
+        helper.setBlock(at, ModBlocks.LEVITATOR.get());
+        helper.setBlock(at.above(3), Blocks.STONE);
+        var levitator = (me.moonscenty.thaumicrekindled.block.entity.LevitatorBlockEntity) helper.getBlockEntity(at);
+        helper.runAfterDelay(5, () -> {
+            helper.assertValueEqual(levitator.reach(), 2, "it reaches the two blocks below the stone");
+            helper.succeed();
+        });
+    }
+
+    @GameTest(template = TEMPLATE, timeoutTicks = 100)
+    public static void stackedLevitatorsReachFurther(GameTestHelper helper) {
+        BlockPos low = new BlockPos(3, 1, 3);
+        helper.setBlock(low, ModBlocks.LEVITATOR.get());
+        helper.setBlock(low.above(), ModBlocks.LEVITATOR.get());
+        var top = (me.moonscenty.thaumicrekindled.block.entity.LevitatorBlockEntity) helper.getBlockEntity(low.above());
+        helper.runAfterDelay(5, () -> {
+            // original: ten, and ten for the lifter under it; the test space stops it first
+            int open = 0;
+            BlockPos over = helper.absolutePos(low.above(2));
+            while (open < 20 && !helper.getLevel().getBlockState(over.above(open)).isSolidRender(helper.getLevel(),
+                    over.above(open))) {
+                open++;
+            }
+            helper.assertValueEqual(top.reach(), Math.min(20, open), "the lifter under it adds ten");
+            helper.assertTrue(top.reach() > 10 || open <= 10, "more than one alone");
+            helper.succeed();
+        });
+    }
+
+    @GameTest(template = TEMPLATE, timeoutTicks = 100)
+    public static void anArcaneEarHearsItsNote(GameTestHelper helper) {
+        BlockPos stone = new BlockPos(3, 2, 3);
+        helper.setBlock(stone, Blocks.STONE);
+        BlockPos earAt = stone.above();
+        helper.setBlock(earAt, ModBlocks.ARCANE_EAR.get());
+        var ear = (me.moonscenty.thaumicrekindled.block.entity.ArcaneEarBlockEntity) helper.getBlockEntity(earAt);
+        ear.raisePitch();
+        helper.assertTrue(ear.voice() == net.minecraft.world.level.block.state.properties.NoteBlockInstrument.BASEDRUM,
+                "it listens in the voice of stone");
+
+        BlockPos noteAt = new BlockPos(8, 2, 8);
+        helper.setBlock(noteAt.below(), Blocks.STONE);
+        helper.setBlock(noteAt, Blocks.NOTE_BLOCK.defaultBlockState().setValue(
+                net.minecraft.world.level.block.NoteBlock.INSTRUMENT,
+                net.minecraft.world.level.block.state.properties.NoteBlockInstrument.BASEDRUM));
+        helper.getLevel().blockEvent(helper.absolutePos(noteAt), Blocks.NOTE_BLOCK, 0, 0);
+        helper.runAfterDelay(3, () -> {
+            helper.assertBlockProperty(earAt, me.moonscenty.thaumicrekindled.block.ArcaneEarBlock.ENABLED, false);
+            helper.setBlock(noteAt, helper.getBlockState(noteAt).setValue(net.minecraft.world.level.block.NoteBlock.NOTE, 1));
+            helper.getLevel().blockEvent(helper.absolutePos(noteAt), Blocks.NOTE_BLOCK, 0, 0);
+            helper.runAfterDelay(3, () -> {
+                helper.assertBlockProperty(earAt, me.moonscenty.thaumicrekindled.block.ArcaneEarBlock.ENABLED, true);
+                helper.assertTrue(helper.getLevel().getSignal(helper.absolutePos(stone), Direction.EAST) == 15,
+                        "the stone it is fixed to carries its signal");
+                helper.runAfterDelay(12, () -> {
+                    helper.assertBlockProperty(earAt, me.moonscenty.thaumicrekindled.block.ArcaneEarBlock.ENABLED, false);
+                    helper.succeed();
+                });
+            });
+        });
+    }
+
+    @GameTest(template = TEMPLATE)
+    public static void bathSaltsTurnStillWater(GameTestHelper helper) {
+        BlockPos pool = new BlockPos(3, 2, 3);
+        helper.setBlock(pool, Blocks.WATER);
+        BlockPos dry = new BlockPos(6, 2, 3);
+        for (BlockPos at : new BlockPos[] {pool, dry}) {
+            var salts = new net.minecraft.world.entity.item.ItemEntity(helper.getLevel(),
+                    helper.absolutePos(at).getX() + 0.5, helper.absolutePos(at).getY() + 0.2,
+                    helper.absolutePos(at).getZ() + 0.5, new ItemStack(ModItems.BATH_SALTS.get()));
+            me.moonscenty.thaumicrekindled.item.BathSaltsItem.onExpire(
+                    new net.neoforged.neoforge.event.entity.item.ItemExpireEvent(salts));
+        }
+        helper.assertBlockPresent(ModBlocks.PURIFYING_FLUID.get(), pool);
+        helper.assertBlockPresent(Blocks.AIR, dry);
+        helper.assertValueEqual(new ItemStack(ModItems.BATH_SALTS.get()).getEntityLifespan(helper.getLevel()), 200,
+                "and they last ten seconds on the ground");
+        helper.succeed();
+    }
+
+    @GameTest(template = TEMPLATE)
+    public static void purifyingFluidWardsAgainstWarp(GameTestHelper helper) {
+        BlockPos pool = new BlockPos(3, 2, 3);
+        helper.setBlock(pool, ModBlocks.PURIFYING_FLUID.get());
+        var player = helper.makeMockPlayer(net.minecraft.world.level.GameType.SURVIVAL);
+        BlockPos where = helper.absolutePos(pool);
+        helper.getLevel().getBlockState(where).entityInside(helper.getLevel(), where, player);
+        var ward = player.getEffect(me.moonscenty.thaumicrekindled.player.effect.ModEffects.WARP_WARD);
+        helper.assertTrue(ward != null && ward.getDuration() == 32000, "warded for the longest there is");
+        helper.assertBlockNotPresent(ModBlocks.PURIFYING_FLUID.get(), pool);
+        helper.assertValueEqual(me.moonscenty.thaumicrekindled.block.PurifyingFluidBlock.wardFor(
+                new me.moonscenty.thaumicrekindled.player.WarpData(100, 0, 0, 0)), 20000, "a tenth as long at a hundred");
+        helper.succeed();
+    }
+
+    @GameTest(template = TEMPLATE)
+    public static void aSpaIsFilledFromABucket(GameTestHelper helper) {
+        BlockPos at = new BlockPos(3, 2, 3);
+        helper.setBlock(at, ModBlocks.SPA.get());
+        var player = helper.makeMockPlayer(net.minecraft.world.level.GameType.SURVIVAL);
+        player.setItemInHand(net.minecraft.world.InteractionHand.MAIN_HAND,
+                new ItemStack(net.minecraft.world.item.Items.WATER_BUCKET));
+        helper.useBlock(at, player);
+        var spa = (me.moonscenty.thaumicrekindled.block.entity.SpaBlockEntity) helper.getBlockEntity(at);
+        helper.assertValueEqual(spa.tank().getFluidAmount(), 1000, "a bucket of water in the tank");
+        helper.assertTrue(player.getMainHandItem().is(net.minecraft.world.item.Items.BUCKET), "and the bucket empty");
+        helper.succeed();
+    }
+
+    @GameTest(template = TEMPLATE)
+    public static void aSpaPoursAPurifyingPool(GameTestHelper helper) {
+        BlockPos at = new BlockPos(4, 2, 4);
+        for (int x = -2; x <= 2; x++) {
+            for (int z = -2; z <= 2; z++) {
+                helper.setBlock(at.offset(x, 0, z), Blocks.STONE);
+            }
+        }
+        helper.setBlock(at, ModBlocks.SPA.get());
+        var spa = (me.moonscenty.thaumicrekindled.block.entity.SpaBlockEntity) helper.getBlockEntity(at);
+        spa.tank().fill(new net.neoforged.neoforge.fluids.FluidStack(
+                net.minecraft.world.level.material.Fluids.WATER, 3000),
+                net.neoforged.neoforge.fluids.capability.IFluidHandler.FluidAction.EXECUTE);
+        spa.setItem(0, new ItemStack(ModItems.BATH_SALTS.get(), 3));
+        BlockPos where = helper.absolutePos(at);
+        for (int tick = 0; tick < 81; tick++) {
+            me.moonscenty.thaumicrekindled.block.entity.SpaBlockEntity.tick(helper.getLevel(), where,
+                    helper.getLevel().getBlockState(where), spa);
+        }
+        helper.assertTrue(helper.getLevel().getFluidState(where.above()).is(
+                me.moonscenty.thaumicrekindled.registry.ModFluids.PURIFYING.get()), "a pool of it over the spa");
+        int pools = 0;
+        for (int x = -2; x <= 2; x++) {
+            for (int z = -2; z <= 2; z++) {
+                if (helper.getLevel().getFluidState(where.above().offset(x, 0, z)).isSourceOfType(
+                        me.moonscenty.thaumicrekindled.registry.ModFluids.PURIFYING.get())) {
+                    pools++;
+                }
+            }
+        }
+        helper.assertValueEqual(pools, 3, "three pours, three still blocks of it");
+        helper.assertValueEqual(spa.tank().getFluidAmount(), 0, "all the water gone");
+        helper.assertTrue(spa.getItem(0).isEmpty(), "and all the salts");
+        helper.succeed();
+    }
+
+    @GameTest(template = TEMPLATE)
+    public static void aSpaPoursItsTankUnmixed(GameTestHelper helper) {
+        BlockPos at = new BlockPos(3, 2, 3);
+        helper.setBlock(at, ModBlocks.SPA.get());
+        var spa = (me.moonscenty.thaumicrekindled.block.entity.SpaBlockEntity) helper.getBlockEntity(at);
+        spa.toggleMixing();
+        spa.tank().fill(new net.neoforged.neoforge.fluids.FluidStack(
+                net.minecraft.world.level.material.Fluids.WATER, 1000),
+                net.neoforged.neoforge.fluids.capability.IFluidHandler.FluidAction.EXECUTE);
+        BlockPos where = helper.absolutePos(at);
+        me.moonscenty.thaumicrekindled.block.entity.SpaBlockEntity.tick(helper.getLevel(), where,
+                helper.getLevel().getBlockState(where), spa);
+        helper.assertBlockPresent(Blocks.WATER, at.above());
+        helper.succeed();
+    }
+
+    @GameTest(template = TEMPLATE)
+    public static void aRechargePedestalFillsAWand(GameTestHelper helper) {
+        BlockPos at = new BlockPos(3, 2, 3);
+        // TC4: it draws a point at a time from an aura node within eight blocks
+        BlockPos nodeAt = at.offset(4, 2, 0);
+        me.moonscenty.thaumicrekindled.aura.node.NodeGeneration.createNodeAt(helper.getLevel(), helper.absolutePos(nodeAt),
+                me.moonscenty.thaumicrekindled.aura.node.NodeType.NORMAL, null, me.moonscenty.thaumicrekindled.aspect.AspectList
+                        .of(me.moonscenty.thaumicrekindled.registry.ModAspects.AIR, 20));
+        var node = (me.moonscenty.thaumicrekindled.aura.node.AuraNodeBlockEntity) helper.getBlockEntity(nodeAt);
+        helper.setBlock(at, ModBlocks.RECHARGE_PEDESTAL.get());
+        var player = helper.makeMockPlayer(net.minecraft.world.level.GameType.SURVIVAL);
+        ItemStack wand = me.moonscenty.thaumicrekindled.item.WandItem.of(me.moonscenty.thaumicrekindled.registry.ModWandParts.SILVERWOOD,
+                me.moonscenty.thaumicrekindled.registry.ModWandParts.GOLD);
+        player.setItemInHand(net.minecraft.world.InteractionHand.MAIN_HAND, wand);
+        helper.useBlock(at, player);
+        var pedestal = (me.moonscenty.thaumicrekindled.block.entity.RechargePedestalBlockEntity) helper.getBlockEntity(at);
+        helper.assertTrue(player.getMainHandItem().isEmpty(), "the wand went onto the pedestal");
+        BlockPos where = helper.absolutePos(at);
+        for (int tick = 0; tick < 5; tick++) {
+            me.moonscenty.thaumicrekindled.block.entity.RechargePedestalBlockEntity.tick(helper.getLevel(), where,
+                    helper.getLevel().getBlockState(where), pedestal);
+        }
+        ItemStack held = pedestal.getItem(0);
+        int aer = ((me.moonscenty.thaumicrekindled.item.WandItem) held.getItem()).held(held,
+                me.moonscenty.thaumicrekindled.registry.ModAspects.AIR);
+        helper.assertValueEqual(aer, 1, "it drew a point of aer");
+        helper.assertValueEqual(node.amount(me.moonscenty.thaumicrekindled.registry.ModAspects.AIR), 19, "out of the node");
+        helper.useBlock(at, player);
+        helper.assertTrue(player.getMainHandItem().getItem() instanceof me.moonscenty.thaumicrekindled.item.WandItem,
+                "and gave it back");
+        helper.succeed();
+    }
+
+}

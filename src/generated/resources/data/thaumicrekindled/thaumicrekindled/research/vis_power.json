@@ -1,0 +1,55 @@
+{
+  "category": "thaumicrekindled:thaumaturgy",
+  "column": -5,
+  "complexity": 2,
+  "icon": "thaumicrekindled:node_transducer",
+  "pages": [
+    {
+      "type": "text",
+      "key": "research.thaumicrekindled.vis_power.page"
+    },
+    {
+      "type": "recipe",
+      "recipe": "thaumicrekindled:node_transducer"
+    },
+    {
+      "type": "text",
+      "key": "research.thaumicrekindled.vis_power.page.2"
+    },
+    {
+      "type": "text",
+      "key": "research.thaumicrekindled.vis_power.page.3"
+    },
+    {
+      "type": "recipe",
+      "recipe": "thaumicrekindled:vis_relay"
+    },
+    {
+      "type": "text",
+      "key": "research.thaumicrekindled.vis_power.page.4"
+    },
+    {
+      "type": "text",
+      "key": "research.thaumicrekindled.vis_power.page.5"
+    }
+  ],
+  "parents": [
+    "thaumicrekindled:node_stabilizer"
+  ],
+  "requirements": [
+    {
+      "amount": 3,
+      "aspect": "thaumicrekindled:auram"
+    },
+    {
+      "amount": 3,
+      "aspect": "thaumicrekindled:machina"
+    },
+    {
+      "amount": 6,
+      "aspect": "thaumicrekindled:potentia"
+    }
+  ],
+  "row": -6,
+  "special": true
+}

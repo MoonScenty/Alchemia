@@ -1,0 +1,22 @@
+{
+  "type": "thaumicrekindled:infusion",
+  "central": {
+    "tag": "minecraft:enchantable/sword"
+  },
+  "enchants": "minecraft:knockback",
+  "essentia": {
+    "thaumicrekindled:motus": 3,
+    "thaumicrekindled:praecantatio": 4,
+    "thaumicrekindled:telum": 3
+  },
+  "instability": 1,
+  "research": "thaumicrekindled:infusion_enchantment",
+  "ring": [
+    {
+      "item": "minecraft:piston"
+    },
+    {
+      "item": "thaumicrekindled:salis_mundus"
+    }
+  ]
+}

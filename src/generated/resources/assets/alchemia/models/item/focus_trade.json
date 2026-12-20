@@ -1,7 +1,0 @@
-{
-  "parent": "minecraft:item/generated",
-  "textures": {
-    "layer0": "alchemia:item/wand/focus_trade_ornament",
-    "layer1": "alchemia:item/wand/focus_trade"
-  }
-}

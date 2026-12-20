@@ -1,15 +1,15 @@
 {
   "values": [
-    "alchemia:mundane_ring",
-    "alchemia:protection_ring",
-    "alchemia:runic_ring",
-    "alchemia:charged_runic_ring",
-    "alchemia:revitalizing_runic_ring",
-    "alchemia:apprentice_ring_air",
-    "alchemia:apprentice_ring_earth",
-    "alchemia:apprentice_ring_fire",
-    "alchemia:apprentice_ring_water",
-    "alchemia:apprentice_ring_order",
-    "alchemia:apprentice_ring_entropy"
+    "thaumicrekindled:mundane_ring",
+    "thaumicrekindled:protection_ring",
+    "thaumicrekindled:runic_ring",
+    "thaumicrekindled:charged_runic_ring",
+    "thaumicrekindled:revitalizing_runic_ring",
+    "thaumicrekindled:apprentice_ring_air",
+    "thaumicrekindled:apprentice_ring_earth",
+    "thaumicrekindled:apprentice_ring_fire",
+    "thaumicrekindled:apprentice_ring_water",
+    "thaumicrekindled:apprentice_ring_order",
+    "thaumicrekindled:apprentice_ring_entropy"
   ]
 }

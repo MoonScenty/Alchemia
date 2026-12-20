@@ -1,0 +1,25 @@
+{
+  "type": "thaumicrekindled:infusion",
+  "central": {
+    "tag": "minecraft:enchantable/bow"
+  },
+  "enchants": "minecraft:flame",
+  "essentia": {
+    "thaumicrekindled:ignis": 8,
+    "thaumicrekindled:praecantatio": 4,
+    "thaumicrekindled:telum": 4
+  },
+  "instability": 3,
+  "research": "thaumicrekindled:infusion_enchantment",
+  "ring": [
+    {
+      "item": "minecraft:bow"
+    },
+    {
+      "item": "minecraft:blaze_powder"
+    },
+    {
+      "item": "thaumicrekindled:salis_mundus"
+    }
+  ]
+}

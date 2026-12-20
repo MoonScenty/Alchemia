@@ -1,0 +1,43 @@
+{
+  "category": "thaumicrekindled:artifice",
+  "column": 0,
+  "icon": "thaumicrekindled:enchanted_fabric",
+  "pages": [
+    {
+      "type": "text",
+      "key": "research.thaumicrekindled.ench_fabric.page"
+    },
+    {
+      "type": "recipe",
+      "recipe": "thaumicrekindled:enchanted_fabric"
+    },
+    {
+      "type": "text",
+      "key": "research.thaumicrekindled.ench_fabric.page.2"
+    },
+    {
+      "type": "recipe",
+      "recipe": "thaumicrekindled:cloth_chest"
+    },
+    {
+      "type": "recipe",
+      "recipe": "thaumicrekindled:cloth_legs"
+    },
+    {
+      "type": "recipe",
+      "recipe": "thaumicrekindled:cloth_boots"
+    }
+  ],
+  "requirements": [
+    {
+      "amount": 3,
+      "aspect": "thaumicrekindled:pannus"
+    },
+    {
+      "amount": 3,
+      "aspect": "thaumicrekindled:praecantatio"
+    }
+  ],
+  "row": 3,
+  "secondary": true
+}

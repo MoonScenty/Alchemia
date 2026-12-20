@@ -1,0 +1,15 @@
+{
+  "type": "thaumicrekindled:crucible",
+  "aspects": {
+    "thaumicrekindled:metallum": 1,
+    "thaumicrekindled:ordo": 1
+  },
+  "catalyst": {
+    "tag": "c:ores/gold"
+  },
+  "research": "thaumicrekindled:pure_gold",
+  "result": {
+    "count": 1,
+    "id": "thaumicrekindled:gold_cluster"
+  }
+}

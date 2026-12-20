@@ -1,8 +1,8 @@
 {
   "values": [
-    "alchemia:air_arrow",
-    "alchemia:order_arrow",
-    "alchemia:dissolve",
-    "alchemia:taint"
+    "thaumicrekindled:air_arrow",
+    "thaumicrekindled:order_arrow",
+    "thaumicrekindled:dissolve",
+    "thaumicrekindled:taint"
   ]
 }

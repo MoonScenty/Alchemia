@@ -1,0 +1,33 @@
+{
+  "category": "thaumicrekindled:thaumaturgy",
+  "column": 3,
+  "icon": "thaumicrekindled:wand_cap_gold",
+  "pages": [
+    {
+      "type": "text",
+      "key": "research.thaumicrekindled.cap_gold.page"
+    },
+    {
+      "type": "recipe",
+      "recipe": "thaumicrekindled:wand_cap_gold"
+    }
+  ],
+  "parents": [
+    "thaumicrekindled:basic_thaumaturgy"
+  ],
+  "requirements": [
+    {
+      "amount": 3,
+      "aspect": "thaumicrekindled:metallum"
+    },
+    {
+      "amount": 3,
+      "aspect": "thaumicrekindled:lucrum"
+    },
+    {
+      "amount": 3,
+      "aspect": "thaumicrekindled:instrumentum"
+    }
+  ],
+  "row": 2
+}

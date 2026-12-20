@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "enabled=false": {
+      "model": "thaumicrekindled:block/levitator_off"
+    },
+    "enabled=true": {
+      "model": "thaumicrekindled:block/levitator_on"
+    }
+  }
+}

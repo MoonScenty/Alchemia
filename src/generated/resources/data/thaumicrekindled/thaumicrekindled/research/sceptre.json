@@ -1,0 +1,44 @@
+{
+  "category": "thaumicrekindled:thaumaturgy",
+  "column": 0,
+  "complexity": 3,
+  "concealed": true,
+  "icon": "thaumicrekindled:wand",
+  "icon_components": {
+    "thaumicrekindled:sceptre": {},
+    "thaumicrekindled:wand_cap": "thaumicrekindled:thaumium",
+    "thaumicrekindled:wand_rod": "thaumicrekindled:silverwood"
+  },
+  "pages": [
+    {
+      "type": "text",
+      "key": "research.thaumicrekindled.sceptre.page"
+    },
+    {
+      "type": "recipe",
+      "recipe": "thaumicrekindled:arcane_sceptre"
+    }
+  ],
+  "parents": [
+    "thaumicrekindled:rod_silverwood"
+  ],
+  "requirements": [
+    {
+      "amount": 6,
+      "aspect": "thaumicrekindled:instrumentum"
+    },
+    {
+      "amount": 6,
+      "aspect": "thaumicrekindled:fabrico"
+    },
+    {
+      "amount": 6,
+      "aspect": "thaumicrekindled:arbor"
+    },
+    {
+      "amount": 9,
+      "aspect": "thaumicrekindled:praecantatio"
+    }
+  ],
+  "row": 4
+}

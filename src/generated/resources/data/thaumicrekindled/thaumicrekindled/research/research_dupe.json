@@ -1,0 +1,40 @@
+{
+  "category": "thaumicrekindled:basics",
+  "column": 4,
+  "complexity": 3,
+  "icon": "minecraft:air",
+  "pages": [
+    {
+      "type": "text",
+      "key": "research.thaumicrekindled.research_dupe.page"
+    }
+  ],
+  "parents": [
+    "thaumicrekindled:researcher2"
+  ],
+  "requirements": [
+    {
+      "amount": 6,
+      "aspect": "thaumicrekindled:cognitio"
+    },
+    {
+      "amount": 3,
+      "aspect": "thaumicrekindled:permutatio"
+    },
+    {
+      "amount": 3,
+      "aspect": "thaumicrekindled:sensus"
+    },
+    {
+      "amount": 3,
+      "aspect": "thaumicrekindled:lucrum"
+    },
+    {
+      "amount": 3,
+      "aspect": "thaumicrekindled:fabrico"
+    }
+  ],
+  "round": true,
+  "row": 5,
+  "texture": "thaumicrekindled:textures/gui/research_icon/research_dupe.png"
+}

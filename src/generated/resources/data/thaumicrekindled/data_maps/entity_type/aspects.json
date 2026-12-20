@@ -1,0 +1,329 @@
+{
+  "values": {
+    "minecraft:bat": {
+      "thaumicrekindled:aer": 1,
+      "thaumicrekindled:bestia": 1,
+      "thaumicrekindled:volatus": 1
+    },
+    "minecraft:blaze": {
+      "thaumicrekindled:alienis": 4,
+      "thaumicrekindled:ignis": 1
+    },
+    "minecraft:boat": {
+      "thaumicrekindled:aqua": 2,
+      "thaumicrekindled:machina": 2
+    },
+    "minecraft:cat": {
+      "thaumicrekindled:bestia": 3,
+      "thaumicrekindled:perditio": 3
+    },
+    "minecraft:cave_spider": {
+      "thaumicrekindled:bestia": 2,
+      "thaumicrekindled:terra": 1,
+      "thaumicrekindled:venenum": 2
+    },
+    "minecraft:chest_minecart": {
+      "thaumicrekindled:aer": 1,
+      "thaumicrekindled:machina": 3,
+      "thaumicrekindled:vacuos": 1
+    },
+    "minecraft:chicken": {
+      "thaumicrekindled:aer": 1,
+      "thaumicrekindled:bestia": 2,
+      "thaumicrekindled:volatus": 2
+    },
+    "minecraft:cow": {
+      "thaumicrekindled:bestia": 3,
+      "thaumicrekindled:terra": 3
+    },
+    "minecraft:creeper": {
+      "thaumicrekindled:herba": 2,
+      "thaumicrekindled:ignis": 2
+    },
+    "minecraft:donkey": {
+      "thaumicrekindled:aer": 1,
+      "thaumicrekindled:bestia": 4,
+      "thaumicrekindled:terra": 1
+    },
+    "minecraft:end_crystal": {
+      "thaumicrekindled:alienis": 3,
+      "thaumicrekindled:praecantatio": 3,
+      "thaumicrekindled:sano": 3
+    },
+    "minecraft:ender_dragon": {
+      "thaumicrekindled:alienis": 20,
+      "thaumicrekindled:bestia": 20,
+      "thaumicrekindled:perditio": 20
+    },
+    "minecraft:enderman": {
+      "thaumicrekindled:aer": 2,
+      "thaumicrekindled:alienis": 4,
+      "thaumicrekindled:iter": 2
+    },
+    "minecraft:experience_orb": {
+      "thaumicrekindled:cognitio": 5
+    },
+    "minecraft:furnace_minecart": {
+      "thaumicrekindled:aer": 1,
+      "thaumicrekindled:ignis": 1,
+      "thaumicrekindled:machina": 3
+    },
+    "minecraft:ghast": {
+      "thaumicrekindled:exanimis": 3,
+      "thaumicrekindled:ignis": 2
+    },
+    "minecraft:giant": {
+      "thaumicrekindled:exanimis": 4,
+      "thaumicrekindled:humanus": 3,
+      "thaumicrekindled:terra": 3
+    },
+    "minecraft:hopper_minecart": {
+      "thaumicrekindled:aer": 1,
+      "thaumicrekindled:machina": 3,
+      "thaumicrekindled:permutatio": 1
+    },
+    "minecraft:horse": {
+      "thaumicrekindled:aer": 1,
+      "thaumicrekindled:bestia": 4,
+      "thaumicrekindled:terra": 1
+    },
+    "minecraft:iron_golem": {
+      "thaumicrekindled:metallum": 4,
+      "thaumicrekindled:terra": 3
+    },
+    "minecraft:item_frame": {
+      "thaumicrekindled:pannus": 1,
+      "thaumicrekindled:sensus": 3
+    },
+    "minecraft:magma_cube": {
+      "thaumicrekindled:ignis": 2,
+      "thaumicrekindled:limus": 3
+    },
+    "minecraft:minecart": {
+      "thaumicrekindled:aer": 2,
+      "thaumicrekindled:machina": 3
+    },
+    "minecraft:mooshroom": {
+      "thaumicrekindled:bestia": 3,
+      "thaumicrekindled:herba": 1,
+      "thaumicrekindled:terra": 2
+    },
+    "minecraft:mule": {
+      "thaumicrekindled:aer": 1,
+      "thaumicrekindled:bestia": 4,
+      "thaumicrekindled:terra": 1
+    },
+    "minecraft:ocelot": {
+      "thaumicrekindled:bestia": 3,
+      "thaumicrekindled:perditio": 3
+    },
+    "minecraft:painting": {
+      "thaumicrekindled:pannus": 3,
+      "thaumicrekindled:sensus": 5
+    },
+    "minecraft:pig": {
+      "thaumicrekindled:bestia": 2,
+      "thaumicrekindled:terra": 2
+    },
+    "minecraft:sheep": {
+      "thaumicrekindled:bestia": 2,
+      "thaumicrekindled:terra": 2
+    },
+    "minecraft:silverfish": {
+      "thaumicrekindled:bestia": 1,
+      "thaumicrekindled:terra": 1
+    },
+    "minecraft:skeleton": {
+      "thaumicrekindled:exanimis": 3,
+      "thaumicrekindled:humanus": 1,
+      "thaumicrekindled:terra": 1
+    },
+    "minecraft:skeleton_horse": {
+      "thaumicrekindled:aer": 1,
+      "thaumicrekindled:bestia": 4,
+      "thaumicrekindled:terra": 1
+    },
+    "minecraft:slime": {
+      "thaumicrekindled:aqua": 2,
+      "thaumicrekindled:limus": 2
+    },
+    "minecraft:snow_golem": {
+      "thaumicrekindled:aqua": 1,
+      "thaumicrekindled:gelum": 3
+    },
+    "minecraft:spawner_minecart": {
+      "thaumicrekindled:aer": 1,
+      "thaumicrekindled:machina": 3,
+      "thaumicrekindled:praecantatio": 1
+    },
+    "minecraft:spider": {
+      "thaumicrekindled:bestia": 3,
+      "thaumicrekindled:perditio": 2
+    },
+    "minecraft:squid": {
+      "thaumicrekindled:aqua": 2,
+      "thaumicrekindled:bestia": 2
+    },
+    "minecraft:tnt_minecart": {
+      "thaumicrekindled:aer": 1,
+      "thaumicrekindled:ignis": 1,
+      "thaumicrekindled:machina": 3
+    },
+    "minecraft:villager": {
+      "thaumicrekindled:aer": 2,
+      "thaumicrekindled:humanus": 3
+    },
+    "minecraft:witch": {
+      "thaumicrekindled:humanus": 3,
+      "thaumicrekindled:ignis": 1,
+      "thaumicrekindled:praecantatio": 2
+    },
+    "minecraft:wither": {
+      "thaumicrekindled:exanimis": 20,
+      "thaumicrekindled:ignis": 15,
+      "thaumicrekindled:perditio": 20
+    },
+    "minecraft:wither_skeleton": {
+      "thaumicrekindled:exanimis": 4,
+      "thaumicrekindled:humanus": 1,
+      "thaumicrekindled:ignis": 2
+    },
+    "minecraft:wolf": {
+      "thaumicrekindled:bestia": 3,
+      "thaumicrekindled:terra": 3
+    },
+    "minecraft:zombie": {
+      "thaumicrekindled:exanimis": 2,
+      "thaumicrekindled:humanus": 1,
+      "thaumicrekindled:terra": 1
+    },
+    "minecraft:zombie_horse": {
+      "thaumicrekindled:aer": 1,
+      "thaumicrekindled:bestia": 4,
+      "thaumicrekindled:terra": 1
+    },
+    "minecraft:zombie_villager": {
+      "thaumicrekindled:exanimis": 2,
+      "thaumicrekindled:humanus": 1,
+      "thaumicrekindled:terra": 1
+    },
+    "minecraft:zombified_piglin": {
+      "thaumicrekindled:exanimis": 4,
+      "thaumicrekindled:ignis": 2
+    },
+    "thaumicrekindled:angry_zombie": {
+      "thaumicrekindled:cognitio": 1,
+      "thaumicrekindled:exanimis": 3,
+      "thaumicrekindled:humanus": 1,
+      "thaumicrekindled:terra": 1
+    },
+    "thaumicrekindled:cultist_cleric": {
+      "thaumicrekindled:alienis": 1,
+      "thaumicrekindled:humanus": 2,
+      "thaumicrekindled:perditio": 1
+    },
+    "thaumicrekindled:cultist_knight": {
+      "thaumicrekindled:alienis": 1,
+      "thaumicrekindled:humanus": 2,
+      "thaumicrekindled:perditio": 1
+    },
+    "thaumicrekindled:eldritch_guardian": {
+      "thaumicrekindled:alienis": 4,
+      "thaumicrekindled:exanimis": 4,
+      "thaumicrekindled:mortuus": 2
+    },
+    "thaumicrekindled:eldritch_orb": {
+      "thaumicrekindled:alienis": 2,
+      "thaumicrekindled:mortuus": 2
+    },
+    "thaumicrekindled:firebat": {
+      "thaumicrekindled:bestia": 2,
+      "thaumicrekindled:ignis": 2,
+      "thaumicrekindled:volatus": 1
+    },
+    "thaumicrekindled:furious_zombie": {
+      "thaumicrekindled:cognitio": 1,
+      "thaumicrekindled:exanimis": 4,
+      "thaumicrekindled:humanus": 2,
+      "thaumicrekindled:terra": 2
+    },
+    "thaumicrekindled:golem": {
+      "thaumicrekindled:aer": 2,
+      "thaumicrekindled:praecantatio": 2,
+      "thaumicrekindled:terra": 2
+    },
+    "thaumicrekindled:mind_spider": {
+      "thaumicrekindled:ignis": 2,
+      "thaumicrekindled:vitium": 2
+    },
+    "thaumicrekindled:pech": {
+      "thaumicrekindled:humanus": 2,
+      "thaumicrekindled:permutatio": 2,
+      "thaumicrekindled:praecantatio": 2
+    },
+    "thaumicrekindled:primal_orb": {
+      "thaumicrekindled:aer": 5,
+      "thaumicrekindled:perditio": 10,
+      "thaumicrekindled:potentia": 10,
+      "thaumicrekindled:praecantatio": 10
+    },
+    "thaumicrekindled:taint_crawler": {
+      "thaumicrekindled:terra": 1,
+      "thaumicrekindled:vitium": 1
+    },
+    "thaumicrekindled:taint_spore": {
+      "thaumicrekindled:aer": 2,
+      "thaumicrekindled:vitium": 2
+    },
+    "thaumicrekindled:taint_spore_swarmer": {
+      "thaumicrekindled:aer": 2,
+      "thaumicrekindled:vitium": 2
+    },
+    "thaumicrekindled:taint_swarm": {
+      "thaumicrekindled:aer": 3,
+      "thaumicrekindled:vitium": 3
+    },
+    "thaumicrekindled:taintacle": {
+      "thaumicrekindled:aqua": 2,
+      "thaumicrekindled:vitium": 3
+    },
+    "thaumicrekindled:taintacle_tiny": {
+      "thaumicrekindled:aqua": 1,
+      "thaumicrekindled:vitium": 1
+    },
+    "thaumicrekindled:tainted_chicken": {
+      "thaumicrekindled:aer": 1,
+      "thaumicrekindled:vitium": 2,
+      "thaumicrekindled:volatus": 2
+    },
+    "thaumicrekindled:tainted_cow": {
+      "thaumicrekindled:terra": 3,
+      "thaumicrekindled:vitium": 3
+    },
+    "thaumicrekindled:tainted_creeper": {
+      "thaumicrekindled:ignis": 2,
+      "thaumicrekindled:vitium": 2
+    },
+    "thaumicrekindled:tainted_pig": {
+      "thaumicrekindled:terra": 2,
+      "thaumicrekindled:vitium": 2
+    },
+    "thaumicrekindled:tainted_sheep": {
+      "thaumicrekindled:terra": 2,
+      "thaumicrekindled:vitium": 2
+    },
+    "thaumicrekindled:tainted_villager": {
+      "thaumicrekindled:aer": 2,
+      "thaumicrekindled:vitium": 3
+    },
+    "thaumicrekindled:thaumic_slime": {
+      "thaumicrekindled:aqua": 1,
+      "thaumicrekindled:limus": 2,
+      "thaumicrekindled:praecantatio": 1
+    },
+    "thaumicrekindled:wisp": {
+      "thaumicrekindled:aer": 1,
+      "thaumicrekindled:praecantatio": 1
+    }
+  }
+}

@@ -1,0 +1,54 @@
+{
+  "category": "thaumicrekindled:eldritch",
+  "column": 0,
+  "complexity": 3,
+  "concealed": true,
+  "icon": "thaumicrekindled:void_robe_helm",
+  "pages": [
+    {
+      "type": "text",
+      "key": "research.thaumicrekindled.armor_void_fortress.page"
+    },
+    {
+      "type": "recipe",
+      "recipe": "thaumicrekindled:void_robe_helm"
+    },
+    {
+      "type": "recipe",
+      "recipe": "thaumicrekindled:void_robe_chest"
+    },
+    {
+      "type": "recipe",
+      "recipe": "thaumicrekindled:void_robe_legs"
+    }
+  ],
+  "parents": [
+    "thaumicrekindled:void_metal",
+    "thaumicrekindled:ench_fabric",
+    "thaumicrekindled:eldritch_major"
+  ],
+  "requirements": [
+    {
+      "amount": 5,
+      "aspect": "thaumicrekindled:tutamen"
+    },
+    {
+      "amount": 3,
+      "aspect": "thaumicrekindled:alienis"
+    },
+    {
+      "amount": 3,
+      "aspect": "thaumicrekindled:pannus"
+    },
+    {
+      "amount": 3,
+      "aspect": "thaumicrekindled:tenebrae"
+    },
+    {
+      "amount": 5,
+      "aspect": "thaumicrekindled:vacuos"
+    }
+  ],
+  "row": -3,
+  "secondary": true
+}

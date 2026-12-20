@@ -1,0 +1,53 @@
+{
+  "category": "thaumicrekindled:artifice",
+  "column": -8,
+  "complexity": 2,
+  "hidden": true,
+  "icon": "thaumicrekindled:fortress_helm",
+  "pages": [
+    {
+      "type": "text",
+      "key": "research.thaumicrekindled.armor_fortress.page"
+    },
+    {
+      "type": "text",
+      "key": "research.thaumicrekindled.armor_fortress.page.2"
+    },
+    {
+      "type": "recipe",
+      "recipe": "thaumicrekindled:fortress_helm"
+    },
+    {
+      "type": "recipe",
+      "recipe": "thaumicrekindled:fortress_chest"
+    },
+    {
+      "type": "recipe",
+      "recipe": "thaumicrekindled:fortress_legs"
+    }
+  ],
+  "parents": [
+    "thaumicrekindled:thaumium",
+    "thaumicrekindled:infusion_enchantment"
+  ],
+  "requirements": [
+    {
+      "amount": 3,
+      "aspect": "thaumicrekindled:metallum"
+    },
+    {
+      "amount": 5,
+      "aspect": "thaumicrekindled:tutamen"
+    },
+    {
+      "amount": 5,
+      "aspect": "thaumicrekindled:fabrico"
+    }
+  ],
+  "row": 9,
+  "triggers": {
+    "aspects": [
+      "thaumicrekindled:tutamen"
+    ]
+  }
+}

@@ -1,0 +1,34 @@
+{
+  "category": "thaumicrekindled:thaumaturgy",
+  "column": 4,
+  "hidden_parents": [
+    "thaumicrekindled:focal_manipulation"
+  ],
+  "icon": "minecraft:air",
+  "pages": [
+    {
+      "type": "text",
+      "key": "research.thaumicrekindled.vamp_bat.page"
+    }
+  ],
+  "parents": [
+    "thaumicrekindled:focus_hellbat"
+  ],
+  "requirements": [
+    {
+      "amount": 5,
+      "aspect": "thaumicrekindled:fames"
+    },
+    {
+      "amount": 5,
+      "aspect": "thaumicrekindled:victus"
+    },
+    {
+      "amount": 5,
+      "aspect": "thaumicrekindled:praecantatio"
+    }
+  ],
+  "row": -8,
+  "secondary": true,
+  "texture": "thaumicrekindled:textures/gui/research_icon/vamp_bat.png"
+}

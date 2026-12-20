@@ -1,12 +1,12 @@
 {
   "values": [
-    "alchemia:fortress_legs",
-    "alchemia:crimson_robe_legs",
-    "alchemia:crimson_plate_legs",
-    "alchemia:crimson_praetor_legs",
-    "alchemia:cloth_legs",
-    "alchemia:void_robe_legs",
-    "alchemia:thaumium_leggings",
-    "alchemia:void_leggings"
+    "thaumicrekindled:fortress_legs",
+    "thaumicrekindled:crimson_robe_legs",
+    "thaumicrekindled:crimson_plate_legs",
+    "thaumicrekindled:crimson_praetor_legs",
+    "thaumicrekindled:cloth_legs",
+    "thaumicrekindled:void_robe_legs",
+    "thaumicrekindled:thaumium_leggings",
+    "thaumicrekindled:void_leggings"
   ]
 }

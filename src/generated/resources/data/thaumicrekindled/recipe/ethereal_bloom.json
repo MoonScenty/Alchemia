@@ -1,0 +1,17 @@
+{
+  "type": "thaumicrekindled:crucible",
+  "aspects": {
+    "thaumicrekindled:herba": 16,
+    "thaumicrekindled:praecantatio": 16,
+    "thaumicrekindled:sano": 16,
+    "thaumicrekindled:vitium": 8
+  },
+  "catalyst": {
+    "item": "thaumicrekindled:shimmerleaf"
+  },
+  "research": "thaumicrekindled:ethereal_bloom",
+  "result": {
+    "count": 1,
+    "id": "thaumicrekindled:ethereal_bloom"
+  }
+}

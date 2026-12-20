@@ -1,0 +1,16 @@
+{
+  "type": "thaumicrekindled:crucible",
+  "aspects": {
+    "thaumicrekindled:humanus": 4,
+    "thaumicrekindled:motus": 4,
+    "thaumicrekindled:spiritus": 4
+  },
+  "catalyst": {
+    "item": "minecraft:iron_block"
+  },
+  "research": "thaumicrekindled:golem_iron",
+  "result": {
+    "count": 1,
+    "id": "thaumicrekindled:iron_golem"
+  }
+}

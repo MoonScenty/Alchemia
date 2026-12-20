@@ -1,0 +1,27 @@
+{
+  "category": "thaumicrekindled:golemancy",
+  "column": -1,
+  "icon": "thaumicrekindled:hungry_chest",
+  "pages": [
+    {
+      "type": "text",
+      "key": "research.thaumicrekindled.hungry_chest.page"
+    },
+    {
+      "type": "recipe",
+      "recipe": "thaumicrekindled:hungry_chest"
+    }
+  ],
+  "requirements": [
+    {
+      "amount": 3,
+      "aspect": "thaumicrekindled:fames"
+    },
+    {
+      "amount": 3,
+      "aspect": "thaumicrekindled:vacuos"
+    }
+  ],
+  "row": 0,
+  "secondary": true
+}

@@ -1,0 +1,27 @@
+{
+  "type": "thaumicrekindled:arcane_shaped",
+  "key": {
+    "A": {
+      "item": "thaumicrekindled:fire_shard"
+    },
+    "B": {
+      "item": "thaumicrekindled:order_shard"
+    },
+    "S": {
+      "item": "thaumicrekindled:arcane_stone_bricks"
+    }
+  },
+  "pattern": [
+    "SAS",
+    "SBS"
+  ],
+  "research": "thaumicrekindled:pave_ward",
+  "result": {
+    "count": 4,
+    "id": "thaumicrekindled:barrier_stone"
+  },
+  "vis": {
+    "thaumicrekindled:ignis": 10,
+    "thaumicrekindled:ordo": 10
+  }
+}

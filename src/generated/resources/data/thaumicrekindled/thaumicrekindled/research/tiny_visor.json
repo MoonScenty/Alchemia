@@ -1,0 +1,37 @@
+{
+  "category": "thaumicrekindled:golemancy",
+  "column": 6,
+  "hidden": true,
+  "icon": "thaumicrekindled:golem_visor",
+  "pages": [
+    {
+      "type": "text",
+      "key": "research.thaumicrekindled.tiny_visor.page"
+    },
+    {
+      "type": "recipe",
+      "recipe": "thaumicrekindled:golem_visor"
+    }
+  ],
+  "requirements": [
+    {
+      "amount": 1,
+      "aspect": "thaumicrekindled:sensus"
+    },
+    {
+      "amount": 2,
+      "aspect": "thaumicrekindled:tutamen"
+    },
+    {
+      "amount": 1,
+      "aspect": "thaumicrekindled:lucrum"
+    }
+  ],
+  "row": 11,
+  "secondary": true,
+  "triggers": {
+    "aspects": [
+      "thaumicrekindled:tutamen"
+    ]
+  }
+}

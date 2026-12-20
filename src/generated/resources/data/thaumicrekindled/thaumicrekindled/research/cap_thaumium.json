@@ -1,0 +1,44 @@
+{
+  "category": "thaumicrekindled:thaumaturgy",
+  "column": 5,
+  "complexity": 2,
+  "icon": "thaumicrekindled:wand_cap_thaumium",
+  "pages": [
+    {
+      "type": "text",
+      "key": "research.thaumicrekindled.cap_thaumium.page"
+    },
+    {
+      "type": "recipe",
+      "recipe": "thaumicrekindled:wand_cap_thaumium_inert"
+    },
+    {
+      "type": "recipe",
+      "recipe": "thaumicrekindled:wand_cap_thaumium"
+    }
+  ],
+  "parents": [
+    "thaumicrekindled:cap_gold",
+    "thaumicrekindled:thaumium",
+    "thaumicrekindled:infusion"
+  ],
+  "requirements": [
+    {
+      "amount": 6,
+      "aspect": "thaumicrekindled:metallum"
+    },
+    {
+      "amount": 6,
+      "aspect": "thaumicrekindled:praecantatio"
+    },
+    {
+      "amount": 3,
+      "aspect": "thaumicrekindled:instrumentum"
+    },
+    {
+      "amount": 3,
+      "aspect": "thaumicrekindled:auram"
+    }
+  ],
+  "row": 4
+}

@@ -1,0 +1,27 @@
+{
+  "type": "thaumicrekindled:arcane_shaped",
+  "key": {
+    "B": {
+      "tag": "thaumicrekindled:shards"
+    },
+    "E": {
+      "item": "minecraft:ender_pearl"
+    },
+    "S": {
+      "item": "thaumicrekindled:arcane_stone"
+    }
+  },
+  "pattern": [
+    "SBS",
+    "BEB",
+    "SBS"
+  ],
+  "research": "thaumicrekindled:infusion",
+  "result": {
+    "count": 1,
+    "id": "thaumicrekindled:infusion_matrix"
+  },
+  "vis": {
+    "thaumicrekindled:ordo": 40
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "type": "thaumicrekindled:arcane_shaped",
+  "key": {
+    "A": {
+      "item": "thaumicrekindled:alembic"
+    },
+    "C": {
+      "item": "thaumicrekindled:alchemical_construct"
+    },
+    "P": {
+      "item": "minecraft:piston"
+    },
+    "T": {
+      "item": "thaumicrekindled:tube"
+    }
+  },
+  "pattern": [
+    " T ",
+    "ACP",
+    " T "
+  ],
+  "research": "thaumicrekindled:centrifuge",
+  "result": {
+    "count": 1,
+    "id": "thaumicrekindled:centrifuge"
+  },
+  "vis": {
+    "thaumicrekindled:aqua": 5,
+    "thaumicrekindled:ordo": 5,
+    "thaumicrekindled:perditio": 5
+  }
+}

@@ -1,0 +1,52 @@
+{
+  "category": "thaumicrekindled:alchemy",
+  "column": 9,
+  "complexity": 2,
+  "concealed": true,
+  "icon": "thaumicrekindled:tube_filter",
+  "pages": [
+    {
+      "type": "text",
+      "key": "research.thaumicrekindled.tube_filter.page"
+    },
+    {
+      "type": "recipe",
+      "recipe": "thaumicrekindled:tube_filter"
+    },
+    {
+      "type": "text",
+      "key": "research.thaumicrekindled.tube_filter.page.2"
+    },
+    {
+      "type": "recipe",
+      "recipe": "thaumicrekindled:tube_restrict"
+    },
+    {
+      "type": "recipe",
+      "recipe": "thaumicrekindled:tube_oneway"
+    }
+  ],
+  "parents": [
+    "thaumicrekindled:tubes"
+  ],
+  "requirements": [
+    {
+      "amount": 3,
+      "aspect": "thaumicrekindled:aqua"
+    },
+    {
+      "amount": 3,
+      "aspect": "thaumicrekindled:praecantatio"
+    },
+    {
+      "amount": 3,
+      "aspect": "thaumicrekindled:permutatio"
+    },
+    {
+      "amount": 3,
+      "aspect": "thaumicrekindled:ordo"
+    }
+  ],
+  "row": 1,
+  "secondary": true
+}

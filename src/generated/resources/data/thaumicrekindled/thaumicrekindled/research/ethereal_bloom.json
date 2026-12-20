@@ -1,0 +1,49 @@
+{
+  "category": "thaumicrekindled:alchemy",
+  "column": -2,
+  "complexity": 2,
+  "concealed": true,
+  "hidden": true,
+  "icon": "thaumicrekindled:ethereal_bloom",
+  "pages": [
+    {
+      "type": "text",
+      "key": "research.thaumicrekindled.ethereal_bloom.page"
+    },
+    {
+      "type": "recipe",
+      "recipe": "thaumicrekindled:ethereal_bloom"
+    },
+    {
+      "type": "text",
+      "key": "research.thaumicrekindled.ethereal_bloom.page.2"
+    }
+  ],
+  "parents": [
+    "thaumicrekindled:crucible"
+  ],
+  "requirements": [
+    {
+      "amount": 1,
+      "aspect": "thaumicrekindled:praecantatio"
+    },
+    {
+      "amount": 6,
+      "aspect": "thaumicrekindled:herba"
+    },
+    {
+      "amount": 3,
+      "aspect": "thaumicrekindled:sano"
+    },
+    {
+      "amount": 6,
+      "aspect": "thaumicrekindled:vitium"
+    }
+  ],
+  "row": -3,
+  "triggers": {
+    "aspects": [
+      "thaumicrekindled:vitium"
+    ]
+  }
+}

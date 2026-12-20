@@ -1,0 +1,38 @@
+{
+  "category": "thaumicrekindled:alchemy",
+  "column": 8,
+  "concealed": true,
+  "icon": "thaumicrekindled:crystallizer",
+  "pages": [
+    {
+      "type": "text",
+      "key": "research.thaumicrekindled.essentia_crystal.page"
+    },
+    {
+      "type": "recipe",
+      "recipe": "thaumicrekindled:crystallizer"
+    }
+  ],
+  "parents": [
+    "thaumicrekindled:tubes"
+  ],
+  "requirements": [
+    {
+      "amount": 5,
+      "aspect": "thaumicrekindled:aqua"
+    },
+    {
+      "amount": 5,
+      "aspect": "thaumicrekindled:vitreus"
+    },
+    {
+      "amount": 3,
+      "aspect": "thaumicrekindled:permutatio"
+    },
+    {
+      "amount": 5,
+      "aspect": "thaumicrekindled:praecantatio"
+    }
+  ],
+  "row": -2
+}

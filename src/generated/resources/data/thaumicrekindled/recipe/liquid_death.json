@@ -1,0 +1,16 @@
+{
+  "type": "thaumicrekindled:crucible",
+  "aspects": {
+    "thaumicrekindled:mortuus": 32,
+    "thaumicrekindled:perditio": 32,
+    "thaumicrekindled:venenum": 32
+  },
+  "catalyst": {
+    "item": "minecraft:bucket"
+  },
+  "research": "thaumicrekindled:liquid_death",
+  "result": {
+    "count": 1,
+    "id": "thaumicrekindled:liquid_death_bucket"
+  }
+}

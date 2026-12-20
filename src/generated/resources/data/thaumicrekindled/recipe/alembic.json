@@ -1,0 +1,31 @@
+{
+  "type": "thaumicrekindled:arcane_shaped",
+  "key": {
+    "B": {
+      "item": "minecraft:bucket"
+    },
+    "F": {
+      "item": "thaumicrekindled:filter"
+    },
+    "G": {
+      "item": "minecraft:gold_ingot"
+    },
+    "I": {
+      "item": "minecraft:iron_ingot"
+    }
+  },
+  "pattern": [
+    "FIG",
+    "IBI",
+    "I I"
+  ],
+  "research": "thaumicrekindled:distil_essentia",
+  "result": {
+    "count": 1,
+    "id": "thaumicrekindled:alembic"
+  },
+  "vis": {
+    "thaumicrekindled:aer": 5,
+    "thaumicrekindled:aqua": 5
+  }
+}

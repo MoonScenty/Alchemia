@@ -1,0 +1,38 @@
+{
+  "type": "thaumicrekindled:infusion",
+  "central": {
+    "item": "thaumicrekindled:mundane_amulet"
+  },
+  "essentia": {
+    "thaumicrekindled:auram": 24,
+    "thaumicrekindled:potentia": 64,
+    "thaumicrekindled:praecantatio": 64,
+    "thaumicrekindled:vacuos": 24
+  },
+  "instability": 6,
+  "research": "thaumicrekindled:vis_amulet",
+  "result": {
+    "count": 1,
+    "id": "thaumicrekindled:vis_amulet"
+  },
+  "ring": [
+    {
+      "item": "thaumicrekindled:primal_charm"
+    },
+    {
+      "item": "thaumicrekindled:mixed_crystal"
+    },
+    {
+      "item": "thaumicrekindled:mixed_crystal"
+    },
+    {
+      "item": "thaumicrekindled:primal_charm"
+    },
+    {
+      "item": "thaumicrekindled:mixed_crystal"
+    },
+    {
+      "item": "thaumicrekindled:mixed_crystal"
+    }
+  ]
+}

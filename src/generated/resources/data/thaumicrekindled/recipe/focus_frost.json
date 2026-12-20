@@ -1,0 +1,29 @@
+{
+  "type": "thaumicrekindled:arcane_shaped",
+  "key": {
+    "#": {
+      "item": "minecraft:diamond"
+    },
+    "C": {
+      "item": "thaumicrekindled:water_shard"
+    },
+    "Q": {
+      "item": "minecraft:quartz"
+    }
+  },
+  "pattern": [
+    "CQC",
+    "Q#Q",
+    "CQC"
+  ],
+  "research": "thaumicrekindled:focus_frost",
+  "result": {
+    "count": 1,
+    "id": "thaumicrekindled:focus_frost"
+  },
+  "vis": {
+    "thaumicrekindled:aqua": 10,
+    "thaumicrekindled:ordo": 10,
+    "thaumicrekindled:perditio": 10
+  }
+}

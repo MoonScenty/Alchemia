@@ -1,9 +1,0 @@
-{
-  "feature": "alchemia:ore_infused_stone",
-  "placement": [
-    {
-      "type": "alchemia:worldgen_switch",
-      "setting": "infused_stone"
-    }
-  ]
-}

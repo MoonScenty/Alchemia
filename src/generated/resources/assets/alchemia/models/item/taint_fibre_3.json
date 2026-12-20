@@ -1,6 +1,0 @@
-{
-  "parent": "minecraft:item/generated",
-  "textures": {
-    "layer0": "alchemia:block/legacy/taint_spore_stalk_1"
-  }
-}

@@ -1,0 +1,37 @@
+{
+  "category": "thaumicrekindled:artifice",
+  "column": -7,
+  "hidden": true,
+  "icon": "thaumicrekindled:bone_bow",
+  "pages": [
+    {
+      "type": "text",
+      "key": "research.thaumicrekindled.bone_bow.page"
+    },
+    {
+      "type": "recipe",
+      "recipe": "thaumicrekindled:bone_bow"
+    }
+  ],
+  "requirements": [
+    {
+      "amount": 3,
+      "aspect": "thaumicrekindled:telum"
+    },
+    {
+      "amount": 3,
+      "aspect": "thaumicrekindled:aer"
+    },
+    {
+      "amount": 3,
+      "aspect": "thaumicrekindled:motus"
+    }
+  ],
+  "row": 1,
+  "triggers": {
+    "items": [
+      "minecraft:bow",
+      "minecraft:bone"
+    ]
+  }
+}

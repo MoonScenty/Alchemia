@@ -1,0 +1,12 @@
+{
+  "parent": "thaumicrekindled:block/tc4/cube",
+  "textures": {
+    "down": "thaumicrekindled:block/legacy/pedestal_top",
+    "east": "thaumicrekindled:block/legacy/spa_side",
+    "north": "thaumicrekindled:block/legacy/spa_side",
+    "particle": "thaumicrekindled:block/legacy/spa_side",
+    "south": "thaumicrekindled:block/legacy/spa_side",
+    "up": "thaumicrekindled:block/legacy/spa_top",
+    "west": "thaumicrekindled:block/legacy/spa_side"
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "parent": "thaumicrekindled:block/tc4/inner_stairs",
+  "textures": {
+    "bottom": "thaumicrekindled:block/ancient_stone",
+    "side": "thaumicrekindled:block/ancient_stone",
+    "top": "thaumicrekindled:block/ancient_stone"
+  }
+}

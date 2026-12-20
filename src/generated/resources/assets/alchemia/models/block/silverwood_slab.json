@@ -1,8 +1,0 @@
-{
-  "parent": "alchemia:block/tc4/slab",
-  "textures": {
-    "bottom": "alchemia:block/silverwood_planks",
-    "side": "alchemia:block/silverwood_planks",
-    "top": "alchemia:block/silverwood_planks"
-  }
-}

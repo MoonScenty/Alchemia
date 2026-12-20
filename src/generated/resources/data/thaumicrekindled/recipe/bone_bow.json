@@ -1,0 +1,28 @@
+{
+  "type": "thaumicrekindled:arcane_shaped",
+  "key": {
+    "B": {
+      "item": "minecraft:bone"
+    },
+    "E": {
+      "item": "thaumicrekindled:entropy_shard"
+    },
+    "S": {
+      "item": "minecraft:string"
+    }
+  },
+  "pattern": [
+    "SB ",
+    "SEB",
+    "SB "
+  ],
+  "research": "thaumicrekindled:bone_bow",
+  "result": {
+    "count": 1,
+    "id": "thaumicrekindled:bone_bow"
+  },
+  "vis": {
+    "thaumicrekindled:aer": 16,
+    "thaumicrekindled:perditio": 32
+  }
+}

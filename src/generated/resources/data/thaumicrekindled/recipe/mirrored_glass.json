@@ -1,0 +1,20 @@
+{
+  "type": "thaumicrekindled:arcane_shapeless",
+  "ingredients": [
+    {
+      "item": "thaumicrekindled:quicksilver"
+    },
+    {
+      "tag": "c:glass_panes"
+    }
+  ],
+  "research": "thaumicrekindled:basic_artiface",
+  "result": {
+    "count": 1,
+    "id": "thaumicrekindled:mirrored_glass"
+  },
+  "vis": {
+    "thaumicrekindled:ignis": 10,
+    "thaumicrekindled:terra": 10
+  }
+}

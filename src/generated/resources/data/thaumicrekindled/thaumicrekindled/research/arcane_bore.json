@@ -1,0 +1,52 @@
+{
+  "category": "thaumicrekindled:artifice",
+  "column": -3,
+  "complexity": 2,
+  "concealed": true,
+  "icon": "thaumicrekindled:arcane_bore",
+  "pages": [
+    {
+      "type": "text",
+      "key": "research.thaumicrekindled.arcane_bore.page"
+    },
+    {
+      "type": "recipe",
+      "recipe": "thaumicrekindled:arcane_bore"
+    },
+    {
+      "type": "text",
+      "key": "research.thaumicrekindled.arcane_bore.page.2"
+    },
+    {
+      "type": "recipe",
+      "recipe": "thaumicrekindled:arcane_bore_base"
+    },
+    {
+      "type": "text",
+      "key": "research.thaumicrekindled.arcane_bore.page.3"
+    }
+  ],
+  "parents": [
+    "thaumicrekindled:focus_excavation",
+    "thaumicrekindled:infusion"
+  ],
+  "requirements": [
+    {
+      "amount": 6,
+      "aspect": "thaumicrekindled:perfodio"
+    },
+    {
+      "amount": 3,
+      "aspect": "thaumicrekindled:motus"
+    },
+    {
+      "amount": 3,
+      "aspect": "thaumicrekindled:machina"
+    },
+    {
+      "amount": 3,
+      "aspect": "thaumicrekindled:instrumentum"
+    }
+  ],
+  "row": 8
+}

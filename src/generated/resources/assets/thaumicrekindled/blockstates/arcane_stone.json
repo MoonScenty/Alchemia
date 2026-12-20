@@ -1,0 +1,22 @@
+{
+  "variants": {
+    "": [
+      {
+        "model": "thaumicrekindled:block/arcane_stone"
+      },
+      {
+        "model": "thaumicrekindled:block/arcane_stone",
+        "x": 90
+      },
+      {
+        "model": "thaumicrekindled:block/arcane_stone",
+        "y": 90
+      },
+      {
+        "model": "thaumicrekindled:block/arcane_stone",
+        "x": 90,
+        "y": 90
+      }
+    ]
+  }
+}

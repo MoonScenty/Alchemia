@@ -1,0 +1,14 @@
+{
+  "type": "thaumicrekindled:crucible",
+  "aspects": {
+    "thaumicrekindled:metallum": 8
+  },
+  "catalyst": {
+    "item": "thaumicrekindled:void_seed"
+  },
+  "research": "thaumicrekindled:void_metal",
+  "result": {
+    "count": 1,
+    "id": "thaumicrekindled:void_ingot"
+  }
+}

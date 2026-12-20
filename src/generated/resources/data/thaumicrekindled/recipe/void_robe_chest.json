@@ -1,0 +1,40 @@
+{
+  "type": "thaumicrekindled:infusion",
+  "central": {
+    "item": "thaumicrekindled:void_chestplate"
+  },
+  "essentia": {
+    "thaumicrekindled:alienis": 16,
+    "thaumicrekindled:metallum": 24,
+    "thaumicrekindled:pannus": 24,
+    "thaumicrekindled:praecantatio": 16,
+    "thaumicrekindled:tutamen": 24,
+    "thaumicrekindled:vacuos": 24
+  },
+  "instability": 6,
+  "research": "thaumicrekindled:armor_void_fortress",
+  "result": {
+    "count": 1,
+    "id": "thaumicrekindled:void_robe_chest"
+  },
+  "ring": [
+    {
+      "item": "thaumicrekindled:cloth_chest"
+    },
+    {
+      "item": "thaumicrekindled:void_ingot"
+    },
+    {
+      "item": "thaumicrekindled:thaumium_ingot"
+    },
+    {
+      "item": "thaumicrekindled:salis_mundus"
+    },
+    {
+      "item": "thaumicrekindled:enchanted_fabric"
+    },
+    {
+      "item": "minecraft:leather"
+    }
+  ]
+}

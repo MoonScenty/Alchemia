@@ -1,0 +1,40 @@
+{
+  "category": "thaumicrekindled:thaumaturgy",
+  "column": 7,
+  "complexity": 2,
+  "concealed": true,
+  "icon": "thaumicrekindled:focus_hole",
+  "pages": [
+    {
+      "type": "text",
+      "key": "research.thaumicrekindled.focus_portable_hole.page"
+    },
+    {
+      "type": "recipe",
+      "recipe": "thaumicrekindled:focus_hole"
+    }
+  ],
+  "parents": [
+    "thaumicrekindled:focus_trade",
+    "thaumicrekindled:infusion"
+  ],
+  "requirements": [
+    {
+      "amount": 3,
+      "aspect": "thaumicrekindled:iter"
+    },
+    {
+      "amount": 3,
+      "aspect": "thaumicrekindled:perditio"
+    },
+    {
+      "amount": 6,
+      "aspect": "thaumicrekindled:alienis"
+    },
+    {
+      "amount": 3,
+      "aspect": "thaumicrekindled:aer"
+    }
+  ],
+  "row": -2
+}

@@ -1,0 +1,26 @@
+{
+  "values": [
+    "minecraft:zombie",
+    "minecraft:husk",
+    "minecraft:drowned",
+    "minecraft:zombie_villager",
+    "minecraft:zombified_piglin",
+    "minecraft:spider",
+    "minecraft:cave_spider",
+    "minecraft:blaze",
+    "minecraft:enderman",
+    "minecraft:skeleton",
+    "minecraft:stray",
+    "minecraft:wither_skeleton",
+    "minecraft:bogged",
+    "minecraft:witch",
+    "thaumicrekindled:cultist_knight",
+    "thaumicrekindled:cultist_cleric",
+    "thaumicrekindled:eldritch_crab",
+    "thaumicrekindled:inhabited_zombie",
+    "thaumicrekindled:angry_zombie",
+    "thaumicrekindled:furious_zombie",
+    "thaumicrekindled:taintacle",
+    "thaumicrekindled:pech"
+  ]
+}

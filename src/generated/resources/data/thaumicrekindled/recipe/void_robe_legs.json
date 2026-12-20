@@ -1,0 +1,40 @@
+{
+  "type": "thaumicrekindled:infusion",
+  "central": {
+    "item": "thaumicrekindled:void_leggings"
+  },
+  "essentia": {
+    "thaumicrekindled:alienis": 16,
+    "thaumicrekindled:metallum": 20,
+    "thaumicrekindled:pannus": 20,
+    "thaumicrekindled:praecantatio": 16,
+    "thaumicrekindled:tutamen": 20,
+    "thaumicrekindled:vacuos": 20
+  },
+  "instability": 6,
+  "research": "thaumicrekindled:armor_void_fortress",
+  "result": {
+    "count": 1,
+    "id": "thaumicrekindled:void_robe_legs"
+  },
+  "ring": [
+    {
+      "item": "thaumicrekindled:cloth_legs"
+    },
+    {
+      "item": "thaumicrekindled:void_ingot"
+    },
+    {
+      "item": "thaumicrekindled:thaumium_ingot"
+    },
+    {
+      "item": "thaumicrekindled:salis_mundus"
+    },
+    {
+      "item": "thaumicrekindled:enchanted_fabric"
+    },
+    {
+      "item": "minecraft:leather"
+    }
+  ]
+}

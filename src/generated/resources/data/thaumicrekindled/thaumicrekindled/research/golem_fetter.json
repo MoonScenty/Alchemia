@@ -1,0 +1,30 @@
+{
+  "category": "thaumicrekindled:golemancy",
+  "column": 4,
+  "icon": "thaumicrekindled:golem_fetter",
+  "pages": [
+    {
+      "type": "text",
+      "key": "research.thaumicrekindled.golem_fetter.page"
+    },
+    {
+      "type": "recipe",
+      "recipe": "thaumicrekindled:golem_fetter"
+    }
+  ],
+  "parents": [
+    "thaumicrekindled:golem_stone"
+  ],
+  "requirements": [
+    {
+      "amount": 3,
+      "aspect": "thaumicrekindled:vinculum"
+    },
+    {
+      "amount": 3,
+      "aspect": "thaumicrekindled:machina"
+    }
+  ],
+  "row": 8,
+  "secondary": true
+}

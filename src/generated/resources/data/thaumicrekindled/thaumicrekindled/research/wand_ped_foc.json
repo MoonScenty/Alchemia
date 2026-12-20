@@ -1,0 +1,44 @@
+{
+  "category": "thaumicrekindled:thaumaturgy",
+  "column": -10,
+  "complexity": 3,
+  "concealed": true,
+  "icon": "thaumicrekindled:compound_recharge_focus",
+  "pages": [
+    {
+      "type": "text",
+      "key": "research.thaumicrekindled.wand_ped_foc.page"
+    },
+    {
+      "type": "recipe",
+      "recipe": "thaumicrekindled:compound_recharge_focus"
+    }
+  ],
+  "parents": [
+    "thaumicrekindled:wand_ped"
+  ],
+  "requirements": [
+    {
+      "amount": 6,
+      "aspect": "thaumicrekindled:auram"
+    },
+    {
+      "amount": 6,
+      "aspect": "thaumicrekindled:praecantatio"
+    },
+    {
+      "amount": 6,
+      "aspect": "thaumicrekindled:permutatio"
+    },
+    {
+      "amount": 3,
+      "aspect": "thaumicrekindled:potentia"
+    },
+    {
+      "amount": 3,
+      "aspect": "thaumicrekindled:instrumentum"
+    }
+  ],
+  "row": -7,
+  "secondary": true
+}

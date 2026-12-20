@@ -1,0 +1,117 @@
+{
+  "parent": "minecraft:block/block",
+  "elements": [
+    {
+      "faces": {
+        "down": {
+          "texture": "#stone",
+          "uv": [
+            0,
+            16,
+            16,
+            0
+          ]
+        },
+        "east": {
+          "texture": "#stone",
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ]
+        },
+        "north": {
+          "texture": "#stone",
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ]
+        },
+        "south": {
+          "texture": "#stone"
+        },
+        "up": {
+          "texture": "#stone"
+        },
+        "west": {
+          "texture": "#stone"
+        }
+      },
+      "from": [
+        0,
+        0,
+        0
+      ],
+      "to": [
+        16,
+        16,
+        16
+      ]
+    },
+    {
+      "faces": {
+        "down": {
+          "texture": "#ore",
+          "tintindex": 0,
+          "uv": [
+            0.08,
+            15.92,
+            15.92,
+            0.08
+          ]
+        },
+        "east": {
+          "texture": "#ore",
+          "tintindex": 0,
+          "uv": [
+            0.08,
+            0.07999992,
+            15.92,
+            15.92
+          ]
+        },
+        "north": {
+          "texture": "#ore",
+          "tintindex": 0,
+          "uv": [
+            0.08,
+            0.07999992,
+            15.92,
+            15.92
+          ]
+        },
+        "south": {
+          "texture": "#ore",
+          "tintindex": 0
+        },
+        "up": {
+          "texture": "#ore",
+          "tintindex": 0
+        },
+        "west": {
+          "texture": "#ore",
+          "tintindex": 0
+        }
+      },
+      "from": [
+        0.08,
+        0.08,
+        0.08
+      ],
+      "to": [
+        15.92,
+        15.92,
+        15.92
+      ]
+    }
+  ],
+  "render_type": "minecraft:cutout",
+  "textures": {
+    "ore": "thaumicrekindled:block/legacy/infused_ore",
+    "particle": "thaumicrekindled:block/legacy/infused_stone",
+    "stone": "thaumicrekindled:block/legacy/infused_stone"
+  }
+}

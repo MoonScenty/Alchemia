@@ -1,0 +1,29 @@
+{
+  "parent": "minecraft:item/bow",
+  "overrides": [
+    {
+      "model": "thaumicrekindled:item/bone_bow_pulling_0",
+      "predicate": {
+        "thaumicrekindled:pull": 0.0,
+        "thaumicrekindled:pulling": 1.0
+      }
+    },
+    {
+      "model": "thaumicrekindled:item/bone_bow_pulling_1",
+      "predicate": {
+        "thaumicrekindled:pull": 0.8,
+        "thaumicrekindled:pulling": 1.0
+      }
+    },
+    {
+      "model": "thaumicrekindled:item/bone_bow_pulling_2",
+      "predicate": {
+        "thaumicrekindled:pull": 1.3,
+        "thaumicrekindled:pulling": 1.0
+      }
+    }
+  ],
+  "textures": {
+    "layer0": "thaumicrekindled:item/bone_bow"
+  }
+}

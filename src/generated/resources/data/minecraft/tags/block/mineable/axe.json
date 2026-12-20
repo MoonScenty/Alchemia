@@ -1,18 +1,18 @@
 {
   "values": [
-    "alchemia:loot_crate",
-    "alchemia:banner",
-    "alchemia:centrifuge",
-    "alchemia:crystallizer",
-    "alchemia:arcane_bore",
-    "alchemia:arcane_bore_base",
-    "alchemia:bellows",
-    "alchemia:hungry_chest",
-    "alchemia:levitator",
-    "alchemia:arcane_ear",
-    "alchemia:wooden_table",
-    "alchemia:deconstruction_table",
-    "alchemia:research_table",
-    "alchemia:arcane_workbench"
+    "thaumicrekindled:loot_crate",
+    "thaumicrekindled:banner",
+    "thaumicrekindled:centrifuge",
+    "thaumicrekindled:crystallizer",
+    "thaumicrekindled:arcane_bore",
+    "thaumicrekindled:arcane_bore_base",
+    "thaumicrekindled:bellows",
+    "thaumicrekindled:hungry_chest",
+    "thaumicrekindled:levitator",
+    "thaumicrekindled:arcane_ear",
+    "thaumicrekindled:wooden_table",
+    "thaumicrekindled:deconstruction_table",
+    "thaumicrekindled:research_table",
+    "thaumicrekindled:arcane_workbench"
   ]
 }

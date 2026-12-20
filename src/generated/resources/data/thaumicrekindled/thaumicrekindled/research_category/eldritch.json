@@ -1,0 +1,6 @@
+{
+  "background": "thaumicrekindled:textures/gui/research_background/eldritch.png",
+  "icon": "thaumicrekindled:textures/gui/research_category/eldritch.png",
+  "sort_order": 5,
+  "unlocked_by": "thaumicrekindled:eldritch_minor"
+}

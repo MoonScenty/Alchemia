@@ -1,0 +1,16 @@
+{
+  "type": "thaumicrekindled:crucible",
+  "aspects": {
+    "thaumicrekindled:humanus": 8,
+    "thaumicrekindled:motus": 8,
+    "thaumicrekindled:spiritus": 8
+  },
+  "catalyst": {
+    "item": "thaumicrekindled:thaumium_block"
+  },
+  "research": "thaumicrekindled:golem_thaumium",
+  "result": {
+    "count": 1,
+    "id": "thaumicrekindled:thaumium_golem"
+  }
+}

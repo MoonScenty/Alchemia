@@ -1,0 +1,27 @@
+{
+  "type": "thaumicrekindled:infusion",
+  "central": {
+    "tag": "minecraft:enchantable/mining_loot"
+  },
+  "enchants": "minecraft:silk_touch",
+  "essentia": {
+    "thaumicrekindled:instrumentum": 16,
+    "thaumicrekindled:meto": 16,
+    "thaumicrekindled:ordo": 16,
+    "thaumicrekindled:perfodio": 16,
+    "thaumicrekindled:praecantatio": 16
+  },
+  "instability": 5,
+  "research": "thaumicrekindled:infusion_enchantment",
+  "ring": [
+    {
+      "item": "minecraft:iron_pickaxe"
+    },
+    {
+      "item": "minecraft:cobweb"
+    },
+    {
+      "item": "thaumicrekindled:salis_mundus"
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "feature": "thaumicrekindled:cinderpearl_patch",
+  "placement": [
+    {
+      "type": "thaumicrekindled:worldgen_switch",
+      "setting": "trees"
+    },
+    {
+      "type": "minecraft:rarity_filter",
+      "chance": 30
+    },
+    {
+      "type": "minecraft:in_square"
+    },
+    {
+      "type": "minecraft:heightmap",
+      "heightmap": "MOTION_BLOCKING"
+    },
+    {
+      "type": "minecraft:biome"
+    }
+  ]
+}

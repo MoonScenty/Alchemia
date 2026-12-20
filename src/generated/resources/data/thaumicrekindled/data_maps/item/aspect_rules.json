@@ -1,0 +1,387 @@
+{
+  "values": {
+    "#minecraft:boats": {
+      "add": {
+        "thaumicrekindled:aqua": 4,
+        "thaumicrekindled:iter": 4
+      },
+      "derive": true
+    },
+    "#minecraft:fence_gates": {
+      "add": {
+        "thaumicrekindled:iter": 1,
+        "thaumicrekindled:machina": 1
+      },
+      "derive": true
+    },
+    "#minecraft:wooden_buttons": {
+      "add": {
+        "thaumicrekindled:machina": 1
+      },
+      "derive": true
+    },
+    "#minecraft:wooden_doors": {
+      "add": {
+        "thaumicrekindled:machina": 1,
+        "thaumicrekindled:motus": 1
+      },
+      "derive": true
+    },
+    "#minecraft:wooden_pressure_plates": {
+      "add": {
+        "thaumicrekindled:machina": 1,
+        "thaumicrekindled:sensus": 1
+      },
+      "derive": true
+    },
+    "#minecraft:wooden_trapdoors": {
+      "add": {
+        "thaumicrekindled:motus": 1
+      },
+      "derive": true
+    },
+    "minecraft:activator_rail": {
+      "add": {
+        "thaumicrekindled:machina": 2
+      },
+      "derive": true
+    },
+    "minecraft:arrow": {
+      "add": {
+        "thaumicrekindled:telum": 1
+      },
+      "derive": true
+    },
+    "minecraft:beacon": {
+      "add": {
+        "thaumicrekindled:auram": 2,
+        "thaumicrekindled:permutatio": 2,
+        "thaumicrekindled:praecantatio": 2
+      },
+      "derive": true
+    },
+    "minecraft:book": {
+      "add": {
+        "thaumicrekindled:cognitio": 3
+      },
+      "derive": true
+    },
+    "minecraft:bookshelf": {
+      "add": {
+        "thaumicrekindled:cognitio": 8
+      },
+      "derive": true
+    },
+    "minecraft:bowl": {
+      "add": {
+        "thaumicrekindled:vacuos": 1
+      },
+      "derive": true
+    },
+    "minecraft:brewing_stand": {
+      "add": {
+        "thaumicrekindled:aqua": 2,
+        "thaumicrekindled:fabrico": 2
+      },
+      "derive": true
+    },
+    "minecraft:carrot_on_a_stick": {
+      "add": {
+        "thaumicrekindled:iter": 4
+      },
+      "derive": true
+    },
+    "minecraft:chest": {
+      "add": {
+        "thaumicrekindled:vacuos": 4
+      },
+      "derive": true
+    },
+    "minecraft:chiseled_sandstone": {
+      "add": {
+        "thaumicrekindled:praecantatio": 1
+      },
+      "like": "minecraft:sandstone",
+      "take": {
+        "thaumicrekindled:terra": 1
+      }
+    },
+    "minecraft:clock": {
+      "add": {
+        "thaumicrekindled:machina": 2
+      },
+      "derive": true
+    },
+    "minecraft:cut_sandstone": {
+      "add": {
+        "thaumicrekindled:ordo": 1
+      },
+      "like": "minecraft:sandstone",
+      "take": {
+        "thaumicrekindled:terra": 1
+      }
+    },
+    "minecraft:daylight_detector": {
+      "add": {
+        "thaumicrekindled:lux": 3,
+        "thaumicrekindled:machina": 3,
+        "thaumicrekindled:sensus": 2
+      },
+      "derive": true
+    },
+    "minecraft:detector_rail": {
+      "add": {
+        "thaumicrekindled:machina": 1,
+        "thaumicrekindled:sensus": 1
+      },
+      "derive": true
+    },
+    "minecraft:dispenser": {
+      "add": {
+        "thaumicrekindled:machina": 1,
+        "thaumicrekindled:permutatio": 1,
+        "thaumicrekindled:vacuos": 1
+      },
+      "derive": true
+    },
+    "minecraft:dropper": {
+      "add": {
+        "thaumicrekindled:machina": 1,
+        "thaumicrekindled:permutatio": 1,
+        "thaumicrekindled:vacuos": 1
+      },
+      "derive": true
+    },
+    "minecraft:enchanted_book": {
+      "like": "minecraft:book"
+    },
+    "minecraft:enchanted_golden_apple": {
+      "add": {
+        "thaumicrekindled:praecantatio": 4,
+        "thaumicrekindled:sano": 8
+      },
+      "derive": true
+    },
+    "minecraft:enchanting_table": {
+      "add": {
+        "thaumicrekindled:fabrico": 4,
+        "thaumicrekindled:praecantatio": 8
+      },
+      "derive": true
+    },
+    "minecraft:ender_chest": {
+      "add": {
+        "thaumicrekindled:iter": 2,
+        "thaumicrekindled:permutatio": 2,
+        "thaumicrekindled:vacuos": 4
+      },
+      "derive": true
+    },
+    "minecraft:ender_eye": {
+      "add": {
+        "thaumicrekindled:sensus": 4
+      },
+      "derive": true
+    },
+    "minecraft:fishing_rod": {
+      "add": {
+        "thaumicrekindled:aqua": 1,
+        "thaumicrekindled:instrumentum": 1
+      },
+      "derive": true
+    },
+    "minecraft:flint_and_steel": {
+      "add": {
+        "thaumicrekindled:ignis": 4
+      },
+      "derive": true
+    },
+    "minecraft:flower_pot": {
+      "add": {
+        "thaumicrekindled:herba": 1,
+        "thaumicrekindled:vacuos": 1
+      },
+      "derive": true
+    },
+    "minecraft:furnace": {
+      "add": {
+        "thaumicrekindled:ignis": 2
+      },
+      "derive": true
+    },
+    "minecraft:glass_bottle": {
+      "add": {
+        "thaumicrekindled:vacuos": 1
+      },
+      "derive": true
+    },
+    "minecraft:golden_apple": {
+      "add": {
+        "thaumicrekindled:praecantatio": 2,
+        "thaumicrekindled:sano": 4
+      },
+      "derive": true
+    },
+    "minecraft:golden_carrot": {
+      "add": {
+        "thaumicrekindled:sensus": 2
+      },
+      "derive": true
+    },
+    "minecraft:heavy_weighted_pressure_plate": {
+      "add": {
+        "thaumicrekindled:machina": 1,
+        "thaumicrekindled:sensus": 1
+      },
+      "derive": true
+    },
+    "minecraft:hopper": {
+      "add": {
+        "thaumicrekindled:machina": 1,
+        "thaumicrekindled:permutatio": 1,
+        "thaumicrekindled:vacuos": 1
+      },
+      "derive": true
+    },
+    "minecraft:iron_door": {
+      "add": {
+        "thaumicrekindled:machina": 2,
+        "thaumicrekindled:motus": 1
+      },
+      "derive": true
+    },
+    "minecraft:jukebox": {
+      "add": {
+        "thaumicrekindled:aer": 4,
+        "thaumicrekindled:machina": 2,
+        "thaumicrekindled:sensus": 4
+      },
+      "derive": true
+    },
+    "minecraft:lever": {
+      "add": {
+        "thaumicrekindled:machina": 1
+      },
+      "derive": true
+    },
+    "minecraft:light_weighted_pressure_plate": {
+      "add": {
+        "thaumicrekindled:machina": 1,
+        "thaumicrekindled:sensus": 1
+      },
+      "derive": true
+    },
+    "minecraft:melon": {
+      "add": {
+        "thaumicrekindled:messis": 2
+      },
+      "derive": true
+    },
+    "minecraft:minecart": {
+      "add": {
+        "thaumicrekindled:iter": 4,
+        "thaumicrekindled:machina": 2
+      },
+      "derive": true
+    },
+    "minecraft:mushroom_stew": {
+      "add": {
+        "thaumicrekindled:fames": 4
+      },
+      "derive": true
+    },
+    "minecraft:note_block": {
+      "add": {
+        "thaumicrekindled:aer": 4,
+        "thaumicrekindled:machina": 1,
+        "thaumicrekindled:sensus": 4
+      },
+      "derive": true
+    },
+    "minecraft:paper": {
+      "add": {
+        "thaumicrekindled:cognitio": 1
+      },
+      "derive": true
+    },
+    "minecraft:piston": {
+      "add": {
+        "thaumicrekindled:machina": 2,
+        "thaumicrekindled:motus": 4
+      },
+      "derive": true
+    },
+    "minecraft:powered_rail": {
+      "add": {
+        "thaumicrekindled:machina": 1,
+        "thaumicrekindled:potentia": 1
+      },
+      "derive": true
+    },
+    "minecraft:rail": {
+      "add": {
+        "thaumicrekindled:iter": 1,
+        "thaumicrekindled:metallum": 1
+      },
+      "derive": true
+    },
+    "minecraft:sandstone": {
+      "derive": true
+    },
+    "minecraft:sticky_piston": {
+      "add": {
+        "thaumicrekindled:machina": 2,
+        "thaumicrekindled:motus": 4
+      },
+      "derive": true
+    },
+    "minecraft:stone_button": {
+      "add": {
+        "thaumicrekindled:machina": 1
+      },
+      "derive": true
+    },
+    "thaumicrekindled:arcane_ear": {
+      "add": {
+        "thaumicrekindled:sensus": 4
+      },
+      "derive": true
+    },
+    "thaumicrekindled:arcane_workbench": {
+      "add": {
+        "thaumicrekindled:fabrico": 4
+      },
+      "like": "thaumicrekindled:wooden_table"
+    },
+    "thaumicrekindled:goggles_of_revealing": {
+      "add": {
+        "thaumicrekindled:sensus": 4
+      },
+      "derive": true
+    },
+    "thaumicrekindled:primal_arrow_air": {
+      "add": {
+        "thaumicrekindled:telum": 1
+      },
+      "derive": true
+    },
+    "thaumicrekindled:thaumonomicon": {
+      "add": {
+        "thaumicrekindled:praecantatio": 2
+      },
+      "like": "minecraft:bookshelf"
+    },
+    "thaumicrekindled:triple_meat_treat": {
+      "add": {
+        "thaumicrekindled:sano": 1
+      },
+      "derive": true
+    },
+    "thaumicrekindled:wooden_table": {
+      "add": {
+        "thaumicrekindled:instrumentum": 1
+      },
+      "derive": true
+    }
+  }
+}

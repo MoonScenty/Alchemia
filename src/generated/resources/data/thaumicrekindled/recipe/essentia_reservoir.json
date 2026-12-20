@@ -1,0 +1,38 @@
+{
+  "type": "thaumicrekindled:infusion",
+  "central": {
+    "item": "thaumicrekindled:tube_buffer"
+  },
+  "essentia": {
+    "thaumicrekindled:aqua": 8,
+    "thaumicrekindled:permutatio": 8,
+    "thaumicrekindled:praecantatio": 8,
+    "thaumicrekindled:vacuos": 8
+  },
+  "instability": 6,
+  "research": "thaumicrekindled:essentia_reservoir",
+  "result": {
+    "count": 1,
+    "id": "thaumicrekindled:essentia_reservoir"
+  },
+  "ring": [
+    {
+      "item": "thaumicrekindled:void_ingot"
+    },
+    {
+      "item": "thaumicrekindled:jar"
+    },
+    {
+      "item": "thaumicrekindled:jar"
+    },
+    {
+      "item": "thaumicrekindled:void_ingot"
+    },
+    {
+      "item": "thaumicrekindled:jar"
+    },
+    {
+      "item": "thaumicrekindled:jar"
+    }
+  ]
+}

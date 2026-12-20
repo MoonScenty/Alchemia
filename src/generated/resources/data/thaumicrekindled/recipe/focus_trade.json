@@ -1,0 +1,29 @@
+{
+  "type": "thaumicrekindled:arcane_shaped",
+  "key": {
+    "#": {
+      "item": "thaumicrekindled:quicksilver"
+    },
+    "C": {
+      "item": "thaumicrekindled:balanced_shard"
+    },
+    "Q": {
+      "item": "minecraft:quartz"
+    }
+  },
+  "pattern": [
+    "CQC",
+    "Q#Q",
+    "CQC"
+  ],
+  "research": "thaumicrekindled:focus_trade",
+  "result": {
+    "count": 1,
+    "id": "thaumicrekindled:focus_trade"
+  },
+  "vis": {
+    "thaumicrekindled:ordo": 15,
+    "thaumicrekindled:perditio": 15,
+    "thaumicrekindled:terra": 10
+  }
+}

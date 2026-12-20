@@ -1,0 +1,40 @@
+{
+  "category": "thaumicrekindled:golemancy",
+  "column": -2,
+  "complexity": 2,
+  "concealed": true,
+  "icon": "thaumicrekindled:golem_core_harvest",
+  "pages": [
+    {
+      "type": "text",
+      "key": "research.thaumicrekindled.core_harvest.page"
+    },
+    {
+      "type": "recipe",
+      "recipe": "thaumicrekindled:golem_core_harvest"
+    },
+    {
+      "type": "text",
+      "gate": "thaumicrekindled:upgrade_order",
+      "key": "research.thaumicrekindled.core_harvest.page.2"
+    }
+  ],
+  "parents": [
+    "thaumicrekindled:core_gather"
+  ],
+  "requirements": [
+    {
+      "amount": 6,
+      "aspect": "thaumicrekindled:meto"
+    },
+    {
+      "amount": 3,
+      "aspect": "thaumicrekindled:messis"
+    },
+    {
+      "amount": 3,
+      "aspect": "thaumicrekindled:iter"
+    }
+  ],
+  "row": 5
+}

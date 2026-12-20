@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "thaumicrekindled:shimmerleaf"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "thaumicrekindled:quicksilver"
+  }
+}

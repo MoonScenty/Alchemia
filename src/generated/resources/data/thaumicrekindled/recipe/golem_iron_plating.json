@@ -1,0 +1,23 @@
+{
+  "type": "thaumicrekindled:arcane_shaped",
+  "key": {
+    "A": {
+      "item": "minecraft:iron_chestplate"
+    },
+    "I": {
+      "item": "minecraft:iron_ingot"
+    }
+  },
+  "pattern": [
+    "I I",
+    "IAI"
+  ],
+  "research": "thaumicrekindled:tiny_armor",
+  "result": {
+    "count": 1,
+    "id": "thaumicrekindled:golem_iron_plating"
+  },
+  "vis": {
+    "thaumicrekindled:terra": 8
+  }
+}

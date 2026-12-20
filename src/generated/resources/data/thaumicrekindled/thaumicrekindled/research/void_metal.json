@@ -1,0 +1,79 @@
+{
+  "category": "thaumicrekindled:eldritch",
+  "column": 2,
+  "complexity": 2,
+  "icon": "thaumicrekindled:void_ingot",
+  "pages": [
+    {
+      "type": "text",
+      "key": "research.thaumicrekindled.void_metal.page"
+    },
+    {
+      "type": "recipe",
+      "recipe": "thaumicrekindled:void_ingot"
+    },
+    {
+      "type": "text",
+      "key": "research.thaumicrekindled.void_metal.page.2"
+    },
+    {
+      "type": "recipe",
+      "recipe": "thaumicrekindled:void_axe"
+    },
+    {
+      "type": "recipe",
+      "recipe": "thaumicrekindled:void_sword"
+    },
+    {
+      "type": "recipe",
+      "recipe": "thaumicrekindled:void_pickaxe"
+    },
+    {
+      "type": "recipe",
+      "recipe": "thaumicrekindled:void_shovel"
+    },
+    {
+      "type": "recipe",
+      "recipe": "thaumicrekindled:void_hoe"
+    },
+    {
+      "type": "recipe",
+      "recipe": "thaumicrekindled:void_helmet"
+    },
+    {
+      "type": "recipe",
+      "recipe": "thaumicrekindled:void_chestplate"
+    },
+    {
+      "type": "recipe",
+      "recipe": "thaumicrekindled:void_leggings"
+    },
+    {
+      "type": "recipe",
+      "recipe": "thaumicrekindled:void_boots"
+    }
+  ],
+  "parents": [
+    "thaumicrekindled:thaumium",
+    "thaumicrekindled:eldritch_minor"
+  ],
+  "requirements": [
+    {
+      "amount": 3,
+      "aspect": "thaumicrekindled:metallum"
+    },
+    {
+      "amount": 3,
+      "aspect": "thaumicrekindled:alienis"
+    },
+    {
+      "amount": 3,
+      "aspect": "thaumicrekindled:tenebrae"
+    },
+    {
+      "amount": 5,
+      "aspect": "thaumicrekindled:vacuos"
+    }
+  ],
+  "row": -2
+}

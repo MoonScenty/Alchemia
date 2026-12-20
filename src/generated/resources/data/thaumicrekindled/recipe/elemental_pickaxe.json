@@ -1,0 +1,31 @@
+{
+  "type": "thaumicrekindled:infusion",
+  "central": {
+    "item": "thaumicrekindled:thaumium_pickaxe"
+  },
+  "essentia": {
+    "thaumicrekindled:ignis": 8,
+    "thaumicrekindled:perfodio": 8,
+    "thaumicrekindled:sensus": 8
+  },
+  "instability": 1,
+  "research": "thaumicrekindled:elemental_pick",
+  "result": {
+    "count": 1,
+    "id": "thaumicrekindled:elemental_pickaxe"
+  },
+  "ring": [
+    {
+      "item": "thaumicrekindled:fire_shard"
+    },
+    {
+      "item": "thaumicrekindled:fire_shard"
+    },
+    {
+      "item": "minecraft:diamond"
+    },
+    {
+      "item": "thaumicrekindled:greatwood_log"
+    }
+  ]
+}

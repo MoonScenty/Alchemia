@@ -5,8 +5,8 @@ body:
   - type: markdown
     attributes:
       value: |
-        Alchemia는 Thaumcraft 4.2.3.5를 따릅니다. 그 버전에 없는 기능(Thaumcraft 5·6의 것이나 새 기능)은 넣지 않습니다.
-        Alchemia follows Thaumcraft 4.2.3.5. Features that version does not have (from Thaumcraft 5 or 6, or new ideas) are not added.
+        Thaumic Rekindled는 Thaumcraft 4.2.3.5를 따릅니다. 그 버전에 없는 기능(Thaumcraft 5·6의 것이나 새 기능)은 넣지 않습니다.
+        Thaumic Rekindled follows Thaumcraft 4.2.3.5. Features that version does not have (from Thaumcraft 5 or 6, or new ideas) are not added.
   - type: checkboxes
     id: checks
     attributes:
@@ -33,7 +33,7 @@ body:
   - type: textarea
     id: ours
     attributes:
-      label: Alchemia에서는 / In Alchemia
+      label: Thaumic Rekindled에서는 / In Thaumic Rekindled
     validations:
       required: true
   - type: dropdown
@@ -47,9 +47,9 @@ body:
     validations:
       required: true
   - type: input
-    id: alchemia
+    id: thaumicrekindled
     attributes:
-      label: Alchemia 버전 / Alchemia version
+      label: Thaumic Rekindled 버전 / Thaumic Rekindled version
       placeholder: 1.0.0
     validations:
       required: true

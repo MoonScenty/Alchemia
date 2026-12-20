@@ -1,0 +1,31 @@
+{
+  "category": "thaumicrekindled:golemancy",
+  "column": 7,
+  "concealed": true,
+  "icon": "thaumicrekindled:golem_upgrade_air",
+  "pages": [
+    {
+      "type": "text",
+      "key": "research.thaumicrekindled.upgrade_air.page"
+    },
+    {
+      "type": "recipe",
+      "recipe": "thaumicrekindled:golem_upgrade_air"
+    }
+  ],
+  "parents": [
+    "thaumicrekindled:golem_bell"
+  ],
+  "requirements": [
+    {
+      "amount": 6,
+      "aspect": "thaumicrekindled:aer"
+    },
+    {
+      "amount": 3,
+      "aspect": "thaumicrekindled:motus"
+    }
+  ],
+  "row": -3,
+  "secondary": true
+}

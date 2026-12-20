@@ -35,9 +35,9 @@ body:
     validations:
       required: true
   - type: input
-    id: alchemia
+    id: thaumicrekindled
     attributes:
-      label: Alchemia 버전 / Alchemia version
+      label: Thaumic Rekindled 버전 / Thaumic Rekindled version
       placeholder: 1.0.0
     validations:
       required: true

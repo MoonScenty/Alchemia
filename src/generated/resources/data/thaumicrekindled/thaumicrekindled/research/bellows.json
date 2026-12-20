@@ -1,0 +1,39 @@
+{
+  "category": "thaumicrekindled:artifice",
+  "column": -6,
+  "concealed": true,
+  "icon": "thaumicrekindled:bellows",
+  "pages": [
+    {
+      "type": "text",
+      "key": "research.thaumicrekindled.bellows.page"
+    },
+    {
+      "type": "recipe",
+      "recipe": "thaumicrekindled:bellows"
+    },
+    {
+      "type": "text",
+      "key": "research.thaumicrekindled.bellows.page.2"
+    }
+  ],
+  "parents": [
+    "thaumicrekindled:infernal_furnace"
+  ],
+  "requirements": [
+    {
+      "amount": 6,
+      "aspect": "thaumicrekindled:aer"
+    },
+    {
+      "amount": 3,
+      "aspect": "thaumicrekindled:machina"
+    },
+    {
+      "amount": 3,
+      "aspect": "thaumicrekindled:motus"
+    }
+  ],
+  "row": -2,
+  "secondary": true
+}

@@ -1,0 +1,82 @@
+{
+  "type": "minecraft:block",
+  "pools": [
+    {
+      "bonus_rolls": 0.0,
+      "conditions": [
+        {
+          "condition": "minecraft:survives_explosion"
+        }
+      ],
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "conditions": [
+            {
+              "block": "thaumicrekindled:advanced_alchemical_furnace",
+              "condition": "minecraft:block_state_property",
+              "properties": {
+                "part": "core"
+              }
+            }
+          ],
+          "name": "thaumicrekindled:alchemical_furnace"
+        },
+        {
+          "type": "minecraft:item",
+          "conditions": [
+            {
+              "block": "thaumicrekindled:advanced_alchemical_furnace",
+              "condition": "minecraft:block_state_property",
+              "properties": {
+                "part": "nozzle"
+              }
+            }
+          ],
+          "name": "thaumicrekindled:advanced_alchemical_construct"
+        },
+        {
+          "type": "minecraft:item",
+          "conditions": [
+            {
+              "block": "thaumicrekindled:advanced_alchemical_furnace",
+              "condition": "minecraft:block_state_property",
+              "properties": {
+                "part": "top_corner"
+              }
+            }
+          ],
+          "name": "thaumicrekindled:alembic"
+        },
+        {
+          "type": "minecraft:item",
+          "conditions": [
+            {
+              "block": "thaumicrekindled:advanced_alchemical_furnace",
+              "condition": "minecraft:block_state_property",
+              "properties": {
+                "part": "top_edge"
+              }
+            }
+          ],
+          "name": "thaumicrekindled:alchemical_construct"
+        },
+        {
+          "type": "minecraft:item",
+          "conditions": [
+            {
+              "block": "thaumicrekindled:advanced_alchemical_furnace",
+              "condition": "minecraft:block_state_property",
+              "properties": {
+                "part": "bottom_corner"
+              }
+            }
+          ],
+          "name": "thaumicrekindled:advanced_alchemical_construct"
+        }
+      ],
+      "rolls": 1.0
+    }
+  ],
+  "random_sequence": "thaumicrekindled:blocks/advanced_alchemical_furnace"
+}

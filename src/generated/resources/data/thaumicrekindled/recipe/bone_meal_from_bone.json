@@ -1,0 +1,14 @@
+{
+  "type": "thaumicrekindled:crucible",
+  "aspects": {
+    "thaumicrekindled:perditio": 1
+  },
+  "catalyst": {
+    "item": "minecraft:bone"
+  },
+  "research": "thaumicrekindled:entropic_processing",
+  "result": {
+    "count": 4,
+    "id": "minecraft:bone_meal"
+  }
+}

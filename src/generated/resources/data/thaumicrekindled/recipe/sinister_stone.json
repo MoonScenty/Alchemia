@@ -1,0 +1,32 @@
+{
+  "type": "thaumicrekindled:infusion",
+  "central": {
+    "item": "minecraft:flint"
+  },
+  "essentia": {
+    "thaumicrekindled:alienis": 8,
+    "thaumicrekindled:auram": 8,
+    "thaumicrekindled:sensus": 8,
+    "thaumicrekindled:tenebrae": 8
+  },
+  "instability": 5,
+  "research": "thaumicrekindled:sin_stone",
+  "result": {
+    "count": 1,
+    "id": "thaumicrekindled:sinister_stone"
+  },
+  "ring": [
+    {
+      "tag": "thaumicrekindled:nitor"
+    },
+    {
+      "item": "thaumicrekindled:order_shard"
+    },
+    {
+      "item": "thaumicrekindled:knowledge_fragment"
+    },
+    {
+      "item": "thaumicrekindled:entropy_shard"
+    }
+  ]
+}

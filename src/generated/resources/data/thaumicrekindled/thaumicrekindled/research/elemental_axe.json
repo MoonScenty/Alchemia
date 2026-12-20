@@ -1,0 +1,40 @@
+{
+  "category": "thaumicrekindled:artifice",
+  "column": -7,
+  "complexity": 2,
+  "concealed": true,
+  "icon": "thaumicrekindled:elemental_axe",
+  "pages": [
+    {
+      "type": "text",
+      "key": "research.thaumicrekindled.elemental_axe.page"
+    },
+    {
+      "type": "recipe",
+      "recipe": "thaumicrekindled:elemental_axe"
+    },
+    {
+      "type": "text",
+      "key": "research.thaumicrekindled.elemental_axe.page.2"
+    }
+  ],
+  "parents": [
+    "thaumicrekindled:thaumium",
+    "thaumicrekindled:infusion"
+  ],
+  "requirements": [
+    {
+      "amount": 3,
+      "aspect": "thaumicrekindled:instrumentum"
+    },
+    {
+      "amount": 3,
+      "aspect": "thaumicrekindled:aqua"
+    },
+    {
+      "amount": 3,
+      "aspect": "thaumicrekindled:motus"
+    }
+  ],
+  "row": 4
+}

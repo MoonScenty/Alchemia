@@ -1,0 +1,47 @@
+{
+  "category": "thaumicrekindled:thaumaturgy",
+  "column": 3,
+  "complexity": 2,
+  "hidden": true,
+  "hidden_parents": [
+    "thaumicrekindled:focus_fire",
+    "thaumicrekindled:infusion"
+  ],
+  "icon": "thaumicrekindled:focus_hellbat",
+  "pages": [
+    {
+      "type": "text",
+      "key": "research.thaumicrekindled.focus_hellbat.page"
+    },
+    {
+      "type": "recipe",
+      "recipe": "thaumicrekindled:focus_hellbat"
+    }
+  ],
+  "requirements": [
+    {
+      "amount": 3,
+      "aspect": "thaumicrekindled:iter"
+    },
+    {
+      "amount": 6,
+      "aspect": "thaumicrekindled:bestia"
+    },
+    {
+      "amount": 3,
+      "aspect": "thaumicrekindled:ignis"
+    },
+    {
+      "amount": 3,
+      "aspect": "thaumicrekindled:praecantatio"
+    }
+  ],
+  "row": -7,
+  "triggers": {
+    "aspects": [
+      "thaumicrekindled:ignis"
+    ],
+    "entities": "thaumicrekindled:firebat"
+  },
+  "warp": 2
+}

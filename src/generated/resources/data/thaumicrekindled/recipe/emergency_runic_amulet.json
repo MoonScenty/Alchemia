@@ -1,0 +1,54 @@
+{
+  "type": "thaumicrekindled:infusion",
+  "central": {
+    "item": "thaumicrekindled:runic_amulet"
+  },
+  "essentia": {
+    "thaumicrekindled:praecantatio": 35,
+    "thaumicrekindled:terra": 32,
+    "thaumicrekindled:tutamen": 20,
+    "thaumicrekindled:vacuos": 32
+  },
+  "instability": 7,
+  "research": "thaumicrekindled:runic_emergency",
+  "result": {
+    "count": 1,
+    "id": "thaumicrekindled:emergency_runic_amulet"
+  },
+  "ring": [
+    {
+      "item": "thaumicrekindled:balanced_shard"
+    },
+    {
+      "item": "thaumicrekindled:earth_shard"
+    },
+    {
+      "item": "thaumicrekindled:earth_shard"
+    },
+    {
+      "type": "neoforge:components",
+      "components": {
+        "minecraft:attribute_modifiers": {
+          "modifiers": []
+        },
+        "minecraft:enchantments": {
+          "levels": {}
+        },
+        "minecraft:lore": [],
+        "minecraft:max_stack_size": 1,
+        "minecraft:potion_contents": {
+          "potion": "minecraft:strong_strength"
+        },
+        "minecraft:rarity": "common",
+        "minecraft:repair_cost": 0
+      },
+      "items": "minecraft:potion"
+    },
+    {
+      "item": "thaumicrekindled:earth_shard"
+    },
+    {
+      "item": "thaumicrekindled:earth_shard"
+    }
+  ]
+}

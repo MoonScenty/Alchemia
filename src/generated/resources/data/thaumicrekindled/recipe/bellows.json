@@ -1,0 +1,31 @@
+{
+  "type": "thaumicrekindled:arcane_shaped",
+  "key": {
+    "C": {
+      "item": "thaumicrekindled:air_shard"
+    },
+    "I": {
+      "item": "minecraft:iron_ingot"
+    },
+    "L": {
+      "item": "minecraft:leather"
+    },
+    "W": {
+      "tag": "minecraft:planks"
+    }
+  },
+  "pattern": [
+    "WW ",
+    "LCI",
+    "WW "
+  ],
+  "research": "thaumicrekindled:bellows",
+  "result": {
+    "count": 1,
+    "id": "thaumicrekindled:bellows"
+  },
+  "vis": {
+    "thaumicrekindled:aer": 10,
+    "thaumicrekindled:ordo": 5
+  }
+}

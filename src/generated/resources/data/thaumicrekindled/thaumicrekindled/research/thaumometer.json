@@ -1,0 +1,19 @@
+{
+  "auto_unlock": true,
+  "category": "thaumicrekindled:artifice",
+  "column": 2,
+  "complexity": 0,
+  "icon": "thaumicrekindled:thaumometer",
+  "pages": [
+    {
+      "type": "text",
+      "key": "research.thaumicrekindled.thaumometer.page"
+    },
+    {
+      "type": "recipe",
+      "recipe": "thaumicrekindled:thaumometer"
+    }
+  ],
+  "round": true,
+  "row": 1
+}

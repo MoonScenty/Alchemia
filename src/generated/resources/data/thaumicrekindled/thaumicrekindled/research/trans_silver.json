@@ -1,0 +1,38 @@
+{
+  "category": "thaumicrekindled:alchemy",
+  "column": 1,
+  "concealed": true,
+  "icon": "thaumicrekindled:silver_nugget",
+  "needs": [
+    "c:ingots/silver"
+  ],
+  "pages": [
+    {
+      "type": "text",
+      "key": "research.thaumicrekindled.trans_silver.page"
+    },
+    {
+      "type": "recipe",
+      "recipe": "thaumicrekindled:silver_nugget_transmutation"
+    }
+  ],
+  "parents": [
+    "thaumicrekindled:trans_iron"
+  ],
+  "requirements": [
+    {
+      "amount": 3,
+      "aspect": "thaumicrekindled:metallum"
+    },
+    {
+      "amount": 2,
+      "aspect": "thaumicrekindled:permutatio"
+    },
+    {
+      "amount": 1,
+      "aspect": "thaumicrekindled:lucrum"
+    }
+  ],
+  "row": 8,
+  "secondary": true
+}

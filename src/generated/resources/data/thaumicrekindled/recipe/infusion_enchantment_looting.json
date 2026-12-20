@@ -1,0 +1,25 @@
+{
+  "type": "thaumicrekindled:infusion",
+  "central": {
+    "tag": "minecraft:enchantable/sword"
+  },
+  "enchants": "minecraft:looting",
+  "essentia": {
+    "thaumicrekindled:lucrum": 8,
+    "thaumicrekindled:praecantatio": 4,
+    "thaumicrekindled:telum": 4
+  },
+  "instability": 3,
+  "research": "thaumicrekindled:infusion_enchantment",
+  "ring": [
+    {
+      "item": "minecraft:iron_sword"
+    },
+    {
+      "item": "minecraft:diamond"
+    },
+    {
+      "item": "thaumicrekindled:salis_mundus"
+    }
+  ]
+}

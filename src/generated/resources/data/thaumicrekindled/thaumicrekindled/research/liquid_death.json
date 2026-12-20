@@ -1,0 +1,46 @@
+{
+  "category": "thaumicrekindled:alchemy",
+  "column": -7,
+  "complexity": 2,
+  "hidden": true,
+  "icon": "thaumicrekindled:liquid_death_bucket",
+  "pages": [
+    {
+      "type": "text",
+      "key": "research.thaumicrekindled.liquid_death.page"
+    },
+    {
+      "type": "recipe",
+      "recipe": "thaumicrekindled:liquid_death"
+    }
+  ],
+  "parents": [
+    "thaumicrekindled:entropic_processing"
+  ],
+  "requirements": [
+    {
+      "amount": 3,
+      "aspect": "thaumicrekindled:mortuus"
+    },
+    {
+      "amount": 3,
+      "aspect": "thaumicrekindled:venenum"
+    },
+    {
+      "amount": 1,
+      "aspect": "thaumicrekindled:perditio"
+    },
+    {
+      "amount": 1,
+      "aspect": "thaumicrekindled:aqua"
+    }
+  ],
+  "row": 3,
+  "triggers": {
+    "aspects": [
+      "thaumicrekindled:mortuus",
+      "thaumicrekindled:venenum"
+    ]
+  },
+  "warp": 3
+}

@@ -1,0 +1,15 @@
+{
+  "type": "thaumicrekindled:crucible",
+  "aspects": {
+    "thaumicrekindled:aqua": 2,
+    "thaumicrekindled:sensus": 2
+  },
+  "catalyst": {
+    "item": "minecraft:ink_sac"
+  },
+  "research": "thaumicrekindled:alchemical_duplication",
+  "result": {
+    "count": 2,
+    "id": "minecraft:ink_sac"
+  }
+}

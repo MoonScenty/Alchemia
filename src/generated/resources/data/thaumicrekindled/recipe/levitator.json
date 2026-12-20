@@ -1,0 +1,34 @@
+{
+  "type": "thaumicrekindled:arcane_shaped",
+  "key": {
+    "A": {
+      "item": "thaumicrekindled:air_shard"
+    },
+    "B": {
+      "item": "minecraft:iron_ingot"
+    },
+    "E": {
+      "item": "thaumicrekindled:earth_shard"
+    },
+    "N": {
+      "tag": "thaumicrekindled:nitor"
+    },
+    "W": {
+      "item": "thaumicrekindled:greatwood_planks"
+    }
+  },
+  "pattern": [
+    "WEW",
+    "BNB",
+    "WAW"
+  ],
+  "research": "thaumicrekindled:levitator",
+  "result": {
+    "count": 1,
+    "id": "thaumicrekindled:levitator"
+  },
+  "vis": {
+    "thaumicrekindled:aer": 10,
+    "thaumicrekindled:terra": 5
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "parent": "thaumicrekindled:block/tc4/cross",
+  "render_type": "minecraft:cutout",
+  "textures": {
+    "cross": "thaumicrekindled:block/mana_pod_stem_0"
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "category": "thaumicrekindled:alchemy",
+  "column": 10,
+  "complexity": 2,
+  "concealed": true,
+  "icon": "thaumicrekindled:centrifuge",
+  "pages": [
+    {
+      "type": "text",
+      "key": "research.thaumicrekindled.centrifuge.page"
+    },
+    {
+      "type": "recipe",
+      "recipe": "thaumicrekindled:centrifuge"
+    },
+    {
+      "type": "text",
+      "key": "research.thaumicrekindled.centrifuge.page.2"
+    },
+    {
+      "type": "text",
+      "key": "research.thaumicrekindled.centrifuge.page.3"
+    },
+    {
+      "type": "recipe",
+      "recipe": "thaumicrekindled:tube_buffer"
+    }
+  ],
+  "parents": [
+    "thaumicrekindled:tube_filter"
+  ],
+  "requirements": [
+    {
+      "amount": 3,
+      "aspect": "thaumicrekindled:perditio"
+    },
+    {
+      "amount": 3,
+      "aspect": "thaumicrekindled:praecantatio"
+    },
+    {
+      "amount": 3,
+      "aspect": "thaumicrekindled:permutatio"
+    },
+    {
+      "amount": 3,
+      "aspect": "thaumicrekindled:fabrico"
+    }
+  ],
+  "row": 0
+}

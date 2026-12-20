@@ -1,0 +1,35 @@
+{
+  "type": "thaumicrekindled:arcane_shaped",
+  "key": {
+    "B": {
+      "item": "thaumicrekindled:bellows"
+    },
+    "G": {
+      "item": "minecraft:iron_bars"
+    },
+    "O": {
+      "item": "thaumicrekindled:filter"
+    },
+    "S": {
+      "item": "thaumicrekindled:arcane_stone_bricks"
+    },
+    "T": {
+      "item": "thaumicrekindled:tube"
+    }
+  },
+  "pattern": [
+    " B ",
+    "GOG",
+    "STS"
+  ],
+  "research": "thaumicrekindled:flux_scrub",
+  "result": {
+    "count": 1,
+    "id": "thaumicrekindled:flux_scrubber"
+  },
+  "vis": {
+    "thaumicrekindled:aer": 8,
+    "thaumicrekindled:aqua": 16,
+    "thaumicrekindled:ordo": 16
+  }
+}

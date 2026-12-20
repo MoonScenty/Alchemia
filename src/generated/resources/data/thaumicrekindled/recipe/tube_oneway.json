@@ -1,0 +1,21 @@
+{
+  "type": "thaumicrekindled:arcane_shapeless",
+  "ingredients": [
+    {
+      "item": "thaumicrekindled:tube"
+    },
+    {
+      "tag": "c:dyes/blue"
+    }
+  ],
+  "research": "thaumicrekindled:tube_filter",
+  "result": {
+    "count": 1,
+    "id": "thaumicrekindled:tube_oneway"
+  },
+  "vis": {
+    "thaumicrekindled:aqua": 5,
+    "thaumicrekindled:ordo": 8,
+    "thaumicrekindled:perditio": 8
+  }
+}

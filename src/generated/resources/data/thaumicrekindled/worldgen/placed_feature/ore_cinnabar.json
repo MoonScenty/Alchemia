@@ -1,0 +1,28 @@
+{
+  "feature": "thaumicrekindled:ore_cinnabar",
+  "placement": [
+    {
+      "type": "thaumicrekindled:worldgen_switch",
+      "setting": "cinnabar_ore"
+    },
+    {
+      "type": "minecraft:count",
+      "count": 18
+    },
+    {
+      "type": "minecraft:in_square"
+    },
+    {
+      "type": "minecraft:height_range",
+      "height": {
+        "type": "minecraft:uniform",
+        "max_inclusive": {
+          "absolute": 50
+        },
+        "min_inclusive": {
+          "absolute": 0
+        }
+      }
+    }
+  ]
+}

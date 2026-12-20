@@ -1,0 +1,51 @@
+{
+  "category": "thaumicrekindled:eldritch",
+  "column": 0,
+  "icon": "thaumicrekindled:primordial_pearl",
+  "lost": true,
+  "pages": [
+    {
+      "type": "text",
+      "key": "research.thaumicrekindled.prim_pearl.page"
+    },
+    {
+      "type": "text",
+      "key": "research.thaumicrekindled.prim_pearl.page.2"
+    }
+  ],
+  "parents": [
+    "thaumicrekindled:eldritch_minor"
+  ],
+  "requirements": [
+    {
+      "amount": 8,
+      "aspect": "thaumicrekindled:aer"
+    },
+    {
+      "amount": 8,
+      "aspect": "thaumicrekindled:terra"
+    },
+    {
+      "amount": 8,
+      "aspect": "thaumicrekindled:ignis"
+    },
+    {
+      "amount": 8,
+      "aspect": "thaumicrekindled:aqua"
+    },
+    {
+      "amount": 8,
+      "aspect": "thaumicrekindled:ordo"
+    },
+    {
+      "amount": 8,
+      "aspect": "thaumicrekindled:perditio"
+    }
+  ],
+  "row": 4,
+  "secondary": true,
+  "special": true,
+  "triggers": {
+    "items": "thaumicrekindled:primordial_pearl"
+  }
+}

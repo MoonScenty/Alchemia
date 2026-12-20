@@ -58,8 +58,8 @@ java.toolchain.languageVersion = JavaLanguageVersion.of(21)
 
 // The game tests stay in the main source set for the development runs, but players have no use for them.
 tasks.named('jar', Jar).configure {
-    exclude 'me/moonscenty/alchemia/gametest/**'
-    exclude 'data/alchemia/structure/empty_32x40x32.nbt'
+    exclude 'me/moonscenty/thaumicrekindled/gametest/**'
+    exclude 'data/thaumicrekindled/structure/empty_32x40x32.nbt'
     from(['LICENSE.md', 'CREDITS.md']) {
         into 'META-INF'
     }

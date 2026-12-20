@@ -1,0 +1,25 @@
+{
+  "type": "thaumicrekindled:infusion",
+  "central": {
+    "tag": "minecraft:enchantable/head_armor"
+  },
+  "enchants": "minecraft:aqua_affinity",
+  "essentia": {
+    "thaumicrekindled:aqua": 8,
+    "thaumicrekindled:motus": 8,
+    "thaumicrekindled:praecantatio": 4
+  },
+  "instability": 2,
+  "research": "thaumicrekindled:infusion_enchantment",
+  "ring": [
+    {
+      "item": "minecraft:sugar_cane"
+    },
+    {
+      "item": "minecraft:slime_ball"
+    },
+    {
+      "item": "thaumicrekindled:salis_mundus"
+    }
+  ]
+}

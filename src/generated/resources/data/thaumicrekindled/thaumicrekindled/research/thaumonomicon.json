@@ -1,0 +1,28 @@
+{
+  "auto_unlock": true,
+  "category": "thaumicrekindled:basics",
+  "column": 1,
+  "complexity": 0,
+  "icon": "thaumicrekindled:thaumonomicon",
+  "pages": [
+    {
+      "type": "text",
+      "key": "research.thaumicrekindled.thaumonomicon.page"
+    },
+    {
+      "type": "construct",
+      "blocks": [
+        "thaumicrekindled:wand",
+        "minecraft:bookshelf"
+      ],
+      "deep": 1,
+      "tall": 2,
+      "wide": 1
+    }
+  ],
+  "parents": [
+    "thaumicrekindled:research"
+  ],
+  "round": true,
+  "row": -2
+}

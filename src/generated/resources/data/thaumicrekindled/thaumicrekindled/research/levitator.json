@@ -1,0 +1,34 @@
+{
+  "category": "thaumicrekindled:artifice",
+  "column": -3,
+  "concealed": true,
+  "icon": "thaumicrekindled:levitator",
+  "pages": [
+    {
+      "type": "text",
+      "key": "research.thaumicrekindled.levitator.page"
+    },
+    {
+      "type": "recipe",
+      "recipe": "thaumicrekindled:levitator"
+    }
+  ],
+  "parents": [
+    "thaumicrekindled:nitor"
+  ],
+  "requirements": [
+    {
+      "amount": 3,
+      "aspect": "thaumicrekindled:motus"
+    },
+    {
+      "amount": 3,
+      "aspect": "thaumicrekindled:volatus"
+    },
+    {
+      "amount": 3,
+      "aspect": "thaumicrekindled:aer"
+    }
+  ],
+  "row": -3
+}

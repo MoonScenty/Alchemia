@@ -1,0 +1,14 @@
+{
+  "type": "thaumicrekindled:crucible",
+  "aspects": {
+    "thaumicrekindled:metallum": 2
+  },
+  "catalyst": {
+    "tag": "c:nuggets/iron"
+  },
+  "research": "thaumicrekindled:trans_iron",
+  "result": {
+    "count": 3,
+    "id": "minecraft:iron_nugget"
+  }
+}

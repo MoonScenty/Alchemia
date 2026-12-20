@@ -1,0 +1,39 @@
+{
+  "category": "thaumicrekindled:artifice",
+  "column": -9,
+  "complexity": 2,
+  "concealed": true,
+  "hidden_parents": [
+    "thaumicrekindled:goggles"
+  ],
+  "icon": "thaumicrekindled:goggles_of_revealing",
+  "pages": [
+    {
+      "type": "text",
+      "key": "research.thaumicrekindled.helm_goggles.page"
+    },
+    {
+      "type": "recipe",
+      "recipe": "thaumicrekindled:helm_goggles"
+    }
+  ],
+  "parents": [
+    "thaumicrekindled:armor_fortress"
+  ],
+  "requirements": [
+    {
+      "amount": 5,
+      "aspect": "thaumicrekindled:sensus"
+    },
+    {
+      "amount": 3,
+      "aspect": "thaumicrekindled:auram"
+    },
+    {
+      "amount": 3,
+      "aspect": "thaumicrekindled:tutamen"
+    }
+  ],
+  "row": 7,
+  "secondary": true
+}

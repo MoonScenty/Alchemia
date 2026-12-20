@@ -1,0 +1,88 @@
+{
+  "render_type": "minecraft:translucent",
+  "textures": {
+    "particle": "thaumicrekindled:block/legacy/jar_side",
+    "side": "thaumicrekindled:block/legacy/jar_side",
+    "top": "thaumicrekindled:block/legacy/jar_top",
+    "bottom": "thaumicrekindled:block/legacy/jar_bottom"
+  },
+  "elements": [
+    {
+      "from": [
+        3,
+        0,
+        3
+      ],
+      "to": [
+        13,
+        12,
+        13
+      ],
+      "faces": {
+        "down": {
+          "texture": "#bottom",
+          "cullface": "down",
+          "uv": [
+            3,
+            13,
+            13,
+            3
+          ]
+        },
+        "up": {
+          "texture": "#top"
+        },
+        "north": {
+          "texture": "#side"
+        },
+        "south": {
+          "texture": "#side"
+        },
+        "west": {
+          "texture": "#side"
+        },
+        "east": {
+          "texture": "#side"
+        }
+      }
+    },
+    {
+      "from": [
+        5,
+        12,
+        5
+      ],
+      "to": [
+        11,
+        14,
+        11
+      ],
+      "faces": {
+        "down": {
+          "texture": "#bottom",
+          "uv": [
+            5,
+            11,
+            11,
+            5
+          ]
+        },
+        "up": {
+          "texture": "#top"
+        },
+        "north": {
+          "texture": "#side"
+        },
+        "south": {
+          "texture": "#side"
+        },
+        "west": {
+          "texture": "#side"
+        },
+        "east": {
+          "texture": "#side"
+        }
+      }
+    }
+  ]
+}

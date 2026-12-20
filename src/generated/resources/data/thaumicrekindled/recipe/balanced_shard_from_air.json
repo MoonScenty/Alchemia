@@ -1,0 +1,18 @@
+{
+  "type": "thaumicrekindled:crucible",
+  "aspects": {
+    "thaumicrekindled:aqua": 2,
+    "thaumicrekindled:ignis": 2,
+    "thaumicrekindled:ordo": 2,
+    "thaumicrekindled:perditio": 2,
+    "thaumicrekindled:terra": 2
+  },
+  "catalyst": {
+    "item": "thaumicrekindled:air_shard"
+  },
+  "research": "thaumicrekindled:crucible",
+  "result": {
+    "count": 1,
+    "id": "thaumicrekindled:balanced_shard"
+  }
+}

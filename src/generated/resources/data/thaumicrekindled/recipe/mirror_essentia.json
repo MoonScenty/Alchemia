@@ -1,0 +1,37 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "thaumicrekindled:config",
+      "option": "allow_mirrors"
+    }
+  ],
+  "type": "thaumicrekindled:infusion",
+  "central": {
+    "item": "thaumicrekindled:mirrored_glass"
+  },
+  "essentia": {
+    "thaumicrekindled:aqua": 8,
+    "thaumicrekindled:iter": 8,
+    "thaumicrekindled:permutatio": 8
+  },
+  "instability": 2,
+  "research": "thaumicrekindled:mirror_essentia",
+  "result": {
+    "count": 1,
+    "id": "thaumicrekindled:mirror_essentia"
+  },
+  "ring": [
+    {
+      "tag": "c:ingots/iron"
+    },
+    {
+      "tag": "c:ingots/iron"
+    },
+    {
+      "tag": "c:ingots/iron"
+    },
+    {
+      "item": "minecraft:ender_pearl"
+    }
+  ]
+}

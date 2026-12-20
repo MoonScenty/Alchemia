@@ -1,0 +1,37 @@
+{
+  "category": "thaumicrekindled:artifice",
+  "column": -10,
+  "complexity": 2,
+  "concealed": true,
+  "icon": "minecraft:air",
+  "pages": [
+    {
+      "type": "text",
+      "key": "research.thaumicrekindled.mask_grinning_devil.page"
+    },
+    {
+      "type": "recipe",
+      "recipe": "thaumicrekindled:mask_grinning_devil"
+    }
+  ],
+  "parents": [
+    "thaumicrekindled:armor_fortress"
+  ],
+  "requirements": [
+    {
+      "amount": 5,
+      "aspect": "thaumicrekindled:sano"
+    },
+    {
+      "amount": 5,
+      "aspect": "thaumicrekindled:cognitio"
+    },
+    {
+      "amount": 3,
+      "aspect": "thaumicrekindled:tutamen"
+    }
+  ],
+  "row": 8,
+  "secondary": true,
+  "texture": "thaumicrekindled:textures/gui/research_icon/mask_grinning_devil.png"
+}

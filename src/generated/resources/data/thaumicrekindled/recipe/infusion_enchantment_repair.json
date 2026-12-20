@@ -1,0 +1,22 @@
+{
+  "type": "thaumicrekindled:infusion",
+  "central": {
+    "tag": "thaumicrekindled:enchantable/repair"
+  },
+  "enchants": "thaumicrekindled:repair",
+  "essentia": {
+    "thaumicrekindled:fabrico": 10,
+    "thaumicrekindled:ordo": 10,
+    "thaumicrekindled:praecantatio": 8
+  },
+  "instability": 4,
+  "research": "thaumicrekindled:infusion_enchantment",
+  "ring": [
+    {
+      "item": "minecraft:anvil"
+    },
+    {
+      "item": "thaumicrekindled:salis_mundus"
+    }
+  ]
+}

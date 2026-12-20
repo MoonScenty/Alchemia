@@ -1,0 +1,25 @@
+{
+  "type": "thaumicrekindled:infusion",
+  "central": {
+    "item": "minecraft:ice"
+  },
+  "essentia": {
+    "thaumicrekindled:aqua": 12,
+    "thaumicrekindled:gelum": 6,
+    "thaumicrekindled:praecantatio": 6
+  },
+  "instability": 3,
+  "research": "thaumicrekindled:rod_ice",
+  "result": {
+    "count": 1,
+    "id": "thaumicrekindled:wand_rod_ice"
+  },
+  "ring": [
+    {
+      "item": "thaumicrekindled:balanced_shard"
+    },
+    {
+      "item": "thaumicrekindled:water_shard"
+    }
+  ]
+}

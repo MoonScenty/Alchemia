@@ -1,0 +1,40 @@
+{
+  "type": "thaumicrekindled:infusion",
+  "central": {
+    "item": "thaumicrekindled:mundane_belt"
+  },
+  "essentia": {
+    "thaumicrekindled:potentia": 50,
+    "thaumicrekindled:praecantatio": 50,
+    "thaumicrekindled:tutamen": 30
+  },
+  "instability": 4,
+  "research": "thaumicrekindled:runic_armor",
+  "result": {
+    "count": 1,
+    "id": "thaumicrekindled:runic_girdle"
+  },
+  "ring": [
+    {
+      "item": "thaumicrekindled:primal_charm"
+    },
+    {
+      "item": "thaumicrekindled:amber"
+    },
+    {
+      "item": "thaumicrekindled:enchanted_fabric"
+    },
+    {
+      "tag": "thaumicrekindled:nitor"
+    },
+    {
+      "tag": "thaumicrekindled:nitor"
+    },
+    {
+      "tag": "thaumicrekindled:nitor"
+    },
+    {
+      "item": "thaumicrekindled:scribing_tools"
+    }
+  ]
+}

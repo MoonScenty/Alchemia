@@ -1,0 +1,43 @@
+{
+  "category": "thaumicrekindled:thaumaturgy",
+  "column": -9,
+  "complexity": 2,
+  "concealed": true,
+  "icon": "thaumicrekindled:vis_amulet",
+  "pages": [
+    {
+      "type": "text",
+      "key": "research.thaumicrekindled.vis_amulet.page"
+    },
+    {
+      "type": "recipe",
+      "recipe": "thaumicrekindled:vis_amulet"
+    },
+    {
+      "type": "text",
+      "key": "research.thaumicrekindled.vis_amulet.page.2"
+    }
+  ],
+  "parents": [
+    "thaumicrekindled:wand_ped"
+  ],
+  "requirements": [
+    {
+      "amount": 3,
+      "aspect": "thaumicrekindled:auram"
+    },
+    {
+      "amount": 6,
+      "aspect": "thaumicrekindled:praecantatio"
+    },
+    {
+      "amount": 3,
+      "aspect": "thaumicrekindled:potentia"
+    },
+    {
+      "amount": 3,
+      "aspect": "thaumicrekindled:vacuos"
+    }
+  ],
+  "row": -8
+}

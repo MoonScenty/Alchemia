@@ -1,0 +1,34 @@
+{
+  "category": "thaumicrekindled:artifice",
+  "column": 4,
+  "icon": "thaumicrekindled:travel_stone",
+  "pages": [
+    {
+      "type": "text",
+      "key": "research.thaumicrekindled.pave_travel.page"
+    },
+    {
+      "type": "recipe",
+      "recipe": "thaumicrekindled:travel_stone"
+    }
+  ],
+  "parents": [
+    "thaumicrekindled:arcane_stone"
+  ],
+  "requirements": [
+    {
+      "amount": 3,
+      "aspect": "thaumicrekindled:iter"
+    },
+    {
+      "amount": 3,
+      "aspect": "thaumicrekindled:terra"
+    },
+    {
+      "amount": 3,
+      "aspect": "thaumicrekindled:volatus"
+    }
+  ],
+  "row": -4,
+  "secondary": true
+}

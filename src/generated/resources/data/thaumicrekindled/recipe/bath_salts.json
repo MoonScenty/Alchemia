@@ -1,0 +1,17 @@
+{
+  "type": "thaumicrekindled:crucible",
+  "aspects": {
+    "thaumicrekindled:auram": 6,
+    "thaumicrekindled:cognitio": 6,
+    "thaumicrekindled:ordo": 6,
+    "thaumicrekindled:sano": 6
+  },
+  "catalyst": {
+    "item": "thaumicrekindled:salis_mundus"
+  },
+  "research": "thaumicrekindled:bath_salts",
+  "result": {
+    "count": 1,
+    "id": "thaumicrekindled:bath_salts"
+  }
+}

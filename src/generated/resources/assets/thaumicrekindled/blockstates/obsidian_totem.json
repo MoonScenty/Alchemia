@@ -1,0 +1,67 @@
+{
+  "variants": {
+    "form=0": {
+      "model": "thaumicrekindled:block/obsidian_totem_base"
+    },
+    "form=1": {
+      "model": "thaumicrekindled:block/obsidian_totem_shaded"
+    },
+    "form=10": {
+      "model": "thaumicrekindled:block/obsidian_totem_carved_8"
+    },
+    "form=11": {
+      "model": "thaumicrekindled:block/obsidian_totem_carved_9"
+    },
+    "form=12": {
+      "model": "thaumicrekindled:block/obsidian_totem_carved_10"
+    },
+    "form=13": {
+      "model": "thaumicrekindled:block/obsidian_totem_carved_11"
+    },
+    "form=14": {
+      "model": "thaumicrekindled:block/obsidian_totem_carved_12"
+    },
+    "form=15": {
+      "model": "thaumicrekindled:block/obsidian_totem_carved_13"
+    },
+    "form=16": {
+      "model": "thaumicrekindled:block/obsidian_totem_carved_14"
+    },
+    "form=17": {
+      "model": "thaumicrekindled:block/obsidian_totem_carved_15"
+    },
+    "form=18": {
+      "model": "thaumicrekindled:block/obsidian_totem_carved_16"
+    },
+    "form=19": {
+      "model": "thaumicrekindled:block/obsidian_totem_carved_17"
+    },
+    "form=2": {
+      "model": "thaumicrekindled:block/obsidian_totem_carved_0"
+    },
+    "form=20": {
+      "model": "thaumicrekindled:block/obsidian_totem_carved_18"
+    },
+    "form=3": {
+      "model": "thaumicrekindled:block/obsidian_totem_carved_1"
+    },
+    "form=4": {
+      "model": "thaumicrekindled:block/obsidian_totem_carved_2"
+    },
+    "form=5": {
+      "model": "thaumicrekindled:block/obsidian_totem_carved_3"
+    },
+    "form=6": {
+      "model": "thaumicrekindled:block/obsidian_totem_carved_4"
+    },
+    "form=7": {
+      "model": "thaumicrekindled:block/obsidian_totem_carved_5"
+    },
+    "form=8": {
+      "model": "thaumicrekindled:block/obsidian_totem_carved_6"
+    },
+    "form=9": {
+      "model": "thaumicrekindled:block/obsidian_totem_carved_7"
+    }
+  }
+}

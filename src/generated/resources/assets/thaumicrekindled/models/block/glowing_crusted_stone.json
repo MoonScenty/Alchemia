@@ -1,0 +1,6 @@
+{
+  "parent": "thaumicrekindled:block/tc4/cube_all",
+  "textures": {
+    "all": "thaumicrekindled:block/glowing_crusted_stone"
+  }
+}

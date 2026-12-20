@@ -1,0 +1,35 @@
+{
+  "type": "thaumicrekindled:arcane_shaped",
+  "key": {
+    "I": {
+      "item": "minecraft:iron_bars"
+    },
+    "J": {
+      "item": "thaumicrekindled:jar"
+    },
+    "P": {
+      "item": "minecraft:piston"
+    },
+    "Q": {
+      "item": "minecraft:quartz_block"
+    },
+    "S": {
+      "item": "thaumicrekindled:arcane_stone"
+    }
+  },
+  "pattern": [
+    "QIQ",
+    "SJS",
+    "SPS"
+  ],
+  "research": "thaumicrekindled:arcane_spa",
+  "result": {
+    "count": 1,
+    "id": "thaumicrekindled:spa"
+  },
+  "vis": {
+    "thaumicrekindled:aqua": 16,
+    "thaumicrekindled:ordo": 8,
+    "thaumicrekindled:terra": 4
+  }
+}

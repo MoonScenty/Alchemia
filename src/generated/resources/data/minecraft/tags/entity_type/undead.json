@@ -1,8 +1,8 @@
 {
   "values": [
-    "alchemia:angry_zombie",
-    "alchemia:furious_zombie",
-    "alchemia:inhabited_zombie",
-    "alchemia:eldritch_guardian"
+    "thaumicrekindled:angry_zombie",
+    "thaumicrekindled:furious_zombie",
+    "thaumicrekindled:inhabited_zombie",
+    "thaumicrekindled:eldritch_guardian"
   ]
 }

@@ -1,0 +1,41 @@
+{
+  "category": "thaumicrekindled:thaumaturgy",
+  "column": -9,
+  "complexity": 2,
+  "concealed": true,
+  "icon": "thaumicrekindled:recharge_pedestal",
+  "pages": [
+    {
+      "type": "text",
+      "key": "research.thaumicrekindled.wand_ped.page"
+    },
+    {
+      "type": "recipe",
+      "recipe": "thaumicrekindled:recharge_pedestal"
+    }
+  ],
+  "parents": [
+    "thaumicrekindled:infusion",
+    "thaumicrekindled:node_preserve",
+    "thaumicrekindled:node_stabilizer"
+  ],
+  "requirements": [
+    {
+      "amount": 6,
+      "aspect": "thaumicrekindled:auram"
+    },
+    {
+      "amount": 3,
+      "aspect": "thaumicrekindled:praecantatio"
+    },
+    {
+      "amount": 3,
+      "aspect": "thaumicrekindled:permutatio"
+    },
+    {
+      "amount": 3,
+      "aspect": "thaumicrekindled:potentia"
+    }
+  ],
+  "row": -6
+}

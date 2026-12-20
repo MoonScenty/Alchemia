@@ -1,7 +1,0 @@
-{
-  "parent": "alchemia:block/tc4/cube_column",
-  "textures": {
-    "end": "alchemia:block/silverwood_log_top",
-    "side": "alchemia:block/silverwood_log"
-  }
-}

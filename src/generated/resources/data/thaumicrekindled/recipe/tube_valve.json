@@ -1,0 +1,20 @@
+{
+  "type": "thaumicrekindled:arcane_shapeless",
+  "ingredients": [
+    {
+      "item": "thaumicrekindled:tube"
+    },
+    {
+      "item": "minecraft:lever"
+    }
+  ],
+  "research": "thaumicrekindled:tubes",
+  "result": {
+    "count": 1,
+    "id": "thaumicrekindled:tube_valve"
+  },
+  "vis": {
+    "thaumicrekindled:aqua": 5,
+    "thaumicrekindled:ordo": 5
+  }
+}

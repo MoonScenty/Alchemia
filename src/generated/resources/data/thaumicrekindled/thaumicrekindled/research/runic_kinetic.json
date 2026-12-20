@@ -1,0 +1,36 @@
+{
+  "category": "thaumicrekindled:artifice",
+  "column": 2,
+  "complexity": 2,
+  "concealed": true,
+  "icon": "thaumicrekindled:kinetic_runic_girdle",
+  "pages": [
+    {
+      "type": "text",
+      "key": "research.thaumicrekindled.runic_kinetic.page"
+    },
+    {
+      "type": "recipe",
+      "recipe": "thaumicrekindled:kinetic_runic_girdle"
+    }
+  ],
+  "parents": [
+    "thaumicrekindled:runic_armor"
+  ],
+  "requirements": [
+    {
+      "amount": 3,
+      "aspect": "thaumicrekindled:praecantatio"
+    },
+    {
+      "amount": 3,
+      "aspect": "thaumicrekindled:tutamen"
+    },
+    {
+      "amount": 6,
+      "aspect": "thaumicrekindled:aer"
+    }
+  ],
+  "row": 5,
+  "secondary": true
+}

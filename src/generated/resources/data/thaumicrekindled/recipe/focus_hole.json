@@ -1,0 +1,38 @@
+{
+  "type": "thaumicrekindled:infusion",
+  "central": {
+    "item": "minecraft:ender_pearl"
+  },
+  "essentia": {
+    "thaumicrekindled:alienis": 10,
+    "thaumicrekindled:iter": 25,
+    "thaumicrekindled:perditio": 25,
+    "thaumicrekindled:permutatio": 10
+  },
+  "instability": 3,
+  "research": "thaumicrekindled:focus_portable_hole",
+  "result": {
+    "count": 1,
+    "id": "thaumicrekindled:focus_hole"
+  },
+  "ring": [
+    {
+      "item": "minecraft:quartz"
+    },
+    {
+      "item": "thaumicrekindled:earth_shard"
+    },
+    {
+      "item": "minecraft:quartz"
+    },
+    {
+      "item": "thaumicrekindled:air_shard"
+    },
+    {
+      "item": "minecraft:quartz"
+    },
+    {
+      "item": "thaumicrekindled:entropy_shard"
+    }
+  ]
+}

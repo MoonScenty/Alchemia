@@ -1,0 +1,33 @@
+{
+  "category": "thaumicrekindled:eldritch",
+  "column": 2,
+  "icon": "thaumicrekindled:sanity_checker",
+  "pages": [
+    {
+      "type": "text",
+      "key": "research.thaumicrekindled.sanity_check.page"
+    },
+    {
+      "type": "recipe",
+      "recipe": "thaumicrekindled:sanity_checker"
+    }
+  ],
+  "parents": [
+    "thaumicrekindled:eldritch_minor"
+  ],
+  "requirements": [
+    {
+      "amount": 5,
+      "aspect": "thaumicrekindled:cognitio"
+    },
+    {
+      "amount": 3,
+      "aspect": "thaumicrekindled:alienis"
+    },
+    {
+      "amount": 5,
+      "aspect": "thaumicrekindled:sensus"
+    }
+  ],
+  "row": 2
+}

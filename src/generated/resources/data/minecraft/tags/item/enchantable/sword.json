@@ -1,8 +1,8 @@
 {
   "values": [
-    "alchemia:crimson_blade",
-    "alchemia:thaumium_sword",
-    "alchemia:void_sword",
-    "alchemia:elemental_sword"
+    "thaumicrekindled:crimson_blade",
+    "thaumicrekindled:thaumium_sword",
+    "thaumicrekindled:void_sword",
+    "thaumicrekindled:elemental_sword"
   ]
 }

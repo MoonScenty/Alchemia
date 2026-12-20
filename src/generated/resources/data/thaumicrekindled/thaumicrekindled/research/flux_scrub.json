@@ -1,0 +1,43 @@
+{
+  "category": "thaumicrekindled:artifice",
+  "column": -8,
+  "hidden_parents": [
+    "thaumicrekindled:infusion"
+  ],
+  "icon": "thaumicrekindled:flux_scrubber",
+  "pages": [
+    {
+      "type": "text",
+      "key": "research.thaumicrekindled.flux_scrub.page"
+    },
+    {
+      "type": "recipe",
+      "recipe": "thaumicrekindled:flux_scrubber"
+    }
+  ],
+  "parents": [
+    "thaumicrekindled:vis_power",
+    "thaumicrekindled:bellows",
+    "thaumicrekindled:tubes"
+  ],
+  "requirements": [
+    {
+      "amount": 3,
+      "aspect": "thaumicrekindled:praecantatio"
+    },
+    {
+      "amount": 3,
+      "aspect": "thaumicrekindled:vinculum"
+    },
+    {
+      "amount": 3,
+      "aspect": "thaumicrekindled:aer"
+    },
+    {
+      "amount": 3,
+      "aspect": "thaumicrekindled:aqua"
+    }
+  ],
+  "row": -3,
+  "secondary": true
+}

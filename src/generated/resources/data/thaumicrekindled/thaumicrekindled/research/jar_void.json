@@ -1,0 +1,35 @@
+{
+  "category": "thaumicrekindled:alchemy",
+  "column": 5,
+  "concealed": true,
+  "icon": "thaumicrekindled:void_jar",
+  "pages": [
+    {
+      "type": "text",
+      "key": "research.thaumicrekindled.jar_void.page"
+    },
+    {
+      "type": "recipe",
+      "recipe": "thaumicrekindled:void_jar"
+    }
+  ],
+  "parents": [
+    "thaumicrekindled:jar_label"
+  ],
+  "requirements": [
+    {
+      "amount": 3,
+      "aspect": "thaumicrekindled:aqua"
+    },
+    {
+      "amount": 3,
+      "aspect": "thaumicrekindled:perditio"
+    },
+    {
+      "amount": 6,
+      "aspect": "thaumicrekindled:vacuos"
+    }
+  ],
+  "row": -5,
+  "secondary": true
+}

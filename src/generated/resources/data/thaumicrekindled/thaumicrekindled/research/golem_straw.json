@@ -1,0 +1,50 @@
+{
+  "category": "thaumicrekindled:golemancy",
+  "column": 0,
+  "complexity": 2,
+  "icon": "thaumicrekindled:straw_golem",
+  "pages": [
+    {
+      "type": "text",
+      "key": "research.thaumicrekindled.golem_straw.page"
+    },
+    {
+      "type": "text",
+      "key": "research.thaumicrekindled.golem_straw.page.2"
+    },
+    {
+      "type": "recipe",
+      "recipe": "thaumicrekindled:straw_golem"
+    },
+    {
+      "type": "text",
+      "key": "research.thaumicrekindled.golem_straw.page.3"
+    }
+  ],
+  "parents": [
+    "thaumicrekindled:hungry_chest"
+  ],
+  "requirements": [
+    {
+      "amount": 3,
+      "aspect": "thaumicrekindled:spiritus"
+    },
+    {
+      "amount": 3,
+      "aspect": "thaumicrekindled:motus"
+    },
+    {
+      "amount": 3,
+      "aspect": "thaumicrekindled:messis"
+    },
+    {
+      "amount": 3,
+      "aspect": "thaumicrekindled:permutatio"
+    }
+  ],
+  "row": 2,
+  "siblings": [
+    "thaumicrekindled:core_gather",
+    "thaumicrekindled:golem_bell"
+  ]
+}

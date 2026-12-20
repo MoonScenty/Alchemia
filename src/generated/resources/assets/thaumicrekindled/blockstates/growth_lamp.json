@@ -1,0 +1,40 @@
+{
+  "variants": {
+    "enabled=false,facing=down": {
+      "model": "thaumicrekindled:block/growth_lamp_off"
+    },
+    "enabled=false,facing=east": {
+      "model": "thaumicrekindled:block/growth_lamp_off"
+    },
+    "enabled=false,facing=north": {
+      "model": "thaumicrekindled:block/growth_lamp_off"
+    },
+    "enabled=false,facing=south": {
+      "model": "thaumicrekindled:block/growth_lamp_off"
+    },
+    "enabled=false,facing=up": {
+      "model": "thaumicrekindled:block/growth_lamp_off"
+    },
+    "enabled=false,facing=west": {
+      "model": "thaumicrekindled:block/growth_lamp_off"
+    },
+    "enabled=true,facing=down": {
+      "model": "thaumicrekindled:block/growth_lamp_on"
+    },
+    "enabled=true,facing=east": {
+      "model": "thaumicrekindled:block/growth_lamp_on"
+    },
+    "enabled=true,facing=north": {
+      "model": "thaumicrekindled:block/growth_lamp_on"
+    },
+    "enabled=true,facing=south": {
+      "model": "thaumicrekindled:block/growth_lamp_on"
+    },
+    "enabled=true,facing=up": {
+      "model": "thaumicrekindled:block/growth_lamp_on"
+    },
+    "enabled=true,facing=west": {
+      "model": "thaumicrekindled:block/growth_lamp_on"
+    }
+  }
+}

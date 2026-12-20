@@ -1,0 +1,24 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:not",
+      "value": {
+        "type": "neoforge:tag_empty",
+        "tag": "c:ingots/lead"
+      }
+    }
+  ],
+  "type": "thaumicrekindled:crucible",
+  "aspects": {
+    "thaumicrekindled:metallum": 2,
+    "thaumicrekindled:ordo": 1
+  },
+  "catalyst": {
+    "tag": "c:nuggets/lead"
+  },
+  "research": "thaumicrekindled:trans_lead",
+  "result": {
+    "count": 3,
+    "id": "thaumicrekindled:lead_nugget"
+  }
+}

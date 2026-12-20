@@ -1,0 +1,50 @@
+{
+  "category": "thaumicrekindled:thaumaturgy",
+  "column": -3,
+  "complexity": 2,
+  "hidden_parents": [
+    "thaumicrekindled:infusion",
+    "thaumicrekindled:focus_fire"
+  ],
+  "icon": "thaumicrekindled:focal_manipulator",
+  "pages": [
+    {
+      "type": "text",
+      "key": "research.thaumicrekindled.focal_manipulation.page"
+    },
+    {
+      "type": "recipe",
+      "recipe": "thaumicrekindled:focal_manipulator"
+    },
+    {
+      "type": "text",
+      "key": "research.thaumicrekindled.focal_manipulation.page.2"
+    }
+  ],
+  "parents": [
+    "thaumicrekindled:vis_power"
+  ],
+  "requirements": [
+    {
+      "amount": 8,
+      "aspect": "thaumicrekindled:praecantatio"
+    },
+    {
+      "amount": 8,
+      "aspect": "thaumicrekindled:instrumentum"
+    },
+    {
+      "amount": 5,
+      "aspect": "thaumicrekindled:fabrico"
+    },
+    {
+      "amount": 5,
+      "aspect": "thaumicrekindled:vitreus"
+    },
+    {
+      "amount": 5,
+      "aspect": "thaumicrekindled:potentia"
+    }
+  ],
+  "row": -8
+}

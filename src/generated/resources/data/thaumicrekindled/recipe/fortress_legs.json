@@ -1,0 +1,34 @@
+{
+  "type": "thaumicrekindled:infusion",
+  "central": {
+    "item": "thaumicrekindled:thaumium_leggings"
+  },
+  "essentia": {
+    "thaumicrekindled:metallum": 24,
+    "thaumicrekindled:praecantatio": 16,
+    "thaumicrekindled:tutamen": 20
+  },
+  "instability": 3,
+  "research": "thaumicrekindled:armor_fortress",
+  "result": {
+    "count": 1,
+    "id": "thaumicrekindled:fortress_legs"
+  },
+  "ring": [
+    {
+      "item": "thaumicrekindled:thaumium_ingot"
+    },
+    {
+      "item": "thaumicrekindled:thaumium_ingot"
+    },
+    {
+      "item": "thaumicrekindled:thaumium_ingot"
+    },
+    {
+      "item": "minecraft:gold_ingot"
+    },
+    {
+      "item": "minecraft:leather"
+    }
+  ]
+}

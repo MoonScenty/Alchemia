@@ -1,0 +1,34 @@
+{
+  "type": "thaumicrekindled:infusion",
+  "central": {
+    "item": "thaumicrekindled:fortress_helm"
+  },
+  "essentia": {
+    "thaumicrekindled:exanimis": 64,
+    "thaumicrekindled:tutamen": 16,
+    "thaumicrekindled:victus": 64
+  },
+  "fits": "sipping_fiend",
+  "instability": 8,
+  "research": "thaumicrekindled:mask_sipping_fiend",
+  "ring": [
+    {
+      "item": "minecraft:red_dye"
+    },
+    {
+      "item": "minecraft:iron_ingot"
+    },
+    {
+      "item": "minecraft:leather"
+    },
+    {
+      "item": "minecraft:ghast_tear"
+    },
+    {
+      "item": "minecraft:milk_bucket"
+    },
+    {
+      "item": "minecraft:iron_ingot"
+    }
+  ]
+}

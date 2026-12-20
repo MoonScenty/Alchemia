@@ -1,0 +1,34 @@
+{
+  "category": "thaumicrekindled:artifice",
+  "column": 4,
+  "concealed": true,
+  "icon": "thaumicrekindled:goggles_of_revealing",
+  "pages": [
+    {
+      "type": "text",
+      "key": "research.thaumicrekindled.goggles.page"
+    },
+    {
+      "type": "recipe",
+      "recipe": "thaumicrekindled:goggles_of_revealing"
+    }
+  ],
+  "parents": [
+    "thaumicrekindled:thaumometer"
+  ],
+  "requirements": [
+    {
+      "amount": 3,
+      "aspect": "thaumicrekindled:sensus"
+    },
+    {
+      "amount": 3,
+      "aspect": "thaumicrekindled:auram"
+    },
+    {
+      "amount": 3,
+      "aspect": "thaumicrekindled:praecantatio"
+    }
+  ],
+  "row": 1
+}

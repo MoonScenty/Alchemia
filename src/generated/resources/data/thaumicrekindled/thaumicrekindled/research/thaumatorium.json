@@ -1,0 +1,64 @@
+{
+  "category": "thaumicrekindled:alchemy",
+  "column": 10,
+  "complexity": 3,
+  "concealed": true,
+  "icon": "minecraft:air",
+  "pages": [
+    {
+      "type": "text",
+      "key": "research.thaumicrekindled.thaumatorium.page"
+    },
+    {
+      "type": "construct",
+      "blocks": [
+        "thaumicrekindled:alchemical_construct",
+        "thaumicrekindled:alchemical_construct",
+        "thaumicrekindled:crucible"
+      ],
+      "cost": {
+        "thaumicrekindled:aqua": 30,
+        "thaumicrekindled:ignis": 15,
+        "thaumicrekindled:ordo": 30
+      },
+      "deep": 1,
+      "tall": 3,
+      "wide": 1
+    },
+    {
+      "type": "text",
+      "key": "research.thaumicrekindled.thaumatorium.page.2"
+    },
+    {
+      "type": "text",
+      "key": "research.thaumicrekindled.thaumatorium.page.3"
+    },
+    {
+      "type": "recipe",
+      "recipe": "thaumicrekindled:mnemonic_matrix"
+    }
+  ],
+  "parents": [
+    "thaumicrekindled:centrifuge"
+  ],
+  "requirements": [
+    {
+      "amount": 3,
+      "aspect": "thaumicrekindled:aqua"
+    },
+    {
+      "amount": 6,
+      "aspect": "thaumicrekindled:praecantatio"
+    },
+    {
+      "amount": 3,
+      "aspect": "thaumicrekindled:permutatio"
+    },
+    {
+      "amount": 3,
+      "aspect": "thaumicrekindled:fabrico"
+    }
+  ],
+  "row": -2,
+  "texture": "thaumicrekindled:textures/gui/research_icon/thaumatorium.png"
+}

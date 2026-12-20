@@ -1,0 +1,443 @@
+{
+  "wisp.live": {
+    "subtitle": "subtitles.thaumicrekindled.wisp.live",
+    "sounds": [
+      "thaumicrekindled:legacy/wisplive1",
+      "thaumicrekindled:legacy/wisplive2",
+      "thaumicrekindled:legacy/wisplive3"
+    ]
+  },
+  "wisp.dead": {
+    "subtitle": "subtitles.thaumicrekindled.wisp.dead",
+    "sounds": [
+      "thaumicrekindled:legacy/wispdead"
+    ]
+  },
+  "zap": {
+    "subtitle": "subtitles.thaumicrekindled.zap",
+    "sounds": [
+      "thaumicrekindled:legacy/zap1",
+      "thaumicrekindled:legacy/zap2"
+    ]
+  },
+  "ice": {
+    "subtitle": "subtitles.thaumicrekindled.ice",
+    "sounds": [
+      "thaumicrekindled:legacy/ice1",
+      "thaumicrekindled:legacy/ice2",
+      "thaumicrekindled:legacy/ice3"
+    ]
+  },
+  "pech.idle": {
+    "subtitle": "subtitles.thaumicrekindled.pech.idle",
+    "sounds": [
+      "thaumicrekindled:legacy/pech_idle1",
+      "thaumicrekindled:legacy/pech_idle2",
+      "thaumicrekindled:legacy/pech_idle3"
+    ]
+  },
+  "pech.hit": {
+    "subtitle": "subtitles.thaumicrekindled.pech.hit",
+    "sounds": [
+      "thaumicrekindled:legacy/pech_hit1",
+      "thaumicrekindled:legacy/pech_hit2"
+    ]
+  },
+  "pech.death": {
+    "subtitle": "subtitles.thaumicrekindled.pech.death",
+    "sounds": [
+      "thaumicrekindled:legacy/pech_death"
+    ]
+  },
+  "pech.charge": {
+    "subtitle": "subtitles.thaumicrekindled.pech.charge",
+    "sounds": [
+      "thaumicrekindled:legacy/pech_charge1",
+      "thaumicrekindled:legacy/pech_charge2"
+    ]
+  },
+  "pech.trade": {
+    "subtitle": "subtitles.thaumicrekindled.pech.trade",
+    "sounds": [
+      "thaumicrekindled:legacy/pech_trade"
+    ]
+  },
+  "pech.dice": {
+    "subtitle": "subtitles.thaumicrekindled.pech.dice",
+    "sounds": [
+      "thaumicrekindled:legacy/pech_dice"
+    ]
+  },
+  "alembicknock": {
+    "subtitle": "subtitles.thaumicrekindled.alembicknock",
+    "sounds": [
+      "thaumicrekindled:legacy/alembicknock"
+    ]
+  },
+  "coins": {
+    "subtitle": "subtitles.thaumicrekindled.coins",
+    "sounds": [
+      "thaumicrekindled:legacy/coins"
+    ]
+  },
+  "jacobs": {
+    "subtitle": "subtitles.thaumicrekindled.jacobs",
+    "sounds": [
+      "thaumicrekindled:legacy/jacobs"
+    ]
+  },
+  "runicshieldeffect": {
+    "subtitle": "subtitles.thaumicrekindled.runicshieldeffect",
+    "sounds": [
+      "thaumicrekindled:legacy/runicshieldeffect"
+    ]
+  },
+  "wind": {
+    "subtitle": "subtitles.thaumicrekindled.wind",
+    "sounds": [
+      "thaumicrekindled:legacy/wind1",
+      "thaumicrekindled:legacy/wind2"
+    ]
+  },
+  "key": {
+    "subtitle": "subtitles.thaumicrekindled.key",
+    "sounds": [
+      "thaumicrekindled:legacy/key"
+    ]
+  },
+  "doorfail": {
+    "subtitle": "subtitles.thaumicrekindled.doorfail",
+    "sounds": [
+      "thaumicrekindled:legacy/doorfail"
+    ]
+  },
+  "pump": {
+    "subtitle": "subtitles.thaumicrekindled.pump",
+    "sounds": [
+      "thaumicrekindled:legacy/pump1",
+      "thaumicrekindled:legacy/pump2",
+      "thaumicrekindled:legacy/pump3"
+    ]
+  },
+  "runicshieldcharge": {
+    "subtitle": "subtitles.thaumicrekindled.runicshieldcharge",
+    "sounds": [
+      "thaumicrekindled:legacy/runicshieldcharge"
+    ]
+  },
+  "evilportal": {
+    "subtitle": "subtitles.thaumicrekindled.evilportal",
+    "sounds": [
+      "thaumicrekindled:legacy/evilportal"
+    ]
+  },
+  "urnbreak": {
+    "subtitle": "subtitles.thaumicrekindled.urnbreak",
+    "sounds": [
+      "thaumicrekindled:legacy/urnbreak"
+    ]
+  },
+  "swarm": {
+    "subtitle": "subtitles.thaumicrekindled.swarm",
+    "sounds": [
+      "thaumicrekindled:legacy/swarm1",
+      "thaumicrekindled:legacy/swarm2",
+      "thaumicrekindled:legacy/swarm3"
+    ]
+  },
+  "swarm.attack": {
+    "subtitle": "subtitles.thaumicrekindled.swarm.attack",
+    "sounds": [
+      "thaumicrekindled:legacy/swarmattack"
+    ]
+  },
+  "fly": {
+    "subtitle": "subtitles.thaumicrekindled.fly",
+    "sounds": [
+      "thaumicrekindled:legacy/fly1",
+      "thaumicrekindled:legacy/fly2"
+    ]
+  },
+  "roots": {
+    "subtitle": "subtitles.thaumicrekindled.roots",
+    "sounds": [
+      "thaumicrekindled:legacy/roots1",
+      "thaumicrekindled:legacy/roots2",
+      "thaumicrekindled:legacy/roots3"
+    ]
+  },
+  "tentacle": {
+    "subtitle": "subtitles.thaumicrekindled.tentacle",
+    "sounds": [
+      "thaumicrekindled:legacy/tentacle1",
+      "thaumicrekindled:legacy/tentacle2",
+      "thaumicrekindled:legacy/tentacle3"
+    ]
+  },
+  "gore": {
+    "subtitle": "subtitles.thaumicrekindled.gore",
+    "sounds": [
+      "thaumicrekindled:legacy/gore1",
+      "thaumicrekindled:legacy/gore2"
+    ]
+  },
+  "cameraclack": {
+    "subtitle": "subtitles.thaumicrekindled.cameraclack",
+    "sounds": [
+      "thaumicrekindled:legacy/cameraclack1",
+      "thaumicrekindled:legacy/cameraclack2",
+      "thaumicrekindled:legacy/cameraclack3"
+    ]
+  },
+  "tool": {
+    "subtitle": "subtitles.thaumicrekindled.tool",
+    "sounds": [
+      "thaumicrekindled:legacy/tool1",
+      "thaumicrekindled:legacy/tool2"
+    ]
+  },
+  "wand": {
+    "subtitle": "subtitles.thaumicrekindled.wand",
+    "sounds": [
+      "thaumicrekindled:legacy/wand1",
+      "thaumicrekindled:legacy/wand2",
+      "thaumicrekindled:legacy/wand3"
+    ]
+  },
+  "craftstart": {
+    "subtitle": "subtitles.thaumicrekindled.craftstart",
+    "sounds": [
+      "thaumicrekindled:legacy/craftstart"
+    ]
+  },
+  "chant": {
+    "subtitle": "subtitles.thaumicrekindled.chant",
+    "sounds": [
+      "thaumicrekindled:legacy/chant1",
+      "thaumicrekindled:legacy/chant2",
+      "thaumicrekindled:legacy/chant3"
+    ]
+  },
+  "monolith": {
+    "subtitle": "subtitles.thaumicrekindled.monolith",
+    "sounds": [
+      "thaumicrekindled:legacy/monolith"
+    ]
+  },
+  "wandfail": {
+    "subtitle": "subtitles.thaumicrekindled.wandfail",
+    "sounds": [
+      "thaumicrekindled:legacy/wandfail"
+    ]
+  },
+  "egattack": {
+    "subtitle": "subtitles.thaumicrekindled.egattack",
+    "sounds": [
+      "thaumicrekindled:legacy/egattack"
+    ]
+  },
+  "shock": {
+    "subtitle": "subtitles.thaumicrekindled.shock",
+    "sounds": [
+      "thaumicrekindled:legacy/shock1",
+      "thaumicrekindled:legacy/shock2"
+    ]
+  },
+  "learn": {
+    "subtitle": "subtitles.thaumicrekindled.learn",
+    "sounds": [
+      "thaumicrekindled:legacy/learn"
+    ]
+  },
+  "crabtalk": {
+    "subtitle": "subtitles.thaumicrekindled.crabtalk",
+    "sounds": [
+      "thaumicrekindled:legacy/crabtalk1",
+      "thaumicrekindled:legacy/crabtalk2",
+      "thaumicrekindled:legacy/crabtalk3"
+    ]
+  },
+  "crabclaw": {
+    "subtitle": "subtitles.thaumicrekindled.crabclaw",
+    "sounds": [
+      "thaumicrekindled:legacy/crabclaw"
+    ]
+  },
+  "crabdeath": {
+    "subtitle": "subtitles.thaumicrekindled.crabdeath",
+    "sounds": [
+      "thaumicrekindled:legacy/crabdeath"
+    ]
+  },
+  "egidle": {
+    "subtitle": "subtitles.thaumicrekindled.egidle",
+    "sounds": [
+      "thaumicrekindled:legacy/egidle1",
+      "thaumicrekindled:legacy/egidle2"
+    ]
+  },
+  "egscreech": {
+    "subtitle": "subtitles.thaumicrekindled.egscreech",
+    "sounds": [
+      "thaumicrekindled:legacy/egscreech"
+    ]
+  },
+  "egdeath": {
+    "subtitle": "subtitles.thaumicrekindled.egdeath",
+    "sounds": [
+      "thaumicrekindled:legacy/egdeath"
+    ]
+  },
+  "spill": {
+    "subtitle": "subtitles.thaumicrekindled.spill",
+    "sounds": [
+      "thaumicrekindled:legacy/spill"
+    ]
+  },
+  "bubble": {
+    "subtitle": "subtitles.thaumicrekindled.bubble",
+    "sounds": [
+      "thaumicrekindled:legacy/bubble1",
+      "thaumicrekindled:legacy/bubble2",
+      "thaumicrekindled:legacy/bubble3",
+      "thaumicrekindled:legacy/bubble4"
+    ]
+  },
+  "jar": {
+    "subtitle": "subtitles.thaumicrekindled.jar",
+    "sounds": [
+      "thaumicrekindled:legacy/jar1",
+      "thaumicrekindled:legacy/jar2",
+      "thaumicrekindled:legacy/jar3",
+      "thaumicrekindled:legacy/jar4"
+    ]
+  },
+  "page": {
+    "subtitle": "subtitles.thaumicrekindled.page",
+    "sounds": [
+      "thaumicrekindled:legacy/page1",
+      "thaumicrekindled:legacy/page2"
+    ]
+  },
+  "crystal": {
+    "subtitle": "subtitles.thaumicrekindled.crystal",
+    "sounds": [
+      "thaumicrekindled:legacy/crystal"
+    ]
+  },
+  "craftfail": {
+    "subtitle": "subtitles.thaumicrekindled.craftfail",
+    "sounds": [
+      "thaumicrekindled:legacy/craftfail"
+    ]
+  },
+  "cameraticks": {
+    "subtitle": "subtitles.thaumicrekindled.cameraticks",
+    "sounds": [
+      "thaumicrekindled:legacy/cameraticks"
+    ]
+  },
+  "squeek": {
+    "subtitle": "subtitles.thaumicrekindled.squeek",
+    "sounds": [
+      "thaumicrekindled:legacy/squeek1",
+      "thaumicrekindled:legacy/squeek2"
+    ]
+  },
+  "creak": {
+    "subtitle": "subtitles.thaumicrekindled.creak",
+    "sounds": [
+      "thaumicrekindled:legacy/creak1",
+      "thaumicrekindled:legacy/creak2"
+    ]
+  },
+  "rumble": {
+    "subtitle": "subtitles.thaumicrekindled.rumble",
+    "sounds": [
+      "thaumicrekindled:legacy/rumble"
+    ]
+  },
+  "fireloop": {
+    "subtitle": "subtitles.thaumicrekindled.fireloop",
+    "sounds": [
+      "thaumicrekindled:legacy/fireloop"
+    ]
+  },
+  "brain": {
+    "subtitle": "subtitles.thaumicrekindled.brain",
+    "sounds": [
+      "thaumicrekindled:legacy/brain1",
+      "thaumicrekindled:legacy/brain2",
+      "thaumicrekindled:legacy/brain3",
+      "thaumicrekindled:legacy/brain4"
+    ]
+  },
+  "infuserstart": {
+    "subtitle": "subtitles.thaumicrekindled.infuserstart",
+    "sounds": [
+      "thaumicrekindled:legacy/infuserstart"
+    ]
+  },
+  "infuser": {
+    "subtitle": "subtitles.thaumicrekindled.infuser",
+    "sounds": [
+      "thaumicrekindled:legacy/infuser"
+    ]
+  },
+  "hhon": {
+    "subtitle": "subtitles.thaumicrekindled.hhon",
+    "sounds": [
+      "thaumicrekindled:legacy/hhon"
+    ]
+  },
+  "hhoff": {
+    "subtitle": "subtitles.thaumicrekindled.hhoff",
+    "sounds": [
+      "thaumicrekindled:legacy/hhoff"
+    ]
+  },
+  "write": {
+    "subtitle": "subtitles.thaumicrekindled.write",
+    "sounds": [
+      "thaumicrekindled:legacy/write1",
+      "thaumicrekindled:legacy/write2"
+    ]
+  },
+  "erase": {
+    "subtitle": "subtitles.thaumicrekindled.erase",
+    "sounds": [
+      "thaumicrekindled:legacy/erase"
+    ]
+  },
+  "swing": {
+    "subtitle": "subtitles.thaumicrekindled.swing",
+    "sounds": [
+      "thaumicrekindled:legacy/swing1",
+      "thaumicrekindled:legacy/swing2"
+    ]
+  },
+  "heartbeat": {
+    "subtitle": "subtitles.thaumicrekindled.heartbeat",
+    "sounds": [
+      "thaumicrekindled:legacy/heartbeat"
+    ]
+  },
+  "whispers": {
+    "subtitle": "subtitles.thaumicrekindled.whispers",
+    "sounds": [
+      "thaumicrekindled:legacy/whispers"
+    ]
+  },
+  "upgrade": {
+    "subtitle": "subtitles.thaumicrekindled.golem.upgrade",
+    "sounds": [
+      "thaumicrekindled:legacy/upgrade"
+    ]
+  },
+  "golemironshoot": {
+    "subtitle": "subtitles.thaumicrekindled.golem.shoot",
+    "sounds": [
+      "thaumicrekindled:legacy/golemironshoot"
+    ]
+  }
+}

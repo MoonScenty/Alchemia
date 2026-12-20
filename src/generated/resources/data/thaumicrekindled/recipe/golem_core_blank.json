@@ -1,0 +1,25 @@
+{
+  "type": "thaumicrekindled:arcane_shaped",
+  "key": {
+    "C": {
+      "item": "minecraft:brick"
+    },
+    "N": {
+      "tag": "thaumicrekindled:nitor"
+    }
+  },
+  "pattern": [
+    " C ",
+    "CNC",
+    " C "
+  ],
+  "research": "thaumicrekindled:core_gather",
+  "result": {
+    "count": 1,
+    "id": "thaumicrekindled:golem_core_blank"
+  },
+  "vis": {
+    "thaumicrekindled:ignis": 5,
+    "thaumicrekindled:ordo": 5
+  }
+}

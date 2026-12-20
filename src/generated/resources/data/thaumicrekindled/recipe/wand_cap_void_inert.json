@@ -1,0 +1,23 @@
+{
+  "type": "thaumicrekindled:arcane_shaped",
+  "key": {
+    "N": {
+      "tag": "c:nuggets/void"
+    }
+  },
+  "pattern": [
+    "NNN",
+    "N N"
+  ],
+  "research": "thaumicrekindled:cap_void",
+  "result": {
+    "count": 1,
+    "id": "thaumicrekindled:wand_cap_void_inert"
+  },
+  "vis": {
+    "thaumicrekindled:aer": 18,
+    "thaumicrekindled:ignis": 18,
+    "thaumicrekindled:ordo": 27,
+    "thaumicrekindled:perditio": 27
+  }
+}

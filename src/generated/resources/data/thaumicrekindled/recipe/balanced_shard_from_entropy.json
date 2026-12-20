@@ -1,0 +1,18 @@
+{
+  "type": "thaumicrekindled:crucible",
+  "aspects": {
+    "thaumicrekindled:aer": 2,
+    "thaumicrekindled:aqua": 2,
+    "thaumicrekindled:ignis": 2,
+    "thaumicrekindled:ordo": 2,
+    "thaumicrekindled:terra": 2
+  },
+  "catalyst": {
+    "item": "thaumicrekindled:entropy_shard"
+  },
+  "research": "thaumicrekindled:crucible",
+  "result": {
+    "count": 1,
+    "id": "thaumicrekindled:balanced_shard"
+  }
+}

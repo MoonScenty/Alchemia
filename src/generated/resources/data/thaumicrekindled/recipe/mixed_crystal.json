@@ -1,0 +1,28 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "thaumicrekindled:air_shard"
+    },
+    {
+      "item": "thaumicrekindled:fire_shard"
+    },
+    {
+      "item": "thaumicrekindled:water_shard"
+    },
+    {
+      "item": "thaumicrekindled:earth_shard"
+    },
+    {
+      "item": "thaumicrekindled:order_shard"
+    },
+    {
+      "item": "thaumicrekindled:entropy_shard"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "thaumicrekindled:mixed_crystal"
+  }
+}

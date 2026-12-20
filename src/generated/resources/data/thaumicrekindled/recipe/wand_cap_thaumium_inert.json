@@ -1,0 +1,22 @@
+{
+  "type": "thaumicrekindled:arcane_shaped",
+  "key": {
+    "N": {
+      "tag": "c:nuggets/thaumium"
+    }
+  },
+  "pattern": [
+    "NNN",
+    "N N"
+  ],
+  "research": "thaumicrekindled:cap_thaumium",
+  "result": {
+    "count": 1,
+    "id": "thaumicrekindled:wand_cap_thaumium_inert"
+  },
+  "vis": {
+    "thaumicrekindled:aer": 6,
+    "thaumicrekindled:ignis": 6,
+    "thaumicrekindled:ordo": 6
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "auto_unlock": true,
+  "category": "thaumicrekindled:basics",
+  "column": 3,
+  "complexity": 0,
+  "icon": "thaumicrekindled:knowledge_fragment",
+  "pages": [
+    {
+      "type": "text",
+      "key": "research.thaumicrekindled.know_frag.page"
+    },
+    {
+      "type": "recipe",
+      "recipe": "thaumicrekindled:unknown_research_notes"
+    }
+  ],
+  "parents": [
+    "thaumicrekindled:research"
+  ],
+  "round": true,
+  "row": -2
+}

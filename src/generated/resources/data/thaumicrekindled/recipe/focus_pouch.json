@@ -1,0 +1,29 @@
+{
+  "type": "thaumicrekindled:arcane_shaped",
+  "key": {
+    "B": {
+      "item": "thaumicrekindled:mundane_belt"
+    },
+    "G": {
+      "item": "minecraft:gold_ingot"
+    },
+    "L": {
+      "item": "minecraft:leather"
+    }
+  },
+  "pattern": [
+    "LGL",
+    "LBL",
+    "LLL"
+  ],
+  "research": "thaumicrekindled:focus_pouch",
+  "result": {
+    "count": 1,
+    "id": "thaumicrekindled:focus_pouch"
+  },
+  "vis": {
+    "thaumicrekindled:ordo": 10,
+    "thaumicrekindled:perditio": 10,
+    "thaumicrekindled:terra": 10
+  }
+}

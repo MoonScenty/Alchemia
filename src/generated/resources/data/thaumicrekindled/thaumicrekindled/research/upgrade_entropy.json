@@ -1,0 +1,31 @@
+{
+  "category": "thaumicrekindled:golemancy",
+  "column": 7,
+  "concealed": true,
+  "icon": "thaumicrekindled:golem_upgrade_entropy",
+  "pages": [
+    {
+      "type": "text",
+      "key": "research.thaumicrekindled.upgrade_entropy.page"
+    },
+    {
+      "type": "recipe",
+      "recipe": "thaumicrekindled:golem_upgrade_entropy"
+    }
+  ],
+  "parents": [
+    "thaumicrekindled:golem_bell"
+  ],
+  "requirements": [
+    {
+      "amount": 6,
+      "aspect": "thaumicrekindled:perditio"
+    },
+    {
+      "amount": 3,
+      "aspect": "thaumicrekindled:cognitio"
+    }
+  ],
+  "row": 3,
+  "secondary": true
+}

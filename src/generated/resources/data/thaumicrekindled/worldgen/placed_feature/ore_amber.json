@@ -1,0 +1,20 @@
+{
+  "feature": "thaumicrekindled:ore_amber",
+  "placement": [
+    {
+      "type": "thaumicrekindled:worldgen_switch",
+      "setting": "amber_ore"
+    },
+    {
+      "type": "minecraft:count",
+      "count": 20
+    },
+    {
+      "type": "minecraft:in_square"
+    },
+    {
+      "type": "thaumicrekindled:below_surface",
+      "depth": 24
+    }
+  ]
+}

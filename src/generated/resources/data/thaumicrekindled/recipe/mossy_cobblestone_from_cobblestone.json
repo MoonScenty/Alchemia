@@ -1,0 +1,15 @@
+{
+  "type": "thaumicrekindled:crucible",
+  "aspects": {
+    "thaumicrekindled:herba": 2,
+    "thaumicrekindled:praecantatio": 1
+  },
+  "catalyst": {
+    "item": "minecraft:cobblestone"
+  },
+  "research": "thaumicrekindled:alchemical_manufacture",
+  "result": {
+    "count": 1,
+    "id": "minecraft:mossy_cobblestone"
+  }
+}

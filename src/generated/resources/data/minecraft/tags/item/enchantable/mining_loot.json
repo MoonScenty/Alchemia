@@ -1,17 +1,17 @@
 {
   "values": [
-    "alchemia:thaumium_pickaxe",
-    "alchemia:thaumium_axe",
-    "alchemia:thaumium_shovel",
-    "alchemia:thaumium_hoe",
-    "alchemia:void_pickaxe",
-    "alchemia:void_axe",
-    "alchemia:void_shovel",
-    "alchemia:void_hoe",
-    "alchemia:elemental_axe",
-    "alchemia:elemental_pickaxe",
-    "alchemia:elemental_shovel",
-    "alchemia:elemental_hoe",
-    "alchemia:primal_crusher"
+    "thaumicrekindled:thaumium_pickaxe",
+    "thaumicrekindled:thaumium_axe",
+    "thaumicrekindled:thaumium_shovel",
+    "thaumicrekindled:thaumium_hoe",
+    "thaumicrekindled:void_pickaxe",
+    "thaumicrekindled:void_axe",
+    "thaumicrekindled:void_shovel",
+    "thaumicrekindled:void_hoe",
+    "thaumicrekindled:elemental_axe",
+    "thaumicrekindled:elemental_pickaxe",
+    "thaumicrekindled:elemental_shovel",
+    "thaumicrekindled:elemental_hoe",
+    "thaumicrekindled:primal_crusher"
   ]
 }

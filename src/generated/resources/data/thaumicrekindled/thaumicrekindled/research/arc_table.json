@@ -1,0 +1,28 @@
+{
+  "auto_unlock": true,
+  "category": "thaumicrekindled:artifice",
+  "column": -1,
+  "complexity": 0,
+  "icon": "thaumicrekindled:arcane_workbench",
+  "pages": [
+    {
+      "type": "text",
+      "key": "research.thaumicrekindled.arc_table.page"
+    },
+    {
+      "type": "construct",
+      "blocks": [
+        "thaumicrekindled:wand",
+        "thaumicrekindled:wooden_table"
+      ],
+      "deep": 1,
+      "tall": 2,
+      "wide": 1
+    }
+  ],
+  "parents": [
+    "thaumicrekindled:table"
+  ],
+  "round": true,
+  "row": -3
+}

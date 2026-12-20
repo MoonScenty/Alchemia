@@ -1,0 +1,36 @@
+{
+  "category": "thaumicrekindled:eldritch",
+  "column": 0,
+  "icon": "minecraft:air",
+  "pages": [
+    {
+      "type": "text",
+      "key": "research.thaumicrekindled.prim_node.page"
+    }
+  ],
+  "parents": [
+    "thaumicrekindled:prim_pearl"
+  ],
+  "requirements": [
+    {
+      "amount": 1,
+      "aspect": "thaumicrekindled:auram"
+    },
+    {
+      "amount": 1,
+      "aspect": "thaumicrekindled:praecantatio"
+    },
+    {
+      "amount": 1,
+      "aspect": "thaumicrekindled:ordo"
+    },
+    {
+      "amount": 1,
+      "aspect": "thaumicrekindled:perditio"
+    }
+  ],
+  "row": 6,
+  "secondary": true,
+  "texture": "thaumicrekindled:textures/gui/research_icon/prim_node.png",
+  "warp": 1
+}

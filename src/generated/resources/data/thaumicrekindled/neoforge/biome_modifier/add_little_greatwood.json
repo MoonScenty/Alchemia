@@ -1,0 +1,6 @@
+{
+  "type": "neoforge:add_features",
+  "biomes": "#thaumicrekindled:has_little_greatwood",
+  "features": "thaumicrekindled:little_greatwood_tree",
+  "step": "vegetal_decoration"
+}

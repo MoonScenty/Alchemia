@@ -1,0 +1,34 @@
+{
+  "category": "thaumicrekindled:artifice",
+  "column": 6,
+  "concealed": true,
+  "icon": "thaumicrekindled:arcane_ear",
+  "pages": [
+    {
+      "type": "text",
+      "key": "research.thaumicrekindled.arcane_ear.page"
+    },
+    {
+      "type": "recipe",
+      "recipe": "thaumicrekindled:arcane_ear"
+    }
+  ],
+  "parents": [
+    "thaumicrekindled:goggles"
+  ],
+  "requirements": [
+    {
+      "amount": 3,
+      "aspect": "thaumicrekindled:sensus"
+    },
+    {
+      "amount": 3,
+      "aspect": "thaumicrekindled:potentia"
+    },
+    {
+      "amount": 3,
+      "aspect": "thaumicrekindled:aer"
+    }
+  ],
+  "row": 0
+}

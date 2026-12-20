@@ -1,0 +1,41 @@
+{
+  "type": "thaumicrekindled:arcane_shaped",
+  "key": {
+    "G": {
+      "item": "minecraft:gold_ingot"
+    },
+    "I": {
+      "item": "minecraft:iron_ingot"
+    },
+    "P": {
+      "item": "thaumicrekindled:primal_charm"
+    },
+    "Q": {
+      "item": "thaumicrekindled:arcane_stone_bricks_slab"
+    },
+    "S": {
+      "item": "thaumicrekindled:arcane_stone"
+    },
+    "T": {
+      "item": "thaumicrekindled:wooden_table"
+    }
+  },
+  "pattern": [
+    "IQI",
+    "SPS",
+    "GTG"
+  ],
+  "research": "thaumicrekindled:focal_manipulation",
+  "result": {
+    "count": 1,
+    "id": "thaumicrekindled:focal_manipulator"
+  },
+  "vis": {
+    "thaumicrekindled:aer": 32,
+    "thaumicrekindled:aqua": 32,
+    "thaumicrekindled:ignis": 32,
+    "thaumicrekindled:ordo": 32,
+    "thaumicrekindled:perditio": 32,
+    "thaumicrekindled:terra": 32
+  }
+}

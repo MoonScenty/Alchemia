@@ -1,0 +1,37 @@
+{
+  "category": "thaumicrekindled:basics",
+  "column": -3,
+  "complexity": 2,
+  "icon": "minecraft:air",
+  "pages": [
+    {
+      "type": "text",
+      "key": "research.thaumicrekindled.node_tapper2.page"
+    }
+  ],
+  "parents": [
+    "thaumicrekindled:node_tapper1"
+  ],
+  "requirements": [
+    {
+      "amount": 6,
+      "aspect": "thaumicrekindled:auram"
+    },
+    {
+      "amount": 3,
+      "aspect": "thaumicrekindled:praecantatio"
+    },
+    {
+      "amount": 3,
+      "aspect": "thaumicrekindled:motus"
+    },
+    {
+      "amount": 3,
+      "aspect": "thaumicrekindled:permutatio"
+    }
+  ],
+  "round": true,
+  "row": 3,
+  "special": true,
+  "texture": "thaumicrekindled:textures/gui/research_icon/node_tapper2.png"
+}

@@ -1,24 +1,24 @@
 {
   "values": {
-    "alchemia:cinderpearl": {
+    "thaumicrekindled:cinderpearl": {
       "chance": 0.65
     },
-    "alchemia:greatwood_leaves": {
+    "thaumicrekindled:greatwood_leaves": {
       "chance": 0.3
     },
-    "alchemia:greatwood_sapling": {
+    "thaumicrekindled:greatwood_sapling": {
       "chance": 0.3
     },
-    "alchemia:shimmerleaf": {
+    "thaumicrekindled:shimmerleaf": {
       "chance": 0.65
     },
-    "alchemia:silverwood_leaves": {
+    "thaumicrekindled:silverwood_leaves": {
       "chance": 0.3
     },
-    "alchemia:silverwood_sapling": {
+    "thaumicrekindled:silverwood_sapling": {
       "chance": 0.3
     },
-    "alchemia:vishroom": {
+    "thaumicrekindled:vishroom": {
       "chance": 0.65
     }
   }

@@ -1,0 +1,7 @@
+{
+  "parent": "thaumicrekindled:block/tc4/leaves",
+  "render_type": "minecraft:cutout_mipped",
+  "textures": {
+    "all": "thaumicrekindled:block/silverwood_leaves"
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "category": "thaumicrekindled:alchemy",
+  "column": -2,
+  "icon": "thaumicrekindled:tallow",
+  "pages": [
+    {
+      "type": "text",
+      "key": "research.thaumicrekindled.tallow.page"
+    },
+    {
+      "type": "recipe",
+      "recipe": "thaumicrekindled:tallow"
+    },
+    {
+      "type": "recipe",
+      "recipe": "thaumicrekindled:tallow_candle"
+    }
+  ],
+  "parents": [
+    "thaumicrekindled:crucible"
+  ],
+  "requirements": [
+    {
+      "amount": 3,
+      "aspect": "thaumicrekindled:corpus"
+    },
+    {
+      "amount": 1,
+      "aspect": "thaumicrekindled:praecantatio"
+    }
+  ],
+  "row": 0
+}

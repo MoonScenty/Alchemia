@@ -1,7 +1,7 @@
 {
   "values": [
-    "alchemia:thaumium_axe",
-    "alchemia:void_axe",
-    "alchemia:elemental_axe"
+    "thaumicrekindled:thaumium_axe",
+    "thaumicrekindled:void_axe",
+    "thaumicrekindled:elemental_axe"
   ]
 }

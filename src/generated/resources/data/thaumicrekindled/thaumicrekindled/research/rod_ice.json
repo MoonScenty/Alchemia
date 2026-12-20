@@ -1,0 +1,41 @@
+{
+  "category": "thaumicrekindled:thaumaturgy",
+  "column": -7,
+  "complexity": 2,
+  "concealed": true,
+  "icon": "thaumicrekindled:wand_rod_ice",
+  "pages": [
+    {
+      "type": "text",
+      "key": "research.thaumicrekindled.rod_ice.page"
+    },
+    {
+      "type": "recipe",
+      "recipe": "thaumicrekindled:wand_rod_ice"
+    }
+  ],
+  "parents": [
+    "thaumicrekindled:rod_greatwood",
+    "thaumicrekindled:infusion"
+  ],
+  "requirements": [
+    {
+      "amount": 3,
+      "aspect": "thaumicrekindled:instrumentum"
+    },
+    {
+      "amount": 6,
+      "aspect": "thaumicrekindled:gelum"
+    },
+    {
+      "amount": 3,
+      "aspect": "thaumicrekindled:aqua"
+    },
+    {
+      "amount": 3,
+      "aspect": "thaumicrekindled:praecantatio"
+    }
+  ],
+  "row": 4,
+  "secondary": true
+}

@@ -1,0 +1,23 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:not",
+      "value": {
+        "type": "neoforge:tag_empty",
+        "tag": "c:ingots/silver"
+      }
+    }
+  ],
+  "type": "thaumicrekindled:foreign_ingot",
+  "key": {
+    "#": {
+      "item": "thaumicrekindled:silver_nugget"
+    }
+  },
+  "metal": "silver",
+  "pattern": [
+    "###",
+    "###",
+    "###"
+  ]
+}

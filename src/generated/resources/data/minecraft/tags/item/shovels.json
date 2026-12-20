@@ -1,8 +1,8 @@
 {
   "values": [
-    "alchemia:thaumium_shovel",
-    "alchemia:void_shovel",
-    "alchemia:elemental_shovel",
-    "alchemia:primal_crusher"
+    "thaumicrekindled:thaumium_shovel",
+    "thaumicrekindled:void_shovel",
+    "thaumicrekindled:elemental_shovel",
+    "thaumicrekindled:primal_crusher"
   ]
 }

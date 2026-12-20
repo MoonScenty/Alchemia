@@ -1,0 +1,26 @@
+{
+  "type": "thaumicrekindled:infusion",
+  "central": {
+    "item": "minecraft:ender_eye"
+  },
+  "essentia": {
+    "thaumicrekindled:alienis": 64,
+    "thaumicrekindled:iter": 16,
+    "thaumicrekindled:tenebrae": 16,
+    "thaumicrekindled:vacuos": 16
+  },
+  "instability": 5,
+  "research": "thaumicrekindled:oculus",
+  "result": {
+    "count": 1,
+    "id": "thaumicrekindled:eldritch_eye"
+  },
+  "ring": [
+    {
+      "item": "thaumicrekindled:void_seed"
+    },
+    {
+      "item": "minecraft:gold_ingot"
+    }
+  ]
+}

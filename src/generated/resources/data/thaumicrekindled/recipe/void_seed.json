@@ -1,0 +1,16 @@
+{
+  "type": "thaumicrekindled:crucible",
+  "aspects": {
+    "thaumicrekindled:alienis": 2,
+    "thaumicrekindled:tenebrae": 8,
+    "thaumicrekindled:vacuos": 8
+  },
+  "catalyst": {
+    "item": "minecraft:wheat_seeds"
+  },
+  "research": "thaumicrekindled:void_metal",
+  "result": {
+    "count": 1,
+    "id": "thaumicrekindled:void_seed"
+  }
+}

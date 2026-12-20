@@ -1,0 +1,42 @@
+{
+  "category": "thaumicrekindled:thaumaturgy",
+  "column": -3,
+  "complexity": 2,
+  "concealed": true,
+  "icon": "thaumicrekindled:wand_rod_bone",
+  "pages": [
+    {
+      "type": "text",
+      "key": "research.thaumicrekindled.rod_bone.page"
+    },
+    {
+      "type": "recipe",
+      "recipe": "thaumicrekindled:wand_rod_bone"
+    }
+  ],
+  "parents": [
+    "thaumicrekindled:rod_greatwood",
+    "thaumicrekindled:infusion"
+  ],
+  "requirements": [
+    {
+      "amount": 3,
+      "aspect": "thaumicrekindled:instrumentum"
+    },
+    {
+      "amount": 6,
+      "aspect": "thaumicrekindled:perditio"
+    },
+    {
+      "amount": 3,
+      "aspect": "thaumicrekindled:exanimis"
+    },
+    {
+      "amount": 3,
+      "aspect": "thaumicrekindled:praecantatio"
+    }
+  ],
+  "row": 0,
+  "secondary": true,
+  "warp": 1
+}

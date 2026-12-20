@@ -1,0 +1,47 @@
+{
+  "type": "thaumicrekindled:arcane_shaped",
+  "key": {
+    "1": {
+      "item": "thaumicrekindled:air_shard"
+    },
+    "2": {
+      "item": "thaumicrekindled:fire_shard"
+    },
+    "3": {
+      "item": "thaumicrekindled:water_shard"
+    },
+    "4": {
+      "item": "thaumicrekindled:earth_shard"
+    },
+    "5": {
+      "item": "thaumicrekindled:order_shard"
+    },
+    "6": {
+      "item": "thaumicrekindled:entropy_shard"
+    },
+    "I": {
+      "item": "minecraft:gold_ingot"
+    },
+    "S": {
+      "item": "thaumicrekindled:balanced_shard"
+    }
+  },
+  "pattern": [
+    "123",
+    "ISI",
+    "456"
+  ],
+  "research": "thaumicrekindled:basic_artiface",
+  "result": {
+    "count": 1,
+    "id": "thaumicrekindled:primal_charm"
+  },
+  "vis": {
+    "thaumicrekindled:aer": 25,
+    "thaumicrekindled:aqua": 25,
+    "thaumicrekindled:ignis": 25,
+    "thaumicrekindled:ordo": 25,
+    "thaumicrekindled:perditio": 25,
+    "thaumicrekindled:terra": 25
+  }
+}

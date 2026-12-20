@@ -1,0 +1,28 @@
+{
+  "type": "thaumicrekindled:arcane_shaped",
+  "key": {
+    "#": {
+      "item": "minecraft:fire_charge"
+    },
+    "C": {
+      "item": "thaumicrekindled:fire_shard"
+    },
+    "Q": {
+      "item": "minecraft:quartz"
+    }
+  },
+  "pattern": [
+    "CQC",
+    "Q#Q",
+    "CQC"
+  ],
+  "research": "thaumicrekindled:focus_fire",
+  "result": {
+    "count": 1,
+    "id": "thaumicrekindled:focus_fire"
+  },
+  "vis": {
+    "thaumicrekindled:ignis": 20,
+    "thaumicrekindled:perditio": 10
+  }
+}

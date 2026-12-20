@@ -1,0 +1,25 @@
+{
+  "type": "thaumicrekindled:infusion",
+  "central": {
+    "item": "minecraft:quartz_block"
+  },
+  "essentia": {
+    "thaumicrekindled:ordo": 12,
+    "thaumicrekindled:praecantatio": 6,
+    "thaumicrekindled:vitreus": 6
+  },
+  "instability": 3,
+  "research": "thaumicrekindled:rod_quartz",
+  "result": {
+    "count": 1,
+    "id": "thaumicrekindled:wand_rod_quartz"
+  },
+  "ring": [
+    {
+      "item": "thaumicrekindled:balanced_shard"
+    },
+    {
+      "item": "thaumicrekindled:order_shard"
+    }
+  ]
+}

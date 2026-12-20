@@ -1,0 +1,6 @@
+{
+  "parent": "thaumicrekindled:block/tc4/leaves",
+  "textures": {
+    "all": "thaumicrekindled:block/taint_soil"
+  }
+}

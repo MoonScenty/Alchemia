@@ -1,9 +1,9 @@
 {
   "values": [
-    "alchemia:crimson_boots",
-    "alchemia:cloth_boots",
-    "alchemia:thaumium_boots",
-    "alchemia:void_boots",
-    "alchemia:traveller_boots"
+    "thaumicrekindled:crimson_boots",
+    "thaumicrekindled:cloth_boots",
+    "thaumicrekindled:thaumium_boots",
+    "thaumicrekindled:void_boots",
+    "thaumicrekindled:traveller_boots"
   ]
 }

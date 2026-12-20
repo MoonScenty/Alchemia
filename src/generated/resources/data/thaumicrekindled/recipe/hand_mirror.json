@@ -1,0 +1,33 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "thaumicrekindled:config",
+      "option": "allow_mirrors"
+    }
+  ],
+  "type": "thaumicrekindled:infusion",
+  "central": {
+    "item": "thaumicrekindled:mirror"
+  },
+  "essentia": {
+    "thaumicrekindled:instrumentum": 16,
+    "thaumicrekindled:iter": 16
+  },
+  "instability": 5,
+  "research": "thaumicrekindled:mirror_hand",
+  "result": {
+    "count": 1,
+    "id": "thaumicrekindled:hand_mirror"
+  },
+  "ring": [
+    {
+      "item": "minecraft:stick"
+    },
+    {
+      "item": "minecraft:compass"
+    },
+    {
+      "item": "minecraft:map"
+    }
+  ]
+}

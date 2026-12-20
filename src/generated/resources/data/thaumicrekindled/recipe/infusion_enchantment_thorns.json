@@ -1,0 +1,25 @@
+{
+  "type": "thaumicrekindled:infusion",
+  "central": {
+    "tag": "minecraft:enchantable/armor"
+  },
+  "enchants": "minecraft:thorns",
+  "essentia": {
+    "thaumicrekindled:herba": 8,
+    "thaumicrekindled:praecantatio": 4,
+    "thaumicrekindled:telum": 8
+  },
+  "instability": 2,
+  "research": "thaumicrekindled:infusion_enchantment",
+  "ring": [
+    {
+      "item": "minecraft:dead_bush"
+    },
+    {
+      "item": "minecraft:quartz"
+    },
+    {
+      "item": "thaumicrekindled:salis_mundus"
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "type": "thaumicrekindled:arcane_shaped",
+  "key": {
+    "I": {
+      "item": "thaumicrekindled:enchanted_fabric"
+    }
+  },
+  "pattern": [
+    "III",
+    "I I",
+    "I I"
+  ],
+  "research": "thaumicrekindled:ench_fabric",
+  "result": {
+    "count": 1,
+    "id": "thaumicrekindled:cloth_legs"
+  },
+  "vis": {
+    "thaumicrekindled:aqua": 5
+  }
+}

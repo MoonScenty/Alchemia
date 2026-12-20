@@ -1,0 +1,15 @@
+{
+  "type": "thaumicrekindled:crucible",
+  "aspects": {
+    "thaumicrekindled:lucrum": 1,
+    "thaumicrekindled:metallum": 2
+  },
+  "catalyst": {
+    "tag": "c:nuggets/gold"
+  },
+  "research": "thaumicrekindled:trans_gold",
+  "result": {
+    "count": 3,
+    "id": "minecraft:gold_nugget"
+  }
+}

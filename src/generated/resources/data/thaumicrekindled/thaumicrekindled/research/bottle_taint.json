@@ -1,0 +1,45 @@
+{
+  "category": "thaumicrekindled:alchemy",
+  "column": -8,
+  "complexity": 2,
+  "hidden": true,
+  "icon": "thaumicrekindled:bottle_taint",
+  "pages": [
+    {
+      "type": "text",
+      "key": "research.thaumicrekindled.bottle_taint.page"
+    },
+    {
+      "type": "recipe",
+      "recipe": "thaumicrekindled:bottle_taint"
+    }
+  ],
+  "parents": [
+    "thaumicrekindled:entropic_processing"
+  ],
+  "requirements": [
+    {
+      "amount": 5,
+      "aspect": "thaumicrekindled:vitium"
+    },
+    {
+      "amount": 3,
+      "aspect": "thaumicrekindled:praecantatio"
+    },
+    {
+      "amount": 1,
+      "aspect": "thaumicrekindled:perditio"
+    },
+    {
+      "amount": 1,
+      "aspect": "thaumicrekindled:aqua"
+    }
+  ],
+  "row": 1,
+  "triggers": {
+    "aspects": [
+      "thaumicrekindled:vitium"
+    ]
+  },
+  "warp": 2
+}

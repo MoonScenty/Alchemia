@@ -1,0 +1,39 @@
+{
+  "category": "thaumicrekindled:artifice",
+  "column": -3,
+  "icon": "thaumicrekindled:arcane_lamp",
+  "pages": [
+    {
+      "type": "text",
+      "key": "research.thaumicrekindled.arcane_lamp.page"
+    },
+    {
+      "type": "recipe",
+      "recipe": "thaumicrekindled:arcane_lamp"
+    },
+    {
+      "type": "text",
+      "gate": "thaumicrekindled:arcane_bore",
+      "key": "research.thaumicrekindled.arcane_lamp.page.2"
+    }
+  ],
+  "parents": [
+    "thaumicrekindled:nitor"
+  ],
+  "requirements": [
+    {
+      "amount": 3,
+      "aspect": "thaumicrekindled:lux"
+    },
+    {
+      "amount": 3,
+      "aspect": "thaumicrekindled:sensus"
+    },
+    {
+      "amount": 3,
+      "aspect": "thaumicrekindled:tenebrae"
+    }
+  ],
+  "row": 1,
+  "secondary": true
+}
