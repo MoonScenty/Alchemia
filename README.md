@@ -42,7 +42,7 @@ Thaumic Rekindled는 홀로 서는 모드가 아닙니다. 플레이어가 가�
 
 ## 버그 신고
 
-[Issues](https://github.com/MoonScenty/Alchemia/issues)에 적어 주세요. `logs/latest.log`와 함께 쓰는 모드 목록이 있으면 찾기 쉽습니다. Thaumcraft 4와 일부러 다르게 둔 것은 [RUNTIME_CHECK.md](docs/RUNTIME_CHECK.md) 맨 아래 "버그가 아닌 것"에 모아 두었습니다.
+[Issues](https://github.com/MoonScenty/ThaumicRekindled/issues)에 적어 주세요. `logs/latest.log`와 함께 쓰는 모드 목록이 있으면 찾기 쉽습니다. Thaumcraft 4와 일부러 다르게 둔 것은 [RUNTIME_CHECK.md](docs/RUNTIME_CHECK.md) 맨 아래 "버그가 아닌 것"에 모아 두었습니다.
 
 ## 개발
 

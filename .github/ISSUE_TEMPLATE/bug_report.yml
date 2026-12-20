@@ -15,7 +15,7 @@ body:
       options:
         - label: 같은 이슈가 없는지 찾아봤습니다 / I searched for an existing issue
           required: true
-        - label: "[\"버그가 아닌 것\"](https://github.com/MoonScenty/Alchemia/blob/main/docs/RUNTIME_CHECK.md) 목록에 없습니다 / It is not on the list of intended differences (end of that page)"
+        - label: "[\"버그가 아닌 것\"](https://github.com/MoonScenty/ThaumicRekindled/blob/main/docs/RUNTIME_CHECK.md) 목록에 없습니다 / It is not on the list of intended differences (end of that page)"
           required: true
   - type: textarea
     id: what
