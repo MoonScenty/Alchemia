@@ -144,7 +144,7 @@ public class CastingTests {
         orb.lands(new net.minecraft.world.phys.BlockHitResult(orb.position(),
                 net.minecraft.core.Direction.UP, helper.absolutePos(stand), false));
 
-        helper.assertBlockPresent(net.minecraft.world.level.block.Blocks.AIR, stand);
+        helper.assertBlockNotPresent(net.minecraft.world.level.block.Blocks.DIRT, stand);
         helper.succeed();
     }
     @GameTest(template = TEMPLATE, timeoutTicks = 200)

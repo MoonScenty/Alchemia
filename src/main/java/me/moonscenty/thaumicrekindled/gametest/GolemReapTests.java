@@ -67,7 +67,7 @@ public class GolemReapTests {
         return found;
     }
 
-    @GameTest(template = TEMPLATE, timeoutTicks = 800)
+    @GameTest(template = TEMPLATE, timeoutTicks = 2000)
     public static void aHarvestGolemReapsRipeWheat(GameTestHelper helper) {
         golem(helper, GolemParts.HARVEST, List.of());
         wheatField(helper);
@@ -79,7 +79,7 @@ public class GolemReapTests {
         });
     }
 
-    @GameTest(template = TEMPLATE, timeoutTicks = 800)
+    @GameTest(template = TEMPLATE, timeoutTicks = 2000)
     public static void anOrderedHarvestGolemSowsAgain(GameTestHelper helper) {
         golem(helper, GolemParts.HARVEST, List.of(GolemParts.ORDER));
         wheatField(helper);

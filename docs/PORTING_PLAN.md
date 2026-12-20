@@ -2,7 +2,7 @@
 
 Thaumic Rekindled는 **Thaumcraft를 Minecraft 1.21.1에서 돌아가게 해 주는 애드온**이다. 플레이어가 가진 Thaumcraft 4 jar가 있어야 하고, 게임플레이는 Thaumcraft 1.7.10-4.2.3.5를 따라(2026-12-13 전까지는 1.8.9-5.2.4) Minecraft 1.21.1 / NeoForge 21.1에서 다시 작성하며, 그림·모델·소리는 jar에서 실행할 때 읽어 온다. 2026-12-13부터 Thaumcraft 4를 바탕으로 옮기고 있다(아래 **Thaumcraft 4로 옮기기**).
 
-**현황 (2026-12-20)**: 1.0.0을 준비했다. 같은 이름과 mod ID를 쓰는 다른 모드가 있어 Alchemia(`alchemia`)에서 Thaumic Rekindled(`thaumicrekindled`)로 이름을 바꿨다. 아래 기록의 이름도 함께 바꿨다. Thaumcraft 4로 옮기기와 세 번의 전체 대조(`docs/TC4_GAPS.md`)에서 나온 것은 모두 반영했다. 남은 것은 게임 안에서 눈과 귀로 확인할 것(`docs/RUNTIME_CHECK.md`)과 직접 플레이해 본 뒤의 숫자 밸런스다. 아래 단계별 기록에는 TC5를 따르던 때의 내용이 그대로 남아 있다.
+**현황 (2026-12-20)**: 1.0.0을 냈고, 화면을 그리다 튕기던 세 곳을 1.0.1에서 고쳤다. 같은 이름과 mod ID를 쓰는 다른 모드가 있어 Alchemia(`alchemia`)에서 Thaumic Rekindled(`thaumicrekindled`)로 이름을 바꿨다. 아래 기록의 이름도 함께 바꿨다. Thaumcraft 4로 옮기기와 세 번의 전체 대조(`docs/TC4_GAPS.md`)에서 나온 것은 모두 반영했다. 남은 것은 게임 안에서 눈과 귀로 확인할 것(`docs/RUNTIME_CHECK.md`)과 직접 플레이해 본 뒤의 숫자 밸런스다. 아래 단계별 기록에는 TC5를 따르던 때의 내용이 그대로 남아 있다.
 
 ## 참고 자료 준비
 

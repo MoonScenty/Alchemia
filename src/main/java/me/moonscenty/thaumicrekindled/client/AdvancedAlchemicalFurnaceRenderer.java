@@ -53,7 +53,6 @@ public class AdvancedAlchemicalFurnaceRenderer implements BlockEntityRenderer<Ad
         TextureAtlasSprite metal = atlas.apply(METAL);
         boolean hot = furnace.heat() > AdvancedAlchemicalFurnaceBlockEntity.GLOWS_ABOVE;
         int vis = furnace.vis();
-        VertexConsumer quads = buffers.getBuffer(RenderType.entityTranslucent(InventoryMenu.BLOCK_ATLAS));
 
         pose.pushPose();
         pose.translate(0.5F, 0.0F, 0.5F);
@@ -67,6 +66,7 @@ public class AdvancedAlchemicalFurnaceRenderer implements BlockEntityRenderer<Ad
             mesh.render("Tank", pose.last(), tank, -1, light, overlay);
             pose.popPose();
         }
+        VertexConsumer quads = buffers.getBuffer(RenderType.entityTranslucent(InventoryMenu.BLOCK_ATLAS));
         if (vis > 0) {
             pose.pushPose();
             pose.translate(0.5F, -0.5F, 1.1F);

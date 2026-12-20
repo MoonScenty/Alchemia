@@ -50,7 +50,7 @@ body:
     id: thaumicrekindled
     attributes:
       label: Thaumic Rekindled 버전 / Thaumic Rekindled version
-      placeholder: 1.0.0
+      placeholder: 1.0.1
     validations:
       required: true
   - type: textarea

@@ -96,36 +96,41 @@ public final class PickScan {
             return;
         }
         Camera camera = event.getCamera();
-        Vec3 eye = camera.getPosition();
         PoseStack pose = event.getPoseStack();
         MultiBufferSource.BufferSource buffers = Minecraft.getInstance().renderBuffers().bufferSource();
-        VertexConsumer glass = buffers.getBuffer(LegacyRenderTypes.glowThrough(WARDED));
-        VertexConsumer core = buffers.getBuffer(LegacyRenderTypes.glowThrough(CORE));
-        int frame = (int) (now / 50L % FRAMES);
+        readings(pose, buffers.getBuffer(LegacyRenderTypes.glowThrough(WARDED)), camera, true, fade, 0);
+        readings(pose, buffers.getBuffer(LegacyRenderTypes.glowThrough(CORE)), camera, false, fade,
+                (int) (now / 50L % FRAMES));
+        buffers.endBatch();
+    }
+
+    private static void readings(PoseStack pose, VertexConsumer buffer, Camera camera, boolean liquids, float fade,
+            int frame) {
+        Vec3 eye = camera.getPosition();
         int hears = ElementalPickaxeItem.HEARS;
         for (int x = -hears; x <= hears; x++) {
             for (int y = -hears; y <= hears; y++) {
                 for (int z = -hears; z <= hears; z++) {
                     int value = found[x + hears][y + hears][z + hears];
                     float alpha = fade * (1.0F - (x * x + y * y + z * z) / 64.0F);
-                    if (value == NOTHING || alpha <= 0.0F) {
+                    boolean liquid = value == WATER || value == LAVA;
+                    if (value == NOTHING || alpha <= 0.0F || liquid != liquids) {
                         continue;
                     }
                     pose.pushPose();
                     pose.translate(centre.getX() + x + 0.5 - eye.x, centre.getY() + y + 0.5 - eye.y,
                             centre.getZ() + z + 0.5 - eye.z);
-                    if (value == WATER || value == LAVA) {
-                        box(pose, glass, value == WATER ? WATER_COLOUR : LAVA_COLOUR, alpha);
+                    if (liquid) {
+                        box(pose, buffer, value == WATER ? WATER_COLOUR : LAVA_COLOUR, alpha);
                     } else {
                         pose.mulPose(camera.rotation());
-                        facing(pose, core, frame, 0.2F * value / 7.0F, INNER_COLOUR, alpha);
-                        facing(pose, core, frame, 0.5F * value / 7.0F, OUTER_COLOUR, alpha);
+                        facing(pose, buffer, frame, 0.2F * value / 7.0F, INNER_COLOUR, alpha);
+                        facing(pose, buffer, frame, 0.5F * value / 7.0F, OUTER_COLOUR, alpha);
                     }
                     pose.popPose();
                 }
             }
         }
-        buffers.endBatch();
     }
 
     private static void box(PoseStack pose, VertexConsumer buffer, int colour, float alpha) {

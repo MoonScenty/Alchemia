@@ -49,18 +49,20 @@ public class NodeTransducerRenderer implements BlockEntityRenderer<NodeTransduce
         pose.pushPose();
         pose.translate(0.5F, 1.0F, 0.5F);
         pose.mulPose(Axis.XP.rotationDegrees(90.0F));
-        var solid = buffers.getBuffer(RenderType.entityCutoutNoCull(TEXTURE));
-        var glow = buffers.getBuffer(RenderType.entityCutoutNoCull(GLOW));
-        mesh.render("lock", pose.last(), solid, -1, light, overlay);
-        mesh.render("lock", pose.last(), glow, tint, inWorld ? shine(ticks, v) : light, overlay);
-        for (int arm = 0; arm < 4; arm++) {
-            pose.pushPose();
-            pose.mulPose(Axis.ZP.rotationDegrees(90.0F * arm));
-            pose.mulPose(Axis.YP.rotationDegrees(45.0F));
-            pose.translate(0.0F, 0.0F, v);
-            mesh.render("piston", pose.last(), solid, -1, light, overlay);
-            mesh.render("piston", pose.last(), glow, tint, inWorld ? shine(ticks + arm * 5, v) : light, overlay);
-            pose.popPose();
+        for (boolean glowing : new boolean[] {false, true}) {
+            var buffer = buffers.getBuffer(RenderType.entityCutoutNoCull(glowing ? GLOW : TEXTURE));
+            int colour = glowing ? tint : -1;
+            boolean shines = glowing && inWorld;
+            mesh.render("lock", pose.last(), buffer, colour, shines ? shine(ticks, v) : light, overlay);
+            for (int arm = 0; arm < 4; arm++) {
+                pose.pushPose();
+                pose.mulPose(Axis.ZP.rotationDegrees(90.0F * arm));
+                pose.mulPose(Axis.YP.rotationDegrees(45.0F));
+                pose.translate(0.0F, 0.0F, v);
+                mesh.render("piston", pose.last(), buffer, colour, shines ? shine(ticks + arm * 5, v) : light,
+                        overlay);
+                pose.popPose();
+            }
         }
         pose.popPose();
     }
