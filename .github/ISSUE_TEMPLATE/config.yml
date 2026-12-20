@@ -1,0 +1,5 @@
+blank_issues_enabled: true
+contact_links:
+  - name: 설치 방법 / Installation
+    url: https://github.com/MoonScenty/Alchemia#readme
+    about: 게임이 안내 화면에서 멈추면 Thaumcraft 4 jar가 있는지 먼저 확인해 주세요. / If the game stops at a notice screen, check for the Thaumcraft 4 jar first.

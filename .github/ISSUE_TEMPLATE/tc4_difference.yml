@@ -1,0 +1,59 @@
+name: Thaumcraft 4와 다른 점 / Difference from Thaumcraft 4
+description: 원본과 다르게 움직이거나 빠진 것 / Something missing, or not working as it did in the original
+title: "[TC4] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Alchemia는 Thaumcraft 4.2.3.5를 따릅니다. 그 버전에 없는 기능(Thaumcraft 5·6의 것이나 새 기능)은 넣지 않습니다.
+        Alchemia follows Thaumcraft 4.2.3.5. Features that version does not have (from Thaumcraft 5 or 6, or new ideas) are not added.
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: 먼저 확인할 것 / Before you start
+      options:
+        - label: 같은 이슈가 없는지 찾아봤습니다 / I searched for an existing issue
+          required: true
+        - label: "[\"버그가 아닌 것\"](https://github.com/MoonScenty/Alchemia/blob/main/docs/RUNTIME_CHECK.md) 목록에 없습니다 / It is not on the list of intended differences (end of that page)"
+          required: true
+  - type: input
+    id: subject
+    attributes:
+      label: 무엇에 대한 것인가요? / What is it about?
+      description: 블록, 아이템, 몹, 연구의 이름 / The block, item, mob or research
+      placeholder: Crucible
+    validations:
+      required: true
+  - type: textarea
+    id: original
+    attributes:
+      label: Thaumcraft 4에서는 / In Thaumcraft 4
+    validations:
+      required: true
+  - type: textarea
+    id: ours
+    attributes:
+      label: Alchemia에서는 / In Alchemia
+    validations:
+      required: true
+  - type: dropdown
+    id: source
+    attributes:
+      label: 원본은 어떻게 확인했나요? / How did you check the original?
+      options:
+        - 게임에서 직접 봤습니다 / I saw it in the game
+        - 영상이나 위키에서 봤습니다 / From a video or wiki
+        - 기억입니다 / From memory
+    validations:
+      required: true
+  - type: input
+    id: alchemia
+    attributes:
+      label: Alchemia 버전 / Alchemia version
+      placeholder: 1.0.0
+    validations:
+      required: true
+  - type: textarea
+    id: pictures
+    attributes:
+      label: 스크린샷이나 링크 / Screenshots or links

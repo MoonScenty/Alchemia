@@ -1,0 +1,82 @@
+name: 버그 신고 / Bug report
+description: 튕김, 오류, 깨진 그림이나 소리 / Crashes, errors, broken pictures or sounds
+title: "[버그] "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        한국어나 영어로 적어 주세요. 이슈 하나에 버그 하나만 적어 주세요.
+        Korean or English, one bug per issue, please.
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: 먼저 확인할 것 / Before you start
+      options:
+        - label: 같은 이슈가 없는지 찾아봤습니다 / I searched for an existing issue
+          required: true
+        - label: "[\"버그가 아닌 것\"](https://github.com/MoonScenty/Alchemia/blob/main/docs/RUNTIME_CHECK.md) 목록에 없습니다 / It is not on the list of intended differences (end of that page)"
+          required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: 무슨 일이 있었나요? / What happened?
+      description: 원래는 어떻게 되어야 하는지도 적어 주세요. / Also say what you expected instead.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: 다시 일으키는 방법 / Steps to reproduce
+      placeholder: |
+        1.
+        2.
+        3.
+    validations:
+      required: true
+  - type: input
+    id: alchemia
+    attributes:
+      label: Alchemia 버전 / Alchemia version
+      placeholder: 1.0.0
+    validations:
+      required: true
+  - type: input
+    id: neoforge
+    attributes:
+      label: NeoForge 버전 / NeoForge version
+      placeholder: 21.1.251
+    validations:
+      required: true
+  - type: dropdown
+    id: side
+    attributes:
+      label: 어디서 일어났나요? / Where did it happen?
+      options:
+        - 싱글 플레이 / Single player
+        - 전용 서버 / Dedicated server
+        - LAN으로 연 세계 / World opened to LAN
+        - 게임을 켜는 중 / While the game was starting
+    validations:
+      required: true
+  - type: textarea
+    id: mods
+    attributes:
+      label: 함께 쓰는 모드 / Other mods
+      description: TerraBlender와 Curios의 버전도 적어 주세요. 셰이더나 리소스팩을 쓰면 함께 적어 주세요. / Include the TerraBlender and Curios versions, and any shaders or resource packs.
+    validations:
+      required: true
+  - type: textarea
+    id: log
+    attributes:
+      label: 로그 / Log
+      description: |
+        `logs/latest.log`를 끌어다 놓으세요. 튕겼다면 `crash-reports`의 파일도 넣어 주세요. 컴퓨터 사용자 이름이나 서버 주소가 들어 있을 수 있으니 올리기 전에 확인해 주세요.
+        Drag in `logs/latest.log`, and the file from `crash-reports` if it crashed. Logs can contain your computer user name or server addresses, so check before uploading.
+    validations:
+      required: true
+  - type: textarea
+    id: pictures
+    attributes:
+      label: 스크린샷 / Screenshots
+      description: 그림이나 화면 문제라면 넣어 주세요. / Please add some if it is about how something looks.
